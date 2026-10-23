@@ -9,6 +9,8 @@ export interface WordCard {
   original: string;
   lemma: string;
   meaning: string;
+  meaningOrigin?: "manual" | "dictionary";
+  dictionarySource?: string;
   sentence: string;
   sourceTitle: string;
   status: Mastery;
@@ -56,7 +58,9 @@ export function splitSentences(text: string): string[] {
 }
 export function tokenize(text: string): { text: string; word: boolean }[] {
   return text
-    .split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/g)
+    .split(
+      /((?:[A-Za-z]\.){2,}|(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St)\.|[A-Za-z]+(?:['’-][A-Za-z]+)*)/g,
+    )
     .filter(Boolean)
     .map((text) => ({ text, word: /^[A-Za-z]/.test(text) }));
 }
@@ -138,6 +142,12 @@ export function validateBackup(value: unknown): Backup {
         throw new Error("备份包含无效学习状态。");
       if (w.status !== "mastered" && w.dueAt === null)
         throw new Error("待复习词卡缺少到期时间。");
+      if (
+        w.meaningOrigin !== undefined &&
+        w.meaningOrigin !== "manual" &&
+        w.meaningOrigin !== "dictionary"
+      )
+        throw new Error("释义来源格式不正确。");
       const id = str(w.id, 160, true);
       const original = str(w.original, 100, true);
       if (id !== normalizeWord(original))
@@ -149,6 +159,12 @@ export function validateBackup(value: unknown): Backup {
         original,
         lemma: str(w.lemma, 100, true),
         meaning: str(w.meaning, 2000),
+        ...(w.meaningOrigin !== undefined
+          ? { meaningOrigin: w.meaningOrigin as "manual" | "dictionary" }
+          : {}),
+        ...(w.dictionarySource !== undefined
+          ? { dictionarySource: str(w.dictionarySource, 500, true) }
+          : {}),
         sentence: str(w.sentence, MAX_TEXT, true),
         sourceTitle: str(w.sourceTitle, 200, true),
         status: w.status as Mastery,

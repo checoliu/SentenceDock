@@ -121,3 +121,24 @@ it("rejects imported card IDs that cannot be edited by normalized original word"
   const b = createBackup([{ ...card, id: "custom-id" }], [], now);
   expect(() => parseBackup(JSON.stringify(b))).toThrow();
 });
+
+it("keeps dotted abbreviations and contractions as the clicked token", () => {
+  expect(
+    tokenize("Dr. Li lives in the U.S. He’s learning.")
+      .filter((t) => t.word)
+      .map((t) => t.text),
+  ).toEqual(["Dr.", "Li", "lives", "in", "the", "U.S.", "He’s", "learning"]);
+});
+it("preserves optional dictionary attribution while keeping V0.1 metadata absent", () => {
+  const sourced = {
+    ...card,
+    meaningOrigin: "dictionary" as const,
+    dictionarySource: "Wiktionary / CC BY-SA 4.0",
+  };
+  expect(
+    parseBackup(JSON.stringify(createBackup([sourced], [], now))).words[0],
+  ).toEqual(sourced);
+  expect(
+    parseBackup(JSON.stringify(createBackup([card], [], now))).words[0],
+  ).toEqual(card);
+});

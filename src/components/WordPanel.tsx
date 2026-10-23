@@ -5,14 +5,10 @@ import {
   type PointerEvent,
   type KeyboardEvent,
 } from "react";
-import {
-  STATUS_LABELS,
-  normalizeWord,
-  type Mastery,
-  type WordCard,
-} from "../domain";
+import { normalizeWord, type WordCard } from "../domain";
 import type { Selection } from "./Reader";
 import { Icon } from "./Icon";
+import { WordEditor } from "./WordEditor";
 interface Props {
   selection: Selection | null;
   existing?: WordCard;
@@ -28,9 +24,6 @@ export function WordPanel({
   onClose,
 }: Props) {
   const [collapsed, setCollapsed] = useState(() => window.innerWidth <= 1050);
-  const [lemma, setLemma] = useState("");
-  const [meaning, setMeaning] = useState("");
-  const [status, setStatus] = useState<Mastery>("new");
   const [position, setPosition] = useState<{ x: number; y: number } | null>(
     null,
   );
@@ -42,9 +35,6 @@ export function WordPanel({
     top: number;
   } | null>(null);
   useEffect(() => {
-    setLemma(existing?.lemma ?? normalizeWord(selection?.word ?? ""));
-    setMeaning(existing?.meaning ?? "");
-    setStatus(existing?.status ?? "new");
     if (selection) setCollapsed(false);
   }, [selection, existing]);
   function clamp(x: number, y: number) {
@@ -110,29 +100,6 @@ export function WordPanel({
       ),
     );
   }
-  async function save() {
-    if (!selection || !lemma.trim()) return;
-    const now = Date.now();
-    const word: WordCard = {
-      id: normalizeWord(selection.word),
-      original: selection.word,
-      lemma: lemma.trim(),
-      meaning: meaning.trim(),
-      sentence: selection.sentence,
-      sourceTitle: selection.sourceTitle,
-      status,
-      createdAt: existing?.createdAt ?? now,
-      updatedAt: now,
-      reviews: existing?.reviews ?? 0,
-      dueAt:
-        status === "mastered"
-          ? null
-          : existing?.status === status
-            ? existing.dueAt
-            : now,
-    };
-    await onSave(word);
-  }
   return (
     <aside
       ref={panel}
@@ -181,105 +148,53 @@ export function WordPanel({
           </button>
         )}
       </header>
-      {!collapsed &&
-        (selection ? (
-          <form
-            className="word-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void save();
-            }}
-          >
-            <div className="word-topline">
-              <span>WORD DISCOVERY</span>
-              <span className={"status-pill " + status}>
-                {STATUS_LABELS[status]}
-              </span>
-            </div>
-            <h2>{selection.word}</h2>
-            <p className="word-subtitle">留住这个词，也留住它的语境。</p>
-            <label className="field-label" htmlFor="lemma">
-              词形 / 原形 <span>可手动修正</span>
-            </label>
-            <input
-              id="lemma"
-              required
-              value={lemma}
-              onChange={(e) => setLemma(e.target.value)}
-              maxLength={100}
-            />
-            <label className="field-label" htmlFor="meaning">
-              中文释义 <span>手动填写</span>
-            </label>
-            <textarea
-              id="meaning"
-              rows={3}
-              value={meaning}
-              onChange={(e) => setMeaning(e.target.value)}
-              maxLength={2000}
-              placeholder="写下你理解的词义…"
-            />
-            <p className="dictionary-note">
-              <Icon name="info" size={13} />{" "}
-              未接入词典或自动翻译，释义由你填写。
-            </p>
-            <div className="source-quote">
-              <span>来源句子</span>
-              <blockquote>{selection.sentence}</blockquote>
-              <small>— {selection.sourceTitle}</small>
-            </div>
-            <label className="field-label" htmlFor="mastery">
-              掌握状态
-            </label>
-            <select
-              id="mastery"
-              value={status}
-              onChange={(e) => setStatus(e.target.value as Mastery)}
-            >
-              {Object.entries(STATUS_LABELS).map(([s, label]) => (
-                <option key={s} value={s}>
-                  {label}
-                </option>
-              ))}
-            </select>
-            <button
-              className="button primary full"
-              type="submit"
-              disabled={busy}
-            >
-              <Icon name={existing ? "check" : "plus"} size={18} />
-              {existing ? "保存词卡修改" : "收藏到我的词库"}
-            </button>
-          </form>
-        ) : (
-          <div className="panel-empty">
-            <div className="empty-book">
-              <Icon name="book" size={34} />
-              <span>+</span>
-            </div>
-            <h3>
-              一个新单词，
-              <br />
-              一扇新的窗。
-            </h3>
-            <p>
-              开始阅读后，点击英文单词
-              <br />
-              在这里记下释义、收藏和复习。
-            </p>
-            <div className="panel-steps">
-              <span>
-                <b>1</b>点击单词
-              </span>
-              <span>
-                <b>2</b>记下理解
-              </span>
-              <span>
-                <b>3</b>温故知新
-              </span>
-            </div>
+      {selection ? (
+        <div className="panel-editor" hidden={collapsed}>
+          <WordEditor
+            key={
+              normalizeWord(selection.word) +
+              "|" +
+              selection.sentence +
+              "|" +
+              selection.sourceTitle +
+              "|" +
+              (existing?.updatedAt ?? 0)
+            }
+            selection={selection}
+            existing={existing}
+            busy={busy}
+            onSave={onSave}
+          />
+        </div>
+      ) : !collapsed ? (
+        <div className="panel-empty">
+          <div className="empty-book">
+            <Icon name="book" size={34} />
+            <span>+</span>
           </div>
-        ))}
+          <h3>
+            一个新单词，
+            <br />
+            一扇新的窗。
+          </h3>
+          <p>
+            开始阅读后，点击英文单词
+            <br />
+            在这里记下释义、收藏和复习。
+          </p>
+          <div className="panel-steps">
+            <span>
+              <b>1</b>点击单词
+            </span>
+            <span>
+              <b>2</b>记下理解
+            </span>
+            <span>
+              <b>3</b>温故知新
+            </span>
+          </div>
+        </div>
+      ) : null}
       {!collapsed && (
         <footer className="panel-footer">
           <Icon name="lock" size={12} /> 私人学习空间 · 仅本机存储

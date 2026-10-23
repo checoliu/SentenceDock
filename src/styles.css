@@ -1977,3 +1977,164 @@ main {
     transition: none !important;
   }
 }
+
+/* V0.1.1: local dictionary keeps automatic suggestions separate from saved notes. */
+.pronunciation {
+  margin: 10px 0 16px;
+}
+.pronunciation > small {
+  display: block;
+  font-size: 9px;
+  color: #738367;
+  margin-top: 5px;
+}
+.dictionary-result {
+  border: 1px solid #dbe5ca;
+  background: #f8fbf2;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 15px 0;
+}
+.dictionary-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #4c6840;
+}
+.dictionary-heading > span {
+  font:
+    italic 10px Georgia,
+    serif;
+  color: #81946c;
+}
+.dictionary-result > p,
+.dictionary-result > div > p {
+  font-size: 10px;
+  line-height: 1.8;
+  color: #6d7d5d;
+  margin-top: 10px;
+}
+.current-ipa {
+  font-family: Georgia, serif;
+}
+.dictionary-lemmas {
+  overflow-wrap: anywhere;
+}
+.context-note {
+  font-size: 9px !important;
+  color: #8d997f !important;
+}
+.dictionary-entries {
+  max-height: 290px;
+  overflow-y: auto;
+  margin-top: 10px;
+  overscroll-behavior: contain;
+}
+.dictionary-entry {
+  padding: 10px 0;
+  border-top: 1px solid #e2e9d5;
+}
+.dictionary-entry > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.dictionary-entry strong {
+  font:
+    17px Georgia,
+    serif;
+  color: #47643b;
+}
+.dictionary-entry > div > span {
+  font-size: 9px;
+  color: #8a9e72;
+}
+.dictionary-entry > small {
+  font:
+    11px/1.7 Georgia,
+    serif;
+  color: #82946e;
+}
+.dictionary-entry ol {
+  padding-left: 18px;
+  margin: 8px 0 0;
+}
+.dictionary-entry li {
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 6px 0;
+  color: #617651;
+  overflow-wrap: anywhere;
+}
+.dictionary-entry li > .text-button {
+  font-size: 9px;
+  margin-left: 8px;
+  padding: 1px 0;
+}
+.dictionary-entry li > small {
+  font-size: 8px;
+  margin-left: 6px;
+  color: #5d7f39;
+  background: #e3edce;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+.context-preferred {
+  font-weight: 500;
+}
+.dictionary-credit {
+  font-size: 8px !important;
+  color: #91a17b !important;
+  border-top: 1px solid #e1e9d5;
+  padding-top: 9px;
+}
+.dictionary-credit a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.saved-source {
+  background: #fff9ec;
+  border: 1px solid #eee1c5;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 6px;
+  font-size: 10px;
+  color: #9b8965;
+}
+.saved-source blockquote {
+  margin: 8px 0;
+  font:
+    italic 12px/1.6 Georgia,
+    serif;
+}
+.saved-source label {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  line-height: 1.7;
+}
+.saved-source input {
+  width: 13px;
+  height: 13px;
+  margin: 2px 0 0;
+}
+.saved-source > small {
+  display: block;
+  font-size: 8px;
+  line-height: 1.7;
+  margin-top: 6px;
+}
+
+.panel-editor {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.panel-editor > .word-form {
+  width: 100%;
+}
+.panel-editor[hidden] {
+  display: none;
+}

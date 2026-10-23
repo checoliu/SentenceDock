@@ -1,0 +1,402 @@
+import { normalizeWord, tokenize } from "./domain";
+export interface DictionarySense {
+  gloss: string;
+  tags: string[];
+  topics: string[];
+  contextPreferred?: boolean;
+}
+export interface DictionaryEntry {
+  word: string;
+  pos: string;
+  phonetics: string[];
+  senses: DictionarySense[];
+}
+export interface DictionaryResult {
+  query: string;
+  entries: DictionaryEntry[];
+  lemmas: string[];
+  expansions: string[];
+  contextMatched: boolean;
+  contextNote: string;
+}
+type AssetLoader = (name: string) => Promise<unknown>;
+const contractions: Record<string, string[]> = {
+  "don't": ["do not"],
+  "doesn't": ["does not"],
+  "didn't": ["did not"],
+  "can't": ["cannot"],
+  "won't": ["will not"],
+  "shan't": ["shall not"],
+  "isn't": ["is not"],
+  "aren't": ["are not"],
+  "wasn't": ["was not"],
+  "weren't": ["were not"],
+  "haven't": ["have not"],
+  "hasn't": ["has not"],
+  "hadn't": ["had not"],
+  "wouldn't": ["would not"],
+  "shouldn't": ["should not"],
+  "couldn't": ["could not"],
+  "mustn't": ["must not"],
+  "i'm": ["I am"],
+  "you're": ["you are"],
+  "we're": ["we are"],
+  "they're": ["they are"],
+  "i've": ["I have"],
+  "we've": ["we have"],
+  "they've": ["they have"],
+  "you've": ["you have"],
+  "let's": ["let us"],
+};
+const irregularGroups: Record<string, string> = {
+  be: "am is are was were been being",
+  have: "has had",
+  do: "did done does",
+  go: "went gone goes",
+  make: "made",
+  see: "saw seen",
+  run: "ran",
+  write: "wrote written",
+  take: "took taken",
+  get: "got gotten",
+  come: "came",
+  know: "knew known",
+  think: "thought",
+  buy: "bought",
+  bring: "brought",
+  catch: "caught",
+  teach: "taught",
+  tell: "told",
+  give: "gave given",
+  say: "said",
+  find: "found",
+  feel: "felt",
+  leave: "left",
+  keep: "kept",
+  meet: "met",
+  pay: "paid",
+  hold: "held",
+  hear: "heard",
+  win: "won",
+  lose: "lost",
+  eat: "ate eaten",
+  drink: "drank drunk",
+  sleep: "slept",
+  drive: "drove driven",
+  fly: "flew flown",
+  choose: "chose chosen",
+  break: "broke broken",
+  wear: "wore worn",
+  child: "children",
+  man: "men",
+  woman: "women",
+  person: "people",
+  mouse: "mice",
+  foot: "feet",
+  tooth: "teeth",
+  goose: "geese",
+  ox: "oxen",
+};
+const irregular = new Map<string, string[]>();
+for (const [root, forms] of Object.entries(irregularGroups))
+  for (const form of forms.split(" "))
+    irregular.set(form, [...(irregular.get(form) ?? []), root]);
+function expansionsFor(word: string) {
+  if (contractions[word]) return contractions[word];
+  const m = word.match(
+    /^(i|you|he|she|it|we|they|that|there|who|what)(['’](?:s|d|ll))$/,
+  );
+  if (!m) return [];
+  const subject = m[1] === "i" ? "I" : m[1];
+  return m[2] === "'s"
+    ? [subject + " is", subject + " has"]
+    : m[2] === "'d"
+      ? [subject + " had", subject + " would"]
+      : [subject + " will"];
+}
+function entriesFrom(value: unknown, word: string): DictionaryEntry[] {
+  if (!value || typeof value !== "object" || Array.isArray(value))
+    throw new Error("本地词典文件格式不正确。");
+  const rows = Object.hasOwn(value, word)
+    ? (value as Record<string, unknown>)[word]
+    : [];
+  if (!Array.isArray(rows)) throw new Error("本地词条格式不正确。");
+  return rows.map((row) => {
+    if (
+      !row ||
+      typeof row.word !== "string" ||
+      typeof row.pos !== "string" ||
+      !Array.isArray(row.phonetics) ||
+      !row.phonetics.every((p: unknown) => typeof p === "string") ||
+      !Array.isArray(row.senses) ||
+      !row.senses.every(
+        (s: DictionarySense) =>
+          s &&
+          typeof s.gloss === "string" &&
+          Array.isArray(s.tags) &&
+          Array.isArray(s.topics),
+      )
+    )
+      throw new Error("本地词条字段损坏。");
+    return row as DictionaryEntry;
+  });
+}
+const contextDomains = [
+  {
+    words: new Set([
+      "money",
+      "account",
+      "deposit",
+      "loan",
+      "cash",
+      "credit",
+      "funds",
+    ]),
+    meaning: /銀行|银行|金融|貸款|贷款|存款/,
+  },
+  {
+    words: new Set(["river", "stream", "shore", "water", "flood", "lake"]),
+    meaning: /河岸|河畔|堤岸|河堤/,
+  },
+  {
+    words: new Set([
+      "computer",
+      "software",
+      "program",
+      "code",
+      "memory",
+      "data",
+    ]),
+    meaning: /電腦|电脑|計算機|计算机|程式|程序|軟件|软件|記憶體|内存/,
+  },
+];
+function rankContext(
+  entries: DictionaryEntry[],
+  sentence: string,
+): { entries: DictionaryEntry[]; matched: boolean } {
+  const context = new Set(
+    tokenize(sentence)
+      .filter((t) => t.word)
+      .map((t) => normalizeWord(t.text)),
+  );
+  const scored = entries.map((entry) => ({
+    ...entry,
+    senses: entry.senses.map((sense) => {
+      const score = Math.max(
+        0,
+        ...contextDomains.map((domain) =>
+          domain.meaning.test(sense.gloss)
+            ? [...context].filter((w) => domain.words.has(w)).length
+            : 0,
+        ),
+      );
+      return { ...sense, contextPreferred: score >= 2 };
+    }),
+  }));
+  const matched = scored.some((e) => e.senses.some((s) => s.contextPreferred));
+  return {
+    entries: scored
+      .map((e) => ({
+        ...e,
+        senses: [...e.senses].sort(
+          (a, b) => Number(b.contextPreferred) - Number(a.contextPreferred),
+        ),
+      }))
+      .sort(
+        (a, b) =>
+          Number(b.senses.some((s) => s.contextPreferred)) -
+          Number(a.senses.some((s) => s.contextPreferred)),
+      ),
+    matched,
+  };
+}
+export function createDictionary(loadAsset: AssetLoader) {
+  const assets = new Map<string, Promise<unknown>>();
+  function asset(name: string) {
+    let pending = assets.get(name);
+    if (!pending) {
+      pending = loadAsset(name).catch((error) => {
+        assets.delete(name);
+        throw error;
+      });
+      assets.set(name, pending);
+    }
+    return pending;
+  }
+  async function entries(word: string) {
+    const key = normalizeWord(word);
+    const bucket = /^[a-z]/.test(key) ? key[0] : "_";
+    return entriesFrom(await asset(bucket + ".json"), key);
+  }
+  return {
+    async lookup(query: string, sentence = ""): Promise<DictionaryResult> {
+      const word = normalizeWord(query);
+      if (!/^[a-z][a-z.' -]{0,99}$/.test(word))
+        return {
+          query,
+          entries: [],
+          lemmas: [],
+          expansions: [],
+          contextMatched: false,
+          contextNote: "未收录该词。",
+        };
+      const [direct, index] = await Promise.all([
+        entries(word),
+        asset("inflections.json"),
+      ]);
+      if (!index || typeof index !== "object" || Array.isArray(index))
+        throw new Error("本地词形索引损坏。");
+      const formIndex = index as Record<string, string[]>;
+      const roots = new Set<string>(irregular.get(word) ?? []);
+      const visit = async (form: string, depth = 0): Promise<void> => {
+        if (depth > 3) return;
+        // Lexical invariants must not be mistaken for third-person forms from a reverse table.
+        if (
+          new Set([
+            "news", "physics", "mathematics", "economics", "politics", "measles", "diabetes",
+          ]).has(form)
+        ) return;
+        const own = depth === 0 ? direct : await entries(form);
+        if (
+          own.some((e) => e.senses.some((s) => !s.tags.includes("form-of"))) &&
+          !(
+            depth === 0 &&
+            own.some((e) => e.senses.some((s) => s.tags.includes("form-of"))) &&
+            Object.hasOwn(formIndex, form)
+          )
+        )
+          return;
+        const values = Object.hasOwn(formIndex, form) ? formIndex[form] : [];
+        if (
+          !Array.isArray(values) ||
+          !values.every((v) => typeof v === "string")
+        )
+          throw new Error("本地词形索引损坏。");
+        for (const root of values)
+          if (normalizeWord(root) !== word && !roots.has(root)) {
+            roots.add(root);
+            await visit(normalizeWord(root), depth + 1);
+          }
+      };
+      await visit(word);
+      const restored = (
+        await Promise.all(
+          [...roots].map(async (root) => ({ root, rows: await entries(root) })),
+        )
+      ).filter((item) => item.rows.length);
+      const restoredRoots = new Set(restored.map((r) => normalizeWord(r.root)));
+      const terminal = restored.filter(
+        (item) =>
+          item.rows.some((e) =>
+            e.senses.some((s) => !s.tags.includes("form-of")),
+          ) ||
+          !(formIndex[normalizeWord(item.root)] ?? []).some((next) =>
+            restoredRoots.has(normalizeWord(next)),
+          ),
+      );
+      const expansions = expansionsFor(word);
+      const expandedWords = [
+        ...new Set(
+          expansions.flatMap((phrase) =>
+            phrase.split(" ").flatMap((part) => part === "cannot" ? ["can", "not"] : part),
+          ),
+        ),
+      ];
+      const expandedEntries = (
+        await Promise.all(
+          expandedWords.map(async (part) => {
+            const rows = await entries(part);
+            if (rows.length) return rows;
+            return (
+              await Promise.all(
+                (irregular.get(normalizeWord(part)) ?? []).map((root) =>
+                  entries(root),
+                ),
+              )
+            ).flat();
+          }),
+        )
+      ).flat();
+      const combined = [
+        ...direct,
+        ...terminal.flatMap((r) => r.rows),
+        ...expandedEntries,
+      ].filter(
+        (row, i, all) =>
+          all.findIndex(
+            (r) =>
+              r.word === row.word &&
+              r.pos === row.pos &&
+              JSON.stringify(r.senses) === JSON.stringify(row.senses),
+          ) === i,
+      );
+      // Respect spelling where a capitalization distinction exists (US vs us), while allowing sentence-initial capitals.
+      const exact = combined.filter((e) => e.word === query);
+      const filtered = exact.length
+        ? combined.filter(
+            (e) => normalizeWord(e.word) !== word || e.word === query,
+          )
+        : combined;
+      const ranked = rankContext(filtered, sentence);
+      return {
+        query,
+        entries: ranked.entries,
+        lemmas: [
+          ...new Set([
+            ...(terminal.length &&
+            direct.some((e) =>
+              e.senses.some((s) => !s.tags.includes("form-of")),
+            )
+              ? [query]
+              : []),
+            ...terminal.map((r) => r.root),
+          ]),
+        ],
+        expansions,
+        contextMatched: ranked.matched,
+        contextNote: ranked.matched
+          ? "依据原句中的领域词将相关义项靠前，仅供参考；其他义项仍保留。"
+          : "上下文不足以可靠区分具体词义，以下列出词典候选，请结合原句核对。",
+      };
+    },
+  };
+}
+const localDictionary = createDictionary(async (name) => {
+  const response = await fetch("/dictionary/" + name, {
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+  });
+  if (!response.ok)
+    throw new Error("本地词典资源无法读取，请确认本地服务器仍在运行。");
+  return response.json() as Promise<unknown>;
+});
+export const lookupWord = (word: string, sentence = "") =>
+  localDictionary.lookup(word, sentence);
+export const POS_LABELS: Record<string, string> = {
+  noun: "名词",
+  verb: "动词",
+  adj: "形容词",
+  adv: "副词",
+  pron: "代词",
+  prep: "介词",
+  conj: "连词",
+  det: "限定词",
+  intj: "感叹词",
+  abbrev: "缩写",
+  contraction: "缩约形式",
+  name: "专有名词",
+  num: "数词",
+  article: "冠词",
+  phrase: "短语",
+  unknown: "词性未标注",
+};
+export function dictionaryMeaning(result: DictionaryResult): string {
+  const lines: string[] = [];
+  for (const entry of result.entries)
+    for (const sense of entry.senses) {
+      const line = `${POS_LABELS[entry.pos] ?? entry.pos}：${sense.gloss}`;
+      if (!lines.includes(line) && [...lines, line].join("\n").length <= 2000)
+        lines.push(line);
+    }
+  return lines.join("\n");
+}

@@ -112,7 +112,7 @@ describe("real learning interactions", () => {
     fireEvent.click(screen.getByRole("button", { name: /我的词库/ }));
     fireEvent.click(screen.getByRole("button", { name: "删除 Curiosity" }));
     fireEvent.click(screen.getByRole("button", { name: "确认删除" }));
-    await screen.findByText("你的词库，从好奇开始。");
+    await screen.findByRole("heading", { name: "词库为空" });
     expect(await learningStore.getWords()).toHaveLength(0);
     app.unmount();
   });

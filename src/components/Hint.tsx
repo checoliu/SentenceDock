@@ -31,7 +31,8 @@ export function Hint({
     tip = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const touch = useRef(false);
-  const [open, setOpen] = useState(false);
+  const [phase, setPhase] = useState<"idle" | "pending" | "open">("idle");
+  const open = phase === "open";
   const [position, setPosition] = useState({ left: 12, top: 12 });
   function clear() {
     if (timer.current !== null) clearTimeout(timer.current);
@@ -39,22 +40,24 @@ export function Hint({
   }
   function close() {
     clear();
-    setOpen(false);
+    setPhase("idle");
   }
   function schedule() {
     clear();
-    if (enabled && !touch.current)
+    if (enabled && !touch.current) {
+      setPhase("pending");
       timer.current = setTimeout(() => {
         timer.current = null;
-        setOpen(true);
+        setPhase("open");
       }, 700);
+    }
   }
   useEffect(() => () => clear(), []);
   useEffect(() => {
     if (!enabled) close();
   }, [enabled]);
   useEffect(() => {
-    if (!open) return;
+    if (phase === "idle") return;
     const outside = (event: PointerEvent) => {
       if (!anchor.current?.contains(event.target as Node)) close();
     };
@@ -67,7 +70,7 @@ export function Hint({
       window.removeEventListener("scroll", dismiss, true);
       window.removeEventListener("resize", dismiss);
     };
-  }, [open]);
+  }, [phase]);
   useLayoutEffect(() => {
     if (!open) return;
     const place = () => {
@@ -126,8 +129,9 @@ export function Hint({
       }}
       onClick={() => {
         clear();
-        if (clickToToggle && enabled) setOpen((value) => !value);
-        else setOpen(false);
+        if (clickToToggle && enabled)
+          setPhase((value) => (value === "open" ? "idle" : "open"));
+        else setPhase("idle");
       }}
     >
       {cloneElement(children, {

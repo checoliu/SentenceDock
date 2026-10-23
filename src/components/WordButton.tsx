@@ -7,6 +7,10 @@ interface PreviewProps {
   saved?: { meaning: string; lemma: string };
   lookup?: typeof lookupWord;
 }
+function brief(text: string) {
+  const compact = text.replace(/\s+/g, " ").trim();
+  return compact.length > 80 ? compact.slice(0, 79) + "…" : compact;
+}
 function WordPreview({
   word,
   sentence,
@@ -43,24 +47,22 @@ function WordPreview({
     <div className="word-preview">
       <strong>{word}</strong>
       {saved ? (
-        <p>{saved.meaning || "未填写释义"}</p>
+        <p>{brief(saved.meaning) || "未填写释义"}</p>
       ) : result ? (
         <p>
-          {definitions.length
-            ? [...new Set(definitions)].slice(0, 2).join("；").slice(0, 160)
-            : "未收录可靠中文释义"}
+          {definitions.length ? brief(definitions[0]) : "未收录可靠中文释义"}
         </p>
       ) : (
         <p>{error ? "本地词典暂不可用" : "正在查词…"}</p>
       )}
       {saved && result?.entries.length ? (
         <small>
-          {[
-            ...new Set(result.entries.map((e) => POS_LABELS[e.pos] ?? e.pos)),
-          ].join(" / ")}
+          {[...new Set(result.entries.map((e) => POS_LABELS[e.pos] ?? e.pos))]
+            .slice(0, 2)
+            .join(" / ")}
         </small>
       ) : null}
-      {lemma && <small>原形：{lemma.slice(0, 120)}</small>}
+      {lemma && <small>原形：{brief(lemma)}</small>}
     </div>
   );
 }

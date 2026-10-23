@@ -176,3 +176,163 @@ it("starts an empty desktop panel collapsed, opens a selected card and collapses
   app.rerender(<WordPanel {...props} selection={null} />);
   expect(screen.getByRole("button", { name: "展开学习面板" })).toBeTruthy();
 });
+it("cancels a pending hint when scrolling before the delay expires", async () => {
+  vi.useFakeTimers();
+  render(
+    <Hint content="说明">
+      <button>操作</button>
+    </Hint>,
+  );
+  fireEvent.pointerEnter(screen.getByRole("button"));
+  fireEvent.scroll(window);
+  await act(() => vi.advanceTimersByTimeAsync(700));
+  expect(screen.queryByRole("tooltip")).toBeNull();
+});
+it("keeps one short dictionary definition and also caps long manual notes", async () => {
+  vi.useFakeTimers();
+  const long = "很长的中文释义".repeat(30);
+  const data = {
+    ...dictionary,
+    entries: [
+      {
+        ...dictionary.entries[0],
+        senses: [
+          { gloss: long, tags: [], topics: [] },
+          { gloss: "不应出现在简略预览", tags: [], topics: [] },
+        ],
+      },
+    ],
+  };
+  const app = render(
+    <WordButton word="went" sentence="She went home." lookup={async () => data}>
+      went
+    </WordButton>,
+  );
+  fireEvent.focus(screen.getByRole("button"));
+  await act(() => vi.advanceTimersByTimeAsync(700));
+  expect(
+    screen.getByRole("tooltip").querySelector("p")!.textContent!.length,
+  ).toBeLessThanOrEqual(80);
+  expect(screen.getByRole("tooltip").textContent).not.toContain(
+    "不应出现在简略预览",
+  );
+  app.unmount();
+  render(
+    <WordButton
+      word="went"
+      sentence="She went home."
+      saved={{ meaning: long, lemma: "go" }}
+      lookup={async () => dictionary}
+    >
+      went
+    </WordButton>,
+  );
+  fireEvent.focus(screen.getByRole("button"));
+  await act(() => vi.advanceTimersByTimeAsync(700));
+  expect(
+    screen.getByRole("tooltip").querySelector("p")!.textContent!.length,
+  ).toBeLessThanOrEqual(80);
+});
+it("keeps the hint inside a narrow viewport and flips below a top-edge trigger", async () => {
+  vi.useFakeTimers();
+  const width = window.innerWidth,
+    height = window.innerHeight;
+  Object.defineProperty(window, "innerWidth", {
+    value: 390,
+    configurable: true,
+  });
+  Object.defineProperty(window, "innerHeight", {
+    value: 844,
+    configurable: true,
+  });
+  const geometry = vi
+    .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+    .mockImplementation(function (this: HTMLElement) {
+      return this.classList.contains("hint-bubble")
+        ? {
+            left: 0,
+            top: 0,
+            width: 280,
+            height: 100,
+            right: 280,
+            bottom: 100,
+            x: 0,
+            y: 0,
+            toJSON: () => ({}),
+          }
+        : {
+            left: 350,
+            top: 5,
+            width: 30,
+            height: 20,
+            right: 380,
+            bottom: 25,
+            x: 350,
+            y: 5,
+            toJSON: () => ({}),
+          };
+    });
+  try {
+    render(
+      <Hint content="边缘说明">
+        <button>操作</button>
+      </Hint>,
+    );
+    fireEvent.focus(screen.getByRole("button"));
+    await act(() => vi.advanceTimersByTimeAsync(700));
+    const bubble = screen.getByRole("tooltip");
+    expect(bubble.style.left).toBe("98px");
+    expect(bubble.style.top).toBe("35px");
+  } finally {
+    geometry.mockRestore();
+    Object.defineProperty(window, "innerWidth", {
+      value: width,
+      configurable: true,
+    });
+    Object.defineProperty(window, "innerHeight", {
+      value: height,
+      configurable: true,
+    });
+  }
+});
+it("does not open a hover preview on touch but keeps the direct full-card action", async () => {
+  vi.useFakeTimers();
+  const lookup = vi.fn(async () => dictionary),
+    onClick = vi.fn();
+  render(
+    <WordButton
+      word="went"
+      sentence="She went home."
+      lookup={lookup}
+      onClick={onClick}
+    >
+      went
+    </WordButton>,
+  );
+  const button = screen.getByRole("button");
+  for (const type of ["pointerover", "pointerdown"]) {
+    const event = new Event(type, { bubbles: true });
+    Object.defineProperty(event, "pointerType", { value: "touch" });
+    fireEvent(button, event);
+  }
+  fireEvent.focus(button);
+  await act(() => vi.advanceTimersByTimeAsync(1000));
+  expect(screen.queryByRole("tooltip")).toBeNull();
+  expect(lookup).not.toHaveBeenCalled();
+  fireEvent.click(button);
+  expect(onClick).toHaveBeenCalledTimes(1);
+});
+it("keeps touch help visible until another tap and does not require hover", () => {
+  render(<HelpTip label="触屏说明">操作说明</HelpTip>);
+  const button = screen.getByRole("button");
+  const event = new Event("pointerdown", { bubbles: true });
+  Object.defineProperty(event, "pointerType", { value: "touch" });
+  fireEvent(button, event);
+  fireEvent.click(button);
+  const leave = new Event("pointerout", { bubbles: true });
+  Object.defineProperty(leave, "pointerType", { value: "touch" });
+  fireEvent(button, leave);
+  expect(screen.getByRole("tooltip").textContent).toBe("操作说明");
+  fireEvent.click(button);
+  expect(screen.queryByRole("tooltip")).toBeNull();
+});

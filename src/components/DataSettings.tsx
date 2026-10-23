@@ -80,7 +80,7 @@ export function DataSettings({
           <div className="data-icon">
             <Icon name="upload" size={25} />
           </div>
-          <h2>让学习接着发生</h2>
+          <h2>导入备份</h2>
           <p>
             选择 SentenceDock 备份，检查后合并到本机。已有记录保留；相同 ID
             保留更新时间较新的记录。

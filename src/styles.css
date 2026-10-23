@@ -2641,3 +2641,58 @@ textarea::placeholder {
     padding: 24px 18px;
   }
 }
+
+/* Finish the resumed UI pass: keep necessary notes readable. */
+.panel-header > .hint-anchor {
+  margin-right: 0;
+  flex: 0 0 auto;
+}
+.context-note {
+  font-size: 12px !important;
+  color: #536849 !important;
+}
+.dictionary-result > p,
+.dictionary-result > div > p,
+.dictionary-entry > div > span,
+.dictionary-entry li,
+.pronunciation > small,
+.data-card p,
+.permissions-card ul,
+.import-preview p,
+.import-preview small {
+  font-size: 12px;
+  color: #536849;
+}
+.permissions-card h2 {
+  color: #3f5938;
+}
+.dictionary-entry li > .text-button {
+  font-size: 11px;
+}
+.current-ipa,
+.dictionary-entry > small {
+  font-family: Arial, "Segoe UI", sans-serif;
+  font-size: 12px;
+}
+.status-pill {
+  font-size: 11px;
+}
+.status-pill.new,
+.status-pill.learning {
+  color: #4b623f;
+}
+.word-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+.collection-card .meaning {
+  min-height: 0;
+  margin-top: 12px;
+  color: #536849;
+}
+.collection-card blockquote {
+  min-height: 0;
+  color: #536849;
+}
+.inline-error {
+  color: #8a442d;
+}

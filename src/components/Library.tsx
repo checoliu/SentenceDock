@@ -6,6 +6,7 @@ import {
   type WordCard,
 } from "../domain";
 import { Icon } from "./Icon";
+import { WordButton } from "./WordButton";
 export function Library({
   words,
   busy,
@@ -27,13 +28,9 @@ export function Library({
     .sort((a, b) => b.createdAt - a.createdAt);
   return (
     <section className="wide-view">
-      <div className="section-eyebrow">YOUR WORD COLLECTION</div>
       <div className="view-title">
         <div>
-          <h1>
-            我的词库<span className="title-dot">.</span>
-          </h1>
-          <p>在真实的句子里，积攒自己的语言。</p>
+          <h1>我的词库</h1>
         </div>
         <span className="count-label">{words.length} 个收藏</span>
       </div>
@@ -63,13 +60,11 @@ export function Library({
       {results.length === 0 ? (
         <div className="large-empty">
           <Icon name={words.length ? "search" : "layers"} size={40} />
-          <h2>
-            {words.length ? "没有找到匹配的单词" : "你的词库，从好奇开始。"}
-          </h2>
+          <h2>{words.length ? "没有找到匹配的单词" : "词库为空"}</h2>
           <p>
             {words.length
               ? "试试其他关键词或切换筛选条件。"
-              : "去读一段英语，点击想记住的单词，把第一次收藏留在这里。"}
+              : "阅读时点击单词即可收藏。"}
           </p>
           {!words.length && (
             <button className="button primary" onClick={onRead}>
@@ -93,9 +88,15 @@ export function Library({
                   <Icon name="trash" size={17} />
                 </button>
               </div>
-              <button className="collection-word" onClick={() => onOpen(w)}>
+              <WordButton
+                word={w.original}
+                sentence={w.sentence}
+                saved={w}
+                className="collection-word"
+                onClick={() => onOpen(w)}
+              >
                 {w.original}
-              </button>
+              </WordButton>
               <p className="lemma">{w.lemma}</p>
               <p className={"meaning " + (!w.meaning ? "muted" : "")}>
                 {w.meaning || "还没有释义，点击单词补充"}

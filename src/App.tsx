@@ -150,7 +150,6 @@ export default function App() {
             <small>SentenceDock</small>
           </span>
         </a>
-        <div className="nav-label">LEARNING WORKSPACE</div>
         <nav aria-label="主导航">
           {nav.map((n) => (
             <button
@@ -167,14 +166,6 @@ export default function App() {
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <div className="sidebar-quote">
-            <Icon name="leaf" size={24} />
-            <p>
-              A sentence a day.
-              <br />A world of possibilities.
-            </p>
-            <small>日拾一句，自有回响。</small>
-          </div>
           <button
             aria-label="数据与设置"
             className={"nav-item " + (view === "settings" ? "active" : "")}
@@ -190,26 +181,8 @@ export default function App() {
         </div>
       </aside>
       <div className="workspace">
-        <header className="topbar">
-          <div className="breadcrumb">
-            我的学习空间 <span>/</span>
-            <strong>
-              {view === "settings"
-                ? "数据与设置"
-                : nav.find((n) => n.id === view)?.name}
-            </strong>
-          </div>
-          <span className="local-indicator">
-            <Icon name="lock" size={13} />
-            <span>学习数据仅存本机</span>
-            <i className="green-dot" />
-          </span>
-        </header>
         <main>
           <div className="dashboard-stats">
-            <span className="today-label">
-              <span className="sun-symbol">☼</span> 慢慢学，每天进步一点
-            </span>
             <div className="stat">
               <Icon name="layers" size={17} />
               <strong>{words.length}</strong>
@@ -316,10 +289,6 @@ export default function App() {
             </>
           )}
         </main>
-        <footer className="app-footer">
-          <span>SentenceDock · 拾起句子，停靠记忆。</span>
-          <span>MADE FOR YOUR OWN PACE</span>
-        </footer>
       </div>
       {!loading && (view === "reader" || view === "capture" || selection) && (
         <WordPanel

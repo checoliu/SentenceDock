@@ -14,6 +14,7 @@ import {
 import type { Selection } from "./Reader";
 import { PronounceButton } from "./PronounceButton";
 import { Icon } from "./Icon";
+import { HelpTip } from "./Hint";
 interface Props {
   selection: Selection;
   existing?: WordCard;
@@ -137,11 +138,9 @@ export function WordEditor({
       }}
     >
       <div className="word-topline">
-        <span>WORD DISCOVERY</span>
         <span className={"status-pill " + status}>{STATUS_LABELS[status]}</span>
       </div>
       <h2>{selection.word}</h2>
-      <p className="word-subtitle">留住这个词，也留住它的语境。</p>
       <PronounceButton word={selection.word} />
       <section className="dictionary-result" aria-label="离线词典结果">
         <div className="dictionary-heading">
@@ -273,10 +272,11 @@ export function WordEditor({
         }}
         placeholder="写下你理解的词义…"
       />
-      <p className="dictionary-note">
-        <Icon name="info" size={13} />
-        已有笔记和你的手动修改不会被自动查词覆盖。
-      </p>
+      <div className="field-help">
+        <HelpTip label="手动释义说明">
+          已有笔记和手动修改优先，自动查词不会覆盖。
+        </HelpTip>
+      </div>
       <div className="source-quote">
         <span>当前点击的来源句子</span>
         <blockquote>{selection.sentence}</blockquote>

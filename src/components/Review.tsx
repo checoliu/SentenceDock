@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Mastery, WordCard } from "../domain";
 import { Icon } from "./Icon";
+import { HelpTip } from "./Hint";
 export function Review({
   queue,
   words,
@@ -21,24 +22,20 @@ export function Review({
     .sort((a, b) => a.dueAt! - b.dueAt!)[0];
   return (
     <section className="wide-view review-view">
-      <div className="section-eyebrow">A LITTLE PRACTICE, EVERY DAY</div>
       <div className="view-title">
         <div>
           <h1>
-            温故，知新<span className="title-dot">.</span>
+            每日复习{" "}
+            <HelpTip label="复习安排说明">
+              按你的选择安排下一次复习；已掌握的词可在词库中重新设为待学习。
+            </HelpTip>
           </h1>
-          <p>给记忆一点时间，也给自己一点耐心。</p>
         </div>
         <span className="count-label">{queue.length} 个待复习</span>
       </div>
       {current ? (
         <>
-          <div className="review-progress">
-            <span>本轮待复习</span>
-            <span>{queue.length} 个</span>
-          </div>
           <article className="review-card">
-            <span className="review-eyebrow">你还记得这个词吗？</span>
             <h2>{current.original}</h2>
             <p className="lemma">词形 · {current.lemma}</p>
             <blockquote>{current.sentence}</blockquote>
@@ -94,27 +91,19 @@ export function Review({
           <div className="success-orbit">
             <Icon name={words.length ? "check" : "leaf"} size={36} />
           </div>
-          <h2>
-            {words.length ? "此刻的复习，已完成。" : "还没有待复习的单词。"}
-          </h2>
+          <h2>{words.length ? "暂无到期复习" : "还没有待复习的单词。"}</h2>
           <p>
             {upcoming
               ? `下次复习：${new Date(upcoming.dueAt!).toLocaleString("zh-CN")}`
               : words.length
-                ? "所有词卡都已掌握。继续阅读，遇见下一句。"
-                : "收藏的生词会自动加入复习队列。从一句英语开始吧。"}
+                ? "所有词卡均已掌握。"
+                : "收藏单词后会加入复习队列。"}
           </p>
           <button className="button primary" onClick={onRead}>
             继续阅读 <Icon name="arrow" size={16} />
           </button>
         </div>
       )}
-      <div className="review-note">
-        <Icon name="info" size={17} />
-        <p>
-          这是基础复习队列，按你的选择安排下一次时间。已掌握的词可在词库中重新设为待学习。
-        </p>
-      </div>
     </section>
   );
 }

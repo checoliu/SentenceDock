@@ -107,7 +107,7 @@ describe("real learning interactions", () => {
     fireEvent.click(
       screen.getByRole("button", { name: /已掌握.*移出复习队列/ }),
     );
-    await screen.findByText("此刻的复习，已完成。");
+    await screen.findByText("暂无到期复习");
     expect((await learningStore.getWords())[0].status).toBe("mastered");
     fireEvent.click(screen.getByRole("button", { name: /我的词库/ }));
     fireEvent.click(screen.getByRole("button", { name: "删除 Curiosity" }));

@@ -8,6 +8,8 @@ import {
   type WordCard,
 } from "../domain";
 import { Icon } from "./Icon";
+import { WordButton } from "./WordButton";
+import { HelpTip } from "./Hint";
 export interface Selection {
   word: string;
   sentence: string;
@@ -60,27 +62,13 @@ export function Reader({
   return (
     <div className="reader-layout">
       <section className="reader-main">
-        <div className="section-eyebrow">
-          <span className="tiny-line" /> YOUR DAILY DISCOVERY
-        </div>
-        <div className="page-heading">
-          <div>
-            <h1>
-              把遇见的英语，
-              <br />
-              <em>变成自己的。</em>
-            </h1>
-            <p>从一句开始，让每次阅读都有收获。</p>
-          </div>
-          <span className="heading-mark" aria-hidden="true">
-            Aa<span>✳</span>
-          </span>
-        </div>
-        <div className="reading-toolbar">
-          <div className="tab-active">
-            <Icon name="book" size={17} /> 文本阅读
-          </div>
-          <span className="subtle">TEXT STUDIO</span>
+        <div className="view-title">
+          <h1>
+            阅读空间{" "}
+            <HelpTip label="点词学习说明">
+              悬浮或聚焦单词查看简要释义；点击打开完整词卡。
+            </HelpTip>
+          </h1>
           <button className="text-button" onClick={() => edit(true)}>
             <Icon name="plus" size={16} />
             新建材料
@@ -89,11 +77,7 @@ export function Reader({
         {editing ? (
           <div className="editor-card">
             <div className="card-title">
-              <span className="step">01</span>
-              <div>
-                <h2>今天，想读点什么？</h2>
-                <p>粘贴你有权使用的英语内容，把它变成学习材料。</p>
-              </div>
+              <h2>输入英语文本</h2>
             </div>
             <label className="field-label" htmlFor="source-title">
               材料标题 <span>选填</span>
@@ -117,14 +101,9 @@ export function Reader({
                 setError("");
               }}
               maxLength={MAX_TEXT}
-              placeholder={
-                "Paste your English text here…\n\n一段文章、几句笔记，或你喜欢的一句话。"
-              }
+              placeholder={"粘贴你有权使用的英语文本…"}
             />
             <div className="input-meta">
-              <span>
-                <Icon name="lock" size={13} /> 内容仅保存在当前浏览器
-              </span>
               <span>{text.length.toLocaleString()} / 100,000</span>
             </div>
             {error && (
@@ -175,9 +154,6 @@ export function Reader({
                 </button>
               </div>
               <h2>{current.title}</h2>
-              <p className="reading-hint">
-                点击任意英文单词，收进你的学习词库。
-              </p>
               <div className="sentences">
                 {sentences.map((sentence, index) => (
                   <div className="sentence-row" key={index}>
@@ -187,7 +163,12 @@ export function Reader({
                     <p>
                       {tokenize(sentence).map((token, i) =>
                         token.word ? (
-                          <button
+                          <WordButton
+                            word={token.text}
+                            sentence={sentence}
+                            saved={words.find(
+                              (w) => w.id === normalizeWord(token.text),
+                            )}
                             className={[
                               "word-token",
                               saved.has(normalizeWord(token.text))
@@ -208,7 +189,7 @@ export function Reader({
                             aria-label={"学习单词 " + token.text}
                           >
                             {token.text}
-                          </button>
+                          </WordButton>
                         ) : (
                           <span key={i}>{token.text}</span>
                         ),
@@ -216,9 +197,6 @@ export function Reader({
                     </p>
                   </div>
                 ))}
-              </div>
-              <div className="article-end">
-                <span /> ONE SENTENCE AT A TIME <span />
               </div>
             </article>
           )
@@ -244,35 +222,10 @@ export function Reader({
                 </option>
               ))}
             </select>
-            <span>{documents.length} 篇 · 本地保存</span>
+            <span>{documents.length} 篇</span>
           </div>
         )}
-        <div className="reading-footer">
-          <span className="footer-symbol">“</span>
-          <p>
-            不必一次记住所有。
-            <br />
-            <strong>每拾起一句，世界就清晰一点。</strong>
-          </p>
-          <span className="footer-leaf">
-            <Icon name="leaf" size={36} />
-          </span>
-        </div>
       </section>
-      <aside className="reader-note">
-        <div className="note-caption">你的随身学习角</div>
-        <p>
-          让好奇心，
-          <br />
-          多停留一会儿。
-        </p>
-        <div className="note-line" />
-        <small>
-          读到陌生的单词？
-          <br />
-          点一下，就从这里开始。
-        </small>
-      </aside>
     </div>
   );
 }

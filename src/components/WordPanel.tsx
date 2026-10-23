@@ -9,6 +9,7 @@ import { normalizeWord, type WordCard } from "../domain";
 import type { Selection } from "./Reader";
 import { Icon } from "./Icon";
 import { WordEditor } from "./WordEditor";
+import { Hint } from "./Hint";
 import { SubtitleSentence, type SubtitleSnapshot } from "./SubtitleSentence";
 interface Props {
   selection: Selection | null;
@@ -28,9 +29,7 @@ export function WordPanel({
   subtitle,
   onSubtitleSelect,
 }: Props) {
-  const [collapsed, setCollapsed] = useState(
-    () => !subtitle && window.innerWidth <= 1050,
-  );
+  const [collapsed, setCollapsed] = useState(!selection);
   const [position, setPosition] = useState<{ x: number; y: number } | null>(
     null,
   );
@@ -42,8 +41,8 @@ export function WordPanel({
     top: number;
   } | null>(null);
   useEffect(() => {
-    if (selection) setCollapsed(false);
-  }, [selection, existing]);
+    setCollapsed(!selection);
+  }, [selection]);
   function clamp(x: number, y: number) {
     const rect = panel.current?.getBoundingClientRect();
     return {
@@ -119,22 +118,23 @@ export function WordPanel({
       aria-label="单词学习面板"
     >
       <header className="panel-header">
-        <button
-          className="icon-button drag-handle"
-          aria-label="拖动学习面板，方向键移动，Home 复位"
-          title="拖动或用方向键移动"
-          onPointerDown={begin}
-          onPointerMove={move}
-          onPointerUp={() => {
-            drag.current = null;
-          }}
-          onPointerCancel={() => {
-            drag.current = null;
-          }}
-          onKeyDown={keyboard}
-        >
-          <Icon name="grip" size={16} />
-        </button>
+        <Hint content="拖动移动面板；方向键微调，Home 复位。">
+          <button
+            className="icon-button drag-handle"
+            aria-label="拖动学习面板，方向键移动，Home 复位"
+            onPointerDown={begin}
+            onPointerMove={move}
+            onPointerUp={() => {
+              drag.current = null;
+            }}
+            onPointerCancel={() => {
+              drag.current = null;
+            }}
+            onKeyDown={keyboard}
+          >
+            <Icon name="grip" size={16} />
+          </button>
+        </Hint>
         <span>
           <i className="green-dot" /> 学习面板
         </span>
@@ -180,38 +180,9 @@ export function WordPanel({
         </div>
       ) : !collapsed && !subtitle ? (
         <div className="panel-empty">
-          <div className="empty-book">
-            <Icon name="book" size={34} />
-            <span>+</span>
-          </div>
-          <h3>
-            一个新单词，
-            <br />
-            一扇新的窗。
-          </h3>
-          <p>
-            开始阅读后，点击英文单词
-            <br />
-            在这里记下释义、收藏和复习。
-          </p>
-          <div className="panel-steps">
-            <span>
-              <b>1</b>点击单词
-            </span>
-            <span>
-              <b>2</b>记下理解
-            </span>
-            <span>
-              <b>3</b>温故知新
-            </span>
-          </div>
+          <p>点击单词打开词卡。</p>
         </div>
       ) : null}
-      {!collapsed && (
-        <footer className="panel-footer">
-          <Icon name="lock" size={12} /> 私人学习空间 · 仅本机存储
-        </footer>
-      )}
     </aside>
   );
 }

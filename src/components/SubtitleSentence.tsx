@@ -1,4 +1,5 @@
 import { splitSentences, tokenize } from "../domain";
+import { WordButton } from "./WordButton";
 import type { Selection } from "./Reader";
 export interface SubtitleSnapshot {
   text: string;
@@ -24,7 +25,9 @@ export function SubtitleSentence({
           <p key={i}>
             {tokenize(sentence).map((token, j) =>
               token.word ? (
-                <button
+                <WordButton
+                  word={token.text}
+                  sentence={sentence}
                   className="word-token"
                   type="button"
                   key={j}
@@ -39,7 +42,7 @@ export function SubtitleSentence({
                   }
                 >
                   {token.text}
-                </button>
+                </WordButton>
               ) : (
                 <span key={j}>{token.text}</span>
               ),

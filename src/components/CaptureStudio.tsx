@@ -7,6 +7,7 @@ import {
   type CropRegion,
 } from "../capture";
 import { browserCapture, configureCaptureIdentity } from "../capture-browser";
+import { HelpTip } from "./Hint";
 import type { SubtitleSnapshot } from "./SubtitleSentence";
 interface Props {
   onSubtitle: (snapshot: SubtitleSnapshot) => void;
@@ -76,16 +77,13 @@ export function CaptureStudio({
   const active = state.phase !== "idle";
   return (
     <div className="capture-layout">
-      <div className="section-eyebrow">
-        <span className="tiny-line" /> SUBTITLE STUDIO · LOCAL OCR
-      </div>
-      <div className="page-heading">
-        <div>
-          <h1>
-            让字幕，<em>停靠成一句。</em>
-          </h1>
-          <p>主动共享 · 本机识别 · 冻结后学词</p>
-        </div>
+      <div className="view-title">
+        <h1>
+          字幕学习{" "}
+          <HelpTip label="字幕学习说明">
+            共享有权使用的画面，调整字幕区，冻结后修正并在学习面板点词。
+          </HelpTip>
+        </h1>
       </div>
       <section className="capture-card">
         <div className="capture-title">
@@ -101,7 +99,7 @@ export function CaptureStudio({
           </span>
         </div>
         <p className="capture-help">
-          请选择你有权使用的视频标签页、窗口或屏幕。只读取画面，不请求音频，不保存截图或视频，不上传画面。冻结仅暂停识别，不会暂停源视频或停止共享。
+          仅共享有权使用的画面。本机识别，不保存或上传画面。
         </p>
         <div className="capture-actions">
           {!active ? (
@@ -140,6 +138,9 @@ export function CaptureStudio({
               </button>
             </>
           )}
+          <HelpTip label="冻结与共享说明">
+            冻结只暂停识别，不暂停源视频或停止共享。请使用停止共享结束捕获。
+          </HelpTip>
           <a
             className="text-button"
             href="/ocr-test.html"
@@ -154,14 +155,16 @@ export function CaptureStudio({
             {state.error}
           </p>
         )}
-        <p className="capture-status" role="status">
-          {state.notice ||
-            "点击开始后，由 Chrome 显示共享选择器；每次都需要你授权。"}
-        </p>
+        {state.notice && (
+          <p className="capture-status" role="status">
+            {state.notice}
+          </p>
+        )}
         <div
           className={
             "capture-preview " +
-            (preview && active ? "show-preview" : "hide-preview")
+            (preview && active ? "show-preview" : "hide-preview") +
+            (!active ? " inactive" : "")
           }
         >
           <video ref={video} muted playsInline aria-label="共享画面预览" />
@@ -177,14 +180,14 @@ export function CaptureStudio({
             >
               <span>字幕识别区域</span>
             </div>
-          ) : (
+          ) : active ? (
             <div className="preview-placeholder">
               <strong>画面预览已隐藏</strong>
               <p>
                 窗口或屏幕共享请将 SentenceDock 移出识别区域，防止自身画面干扰。
               </p>
             </div>
-          )}
+          ) : null}
         </div>
         {surface === "browser" && active && (
           <button className="text-button" onClick={() => setPreview(!preview)}>
@@ -225,7 +228,7 @@ export function CaptureStudio({
           </button>
         </fieldset>
         <label className="field-label" htmlFor="capture-title">
-          本次来源名称 <span>只在收藏词卡时保存</span>
+          本次来源名称
         </label>
         <input
           id="capture-title"
@@ -245,9 +248,6 @@ export function CaptureStudio({
               value={state.text}
               onChange={(e) => session.current?.correct(e.target.value)}
             />
-            <p className="capture-help">
-              修正内容立即同步到学习面板；点击单词时使用修正后的完整来源句。
-            </p>
           </>
         ) : (
           <p className="capture-caption">
@@ -255,9 +255,10 @@ export function CaptureStudio({
           </p>
         )}
         <p className="capture-help">
-          已接收 {state.accepted}{" "}
-          条不同字幕。只保留当前句，不自动保存识别历史。空白、低置信度与明显噪声会忽略；请核对
-          OCR 结果。
+          已接收 {state.accepted} 条字幕 · 请核对识别结果
+          <HelpTip label="字幕识别说明">
+            只保留当前句；重复、空白与低置信度结果会忽略，不保存识别历史。
+          </HelpTip>
         </p>
         <details>
           <summary>黑屏、权限和自身画面说明</summary>

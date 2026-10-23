@@ -56,35 +56,17 @@ export function DataSettings({
   }
   return (
     <section className="wide-view settings-view">
-      <div className="section-eyebrow">LOCAL BY DESIGN</div>
       <div className="view-title">
         <div>
-          <h1>
-            你的数据，你做主<span className="title-dot">.</span>
-          </h1>
-          <p>好好收藏，也安心保管。</p>
+          <h1>数据与设置</h1>
         </div>
-        <div className="privacy-seal">
-          <Icon name="lock" size={25} />
-        </div>
-      </div>
-      <div className="privacy-banner">
-        <Icon name="lock" size={24} />
-        <div>
-          <h2>只属于你的本地学习空间</h2>
-          <p>
-            材料、词卡和复习记录保存在当前浏览器的 IndexedDB
-            中。无账号、无上传、无追踪。
-          </p>
-        </div>
-        <span className="local-label">100% LOCAL</span>
       </div>
       <div className="data-grid">
         <article className="data-card">
           <div className="data-icon">
             <Icon name="download" size={25} />
           </div>
-          <h2>带走你的学习积累</h2>
+          <h2>导出备份</h2>
           <p>
             将 {words.length} 张词卡和 {documents.length} 篇材料导出为 JSON
             文件，保存在你选择的位置。

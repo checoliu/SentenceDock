@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' ws://127.0.0.1:5173; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>SentenceDock · 原创英文字幕测试页</title>
+  </head>
+  <body>
+    <main>
+      <h1>原创英文字幕测试页</h1>
+      <p>
+        在 SentenceDock
+        中共享这个标签页。白色英文字幕全部为本项目自制，未下载影视内容。
+      </p>
+      <canvas
+        id="scene"
+        width="1280"
+        height="720"
+        aria-label="原创英文字幕画面"
+      ></canvas>
+      <div class="controls">
+        <button id="pause">暂停字幕轮换</button><button id="next">下一句</button
+        ><button id="blank">切换黑屏</button
+        ><button id="selfcheck">运行本地 OCR 自检</button
+        ><button id="streamcheck">测试 Canvas 视频流 OCR</button
+        ><button id="stop">停止自检</button>
+      </div>
+      <p id="expected"></p>
+      <p id="result" role="status">
+        尚未运行自检。Canvas 视频流模式只用于验证本地采样链路，不代替 Chrome
+        授权选择器验收。
+      </p>
+      <video id="stream" muted playsinline hidden></video>
+      <p>
+        自检只使用这张原创画布的内存像素，使用与主应用相同的英文
+        Worker/模型及视频采样适配器，不写学习数据，不上传。停止时释放资源。
+      </p>
+    </main>
+    <script type="module" src="/src/ocr-test.ts"></script>
+  </body>
+</html>

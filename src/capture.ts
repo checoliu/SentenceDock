@@ -1,0 +1,310 @@
+export interface CropRegion {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+export const DEFAULT_CROP: CropRegion = { x: 5, y: 70, width: 90, height: 25 };
+export interface OcrEngine {
+  recognize(
+    image: HTMLCanvasElement,
+  ): Promise<{ text: string; confidence: number }>;
+  terminate(): Promise<unknown>;
+}
+export interface CaptureDependencies {
+  request(): Promise<MediaStream>;
+  attach(stream: MediaStream): Promise<void>;
+  detach(): void;
+  createOcr(signal: AbortSignal): Promise<OcrEngine>;
+  frame(region: CropRegion): { image: HTMLCanvasElement; black: boolean };
+  isSelf(stream: MediaStream): boolean;
+}
+export interface CaptureState {
+  phase: "idle" | "starting" | "live" | "frozen";
+  text: string;
+  error: string;
+  notice: string;
+  accepted: number;
+}
+export function cropPixels(region: CropRegion, width: number, height: number) {
+  if (
+    !Number.isFinite(width) ||
+    !Number.isFinite(height) ||
+    width < 1 ||
+    height < 1
+  )
+    throw new Error("共享画面尚未就绪。");
+  const clamp = (n: number, fallback: number, low: number, high: number) =>
+    Math.max(low, Math.min(high, Number.isFinite(n) ? n : fallback));
+  const x = Math.floor((clamp(region.x, 0, 0, 99) * width) / 100);
+  const y = Math.floor((clamp(region.y, 0, 0, 99) * height) / 100);
+  return {
+    x,
+    y,
+    width: Math.max(
+      1,
+      Math.min(
+        width - x,
+        Math.round((clamp(region.width, 90, 1, 100) * width) / 100),
+      ),
+    ),
+    height: Math.max(
+      1,
+      Math.min(
+        height - y,
+        Math.round((clamp(region.height, 25, 1, 100) * height) / 100),
+      ),
+    ),
+  };
+}
+export function cleanSubtitle(raw: string, confidence: number): string | null {
+  const text = raw
+    .replace(/[\u0000-\u001f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const letters = text.match(/[a-z]/gi) ?? [];
+  const words = text.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) ?? [];
+  if (
+    !Number.isFinite(confidence) ||
+    confidence < 55 ||
+    text.length < 3 ||
+    text.length > 600 ||
+    letters.length / text.length < 0.55 ||
+    !words.some((w) => w.length >= 2) ||
+    /(.)\1{5}/i.test(text)
+  )
+    return null;
+  // A visible self-capture marker is also useful for window/monitor shares, where Capture Handle is unavailable.
+  if (/SENTENCEDOCK[_ -]CAPTURE[_ -]GUARD/i.test(text)) return null;
+  return text;
+}
+export function captureError(error: unknown): string {
+  const name =
+    error && typeof error === "object" && "name" in error
+      ? String(error.name)
+      : "";
+  if (name === "NotAllowedError")
+    return "未获得共享权限或你已取消。请重新点击开始共享；macOS 可在系统设置的屏幕录制权限中允许 Chrome。";
+  if (name === "NotFoundError") return "未找到可共享的标签页、窗口或屏幕。";
+  if (name === "NotReadableError")
+    return "无法读取共享画面，请检查 macOS 屏幕录制权限或其他应用占用。";
+  if (name === "InvalidStateError")
+    return "请在当前活动页面直接点击开始共享，不要由后台自动发起。";
+  return error instanceof Error
+    ? error.message
+    : "共享或识别失败，请停止后重试。";
+}
+export class CaptureSession {
+  state: CaptureState = {
+    phase: "idle",
+    text: "",
+    error: "",
+    notice: "",
+    accepted: 0,
+  };
+  private stream: MediaStream | null = null;
+  private worker: OcrEngine | null = null;
+  private timer: ReturnType<typeof setTimeout> | null = null;
+  private generation = 0;
+  private revision = 0;
+  private running = false;
+  private abort: AbortController | null = null;
+  private failures = 0;
+  private region = { ...DEFAULT_CROP };
+  private lastKey = "";
+  private ended = () => {
+    void this.stop();
+  };
+  constructor(
+    private deps: CaptureDependencies,
+    private notify: (state: CaptureState) => void,
+  ) {}
+  private update(patch: Partial<CaptureState>) {
+    this.state = { ...this.state, ...patch };
+    this.notify(this.state);
+  }
+  private clearTimer() {
+    if (this.timer !== null) clearTimeout(this.timer);
+    this.timer = null;
+  }
+  async start() {
+    if (this.state.phase !== "idle") return;
+    const token = ++this.generation;
+    this.lastKey = "";
+    this.failures = 0;
+    this.update({
+      phase: "starting",
+      text: "",
+      error: "",
+      notice: "请选择有权共享的英文字幕画面。",
+      accepted: 0,
+    });
+    try {
+      // Must be called synchronously from the user's click, before any await.
+      const stream = await this.deps.request();
+      if (token !== this.generation) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      this.stream = stream;
+      if (this.deps.isSelf(stream))
+        throw new Error(
+          "不能捕获 SentenceDock 自身网页，请选择另一个视频标签页。",
+        );
+      stream
+        .getVideoTracks()
+        .forEach((t) => t.addEventListener("ended", this.ended));
+      await this.deps.attach(stream);
+      if (token !== this.generation) return;
+      this.update({ notice: "正在初始化本地英文 OCR，首次可能需要数秒…" });
+      this.abort = new AbortController();
+      const worker = await this.deps.createOcr(this.abort.signal);
+      if (token !== this.generation) {
+        await worker.terminate();
+        return;
+      }
+      this.worker = worker;
+      this.update({
+        phase: "live",
+        notice: "约每 2 秒读取字幕；识别耗时较长时自动等待。",
+      });
+      this.schedule(0);
+    } catch (error) {
+      if (token !== this.generation) return;
+      await this.stop();
+      this.update({ error: captureError(error) });
+    }
+  }
+  setRegion(region: CropRegion) {
+    this.region = { ...region };
+    this.revision++;
+    this.lastKey = "";
+  }
+  freeze() {
+    if (this.state.phase !== "live") return;
+    this.revision++;
+    this.clearTimer();
+    this.update({
+      phase: "frozen",
+      notice: "已冻结字幕；共享仍在进行，可修正后点击单词学习。",
+    });
+  }
+  correct(text: string) {
+    if (this.state.phase === "frozen")
+      this.update({ text: text.slice(0, 600) });
+  }
+  resume() {
+    if (this.state.phase !== "frozen") return;
+    this.revision++;
+    this.lastKey = "";
+    this.update({ phase: "live", notice: "已恢复识别。" });
+    if (!this.running) this.schedule(0);
+  }
+  private schedule(delay: number) {
+    this.clearTimer();
+    if (this.state.phase === "live")
+      this.timer = setTimeout(() => {
+        this.timer = null;
+        void this.tick();
+      }, delay);
+  }
+  private async tick() {
+    if (this.running || this.state.phase !== "live" || !this.worker) return;
+    const token = this.generation,
+      revision = this.revision;
+    this.running = true;
+    const started = Date.now();
+    let image: HTMLCanvasElement | undefined;
+    try {
+      if (this.stream && this.deps.isSelf(this.stream))
+        throw new Error("检测到自身网页，请停止并重新选择共享源。");
+      const frame = this.deps.frame(this.region);
+      image = frame.image;
+      if (frame.black) {
+        this.update({
+          notice:
+            "识别区域为黑屏或无可见内容。请检查区域、最小化窗口或受保护视频；本应用不绕过 DRM。",
+        });
+        return;
+      }
+      const result = await this.worker.recognize(image);
+      if (
+        token !== this.generation ||
+        revision !== this.revision ||
+        this.state.phase !== "live"
+      )
+        return;
+      this.failures = 0;
+      if (/SENTENCEDOCK[_ -]CAPTURE[_ -]GUARD/i.test(result.text)) {
+        await this.stop();
+        this.update({
+          error:
+            "检测到自身网页递归画面，请改选视频标签页，或将 SentenceDock 移出共享区域。",
+        });
+        return;
+      }
+      const text = cleanSubtitle(result.text, result.confidence);
+      if (!text) {
+        this.update({
+          notice: "未识别到可靠英文字幕，请调整区域或冻结后手动填写。",
+        });
+        return;
+      }
+      const key = text.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (key !== this.lastKey) {
+        this.lastKey = key;
+        this.update({
+          text,
+          accepted: this.state.accepted + 1,
+          notice: "识别到字幕；冻结后可点击单词。",
+        });
+      } else this.update({ notice: "字幕未变化；冻结后可点击单词。" });
+    } catch (error) {
+      if (token !== this.generation || revision !== this.revision) return;
+      if (++this.failures >= 3 || /自身/.test(captureError(error))) {
+        await this.stop();
+        this.update({
+          error:
+            "连续识别失败或检测到自身画面，已释放共享资源。请调整来源后重试。",
+        });
+      } else
+        this.update({ notice: "本次识别失败，将稍后重试。请检查字幕区域。" });
+    } finally {
+      // Canvas pixels are ephemeral and never serialized or persisted.
+      if (image) {
+        image.width = 0;
+        image.height = 0;
+      }
+      if (token === this.generation) this.running = false;
+      if (token === this.generation && this.state.phase === "live")
+        this.schedule(Math.max(0, 2000 - (Date.now() - started)));
+    }
+  }
+  async stop() {
+    ++this.generation;
+    ++this.revision;
+    this.clearTimer();
+    this.abort?.abort();
+    this.abort = null;
+    this.running = false;
+    this.stream
+      ?.getVideoTracks()
+      .forEach((t) => t.removeEventListener("ended", this.ended));
+    this.stream?.getTracks().forEach((t) => t.stop());
+    this.stream = null;
+    this.deps.detach();
+    const worker = this.worker;
+    this.worker = null;
+    this.update({
+      phase: "idle",
+      notice: "已停止共享，画面资源已释放；当前字幕仅留在本次页面内存中。",
+    });
+    if (worker) {
+      try {
+        await worker.terminate();
+      } catch {
+        /* Already terminated by the browser. */
+      }
+    }
+  }
+}

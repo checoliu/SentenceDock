@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   DataLimitError,
   dueWords,
@@ -16,12 +16,23 @@ import { Library } from "./components/Library";
 import { Review } from "./components/Review";
 import { DataSettings } from "./components/DataSettings";
 import { Icon } from "./components/Icon";
-type View = "reader" | "library" | "review" | "settings";
+import { CaptureStudio } from "./components/CaptureStudio";
+import type { SubtitleSnapshot } from "./components/SubtitleSentence";
+type View = "capture" | "reader" | "library" | "review" | "settings";
 export default function App() {
   const [view, setView] = useState<View>("reader");
   const [words, setWords] = useState<WordCard[]>([]);
   const [documents, setDocuments] = useState<LearningDocument[]>([]);
   const [current, setCurrent] = useState<LearningDocument | null>(null);
+  const [subtitle, setSubtitle] = useState<SubtitleSnapshot>({
+    text: "",
+    frozen: false,
+    sourceTitle: "共享字幕",
+  });
+  const handleSubtitle = useCallback((value: SubtitleSnapshot) => {
+    setSubtitle(value);
+    setSelection(null);
+  }, []);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -111,12 +122,15 @@ export default function App() {
   const mastered = words.filter((w) => w.status === "mastered").length;
   const nav: { id: View; name: string; icon: string; count?: number }[] = [
     { id: "reader", name: "阅读空间", icon: "book" },
+    { id: "capture", name: "字幕学习", icon: "screen" },
     { id: "library", name: "我的词库", icon: "layers", count: words.length },
     { id: "review", name: "每日复习", icon: "repeat", count: queue.length },
   ];
   function navigate(id: View) {
+    if (id === "capture" && id === view) return;
     setView(id);
     setSelection(null);
+    setSubtitle({ text: "", frozen: false, sourceTitle: "共享字幕" });
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   return (
@@ -171,7 +185,7 @@ export default function App() {
             <span>数据与设置</span>
           </button>
           <div className="sidebar-version">
-            <i /> 本地优先 <span>V0.1.1</span>
+            <i /> 本地优先 <span>V0.2</span>
           </div>
         </div>
       </aside>
@@ -249,6 +263,9 @@ export default function App() {
                   }
                 />
               )}
+              {view === "capture" && (
+                <CaptureStudio onSubtitle={handleSubtitle} />
+              )}
               {view === "library" && (
                 <Library
                   words={words}
@@ -304,9 +321,11 @@ export default function App() {
           <span>MADE FOR YOUR OWN PACE</span>
         </footer>
       </div>
-      {!loading && (view === "reader" || selection) && (
+      {!loading && (view === "reader" || view === "capture" || selection) && (
         <WordPanel
           selection={selection}
+          subtitle={view === "capture" ? subtitle : undefined}
+          onSubtitleSelect={setSelection}
           existing={words.find(
             (w) => w.id === normalizeWord(selection?.word ?? ""),
           )}

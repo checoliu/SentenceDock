@@ -9,12 +9,15 @@ import { normalizeWord, type WordCard } from "../domain";
 import type { Selection } from "./Reader";
 import { Icon } from "./Icon";
 import { WordEditor } from "./WordEditor";
+import { SubtitleSentence, type SubtitleSnapshot } from "./SubtitleSentence";
 interface Props {
   selection: Selection | null;
   existing?: WordCard;
   busy: boolean;
   onSave: (word: WordCard) => Promise<boolean>;
   onClose: () => void;
+  subtitle?: SubtitleSnapshot;
+  onSubtitleSelect?: (selection: Selection) => void;
 }
 export function WordPanel({
   selection,
@@ -22,8 +25,12 @@ export function WordPanel({
   busy,
   onSave,
   onClose,
+  subtitle,
+  onSubtitleSelect,
 }: Props) {
-  const [collapsed, setCollapsed] = useState(() => window.innerWidth <= 1050);
+  const [collapsed, setCollapsed] = useState(
+    () => !subtitle && window.innerWidth <= 1050,
+  );
   const [position, setPosition] = useState<{ x: number; y: number } | null>(
     null,
   );
@@ -148,6 +155,11 @@ export function WordPanel({
           </button>
         )}
       </header>
+      {subtitle && (
+        <div hidden={collapsed}>
+          <SubtitleSentence subtitle={subtitle} onSelect={onSubtitleSelect} />
+        </div>
+      )}
       {selection ? (
         <div className="panel-editor" hidden={collapsed}>
           <WordEditor
@@ -166,7 +178,7 @@ export function WordPanel({
             onSave={onSave}
           />
         </div>
-      ) : !collapsed ? (
+      ) : !collapsed && !subtitle ? (
         <div className="panel-empty">
           <div className="empty-book">
             <Icon name="book" size={34} />

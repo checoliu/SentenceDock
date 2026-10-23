@@ -2,7 +2,7 @@
 
 ## 学习数据
 
-材料、词卡、释义及复习记录只写入当前浏览器 IndexedDB。不上传、记录到服务器、发往第三方或用于分析。无账号、后端或云数据库。导出仅触发本机 JSON 下载；导入仅读取用户主动选择的文件，并在确认后写入本地。运行时 fetch 只读取本机 /dictionary/ 静态词库，没有外部查词、XHR、WebSocket 业务调用或埋点。Vite 开发模式会连接本机热更新 WebSocket，不携带学习记录。
+材料、词卡、释义及复习记录只写入当前浏览器 IndexedDB。不上传、记录到服务器、发往第三方或用于分析。无账号、后端或云数据库。导出仅触发本机 JSON 下载；导入仅读取用户主动选择的文件，并在确认后写入本地。运行时资源请求只读取本机 /dictionary/ 静态词库及 /ocr/ OCR资源，没有外部查词、XHR、WebSocket 业务调用或埋点。Vite 开发模式会连接本机热更新 WebSocket，不携带学习记录。
 
 HTML 内容安全策略限制资源来源为自身；开发连接仅允许自身与本机 Vite 热更新。不加载远端字体、图片、脚本或翻译服务。用户文本由 React 以文本渲染，不执行 HTML。
 
@@ -14,7 +14,7 @@ V0.1.1 自动释义来自中文 Wiktionary 的授权离线数据，按 CC BY-SA 
 
 ## 权限与费用
 
-无需摄像头、麦克风、屏幕捕获、跨应用控制或剪贴板读取权限。没有付费 API、付费服务、自动公网发布或公开仓库。依赖安装只下载开源开发包，不发送学习数据。
+文本学习无需额外权限；字幕学习仅在用户点击后请求 getDisplayMedia 画面共享和可能的系统屏幕录制权限。不请求音频、摄像头、麦克风、跨应用控制或剪贴板读取权限。没有付费 API、付费服务、自动公网发布或公开仓库。依赖安装只下载开源开发包，不发送学习数据。
 
 ## 直接依赖许可
 
@@ -22,7 +22,7 @@ V0.1.1 自动释义来自中文 Wiktionary 的授权离线数据，按 CC BY-SA 
 
 | 依赖                                          | 用途                    | 许可证     | 上游                                                     |
 | --------------------------------------------- | ----------------------- | ---------- | -------------------------------------------------------- |
-| react / react-dom                             | 唯一运行时 UI 框架      | MIT        | https://github.com/facebook/react                        |
+| react / react-dom                             | 运行时 UI 框架      | MIT        | https://github.com/facebook/react                        |
 | vite                                          | 本地开发与生产构建      | MIT        | https://github.com/vitejs/vite                           |
 | typescript                                    | 静态类型检查            | Apache-2.0 | https://github.com/microsoft/TypeScript                  |
 | @types/react / @types/react-dom               | 开发类型定义            | MIT        | https://github.com/DefinitelyTyped/DefinitelyTyped       |
@@ -42,3 +42,9 @@ version 为 1 的 JSON 对象，包含 exportedAt、words、documents。最大 1
 ## V0.1.1 数据许可与语音
 
 词典加工数据及补充快照按 CC BY-SA 4.0 提供；数据许可和上游软件许可分开记录，不复制 GPL/AGPL 程序代码。详见 DICTIONARY.md 和 public/dictionary/NOTICE.md。仅选择 SpeechSynthesis 本地英语声音，拒绝 localService=false 的远程声音，不传送学习句子。原句只用于浏览器内的规则排序，不发送到第三方。
+
+## V0.2 OCR 资源与画面
+
+Tesseract.js 7.0.0、tesseract.js-core 7.0.0 按 Apache-2.0 使用。英文模型来源、SHA-256、npm压缩包完整性、完整许可证及运行包署名见 public/ocr/NOTICE.md、model-manifest.json。无CDN或联网OCR。应用代码许可未改变，词典CC BY-SA仅适用于词典派生数据。
+
+画面仅在本机 MediaStream/Canvas/Worker 缓冲内处理，不持久化、不上传。没有 MediaRecorder、截图导出或识别历史保存。用户显式收藏的文字句子和词卡由既有IndexedDB保存。停止共享、离开页面及初始化取消均关闭资源；黑屏提示不尝试绕过DRM。自身标签页排除、Capture Handle、窗口/屏幕隐藏预览及可见标记降低递归；不能保证任意自身裁剪区均被自动检测，详见 CAPTURE.md。

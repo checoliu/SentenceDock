@@ -1,0 +1,55 @@
+import { splitSentences, tokenize } from "../domain";
+import type { Selection } from "./Reader";
+export interface SubtitleSnapshot {
+  text: string;
+  frozen: boolean;
+  sourceTitle: string;
+}
+export function SubtitleSentence({
+  subtitle,
+  onSelect,
+}: {
+  subtitle: SubtitleSnapshot;
+  onSelect?: (selection: Selection) => void;
+}) {
+  return (
+    <section className="subtitle-sentence" aria-label="当前字幕学习句子">
+      <div className="dictionary-heading">
+        <strong>
+          {subtitle.frozen ? "已冻结 · 点击单词" : "实时字幕 · 冻结后学习"}
+        </strong>
+      </div>
+      {subtitle.text ? (
+        splitSentences(subtitle.text).map((sentence, i) => (
+          <p key={i}>
+            {tokenize(sentence).map((token, j) =>
+              token.word ? (
+                <button
+                  className="word-token"
+                  type="button"
+                  key={j}
+                  disabled={!subtitle.frozen}
+                  aria-label={"学习字幕单词 " + token.text}
+                  onClick={() =>
+                    onSelect?.({
+                      word: token.text,
+                      sentence,
+                      sourceTitle: subtitle.sourceTitle,
+                    })
+                  }
+                >
+                  {token.text}
+                </button>
+              ) : (
+                <span key={j}>{token.text}</span>
+              ),
+            )}
+          </p>
+        ))
+      ) : (
+        <p className="subtle">等待字幕；冻结后也可手动填写。</p>
+      )}
+      <small>{subtitle.sourceTitle}</small>
+    </section>
+  );
+}

@@ -1,6 +1,6 @@
 # 拾句英语 · SentenceDock
 
-一个本地优先的个人英语学习空间。V0.1.1 在文本学习、词库和复习的基础上，加入授权离线英汉词典、常见词形还原及本地发音。
+一个本地优先的个人英语学习空间。V0.2 保留文本学习、授权离线词典和本地发音，新增用户授权共享画面的本地字幕 OCR、冻结修正及点词学习。
 
 ## 启动
 
@@ -40,10 +40,10 @@ npm run preview     # 本机生产预览，http://127.0.0.1:4173/
 - IndexedDB 数据库 `sentence-dock`，schema v1，`words` 与 `documents` 两个 object store。
 - 无后端、账号、云同步、遥测、联网查词或付费 API；使用系统字体和自绘 SVG 图标，不加载外部字体。
 - 浏览器存储不是永久备份。清理网站数据、隐私模式、存储配额或系统清理可能导致记录不可用，请定期导出。
-- 不索取麦克风、摄像头、屏幕或跨应用权限。粘贴使用浏览器原生操作，无需授予剪贴板读取权限。
+- 文本学习无需屏幕权限。字幕学习仅在你点击后请求共享画面，不请求音频、麦克风或摄像头；不会保存或上传画面。粘贴无需剪贴板读取权限。
 - 每篇文本上限 100,000 字符；JSON 文件上限 10 MiB，最多 10,000 词卡和 500 篇材料。导入全量验证，单个事务合并；坏文件不会部分导入。
 - 英语分句基于浏览器 `Intl.Segmenter`，补充常见称谓缩写。复杂缩写、诗歌等可能不完全符合人工分句。英文词元支持撇号、连字符、带点缩写；基础词形还原仅返回实际收录的候选。
-- 本版本不支持视频/歌曲学习、音频识别、实时屏幕捕获、字幕/歌词抓取或跨应用悬浮。见 [ROADMAP](docs/ROADMAP.md)。
+- 支持授权画面中的英文字幕 OCR；不包含视频播放器、音频识别、字幕/歌词抓取或跨应用悬浮。见 [ROADMAP](docs/ROADMAP.md)。
 
 ## 工程结构
 
@@ -58,7 +58,7 @@ src/
  docs/            产品、路线图、合规、验收记录
 ```
 
-运行时仅 React/React DOM；测试工具不进入生产构建。依赖版本由 package-lock.json 锁定。首次安装发现 npm 10.9.8 对 Vitest 可选 peer 的解析崩溃，使用 `npm install --legacy-peer-deps` 生成锁文件；正常重装优先 `npm ci`，不需要全局改配置。
+运行时使用 React/React DOM 与 Tesseract.js 7（Apache-2.0）；测试工具不进入生产构建。依赖版本由 package-lock.json 锁定。首次安装发现 npm 10.9.8 对 Vitest 可选 peer 的解析崩溃，使用 `npm install --legacy-peer-deps` 生成锁文件；正常重装优先 `npm ci`，不需要全局改配置。
 
 项目仅建立本地 Git 基线，预定 GitHub 仓库名 `sentence-dock`。没有创建远程仓库或部署公网。
 
@@ -84,3 +84,9 @@ python3 scripts/build_dictionary.py /path/to/raw-wiktextract-data.jsonl.gz
 ```
 
 补充快照和修订号已提交；fetch_wiktionary_supplement.py 只在维护者主动运行时从官方 API 读取固定公开词条，应用不会调用它。下载包更新时必须重新核对日期、许可及 manifest 的 SHA-256。
+
+## V0.2 共享字幕学习
+
+导航「字幕学习」后主动开始共享；调整字幕区，约每2秒本机英文OCR，冻结后修正、点击单词和收藏。冻结不暂停原视频，也不停止共享。停止或离开页面会释放画面与OCR Worker。Worker、WASM及英文模型均为本地资源，`predev`/`prebuild` 从锁定 npm 包准备资源；不访问 CDN，不保存或上传截图/视频。
+
+原创测试页为 `/ocr-test.html`。使用步骤、人工 Mac Chrome 验收、识别/权限/递归/DRM限制和第三方许可见 [CAPTURE](docs/CAPTURE.md)。英汉词库数据完全保留，未改变全项目代码许可证。

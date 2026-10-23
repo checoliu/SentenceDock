@@ -60,3 +60,32 @@
 新增回归先复现再修复：未核实的后缀推断导致 news/new、bored/bor、ties/ty、hated/hat 混淆；收起面板导致未保存草稿丢失。
 
 实际浏览器验收使用内置 Chromium，独立 Mac Chrome 的自动控制接口仍不可用。词典来源缺漏会明确提示，不生成中文翻译；语境仅有限线索排序。只使用本机英语声音，缺少声音需安装；未真实切断系统网络，离线路径由同源静态分片及无外部服务的实现和测试核对。需要本机服务器持续运行，没有 Service Worker。没有重置数据库、创建远程仓库、推送或部署。
+
+# V0.2 增量验收记录
+
+日期：2026-10-23。基线 e7f56d6175bc10b66b538bb112ec915bc9da7aa3。
+
+## 自动验证
+
+- `npm test`：11 个文件、67 项测试通过；V0.1.1 的全部6个测试文件及47项测试保持原样。
+- 新增20项覆盖：字幕质量过滤、区域边界、单任务调度/复用Worker、重复字幕、冻结和晚结果、恢复、共享结束、迟到授权、初始化取消、识别取消/初始化超时、黑屏恢复、自身标记、字幕修正与准确所属句收藏、权限错误、退出释放资源和重复导航保护。
+- `npm run typecheck`、`npm run build` 通过；生产构建49模块，OCR host单独打包。predev/prebuild本地资源复制脚本通过模型哈希校验，无CDN下载。
+- `python3 -m unittest discover -s scripts -p 'test_*.py'`：原3项数据转换测试通过。
+- `git diff <baseline> -- public/dictionary scripts/wiktionary-supplement.json src/domain.ts src/storage.ts` 为空；词典数据与数据库/备份版本未改。原6个测试文件同样无差异。
+- `npm ls --depth=0` 依赖树正常，唯一新生产直接依赖 tesseract.js@7.0.0（Apache-2.0）；没有改变项目代码许可证。
+
+## 实际浏览器检查
+
+内置 Chromium、独立生产预览源127.0.0.1:4173：
+
+- 原创 `/ocr-test.html` 的实际本地Worker/WASM/eng识别 `She went to the hospital.`，置信度95。
+- Canvas.captureStream → video → 裁剪采样 → 相同CaptureSession/真实Tesseract链路成功；下一句更新为 `Children are running beside the river.`，不同字幕计数由1变2。
+- 测试页切换全黑，出现黑屏/无可见内容提示，原文和计数未被噪声替换；停止自检显示已释放资源。
+- 主应用可见V0.2字幕页面与权限说明，预览源原有2张词卡/1份材料仍显示。390×844检查clientWidth与scrollWidth均390，无横向溢出；浏览器error/warn为空，临时视口恢复。
+- 真实共享入口调用后进入等待用户选择状态；自动工具未完成浏览器原生选择器/系统授权，关闭临时页面结束等待。没有宣称真实屏幕共享端到端验收已通过。
+
+## 回归修复与限制
+
+测试复现并修复：DOMException跨环境不满足instanceof Error时遗漏权限提示；黑屏恢复成相同字幕后旧提示不消失；重复点击当前字幕导航清空冻结句子。权限、音视频边界在自动测试中替代，应用会话和现有词典/IndexedDB仍为真实逻辑。
+
+完整 Mac Chrome 人工步骤见 CAPTURE.md。独立Mac Chrome选择器、macOS屏幕录制权限、真实受保护媒体及各类窗口/整屏源未自动验收。识别英文字幕受大小、对比度、速度和系统节流影响，约2秒采样会漏过短字幕；冻结不暂停源视频。自身标签页排除/句柄检测与隐藏预览降低递归，但任意窗口裁剪仍需用户把本页移出区域。未绕过DRM、未保存原始画面、未推送或部署。

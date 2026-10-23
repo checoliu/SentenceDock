@@ -1,6 +1,6 @@
 {
   "name": "sentence-dock",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,11 +12,15 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "preview": "vite preview --host 127.0.0.1"
+    "preview": "vite preview --host 127.0.0.1",
+    "ocr:assets": "node scripts/copy_ocr_assets.mjs",
+    "predev": "npm run ocr:assets",
+    "prebuild": "npm run ocr:assets"
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tesseract.js": "7.0.0"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",

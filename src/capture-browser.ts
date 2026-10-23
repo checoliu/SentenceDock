@@ -1,0 +1,91 @@
+import { cropPixels, type CaptureDependencies } from "./capture";
+import { createLocalOcr } from "./ocr";
+export const SELF_HANDLE = "sentence-dock-capture";
+type CaptureTrack = MediaStreamTrack & {
+  getCaptureHandle?: () => { handle?: string } | null;
+};
+export function configureCaptureIdentity() {
+  const devices = navigator.mediaDevices as MediaDevices & {
+    setCaptureHandleConfig?: (config: unknown) => void;
+  };
+  try {
+    devices?.setCaptureHandleConfig?.({
+      handle: SELF_HANDLE,
+      exposeOrigin: false,
+      permittedOrigins: [location.origin],
+    });
+  } catch {
+    /* Unsupported; selfBrowserSurface and visual guard still apply. */
+  }
+}
+export function browserCapture(
+  video: HTMLVideoElement,
+  surface: (kind: string) => void,
+): CaptureDependencies {
+  return {
+    request() {
+      if (!navigator.mediaDevices?.getDisplayMedia)
+        throw new Error(
+          "此浏览器不支持画面共享，请在 Mac Chrome 的 localhost 或 127.0.0.1 页面打开。",
+        );
+      return navigator.mediaDevices.getDisplayMedia({
+        video: {
+          width: { ideal: 1920 },
+          height: { ideal: 1080 },
+          frameRate: { ideal: 2, max: 5 },
+        },
+        audio: false,
+        selfBrowserSurface: "exclude",
+        surfaceSwitching: "exclude",
+      } as DisplayMediaStreamOptions);
+    },
+    async attach(stream) {
+      const kind =
+        stream.getVideoTracks()[0]?.getSettings().displaySurface ?? "unknown";
+      surface(kind);
+      video.srcObject = stream;
+      await video.play();
+    },
+    detach() {
+      video.pause();
+      video.srcObject = null;
+      video.removeAttribute("src");
+      video.load();
+    },
+    createOcr: createLocalOcr,
+    isSelf(stream) {
+      return stream
+        .getVideoTracks()
+        .some(
+          (t) =>
+            (t as CaptureTrack).getCaptureHandle?.()?.handle === SELF_HANDLE,
+        );
+    },
+    frame(region) {
+      const r = cropPixels(region, video.videoWidth, video.videoHeight);
+      // Bound work and memory even on a large monitor; preserve subtitle aspect ratio.
+      const scale = Math.min(2, 1600 / r.width, 600 / r.height);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(r.width * scale));
+      canvas.height = Math.max(1, Math.round(r.height * scale));
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      if (!ctx) throw new Error("无法读取画面区域。");
+      ctx.drawImage(
+        video,
+        r.x,
+        r.y,
+        r.width,
+        r.height,
+        0,
+        0,
+        canvas.width,
+        canvas.height,
+      );
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let lit = 0;
+      for (let i = 0; i < pixels.length; i += 16)
+        if (pixels[i] + pixels[i + 1] + pixels[i + 2] > 60) lit++;
+      return { image: canvas, black: lit / (pixels.length / 16) < 0.001 };
+    },
+  };
+}

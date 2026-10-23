@@ -1,0 +1,45 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #dce7c2;
+  background: #132c25;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 1280px;
+  margin: auto;
+  padding: 20px;
+}
+h1 {
+  font-size: 24px;
+  font-weight: 500;
+}
+p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+canvas {
+  display: block;
+  width: 100%;
+  border: 1px solid #49634a;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+button {
+  background: #d8e9ae;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: #213e31;
+  cursor: pointer;
+}
+#result {
+  background: #234337;
+  padding: 16px;
+  border-radius: 6px;
+}

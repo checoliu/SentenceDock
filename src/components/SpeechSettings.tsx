@@ -1,0 +1,252 @@
+import { useEffect, useState } from "react";
+import {
+  cancelModelDownload,
+  enableKokoro,
+  playSpeech,
+  refreshModelCache,
+  setSpeechPreferences,
+  stopSpeech,
+  useSpeech,
+} from "../speech/player";
+import { VOICES } from "../speech/preferences";
+export const AUDITION_TEXTS = [
+  "beautiful",
+  "realize",
+  "comfortable",
+  "vocabulary",
+  "schedule",
+  "let's",
+  "understood",
+  "I realized that learning English could be interesting.",
+];
+export function SpeechSettings() {
+  const state = useSpeech();
+  const prefs = state.preferences;
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [consent, setConsent] = useState(false);
+  const [text, setText] = useState(AUDITION_TEXTS[7]);
+  useEffect(() => {
+    void refreshModelCache();
+    if (typeof speechSynthesis === "undefined") return;
+    const refresh = () =>
+      setVoices(
+        speechSynthesis
+          .getVoices()
+          .filter((v) => v.localService && /^en(?:[-_]|$)/i.test(v.lang)),
+      );
+    refresh();
+    speechSynthesis.addEventListener("voiceschanged", refresh);
+    return () => speechSynthesis.removeEventListener("voiceschanged", refresh);
+  }, []);
+  return (
+    <article className="data-card speech-settings" aria-label="声音设置">
+      <div className="speech-heading">
+        <h2>自然英语发音</h2>
+        <span className="status-pill">
+          {state.cached ? "模型已缓存" : "模型未下载"}
+        </span>
+      </div>
+      <div className="speech-controls">
+        <label>
+          语音引擎
+          <select
+            value={prefs.engine}
+            onChange={(e) =>
+              setSpeechPreferences({
+                engine: e.target.value as typeof prefs.engine,
+              })
+            }
+          >
+            <option value="kokoro">Kokoro · 本地 AI</option>
+            <option value="system">浏览器 · 本地系统语音</option>
+          </select>
+        </label>
+        <label>
+          默认口音
+          <select
+            value={prefs.accent}
+            onChange={(e) =>
+              setSpeechPreferences({
+                accent: e.target.value as typeof prefs.accent,
+              })
+            }
+          >
+            <option value="us">美音</option>
+            <option value="gb">英音</option>
+          </select>
+        </label>
+        <label>
+          默认语速
+          <select
+            value={prefs.speed}
+            onChange={(e) =>
+              setSpeechPreferences({
+                speed: e.target.value as typeof prefs.speed,
+              })
+            }
+          >
+            <option value="normal">正常</option>
+            <option value="slow">慢速</option>
+          </select>
+        </label>
+      </div>
+      <p>
+        声音和音素转换均在本机运行。系统备用只使用 Chrome
+        实际列出的本地英语声音。
+      </p>
+      {(!state.cached || !prefs.consent) && (
+        <div className="speech-download">
+          <p>
+            首次需联网从 Hugging Face 下载 Kokoro-82M-v1.0-ONNX q8 模型，约 92.4
+            MB；另有约 24 MB
+            本地运行文件。文字、原句和学习记录不会上传。缓存保留后可离线生成；浏览器清理缓存后需要重新下载。
+          </p>
+          <label className="check-label">
+            <input
+              type="checkbox"
+              checked={consent}
+              onChange={(e) => setConsent(e.target.checked)}
+            />
+            我了解下载大小、来源及本地缓存限制
+          </label>
+          {state.phase === "downloading" ? (
+            <>
+              <p role="status">下载并校验模型 {state.progress}%</p>
+              <button
+                type="button"
+                className="text-button"
+                onClick={cancelModelDownload}
+              >
+                取消下载
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              className="button secondary"
+              disabled={!consent}
+              onClick={() => void enableKokoro()}
+            >
+              {state.cached ? "启用已缓存的 Kokoro" : "下载并启用 Kokoro"}
+            </button>
+          )}
+        </div>
+      )}
+      <div className="voice-options" aria-label="Kokoro 声线">
+        {VOICES.map((v) => (
+          <div className="voice-option" key={v.id}>
+            <label>
+              <input
+                type="radio"
+                name="kokoro-voice"
+                checked={prefs.voice === v.id}
+                onChange={() =>
+                  setSpeechPreferences({
+                    voice: v.id,
+                    accent: v.accent,
+                    engine: "kokoro",
+                  })
+                }
+              />
+              <span>
+                <strong>{v.name}</strong>
+                <small>
+                  {v.label} · {v.id}
+                </small>
+              </span>
+            </label>
+            <button
+              type="button"
+              className="text-button"
+              disabled={!state.cached || state.phase === "downloading"}
+              aria-label={`试听 ${v.name}`}
+              onClick={() => void playSpeech(text, v.id)}
+            >
+              试听
+            </button>
+          </div>
+        ))}
+      </div>
+      <label className="field-label" htmlFor="system-voice">
+        系统备用声音
+      </label>
+      <select
+        id="system-voice"
+        value={prefs.systemVoice}
+        onChange={(e) =>
+          setSpeechPreferences({
+            systemVoice: e.target.value,
+            accent: voices
+              .find((v) => v.voiceURI === e.target.value)
+              ?.lang.toLowerCase()
+              .startsWith("en-gb")
+              ? "gb"
+              : "us",
+          })
+        }
+      >
+        <option value="">按口音自动选择本地声音</option>
+        {voices.map((v) => (
+          <option key={v.voiceURI} value={v.voiceURI}>
+            {v.name} · {v.lang}
+          </option>
+        ))}
+      </select>
+      {!voices.length && (
+        <p>
+          Chrome
+          尚未提供本地英语声音。安装系统声音后，仍需确认它出现在此列表中。
+        </p>
+      )}
+      <label className="field-label" htmlFor="speech-audition">
+        试听内容
+      </label>
+      <select
+        id="speech-audition"
+        value={text}
+        onChange={(e) => {
+          stopSpeech();
+          setText(e.target.value);
+        }}
+      >
+        {AUDITION_TEXTS.map((t) => (
+          <option key={t}>{t}</option>
+        ))}
+      </select>
+      <div className="speech-actions">
+        <button
+          type="button"
+          className="button secondary"
+          onClick={() => void playSpeech(text)}
+          disabled={state.phase === "downloading"}
+        >
+          播放所选内容
+        </button>
+        <button type="button" className="text-button" onClick={stopSpeech}>
+          停止
+        </button>
+      </div>
+      {state.phase === "generating" && (
+        <p role="status">正在本机生成语音，首次加载稍慢…</p>
+      )}
+      {state.phase === "playing" && <p role="status">正在播放</p>}
+      {state.metrics && (
+        <p className="speech-metrics">
+          {state.metrics.cold ? "首次加载" : "复用模型"}{" "}
+          {(state.metrics.loadMs / 1000).toFixed(2)} 秒 · 生成{" "}
+          {(state.metrics.generateMs / 1000).toFixed(2)} 秒 · 音频{" "}
+          {state.metrics.duration.toFixed(2)} 秒
+        </p>
+      )}
+      {state.message && (
+        <p role="status" className="speech-notice">
+          {state.message}
+        </p>
+      )}
+      <p className="speech-note">
+        同形异音词建议播放原句以提供上下文；模型不能保证每次读音正确。请亲自试听选择声线，音色与
+        Google 翻译不同。
+      </p>
+    </article>
+  );
+}

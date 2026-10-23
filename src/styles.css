@@ -2696,3 +2696,151 @@ textarea::placeholder {
 .inline-error {
   color: #8a442d;
 }
+
+/* Local speech controls follow the existing card and green palette. */
+.speech-settings {
+  margin-bottom: 20px;
+}
+.speech-heading,
+.speech-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.speech-heading {
+  justify-content: space-between;
+}
+.speech-controls {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.speech-controls label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.speech-settings select {
+  max-width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #c4d0c7;
+  border-radius: 9px;
+  color: #243e33;
+  background: #fffef8;
+  font: inherit;
+}
+.speech-download {
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 12px;
+  background: #eef3e9;
+}
+.speech-download .check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0;
+}
+.voice-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.voice-option {
+  border: 1px solid #cbd6ca;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.voice-option label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  cursor: pointer;
+}
+.voice-option small {
+  display: block;
+  color: #536353;
+  margin-top: 4px;
+  font-size: 12px;
+}
+.speech-card-controls {
+  display: flex;
+  gap: 8px;
+}
+.speech-card-controls select {
+  background: #fffef8;
+  color: #244b3a;
+  border: 1px solid #c4d0c7;
+  border-radius: 7px;
+  padding: 5px 7px;
+  font: inherit;
+  font-size: 13px;
+}
+.speech-actions {
+  margin: 8px 0;
+}
+.speech-notice {
+  font-size: 13px;
+  color: #684819;
+  line-height: 1.6;
+}
+.speech-metrics,
+.speech-note {
+  font-size: 13px;
+  color: #4a5f50;
+  line-height: 1.6;
+}
+@media (max-width: 600px) {
+  .voice-options {
+    grid-template-columns: 1fr;
+  }
+  .speech-settings {
+    padding: 18px;
+  }
+  .speech-controls {
+    gap: 10px;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.speech-settings p {
+  min-height: 0;
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4a5f50;
+}
+
+.voice-option label {
+  flex: 1;
+  min-width: 0;
+}
+.voice-option input[type="radio"],
+.speech-download input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  flex: none;
+  accent-color: var(--green);
+}
+.voice-option small {
+  line-height: 1.5;
+}

@@ -8,19 +8,22 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build",
-    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.speech.json",
     "test": "vitest run",
     "test:watch": "vitest",
     "preview": "vite preview --host 127.0.0.1",
     "ocr:assets": "node scripts/copy_ocr_assets.mjs",
-    "predev": "npm run ocr:assets",
-    "prebuild": "npm run ocr:assets"
+    "predev": "npm run ocr:assets && npm run speech:assets",
+    "prebuild": "npm run ocr:assets && npm run speech:assets",
+    "speech:assets": "node scripts/copy_speech_assets.mjs"
   },
   "dependencies": {
+    "kokoro-js": "1.2.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tesseract.js": "7.0.0"
+    "tesseract.js": "7.0.0",
+    "@huggingface/transformers": "3.8.1"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
@@ -32,5 +35,8 @@
     "typescript": "~5.9.3",
     "vite": "~7.3.7",
     "vitest": "~4.1.12"
+  },
+  "overrides": {
+    "sharp": "0.35.5"
   }
 }

@@ -1,0 +1,106 @@
+/// <reference types="vite/client" />
+import wasmModuleUrl from "../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.mjs?url";
+import wasmBinaryUrl from "../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.wasm?url";
+import { KokoroTTS, TextSplitterStream } from "kokoro-js";
+import { env } from "@huggingface/transformers";
+import { MODEL_CACHE, MODEL_ROOT } from "./model";
+import { splitSpeechText, VOICES, type VoiceId } from "./preferences";
+
+// Inference is cache-only. Learning text never enters any network request.
+env.allowRemoteModels = false;
+env.allowLocalModels = true;
+env.localModelPath = "/speech/models/";
+env.useBrowserCache = false;
+env.useCustomCache = true;
+env.customCache = {
+  match: async (key: string) => (await caches.open(MODEL_CACHE)).match(key),
+  put: async () => {},
+};
+env.backends.onnx.wasm!.wasmPaths = { mjs: wasmModuleUrl, wasm: wasmBinaryUrl };
+env.backends.onnx.wasm!.numThreads = 1;
+env.backends.onnx.wasm!.proxy = false;
+const nativeFetch = globalThis.fetch.bind(globalThis);
+globalThis.fetch = async (input, init) => {
+  const url = new URL(
+    input instanceof Request ? input.url : String(input),
+    location.origin,
+  );
+  const voice = url.pathname.match(/\/voices\/([a-z_]+)\.bin$/)?.[1];
+  if (
+    url.hostname === "huggingface.co" &&
+    voice &&
+    VOICES.some((v) => v.id === voice)
+  )
+    return nativeFetch(`/speech/voices/${voice}.bin`, { credentials: "omit" });
+  if (url.origin !== location.origin) throw new Error("语音推理禁止联网。");
+  if (url.pathname.startsWith(MODEL_ROOT))
+    return (
+      (await (await caches.open(MODEL_CACHE)).match(url)) ??
+      new Response(null, { status: 404 })
+    );
+  return nativeFetch(input, init);
+};
+let model: Promise<KokoroTTS> | undefined;
+self.onmessage = async (
+  event: MessageEvent<{
+    id: number;
+    text: string;
+    voice: VoiceId;
+    speed: number;
+  }>,
+) => {
+  const { id, text, voice, speed } = event.data;
+  try {
+    if (!VOICES.some((v) => v.id === voice)) throw new Error("未知声线。");
+    const start = performance.now();
+    const cold = !model;
+    model ??= KokoroTTS.from_pretrained("kokoro", {
+      dtype: "q8",
+      device: "wasm",
+    }).catch((e) => {
+      model = undefined;
+      throw e;
+    });
+    const tts = await model;
+    const loaded = performance.now();
+    const samples: Float32Array<ArrayBufferLike>[] = [];
+    for (const chunk of splitSpeechText(text)) {
+      const stream = new TextSplitterStream();
+      stream.push(chunk);
+      stream.close(); // kokoro-js 1.2.1 string streams do not close themselves.
+      for await (const result of tts.stream(stream, { voice, speed })) {
+        const ids = tts.tokenizer(result.phonemes, {
+          truncation: false,
+        }).input_ids;
+        if (Number(ids.dims.at(-1)) > 512)
+          throw new Error("该句音素过长，已停止以避免裁切；请选择较短句子。");
+        samples.push(result.audio.audio);
+      }
+    }
+    const length = samples.reduce((n, a) => n + a.length, 0);
+    const audio = new Float32Array(length);
+    let offset = 0;
+    for (const a of samples) {
+      audio.set(a, offset);
+      offset += a.length;
+    }
+    if (!audio.length || audio.some((x) => !Number.isFinite(x)))
+      throw new Error("未生成有效声音。");
+    self.postMessage(
+      {
+        id,
+        audio,
+        sampleRate: 24000,
+        loadMs: loaded - start,
+        generateMs: performance.now() - loaded,
+        cold,
+      },
+      { transfer: [audio.buffer] },
+    );
+  } catch {
+    self.postMessage({
+      id,
+      error: "AI 语音生成失败或句子过长，请尝试较短英文或系统语音。",
+    });
+  }
+};

@@ -2,9 +2,9 @@
 
 ## 学习数据
 
-材料、词卡、释义及复习记录只写入当前浏览器 IndexedDB。不上传、记录到服务器、发往第三方或用于分析。无账号、后端或云数据库。导出仅触发本机 JSON 下载；导入仅读取用户主动选择的文件，并在确认后写入本地。运行时资源请求只读取本机 /dictionary/ 静态词库及 /ocr/ OCR资源，没有外部查词、XHR、WebSocket 业务调用或埋点。Vite 开发模式会连接本机热更新 WebSocket，不携带学习记录。
+材料、词卡、释义及复习记录只写入当前浏览器 IndexedDB。不上传、记录到服务器、发往第三方或用于分析。无账号、后端或云数据库。导出仅触发本机 JSON 下载；导入仅读取用户主动选择的文件，并在确认后写入本地。词典和 OCR 只读本机静态资源，无外部查词或埋点。Kokoro 模型仅在用户阅读说明并确认下载后，从固定 Hugging Face 模型地址获取，文字与画面不发送。Vite 开发模式会连接本机热更新 WebSocket，不携带学习记录。
 
-HTML 内容安全策略限制资源来源为自身；开发连接仅允许自身与本机 Vite 热更新。不加载远端字体、图片、脚本或翻译服务。用户文本由 React 以文本渲染，不执行 HTML。
+HTML 内容安全策略限制脚本与资源来源；语音模型下载另允许指定 Hugging Face/CDN 主机，开发连接允许本机 Vite 热更新。不加载远端字体、图片、脚本或翻译服务。用户文本由 React 以文本渲染，不执行 HTML。
 
 本地保存不等于加密保险库：同一系统/浏览器配置的使用者或具有读取该站点权限的扩展可能访问站点数据。清理站点数据、隐私模式结束或存储配额均可能影响记录。应用说明定期导出，不承诺浏览器绝不清理。
 
@@ -31,7 +31,7 @@ V0.1.1 自动释义来自中文 Wiktionary 的授权离线数据，按 CC BY-SA 
 | @testing-library/react / @testing-library/dom | 真实组件交互测试        | MIT        | https://github.com/testing-library/react-testing-library |
 | jsdom                                         | 测试 DOM 环境           | MIT        | https://github.com/jsdom/jsdom                           |
 
-这些项目当前仍有维护更新。测试依赖仅用于开发，不进入生产应用。传递依赖以 lockfile 和 node_modules 中各包许可为准；本次安装许可检查不含 GPL/AGPL 包，未复制 GPL/AGPL 实现。未来添加依赖必须重新核验许可证和维护状态。
+这些项目当前仍有维护更新。测试依赖仅用于开发，不进入生产应用。传递依赖以 lockfile 和 node_modules 中各包许可为准；未复制 GPL/AGPL 实现；语音新增依赖的 phonemizer 内嵌 GPL eSpeak NG 运行时，其私人使用与未来分发边界单独见 SPEECH.md，不能声称整个运行依赖链无 GPL。未来添加依赖必须重新核验许可证和维护状态。
 
 ## 数据导入规则
 
@@ -41,10 +41,14 @@ version 为 1 的 JSON 对象，包含 exportedAt、words、documents。最大 1
 
 ## V0.1.1 数据许可与语音
 
-词典加工数据及补充快照按 CC BY-SA 4.0 提供；数据许可和上游软件许可分开记录，不复制 GPL/AGPL 程序代码。详见 DICTIONARY.md 和 public/dictionary/NOTICE.md。仅选择 SpeechSynthesis 本地英语声音，拒绝 localService=false 的远程声音，不传送学习句子。原句只用于浏览器内的规则排序，不发送到第三方。
+词典加工数据及补充快照按 CC BY-SA 4.0 提供；数据许可和上游软件许可分开记录，不复制 GPL/AGPL 程序代码。详见 DICTIONARY.md 和 public/dictionary/NOTICE.md。语音现使用本地 Kokoro 模型，并以 SpeechSynthesis 本地声音备用，拒绝 localService=false 的远程声音，不传送学习句子。原句只用于浏览器内的规则排序，不发送到第三方。
 
 ## V0.2 OCR 资源与画面
 
 Tesseract.js 7.0.0、tesseract.js-core 7.0.0 按 Apache-2.0 使用。英文模型来源、SHA-256、npm压缩包完整性、完整许可证及运行包署名见 public/ocr/NOTICE.md、model-manifest.json。无CDN或联网OCR。应用代码许可未改变，词典CC BY-SA仅适用于词典派生数据。
 
 画面仅在本机 MediaStream/Canvas/Worker 缓冲内处理，不持久化、不上传。没有 MediaRecorder、截图导出或识别历史保存。用户显式收藏的文字句子和词卡由既有IndexedDB保存。停止共享、离开页面及初始化取消均关闭资源；黑屏提示不尝试绕过DRM。自身标签页排除、Capture Handle、窗口/屏幕隐藏预览及可见标记降低递归；不能保证任意自身裁剪区均被自动检测，详见 CAPTURE.md。
+
+## 本地 AI 发音
+
+Kokoro/模型 Apache-2.0、Transformers Apache-2.0、ONNX MIT 与 phonemizer/eSpeak 的混合许可、固定版本、来源及完整许可路径均见 [SPEECH.md](SPEECH.md)。只用浏览器内存生成音频，模型按需确认下载，模型不入 Git。没有改变代码整体许可或词库数据。

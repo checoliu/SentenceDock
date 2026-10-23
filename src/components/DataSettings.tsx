@@ -8,6 +8,7 @@ import {
   type LearningDocument,
   type WordCard,
 } from "../domain";
+import { SpeechSettings } from "./SpeechSettings";
 import { Icon } from "./Icon";
 export function DataSettings({
   words,
@@ -61,6 +62,7 @@ export function DataSettings({
           <h1>数据与设置</h1>
         </div>
       </div>
+      <SpeechSettings />
       <div className="data-grid">
         <article className="data-card">
           <div className="data-icon">
@@ -157,7 +159,7 @@ export function DataSettings({
             自动查词使用本地 Wiktionary 英汉数据（CC BY-SA
             4.0），不提供生成式翻译；手动释义优先。
           </li>
-          <li>发音只使用本机英语语音；未安装时会提示，不改用联网声音。</li>
+          <li>AI 发音在本机生成；仅下载模型时联网。系统备用只使用本地英语声音。</li>
           <li>只导入你有权使用的内容。本应用不抓取字幕、歌词或外部网页。</li>
           <li>
             开发服务器仅监听

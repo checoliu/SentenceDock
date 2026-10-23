@@ -281,6 +281,7 @@ export function WordEditor({
         <span>当前点击的来源句子</span>
         <blockquote>{selection.sentence}</blockquote>
         <small>— {selection.sourceTitle}</small>
+        <PronounceButton word={selection.sentence} compact />
       </div>
       {differentSource && (
         <div className="saved-source">

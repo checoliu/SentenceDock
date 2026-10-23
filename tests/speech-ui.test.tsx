@@ -1,0 +1,114 @@
+// @vitest-environment jsdom
+import { afterEach, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { DEFAULT_SPEECH } from "../src/speech/preferences";
+const player = vi.hoisted(() => ({
+  playSpeech: vi.fn(),
+  stopSpeech: vi.fn(),
+  setSpeechPreferences: vi.fn(),
+  refreshModelCache: vi.fn(),
+  enableKokoro: vi.fn(),
+  cancelModelDownload: vi.fn(),
+  useSpeech: vi.fn(),
+}));
+vi.mock("../src/speech/player", () => player);
+import { SpeechSettings } from "../src/components/SpeechSettings";
+import { PronounceButton } from "../src/components/PronounceButton";
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+  vi.unstubAllGlobals();
+});
+function state(overrides = {}) {
+  player.useSpeech.mockReturnValue({
+    preferences: DEFAULT_SPEECH,
+    phase: "idle",
+    cached: false,
+    progress: 0,
+    metrics: null,
+    message: "",
+    activeText: "",
+    ...overrides,
+  });
+}
+it("shows size and source, requires acknowledgement, and never auto plays", () => {
+  state();
+  render(<SpeechSettings />);
+  expect(screen.getByText(/92.4 MB/).textContent).toContain("Hugging Face");
+  const download = screen.getByRole("button", {
+    name: "下载并启用 Kokoro",
+  }) as HTMLButtonElement;
+  expect(download.disabled).toBe(true);
+  fireEvent.click(screen.getByRole("checkbox", { name: /我了解下载/ }));
+  expect(download.disabled).toBe(false);
+  expect(player.enableKokoro).not.toHaveBeenCalled();
+  expect(player.playSpeech).not.toHaveBeenCalled();
+  fireEvent.click(download);
+  expect(player.enableKokoro).toHaveBeenCalledOnce();
+});
+it("enumerates only actual local English voices and auditions selected content on click", () => {
+  state({ cached: true });
+  vi.stubGlobal("speechSynthesis", {
+    getVoices: () => [
+      {
+        localService: true,
+        name: "Samantha",
+        lang: "en-US",
+        voiceURI: "local",
+      },
+      {
+        localService: false,
+        name: "Remote",
+        lang: "en-US",
+        voiceURI: "remote",
+      },
+    ],
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  });
+  render(<SpeechSettings />);
+  expect(screen.getByRole("option", { name: "Samantha · en-US" })).toBeTruthy();
+  expect(screen.queryByRole("option", { name: /Remote/ })).toBeNull();
+  fireEvent.change(screen.getByLabelText("试听内容"), {
+    target: { value: "let's" },
+  });
+  expect(player.playSpeech).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: "试听 Emma" }));
+  expect(player.playSpeech).toHaveBeenCalledWith("let's", "bf_emma");
+});
+it("word and source-sentence buttons preserve exact text and expose only compact controls", () => {
+  state();
+  const sentence = "I realized that learning English could be interesting.";
+  render(
+    <>
+      <PronounceButton word="understood" />
+      <PronounceButton word={sentence} compact />
+    </>,
+  );
+  expect(screen.getAllByLabelText("发音口音")).toHaveLength(1);
+  fireEvent.click(
+    screen.getByRole("button", { name: "播放 understood 的本地英语发音" }),
+  );
+  expect(player.playSpeech).toHaveBeenLastCalledWith("understood");
+  fireEvent.click(
+    screen.getByRole("button", { name: `播放 ${sentence} 的本地英语发音` }),
+  );
+  expect(player.playSpeech).toHaveBeenLastCalledWith(sentence);
+});
+it("keeps a failed playback notice visible", () => {
+  state({ activeText: "schedule", message: "本地系统英语声音不可用" });
+  render(<PronounceButton word="schedule" />);
+  expect(screen.getByRole("status").textContent).toContain("不可用");
+});
+
+it("cached model with missing preferences can be explicitly enabled again", () => {
+  state({ cached: true });
+  render(<SpeechSettings />);
+  const enable = screen.getByRole("button", {
+    name: "启用已缓存的 Kokoro",
+  }) as HTMLButtonElement;
+  expect(enable.disabled).toBe(true);
+  fireEvent.click(screen.getByRole("checkbox", { name: /我了解下载/ }));
+  fireEvent.click(enable);
+  expect(player.enableKokoro).toHaveBeenCalledOnce();
+});

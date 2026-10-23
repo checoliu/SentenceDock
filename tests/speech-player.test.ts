@@ -1,0 +1,276 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+const model = vi.hoisted(() => ({
+  modelCached: vi.fn(async () => true),
+  downloadModel: vi.fn(),
+}));
+vi.mock("../src/speech/model", () => model);
+const frames: {
+  data: { id: number; text: string; voice: string; speed: number };
+  worker: FakeWorker;
+}[] = [];
+class FakeWorker {
+  onmessage: ((e: { data: unknown }) => void) | null = null;
+  onerror: (() => void) | null = null;
+  postMessage(data: (typeof frames)[number]["data"]) {
+    frames.push({ data, worker: this });
+  }
+  terminate = vi.fn();
+}
+let starts: number;
+function complete(index: number) {
+  const f = frames[index];
+  f.worker.onmessage?.({
+    data: {
+      id: f.data.id,
+      audio: new Float32Array(2400),
+      sampleRate: 24000,
+      loadMs: 1,
+      generateMs: 2,
+      cold: index === 0,
+    },
+  });
+}
+async function settle() {
+  for (let i = 0; i < 15; i++) await Promise.resolve();
+}
+beforeEach(() => {
+  vi.resetModules();
+  frames.length = 0;
+  starts = 0;
+  localStorage.setItem(
+    "sentence-dock.speech.v1",
+    JSON.stringify({ consent: true }),
+  );
+  model.modelCached.mockResolvedValue(true);
+  vi.stubGlobal("Worker", FakeWorker);
+  vi.stubGlobal(
+    "AudioContext",
+    class {
+      destination = {};
+      resume = async () => {};
+      close = async () => {};
+      createBuffer() {
+        return { copyToChannel: vi.fn(), duration: 0.1 };
+      }
+      createBufferSource() {
+        return {
+          connect: vi.fn(),
+          disconnect: vi.fn(),
+          stop: vi.fn(),
+          start: () => {
+            starts++;
+          },
+          onended: null,
+        };
+      }
+      createGain() {
+        return { gain: { value: 0 }, connect: vi.fn(), disconnect: vi.fn() };
+      }
+    },
+  );
+});
+afterEach(async () => {
+  const player = await import("../src/speech/player");
+  player.stopSpeech();
+  vi.unstubAllGlobals();
+  localStorage.removeItem("sentence-dock.speech.v1");
+});
+it("does not initialize the worker until a user requests playback", async () => {
+  const player = await import("../src/speech/player");
+  expect(frames).toHaveLength(0);
+  const play = player.playSpeech("let's");
+  await settle();
+  expect(frames).toHaveLength(1);
+  expect(frames[0].data).toMatchObject({
+    text: "let's",
+    voice: "af_heart",
+    speed: 1,
+  });
+  complete(0);
+  await play;
+  expect(starts).toBe(1);
+});
+it("serializes generation, suppresses stale audio and reuses one worker", async () => {
+  const player = await import("../src/speech/player");
+  const first = player.playSpeech("beautiful");
+  await settle();
+  const last = player.playSpeech("understood");
+  await settle();
+  expect(frames).toHaveLength(1);
+  complete(0);
+  await first;
+  await settle();
+  expect(starts).toBe(0);
+  expect(frames).toHaveLength(2);
+  expect(frames[0].worker).toBe(frames[1].worker);
+  complete(1);
+  await last;
+  expect(starts).toBe(1);
+});
+it("stopping during generation never starts audio afterwards", async () => {
+  const player = await import("../src/speech/player");
+  const play = player.playSpeech("schedule");
+  await settle();
+  player.stopSpeech();
+  complete(0);
+  await play;
+  expect(starts).toBe(0);
+});
+it("no consent prevents inference and falls back only to an enumerated local voice", async () => {
+  const player = await import("../src/speech/player");
+  player.setSpeechPreferences({ consent: false });
+  const speak = vi.fn();
+  vi.stubGlobal("SpeechSynthesisUtterance", class {});
+  vi.stubGlobal("speechSynthesis", {
+    getVoices: () => [{ lang: "en-US", localService: true, name: "Samantha" }],
+    cancel: vi.fn(),
+    speak,
+  });
+  await player.playSpeech("realize");
+  expect(frames).toHaveLength(0);
+  expect(speak).toHaveBeenCalledOnce();
+});
+it("a generation error invokes fallback without replaying stale AI samples", async () => {
+  const player = await import("../src/speech/player");
+  const speak = vi.fn();
+  vi.stubGlobal("SpeechSynthesisUtterance", class {});
+  vi.stubGlobal("speechSynthesis", {
+    getVoices: () => [{ lang: "en-GB", localService: true, name: "Daniel" }],
+    cancel: vi.fn(),
+    speak,
+  });
+  const play = player.playSpeech("comfortable");
+  await settle();
+  frames[0].worker.onmessage?.({
+    data: { id: frames[0].data.id, error: "failed" },
+  });
+  await play;
+  expect(starts).toBe(0);
+  expect(speak).toHaveBeenCalledOnce();
+});
+
+it("stop while AudioContext resumes cannot restart generation", async () => {
+  let resume!: () => void;
+  vi.stubGlobal(
+    "AudioContext",
+    class {
+      resume = () =>
+        new Promise<void>((r) => {
+          resume = r;
+        });
+    },
+  );
+  const player = await import("../src/speech/player");
+  const play = player.playSpeech("vocabulary");
+  await settle();
+  player.stopSpeech();
+  resume();
+  await play;
+  expect(frames).toHaveLength(0);
+});
+it("invalid oversized text is rejected rather than spoken by fallback", async () => {
+  const player = await import("../src/speech/player");
+  const speak = vi.fn();
+  vi.stubGlobal("speechSynthesis", {
+    cancel: vi.fn(),
+    speak,
+    getVoices: () => [{ lang: "en-US", localService: true }],
+  });
+  await player.playSpeech("a".repeat(1201));
+  expect(speak).not.toHaveBeenCalled();
+  expect(frames).toHaveLength(0);
+});
+
+it("cache access failure still exposes the playing fallback text", async () => {
+  model.modelCached.mockRejectedValue(new Error("Cache unavailable"));
+  const player = await import("../src/speech/player");
+  const speak = vi.fn();
+  vi.stubGlobal("SpeechSynthesisUtterance", class {});
+  vi.stubGlobal("speechSynthesis", {
+    getVoices: () => [{ lang: "en-US", localService: true, name: "Samantha" }],
+    cancel: vi.fn(),
+    speak,
+  });
+  await player.playSpeech("beautiful");
+  expect(speak).toHaveBeenCalledOnce();
+  // The UI shares this store; use a real hook subscriber to verify the visible stop action.
+  const React = await import("react");
+  const { render, screen, cleanup } = await import(
+    "@testing-library/react/pure"
+  );
+  function Probe() {
+    const state = player.useSpeech();
+    return React.createElement("p", null, state.activeText + " " + state.phase);
+  }
+  render(React.createElement(Probe));
+  expect(screen.getByText("beautiful playing")).toBeTruthy();
+  cleanup();
+});
+
+it("preference changes keep an in-progress model download visible", async () => {
+  let finish!: () => void;
+  model.downloadModel.mockImplementationOnce(
+    () =>
+      new Promise<void>((resolve) => {
+        finish = resolve;
+      }),
+  );
+  const player = await import("../src/speech/player");
+  const downloading = player.enableKokoro();
+  player.setSpeechPreferences({ accent: "gb" });
+  const React = await import("react");
+  const { render, screen, cleanup } = await import(
+    "@testing-library/react/pure"
+  );
+  function Probe() {
+    return React.createElement("p", null, player.useSpeech().phase);
+  }
+  render(React.createElement(Probe));
+  try {
+    expect(screen.getByText("downloading")).toBeTruthy();
+  } finally {
+    finish();
+    await downloading;
+    cleanup();
+  }
+});
+
+it("starting a model download invalidates the preceding system utterance", async () => {
+  let finish!: () => void;
+  let utterance!: SpeechSynthesisUtterance;
+  model.downloadModel.mockImplementationOnce(
+    () =>
+      new Promise<void>((resolve) => {
+        finish = resolve;
+      }),
+  );
+  vi.stubGlobal("SpeechSynthesisUtterance", class {});
+  vi.stubGlobal("speechSynthesis", {
+    getVoices: () => [{ lang: "en-US", localService: true, name: "Samantha" }],
+    cancel: vi.fn(),
+    speak: (value: SpeechSynthesisUtterance) => {
+      utterance = value;
+    },
+  });
+  const player = await import("../src/speech/player");
+  player.setSpeechPreferences({ engine: "system" });
+  await player.playSpeech("beautiful");
+  const downloading = player.enableKokoro();
+  utterance.onend?.({} as SpeechSynthesisEvent);
+  const React = await import("react");
+  const { render, screen, cleanup } = await import(
+    "@testing-library/react/pure"
+  );
+  function Probe() {
+    return React.createElement("p", null, player.useSpeech().phase);
+  }
+  render(React.createElement(Probe));
+  try {
+    expect(screen.getByText("downloading")).toBeTruthy();
+  } finally {
+    finish();
+    await downloading;
+    cleanup();
+  }
+});

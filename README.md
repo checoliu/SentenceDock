@@ -68,11 +68,11 @@ src/
 
 ## V0.1.1 离线词典与发音
 
-中文 Wiktionary/Kaikki 数据随项目存放在 public/dictionary，按首字母懒加载，运行时只请求本机静态文件，无需外网。约 8.5 万个词头，简繁体保持来源原样。词库及加工快照适用 CC BY-SA 4.0，详见 [本地署名许可](public/dictionary/NOTICE.md) 和 [资源核实](docs/DICTIONARY.md)。没有新生产依赖、付费 API 或生成模型。
+中文 Wiktionary/Kaikki 数据随项目存放在 public/dictionary，按首字母懒加载，运行时只请求本机静态文件，无需外网。约 8.5 万个词头，简繁体保持来源原样。词库及加工快照适用 CC BY-SA 4.0，详见 [本地署名许可](public/dictionary/NOTICE.md) 和 [资源核实](docs/DICTIONARY.md)。词典功能不依赖付费 API 或生成式翻译。
 
 多义项分条显示。金融、地理与计算机领域在原句出现至少两个不同线索词时，相关已收录义项靠前标为「语境参考」，所有其他义项仍保留。它是有限规则，不是语义翻译；无明确线索时不确定具体词义。缩写可能有多个展开；展开词条显示各个词的字典义，不是组合短语翻译。
 
-发音只使用 SpeechSynthesis 中 localService=true 的英语声音，只朗读点击的单词。未安装时提示安装，不调用远程声音。音标属于各自词头；当前屈折形音标缺失时明确说明，不拿原形音标冒充。
+发音已升级为按需下载、在本机运行的 Kokoro AI，支持单词、来源句子、四种声线、美音/英音和正常/慢速；SpeechSynthesis 中 localService=true 的英语声音作为备用。下载体积、离线范围、依赖许可及试听方式见 [自然发音](docs/SPEECH.md)。音标属于各自词头；当前屈折形音标缺失时明确说明，不拿原形音标冒充。
 
 IndexedDB 和 JSON version 1 保持不变，没有数据迁移或清空。meaningOrigin、dictionarySource 是可选词卡字段；旧卡片默认手动优先，释义、来源、复习次数和掌握状态保留。
 

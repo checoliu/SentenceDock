@@ -1,0 +1,328 @@
+import { normalizeWord } from "../domain";
+import {
+  contextEvidence,
+  DETAIL_SOURCES,
+  lexicalPOS,
+  type WordDetails,
+  type LexicalEntry,
+  type LexicalSense,
+} from "../word-details";
+const source = (entry: LexicalEntry) => DETAIL_SOURCES[entry.source].name;
+function rows(details: WordDetails) {
+  return details.entries.flatMap((entry) =>
+    entry.senses.map((sense) => ({ entry, sense })),
+  );
+}
+export function EnglishDefinitions({
+  details,
+}: {
+  details: WordDetails | null;
+}) {
+  if (!details) return null;
+  const all = rows(details);
+  if (!all.length) return null;
+  const concise = all.filter((x) => x.entry.source === "simple");
+  const first = (concise.length ? concise : all).slice(0, 3);
+  const rest = all.filter((x) => !first.includes(x));
+  const render = ({
+    entry,
+    sense,
+  }: {
+    entry: LexicalEntry;
+    sense: LexicalSense;
+  }) => (
+    <li key={sense.id}>
+      <span className="pos-badge">{lexicalPOS(entry.pos, sense.tags)}</span>
+      <p>{sense.definition}</p>
+      <small>
+        {entry.word} · {source(entry)}
+      </small>
+    </li>
+  );
+  return (
+    <section className="knowledge-section" aria-label="英文释义">
+      <h3>英文释义</h3>
+      <ol className="english-definitions">{first.map(render)}</ol>
+      {rest.length > 0 && (
+        <details>
+          <summary>更多英文义项（{rest.length}）</summary>
+          <ol className="english-definitions">{rest.map(render)}</ol>
+        </details>
+      )}
+    </section>
+  );
+}
+export function ContextExplanation({
+  details,
+  sentence,
+  note,
+}: {
+  details: WordDetails | null;
+  sentence: string;
+  note?: string;
+}) {
+  const evidence = contextEvidence(details, sentence);
+  return (
+    <section
+      className="knowledge-section context-explanation"
+      aria-label="当前语境"
+    >
+      <h3>当前语境</h3>
+      <p>{evidence.note}</p>
+      {evidence.candidates.slice(0, 3).map(({ entry, sense }) => (
+        <div key={sense.id}>
+          <span className="pos-badge">{lexicalPOS(entry.pos, sense.tags)}</span>{" "}
+          {sense.definition}
+          <small>{source(entry)}</small>
+        </div>
+      ))}
+      {note && <p>{note}</p>}
+    </section>
+  );
+}
+export function sourceTranslation(
+  details: WordDetails | null,
+  sentence: string,
+) {
+  const normalize = (s: string) => s.trim().replace(/\s+/g, " ");
+  return details?.entries
+    .flatMap((e) => e.senses.flatMap((s) => s.examples))
+    .find((x) => normalize(x.text) === normalize(sentence) && x.translation)
+    ?.translation;
+}
+export function DictionaryExamples({
+  details,
+}: {
+  details: WordDetails | null;
+}) {
+  if (!details) return null;
+  const all = rows(details)
+    .flatMap(({ entry, sense }) =>
+      sense.examples.map((example) => ({ entry, sense, example })),
+    )
+    .filter(
+      (x, i, a) => a.findIndex((v) => v.example.text === x.example.text) === i,
+    );
+  if (!all.length) return null;
+  const render = ({ entry, sense, example }: (typeof all)[number]) => (
+    <li key={example.text}>
+      <blockquote>{example.text}</blockquote>
+      {example.translation && <p lang="zh">{example.translation}</p>}
+      <small>
+        词典例句 · {source(entry)} · {entry.word}
+        <span className="example-sense">{sense.definition}</span>
+      </small>
+    </li>
+  );
+  return (
+    <section className="knowledge-section" aria-label="词典例句">
+      <h3>词典例句</h3>
+      <ol className="dictionary-examples">{all.slice(0, 3).map(render)}</ol>
+      {all.length > 3 && (
+        <details>
+          <summary>更多词典例句（{all.length - 3}）</summary>
+          <ol className="dictionary-examples">{all.slice(3).map(render)}</ol>
+        </details>
+      )}
+    </section>
+  );
+}
+export function ExtendedLearning({ details }: { details: WordDetails | null }) {
+  if (!details) return null;
+  const all = rows(details);
+  const relations = all.filter(
+    ({ sense }) => sense.synonyms.length || sense.antonyms.length,
+  );
+  const forms = details.entries
+    .flatMap((e) =>
+      e.forms.map((f) => ({ ...f, headword: e.word, source: source(e) })),
+    )
+    .filter(
+      (x, i, a) =>
+        a.findIndex(
+          (v) => v.word === x.word && v.tags.join() === x.tags.join(),
+        ) === i,
+    );
+  const derived = all.filter(({ sense }) => sense.derived.length);
+  const roots = [...new Set(details.entries.flatMap((e) => e.related))];
+  const frames = all.filter(({ sense }) => sense.frames.length);
+  const phrases = details.entries
+    .flatMap((e) => e.phrases ?? [])
+    .filter((x, i, a) => a.findIndex((v) => v.word === x.word) === i);
+  if (
+    !relations.length &&
+    !forms.length &&
+    !derived.length &&
+    !roots.length &&
+    !frames.length &&
+    !phrases.length
+  )
+    return null;
+  const tags: Record<string, string> = {
+    canonical: "原形",
+    plural: "复数",
+    past: "过去式",
+    participle: "分词",
+    present: "现在",
+    singular: "单数",
+    "third-person": "第三人称",
+    comparative: "比较级",
+    superlative: "最高级",
+    positive: "原级",
+    Singular: "单数",
+  };
+  return (
+    <details className="knowledge-section extended-learning">
+      <summary>拓展学习</summary>
+      {phrases.length > 0 && (
+        <section>
+          <h4>词典词组与搭配</h4>
+          <ul>
+            {phrases.map((p) => (
+              <li key={p.word}>
+                <strong>{p.word}</strong>
+                <p>{p.definition}</p>
+                <small>{DETAIL_SOURCES[p.source].name}</small>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {relations.length > 0 && (
+        <details>
+          <summary>近义词与反义词</summary>
+          <p className="knowledge-note">
+            按词典义项分别列出；近义词不表示可以在所有句子中互换。
+          </p>
+          {relations.map(({ entry, sense }) => (
+            <div className="relation-sense" key={sense.id}>
+              <p>{sense.definition}</p>
+              {sense.synonyms.length > 0 && (
+                <p>
+                  <b>近义：</b>
+                  {sense.synonyms.join(" · ")}
+                </p>
+              )}
+              {sense.antonyms.length > 0 && (
+                <p>
+                  <b>反义：</b>
+                  {sense.antonyms.join(" · ")}
+                </p>
+              )}
+              <small>
+                {entry.word} · {source(entry)}
+              </small>
+            </div>
+          ))}
+        </details>
+      )}
+      {forms.length > 0 && (
+        <section>
+          <h4>词形变化</h4>
+          <dl className="word-forms">
+            {forms.map((f, i) => (
+              <div key={i}>
+                <dt>
+                  {f.tags.map((t) => tags[t] ?? t).join(" · ") || "词典词形"}
+                </dt>
+                <dd>
+                  {f.word}
+                  {normalizeWord(f.headword) !==
+                    normalizeWord(details.query) && (
+                    <small>词头：{f.headword}</small>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+      {(derived.length > 0 || roots.length > 0) && (
+        <details>
+          <summary>派生词与词族</summary>
+          {roots.length > 0 && (
+            <p>词源关系：{roots.join(" · ")}（Wiktionary）</p>
+          )}
+          {derived.map(({ entry, sense }) => (
+            <div className="relation-sense" key={sense.id}>
+              <p>{sense.definition}</p>
+              <p>{sense.derived.join(" · ")}</p>
+              <small>
+                {entry.word} · {source(entry)}
+              </small>
+            </div>
+          ))}
+        </details>
+      )}
+      {frames.length > 0 && (
+        <details>
+          <summary>语法与常见用法</summary>
+          <p className="knowledge-note">
+            词典句型中的 ---- 代表动词位置，不是学习例句。
+          </p>
+          {frames.map(({ entry, sense }) => (
+            <div className="relation-sense" key={sense.id}>
+              <p>{sense.definition}</p>
+              <ul>
+                {sense.frames.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+              <small>{source(entry)}</small>
+            </div>
+          ))}
+        </details>
+      )}
+    </details>
+  );
+}
+export function DictionarySources({ word }: { word: string }) {
+  const encoded = encodeURIComponent(word);
+  return (
+    <section className="knowledge-section dictionary-sources">
+      <h3>来源与查询</h3>
+      <p>
+        中文：维基词典贡献者 · CC BY-SA 4.0。英文：Simple / English
+        Wiktionary（CC BY-SA 4.0）、Open English Wordnet / Princeton WordNet（CC
+        BY 4.0 与原署名）。
+      </p>
+      <a href="/word-details/NOTICE.md" target="_blank" rel="noreferrer">
+        扩展词库许可与来源
+      </a>
+      <a href="/dictionary/NOTICE.md" target="_blank" rel="noreferrer">
+        中文词库许可与来源
+      </a>
+      <div className="dictionary-links">
+        <a
+          href={`https://zh.wiktionary.org/wiki/${encoded}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          维基词典
+        </a>
+        <a
+          href={`https://simple.wiktionary.org/wiki/${encoded}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Simple Wiktionary
+        </a>
+        <a
+          href={`https://www.oxfordlearnersdictionaries.com/definition/english/${encoded}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          牛津官方查询 ↗
+        </a>
+        <a
+          href={`https://dictionary.cambridge.org/dictionary/english/${encoded}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          剑桥官方查询 ↗
+        </a>
+      </div>
+      <p>外部查询仅在点击后联网；不读取商业词典正文或音频。</p>
+    </section>
+  );
+}

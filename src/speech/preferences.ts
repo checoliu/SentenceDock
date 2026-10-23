@@ -9,6 +9,8 @@ export type VoiceId = (typeof VOICES)[number]["id"];
 export type SpeechPreferences = {
   engine: "kokoro" | "system";
   voice: VoiceId;
+  usVoice: VoiceId;
+  gbVoice: VoiceId;
   accent: "us" | "gb";
   speed: "normal" | "slow";
   systemVoice: string;
@@ -17,6 +19,8 @@ export type SpeechPreferences = {
 export const DEFAULT_SPEECH: SpeechPreferences = {
   engine: "kokoro",
   voice: "af_heart",
+  usVoice: "af_heart",
+  gbVoice: "bf_emma",
   accent: "us",
   speed: "normal",
   systemVoice: "",
@@ -27,12 +31,19 @@ export function parseSpeechPreferences(raw: string | null): SpeechPreferences {
     const v = JSON.parse(raw || "null");
     if (!v || typeof v !== "object") return { ...DEFAULT_SPEECH };
     const accent = v.accent === "gb" ? "gb" : "us";
+    const usVoice =
+      VOICES.find((x) => x.id === v.usVoice && x.accent === "us")?.id ??
+      VOICES.find((x) => x.id === v.voice && x.accent === "us")?.id ??
+      "af_heart";
+    const gbVoice = "bf_emma";
     const voice =
       VOICES.find((x) => x.id === v.voice && x.accent === accent)?.id ??
-      (accent === "gb" ? "bf_emma" : "af_heart");
+      (accent === "gb" ? gbVoice : usVoice);
     return {
       engine: v.engine === "system" ? "system" : "kokoro",
       voice,
+      usVoice,
+      gbVoice,
       accent,
       speed: v.speed === "slow" ? "slow" : "normal",
       systemVoice:
@@ -83,4 +94,11 @@ export class LatestSpeechQueue {
     this.tail = result;
     return result;
   }
+}
+
+export function voiceForAccent(
+  prefs: SpeechPreferences,
+  accent: "us" | "gb",
+): VoiceId {
+  return accent === "gb" ? prefs.gbVoice : prefs.usVoice;
 }

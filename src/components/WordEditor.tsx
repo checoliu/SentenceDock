@@ -8,12 +8,25 @@ import {
 import {
   dictionaryMeaning,
   lookupWord,
-  POS_LABELS,
   type DictionaryResult,
 } from "../dictionary";
 import type { Selection } from "./Reader";
 import { PronounceButton } from "./PronounceButton";
 import { Icon } from "./Icon";
+import {
+  lookupWordDetails,
+  groupChineseSenses,
+  type WordDetails,
+} from "../word-details";
+import { AccentPronunciation } from "./AccentPronunciation";
+import {
+  EnglishDefinitions,
+  ContextExplanation,
+  DictionaryExamples,
+  ExtendedLearning,
+  DictionarySources,
+  sourceTranslation,
+} from "./WordKnowledge";
 import { HelpTip } from "./Hint";
 interface Props {
   selection: Selection;
@@ -21,6 +34,7 @@ interface Props {
   busy: boolean;
   onSave: (card: WordCard) => Promise<boolean>;
   lookup?: typeof lookupWord;
+  detailsLookup?: typeof lookupWordDetails;
 }
 export function WordEditor({
   selection,
@@ -28,6 +42,7 @@ export function WordEditor({
   busy,
   onSave,
   lookup = lookupWord,
+  detailsLookup = lookupWordDetails,
 }: Props) {
   const [lemma, setLemma] = useState(
     existing?.lemma ?? normalizeWord(selection.word),
@@ -40,6 +55,27 @@ export function WordEditor({
   const [result, setResult] = useState<DictionaryResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [details, setDetails] = useState<WordDetails | null>(null);
+  const [detailsError, setDetailsError] = useState(false);
+  const rootsKey = JSON.stringify(result?.lemmas ?? []);
+  useEffect(() => {
+    let active = true;
+    setDetailsError(false);
+    detailsLookup(selection.word, JSON.parse(rootsKey))
+      .then((value) => {
+        if (active) {
+          setDetails(value);
+          if (!manualLemma.current && value.lemmas.length === 1)
+            setLemma(value.lemmas[0]);
+        }
+      })
+      .catch(() => {
+        if (active) setDetailsError(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [selection.word, detailsLookup, rootsKey]);
   const [attempt, setAttempt] = useState(0);
   const [adoptSource, setAdoptSource] = useState(false);
   const manualMeaning = useRef(Boolean(existing));
@@ -56,10 +92,22 @@ export function WordEditor({
     lookup(selection.word, selection.sentence)
       .then((value) => {
         if (!active) return;
-        setResult(value);
+        // Do not present visibly unexpanded source templates as reliable Chinese definitions.
+        const usable = {
+          ...value,
+          entries: value.entries
+            .map((entry) => ({
+              ...entry,
+              senses: entry.senses.filter(
+                (sense) => !/Template:|模板:|\{\{|\}\}/i.test(sense.gloss),
+              ),
+            }))
+            .filter((entry) => entry.senses.length),
+        };
+        setResult(usable);
         setLoading(false);
         if (!manualMeaning.current) {
-          const automatic = dictionaryMeaning(value);
+          const automatic = dictionaryMeaning(usable);
           setMeaning(automatic);
           setOrigin(automatic ? "dictionary" : "manual");
         }
@@ -129,24 +177,40 @@ export function WordEditor({
         .flatMap((e) => e.phonetics) ?? [],
     ),
   ];
+  const groups = groupChineseSenses(result?.entries ?? []);
+  const translation = sourceTranslation(details, selection.sentence);
   return (
     <form
-      className="word-form"
+      className="word-form full-word-card"
       onSubmit={(e) => {
         e.preventDefault();
         void save();
       }}
     >
       <div className="word-topline">
+        <span className="collection-state">
+          {existing ? "已收藏" : "未收藏"}
+        </span>
         <span className={"status-pill " + status}>{STATUS_LABELS[status]}</span>
       </div>
       <h2>{selection.word}</h2>
-      <PronounceButton word={selection.word} />
-      <section className="dictionary-result" aria-label="离线词典结果">
-        <div className="dictionary-heading">
-          <strong>离线英汉词典</strong>
-          <span>Wiktionary</span>
-        </div>
+      {lemma && normalizeWord(lemma) !== normalizeWord(selection.word) && (
+        <p className="word-lemma">
+          原形 / 展开：<strong>{lemma}</strong>
+        </p>
+      )}
+      {details?.lemmas.length &&
+      normalizeWord(lemma) === normalizeWord(selection.word) ? (
+        <p className="word-lemma">
+          词典原形候选：<strong>{details.lemmas.join(" / ")}</strong>
+        </p>
+      ) : null}
+      <AccentPronunciation word={selection.word} details={details} />
+      <section
+        className="knowledge-section chinese-definitions"
+        aria-label="离线词典结果"
+      >
+        <h3>中文释义</h3>
         {loading ? (
           <p role="status">正在读取本机词典…</p>
         ) : error ? (
@@ -160,129 +224,80 @@ export function WordEditor({
               重试词典
             </button>
           </div>
+        ) : !groups.length ? (
+          <p>未收录可靠中文释义，请手动填写。</p>
         ) : (
-          <>
-            {currentPhonetics.length > 0 ? (
-              <p className="current-ipa">{currentPhonetics.join(" · ")}</p>
-            ) : (
-              <p className="dictionary-missing">
-                当前词形音标未收录；下列音标按词头分别标注。
-              </p>
-            )}
-            {result?.expansions.length ? (
-              <p className="dictionary-lemmas">
-                缩写展开：{result.expansions.join(" / ")}
-                {result.expansions.length > 1 ? "（存在歧义）" : ""}
-              </p>
-            ) : null}
-            {result?.lemmas.length ? (
-              <p className="dictionary-lemmas">
-                {result.lemmas.length > 1 ? "可能原形" : "原形"}：
-                {result.lemmas.join(" / ")}
-              </p>
-            ) : null}
-            {!result?.entries.length ? (
-              <p className="dictionary-missing">
-                未收录可靠中文释义，请手动填写。
-              </p>
-            ) : (
-              <>
-                <p className="context-note">{result.contextNote}</p>
-                <div className="dictionary-entries">
-                  {result.entries.map((entry, i) => (
-                    <article
-                      key={entry.word + entry.pos + i}
-                      className="dictionary-entry"
-                    >
-                      <div>
-                        <strong>{entry.word}</strong>
-                        <span>{POS_LABELS[entry.pos] ?? entry.pos}</span>
-                      </div>
-                      {normalizeWord(entry.word) !==
-                        normalizeWord(selection.word) && (
-                        <small>
-                          {entry.phonetics.length
-                            ? entry.phonetics.join(" · ")
-                            : "该词头音标未收录"}
-                        </small>
-                      )}
-                      <ol>
-                        {entry.senses.map((sense, index) => (
-                          <li
-                            key={index}
-                            className={
-                              sense.contextPreferred ? "context-preferred" : ""
-                            }
-                          >
-                            <span>{sense.gloss}</span>
-                            {sense.contextPreferred && <small>语境参考</small>}
-                            <button
-                              type="button"
-                              className="text-button"
-                              aria-label={"填入释义：" + sense.gloss}
-                              onClick={() => useSense(sense.gloss)}
-                            >
-                              填入
-                            </button>
-                          </li>
-                        ))}
-                      </ol>
-                    </article>
-                  ))}
+          groups.map((group, i) => {
+            const render = (
+              sense: (typeof group.senses)[number],
+              j: number,
+            ) => (
+              <li key={j}>
+                <span>{sense.gloss}</span>
+                {sense.contextPreferred && <small>语境参考</small>}
+                <button
+                  type="button"
+                  className="text-button sense-use"
+                  aria-label={"填入释义：" + sense.gloss}
+                  onClick={() => useSense(sense.gloss)}
+                >
+                  填入笔记
+                </button>
+              </li>
+            );
+            return (
+              <article className="meaning-group" key={i}>
+                <div>
+                  <span className="pos-badge">{group.label}</span>
+                  {normalizeWord(group.word) !==
+                    normalizeWord(selection.word) && (
+                    <strong>{group.word}</strong>
+                  )}
                 </div>
-              </>
-            )}
-          </>
+                <ol>{group.senses.slice(0, 4).map(render)}</ol>
+                {group.senses.length > 4 && (
+                  <details>
+                    <summary>其余 {group.senses.length - 4} 条释义</summary>
+                    <ol>{group.senses.slice(4).map(render)}</ol>
+                  </details>
+                )}
+              </article>
+            );
+          })
         )}
-        <p className="dictionary-credit">
-          维基词典贡献者 · CC BY-SA 4.0 ·{" "}
-          <a href="/dictionary/NOTICE.md" target="_blank" rel="noreferrer">
-            本地许可与来源
-          </a>
-        </p>
+        {result?.expansions.length ? (
+          <p>
+            缩写展开：{result.expansions.join(" / ")}
+            {result.expansions.length > 1 ? "（存在歧义）" : ""}
+          </p>
+        ) : null}
+        {currentPhonetics.length > 0 && (
+          <details className="unscoped-ipa">
+            <summary>未标注地域的原词库音标</summary>
+            {currentPhonetics.map((p) => (
+              <span key={p}>{p}</span>
+            ))}
+            <p>不据此判断美音或英音。</p>
+          </details>
+        )}
       </section>
-      <label className="field-label" htmlFor="lemma">
-        词形 / 原形 <span>可手动修正</span>
-      </label>
-      <input
-        id="lemma"
-        required
-        value={lemma}
-        maxLength={100}
-        onChange={(e) => {
-          manualLemma.current = true;
-          setLemma(e.target.value);
-        }}
-      />
-      <label className="field-label" htmlFor="meaning">
-        中文释义{" "}
-        <span>
-          {origin === "dictionary" ? "词典填入，可编辑" : "手动笔记优先"}
-        </span>
-      </label>
-      <textarea
-        id="meaning"
-        rows={3}
-        value={meaning}
-        maxLength={2000}
-        onChange={(e) => {
-          manualMeaning.current = true;
-          setOrigin("manual");
-          setMeaning(e.target.value);
-        }}
-        placeholder="写下你理解的词义…"
-      />
-      <div className="field-help">
-        <HelpTip label="手动释义说明">
-          已有笔记和手动修改优先，自动查词不会覆盖。
-        </HelpTip>
-      </div>
-      <div className="source-quote">
-        <span>当前点击的来源句子</span>
+      <EnglishDefinitions details={details} />
+      {detailsError && (
+        <p role="status" className="knowledge-note">
+          扩展资料暂时不可用，已有词库与手动编辑仍可使用。请确认本地服务正常后重新打开词卡。
+        </p>
+      )}
+      <section className="knowledge-section source-quote" aria-label="来源句子">
+        <h3>来源句子</h3>
         <blockquote>{selection.sentence}</blockquote>
+        {translation ? (
+          <p lang="zh">{translation}</p>
+        ) : (
+          <p className="knowledge-note">暂无可靠中文翻译</p>
+        )}
         <small>— {selection.sourceTitle}</small>
         <PronounceButton word={selection.sentence} compact />
-      </div>
+      </section>
       {differentSource && (
         <div className="saved-source">
           <p>收藏词卡目前关联：{existing!.sourceTitle}</p>
@@ -298,24 +313,71 @@ export function WordEditor({
           <small>不勾选时，保存释义会保留原来的来源关联。</small>
         </div>
       )}
-      <label className="field-label" htmlFor="mastery">
-        掌握状态
-      </label>
-      <select
-        id="mastery"
-        value={status}
-        onChange={(e) => setStatus(e.target.value as Mastery)}
-      >
-        {Object.entries(STATUS_LABELS).map(([key, label]) => (
-          <option key={key} value={key}>
-            {label}
-          </option>
-        ))}
-      </select>
-      <button className="button primary full" disabled={busy} type="submit">
-        <Icon name={existing ? "check" : "plus"} size={18} />
-        {existing ? "保存词卡修改" : "收藏到我的词库"}
-      </button>
+      <ContextExplanation
+        details={details}
+        sentence={selection.sentence}
+        note={result?.contextMatched ? result.contextNote : undefined}
+      />
+      <DictionaryExamples details={details} />
+      <ExtendedLearning details={details} />
+      <section className="knowledge-section manual-notes">
+        <h3>我的学习笔记</h3>
+        <label className="field-label" htmlFor="lemma">
+          词形 / 原形 <span>可手动修正</span>
+        </label>
+        <input
+          id="lemma"
+          required
+          value={lemma}
+          maxLength={100}
+          onChange={(e) => {
+            manualLemma.current = true;
+            setLemma(e.target.value);
+          }}
+        />
+        <label className="field-label" htmlFor="meaning">
+          中文释义{" "}
+          <span>
+            {origin === "dictionary" ? "词典填入，可编辑" : "手动笔记优先"}
+          </span>
+        </label>
+        <textarea
+          id="meaning"
+          rows={3}
+          value={meaning}
+          maxLength={2000}
+          onChange={(e) => {
+            manualMeaning.current = true;
+            setOrigin("manual");
+            setMeaning(e.target.value);
+          }}
+          placeholder="写下你理解的词义…"
+        />
+        <div className="field-help">
+          <HelpTip label="手动释义说明">
+            已有笔记和手动修改优先，自动查词不会覆盖。
+          </HelpTip>
+        </div>
+        <label className="field-label" htmlFor="mastery">
+          掌握状态
+        </label>
+        <select
+          id="mastery"
+          value={status}
+          onChange={(e) => setStatus(e.target.value as Mastery)}
+        >
+          {Object.entries(STATUS_LABELS).map(([key, label]) => (
+            <option key={key} value={key}>
+              {label}
+            </option>
+          ))}
+        </select>
+        <button className="button primary full" disabled={busy} type="submit">
+          <Icon name={existing ? "check" : "plus"} size={18} />
+          {existing ? "保存词卡修改" : "收藏到我的词库"}
+        </button>
+      </section>
+      <DictionarySources word={selection.word} />
     </form>
   );
 }

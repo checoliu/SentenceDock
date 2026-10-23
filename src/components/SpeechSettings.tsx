@@ -132,6 +132,50 @@ export function SpeechSettings() {
           )}
         </div>
       )}
+      <div className="speech-controls" aria-label="双口音默认声线">
+        <label>
+          美音偏好
+          <select
+            aria-label="美音偏好"
+            value={prefs.usVoice}
+            onChange={(e) =>
+              setSpeechPreferences({
+                usVoice: e.target.value as typeof prefs.voice,
+                ...(prefs.accent === "us"
+                  ? { voice: e.target.value as typeof prefs.voice }
+                  : {}),
+              })
+            }
+          >
+            {VOICES.filter((v) => v.accent === "us").map((v) => (
+              <option key={v.id} value={v.id}>
+                {v.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          英音偏好
+          <select
+            aria-label="英音偏好"
+            value={prefs.gbVoice}
+            onChange={(e) =>
+              setSpeechPreferences({
+                gbVoice: e.target.value as typeof prefs.voice,
+                ...(prefs.accent === "gb"
+                  ? { voice: e.target.value as typeof prefs.voice }
+                  : {}),
+              })
+            }
+          >
+            {VOICES.filter((v) => v.accent === "gb").map((v) => (
+              <option key={v.id} value={v.id}>
+                {v.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
       <div className="voice-options" aria-label="Kokoro 声线">
         {VOICES.map((v) => (
           <div className="voice-option" key={v.id}>
@@ -232,7 +276,12 @@ export function SpeechSettings() {
       {state.phase === "playing" && <p role="status">正在播放</p>}
       {state.metrics && (
         <p className="speech-metrics">
-          {state.metrics.cold ? "首次加载" : "复用模型"}{" "}
+          {VOICES.find((v) => v.id === state.activeVoice)?.name} ·{" "}
+          {state.metrics.cacheHit
+            ? "内存缓存"
+            : state.metrics.cold
+              ? "首次加载"
+              : "复用模型"}{" "}
           {(state.metrics.loadMs / 1000).toFixed(2)} 秒 · 生成{" "}
           {(state.metrics.generateMs / 1000).toFixed(2)} 秒 · 音频{" "}
           {state.metrics.duration.toFixed(2)} 秒

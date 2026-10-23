@@ -274,3 +274,36 @@ it("starting a model download invalidates the preceding system utterance", async
     cleanup();
   }
 });
+
+it("reuses audio only for the exact text, voice and speed", async () => {
+  const player = await import("../src/speech/player");
+  const first = player.playSpeech("beautiful", "af_bella");
+  await settle();
+  complete(0);
+  await first;
+  await player.playSpeech("beautiful", "af_bella");
+  expect(frames).toHaveLength(1);
+  expect(starts).toBe(2);
+  const british = player.playSpeech("beautiful", "bf_emma");
+  await settle();
+  expect(frames).toHaveLength(2);
+  expect(frames[1].data.voice).toBe("bf_emma");
+  complete(1);
+  await british;
+  player.setSpeechPreferences({ speed: "slow" });
+  const slow = player.playSpeech("beautiful", "bf_emma");
+  await settle();
+  expect(frames).toHaveLength(3);
+  expect(frames[2].data.speed).toBe(0.8);
+  complete(2);
+  await slow;
+});
+it("keeps independent accent voice preferences when switching accents", async () => {
+  const player = await import("../src/speech/player");
+  player.setSpeechPreferences({ accent: "us", voice: "am_michael" });
+  player.setSpeechPreferences({ accent: "gb", voice: "bf_emma" });
+  player.setSpeechPreferences({ accent: "us" });
+  expect(
+    JSON.parse(localStorage.getItem("sentence-dock.speech.v1")!).voice,
+  ).toBe("am_michael");
+});

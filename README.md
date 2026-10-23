@@ -90,3 +90,11 @@ python3 scripts/build_dictionary.py /path/to/raw-wiktextract-data.jsonl.gz
 导航「字幕学习」后主动开始共享；调整字幕区，约每2秒本机英文OCR，冻结后修正、点击单词和收藏。冻结不暂停原视频，也不停止共享。停止或离开页面会释放画面与OCR Worker。Worker、WASM及英文模型均为本地资源，`predev`/`prebuild` 从锁定 npm 包准备资源；不访问 CDN，不保存或上传截图/视频。
 
 原创测试页为 `/ocr-test.html`。使用步骤、人工 Mac Chrome 验收、识别/权限/递归/DRM限制和第三方许可见 [CAPTURE](docs/CAPTURE.md)。英汉词库数据完全保留，未改变全项目代码许可证。
+
+## 完整单词卡
+
+点击单词后显示独立美音/英音按钮与各自来源 IPA、分词性中文义项、简洁英文释义、来源句子、词典例句与默认收起的拓展学习（已有词组、同反义词、词形、派生关系、句型）。缺少可靠内容则隐藏；缺少对应 IPA 或翻译则明确显示缺失。手动笔记优先，收藏和复习数据不迁移。700ms 悬浮预览仍只有简短释义。
+
+美音/英音偏好在「数据与设置」分别保存，卡片可直接点播；兼容正常/慢速，连续点击取消旧播放。已生成音频按文本/声线/语速保存在有界内存缓存，刷新后不保留，不自动播放。不承诺 TTS 对 record 等异读词按词性选择正确读法，可配合原句朗读核对。
+
+扩展词库约 14 MiB gzip，157,222 词头，同源分片按需读取；无需外部查词服务。须使用支持 DecompressionStream 的现代 Mac Chrome。数据及许可见 [词典核实](docs/DICTIONARY.md)、[扩展数据归属](public/word-details/NOTICE.md)，真实验收记录见 [词卡验收](docs/WORD-CARD-VALIDATION.md)。没有生成虚假音标、翻译或商业词典内容。

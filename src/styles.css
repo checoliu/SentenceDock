@@ -2844,3 +2844,250 @@ textarea::placeholder {
 .voice-option small {
   line-height: 1.5;
 }
+
+/* Complete word cards retain the existing palette and reusable panel shell. */
+.full-word-card h2 {
+  font-size: 34px;
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+.full-word-card h3 {
+  font-size: 15px;
+  color: var(--green);
+  margin: 0 0 12px;
+}
+.full-word-card h4 {
+  font-size: 14px;
+  margin: 14px 0 8px;
+}
+.collection-state,
+.word-lemma {
+  color: #526654;
+  font-size: 13px;
+}
+.word-topline:has(.collection-state) {
+  justify-content: space-between;
+}
+.word-lemma {
+  margin: 0 0 14px;
+}
+.accent-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.accent-play {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 10px;
+  border: 1px solid #d7e1cc;
+  background: #f6f8ee;
+  border-radius: 10px;
+  text-align: left;
+}
+.accent-play:hover {
+  background: #edf3dd;
+  border-color: #93ad77;
+}
+.accent-play strong {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+  color: #244c3f;
+}
+.ipa-reading {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ipa-reading b {
+  font-size: 11px;
+  font-weight: 500;
+  color: #526654;
+}
+.ipa-missing {
+  color: #596b5b;
+  font-size: 13px;
+}
+.accent-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px 0 2px;
+  font-size: 12px;
+}
+.accent-tools label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.accent-tools select {
+  width: auto;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.knowledge-section {
+  border-top: 1px solid #e2e8db;
+  padding-top: 18px;
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.knowledge-section p {
+  margin: 8px 0;
+}
+.knowledge-section small,
+.knowledge-note {
+  display: block;
+  color: #526654;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.knowledge-note {
+  margin: 8px 0;
+}
+.knowledge-section ol,
+.knowledge-section ul {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+.knowledge-section li {
+  margin: 8px 0;
+}
+.knowledge-section summary {
+  color: #244c3f;
+  font-size: 13px;
+  padding: 7px 0;
+  cursor: pointer;
+}
+.knowledge-section summary:focus-visible {
+  outline: 2px solid #93ac75;
+  outline-offset: 2px;
+}
+.pos-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #365e45;
+  padding: 2px 7px;
+  background: #eef3e4;
+  border-radius: 5px;
+  margin-right: 6px;
+}
+.meaning-group + .meaning-group {
+  margin-top: 14px;
+}
+.meaning-group ol {
+  padding-left: 22px;
+}
+.sense-use {
+  margin-left: 8px;
+  padding: 3px 0;
+  font-size: 11px;
+  text-decoration: underline;
+}
+.english-definitions p {
+  margin: 6px 0 3px;
+}
+.full-word-card .source-quote {
+  padding: 16px;
+  background: #f5f7ed;
+  border-radius: 10px;
+  border: 0;
+  margin-top: 18px;
+}
+.full-word-card blockquote {
+  margin: 8px 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.7;
+  color: #2e493b;
+}
+.dictionary-examples blockquote {
+  font-family: inherit;
+  font-size: 14px;
+}
+.example-sense {
+  display: block;
+  margin-top: 3px;
+}
+.context-explanation {
+  background: #fafbf5;
+  border-radius: 8px;
+  padding: 14px;
+}
+.extended-learning > summary {
+  font-size: 15px;
+  font-weight: 600;
+}
+.relation-sense {
+  border-left: 2px solid #d8e5c2;
+  padding-left: 12px;
+  margin: 12px 0;
+}
+.word-forms {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.word-forms > div {
+  display: grid;
+  grid-template-columns: minmax(85px, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.word-forms dt {
+  color: #526654;
+  font-size: 12px;
+}
+.word-forms dd {
+  margin: 0;
+}
+.unscoped-ipa {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #526654;
+}
+.unscoped-ipa > span {
+  display: block;
+}
+.dictionary-sources {
+  font-size: 12px;
+}
+.dictionary-sources a {
+  display: inline-block;
+  text-decoration: underline;
+  margin: 4px 10px 4px 0;
+}
+.full-word-card .manual-notes .full {
+  margin-top: 16px;
+}
+@media (min-width: 1051px) {
+  .word-panel:not(.collapsed):has(.full-word-card) {
+    width: 400px;
+  }
+  .app-shell:has(.full-word-card):has(.word-panel:not(.collapsed)) .reader-main,
+  .app-shell:has(.full-word-card):has(.word-panel:not(.collapsed))
+    .capture-layout,
+  .app-shell:has(.full-word-card):has(.word-panel:not(.collapsed)) .wide-view {
+    max-width: calc(100% - 440px);
+  }
+}
+@media (max-width: 720px) {
+  .word-panel:not(.collapsed):has(.full-word-card) {
+    width: calc(100vw - 24px);
+    right: 12px;
+    max-height: 82dvh;
+  }
+  .full-word-card {
+    padding: 16px;
+  }
+  .full-word-card h2 {
+    font-size: 30px;
+  }
+}

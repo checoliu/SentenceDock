@@ -1,0 +1,200 @@
+// @vitest-environment jsdom
+import React from "react";
+import { afterEach, expect, it, vi } from "vitest";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { readFile } from "node:fs/promises";
+import { gunzipSync } from "node:zlib";
+import { createWordDetails } from "../src/word-details";
+import { DEFAULT_SPEECH } from "../src/speech/preferences";
+const player = vi.hoisted(() => ({
+  playSpeech: vi.fn(),
+  stopSpeech: vi.fn(),
+  setSpeechPreferences: vi.fn(),
+  useSpeech: vi.fn(),
+}));
+vi.mock("../src/speech/player", () => player);
+import { AccentPronunciation } from "../src/components/AccentPronunciation";
+import { WordEditor } from "../src/components/WordEditor";
+const details = createWordDetails(async (name) =>
+  JSON.parse(
+    gunzipSync(
+      await readFile(
+        new URL("../public/word-details/" + name, import.meta.url),
+      ),
+    ).toString(),
+  ),
+);
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+});
+function prefs() {
+  player.useSpeech.mockReturnValue({
+    preferences: {
+      ...DEFAULT_SPEECH,
+      usVoice: "am_michael",
+      gbVoice: "bf_emma",
+    },
+    phase: "idle",
+    activeText: "",
+    message: "",
+  });
+}
+it("independent accent buttons use different saved voices and independently sourced IPA", async () => {
+  prefs();
+  const data = await details.lookup("record");
+  render(<AccentPronunciation word="record" details={data} />);
+  const us = screen.getByRole("button", { name: "播放 record 的美音" });
+  const gb = screen.getByRole("button", { name: "播放 record 的英音" });
+  expect(us.textContent).toContain("/ˈrɛkɚd/");
+  expect(gb.textContent).toContain("/ˈrɛkɔːd/");
+  expect(gb.textContent).not.toContain("/ˈrɛkɚd/");
+  fireEvent.click(us);
+  fireEvent.click(gb);
+  expect(player.playSpeech.mock.calls).toEqual([
+    ["record", "am_michael"],
+    ["record", "bf_emma"],
+  ]);
+});
+it("missing regional IPA remains missing even if a generic IPA is available", () => {
+  prefs();
+  render(
+    <AccentPronunciation
+      word="test"
+      details={{
+        query: "test",
+        lemmas: [],
+        entries: [
+          {
+            word: "test",
+            pos: "noun",
+            pronunciations: [{ ipa: "/generic/", accent: "unknown" }],
+            senses: [],
+          },
+        ],
+      }}
+    />,
+  );
+  expect(screen.getAllByText("暂无音标")).toHaveLength(2);
+  expect(screen.queryByText("/generic/")).toBeNull();
+  expect(player.playSpeech).not.toHaveBeenCalled();
+});
+it("full card presents sourced sections while preserving manual meaning and the exact source", async () => {
+  prefs();
+  const selection = {
+    word: "preserve",
+    sentence: "We preserve food.",
+    sourceTitle: "Personal reading",
+  };
+  const existing = {
+    id: "preserve",
+    original: "preserve",
+    lemma: "preserve",
+    meaning: "我的保留笔记",
+    sentence: "Old source sentence.",
+    sourceTitle: "Old source",
+    status: "learning",
+    createdAt: 1,
+    updatedAt: 2,
+    reviews: 3,
+    dueAt: 4,
+  };
+  const save = vi.fn(async () => true);
+  render(
+    <WordEditor
+      selection={selection}
+      existing={existing}
+      busy={false}
+      onSave={save}
+      detailsLookup={(w, l) => details.lookup(w, l)}
+      lookup={async () => ({
+        query: "preserve",
+        lemmas: [],
+        expansions: [],
+        entries: [
+          {
+            word: "preserve",
+            pos: "verb",
+            phonetics: [],
+            senses: [{ gloss: "保存", tags: ["transitive"], topics: [] }],
+          },
+        ],
+        contextMatched: false,
+        contextNote: "",
+      })}
+    />,
+  );
+  await screen.findByRole("heading", { name: "英文释义" });
+  expect(screen.getByRole("heading", { name: "来源句子" })).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "词典例句" })).toBeTruthy();
+  expect(screen.getByText("拓展学习").closest("details").open).toBe(false);
+  expect(screen.getByLabelText(/中文释义/).value).toBe("我的保留笔记");
+  fireEvent.click(screen.getByRole("button", { name: "保存词卡修改" }));
+  await waitFor(() => expect(save).toHaveBeenCalled());
+  expect(save.mock.calls[0][0]).toMatchObject({
+    original: "preserve",
+    meaning: "我的保留笔记",
+    sentence: "Old source sentence.",
+    reviews: 3,
+  });
+  expect(screen.queryByText("应用原创例句")).toBeNull();
+});
+it("does not mistake equivalent noun/verb IPA variants for a heteronym", async () => {
+  prefs();
+  render(
+    <AccentPronunciation
+      word="preserve"
+      details={await details.lookup("preserve")}
+    />,
+  );
+  expect(screen.queryByText(/该词存在异读/)).toBeNull();
+  expect(
+    screen
+      .getByRole("button", { name: "播放 preserve 的美音" })
+      .querySelectorAll(".ipa-reading"),
+  ).toHaveLength(2);
+});
+it("uses a sourced inflection lemma without losing the clicked spelling or saving unexpanded template noise", async () => {
+  prefs();
+  render(
+    <WordEditor
+      selection={{
+        word: "realized",
+        sentence: "I realized that it was true.",
+        sourceTitle: "Reading",
+      }}
+      busy={false}
+      onSave={vi.fn()}
+      detailsLookup={(w, l) => details.lookup(w, l)}
+      lookup={async () => ({
+        query: "realized",
+        lemmas: [],
+        expansions: [],
+        entries: [
+          {
+            word: "realized",
+            pos: "verb",
+            phonetics: [],
+            senses: [{ gloss: ":Template:之過去式", tags: [], topics: [] }],
+          },
+        ],
+        contextMatched: false,
+        contextNote: "",
+      })}
+    />,
+  );
+  await waitFor(() =>
+    expect(screen.getByLabelText(/词形 \/ 原形/).value).toBe("realize"),
+  );
+  expect(
+    screen.getByRole("heading", { name: "realized", exact: true }),
+  ).toBeTruthy();
+  expect(screen.getByLabelText(/中文释义/).value).toBe("");
+  expect(screen.getByText("未收录可靠中文释义，请手动填写。")).toBeTruthy();
+});

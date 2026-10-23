@@ -1,0 +1,290 @@
+import { normalizeWord } from "./domain";
+import type { DictionaryEntry, DictionarySense } from "./dictionary";
+export interface LexicalExample {
+  text: string;
+  translation?: string;
+}
+export interface LexicalSense {
+  id: string;
+  definition: string;
+  tags: string[];
+  examples: LexicalExample[];
+  synonyms: string[];
+  antonyms: string[];
+  derived: string[];
+  frames: string[];
+}
+export interface LexicalEntry {
+  word: string;
+  pos: string;
+  source: "simple" | "ewn";
+  pronunciations: {
+    ipa: string;
+    accent: "us" | "gb" | "unknown";
+    source: string;
+    tags: string[];
+  }[];
+  forms: { word: string; tags: string[] }[];
+  related: string[];
+  phrases?: { word: string; definition: string; source: "simple" | "ewn" }[];
+  senses: LexicalSense[];
+}
+export interface WordDetails {
+  query: string;
+  entries: LexicalEntry[];
+  lemmas: string[];
+}
+export const DETAIL_SOURCES = {
+  simple: { name: "Simple Wiktionary", license: "CC BY-SA 4.0" },
+  ewn: { name: "Open English Wordnet", license: "CC BY 4.0" },
+  "en-wikt": { name: "English Wiktionary", license: "CC BY-SA 4.0" },
+};
+function validate(entries: unknown): LexicalEntry[] {
+  if (!Array.isArray(entries)) throw Error("扩展词条格式错误。");
+  for (const e of entries) {
+    if (
+      !e ||
+      typeof e.word !== "string" ||
+      typeof e.pos !== "string" ||
+      !(e.source === "simple" || e.source === "ewn") ||
+      !Array.isArray(e.senses) ||
+      !Array.isArray(e.pronunciations) ||
+      !Array.isArray(e.forms) ||
+      !Array.isArray(e.related)
+    )
+      throw Error("扩展词条损坏。");
+    for (const s of e.senses)
+      if (
+        !s ||
+        typeof s.id !== "string" ||
+        typeof s.definition !== "string" ||
+        ![
+          s.tags,
+          s.examples,
+          s.synonyms,
+          s.antonyms,
+          s.derived,
+          s.frames,
+        ].every(Array.isArray) ||
+        !s.examples.every(
+          (x: LexicalExample) =>
+            !!x &&
+            typeof x.text === "string" &&
+            x.text.trim().length > 0 &&
+            (x.translation === undefined || typeof x.translation === "string"),
+        ) ||
+        ![
+          ...s.tags,
+          ...s.synonyms,
+          ...s.antonyms,
+          ...s.derived,
+          ...s.frames,
+        ].every((x) => typeof x === "string")
+      )
+        throw Error("扩展义项损坏。");
+    if (
+      !e.pronunciations.every(
+        (p: LexicalEntry["pronunciations"][number]) =>
+          !!p &&
+          typeof p.ipa === "string" &&
+          ["us", "gb", "unknown"].includes(p.accent) &&
+          typeof p.source === "string" &&
+          Array.isArray(p.tags) &&
+          p.tags.every((x: unknown) => typeof x === "string"),
+      ) ||
+      !e.forms.every(
+        (f: LexicalEntry["forms"][number]) =>
+          !!f &&
+          typeof f.word === "string" &&
+          Array.isArray(f.tags) &&
+          f.tags.every((x: unknown) => typeof x === "string"),
+      ) ||
+      !e.related.every((x: unknown) => typeof x === "string") ||
+      (e.phrases !== undefined &&
+        (!Array.isArray(e.phrases) ||
+          !e.phrases.every(
+            (p: NonNullable<LexicalEntry["phrases"]>[number]) =>
+              !!p &&
+              typeof p.word === "string" &&
+              typeof p.definition === "string" &&
+              ["simple", "ewn"].includes(p.source),
+          )))
+    )
+      throw Error("扩展音标或词形损坏。");
+  }
+  return entries as LexicalEntry[];
+}
+export function createWordDetails(load: (name: string) => Promise<unknown>) {
+  const cache = new Map<string, Promise<unknown>>();
+  function asset(name: string) {
+    let value = cache.get(name);
+    if (!value) {
+      value = load(name).catch((e) => {
+        cache.delete(name);
+        throw e;
+      });
+      cache.set(name, value);
+    }
+    return value;
+  }
+  async function entries(word: string) {
+    const w = normalizeWord(word);
+    const bucket = /^[a-z]/.test(w) ? w[0] : "_";
+    const shard = await asset(bucket + ".json.gz");
+    if (!shard || typeof shard !== "object" || Array.isArray(shard))
+      throw Error("扩展词库格式错误。");
+    return validate(
+      Object.hasOwn(shard, w) ? (shard as Record<string, unknown>)[w] : [],
+    );
+  }
+  return {
+    async lookup(query: string, roots: string[] = []): Promise<WordDetails> {
+      const key = normalizeWord(query);
+      if (!/^[a-z][a-z.' -]{0,99}$/.test(key))
+        return { query, entries: [], lemmas: [] };
+      const [direct, index] = await Promise.all([
+        entries(key),
+        asset("forms.json.gz"),
+      ]);
+      if (!index || typeof index !== "object" || Array.isArray(index))
+        throw Error("扩展词形索引损坏。");
+      const forms = Object.hasOwn(index, key)
+        ? (index as Record<string, unknown>)[key]
+        : [];
+      if (!Array.isArray(forms) || !forms.every((x) => typeof x === "string"))
+        throw Error("扩展词形索引损坏。");
+      const lemmas = [...new Set([...roots, ...forms])]
+        .filter((x) => normalizeWord(x) !== key)
+        .slice(0, 8);
+      const restored = (await Promise.all(lemmas.map(entries))).flat();
+      const rows = [...direct, ...restored];
+      const exact = direct.filter((e) => e.word === query);
+      return {
+        query,
+        lemmas,
+        entries: exact.length
+          ? rows.filter(
+              (e) => normalizeWord(e.word) !== key || e.word === query,
+            )
+          : rows,
+      };
+    },
+  };
+}
+const local = createWordDetails(async (name) => {
+  const response = await fetch("/word-details/" + name, {
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+  });
+  if (!response.ok || !response.body) throw Error("扩展词库不可用。");
+  const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+  return new Response(stream).json();
+});
+export const lookupWordDetails = (word: string, lemmas: string[] = []) =>
+  local.lookup(word, lemmas);
+export function accentIPA(
+  detail: Pick<WordDetails, "entries"> | null,
+  word: string,
+  accent: "us" | "gb",
+) {
+  const rows = (detail?.entries ?? [])
+    .filter((e) => normalizeWord(e.word) === normalizeWord(word))
+    .flatMap((e) =>
+      e.pronunciations
+        .filter((p) => p.accent === accent)
+        .map((p) => ({ ...p, pos: e.pos })),
+    );
+  return rows.filter(
+    (p, i, all) =>
+      all.findIndex((v) => v.ipa === p.ipa && v.pos === p.pos) === i,
+  );
+}
+const POS: Record<string, string> = {
+  noun: "n. 名词",
+  verb: "v. 动词",
+  adj: "adj. 形容词",
+  adv: "adv. 副词",
+  pron: "pron. 代词",
+  prep: "prep. 介词",
+  conj: "conj. 连词",
+  det: "det. 限定词",
+  intj: "interj. 感叹词",
+  num: "num. 数词",
+  phrase: "phr. 短语",
+  name: "专有名词",
+  article: "冠词",
+  contraction: "缩约形式",
+  abbrev: "缩写",
+};
+export function lexicalPOS(pos: string, tags: string[] = []) {
+  if (pos === "verb") {
+    const all = tags.join(" ").toLowerCase();
+    const trans = /(^|\s|&)transitive(?:\s|$|&)/.test(all);
+    const intr = all.includes("intransitive");
+    if (trans && intr) return "vt./vi. 及物 / 不及物动词";
+    if (trans) return "vt. 及物动词";
+    if (intr) return "vi. 不及物动词";
+  }
+  return POS[pos] ?? pos;
+}
+export function groupChineseSenses(entries: DictionaryEntry[]) {
+  const groups: { word: string; label: string; senses: DictionarySense[] }[] =
+    [];
+  for (const entry of entries)
+    for (const sense of entry.senses) {
+      const label = lexicalPOS(entry.pos, sense.tags);
+      let group = groups.find(
+        (g) => g.word === entry.word && g.label === label,
+      );
+      if (!group) {
+        group = { word: entry.word, label, senses: [] };
+        groups.push(group);
+      }
+      if (!group.senses.some((s) => s.gloss === sense.gloss))
+        group.senses.push(sense);
+    }
+  return groups;
+}
+const comparable = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[’]/g, "'")
+    .replace(/[^a-z0-9' ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+export function contextEvidence(detail: WordDetails | null, sentence: string) {
+  const exact =
+    detail?.entries.flatMap((entry) =>
+      entry.senses
+        .filter((s) =>
+          s.examples.some((e) => comparable(e.text) === comparable(sentence)),
+        )
+        .map((s) => ({ entry, sense: s })),
+    ) ?? [];
+  if (exact.length)
+    return {
+      kind: "exact" as const,
+      candidates: exact,
+      note: "原句与下列词典例句一致，可据此核对义项；不同来源仍分别列出。",
+    };
+  const text = comparable(sentence);
+  const query = normalizeWord(detail?.query ?? "");
+  const grammar = text.includes(query + " that ")
+    ? (detail?.entries.flatMap((entry) =>
+        entry.senses
+          .filter((s) => s.frames.some((f) => /\bthat\b/i.test(f)))
+          .map((s) => ({ entry, sense: s })),
+      ) ?? [])
+    : [];
+  if (grammar.length)
+    return {
+      kind: "grammar" as const,
+      candidates: grammar,
+      note: "检测到 that 从句，与下列词典句型相符。这是语法线索，不能单独确定具体词义。",
+    };
+  return {
+    kind: "uncertain" as const,
+    candidates: [],
+    note: "当前原句不足以可靠确定具体词义，请结合下面的词典义项核对。",
+  };
+}

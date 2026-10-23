@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { SpeechAudioCache } from "./audio-cache";
 import { speakLocalWord } from "../speech";
 import { downloadModel, modelCached } from "./model";
 import {
@@ -8,6 +9,7 @@ import {
   SPEECH_KEY,
   splitSpeechText,
   VOICES,
+  voiceForAccent,
   type SpeechPreferences,
   type VoiceId,
 } from "./preferences";
@@ -18,6 +20,7 @@ type Metrics = {
   generateMs: number;
   duration: number;
   cold: boolean;
+  cacheHit?: boolean;
 };
 type State = {
   preferences: SpeechPreferences;
@@ -27,6 +30,7 @@ type State = {
   progress: number;
   metrics: Metrics | null;
   activeText: string;
+  activeVoice?: VoiceId;
 };
 function readPreferences() {
   try {
@@ -61,13 +65,13 @@ export function useSpeech() {
 export function setSpeechPreferences(update: Partial<SpeechPreferences>) {
   stopSpeech();
   const raw = { ...state.preferences, ...update };
-  if (update.accent && !update.voice)
-    raw.voice =
-      update.accent === "gb"
-        ? "bf_emma"
-        : VOICES.find((v) => v.id === raw.voice)?.accent === "us"
-          ? raw.voice
-          : "af_heart";
+  if (update.voice) {
+    const picked = VOICES.find((v) => v.id === update.voice);
+    if (picked) {
+      raw.accent = picked.accent;
+      raw[picked.accent === "us" ? "usVoice" : "gbVoice"] = picked.id;
+    }
+  } else if (update.accent) raw.voice = voiceForAccent(raw, update.accent);
   if (update.accent && !update.systemVoice) raw.systemVoice = "";
   const preferences = parseSpeechPreferences(JSON.stringify(raw));
   patch({ preferences, message: "" });
@@ -124,6 +128,7 @@ type AudioResult = Metrics & {
   audio: Float32Array<ArrayBuffer>;
   sampleRate: number;
 };
+const audioCache = new SpeechAudioCache<AudioResult>();
 let pending:
   | {
       id: number;
@@ -184,7 +189,27 @@ export function stopSpeech() {
   if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
   patch({ phase: download ? "downloading" : "idle", activeText: "" });
 }
-function systemPlay(text: string, token: number, notice = "") {
+function systemPlay(
+  text: string,
+  token: number,
+  notice = "",
+  override?: VoiceId,
+) {
+  const accent = override
+    ? VOICES.find((v) => v.id === override)!.accent
+    : undefined;
+  if (
+    accent &&
+    (typeof speechSynthesis === "undefined" ||
+      !speechSynthesis
+        .getVoices()
+        .some(
+          (v) =>
+            v.localService &&
+            v.lang.toLowerCase().replace("_", "-").startsWith(`en-${accent}`),
+        ))
+  )
+    throw new Error("未检测到对应口音的本地声音，请启用 Kokoro。");
   const finish = () => {
     if (generation === token)
       patch({ phase: "idle", activeText: notice ? text : "" });
@@ -196,14 +221,20 @@ function systemPlay(text: string, token: number, notice = "") {
       if (generation === token)
         patch({ phase: "idle", message: m, activeText: text });
     },
-    state.preferences,
+    override
+      ? { ...state.preferences, accent, systemVoice: "" }
+      : state.preferences,
   );
   patch({ phase: "playing", message: notice, activeText: text });
 }
 export async function playSpeech(text: string, override?: VoiceId) {
   stopSpeech();
   const token = generation;
-  patch({ message: "", metrics: null });
+  patch({
+    message: "",
+    metrics: null,
+    activeVoice: override ?? state.preferences.voice,
+  });
   try {
     splitSpeechText(text);
   } catch (e) {
@@ -227,6 +258,7 @@ export async function playSpeech(text: string, override?: VoiceId) {
         text,
         token,
         "AI 模型尚未下载。当前使用系统本地声音；请到「数据与设置」启用 Kokoro。",
+        override,
       );
       return;
     }
@@ -236,9 +268,23 @@ export async function playSpeech(text: string, override?: VoiceId) {
     await context.resume();
     if (generation !== token) return;
     patch({ phase: "generating", activeText: text, cached: true });
-    const audio = await queue.run(() =>
-      generate(text, override ?? prefs.voice, prefs.speed === "slow" ? 0.8 : 1),
-    );
+    const voice = override ?? prefs.voice;
+    const speed = prefs.speed === "slow" ? 0.8 : 1;
+    const cacheKey = JSON.stringify([text, voice, speed]);
+    const audio = await queue.run(async () => {
+      const cached = audioCache.get(cacheKey);
+      if (cached)
+        return {
+          ...cached,
+          loadMs: 0,
+          generateMs: 0,
+          cold: false,
+          cacheHit: true,
+        };
+      const generated = await generate(text, voice, speed);
+      audioCache.set(cacheKey, generated);
+      return generated;
+    });
     if (!audio || generation !== token) return;
     const buffer = context.createBuffer(
       1,
@@ -270,13 +316,14 @@ export async function playSpeech(text: string, override?: VoiceId) {
         generateMs: audio.generateMs,
         duration: buffer.duration,
         cold: audio.cold,
+        cacheHit: audio.cacheHit,
       },
     });
   } catch (e) {
     if (generation !== token) return;
     const detail = e instanceof Error ? e.message : "AI 语音不可用。";
     try {
-      systemPlay(text, token, detail + " 已切换系统本地声音。");
+      systemPlay(text, token, detail + " 已切换系统本地声音。", override);
     } catch {
       patch({
         phase: "idle",
@@ -290,6 +337,7 @@ if (typeof window !== "undefined")
   window.addEventListener("pagehide", () => {
     stopSpeech();
     releaseWorker();
+    audioCache.clear();
     void context?.close().catch(() => {});
     context = undefined;
   });

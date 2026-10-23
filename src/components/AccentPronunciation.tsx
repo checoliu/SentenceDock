@@ -1,0 +1,117 @@
+import { useEffect } from "react";
+import { accentIPA, lexicalPOS, type WordDetails } from "../word-details";
+import { voiceForAccent, VOICES } from "../speech/preferences";
+import {
+  playSpeech,
+  stopSpeech,
+  setSpeechPreferences,
+  useSpeech,
+} from "../speech/player";
+import { Icon } from "./Icon";
+export function AccentPronunciation({
+  word,
+  details,
+}: {
+  word: string;
+  details: WordDetails | null;
+}) {
+  const state = useSpeech();
+  const active = state.activeText === word;
+  useEffect(() => () => stopSpeech(), [word]);
+  const byPOS = new Map<string, Set<string>>();
+  for (const reading of accentIPA(details, word, "us")) {
+    const group = byPOS.get(reading.pos) ?? new Set<string>();
+    group.add(reading.ipa.replace(/[\/\[\]]/g, "").trim());
+    byPOS.set(reading.pos, group);
+  }
+  const groups = [...byPOS.values()];
+  const heteronym = groups.some((a) =>
+    groups.some((b) => a.size !== b.size || [...a].some((p) => !b.has(p))),
+  );
+  return (
+    <section className="accent-pronunciation" aria-label="美音与英音">
+      <div className="accent-pair">
+        {(["us", "gb"] as const).map((accent) => {
+          const label = accent === "us" ? "美音" : "英音";
+          const voice = voiceForAccent(state.preferences, accent);
+          const readings = accentIPA(details, word, accent);
+          const current = active && state.activeVoice === voice;
+          return (
+            <button
+              className="accent-play"
+              type="button"
+              key={accent}
+              aria-label={`播放 ${word} 的${label}`}
+              aria-busy={current && state.phase === "generating"}
+              disabled={state.phase === "downloading"}
+              onClick={() => void playSpeech(word, voice)}
+            >
+              <strong>
+                <Icon name="volume" size={17} />
+                {label}
+              </strong>
+              {readings.length ? (
+                readings
+                  .filter(
+                    (p, i, all) => all.findIndex((v) => v.pos === p.pos) === i,
+                  )
+                  .slice(0, 4)
+                  .map((p, i) => (
+                    <span className="ipa-reading" key={i}>
+                      <b>{lexicalPOS(p.pos).split(" ")[0]}</b> {p.ipa}
+                    </span>
+                  ))
+              ) : (
+                <span className="ipa-missing">暂无音标</span>
+              )}
+              {current && state.phase === "generating" && (
+                <span>正在生成…</span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      <div className="accent-tools">
+        <label>
+          语速
+          <select
+            aria-label="单词发音语速"
+            value={state.preferences.speed}
+            onChange={(e) =>
+              setSpeechPreferences({
+                speed: e.target.value as "normal" | "slow",
+              })
+            }
+          >
+            <option value="normal">正常</option>
+            <option value="slow">慢速</option>
+          </select>
+        </label>
+        {active && state.phase !== "idle" && (
+          <button type="button" className="text-button" onClick={stopSpeech}>
+            停止发音
+          </button>
+        )}
+        {active && state.phase === "playing" && (
+          <span role="status">
+            {state.metrics
+              ? (VOICES.find((v) => v.id === state.activeVoice)?.name ??
+                "Kokoro")
+              : "系统本地声音"}
+            {state.metrics?.cacheHit ? " · 内存缓存" : ""}
+          </span>
+        )}
+      </div>
+      {heteronym && (
+        <p className="knowledge-note">
+          该词存在异读，音标按词性列出；合成语音未按词性校准，可朗读原句核对。
+        </p>
+      )}
+      {active && state.message && (
+        <p className="speech-notice" role="status">
+          {state.message}
+        </p>
+      )}
+    </section>
+  );
+}

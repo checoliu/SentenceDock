@@ -52,3 +52,9 @@ Tesseract.js 7.0.0、tesseract.js-core 7.0.0 按 Apache-2.0 使用。英文模�
 ## 本地 AI 发音
 
 Kokoro/模型 Apache-2.0、Transformers Apache-2.0、ONNX MIT 与 phonemizer/eSpeak 的混合许可、固定版本、来源及完整许可路径均见 [SPEECH.md](SPEECH.md)。只用浏览器内存生成音频，模型按需确认下载，模型不入 Git。没有改变代码整体许可或词库数据。
+
+## 完整词卡扩展数据
+
+新增 public/word-details 的 Simple / English Wiktionary（CC BY-SA 4.0）与 Open English Wordnet 2025 core（CC BY 4.0、Princeton WordNet 原归属）。组合加工数据按 CC BY-SA 4.0，独立数据许可、来源、固定版本/哈希与变更声明随包提供，不扩展为应用代码许可证。数据可离线及商业使用，发布须保留归属、原许可及相同方式共享 Wiktionary 派生数据的义务。未采用授权风险未排除的 ECDICT 或 GPL 英式 ipa-dict 内容。全文见 public/word-details/NOTICE.md 和 DICTIONARY.md。
+
+原材料中文翻译、语境语义、例句翻译及易混词均不通过模型生成；仅显示实际授权来源已有内容。语境匹配不足则明确不确定。音频仅留短期内存 LRU，不落入学习备份，不改变数据库结构。

@@ -47,3 +47,29 @@
 ## V0.2 复核
 
 词库及补充快照未修改。署名、原始SHA-256、来源和修订号保持原样；新增OCR软件/英文识别模型的独立许可见 CAPTURE.md 和 public/ocr/NOTICE.md。词典数据许可不扩展为整个项目的代码许可证；本阶段未改全项目代码许可。
+
+## 完整词卡扩展核实（2026-10-24）
+
+通过 GitHub 官方连接逐一读取候选 README/许可证、EWN 最新提交；数据许可与抽取软件许可分别核对。固定证据与完整归属在 [扩展 NOTICE](../public/word-details/NOTICE.md)、[manifest](../public/word-details/manifest.json)。应用代码许可证未改变，原 public/dictionary 数据与数据库均未修改。
+
+| 资源 | 数据来源、实际许可及义务 | 集成决定 |
+| --- | --- | --- |
+| Wiktionary / Kaikki | Simple Wiktionary 原始抽取（2026-10-02 转储 / 10-21 抽取），文本 CC BY-SA 4.0；beautiful / understood 的 English Wiktionary 逐词 IPA 快照亦同许可。保留贡献者署名、逐词入口、许可和变更说明；派生数据须同许可。可离线、商业使用。Kaikki/Wiktextract MIT 只涉及程序。 | 新增英文释义、例句、词形与带显式地域的 IPA；旧中文词库保留。无可靠中文翻译不补写。 |
+| [globalwordnet/english-wordnet](https://github.com/globalwordnet/english-wordnet) | 2025 core，原 XML 固定哈希；仓库核验 HEAD 45fdb60396dc804526b85f21a23c59983c2c396a。EWN CC BY 4.0，继承 Princeton WordNet 归属与免责。可离线、商业使用，无 GPL 要求；保留两套原文许可。 | 英文义项、按 sense ID 的同义/反义/派生关系及句型；不使用 Plus/namenet。 |
+| [open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict) | README blob 1410e97ecfcd7109d5da21bc9a3a8da6db83a36d 明示默认 MIT 不替代第三方许可；UK 来自 leoboiko/ipacards（GPL-3.0），US 来自 cmudict-ipa / syllabify，仍需追溯原始 CMUDict。 | 整体跳过，不以仓库 MIT 覆盖 UK GPL 或 US 原数据义务。 |
+| [skywind3000/ECDICT](https://github.com/skywind3000/ECDICT) | LICENSE MIT，本次读取的 README 描述多来源收录和历史资料；顶层 MIT 不证明每项第三方正文、音标和例句授权。 | 跳过，不导入任何内容。旧阶段选择不变。 |
+
+新增数据有 157,222 个规范化词头，196,787 条来源/词性记录，gzip 总计约 14 MiB，按首字母懒加载；原压缩转储不入 Git。全部分片 SHA-256、源 URL/日期、补充快照哈希在 manifest；许可证原文随包提供。数据组合派生文件按 CC BY-SA 4.0，EWN 原内容仍保留原 CC BY 4.0/Princeton 条款。重新生成使用标准库：
+
+```sh
+python3 scripts/build_word_details.py /path/to/simple-raw.jsonl.gz /path/to/english-wordnet-2025.xml.gz
+python3 -m unittest discover -s scripts -p 'test_*.py'
+```
+
+音标匹配 exact clicked spelling + POS + 上游明确 US/UK/RP 等地域标签；不凭拼写、音频文件名或 TTS 声线猜测。未注明地域的原中文词库音标可折叠查看，缺失对应 IPA 明示「暂无音标」。例如 record 的名词、动词音标分行，understood 不拿 understand 的音标冒充。
+
+中文义项按来源词性/及物性分组；英文义项保持独立来源，不把两份词典义项硬配对。原句完全匹配词典例句才标为证据，已收录 that 句型只显示候选，不据频率确定语义。无可靠数据时隐藏例句/词组/派生等部分；未引入生成翻译、易混词或虚构用法。词典词组仅为已存在的多词词条索引，不宣称常用频次。
+
+词卡的美/英音分别调用用户保存的 Kokoro US/GB 声线，语速共用现有偏好；内存音频缓存按原文本、声线、语速区分（32 条 / 20 MiB / 5 分钟）。不会为同形异音词伪造词性发音控制：显示多读法并提示合成语音未按词性校准，可朗读原句核对。完整句子朗读保留。语音现状与离线边界见 [SPEECH.md](SPEECH.md)，此前仅 SpeechSynthesis 的说明为历史版本。
+
+浏览器运行只请求同源静态分片（gzip 由 Chrome DecompressionStream 解码）；无外网也能查询，需本机服务器仍运行，不新增 Service Worker。外部商业词典只作为显式查询链接，不读取正文/音频。词卡详情不写回词库或用户记录；手动释义和既有收藏/原句/复习状态的优先规则不变。

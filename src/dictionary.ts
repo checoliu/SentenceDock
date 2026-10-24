@@ -1,5 +1,6 @@
 import { normalizeDictionaryContent } from "./chinese";
 import { normalizeWord, tokenize } from "./domain";
+import { lookupWordDetails, lemmaPartsOfSpeech } from "./word-details";
 export interface DictionarySense {
   gloss: string;
   tags: string[];
@@ -139,8 +140,8 @@ function entriesFrom(value: unknown, word: string): DictionaryEntry[] {
       )
     )
       throw new Error("本地词条字段损坏。");
-    return normalizeDictionaryContent(row as DictionaryEntry);
-  });
+    return normalizeDictionaryContent({ ...row, senses: row.senses.filter((sense: DictionarySense) => usableChinese(sense.gloss)) } as DictionaryEntry);
+  }).filter(row => row.senses.length > 0);
 }
 const contextDomains = [
   {
@@ -211,7 +212,14 @@ function rankContext(
     matched,
   };
 }
-export function createDictionary(loadAsset: AssetLoader) {
+export function usableChinese(gloss: string) {
+  return /[\u3400-\u9fff]/.test(gloss) && !/Template:|模板:|\{\{|\}\}/i.test(gloss);
+}
+export function createDictionary(loadAsset: AssetLoader, options: {
+  supplement?: AssetLoader;
+  lemmas?: (word: string) => Promise<string[]>;
+  partsOfSpeech?: (word: string, lemma: string) => Promise<string[]>;
+} = {}) {
   const assets = new Map<string, Promise<unknown>>();
   function asset(name: string) {
     let pending = assets.get(name);
@@ -227,7 +235,17 @@ export function createDictionary(loadAsset: AssetLoader) {
   async function entries(word: string) {
     const key = normalizeWord(word);
     const bucket = /^[a-z]/.test(key) ? key[0] : "_";
-    return entriesFrom(await asset(bucket + ".json"), key);
+    const primary = entriesFrom(await asset(bucket + ".json"), key);
+    if (!options.supplement) return primary;
+    const name = "v03-" + bucket + ".json";
+    let extra = assets.get(name);
+    if (!extra) {
+      extra = options.supplement(name).catch(error => { assets.delete(name); throw error; });
+      assets.set(name, extra);
+    }
+    const supplemental = entriesFrom(await extra, key);
+    // Keep existing Chinese definitions first; supplement only distinct sourced senses.
+    return [...primary, ...supplemental].filter((entry, i, all) => all.findIndex(row => JSON.stringify(row) === JSON.stringify(entry)) === i);
   }
   return {
     async lookup(query: string, sentence = ""): Promise<DictionaryResult> {
@@ -248,7 +266,10 @@ export function createDictionary(loadAsset: AssetLoader) {
       if (!index || typeof index !== "object" || Array.isArray(index))
         throw new Error("本地词形索引损坏。");
       const formIndex = index as Record<string, string[]>;
-      const roots = new Set<string>(irregular.get(word) ?? []);
+      const lexicalRoots = options.lemmas ? await options.lemmas(word).catch(() => []) : [];
+      const roots = new Set<string>([...(irregular.get(word) ?? []), ...lexicalRoots]
+        .filter(root => normalizeWord(root) !== word));
+      if (["news", "physics", "mathematics", "economics", "politics", "measles", "diabetes"].includes(word)) roots.clear();
       const visit = async (form: string, depth = 0): Promise<void> => {
         if (depth > 3) return;
         // Lexical invariants must not be mistaken for third-person forms from a reverse table.
@@ -282,7 +303,11 @@ export function createDictionary(loadAsset: AssetLoader) {
       await visit(word);
       const restored = (
         await Promise.all(
-          [...roots].map(async (root) => ({ root, rows: await entries(root) })),
+          [...roots].map(async (root) => {
+            const allowed = options.partsOfSpeech ? await options.partsOfSpeech(word, root).catch(() => []) : [];
+            const rows = await entries(root);
+            return { root, rows: allowed.length ? rows.filter(row => allowed.includes(row.pos)) : rows };
+          }),
         )
       ).filter((item) => item.rows.length);
       const restoredRoots = new Set(restored.map((r) => normalizeWord(r.root)));
@@ -362,7 +387,7 @@ export function createDictionary(loadAsset: AssetLoader) {
     },
   };
 }
-const localDictionary = createDictionary(async (name) => {
+const loadDictionaryAsset: AssetLoader = async (name) => {
   const response = await fetch("/dictionary/" + name, {
     credentials: "omit",
     referrerPolicy: "no-referrer",
@@ -370,6 +395,11 @@ const localDictionary = createDictionary(async (name) => {
   if (!response.ok)
     throw new Error("本地词典资源无法读取，请确认本地服务器仍在运行。");
   return response.json() as Promise<unknown>;
+};
+const localDictionary = createDictionary(loadDictionaryAsset, {
+  supplement: loadDictionaryAsset,
+  lemmas: async word => (await lookupWordDetails(word)).lemmas,
+  partsOfSpeech: async (word, root) => lemmaPartsOfSpeech(await lookupWordDetails(word), word, root),
 });
 export const lookupWord = (word: string, sentence = "") =>
   localDictionary.lookup(word, sentence);

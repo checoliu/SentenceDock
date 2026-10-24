@@ -225,6 +225,7 @@ export function WordEditor({
         aria-label="离线词典结果"
       >
         <h3>中文释义</h3>
+        {existing?.meaning && <div className="saved-chinese"><strong>我的释义</strong><p>{existing.meaning}</p></div>}
         {loading ? (
           <p role="status">正在读取本机词典…</p>
         ) : error ? (
@@ -295,7 +296,7 @@ export function WordEditor({
           </details>
         )}
       </section>
-      <EnglishDefinitions details={details} />
+
       {detailsError && (
         <p role="status" className="knowledge-note">
           扩展资料暂时不可用，已有词库与手动编辑仍可使用。请确认本地服务正常后重新打开词卡。
@@ -333,6 +334,7 @@ export function WordEditor({
         note={result?.contextMatched ? result.contextNote : undefined}
       />
       <DictionaryExamples details={details} />
+      <details className="knowledge-section"><summary>英文释义</summary><EnglishDefinitions details={details} /></details>
       <ExtendedLearning details={details} />
       <section className="knowledge-section manual-notes">
         <h3>我的学习笔记</h3>

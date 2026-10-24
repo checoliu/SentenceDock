@@ -83,3 +83,17 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 可重复检查：`python3 scripts/check_ipa_coverage.py`。固定基线 99e3124 与当前分片的逐词、逐词性、地区、来源/标签比较见 [ipa-coverage-v023.json](ipa-coverage-v023.json)。九个指定词现在 9/9 均有可靠美音和英音 IPA；全库 157,222 个词头中 11,661 个有双地区 IPA、14,038 个有美音、14,975 个有英音、17,275 个只有未标地区 IPA、122,595 个无 IPA。覆盖数字不把原形的音标算作屈折词形，也不使用词形拼写或 TTS 猜测。
 
 OpenCC 授权：通过 GitHub 核实 nk2028/opencc-js 的 v1.4.2 软件 MIT、THIRD_PARTY_LICENSES.md 明确 bundled opencc-data 是 Apache-2.0；npm 固定稳定 1.4.2（没有升级其他依赖）。完整双许可证、第三方归属和使用说明在 public/licenses/opencc-js。选用词组级 `twp → cn`（大陆用词），统一转换词典副本中的 gloss / translation；英文定义、词头、IPA、标签、词源名称、授权信息、内联代码及用户已有/手动笔记不改写。头髮/發展、乾隆/著作、滑鼠/軟體等混合词组有回归；转换不是翻译，也不凭此改写含义。新收藏可采纳简体自动建议；旧记录不迁移、不批量转换。
+
+## V0.3 中文优先分层查询
+
+原中文抽取漏掉旧式 vt/vi 词性模板和部分字面定义，且只有模板占位的词形无法提供有效义项；原形缺失使查词链中断。EWN 保持英文资料来源，从不当作中文释义。现在统一过滤模板和纯英文伪中文义项，在已有中文词典之后合并小型 v03 分片，利用现有真实词形索引连接原形中文；用户已保存/手改的释义仍优先且不迁移。
+
+补充来源：中文 Wiktionary 官方批量 revisions API 的字面中文定义，beautiful 的官方已展开 parse 响应；另一层是 English Wiktionary 经 Kaikki 单词 JSONL 提供的明确 Mandarin/Chinese 翻译。只取词头、词性、中文翻译及上游英文义项关联，不导入引用、商业例句、音频或其它语言译文；不把英文义项机器翻译成中文。均为 Wiktionary 贡献者 CC BY-SA 4.0，保持独立数据许可，不改变应用代码许可。每页修订号/URL/内容哈希、English JSONL URL/哈希及分片哈希见 public/dictionary/v03-manifest.json。原始 Chinese shards 和 EWN 分片不变。
+
+维护命令 scripts/fetch_chinese_v03.py 只针对缺失词与有限审计样本；Wikimedia 限流时尊重 Retry-After，批量减少请求，Kaikki 使用单词级资源并限制单份6MiB。未下载庞大全语言转储。应用运行时只查询同源静态分片，不联网查词。
+
+质量检查：node scripts/check_dictionary_quality.mjs；报告 docs/dictionary-quality-v03.json 同时列出基线与新中文覆盖、英文覆盖、模板缺陷、未知词性及固定 seed303 全库随机抽样。scripts/quality-wordlists.json 的重点26词来自本任务；常用/四六级学习对照词由应用自行编选，仅为样本而非官方考试全量词表。未能逐项确认完整官方词表再分发许可，因此没有将商业/授权不明的四、六级词典打包，也不宣称官方 CET-4/CET-6 全量覆盖率。自动结构检查不能证明释义的语义正确率。
+
+本次检查的 mahavivo/english-wordlists 无可见 LICENSE，且 README 有金山/COCA/商业词典来源；KyleBing/english-vocabulary 顶层 BSD 不足以确认第三方释义授权。均未导入其词表、释义或例句。
+
+P0 实际结果：重点词15→26/26，常用106→139/140，CET-4学习样本55→112/113，CET-6学习样本45→114/116；中英文212,029词头并集固定随机抽样中文42/100、英文73/100。有效义项模板缺陷0；随机样本16/100至少含一条未知词性（不等同16%语义错误）。人工核对26个重点词首屏义项时发现 would 同音元信息误入定义及 went/going 混入 go 名词义，已排除并加回归；原词库 go 的“围旗”等历史文字错误仍保留源样，不能声称全库语义错误率为0。完整语义错误率未由自动化测出。

@@ -324,3 +324,8 @@ export function declaredLemmas(entries: LexicalEntry[]) {
     ),
   ];
 }
+
+// Exact source form/POS evidence; a noun homograph must not label a verb inflection.
+export function lemmaPartsOfSpeech(details: WordDetails, query: string, lemma: string) {
+  return [...new Set(details.entries.filter(entry => normalizeWord(entry.word) === normalizeWord(lemma) && entry.forms.some(form => normalizeWord(form.word) === normalizeWord(query) && !form.tags.includes('canonical'))).map(entry => entry.pos))];
+}

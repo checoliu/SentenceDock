@@ -5,10 +5,12 @@ const mainland = Converter({ from: "twp", to: "cn" });
 export function dictionaryChinese(text: string): string {
   if (!/\p{Script=Han}/u.test(text)) return text;
   // Preserve quoted code verbatim. English, IPA, headwords, source identifiers and user notes are not conversion targets.
-  return text
+  const converted = text
     .split(/(`{1,3}[\s\S]*?`{1,3})/g)
     .map((part) => (part.startsWith("`") ? part : mainland(part)))
     .join("");
+  const variants = converted.split(/\s*\/\s*/);
+  return variants.length === 2 && variants[0] === variants[1] ? variants[0] : converted;
 }
 // Normalize only known translation/gloss fields on copies at the dictionary boundary.
 // Do not run this on persisted WordCard/Document objects or on the document DOM.

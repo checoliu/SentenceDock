@@ -21,3 +21,7 @@
 仅保留英语词条的中文释义、音标、词性和已记录词形，按首字母分片并生成反向词形索引；去掉其他语言、无中文的抽取异常、引用例句、音频与媒体链接。为旧格式基础词条补充从原文提取的字面义项；不生成释义。简繁体保持来源原样。原站数据可能缺漏或错误，本应用不将候选释义视为已确定的上下文翻译。
 
 当前 84,846 个规范化词头、93,617 个词条记录、31,618 个词形索引键。数据转换器及补充提取器位于 scripts/，不在运行时执行。软件运行仅请求本机 `/dictionary/` 静态资源，不查询外部服务器。上面的互联网链接只有主动访问才需要联网。
+
+## V0.3 selected Chinese supplement
+
+v03-*.json are independent derived shards, not changes to the original dump. Chinese Wiktionary official revision/expanded definitions and English Wiktionary explicit Mandarin translations via per-word Kaikki JSONL; Wiktionary contributors, CC BY-SA 4.0. Full revision URLs, original content hashes and shard hashes are in v03-manifest.json. Only literal Chinese meanings/translation fields are retained, no commercial quotations or audio. Source sense distinctions and POS are retained; OpenCC normalizes copies on display. This license does not change the application's code license. No claims of full CET syllabus or all-headword coverage.

@@ -4,6 +4,9 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { DEFAULT_SPEECH } from "../src/speech/preferences";
 const player = vi.hoisted(() => ({
   playSpeech: vi.fn(),
+  prepareSpeech: vi.fn(async()=>{}),
+  speechCacheStats: vi.fn(async()=>({memory:{entries:0,bytes:0,limit:0},disk:null})),
+  clearSpeechAudioCache: vi.fn(async()=>{}),
   stopSpeech: vi.fn(),
   setSpeechPreferences: vi.fn(),
   refreshModelCache: vi.fn(),

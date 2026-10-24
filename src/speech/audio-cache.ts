@@ -1,4 +1,4 @@
-// Bounded session-only LRU. No generated audio or text is persisted.
+// Bounded in-memory LRU; the optional persistent cache is a separate layer.
 export class SpeechAudioCache<T extends { audio: Float32Array }> {
   private values = new Map<string, { value: T; time: number }>();
   private bytes = 0;
@@ -32,6 +32,7 @@ export class SpeechAudioCache<T extends { audio: Float32Array }> {
     if (row) this.bytes -= row.value.audio.byteLength;
     this.values.delete(key);
   }
+  stats() { return { entries: this.values.size, bytes: this.bytes, limit: this.maxBytes }; }
   clear() {
     this.values.clear();
     this.bytes = 0;

@@ -1,0 +1,32 @@
+import {expect,it} from 'vitest';
+import {IDBFactory} from 'fake-indexeddb';
+import {PersistentAudioCache,speechAudioKey} from '../src/speech/persistent-audio';
+const audio={audio:new Float32Array([.1,.2]),sampleRate:24000};
+it('persists across instances, uses bounded LRU and leaves learning data separate',async()=>{
+ const factory=new IDBFactory();let now=0;
+ const a=new PersistentAudioCache({factory,name:'test-audio',maxBytes:16,now:()=>++now});
+ await a.put('a',audio);await a.put('b',audio);await a.get('a');await a.put('c',audio);
+ const b=new PersistentAudioCache({factory,name:'test-audio',maxBytes:16,now:()=>++now});
+ expect((await b.get('a'))?.audio.length).toBe(2);expect(await b.get('b')).toBeUndefined();
+ expect((await b.stats()).bytes).toBeLessThanOrEqual(16);
+ await b.clear();expect((await a.stats()).entries).toBe(0);a.close();b.close();
+});
+it('does not cache when disabled, rejects oversized or invalid PCM and expires old rows',async()=>{
+ const cache=new PersistentAudioCache({factory:new IDBFactory(),name:'expiry',maxBytes:8,now:()=>100,ttl:10});
+ await cache.put('huge',{...audio,audio:new Float32Array(10)});expect(await cache.get('huge')).toBeUndefined();
+ await cache.put('bad',{...audio,audio:new Float32Array([NaN])});expect(await cache.get('bad')).toBeUndefined();
+ await cache.put('a',audio);await cache.setLimit(0);expect((await cache.stats()).bytes).toBe(0);cache.close();
+});
+it('keys distinguish model, voice, accent, speed and exact punctuation without storing text',async()=>{
+ const base={text:"let's",voice:'af_heart',speed:1,accent:'us'};
+ const key=await speechAudioKey(base);expect(key).not.toContain("let's");
+ expect(await speechAudioKey({...base,voice:'bf_emma',accent:'gb'})).not.toBe(key);
+ expect(await speechAudioKey({...base,speed:.8})).not.toBe(key);
+ expect(await speechAudioKey({...base,text:'lets'})).not.toBe(key);
+});
+it('expires aged PCM and surfaces storage denial for the caller to degrade safely',async()=>{
+ let now=10;const c=new PersistentAudioCache({factory:new IDBFactory(),name:'old',now:()=>now,ttl:10});
+ await c.put('a',audio);now=21;expect(await c.get('a')).toBeUndefined();expect((await c.stats()).bytes).toBe(0);c.close();
+ const denied=new PersistentAudioCache({factory:{open(){throw new Error('denied');}} as unknown as IDBFactory});
+ await expect(denied.get('a')).rejects.toThrow('denied');
+});

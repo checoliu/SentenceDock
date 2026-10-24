@@ -94,7 +94,7 @@ export function AccentPronunciation({
                 </span>
               )}
               {current && state.phase === "generating" && (
-                <span>正在生成…</span>
+                <span className="speech-preparing" role="status">准备发音…</span>
               )}
             </button>
           );
@@ -143,7 +143,7 @@ export function AccentPronunciation({
               ? (VOICES.find((v) => v.id === state.activeVoice)?.name ??
                 "Kokoro")
               : "系统本地声音"}
-            {state.metrics?.cacheHit ? " · 内存缓存" : ""}
+            {state.metrics?.cacheHit ? state.metrics.cacheTier === "disk" ? " · 本地缓存" : " · 内存缓存" : ""}
           </span>
         )}
       </div>

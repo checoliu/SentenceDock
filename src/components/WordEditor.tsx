@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import {useSpeechPreparation} from "../speech/use-preparation";
 import {
   STATUS_LABELS,
   normalizeWord,
+  tokenize,
   type Mastery,
   type WordCard,
 } from "../domain";
@@ -45,6 +47,9 @@ export function WordEditor({
   lookup = lookupWord,
   detailsLookup = lookupWordDetails,
 }: Props) {
+  const neighbors=tokenize(selection.sentence).filter(token=>token.word).map(token=>token.text);
+  const at=neighbors.findIndex(word=>normalizeWord(word)===normalizeWord(selection.word));
+  useSpeechPreparation([selection.word,...neighbors.slice(at+1,at+2)]);
   const [lemma, setLemma] = useState(
     existing?.lemma ?? normalizeWord(selection.word),
   );

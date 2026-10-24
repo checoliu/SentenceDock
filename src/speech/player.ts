@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { SpeechAudioCache } from "./audio-cache";
+import { PersistentAudioCache, speechAudioKey } from "./persistent-audio";
 import { speakLocalWord } from "../speech";
 import { downloadModel, modelCached } from "./model";
 import {
@@ -21,6 +22,8 @@ type Metrics = {
   duration: number;
   cold: boolean;
   cacheHit?: boolean;
+  cacheTier?: "memory" | "disk" | "none";
+  clickToAudioMs?: number;
 };
 export type SpeechDiagnostic = {
   engine: "kokoro" | "system" | "unavailable";
@@ -34,6 +37,8 @@ export type SpeechDiagnostic = {
   loadMs: number;
   generateMs: number;
   segments: number;
+  cacheTier?: "memory" | "disk" | "none";
+  clickToAudioMs?: number;
 };
 type State = {
   preferences: SpeechPreferences;
@@ -90,6 +95,10 @@ export function setSpeechPreferences(update: Partial<SpeechPreferences>) {
   if (update.accent && !update.systemVoice) raw.systemVoice = "";
   const preferences = parseSpeechPreferences(JSON.stringify(raw));
   patch({ preferences, message: "" });
+  if (update.cacheMB !== undefined) {
+    cacheEpoch++;
+    void persistentCache.setLimit(preferences.cacheMB * 1024 * 1024).catch(() => {});
+  }
   try {
     localStorage.setItem(SPEECH_KEY, JSON.stringify(preferences));
   } catch {
@@ -114,7 +123,7 @@ export async function enableKokoro() {
     setSpeechPreferences({ consent: true, engine: "kokoro" });
     patch({
       cached: true,
-      message: "模型已校验并缓存。点击试听后才会加载和发音。",
+      message: "模型已校验并缓存。可在空闲时准备选中词，仅点击后播放。",
     });
   } catch (e) {
     patch({
@@ -145,6 +154,53 @@ type AudioResult = Metrics & {
   segments?: number;
 };
 const audioCache = new SpeechAudioCache<AudioResult>();
+const persistentCache = new PersistentAudioCache({maxBytes:state.preferences.cacheMB * 1024 * 1024});
+const inFlight = new Map<string, Promise<AudioResult>>();
+let cacheEpoch = 0;
+const memoryKey = (text:string, voice:VoiceId, speed:number) => JSON.stringify([text, voice, voice.startsWith("a") ? "us" : "gb", speed]);
+async function diskKey(text:string,voice:VoiceId,speed:number){
+  if(!state.preferences.cacheMB || typeof indexedDB === "undefined" || !crypto.subtle) return "";
+  return speechAudioKey({text,voice,speed,accent:voice.startsWith("a")?"us":"gb"}).catch(()=>"");
+}
+async function cachedAudio(key:string,hash:string):Promise<AudioResult|undefined>{
+  const memory=audioCache.get(key);
+  if(memory)return {...memory,loadMs:0,generateMs:0,cold:false,cacheHit:true,cacheTier:"memory"};
+  if(hash){
+    const disk=await persistentCache.get(hash).catch(()=>undefined);
+    if(disk){const value:AudioResult={...disk,loadMs:0,generateMs:0,cold:false,duration:disk.audio.length/disk.sampleRate,cacheHit:true,cacheTier:"disk"};audioCache.set(key,value);return value;}
+  }
+}
+function synthesize(text:string,voice:VoiceId,speed:number,key:string,hash:string):Promise<AudioResult>{
+  const existing=inFlight.get(key);if(existing)return existing;
+  const epoch=cacheEpoch;
+  const job=generate(text,voice,speed).then(async value=>{
+    audioCache.set(key,value);
+    if(hash&&epoch===cacheEpoch&&state.preferences.cacheMB)await persistentCache.put(hash,value).catch(()=>{});
+    return value;
+  }).finally(()=>inFlight.delete(key));
+  inFlight.set(key,job);return job;
+}
+export async function speechCacheStats(){return {memory:audioCache.stats(),disk:await persistentCache.stats().catch(()=>null)};}
+export async function clearSpeechAudioCache(){
+  stopSpeech();cacheEpoch++;audioCache.clear();await persistentCache.clear();
+}
+export async function prepareSpeech(texts:string[]){
+  const isHidden=()=>document.visibilityState==="hidden";
+  const prefs=state.preferences,token=generation;
+  if(!prefs.preload||!prefs.consent||prefs.engine!=="kokoro"||state.phase!=="idle"||isHidden())return;
+  const nav=navigator as Navigator & {deviceMemory?:number;connection?:{saveData?:boolean}};
+  if(nav.connection?.saveData||(nav.deviceMemory!==undefined&&nav.deviceMemory<4)||(nav.hardwareConcurrency&&nav.hardwareConcurrency<4))return;
+  if(!(await modelCached()))return; // Cache-only. Never download or create an AudioContext here.
+  for(const text of [...new Set(texts)].slice(0,2)){
+    if(text.length>80||token!==generation||isHidden()||state.phase!=="idle")return;
+    const voice=voiceForAccent(prefs,prefs.accent),speed=prefs.speed==="slow"?.8:1,key=memoryKey(text,voice,speed),hash=await diskKey(text,voice,speed);
+    if(await cachedAudio(key,hash))continue;
+    await queue.run(async()=>{
+      if(token!==generation||isHidden()||state.phase!=="idle")return;
+      return synthesize(text,voice,speed,key,hash);
+    }).catch(()=>{});
+  }
+}
 let pending:
   | {
       id: number;
@@ -284,6 +340,7 @@ function systemPlay(
   });
 }
 export async function playSpeech(text: string, override?: VoiceId) {
+  const clickStarted=performance.now();
   stopSpeech();
   const token = generation;
   patch({
@@ -309,44 +366,32 @@ export async function playSpeech(text: string, override?: VoiceId) {
       systemPlay(text, token);
       return;
     }
-    const hasModel = await modelCached();
+    const voice = override ?? voiceForAccent(prefs, prefs.accent);
+    const speed = prefs.speed === "slow" ? 0.8 : 1;
+    const cacheKey=memoryKey(text,voice,speed);
+    // Memory hits bypass both model checks and the obsolete inference queue.
+    let audio = prefs.consent ? await cachedAudio(cacheKey, "") : undefined;
+    const hash = audio ? "" : await diskKey(text,voice,speed);
+    if(!audio&&prefs.consent&&hash)audio=await cachedAudio(cacheKey,hash);
+    const hasModel = audio ? true : await modelCached();
     if (!prefs.consent || !hasModel) {
       if (generation !== token) return;
       patch({ cached: hasModel, activeText: text });
-      systemPlay(
-        text,
-        token,
-        (!prefs.consent
-          ? "尚未确认启用 Kokoro。"
-          : "Kokoro 模型缓存不完整或未下载。") +
-          "当前使用系统本地声音；请到「数据与设置」检查。",
-        override,
-      );
+      systemPlay(text,token,(!prefs.consent ? "尚未确认启用 Kokoro。" : "Kokoro 模型缓存不完整或未下载。")+"当前使用系统本地声音；请到「数据与设置」检查。",override);
       return;
     }
     if (generation !== token) return;
-    // Open the audio context in the user gesture; no sound is emitted before generation finishes.
     context ??= new AudioContext();
     await context.resume();
     if (generation !== token) return;
     patch({ phase: "generating", activeText: text, cached: true });
-    const voice = override ?? voiceForAccent(prefs, prefs.accent);
-    const speed = prefs.speed === "slow" ? 0.8 : 1;
-    const cacheKey = JSON.stringify([text, voice, speed]);
-    const audio = await queue.run(async () => {
-      const cached = audioCache.get(cacheKey);
-      if (cached)
-        return {
-          ...cached,
-          loadMs: 0,
-          generateMs: 0,
-          cold: false,
-          cacheHit: true,
-        };
-      const generated = await generate(text, voice, speed);
-      audioCache.set(cacheKey, generated);
-      return generated;
-    });
+    if(!audio){
+      const existing=inFlight.get(cacheKey);
+      audio=existing ? await existing : await queue.run(async()=>{
+        const cached=await cachedAudio(cacheKey,hash);
+        return cached ?? synthesize(text,voice,speed,cacheKey,hash);
+      });
+    }
     if (!audio || generation !== token) return;
     const buffer = context.createBuffer(
       1,
@@ -385,6 +430,8 @@ export async function playSpeech(text: string, override?: VoiceId) {
         loadMs: audio.loadMs,
         generateMs: audio.generateMs,
         segments: audio.segments ?? 1,
+        cacheTier: audio.cacheTier ?? "none",
+        clickToAudioMs: performance.now()-clickStarted,
       },
       metrics: {
         loadMs: audio.loadMs,
@@ -392,6 +439,8 @@ export async function playSpeech(text: string, override?: VoiceId) {
         duration: buffer.duration,
         cold: audio.cold,
         cacheHit: audio.cacheHit,
+        cacheTier: audio.cacheTier ?? "none",
+        clickToAudioMs: performance.now()-clickStarted,
       },
     });
   } catch (e) {
@@ -426,6 +475,7 @@ if (typeof window !== "undefined")
     stopSpeech();
     releaseWorker();
     audioCache.clear();
+    persistentCache.close();
     void context?.close().catch(() => {});
     context = undefined;
   });

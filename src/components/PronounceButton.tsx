@@ -9,16 +9,20 @@ import { Icon } from "./Icon";
 export function PronounceButton({
   word,
   compact = false,
+  label,
+  controls = true,
 }: {
   word: string;
   compact?: boolean;
+  label?: string;
+  controls?: boolean;
 }) {
   const state = useSpeech();
   const active = state.activeText === word;
   useEffect(() => () => stopSpeech(), [word]);
   return (
     <div className="pronunciation">
-      {
+      {controls && (
         <div className="speech-card-controls">
           <label>
             <span className="sr-only">{compact ? "句子口音" : "发音口音"}</span>
@@ -49,7 +53,7 @@ export function PronounceButton({
             </select>
           </label>
         </div>
-      }
+      )}
       <div className="speech-actions">
         <button
           type="button"
@@ -60,8 +64,8 @@ export function PronounceButton({
         >
           <Icon name="volume" size={17} />
           {active && state.phase === "generating"
-            ? "生成中…"
-            : compact
+            ? "准备发音…"
+            : label ? label : compact
               ? "朗读原句"
               : active && state.phase === "playing"
                 ? "重新播放"

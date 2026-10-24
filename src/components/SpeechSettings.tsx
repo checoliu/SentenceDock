@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import {
   cancelModelDownload,
+  clearSpeechAudioCache,
+  speechCacheStats,
   enableKokoro,
   playSpeech,
   refreshModelCache,
@@ -33,6 +35,9 @@ export function SpeechSettings() {
   const prefs = state.preferences;
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [consent, setConsent] = useState(false);
+  const [cacheInfo,setCacheInfo]=useState("");
+  async function refreshAudioCache(){const value=await speechCacheStats();setCacheInfo(`内存 ${(value.memory.bytes/1048576).toFixed(1)} MB · 本地 ${value.disk?(value.disk.bytes/1048576).toFixed(1)+" MB / "+value.disk.entries+" 条":"不可用"}`);}
+  useEffect(()=>{void refreshAudioCache();},[]);
   const [text, setText] = useState(AUDITION_TEXTS[7]);
   useEffect(() => {
     void refreshModelCache();
@@ -144,6 +149,17 @@ export function SpeechSettings() {
           )}
         </div>
       )}
+      <details className="speech-cache-settings">
+        <summary>发音缓存与空闲准备</summary>
+        <p>音频仅保存在本机独立缓存，不进入学习备份；关闭后清除持久音频。缓存可被浏览器回收。</p>
+        <label>本地音频上限 <select aria-label="本地音频上限" value={prefs.cacheMB} onChange={event=>{setSpeechPreferences({cacheMB:Number(event.target.value)});}}>
+          <option value={0}>关闭</option><option value={16}>16 MB</option><option value={64}>64 MB</option><option value={128}>128 MB</option>
+        </select></label>
+        <label className="check-label"><input type="checkbox" checked={prefs.preload} onChange={event=>setSpeechPreferences({preload:event.target.checked})}/>空闲准备当前及一个相邻词（不播放、不下载）</label>
+        <p role="status">{cacheInfo}</p>
+        <button type="button" className="text-button" onClick={()=>void refreshAudioCache()}>查看缓存占用</button>
+        <button type="button" className="text-button" onClick={()=>void clearSpeechAudioCache().then(refreshAudioCache).catch(()=>setCacheInfo("音频缓存清理失败，学习记录未受影响。"))}>清理发音缓存</button>
+      </details>
       <div className="speech-controls" aria-label="双口音默认声线">
         <label>
           美音偏好
@@ -290,13 +306,13 @@ export function SpeechSettings() {
         <p className="speech-metrics">
           {VOICES.find((v) => v.id === state.activeVoice)?.name} ·{" "}
           {state.metrics.cacheHit
-            ? "内存缓存"
+            ? state.metrics.cacheTier === "disk" ? "本地缓存" : "内存缓存"
             : state.metrics.cold
               ? "首次加载"
               : "复用模型"}{" "}
           {(state.metrics.loadMs / 1000).toFixed(2)} 秒 · 生成{" "}
           {(state.metrics.generateMs / 1000).toFixed(2)} 秒 · 音频{" "}
-          {state.metrics.duration.toFixed(2)} 秒
+          {state.metrics.duration.toFixed(2)} 秒 · 点击至输出 {Math.round(state.metrics.clickToAudioMs ?? 0)} ms
         </p>
       )}
       {state.message && (

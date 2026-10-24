@@ -1,3 +1,4 @@
+import { PronounceButton } from "./PronounceButton";
 import { normalizeWord } from "../domain";
 import {
   contextEvidence,
@@ -107,6 +108,7 @@ export function DictionaryExamples({
   const render = ({ entry, sense, example }: (typeof all)[number]) => (
     <li key={example.text}>
       <blockquote>{example.text}</blockquote>
+      <PronounceButton word={example.text} compact controls={false} label="朗读例句" />
       {example.translation && <p lang="zh">{example.translation}</p>}
       <small>
         词典例句 · {source(entry)} · {entry.word}

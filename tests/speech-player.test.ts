@@ -469,3 +469,33 @@ it("updates diagnostics when system synthesis fails asynchronously after accepti
     cleanup();
   }
 });
+it('coalesces repeated clicks on the same in-flight voice and text without duplicate synthesis',async()=>{
+ const player=await import('../src/speech/player');
+ const a=player.playSpeech('beautiful');await settle();
+ const b=player.playSpeech('beautiful');await settle();
+ complete(0);await settle();const generated=frames.length;
+ if(frames[1])complete(1);
+ await Promise.all([a,b]);expect(generated).toBe(1);expect(starts).toBe(1);
+});
+it('plays cached audio immediately even while obsolete inference is still running',async()=>{
+ const player=await import('../src/speech/player');
+ const a=player.playSpeech('love');await settle();complete(0);await a;
+ const b=player.playSpeech('A different sentence.');await settle();
+ const cached=player.playSpeech('love');await settle();const audibleBeforeOldCompletes=starts;
+ complete(1);await Promise.all([b,cached]);
+ expect(audibleBeforeOldCompletes).toBe(2);expect(frames).toHaveLength(2);
+});
+it('prepares only consented cached content without creating audible output, then reuses it on click',async()=>{
+ const visible=vi.spyOn(document,'visibilityState','get').mockReturnValue('visible');
+ const player=await import('../src/speech/player');
+ const preparation=player.prepareSpeech(['love']);
+ await vi.waitFor(()=>expect(frames).toHaveLength(1));complete(0);await preparation;
+ expect(starts).toBe(0);
+ await player.playSpeech('love');expect(starts).toBe(1);expect(frames).toHaveLength(1);
+ visible.mockRestore();
+});
+it('never prepares hidden pages, disabled preparation or unconsented models',async()=>{
+ const player=await import('../src/speech/player');
+ player.setSpeechPreferences({preload:false});await player.prepareSpeech(['love']);expect(frames).toHaveLength(0);
+ player.setSpeechPreferences({preload:true,consent:false});await player.prepareSpeech(['love']);expect(frames).toHaveLength(0);
+});

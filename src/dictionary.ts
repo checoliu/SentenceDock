@@ -6,6 +6,7 @@ export interface DictionarySense {
   tags: string[];
   topics: string[];
   contextPreferred?: boolean;
+  sourceSense?:string;
 }
 export interface DictionaryEntry {
   word: string;

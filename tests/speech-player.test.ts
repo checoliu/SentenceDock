@@ -521,3 +521,18 @@ it('a delayed idle cache lookup cannot cancel a queued foreground click',async()
  await vi.waitFor(()=>expect(frames).toHaveLength(2));expect(frames[1].data.text).toBe('foreground');complete(1);
  await Promise.all([obsolete,warm,foreground]);get.mockRestore();visible.mockRestore();
 });
+it('prepares selected word in both saved accents and its sentence without playing',async()=>{
+ const visible=vi.spyOn(document,'visibilityState','get').mockReturnValue('visible');
+ const player=await import('../src/speech/player');player.setSpeechPreferences({usVoice:'am_michael',gbVoice:'bm_fable'});
+ const prep=player.prepareSpeech(['beautiful'],{sentence:'Learning beautiful English sentences can be interesting.',bothAccents:true});
+ await vi.waitFor(()=>expect(frames).toHaveLength(1));expect(frames[0].data.voice).toBe('am_michael');complete(0);
+ await vi.waitFor(()=>expect(frames).toHaveLength(2));expect(frames[1].data.voice).toBe('bm_fable');complete(1);
+ await vi.waitFor(()=>expect(frames).toHaveLength(3));expect(frames[2].data.text).toBe('Learning beautiful English sentences can be interesting.');complete(2);
+ await prep;expect(starts).toBe(0);visible.mockRestore();
+});
+it('material cancellation drops remaining idle preparation but preserves the running cache',async()=>{
+ vi.spyOn(document,'visibilityState','get').mockReturnValue('visible');const player=await import('../src/speech/player');const controller=new AbortController();
+ const prep=player.prepareSpeech(['preserve','realize'],{signal:controller.signal,bothAccents:true});await vi.waitFor(()=>expect(frames).toHaveLength(1));
+ controller.abort();complete(0);await prep;expect(frames).toHaveLength(1);expect(starts).toBe(0);
+ const play=player.playSpeech('preserve');await play;expect(starts).toBe(1);expect(frames).toHaveLength(1);
+});

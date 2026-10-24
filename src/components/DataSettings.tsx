@@ -8,6 +8,7 @@ import {
   type LearningDocument,
   type WordCard,
 } from "../domain";
+import {missingWords,clearMissingWords} from "../missing-words";
 import { SpeechSettings } from "./SpeechSettings";
 import { Icon } from "./Icon";
 export function DataSettings({
@@ -24,6 +25,7 @@ export function DataSettings({
   onExportError: (m: string) => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
+  const [missing,setMissing]=useState(missingWords);
   const [preview, setPreview] = useState<Backup | null>(null);
   const [error, setError] = useState("");
   function download() {
@@ -63,6 +65,7 @@ export function DataSettings({
         </div>
       </div>
       <SpeechSettings />
+      <details className="capture-card"><summary>缺词记录（{missing.length}/100）</summary><p>仅记录主动打开词卡后缺少可靠中文的词和次数，不保存句子，不上传。</p><ul>{missing.map(row=><li key={row.word}>{row.word} · {row.count} 次</li>)}</ul><button className="text-button" onClick={()=>{clearMissingWords();setMissing([]);}}>清理缺词记录</button></details>
       <div className="data-grid">
         <article className="data-card">
           <div className="data-icon">
@@ -73,6 +76,7 @@ export function DataSettings({
             将 {words.length} 张词卡和 {documents.length} 篇材料导出为 JSON
             文件，保存在你选择的位置。
           </p>
+          <p>此备份只含词卡和材料；句子本请在「我的句子」单独导出。</p>
           <button disabled={busy} className="button primary" onClick={download}>
             <Icon name="download" size={17} />
             导出学习数据

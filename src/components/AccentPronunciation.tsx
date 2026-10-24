@@ -12,6 +12,7 @@ import {
   setSpeechPreferences,
   useSpeech,
 } from "../speech/player";
+import {useLongSpeechWait} from "../speech/use-wait";
 import { Icon } from "./Icon";
 export function AccentPronunciation({
   word,
@@ -26,6 +27,7 @@ export function AccentPronunciation({
 }) {
   const state = useSpeech();
   const active = state.activeText === word;
+  const longWait=useLongSpeechWait(active&&state.phase==="generating");
   useEffect(() => () => stopSpeech(), [word]);
   const byPOS = new Map<string, Set<string>>();
   for (const reading of accentIPA(details, word, "us")) {
@@ -75,11 +77,7 @@ export function AccentPronunciation({
                   .map((p, i) => (
                     <span className="ipa-reading" key={i}>
                       <b>{lexicalPOS(p.pos).split(" ")[0]}</b> {p.ipa}
-                      <small className="ipa-source">
-                        {DETAIL_SOURCES[p.source as keyof typeof DETAIL_SOURCES]
-                          ?.name ?? p.source}{" "}
-                        · {accent === "us" ? "美国" : "英国"}
-                      </small>
+
                     </span>
                   ))
               ) : (
@@ -94,7 +92,7 @@ export function AccentPronunciation({
                 </span>
               )}
               {current && state.phase === "generating" && (
-                <span className="speech-preparing" role="status">准备发音…</span>
+                <span className="speech-spinner" aria-label="正在准备发音"/>
               )}
             </button>
           );
@@ -116,6 +114,7 @@ export function AccentPronunciation({
             ))}
         </div>
       )}
+      {longWait&&<small role="status">正在本机准备，尚未播放。</small>}
       <div className="accent-tools">
         <label>
           语速

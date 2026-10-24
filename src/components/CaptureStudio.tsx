@@ -7,9 +7,15 @@ import {
   type CropRegion,
 } from "../capture";
 import { browserCapture, configureCaptureIdentity } from "../capture-browser";
+import type {SubtitleObservation} from "../sentence-history";
+import {useSpeechPreparation} from "../speech/use-preparation";
+import {CropOverlay} from "./CropOverlay";
+import {loadCropPreference,saveCropPreference} from "../crop-geometry";
 import { HelpTip } from "./Hint";
 import type { SubtitleSnapshot } from "./SubtitleSentence";
 interface Props {
+  onObservation?:(observation:SubtitleObservation)=>void;
+  historyPanel?:ReactNode;
   onSubtitle: (snapshot: SubtitleSnapshot) => void;
   createDependencies?: typeof browserCapture;
   renderFloating?: (props: {state:CaptureState;subtitle:SubtitleSnapshot;onFreeze:()=>void;onResume:()=>void})=>ReactNode;
@@ -25,6 +31,8 @@ export function CaptureStudio({
   onSubtitle,
   createDependencies = browserCapture,
   renderFloating,
+  onObservation,
+  historyPanel,
 }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   const session = useRef<CaptureSession | null>(null);
@@ -43,7 +51,7 @@ export function CaptureStudio({
       (kind) => {
         if (active) {
           setSurface(kind);
-          setPreview(kind === "browser");
+          setPreview(true);
         }
       },
     );
@@ -62,8 +70,11 @@ export function CaptureStudio({
       session.current = null;
     };
   }, [createDependencies]);
+  const observed=useRef(0);
+  useEffect(()=>{const value=state.observation;if(value&&value.sequence!==observed.current){observed.current=value.sequence;onObservation?.({...value,source:sourceTitle.trim()||"共享字幕"});}},[state.observation,onObservation,sourceTitle]);
   const frozen =
     state.phase === "frozen" || (state.phase === "idle" && Boolean(state.text));
+  useSpeechPreparation([],frozen?state.text:undefined);
   useEffect(() => {
     onSubtitle({
       text: state.text,
@@ -71,10 +82,12 @@ export function CaptureStudio({
       sourceTitle: sourceTitle.trim() || "共享字幕",
     });
   }, [state.text, frozen, sourceTitle, onSubtitle]);
+  useEffect(()=>{if(state.region)setRegion(state.region);},[state.region]);
+  function manualRegion(next:CropRegion){setRegion(next);session.current?.setRegion(next);saveCropPreference(sourceTitle,next);}
   function changeRegion(key: keyof CropRegion, value: string) {
     const next = { ...region, [key]: Number(value) };
-    setRegion(next);
-    session.current?.setRegion(next);
+    next.width=Math.max(1,Math.min(next.width,100-next.x));next.height=Math.max(1,Math.min(next.height,100-next.y));
+    manualRegion(next);
   }
   const active = state.phase !== "idle";
   return (
@@ -153,6 +166,7 @@ export function CaptureStudio({
             打开自制字幕测试页 ↗
           </a>
         </div>
+        {active&&surface!=="browser"&&<p className="capture-help">窗口或屏幕预览可能递归，请将本页移出识别区域，必要时隐藏预览。</p>}
         {state.error && (
           <p className="inline-error" role="alert">
             {state.error}
@@ -172,17 +186,7 @@ export function CaptureStudio({
         >
           <video ref={video} muted playsInline aria-label="共享画面预览" />
           {preview && active ? (
-            <div
-              className="crop-overlay"
-              style={{
-                left: region.x + "%",
-                top: region.y + "%",
-                width: Math.min(region.width, 100 - region.x) + "%",
-                height: Math.min(region.height, 100 - region.y) + "%",
-              }}
-            >
-              <span>字幕识别区域</span>
-            </div>
+            <CropOverlay video={video} region={region} onChange={manualRegion}/>
           ) : active ? (
             <div className="preview-placeholder">
               <strong>画面预览已隐藏</strong>
@@ -192,12 +196,17 @@ export function CaptureStudio({
             </div>
           ) : null}
         </div>
-        {surface === "browser" && active && (
+        {active && (
           <button className="text-button" onClick={() => setPreview(!preview)}>
-            {preview ? "隐藏画面预览" : "显示标签页预览"}
+            {preview ? "隐藏画面预览" : "显示画面预览"}
           </button>
         )}
-        <fieldset className="crop-controls">
+        <div className="capture-actions">
+          <button type="button" className="button secondary" disabled={!active} onClick={()=>session.current?.setAutoLocate(!state.autoLocate)}>{state.autoLocate?'关闭自动定位':'自动寻找字幕'}</button>
+          <button type="button" className="text-button" onClick={()=>manualRegion({...DEFAULT_CROP})}>重置区域</button>
+        </div>
+        {state.trackingNotice&&<p role="status">{state.trackingNotice}</p>}
+        <details className="crop-advanced"><summary>精确调整区域</summary><fieldset className="crop-controls">
           <legend>调整字幕区域 · 相对共享画面的百分比</legend>
           {(
             [
@@ -223,13 +232,12 @@ export function CaptureStudio({
             type="button"
             className="text-button"
             onClick={() => {
-              setRegion({ ...DEFAULT_CROP });
-              session.current?.setRegion({ ...DEFAULT_CROP });
+              manualRegion({...DEFAULT_CROP});
             }}
           >
             重置为底部字幕区
           </button>
-        </fieldset>
+        </fieldset></details>
         <label className="field-label" htmlFor="capture-title">
           本次来源名称
         </label>
@@ -238,6 +246,7 @@ export function CaptureStudio({
           maxLength={200}
           value={sourceTitle}
           onChange={(e) => setSourceTitle(e.target.value)}
+          onBlur={()=>{const saved=loadCropPreference(sourceTitle);if(saved)manualRegion(saved);}}
         />
         {state.phase === "frozen" ? (
           <>
@@ -260,7 +269,7 @@ export function CaptureStudio({
         <p className="capture-help">
           已接收 {state.accepted} 条字幕 · 请核对识别结果
           <HelpTip label="字幕识别说明">
-            只保留当前句；重复、空白与低置信度结果会忽略，不保存识别历史。
+            可靠短句进入有上限的本次历史，只有主动收藏才永久保存。
           </HelpTip>
         </p>
         <details>
@@ -269,13 +278,14 @@ export function CaptureStudio({
             黑屏可能来自受保护内容、窗口最小化或区域错误，不能据此判断
             DRM；不会尝试解除保护。Chrome
             不允许自动恢复共享权限。系统屏幕录制权限变化后可能需要重新启动
-            Chrome。建议优先共享另一个标签页；窗口/屏幕模式始终隐藏预览，无法保证识别任意自身裁剪区域，请移动本页或缩小识别区。
+            Chrome。建议优先共享另一个标签页；窗口/屏幕模式可手动隐藏预览；无法保证识别任意自身裁剪区域，请移动本页或缩小识别区。
           </p>
         </details>
         <div className="capture-guard" aria-hidden="true">
           SENTENCEDOCK_CAPTURE_GUARD
         </div>
       </section>
+      {historyPanel}
     </div>
   );
 }

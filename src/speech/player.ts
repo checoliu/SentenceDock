@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from "react";
+import {speechPlaybackOffset} from "./onset";
 import { SpeechAudioCache } from "./audio-cache";
 import { PersistentAudioCache, speechAudioKey } from "./persistent-audio";
 import { speakLocalWord } from "../speech";
-import { downloadModel, modelCached } from "./model";
+import { MODEL_REVISION, downloadModel, modelCached } from "./model";
 import {
   DEFAULT_SPEECH,
   LatestSpeechQueue,
@@ -24,6 +25,13 @@ type Metrics = {
   cacheHit?: boolean;
   cacheTier?: "memory" | "disk" | "none";
   clickToAudioMs?: number;
+  resumeMs?: number;
+  bufferMs?: number;
+  estimatedSignalMs?: number;
+  firstSignalMs?: number;
+  outputLatencyMs?: number;
+  skippedLeadMs?: number;
+  firstChunkMs?: number;
 };
 export type SpeechDiagnostic = {
   engine: "kokoro" | "system" | "unavailable";
@@ -157,7 +165,7 @@ const audioCache = new SpeechAudioCache<AudioResult>();
 const persistentCache = new PersistentAudioCache({maxBytes:state.preferences.cacheMB * 1024 * 1024});
 const inFlight = new Map<string, Promise<AudioResult>>();
 let cacheEpoch = 0;
-const memoryKey = (text:string, voice:VoiceId, speed:number) => JSON.stringify([text, voice, voice.startsWith("a") ? "us" : "gb", speed]);
+const memoryKey = (text:string, voice:VoiceId, speed:number) => JSON.stringify([MODEL_REVISION, "q8-wasm", text, voice, voice.startsWith("a") ? "us" : "gb", speed]);
 async function diskKey(text:string,voice:VoiceId,speed:number){
   if(!state.preferences.cacheMB || typeof indexedDB === "undefined" || !crypto.subtle) return "";
   return speechAudioKey({text,voice,speed,accent:voice.startsWith("a")?"us":"gb"}).catch(()=>"");
@@ -182,28 +190,46 @@ function synthesize(text:string,voice:VoiceId,speed:number,key:string,hash:strin
   }).finally(()=>inFlight.delete(key));
   inFlight.set(key,job);return job;
 }
-export async function speechCacheStats(){return {memory:audioCache.stats(),disk:await persistentCache.stats().catch(()=>null)};}
+export async function speechCacheStats(){return {memory:audioCache.stats(),disk:await persistentCache.stats().catch(()=>null),preparation:speechPreparationStats()};}
 export async function clearSpeechAudioCache(){
   stopSpeech();cacheEpoch++;audioCache.clear();await persistentCache.clear();
 }
-export async function prepareSpeech(texts:string[]){
+export interface PreparationOptions {sentence?:string;bothAccents?:boolean;signal?:AbortSignal}
+let preparationRevision=0;
+const preparation={requested:0,hits:0,generated:0,discarded:0};
+export function speechPreparationStats(){return {...preparation};}
+export async function prepareSpeech(texts:string[],options:PreparationOptions={}){
   const isHidden=()=>document.visibilityState==="hidden";
-  const prefs=state.preferences,token=generation;
-  if(!prefs.preload||!prefs.consent||prefs.engine!=="kokoro"||state.phase!=="idle"||isHidden())return;
+  const prefs=state.preferences,token=generation,revision=++preparationRevision;
+  const obsolete=()=>options.signal?.aborted||token!==generation||revision!==preparationRevision||isHidden()||state.phase!=="idle";
+  if(!prefs.preload||!prefs.consent||prefs.engine!=="kokoro"||obsolete())return;
   const nav=navigator as Navigator & {deviceMemory?:number;connection?:{saveData?:boolean}};
   if(nav.connection?.saveData||(nav.deviceMemory!==undefined&&nav.deviceMemory<4)||(nav.hardwareConcurrency&&nav.hardwareConcurrency<4))return;
-  if(!(await modelCached()))return; // Cache-only. Never download or create an AudioContext here.
-  for(const text of [...new Set(texts)].slice(0,2)){
-    if(text.length>80||token!==generation||isHidden()||state.phase!=="idle")return;
-    const voice=voiceForAccent(prefs,prefs.accent),speed=prefs.speed==="slow"?.8:1,key=memoryKey(text,voice,speed),hash=await diskKey(text,voice,speed);
-    if(await cachedAudio(key,hash))continue;
-    if(token!==generation||isHidden()||state.phase!=="idle")return;
+  if(!(await modelCached())||obsolete())return; // Cache-only; no download or autoplay.
+  const words=[...new Set(texts.filter(t=>t.trim()&&t.length<=80))].slice(0,2);
+  const jobs:{text:string;voice:VoiceId}[]=[];
+  if(words[0]){
+    jobs.push({text:words[0],voice:voiceForAccent(prefs,prefs.accent)});
+    if(options.bothAccents)jobs.push({text:words[0],voice:voiceForAccent(prefs,prefs.accent==='us'?'gb':'us')});
+  }
+  if(options.sentence?.trim()&&options.sentence.length<=360)jobs.push({text:options.sentence,voice:voiceForAccent(prefs,prefs.accent)});
+  if(words[1])jobs.push({text:words[1],voice:voiceForAccent(prefs,prefs.accent)});
+  const started=performance.now();
+  for(const {text,voice} of jobs.slice(0,4)){
+    if(obsolete()||performance.now()-started>30000){preparation.discarded++;return;}
+    const speed=prefs.speed==="slow"?.8:1,key=memoryKey(text,voice,speed),hash=await diskKey(text,voice,speed);
+    preparation.requested++;
+    if(await cachedAudio(key,hash)){preparation.hits++;continue;}
+    if(obsolete())return;
     await queue.run(async()=>{
-      if(token!==generation||isHidden()||state.phase!=="idle")return;
-      return synthesize(text,voice,speed,key,hash);
+      if(obsolete())return;
+      if(await cachedAudio(key,hash)){preparation.hits++;return;}
+      if(obsolete())return;
+      await synthesize(text,voice,speed,key,hash);preparation.generated++;
     }).catch(()=>{});
   }
 }
+
 let pending:
   | {
       id: number;
@@ -385,7 +411,9 @@ export async function playSpeech(text: string, override?: VoiceId) {
     }
     if (generation !== token) return;
     context ??= new AudioContext();
+    const resumeStarted=performance.now();
     await context.resume();
+    const resumeMs=performance.now()-resumeStarted;
     if (generation !== token) return;
     patch({ phase: "generating", activeText: text, cached: true });
     if(!audio){
@@ -396,6 +424,7 @@ export async function playSpeech(text: string, override?: VoiceId) {
       });
     }
     if (!audio || generation !== token) return;
+    const bufferStarted=performance.now();
     const buffer = context.createBuffer(
       1,
       audio.audio.length,
@@ -418,7 +447,12 @@ export async function playSpeech(text: string, override?: VoiceId) {
         patch({ phase: "idle", activeText: "" });
       }
     };
-    source.start();
+    const bufferMs=performance.now()-bufferStarted;
+    const firstSignal=audio.audio.findIndex(value=>Math.abs(value)>0.003);
+    const scheduledMs=performance.now()-clickStarted;
+    const playbackOffset=prefs.trimSilence?speechPlaybackOffset(audio.audio,audio.sampleRate):0;
+    const estimatedSignalMs=firstSignal<0?undefined:scheduledMs+Math.max(0,firstSignal/audio.sampleRate-playbackOffset)*1000+((context.baseLatency||0)+(context.outputLatency||0))*1000;
+    source.start(0,playbackOffset);
     patch({
       phase: "playing",
       diagnostic: {
@@ -439,7 +473,8 @@ export async function playSpeech(text: string, override?: VoiceId) {
       metrics: {
         loadMs: audio.loadMs,
         generateMs: audio.generateMs,
-        duration: buffer.duration,
+        duration: buffer.duration-playbackOffset,
+        resumeMs, bufferMs, estimatedSignalMs, firstSignalMs:firstSignal<0?undefined:Math.max(0,firstSignal/audio.sampleRate-playbackOffset)*1000,skippedLeadMs:playbackOffset*1000,outputLatencyMs:((context.baseLatency||0)+(context.outputLatency||0))*1000,firstChunkMs:audio.firstChunkMs,
         cold: audio.cold,
         cacheHit: audio.cacheHit,
         cacheTier: audio.cacheTier ?? "none",

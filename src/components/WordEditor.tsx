@@ -30,6 +30,7 @@ import {
   DictionarySources,
   sourceTranslation,
 } from "./WordKnowledge";
+import {recordMissingWord} from "../missing-words";
 import { HelpTip } from "./Hint";
 interface Props {
   selection: Selection;
@@ -49,7 +50,7 @@ export function WordEditor({
 }: Props) {
   const neighbors=tokenize(selection.sentence).filter(token=>token.word).map(token=>token.text);
   const at=neighbors.findIndex(word=>normalizeWord(word)===normalizeWord(selection.word));
-  useSpeechPreparation([selection.word,...neighbors.slice(at+1,at+2)]);
+  useSpeechPreparation([selection.word,...neighbors.slice(at+1,at+2)],selection.sentence);
   const [lemma, setLemma] = useState(
     existing?.lemma ?? normalizeWord(selection.word),
   );
@@ -118,6 +119,7 @@ export function WordEditor({
             }))
             .filter((entry) => entry.senses.length),
         };
+        if(!usable.entries.length)recordMissingWord(selection.word);
         setResult(usable);
         setLoading(false);
         if (!manualMeaning.current) {
@@ -274,11 +276,11 @@ export function WordEditor({
                     <strong>{group.word}</strong>
                   )}
                 </div>
-                <ol>{group.senses.slice(0, 4).map(render)}</ol>
-                {group.senses.length > 4 && (
+                <ol>{group.senses.slice(0, 3).map(render)}</ol>
+                {group.senses.length > 3 && (
                   <details>
-                    <summary>其余 {group.senses.length - 4} 条释义</summary>
-                    <ol>{group.senses.slice(4).map(render)}</ol>
+                    <summary>其余 {group.senses.length - 3} 条释义</summary>
+                    <ol>{group.senses.slice(3).map(render)}</ol>
                   </details>
                 )}
               </article>
@@ -333,14 +335,14 @@ export function WordEditor({
           <small>不勾选时，保存释义会保留原来的来源关联。</small>
         </div>
       )}
-      <ContextExplanation
-        details={details}
-        sentence={selection.sentence}
-        note={result?.contextMatched ? result.contextNote : undefined}
-      />
+      <details className="knowledge-section"><summary>语境线索</summary><ContextExplanation details={details} sentence={selection.sentence} note={result?.contextMatched ? result.contextNote : undefined}/></details>
       <DictionaryExamples details={details} />
       <details className="knowledge-section"><summary>英文释义</summary><EnglishDefinitions details={details} /></details>
-      <ExtendedLearning details={details} />
+      <ExtendedLearning details={details} onPhrase={async phrase=>{
+        const now=Date.now();const result=await lookup(phrase,selection.sentence).catch(()=>null);
+        const card:WordCard={id:normalizeWord(phrase),original:phrase,lemma:normalizeWord(phrase),meaning:result?dictionaryMeaning(result):"",meaningOrigin:"dictionary",dictionarySource:"Wiktionary contributors; CC BY-SA 4.0",sentence:selection.sentence,sourceTitle:selection.sourceTitle,status:"new",createdAt:now,updatedAt:now,dueAt:now,reviews:0};
+        await onSave(card);
+      }}/>
       <section className="knowledge-section manual-notes">
         <h3>我的学习笔记</h3>
         <label className="field-label" htmlFor="lemma">

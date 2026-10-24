@@ -70,3 +70,7 @@ love 的新 IPA 只来自已经核验 CC BY-SA 4.0 的 English Wiktionary / Kaik
 ## V0.3 小窗与缓存
 
 独立学习窗仅由主动点击Document Picture-in-Picture API创建，复制同源CSS，不请求第二次画面权限，不增加OCR/推理引擎。返回主页面和关闭按API正常生命周期操作，不绕过浏览器或系统权限；屏幕共享仍须人工授权，后台间隔/DRM限制保持。仅使用工具独立Chromium会话中的本项目本地URL验收；不接入个人Chrome Profile，不操作ChatGPT或其它个人页面。音频缓存独立可控，不修改学习DB；词典新增记录见DICTIONARY.md及v03-manifest.json。
+
+## V0.3.1 摘句与预览
+
+自动短句仅存有界页面内存（60条/30分钟）；原始识别文本用于校对，绝不保存帧或音视频。只有主动收藏才写独立句子库（1000条/2MiB），备份单独且显式，不导出临时历史。不自动建立影视、字幕或歌词数据库。缺词记录只含词/次数/时间，最多100项、本地可清理。自动定位复用既有Tesseract worker，不增加捕获授权，不绕过DRM。所有浏览器操作仅工具独立本地页，未接触个人Chrome/ChatGPT。

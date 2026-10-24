@@ -36,7 +36,7 @@ export function SpeechSettings() {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [consent, setConsent] = useState(false);
   const [cacheInfo,setCacheInfo]=useState("");
-  async function refreshAudioCache(){const value=await speechCacheStats();setCacheInfo(`内存 ${(value.memory.bytes/1048576).toFixed(1)} MB · 本地 ${value.disk?(value.disk.bytes/1048576).toFixed(1)+" MB / "+value.disk.entries+" 条":"不可用"}`);}
+  async function refreshAudioCache(){const value=await speechCacheStats();setCacheInfo(`内存 ${(value.memory.bytes/1048576).toFixed(1)} MB · 本地 ${value.disk?(value.disk.bytes/1048576).toFixed(1)+" MB / "+value.disk.entries+" 条":"不可用"}${value.preparation?" · 预准备 "+value.preparation.generated+" 条 / 命中 "+value.preparation.hits+" / 检查 "+value.preparation.requested:""}`);}
   useEffect(()=>{void refreshAudioCache();},[]);
   const [text, setText] = useState(AUDITION_TEXTS[7]);
   useEffect(() => {
@@ -155,7 +155,8 @@ export function SpeechSettings() {
         <label>本地音频上限 <select aria-label="本地音频上限" value={prefs.cacheMB} onChange={event=>{setSpeechPreferences({cacheMB:Number(event.target.value)});}}>
           <option value={0}>关闭</option><option value={16}>16 MB</option><option value={64}>64 MB</option><option value={128}>128 MB</option>
         </select></label>
-        <label className="check-label"><input type="checkbox" checked={prefs.preload} onChange={event=>setSpeechPreferences({preload:event.target.checked})}/>空闲准备当前及一个相邻词（不播放、不下载）</label>
+        <label className="check-label"><input type="checkbox" checked={prefs.preload} onChange={event=>setSpeechPreferences({preload:event.target.checked})}/>空闲准备选中词双口音、当前句子及一个邻词（不播放、不下载）</label>
+        <label className="check-label"><input type="checkbox" checked={prefs.trimSilence} onChange={event=>setSpeechPreferences({trimSilence:event.target.checked})}/>跳过开头近静音（最多250ms，保留起音保护段，可关闭对比）</label>
         <p role="status">{cacheInfo}</p>
         <button type="button" className="text-button" onClick={()=>void refreshAudioCache()}>查看缓存占用</button>
         <button type="button" className="text-button" onClick={()=>void clearSpeechAudioCache().then(refreshAudioCache).catch(()=>setCacheInfo("音频缓存清理失败，学习记录未受影响。"))}>清理发音缓存</button>
@@ -312,7 +313,8 @@ export function SpeechSettings() {
               : "复用模型"}{" "}
           {(state.metrics.loadMs / 1000).toFixed(2)} 秒 · 生成{" "}
           {(state.metrics.generateMs / 1000).toFixed(2)} 秒 · 音频{" "}
-          {state.metrics.duration.toFixed(2)} 秒 · 点击至输出 {Math.round(state.metrics.clickToAudioMs ?? 0)} ms
+          {state.metrics.duration.toFixed(2)} 秒 · 点击至调度 {Math.round(state.metrics.clickToAudioMs ?? 0)} ms
+          {state.metrics.estimatedSignalMs!==undefined&&<> · 预计首个有效信号 {Math.round(state.metrics.estimatedSignalMs)} ms（非人耳测量；音频前段 {Math.round(state.metrics.firstSignalMs??0)} ms / 浏览器输出估计 {Math.round(state.metrics.outputLatencyMs??0)} ms / 跳过近静音 {Math.round(state.metrics.skippedLeadMs??0)} ms）</>}
         </p>
       )}
       {state.message && (

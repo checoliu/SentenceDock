@@ -219,6 +219,7 @@ export function accentIPA(
   );
 }
 const POS: Record<string, string> = {
+  unknown:"词性未标注",
   noun: "n. 名词",
   verb: "v. 动词",
   adj: "adj. 形容词",
@@ -246,6 +247,8 @@ export function lexicalPOS(pos: string, tags: string[] = []) {
   }
   return POS[pos] ?? pos;
 }
+// Presentation-only identity: punctuation/spacing variants, never fuzzy semantic deletion.
+export const chineseSenseKey=(text:string)=>text.normalize('NFKC').replace(/[；;、]/g,';').replace(/[，,]/g,',').replace(/\s+/g,'').replace(/[。.!！;；]+$/g,'');
 export function groupChineseSenses(entries: DictionaryEntry[]) {
   const groups: { word: string; label: string; senses: DictionarySense[] }[] =
     [];
@@ -259,8 +262,10 @@ export function groupChineseSenses(entries: DictionaryEntry[]) {
         group = { word: entry.word, label, senses: [] };
         groups.push(group);
       }
-      if (!group.senses.some((s) => s.gloss === sense.gloss))
-        group.senses.push(sense);
+      if (group.senses.some((s) => chineseSenseKey(s.gloss) === chineseSenseKey(sense.gloss)))continue;
+      const alias=sense.sourceSense?group.senses.findIndex(s=>s.sourceSense===sense.sourceSense&&s.tags.join()===sense.tags.join()&&s.topics.join()===sense.topics.join()):-1;
+      if(alias>=0)group.senses[alias]={...group.senses[alias],gloss:group.senses[alias].gloss+'；'+sense.gloss};
+      else group.senses.push(sense);
     }
   return groups;
 }

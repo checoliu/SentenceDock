@@ -5,6 +5,7 @@ import {
   stopSpeech,
   useSpeech,
 } from "../speech/player";
+import {useLongSpeechWait} from "../speech/use-wait";
 import { Icon } from "./Icon";
 export function PronounceButton({
   word,
@@ -19,6 +20,8 @@ export function PronounceButton({
 }) {
   const state = useSpeech();
   const active = state.activeText === word;
+  const waiting=active&&state.phase==="generating";
+  const longWait=useLongSpeechWait(waiting);
   useEffect(() => () => stopSpeech(), [word]);
   return (
     <div className="pronunciation">
@@ -58,14 +61,14 @@ export function PronounceButton({
         <button
           type="button"
           className="text-button"
+          aria-busy={waiting}
           disabled={state.phase === "downloading"}
           onClick={() => void playSpeech(word)}
           aria-label={"播放 " + word + " 的本地英语发音"}
         >
           <Icon name="volume" size={17} />
-          {active && state.phase === "generating"
-            ? "准备发音…"
-            : label ? label : compact
+          {waiting&&<span className="speech-spinner" aria-hidden="true"/>}
+          {label ? label : compact
               ? "朗读原句"
               : active && state.phase === "playing"
                 ? "重新播放"
@@ -77,6 +80,7 @@ export function PronounceButton({
           </button>
         )}
       </div>
+      {longWait&&<small role="status">正在本机准备，尚未播放。</small>}
       {active && state.diagnostic && (
         <span className="speech-engine-badge">
           {state.diagnostic.engine === "kokoro"

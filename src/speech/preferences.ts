@@ -20,6 +20,7 @@ export type SpeechPreferences = {
   consent: boolean;
   cacheMB: number;
   preload: boolean;
+  trimSilence: boolean;
 };
 export const DEFAULT_SPEECH: SpeechPreferences = {
   engine: "kokoro",
@@ -32,6 +33,7 @@ export const DEFAULT_SPEECH: SpeechPreferences = {
   consent: false,
   cacheMB: 64,
   preload: true,
+  trimSilence:true,
 };
 export function parseSpeechPreferences(raw: string | null): SpeechPreferences {
   try {
@@ -59,6 +61,7 @@ export function parseSpeechPreferences(raw: string | null): SpeechPreferences {
       consent: v.consent === true,
       cacheMB: [0,16,64,128].includes(v.cacheMB) ? v.cacheMB : 64,
       preload: v.preload !== false,
+      trimSilence:v.trimSilence!==false,
     };
   } catch {
     return { ...DEFAULT_SPEECH };

@@ -51,3 +51,10 @@ it('copies CSS into the owned child document and keeps close events local',async
  await session.open();expect(pip.document.head.textContent).toContain('.pip-root');expect(pip.document.body.className).toBe('pip-document');
  pip.events.dispatchEvent(new Event('pagehide'));expect(changed).toHaveBeenLastCalledWith(null);expect(pip.close).not.toHaveBeenCalled();session.dispose();style.remove();
 });
+it('keeps an older selected history item in the compact window selector',async()=>{
+ const pip=fakeWindow(),rows=Array.from({length:7},(_,i)=>({id:'h'+i,text:'Sentence '+i+'.',original:'Sentence '+i+'.',source:'Test',confidence:95,capturedAt:i,lastSeen:i,needsReview:false,edited:false}));
+ const historyActions={rows,selectedId:'h6',onPick:vi.fn(),onSave:vi.fn(async()=>true),onEdit:vi.fn(),onDelete:vi.fn(),onClear:vi.fn(),onSelect:vi.fn()};
+ render(<FloatingLearning state={{phase:'frozen',text:'Sentence 6.',error:'',notice:'',accepted:7}} subtitle={{text:'Sentence 6.',frozen:true,sourceTitle:'Test'}} selection={null} words={[]} busy={false} onSelect={vi.fn()} onSave={vi.fn(async()=>true)} onFreeze={vi.fn()} onResume={vi.fn()} api={{requestWindow:async()=>pip}} historyActions={historyActions}/>);
+ fireEvent.click(screen.getByRole('button',{name:'开启悬浮窗'}));await waitFor(()=>expect(pip.document.body.textContent).toContain('Sentence 6.'));
+ expect((within(pip.document.body).getByLabelText('悬浮窗最近句子') as HTMLSelectElement).value).toBe('h6');
+});

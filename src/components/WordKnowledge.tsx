@@ -129,7 +129,7 @@ export function DictionaryExamples({
     </section>
   );
 }
-export function ExtendedLearning({ details }: { details: WordDetails | null }) {
+export function ExtendedLearning({ details,onPhrase }: { details: WordDetails | null;onPhrase?:(word:string)=>void }) {
   if (!details) return null;
   const all = rows(details);
   const relations = all.filter(
@@ -182,7 +182,7 @@ export function ExtendedLearning({ details }: { details: WordDetails | null }) {
           <ul>
             {phrases.map((p) => (
               <li key={p.word}>
-                <strong>{p.word}</strong>
+                <strong>{p.word}</strong>{onPhrase&&<button type="button" className="text-button" onClick={()=>onPhrase(p.word)}>收藏短语</button>}
                 <p>{p.definition}</p>
                 <small>{DETAIL_SOURCES[p.source].name}</small>
               </li>
@@ -281,8 +281,8 @@ export function ExtendedLearning({ details }: { details: WordDetails | null }) {
 export function DictionarySources({ word }: { word: string }) {
   const encoded = encodeURIComponent(word);
   return (
-    <section className="knowledge-section dictionary-sources">
-      <h3>来源与查询</h3>
+    <details className="knowledge-section dictionary-sources">
+      <summary>词典出处与版权</summary>
       <p>
         中文：维基词典贡献者 · CC BY-SA 4.0。英文：Simple / English
         Wiktionary（CC BY-SA 4.0）、Open English Wordnet / Princeton WordNet（CC
@@ -324,7 +324,7 @@ export function DictionarySources({ word }: { word: string }) {
           剑桥官方查询 ↗
         </a>
       </div>
-      <p>外部查询仅在点击后联网；不读取商业词典正文或音频。</p>
-    </section>
+      <p>IPA 地区与来源随各词条保存；相同音标不表示共用声线。外部查询仅在点击后联网；不读取商业词典正文或音频。</p>
+    </details>
   );
 }

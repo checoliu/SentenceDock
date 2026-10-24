@@ -25,9 +25,12 @@ scope.onmessage = async (event) => {
         preserve_interword_spaces: "1",
       });
       scope.postMessage({ id, ready: true });
-    } else if (action === "recognize" && engine) {
-      const { data } = await engine.recognize(new Uint8Array(image));
-      scope.postMessage({ id, text: data.text, confidence: data.confidence });
+    } else if ((action === "recognize"||action==="locate") && engine) {
+      await engine.setParameters({tessedit_pageseg_mode:action==="locate"?PSM.AUTO:PSM.SINGLE_BLOCK});
+      const { data } = await engine.recognize(new Uint8Array(image),{}, {text:true,blocks:action==="locate"});
+      const bitmap=action==="locate"?await createImageBitmap(new Blob([image],{type:'image/png'})):null;
+      const lines=bitmap?(data.blocks??[]).flatMap(block=>block.paragraphs.flatMap(paragraph=>paragraph.lines.map(line=>({text:line.text,confidence:line.confidence,x:line.bbox.x0/bitmap.width*100,y:line.bbox.y0/bitmap.height*100,width:(line.bbox.x1-line.bbox.x0)/bitmap.width*100,height:(line.bbox.y1-line.bbox.y0)/bitmap.height*100})))):undefined;
+      bitmap?.close();scope.postMessage({ id, text: data.text, confidence: data.confidence,lines });
     }
   } catch {
     scope.postMessage({

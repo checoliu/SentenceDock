@@ -37,3 +37,15 @@ it('does not attach the noun go to went/going or pronunciation metadata to would
   for(const word of ['went','going']) expect((await dictionary.lookup(word)).entries.filter(e=>e.word==='go').every(e=>e.pos==='verb')).toBe(true);
   expect((await dictionary.lookup('would')).entries.flatMap(e=>e.senses).some(s=>/^同音词/.test(s.gloss))).toBe(false);
 });
+
+it('deduplicates equivalent punctuation within a POS without merging different meanings or mutating raw data',async()=>{
+ const {groupChineseSenses}=await import('../src/word-details');
+ const sense=gloss=>({gloss,tags:[],topics:[]});
+ const rows=[{word:'advance',pos:'noun',phonetics:[],senses:[sense('前进；进步。'),sense('前进; 进步'),sense('预付款')]},{word:'advance',pos:'verb',phonetics:[],senses:[sense('前进；进步')]}];
+ const raw=JSON.stringify(rows);const groups=groupChineseSenses(rows);
+ expect(groups[0].senses).toHaveLength(2);expect(groups[1].senses).toHaveLength(1);expect(JSON.stringify(rows)).toBe(raw);
+});
+it('combines Chinese aliases only when the source explicitly assigns the same sense and qualifiers',async()=>{
+ const {groupChineseSenses}=await import('../src/word-details');const rows=[{word:'advance',pos:'adj',phonetics:[],senses:[{gloss:'提前的',tags:[],topics:[],sourceSense:'completed before necessary'},{gloss:'预先的',tags:[],topics:[],sourceSense:'completed before necessary'},{gloss:'高级的',tags:[],topics:[],sourceSense:'high level'}]}];
+ const raw=JSON.stringify(rows),groups=groupChineseSenses(rows);expect(groups[0].senses.map(s=>s.gloss)).toEqual(['提前的；预先的','高级的']);expect(JSON.stringify(rows)).toBe(raw);
+});

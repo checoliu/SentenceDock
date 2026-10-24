@@ -64,6 +64,7 @@ self.onmessage = async (
     const tts = await model;
     const loaded = performance.now();
     const samples: Float32Array<ArrayBufferLike>[] = [];
+    let firstChunkMs=0;
     for (const chunk of splitSpeechText(text)) {
       const stream = new TextSplitterStream();
       stream.push(chunk);
@@ -74,6 +75,7 @@ self.onmessage = async (
         }).input_ids;
         if (Number(ids.dims.at(-1)) > 512)
           throw new Error("该句音素过长，已停止以避免裁切；请选择较短句子。");
+        if(!samples.length)firstChunkMs=performance.now()-loaded;
         samples.push(result.audio.audio);
       }
     }
@@ -94,6 +96,7 @@ self.onmessage = async (
         loadMs: loaded - start,
         generateMs: performance.now() - loaded,
         cold,
+        firstChunkMs,
         segments: samples.length,
       },
       { transfer: [audio.buffer] },

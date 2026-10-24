@@ -221,3 +221,10 @@ it("rejects visual recursion marker rather than turning it into a learning sente
   expect(f.session.state.error).toMatch(/自身|递归/);
   expect(f.track.stop).toHaveBeenCalled();
 });
+it('auto-locates with the existing worker and a manual crop disables further searches',async()=>{
+ vi.useFakeTimers();const f=fixture();const regions:any[]=[];f.deps.frame=(r)=>{regions.push({...r});return {image:{width:100,height:100} as HTMLCanvasElement,black:false};};
+ f.worker.recognize.mockImplementation(async(_image?:unknown,locate?:boolean)=>({text:'We preserve the forest.',confidence:95,lines:locate?[{text:'We preserve the forest.',confidence:95,x:18,y:65,width:64,height:10}]:undefined}));
+ f.session.setAutoLocate(true);await f.session.start();await vi.advanceTimersByTimeAsync(6500);
+ expect(f.deps.createOcr).toHaveBeenCalledOnce();expect(f.session.state.region?.y).toBeGreaterThan(70);expect(f.session.state.region?.y).toBeLessThan(80);
+ f.session.setRegion({x:10,y:60,width:70,height:20});expect(f.session.state.autoLocate).toBe(false);regions.length=0;await vi.advanceTimersByTimeAsync(6500);expect(regions.some(r=>r.y===40)).toBe(false);await f.session.stop();
+});

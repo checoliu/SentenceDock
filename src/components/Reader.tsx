@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   MAX_TEXT,
   normalizeWord,
@@ -7,6 +7,7 @@ import {
   type LearningDocument,
   type WordCard,
 } from "../domain";
+import {useSpeechPreparation} from "../speech/use-preparation";
 import { Icon } from "./Icon";
 import { WordButton } from "./WordButton";
 import { HelpTip } from "./Hint";
@@ -24,6 +25,7 @@ interface Props {
   onSelect: (selection: Selection) => void;
   onDocument: (doc: LearningDocument) => void;
   selected?: string;
+  onCollectSentence?:(text:string,source:string)=>Promise<boolean>;
 }
 const example =
   "A little progress, every day.\n\nLearning a language is a journey of small discoveries. A familiar word can open the door to an unfamiliar world. You do not need to understand everything at once.\n\nCollect the sentences that speak to you. Give new words a little attention, and return to them tomorrow. Small steps can take you a long way.";
@@ -36,6 +38,7 @@ export function Reader({
   onSelect,
   onDocument,
   selected,
+  onCollectSentence,
 }: Props) {
   const [editing, setEditing] = useState(!current);
   const [editingId, setEditingId] = useState<string | undefined>(current?.id);
@@ -43,6 +46,9 @@ export function Reader({
   const [text, setText] = useState(current?.text ?? "");
   const [error, setError] = useState("");
   const sentences = splitSentences(current?.text ?? "");
+  const [focusedSentence,setFocusedSentence]=useState("");
+  useEffect(()=>setFocusedSentence(""),[current?.id,current?.updatedAt]);
+  useSpeechPreparation([],selected?undefined:focusedSentence||sentences[0]);
   const saved = new Set(words.map((w) => w.id));
   function edit(fresh = false) {
     setEditingId(fresh ? undefined : current?.id);
@@ -160,7 +166,7 @@ export function Reader({
                     <span className="sentence-number">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <p>
+                    <p onPointerEnter={()=>setFocusedSentence(sentence)} onFocusCapture={()=>setFocusedSentence(sentence)}>
                       {tokenize(sentence).map((token, i) =>
                         token.word ? (
                           <WordButton
@@ -195,6 +201,7 @@ export function Reader({
                         ),
                       )}
                     </p>
+                    {onCollectSentence&&<button className="text-button excerpt-button" onClick={()=>void onCollectSentence(sentence,current.title)}>摘句</button>}
                   </div>
                 ))}
               </div>

@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   DataLimitError,
   dueWords,
   normalizeWord,
+  tokenize,
   scheduleReview,
   type Backup,
   type LearningDocument,
@@ -19,7 +20,11 @@ import { Icon } from "./components/Icon";
 import {FloatingLearning} from "./components/FloatingLearning";
 import { CaptureStudio } from "./components/CaptureStudio";
 import type { SubtitleSnapshot } from "./components/SubtitleSentence";
-type View = "capture" | "reader" | "library" | "review" | "settings";
+import {SubtitleHistory,type HistorySentence,type SubtitleObservation} from "./sentence-history";
+import {sentenceStore,type SavedSentence} from "./sentence-store";
+import {SentenceHistory,type HistoryActions} from "./components/SentenceHistory";
+import {SentenceBook} from "./components/SentenceBook";
+type View = "sentences" | "capture" | "reader" | "library" | "review" | "settings";
 export default function App() {
   const [view, setView] = useState<View>("reader");
   const [words, setWords] = useState<WordCard[]>([]);
@@ -32,7 +37,6 @@ export default function App() {
   });
   const handleSubtitle = useCallback((value: SubtitleSnapshot) => {
     setSubtitle(value);
-    setSelection(null);
   }, []);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [loading, setLoading] = useState(true);
@@ -40,6 +44,25 @@ export default function App() {
   const [error, setError] = useState("");
   const [toast, setToast] = useState("");
   const [now, setNow] = useState(Date.now());
+  const historyModel=useRef(new SubtitleHistory());
+  const collectingSentences=useRef(new Map<string,Promise<boolean>>());
+  const [history,setHistory]=useState<HistorySentence[]>([]),[historyId,setHistoryId]=useState<string|null>(null),[sentences,setSentences]=useState<SavedSentence[]>([]);
+  const observe=useCallback((value:SubtitleObservation)=>{historyModel.current.observe(value);setHistory(historyModel.current.list(value.time));},[]);
+  useEffect(()=>{setHistory(historyModel.current.list(now));},[now]);
+  const selectedHistory=history.find(row=>row.id===historyId);
+  const studySubtitle=selectedHistory?{text:selectedHistory.text,frozen:true,sourceTitle:selectedHistory.source}:subtitle;
+  async function sentenceAction(operation:()=>Promise<void>){try{await operation();setSentences(await sentenceStore.all());setToast("句子本已保存到本机");return true;}catch(error){setError(error instanceof Error?error.message:"句子本保存失败，请保留当前内容。");return false;}}
+  function collectSentence(row:HistorySentence):Promise<boolean>{
+    const key=row.source+"|"+row.text;
+    const pending=collectingSentences.current.get(key);if(pending)return pending;
+    const job=(async()=>{
+      try{const existing=await sentenceStore.all();if(existing.some(s=>s.text===row.text&&s.source===row.source)){setToast("句子已收藏");return true;}}
+      catch{setError("句子本无法读取，未确认保存。");return false;}
+      const time=Date.now();return sentenceAction(()=>sentenceStore.save({id:crypto.randomUUID(),original:row.original,text:row.text,translation:"",source:row.source,createdAt:time,updatedAt:time,words:words.filter(w=>tokenize(row.text).some(t=>normalizeWord(t.text)===w.id)).map(w=>w.id).slice(0,30),status:"new"}));
+    })().finally(()=>collectingSentences.current.delete(key));collectingSentences.current.set(key,job);return job;
+  }
+
+  const historyActions:HistoryActions={rows:history,selectedId:historyId,onPick:id=>{setHistoryId(id);setSelection(null);},onEdit:(id,text)=>{historyModel.current.edit(id,text);setHistory(historyModel.current.list());},onDelete:id=>{historyModel.current.remove(id);setHistory(historyModel.current.list());if(historyId===id)setHistoryId(null);},onClear:()=>{historyModel.current.clear();setHistory([]);setHistoryId(null);},onSave:collectSentence,onSelect:setSelection};
   async function load() {
     const [w, d] = await Promise.all([
       learningStore.getWords(),
@@ -59,6 +82,7 @@ export default function App() {
     try {
       const d = await load();
       setCurrent(d[0] ?? null);
+      try{setSentences(await sentenceStore.all());}catch{setError("句子本暂时无法读取，原有词库与材料仍可使用。");}
     } catch {
       setError(
         "无法访问本地数据库。请允许此网站保存数据，检查是否在受限或隐私模式，然后重试。",
@@ -125,6 +149,7 @@ export default function App() {
     { id: "reader", name: "阅读空间", icon: "book" },
     { id: "capture", name: "字幕学习", icon: "screen" },
     { id: "library", name: "我的词库", icon: "layers", count: words.length },
+    { id: "sentences", name: "我的句子", icon:"book",count:sentences.length },
     { id: "review", name: "每日复习", icon: "repeat", count: queue.length },
   ];
   function navigate(id: View) {
@@ -177,7 +202,7 @@ export default function App() {
             <span>数据与设置</span>
           </button>
           <div className="sidebar-version">
-            <i /> 本地优先 <span>V0.3</span>
+            <i /> 本地优先 <span>V0.3.1</span>
           </div>
         </div>
       </aside>
@@ -230,6 +255,7 @@ export default function App() {
                   words={words}
                   busy={busy}
                   onSave={saveDocument}
+                  onCollectSentence={(text,source)=>collectSentence({id:"reading",original:text,text,source,confidence:100,capturedAt:Date.now(),lastSeen:Date.now(),needsReview:false,edited:false})}
                   onSelect={setSelection}
                   onDocument={setCurrent}
                   selected={
@@ -238,8 +264,9 @@ export default function App() {
                 />
               )}
               {view === "capture" && (
-                <CaptureStudio onSubtitle={handleSubtitle} renderFloating={props=><FloatingLearning {...props} selection={selection} words={words} busy={busy} onSelect={setSelection} onSave={word=>action(()=>learningStore.saveWord(word),"词卡已保存到我的词库")}/>}/>
+                <CaptureStudio onSubtitle={handleSubtitle} onObservation={observe} historyPanel={<SentenceHistory {...historyActions}/>} renderFloating={props=><FloatingLearning {...props} subtitle={studySubtitle} historyActions={historyActions} selection={selection} words={words} busy={busy} onSelect={setSelection} onSave={word=>action(()=>learningStore.saveWord(word),"词卡已保存到我的词库")}/>}/>
               )}
+              {view === "sentences" && <SentenceBook rows={sentences} onSave={row=>sentenceAction(()=>sentenceStore.save(row))} onDelete={id=>sentenceAction(()=>sentenceStore.remove(id))} onSelect={setSelection} onImport={value=>sentenceAction(()=>sentenceStore.merge(value))}/>}
               {view === "library" && (
                 <Library
                   words={words}
@@ -294,15 +321,16 @@ export default function App() {
       {!loading && (view === "reader" || view === "capture" || selection) && (
         <WordPanel
           selection={selection}
-          subtitle={view === "capture" ? subtitle : undefined}
+          subtitle={view === "capture" ? studySubtitle : undefined}
           onSubtitleSelect={setSelection}
           existing={words.find(
             (w) => w.id === normalizeWord(selection?.word ?? ""),
           )}
           busy={busy}
-          onSave={(w) =>
-            action(() => learningStore.saveWord(w), "词卡已保存到我的词库")
-          }
+          onSave={(w) => {
+            if(w.id!==normalizeWord(selection?.word??"")&&words.some(old=>old.id===w.id)){setToast("该短语已收藏，保留原有笔记");return Promise.resolve(true);}
+            return action(() => learningStore.saveWord(w), "词卡已保存到我的词库");
+          }}
           onClose={() => setSelection(null)}
         />
       )}

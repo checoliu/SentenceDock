@@ -1,3 +1,4 @@
+import {SubtitleLocator,type TextLine} from "./crop-geometry";
 export interface CropRegion {
   x: number;
   y: number;
@@ -8,7 +9,8 @@ export const DEFAULT_CROP: CropRegion = { x: 5, y: 70, width: 90, height: 25 };
 export interface OcrEngine {
   recognize(
     image: HTMLCanvasElement,
-  ): Promise<{ text: string; confidence: number }>;
+    locate?: boolean,
+  ): Promise<{ text: string; confidence: number; lines?:TextLine[] }>;
   terminate(): Promise<unknown>;
 }
 export interface CaptureDependencies {
@@ -25,6 +27,10 @@ export interface CaptureState {
   error: string;
   notice: string;
   accepted: number;
+  region?:CropRegion;
+  autoLocate?:boolean;
+  trackingNotice?:string;
+  observation?:{raw:string;text:string;confidence:number;time:number;sequence:number};
 }
 export function cropPixels(region: CropRegion, width: number, height: number) {
   if (
@@ -112,6 +118,10 @@ export class CaptureSession {
   private failures = 0;
   private region = { ...DEFAULT_CROP };
   private lastKey = "";
+  private autoLocate=false;
+  private locator=new SubtitleLocator();
+  private ticks=0;
+  private observationSequence=0;
   private ended = () => {
     void this.stop();
   };
@@ -175,10 +185,14 @@ export class CaptureSession {
       this.update({ error: captureError(error) });
     }
   }
+  setAutoLocate(enabled:boolean){this.autoLocate=enabled;this.locator=new SubtitleLocator();this.ticks=0;this.update({autoLocate:enabled,trackingNotice:enabled?"正在寻找稳定底部英文字幕；每6秒最多检测一次。":"手动区域已固定。"});if(!this.running)this.schedule(0);}
   setRegion(region: CropRegion) {
+    this.autoLocate=false;
+    this.update({region:{...region},autoLocate:false,trackingNotice:"手动区域已固定。"});
     this.region = { ...region };
     this.revision++;
     this.lastKey = "";
+    if(!this.running)this.schedule(0);
   }
   freeze() {
     if (this.state.phase !== "live") return;
@@ -218,6 +232,19 @@ export class CaptureSession {
     try {
       if (this.stream && this.deps.isSelf(this.stream))
         throw new Error("检测到自身网页，请停止并重新选择共享源。");
+      if(this.autoLocate&&this.ticks++%3===0){
+        const search={x:0,y:40,width:100,height:60};const scan=this.deps.frame(search);
+        try{
+          if(!scan.black){
+            const located=await this.worker.recognize(scan.image,true);
+            if(token!==this.generation||revision!==this.revision||this.state.phase!=="live")return;
+            const lines=(located.lines??[]).map(line=>({...line,y:40+line.y*.6,height:line.height*.6}));
+            const region=this.locator.update(lines);
+            if(region){this.region=region;this.update({region,trackingNotice:"字幕区域已锁定；手动拖动可停止跟踪。"});}
+            else this.update({trackingNotice:"未找到稳定字幕位置，保留当前区域，可手动拖动。"});
+          }
+        }finally{scan.image.width=0;scan.image.height=0;}
+      }
       const frame = this.deps.frame(this.region);
       image = frame.image;
       if (frame.black) {
@@ -250,6 +277,7 @@ export class CaptureSession {
         });
         return;
       }
+      this.update({observation:{raw:result.text.slice(0,600),text,confidence:result.confidence,time:Date.now(),sequence:++this.observationSequence}});
       const key = text.toLowerCase().replace(/[^a-z0-9]/g, "");
       if (key !== this.lastKey) {
         this.lastKey = key;

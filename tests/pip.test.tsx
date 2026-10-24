@@ -1,0 +1,53 @@
+// @vitest-environment jsdom
+import {afterEach,expect,it,vi} from 'vitest';
+import {cleanup,fireEvent,render,screen,waitFor,within} from '@testing-library/react';
+import {PictureInPictureSession} from '../src/pip';
+import {CaptureStudio} from '../src/components/CaptureStudio';
+import {FloatingLearning} from '../src/components/FloatingLearning';
+const frames:HTMLIFrameElement[]=[];
+afterEach(()=>{cleanup();vi.restoreAllMocks();frames.splice(0).forEach(frame=>frame.remove());});
+function fakeWindow(){const frame=document.createElement('iframe');document.body.append(frame);frames.push(frame);const child=frame.contentWindow!;vi.spyOn(child,'close').mockImplementation(()=>child.dispatchEvent(new Event('pagehide')));vi.spyOn(child,'focus').mockImplementation(()=>{});Object.defineProperty(child,'events',{value:child});return child as Window & {events:EventTarget};}
+it('reports unsupported API and denial without replacing the inline panel',async()=>{
+ const session=new PictureInPictureSession(window,()=>{});await expect(session.open()).rejects.toThrow(/不支持/);
+ const denied=new PictureInPictureSession(window,()=>{},{requestWindow:async()=>{throw new DOMException('denied','NotAllowedError');}});
+ await expect(denied.open()).rejects.toThrow(/允许|拒绝|点击/);session.dispose();denied.dispose();
+});
+it('calls requestWindow in the user gesture, closes late results and cleans up parent lifecycle',async()=>{
+ const pip=fakeWindow();let resolve!:(w:Window)=>void;const requestWindow=vi.fn(()=>new Promise<Window>(r=>{resolve=r;}));const change=vi.fn();
+ const session=new PictureInPictureSession(window,change,{requestWindow});const opening=session.open();expect(requestWindow).toHaveBeenCalledTimes(1);
+ session.close();resolve(pip);await expect(opening).rejects.toThrow(/关闭/);expect(pip.close).toHaveBeenCalledTimes(1);
+ const active=new PictureInPictureSession(window,change,{requestWindow:async()=>pip});await active.open();window.dispatchEvent(new Event('pagehide'));expect(pip.close).toHaveBeenCalledTimes(2);active.dispose();session.dispose();
+});
+it('shares subtitle state, selection and freeze/resume through a portal and survives child close',async()=>{
+ const pip=fakeWindow();const select=vi.fn(),freeze=vi.fn(),resume=vi.fn();
+ const props={state:{phase:'frozen' as const,text:'I love English.',error:'',notice:'',accepted:1},subtitle:{text:'I love English.',frozen:true,sourceTitle:'Source'},selection:null,words:[],busy:false,onSelect:select,onSave:vi.fn(async()=>true),onFreeze:freeze,onResume:resume,api:{requestWindow:async()=>pip}};
+ const view=render(<FloatingLearning {...props}/>);fireEvent.click(screen.getByRole('button',{name:'开启悬浮窗'}));
+ await waitFor(()=>expect(pip.document.body.textContent).toContain('I'));
+ fireEvent.click(within(pip.document.body).getByRole('button',{name:'学习字幕单词 love'}));expect(select).toHaveBeenCalledWith({word:'love',sentence:'I love English.',sourceTitle:'Source'});
+ fireEvent.click(within(pip.document.body).getByRole('button',{name:'恢复识别'}));expect(resume).toHaveBeenCalledTimes(1);
+ view.rerender(<FloatingLearning {...props} state={{...props.state,phase:'live',text:'We learn.'}} subtitle={{...props.subtitle,text:'We learn.',frozen:false}}/>);
+ expect(pip.document.body.textContent).toContain('We');fireEvent.click(within(pip.document.body).getByRole('button',{name:'冻结字幕'}));expect(freeze).toHaveBeenCalledTimes(1);
+ pip.events.dispatchEvent(new Event('pagehide'));await waitFor(()=>expect(screen.getByRole('button',{name:'开启悬浮窗'})).toBeTruthy());expect(resume).toHaveBeenCalledTimes(1);
+ view.unmount();
+});
+
+it('opening and closing PiP never requests a second stream or OCR worker',async()=>{
+ const pip=fakeWindow();const stop=vi.fn(),terminate=vi.fn(async()=>{}),request=vi.fn(async()=>({getTracks:()=>[track],getVideoTracks:()=>[track]}) as unknown as MediaStream),createOcr=vi.fn(async()=>({recognize:async()=>({text:'We love learning.',confidence:95}),terminate}));
+ const track={stop,addEventListener:vi.fn(),removeEventListener:vi.fn()};
+ const deps={request,attach:async()=>{},detach:vi.fn(),createOcr,frame:()=>({image:{} as HTMLCanvasElement,black:false}),isSelf:()=>false};
+ const api={requestWindow:async()=>pip};const onSubtitle=vi.fn();
+ const view=render(<CaptureStudio onSubtitle={onSubtitle} createDependencies={()=>deps} renderFloating={props=><FloatingLearning {...props} api={api} selection={null} words={[]} busy={false} onSelect={vi.fn()} onSave={vi.fn(async()=>true)}/>}/>);
+ fireEvent.click(screen.getByRole('button',{name:'开始共享画面'}));await screen.findByRole('button',{name:'冻结当前字幕'});
+ fireEvent.click(screen.getByRole('button',{name:'开启悬浮窗'}));await waitFor(()=>expect(pip.document.body.textContent).toContain('实时识别'));
+ fireEvent.click(within(pip.document.body).getByRole('button',{name:'冻结字幕'}));await waitFor(()=>expect(screen.getByRole('button',{name:'恢复实时识别'})).toBeTruthy());
+ pip.events.dispatchEvent(new Event('pagehide'));await waitFor(()=>expect(screen.getByRole('button',{name:'开启悬浮窗'})).toBeTruthy());
+ expect(request).toHaveBeenCalledTimes(1);expect(createOcr).toHaveBeenCalledTimes(1);expect(stop).not.toHaveBeenCalled();
+ view.unmount();expect(stop).toHaveBeenCalledTimes(1);expect(terminate).toHaveBeenCalledTimes(1);
+});
+
+it('copies CSS into the owned child document and keeps close events local',async()=>{
+ const style=document.createElement('style');style.textContent='.pip-root { color: rgb(1,2,3); }';document.head.append(style);
+ const pip=fakeWindow(),changed=vi.fn();const session=new PictureInPictureSession(window,changed,{requestWindow:async()=>pip});
+ await session.open();expect(pip.document.head.textContent).toContain('.pip-root');expect(pip.document.body.className).toBe('pip-document');
+ pip.events.dispatchEvent(new Event('pagehide'));expect(changed).toHaveBeenLastCalledWith(null);expect(pip.close).not.toHaveBeenCalled();session.dispose();style.remove();
+});

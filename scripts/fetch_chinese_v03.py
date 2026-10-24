@@ -40,9 +40,10 @@ def fetch(word):
     sense={'gloss':text,'tags':[],'topics':[]}
     if sense not in groups.setdefault(pos,[]):groups[pos].append(sense)
    return word,[{'word':word,'pos':pos,'phonetics':[],'senses':senses} for pos,senses in groups.items()],{'title':page['title'],'revision':page['revid'],'url':'https://zh.wiktionary.org/w/index.php?title='+urllib.parse.quote(page['title'])+'&oldid='+str(page['revid']),'responseSha256':hashlib.sha256(raw).hexdigest()}
-  except Exception:
+  except Exception as error:
    if attempt==2:raise
-   time.sleep(attempt+1)
+   if isinstance(error,urllib.error.HTTPError) and error.code==429:time.sleep(min(60,max(30,int(error.headers.get('Retry-After','60')))))
+   else:time.sleep(attempt+1)
 
 def literal_definitions(wiki,word):
  # Only literal Chinese definitions. Templates that require semantic expansion are not invented.
@@ -104,7 +105,11 @@ def main():
  words=[w for w in requested if w in priority or not any(re.search('[\u3400-\u9fff]',s['gloss']) and not re.search('Template:|模板:',s['gloss']) for e in base.get(w.lower(),[]) for s in e['senses'])]
  shards={};sources={};rawcache=Path('/private/tmp/sd-v03-zh-selected');rawcache.mkdir(exist_ok=True)
  for offset in range(0,len(words),35):
-  batch=words[offset:offset+35];cache=rawcache/(str(offset)+'.json')
+  batch=words[offset:offset+35];cache=rawcache/(hashlib.sha256('|'.join(batch).encode()).hexdigest()[:16]+'.json')
+  legacy=rawcache/(str(offset)+'.json')
+  if not cache.exists() and legacy.exists():
+   old=json.loads(legacy.read_text());titles={p['title'].lower() for p in old.get('query',{}).get('pages',{}).values()}
+   if titles and titles.issubset({w.lower() for w in batch}):cache.write_text(json.dumps(old,ensure_ascii=False))
   if cache.exists():data=json.loads(cache.read_text())
   else:
    # A batched revisions query avoids a parse request per word. Respect Wikimedia throttling.
@@ -122,8 +127,12 @@ def main():
    rows=literal_definitions(wiki,word)
    # beautiful is an already obtained official expanded response, with its own revision.
    if word=='beautiful':
-    expanded=json.loads(Path('/private/tmp/sd-v03-beautiful.json').read_text())['parse'];parser=Definitions();parser.feed(expanded['text'])
-    rows=[{'word':word,'pos':pos,'phonetics':[],'senses':[{'gloss':text,'tags':[],'topics':[]}]} for pos,text in parser.rows];revision={'revid':expanded['revid']};wiki=expanded['text']
+    expanded_path=Path('/private/tmp/sd-v03-beautiful.json')
+    if expanded_path.exists():
+     expanded=json.loads(expanded_path.read_text())['parse'];parser=Definitions();parser.feed(expanded['text'])
+     rows=[{'word':word,'pos':pos,'phonetics':[],'senses':[{'gloss':text,'tags':[],'topics':[]}]} for pos,text in parser.rows];revision={'revid':expanded['revid']};wiki=expanded['text']
+    elif '--cached' not in sys.argv:
+     _,rows,expanded_source=fetch(word);revision={'revid':expanded_source.get('revision')};wiki=json.dumps(rows,ensure_ascii=False)
    sources[word]={'revision':revision.get('revid'),'url':'https://zh.wiktionary.org/w/index.php?title='+urllib.parse.quote(word)+'&oldid='+str(revision.get('revid')),'contentSha256':hashlib.sha256(wiki.encode()).hexdigest(),'entries':len(rows)}
    if rows:shards.setdefault(word[0].lower(),{})[word.lower()]=rows
   print('processed',min(offset+35,len(words)),len(words),flush=True)

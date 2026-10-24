@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 const model = vi.hoisted(() => ({
+  MODEL_REVISION: "test-model-v1",
   modelCached: vi.fn(async () => true),
   downloadModel: vi.fn(),
 }));
@@ -498,4 +499,25 @@ it('never prepares hidden pages, disabled preparation or unconsented models',asy
  const player=await import('../src/speech/player');
  player.setSpeechPreferences({preload:false});await player.prepareSpeech(['love']);expect(frames).toHaveLength(0);
  player.setSpeechPreferences({preload:true,consent:false});await player.prepareSpeech(['love']);expect(frames).toHaveLength(0);
+});
+it('does not refill cleared memory from an already-running obsolete generation',async()=>{
+ const {IDBFactory}=await import('fake-indexeddb');vi.stubGlobal('indexedDB',new IDBFactory());
+ const player=await import('../src/speech/player');
+ const play=player.playSpeech('obsolete');await vi.waitFor(()=>expect(frames).toHaveLength(1));
+ await player.clearSpeechAudioCache();complete(0);await play;
+ expect((await player.speechCacheStats()).memory.entries).toBe(0);expect(starts).toBe(0);
+});
+it('a delayed idle cache lookup cannot cancel a queued foreground click',async()=>{
+ const {IDBFactory}=await import('fake-indexeddb');vi.stubGlobal('indexedDB',new IDBFactory());
+ vi.stubGlobal('crypto',{subtle:{digest:async()=>new ArrayBuffer(32)}});
+ const {PersistentAudioCache}=await import('../src/speech/persistent-audio');
+ const get=vi.spyOn(PersistentAudioCache.prototype,'get').mockResolvedValue(undefined);
+ const visible=vi.spyOn(document,'visibilityState','get').mockReturnValue('visible');
+ const player=await import('../src/speech/player');
+ const obsolete=player.playSpeech('obsolete');await vi.waitFor(()=>expect(frames).toHaveLength(1));player.stopSpeech();
+ let resolve!:(value:undefined)=>void;get.mockImplementationOnce(()=>new Promise(r=>{resolve=r;}));
+ const warm=player.prepareSpeech(['warm']);await vi.waitFor(()=>expect(resolve).toBeTypeOf('function'));
+ const foreground=player.playSpeech('foreground');await settle();resolve(undefined);await settle();complete(0);
+ await vi.waitFor(()=>expect(frames).toHaveLength(2));expect(frames[1].data.text).toBe('foreground');complete(1);
+ await Promise.all([obsolete,warm,foreground]);get.mockRestore();visible.mockRestore();
 });

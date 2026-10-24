@@ -62,13 +62,15 @@ export function Hint({
       if (!anchor.current?.contains(event.target as Node)) close();
     };
     const dismiss = () => close();
-    document.addEventListener("pointerdown", outside);
-    window.addEventListener("scroll", dismiss, true);
-    window.addEventListener("resize", dismiss);
+    const owner=anchor.current?.ownerDocument??document;
+    const ownerWindow=owner.defaultView??window;
+    owner.addEventListener("pointerdown", outside);
+    ownerWindow.addEventListener("scroll", dismiss, true);
+    ownerWindow.addEventListener("resize", dismiss);
     return () => {
-      document.removeEventListener("pointerdown", outside);
-      window.removeEventListener("scroll", dismiss, true);
-      window.removeEventListener("resize", dismiss);
+      owner.removeEventListener("pointerdown", outside);
+      ownerWindow.removeEventListener("scroll", dismiss, true);
+      ownerWindow.removeEventListener("resize", dismiss);
     };
   }, [phase]);
   useLayoutEffect(() => {
@@ -77,17 +79,18 @@ export function Hint({
       const a = anchor.current?.getBoundingClientRect(),
         t = tip.current?.getBoundingClientRect();
       if (!a || !t) return;
+      const ownerWindow=anchor.current?.ownerDocument.defaultView??window;
       const left = Math.max(
         12,
         Math.min(
           a.left + a.width / 2 - t.width / 2,
-          window.innerWidth - t.width - 12,
+          ownerWindow.innerWidth - t.width - 12,
         ),
       );
       const top =
         a.top - t.height - 10 >= 12
           ? a.top - t.height - 10
-          : Math.min(a.bottom + 10, window.innerHeight - t.height - 12);
+          : Math.min(a.bottom + 10, ownerWindow.innerHeight - t.height - 12);
       setPosition({ left, top: Math.max(12, top) });
     };
     place();
@@ -151,7 +154,7 @@ export function Hint({
           >
             {content}
           </div>,
-          document.body,
+          anchor.current?.ownerDocument.body??document.body,
         )}
     </span>
   );

@@ -66,3 +66,7 @@ Kokoro/模型 Apache-2.0、Transformers Apache-2.0、ONNX MIT 与 phonemizer/eSp
 love 的新 IPA 只来自已经核验 CC BY-SA 4.0 的 English Wiktionary / Kaikki 逐词快照；明确共享美式/RP 标签才在两栏展示，不将音频/TTS 标签当音标依据。不引入 ipa-dict GPL 数据、ECDICT 汇编或商业词典正文。新增英式声音取自锁定 kokoro-js 1.2.1 内含官方 bin，仍沿用既有 Apache-2.0 语音/模型许可与 SPEECH.md 独立混合依赖边界。
 
 开发诊断仅显示上次实际引擎、voice ID、语言、速率、缓存、降级原因及耗时，不写日志、不落盘、不带学习文本；正式构建去掉诊断区域。模型下载不包含学习数据；音频缓存包括有界页面内存与独立可清理本地PCM缓存，详见 SPEECH.md。
+
+## V0.3 小窗与缓存
+
+独立学习窗仅由主动点击Document Picture-in-Picture API创建，复制同源CSS，不请求第二次画面权限，不增加OCR/推理引擎。返回主页面和关闭按API正常生命周期操作，不绕过浏览器或系统权限；屏幕共享仍须人工授权，后台间隔/DRM限制保持。仅使用工具独立Chromium会话中的本项目本地URL验收；不接入个人Chrome Profile，不操作ChatGPT或其它个人页面。音频缓存独立可控，不修改学习DB；词典新增记录见DICTIONARY.md及v03-manifest.json。

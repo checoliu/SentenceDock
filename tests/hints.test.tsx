@@ -6,7 +6,9 @@ import {
   fireEvent,
   render,
   screen,
+  within,
 } from "@testing-library/react";
+import {createPortal} from "react-dom";
 import { Hint, HelpTip } from "../src/components/Hint";
 import { WordButton } from "../src/components/WordButton";
 import { WordPanel } from "../src/components/WordPanel";
@@ -335,4 +337,12 @@ it("keeps touch help visible until another tap and does not require hover", () =
   expect(screen.getByRole("tooltip").textContent).toBe("操作说明");
   fireEvent.click(button);
   expect(screen.queryByRole("tooltip")).toBeNull();
+});
+
+it('keeps tooltip portal and dismissal events in the owning document',()=>{
+ vi.useFakeTimers();const frame=document.createElement('iframe');document.body.append(frame);const foreign=frame.contentDocument!;
+ const view=render(createPortal(<Hint content="own document meaning"><button>foreign word</button></Hint>,foreign.body));
+ fireEvent.focus(within(foreign.body).getByRole('button',{name:'foreign word'}));act(()=>vi.advanceTimersByTime(700));
+ expect(within(foreign.body).getByRole('tooltip').textContent).toBe('own document meaning');expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
+ fireEvent.pointerDown(foreign.body);expect(within(foreign.body).queryByRole('tooltip')).toBeNull();view.unmount();frame.remove();
 });

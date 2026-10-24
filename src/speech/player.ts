@@ -174,8 +174,10 @@ function synthesize(text:string,voice:VoiceId,speed:number,key:string,hash:strin
   const existing=inFlight.get(key);if(existing)return existing;
   const epoch=cacheEpoch;
   const job=generate(text,voice,speed).then(async value=>{
-    audioCache.set(key,value);
-    if(hash&&epoch===cacheEpoch&&state.preferences.cacheMB)await persistentCache.put(hash,value).catch(()=>{});
+    if(epoch===cacheEpoch){
+      audioCache.set(key,value);
+      if(hash&&state.preferences.cacheMB)await persistentCache.put(hash,value).catch(()=>{});
+    }
     return value;
   }).finally(()=>inFlight.delete(key));
   inFlight.set(key,job);return job;
@@ -195,6 +197,7 @@ export async function prepareSpeech(texts:string[]){
     if(text.length>80||token!==generation||isHidden()||state.phase!=="idle")return;
     const voice=voiceForAccent(prefs,prefs.accent),speed=prefs.speed==="slow"?.8:1,key=memoryKey(text,voice,speed),hash=await diskKey(text,voice,speed);
     if(await cachedAudio(key,hash))continue;
+    if(token!==generation||isHidden()||state.phase!=="idle")return;
     await queue.run(async()=>{
       if(token!==generation||isHidden()||state.phase!=="idle")return;
       return synthesize(text,voice,speed,key,hash);

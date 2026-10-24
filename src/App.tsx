@@ -16,6 +16,7 @@ import { Library } from "./components/Library";
 import { Review } from "./components/Review";
 import { DataSettings } from "./components/DataSettings";
 import { Icon } from "./components/Icon";
+import {FloatingLearning} from "./components/FloatingLearning";
 import { CaptureStudio } from "./components/CaptureStudio";
 import type { SubtitleSnapshot } from "./components/SubtitleSentence";
 type View = "capture" | "reader" | "library" | "review" | "settings";
@@ -176,7 +177,7 @@ export default function App() {
             <span>数据与设置</span>
           </button>
           <div className="sidebar-version">
-            <i /> 本地优先 <span>V0.2</span>
+            <i /> 本地优先 <span>V0.3</span>
           </div>
         </div>
       </aside>
@@ -237,7 +238,7 @@ export default function App() {
                 />
               )}
               {view === "capture" && (
-                <CaptureStudio onSubtitle={handleSubtitle} />
+                <CaptureStudio onSubtitle={handleSubtitle} renderFloating={props=><FloatingLearning {...props} selection={selection} words={words} busy={busy} onSelect={setSelection} onSave={word=>action(()=>learningStore.saveWord(word),"词卡已保存到我的词库")}/>}/>
               )}
               {view === "library" && (
                 <Library

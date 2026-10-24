@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   CaptureSession,
   DEFAULT_CROP,
@@ -12,6 +12,7 @@ import type { SubtitleSnapshot } from "./SubtitleSentence";
 interface Props {
   onSubtitle: (snapshot: SubtitleSnapshot) => void;
   createDependencies?: typeof browserCapture;
+  renderFloating?: (props: {state:CaptureState;subtitle:SubtitleSnapshot;onFreeze:()=>void;onResume:()=>void})=>ReactNode;
 }
 const initial: CaptureState = {
   phase: "idle",
@@ -23,6 +24,7 @@ const initial: CaptureState = {
 export function CaptureStudio({
   onSubtitle,
   createDependencies = browserCapture,
+  renderFloating,
 }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   const session = useRef<CaptureSession | null>(null);
@@ -85,6 +87,7 @@ export function CaptureStudio({
           </HelpTip>
         </h1>
       </div>
+      {renderFloating?.({state,subtitle:{text:state.text,frozen,sourceTitle:sourceTitle.trim()||"共享字幕"},onFreeze:()=>session.current?.freeze(),onResume:()=>session.current?.resume()})}
       <section className="capture-card">
         <div className="capture-title">
           <h2>共享英文字幕画面</h2>

@@ -1,15 +1,17 @@
 import {useEffect} from 'react';
-import {prepareSpeech,useSpeech} from './player';
+import {prepareSpeech,warmSpeechModel,useSpeech} from './player';
 // One bounded plan; changing material cancels pending jobs, never a foreground click.
-export function useSpeechPreparation(texts:string[],sentence?:string){
+export function useSpeechPreparation(texts:string[],sentence?:string,adjacent:string[]=[]){
  const {preferences}=useSpeech();
  const key=JSON.stringify(texts.slice(0,2));
+ const neighbors=JSON.stringify(adjacent.slice(0,1));
  useEffect(()=>{
   if(!preferences.consent||!preferences.preload||preferences.engine!=='kokoro')return;
   const controller=new AbortController();
-  const run=()=>{if(!controller.signal.aborted)void prepareSpeech(JSON.parse(key),{sentence,bothAccents:true,signal:controller.signal}).catch(()=>{});};
+  const run=async()=>{await warmSpeechModel();if(!controller.signal.aborted)await prepareSpeech(JSON.parse(key),{sentence,bothAccents:true,sentenceAccents:true,adjacentSentences:JSON.parse(neighbors),signal:controller.signal}).catch(()=>{});};
   const idle=window as Window & {requestIdleCallback?:(cb:()=>void,options:{timeout:number})=>number;cancelIdleCallback?:(id:number)=>void};
-  const id=idle.requestIdleCallback?idle.requestIdleCallback(run,{timeout:2000}):window.setTimeout(run,800);
-  return()=>{controller.abort();if(idle.cancelIdleCallback)idle.cancelIdleCallback(id);else clearTimeout(id);};
- },[key,sentence,preferences]);
+  const id=idle.requestIdleCallback?idle.requestIdleCallback(run,{timeout:500}):window.setTimeout(run,250);
+  const retry=window.setInterval(()=>void run(),15000);
+  return()=>{clearInterval(retry);controller.abort();if(idle.cancelIdleCallback)idle.cancelIdleCallback(id);else clearTimeout(id);};
+ },[key,sentence,neighbors,preferences]);
 }

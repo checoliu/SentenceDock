@@ -11,6 +11,7 @@ import {
   stopSpeech,
   setSpeechPreferences,
   useSpeech,
+  useAudioReady,
 } from "../speech/player";
 import {useLongSpeechWait} from "../speech/use-wait";
 import { Icon } from "./Icon";
@@ -26,6 +27,7 @@ export function AccentPronunciation({
   error?: boolean;
 }) {
   const state = useSpeech();
+  const readyUS=useAudioReady(word,voiceForAccent(state.preferences,"us")),readyGB=useAudioReady(word,voiceForAccent(state.preferences,"gb"));
   const active = state.activeText === word;
   const longWait=useLongSpeechWait(active&&state.phase==="generating");
   useEffect(() => () => stopSpeech(), [word]);
@@ -60,6 +62,7 @@ export function AccentPronunciation({
               type="button"
               key={accent}
               aria-label={`播放 ${word} 的${label}`}
+              title={(accent==="us"?readyUS:readyGB)?"音频就绪，可直接播放":"尚未就绪，点击后优先准备"}
               aria-busy={current && state.phase === "generating"}
               disabled={state.phase === "downloading"}
               onClick={() => void playSpeech(word, voice)}
@@ -91,6 +94,7 @@ export function AccentPronunciation({
                         : "暂无音标"}
                 </span>
               )}
+              {(accent==="us"?readyUS:readyGB)&&<span className="audio-ready">就绪</span>}
               {current && state.phase === "generating" && (
                 <span className="speech-spinner" aria-label="正在准备发音"/>
               )}

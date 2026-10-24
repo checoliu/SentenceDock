@@ -46,11 +46,16 @@ export default function App() {
   const [now, setNow] = useState(Date.now());
   const historyModel=useRef(new SubtitleHistory());
   const collectingSentences=useRef(new Map<string,Promise<boolean>>());
+  const [draftFragment,setDraftFragment]=useState("");
   const [history,setHistory]=useState<HistorySentence[]>([]),[historyId,setHistoryId]=useState<string|null>(null),[sentences,setSentences]=useState<SavedSentence[]>([]);
-  const observe=useCallback((value:SubtitleObservation)=>{historyModel.current.observe(value);setHistory(historyModel.current.list(value.time));},[]);
-  useEffect(()=>{setHistory(historyModel.current.list(now));},[now]);
+  const observe=useCallback((value:SubtitleObservation)=>{historyModel.current.observe(value);setHistory(historyModel.current.list(value.time));setDraftFragment(historyModel.current.draft()?.text??"");},[]);
+  const refreshHistory=useCallback(()=>{setHistory(historyModel.current.list());setDraftFragment(historyModel.current.draft()?.text??"");},[]);
+  const endHistory=useCallback(()=>{historyModel.current.flush("stop");refreshHistory();},[refreshHistory]);
+  useEffect(()=>{const timer=setInterval(refreshHistory,2000);return()=>clearInterval(timer);},[refreshHistory]);
   const selectedHistory=history.find(row=>row.id===historyId);
-  const studySubtitle=selectedHistory?{text:selectedHistory.text,frozen:true,sourceTitle:selectedHistory.source}:subtitle;
+  const latestComplete=history.find(row=>row.quality!=="fragment");
+  const currentSentence=selectedHistory??latestComplete;
+  const studySubtitle=currentSentence?{text:currentSentence.text,frozen:true,sourceTitle:currentSentence.source}:subtitle;
   async function sentenceAction(operation:()=>Promise<void>){try{await operation();setSentences(await sentenceStore.all());setToast("句子本已保存到本机");return true;}catch(error){setError(error instanceof Error?error.message:"句子本保存失败，请保留当前内容。");return false;}}
   function collectSentence(row:HistorySentence):Promise<boolean>{
     const key=row.source+"|"+row.text;
@@ -62,7 +67,7 @@ export default function App() {
     })().finally(()=>collectingSentences.current.delete(key));collectingSentences.current.set(key,job);return job;
   }
 
-  const historyActions:HistoryActions={rows:history,selectedId:historyId,onPick:id=>{setHistoryId(id);setSelection(null);},onEdit:(id,text)=>{historyModel.current.edit(id,text);setHistory(historyModel.current.list());},onDelete:id=>{historyModel.current.remove(id);setHistory(historyModel.current.list());if(historyId===id)setHistoryId(null);},onClear:()=>{historyModel.current.clear();setHistory([]);setHistoryId(null);},onSave:collectSentence,onSelect:setSelection};
+  const historyActions:HistoryActions={rows:history,draftText:draftFragment,onSplit:id=>{const ok=historyModel.current.split(id);refreshHistory();return ok;},onMerge:ids=>{const ok=historyModel.current.merge(ids);refreshHistory();return ok;},onGroup:(ids,group)=>{historyModel.current.group(ids,group);refreshHistory();},onUndo:()=>{const ok=historyModel.current.undo();refreshHistory();return ok;},onBoundary:()=>{historyModel.current.flush("scene");refreshHistory();},selectedId:historyId,onPick:id=>{setHistoryId(id);setSelection(null);},onEdit:(id,text)=>{historyModel.current.edit(id,text);setHistory(historyModel.current.list());},onDelete:id=>{historyModel.current.remove(id);setHistory(historyModel.current.list());if(historyId===id)setHistoryId(null);},onClear:()=>{historyModel.current.clear();setHistory([]);setDraftFragment("");setHistoryId(null);},onSave:collectSentence,onSelect:setSelection};
   async function load() {
     const [w, d] = await Promise.all([
       learningStore.getWords(),
@@ -264,7 +269,7 @@ export default function App() {
                 />
               )}
               {view === "capture" && (
-                <CaptureStudio onSubtitle={handleSubtitle} onObservation={observe} historyPanel={<SentenceHistory {...historyActions}/>} renderFloating={props=><FloatingLearning {...props} subtitle={studySubtitle} historyActions={historyActions} selection={selection} words={words} busy={busy} onSelect={setSelection} onSave={word=>action(()=>learningStore.saveWord(word),"词卡已保存到我的词库")}/>}/>
+                <CaptureStudio onSubtitle={handleSubtitle} onObservation={observe} onEnd={endHistory} historyPanel={<SentenceHistory {...historyActions}/>} renderFloating={props=><FloatingLearning {...props} subtitle={studySubtitle} historyActions={historyActions} selection={selection} words={words} busy={busy} onSelect={setSelection} onSave={word=>action(()=>learningStore.saveWord(word),"词卡已保存到我的词库")}/>}/>
               )}
               {view === "sentences" && <SentenceBook rows={sentences} onSave={row=>sentenceAction(()=>sentenceStore.save(row))} onDelete={id=>sentenceAction(()=>sentenceStore.remove(id))} onSelect={setSelection} onImport={value=>sentenceAction(()=>sentenceStore.merge(value))}/>}
               {view === "library" && (
@@ -321,6 +326,7 @@ export default function App() {
       {!loading && (view === "reader" || view === "capture" || selection) && (
         <WordPanel
           selection={selection}
+          inlineContext={view==="capture"&&history.length>0}
           subtitle={view === "capture" ? studySubtitle : undefined}
           onSubtitleSelect={setSelection}
           existing={words.find(

@@ -18,6 +18,7 @@ interface Props {
   onSave: (word: WordCard) => Promise<boolean>;
   onClose: () => void;
   subtitle?: SubtitleSnapshot;
+  inlineContext?:boolean;
   onSubtitleSelect?: (selection: Selection) => void;
 }
 export function WordPanel({
@@ -27,6 +28,7 @@ export function WordPanel({
   onSave,
   onClose,
   subtitle,
+  inlineContext=false,
   onSubtitleSelect,
 }: Props) {
   const [collapsed, setCollapsed] = useState(!selection);
@@ -155,7 +157,7 @@ export function WordPanel({
           </button>
         )}
       </header>
-      {subtitle && (
+      {subtitle && !inlineContext && (
         <div hidden={collapsed}>
           <SubtitleSentence subtitle={subtitle} onSelect={onSubtitleSelect} />
         </div>
@@ -173,6 +175,7 @@ export function WordPanel({
               (existing?.updatedAt ?? 0)
             }
             selection={selection}
+            hideSourceSentence={inlineContext}
             existing={existing}
             busy={busy}
             onSave={onSave}

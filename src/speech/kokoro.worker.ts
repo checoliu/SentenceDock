@@ -47,6 +47,7 @@ self.onmessage = async (
     text: string;
     voice: VoiceId;
     speed: number;
+    action?:"warm";
   }>,
 ) => {
   const { id, text, voice, speed } = event.data;
@@ -63,6 +64,7 @@ self.onmessage = async (
     });
     const tts = await model;
     const loaded = performance.now();
+    if(event.data.action==="warm"){self.postMessage({id,audio:new Float32Array(0),sampleRate:24000,loadMs:loaded-start,generateMs:0,cold,segments:0});return;}
     const samples: Float32Array<ArrayBufferLike>[] = [];
     let firstChunkMs=0;
     for (const chunk of splitSpeechText(text)) {

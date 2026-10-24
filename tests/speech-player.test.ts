@@ -536,3 +536,16 @@ it('material cancellation drops remaining idle preparation but preserves the run
  controller.abort();complete(0);await prep;expect(frames).toHaveLength(1);expect(starts).toBe(0);
  const play=player.playSpeech('preserve');await play;expect(starts).toBe(1);expect(frames).toHaveLength(1);
 });
+it('prepares both complete-sentence accents and a nearby word, and ready playback never re-infers',async()=>{
+ vi.spyOn(document,'visibilityState','get').mockReturnValue('visible');const player=await import('../src/speech/player');
+ const prep=player.prepareSpeech(['beautiful','truth'],{sentence:'We meet again.',bothAccents:true,sentenceAccents:true});
+ for(let i=0;i<6;i++){await vi.waitFor(()=>expect(frames).toHaveLength(i+1));complete(i);}
+ await prep;expect(player.speechReadiness('We meet again.','af_heart')).toBe(true);expect(player.speechReadiness('We meet again.','bf_emma')).toBe(true);
+ await player.playSpeech('We meet again.','bf_emma');expect(frames).toHaveLength(6);expect(starts).toBe(1);player.setSpeechPreferences({speed:'slow'});expect(player.speechReadiness('We meet again.','bf_emma')).toBe(false);
+});
+it('model warmup is consent/cache-only and reuses the same worker without sound',async()=>{
+ const player=await import('../src/speech/player');const warm=player.warmSpeechModel();await vi.waitFor(()=>expect(frames).toHaveLength(1));expect(frames[0].data).toMatchObject({action:'warm'});complete(0);await warm;expect(starts).toBe(0);await player.warmSpeechModel();expect(frames).toHaveLength(1);
+});
+it('an idle model warmup cannot supersede foreground speech generation',async()=>{
+ const player=await import('../src/speech/player');const play=player.playSpeech('foreground speech');await vi.waitFor(()=>expect(frames).toHaveLength(1));const warm=player.warmSpeechModel();await settle();complete(0);await Promise.all([play,warm]);expect(starts).toBe(1);
+});

@@ -4,6 +4,7 @@ import {
   setSpeechPreferences,
   stopSpeech,
   useSpeech,
+  useAudioReady,
 } from "../speech/player";
 import {useLongSpeechWait} from "../speech/use-wait";
 import { Icon } from "./Icon";
@@ -19,6 +20,7 @@ export function PronounceButton({
   controls?: boolean;
 }) {
   const state = useSpeech();
+  const ready=useAudioReady(word);
   const active = state.activeText === word;
   const waiting=active&&state.phase==="generating";
   const longWait=useLongSpeechWait(waiting);
@@ -80,6 +82,7 @@ export function PronounceButton({
           </button>
         )}
       </div>
+      {ready&&<small className="audio-ready">音频就绪</small>}
       {longWait&&<small role="status">正在本机准备，尚未播放。</small>}
       {active && state.diagnostic && (
         <span className="speech-engine-badge">

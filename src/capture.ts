@@ -29,6 +29,7 @@ export interface CaptureState {
   accepted: number;
   region?:CropRegion;
   autoLocate?:boolean;
+  ocrMs?:number;
   trackingNotice?:string;
   observation?:{raw:string;text:string;confidence:number;time:number;sequence:number};
 }
@@ -240,7 +241,7 @@ export class CaptureSession {
             if(token!==this.generation||revision!==this.revision||this.state.phase!=="live")return;
             const lines=(located.lines??[]).map(line=>({...line,y:40+line.y*.6,height:line.height*.6}));
             const region=this.locator.update(lines);
-            if(region){this.region=region;this.update({region,trackingNotice:"字幕区域已锁定；手动拖动可停止跟踪。"});}
+            if(region){this.region=region;this.update({region,trackingNotice:this.locator.status().locked?"字幕区域已锁定；手动拖动可停止跟踪。":"暂未确认字幕位置，保留原区域，可手动调整。"});}
             else this.update({trackingNotice:"未找到稳定字幕位置，保留当前区域，可手动拖动。"});
           }
         }finally{scan.image.width=0;scan.image.height=0;}
@@ -248,6 +249,7 @@ export class CaptureSession {
       const frame = this.deps.frame(this.region);
       image = frame.image;
       if (frame.black) {
+        if(this.autoLocate){this.locator.update([]);this.update({trackingNotice:"当前画面不可见，未确认锁定；保留原区域。"});}
         this.update({
           notice:
             "识别区域为黑屏或无可见内容。请检查区域、最小化窗口或受保护视频；本应用不绕过 DRM。",
@@ -261,6 +263,7 @@ export class CaptureSession {
         this.state.phase !== "live"
       )
         return;
+      this.update({ocrMs:Date.now()-started});
       this.failures = 0;
       if (/SENTENCEDOCK[_ -]CAPTURE[_ -]GUARD/i.test(result.text)) {
         await this.stop();

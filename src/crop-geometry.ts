@@ -18,11 +18,13 @@ export function moveCrop(r:CropRegion,handle:string,dx:number,dy:number):CropReg
 export interface TextLine extends CropRegion {text:string;confidence:number}
 const distance=(a:CropRegion,b:CropRegion)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y)+Math.abs(a.width-b.width);
 export class SubtitleLocator{
- private candidate:CropRegion|null=null;private count=0;private lock:CropRegion|null=null;
+ private candidate:CropRegion|null=null;private count=0;private lock:CropRegion|null=null;private misses=0;
+ status(){return {locked:!!this.lock&&this.misses===0&&this.count>=2,retained:!!this.lock};}
  update(lines:TextLine[]):CropRegion|null{
   const good=lines.filter(l=>l.confidence>=65&&l.y>=45&&l.width>=15&&l.height>=1&&l.height<=25&&(l.text.match(/[A-Za-z]{2,}/g)??[]).length>=2&&!/\b(play|settings|subscribe|advertisement|sign in|logo)\b/i.test(l.text));
   good.sort((a,b)=>(b.confidence+b.y*.25)-(a.confidence+a.y*.25));
-  let line=good[0];if(!line){this.count=0;this.candidate=null;return this.lock;}
+  let line=good[0];if(!line){this.misses++;this.count=0;this.candidate=null;return this.lock;}
+  this.misses=0;
   // Treat adjacent aligned lines as one subtitle block; never cut off a first line.
   for(const other of good.slice(1)){
    const gap=Math.max(other.y,line.y)-Math.min(other.y+other.height,line.y+line.height);

@@ -21,13 +21,13 @@ it('calls requestWindow in the user gesture, closes late results and cleans up p
 it('shares subtitle state, selection and freeze/resume through a portal and survives child close',async()=>{
  const pip=fakeWindow();const select=vi.fn(),freeze=vi.fn(),resume=vi.fn();
  const props={state:{phase:'frozen' as const,text:'I love English.',error:'',notice:'',accepted:1},subtitle:{text:'I love English.',frozen:true,sourceTitle:'Source'},selection:null,words:[],busy:false,onSelect:select,onSave:vi.fn(async()=>true),onFreeze:freeze,onResume:resume,api:{requestWindow:async()=>pip}};
- const view=render(<FloatingLearning {...props}/>);fireEvent.click(screen.getByRole('button',{name:'开启悬浮窗'}));
+ const view=render(<FloatingLearning {...props}/>);fireEvent.click(screen.getByRole('button',{name:'开启独立悬浮窗'}));
  await waitFor(()=>expect(pip.document.body.textContent).toContain('I'));
  fireEvent.click(within(pip.document.body).getByRole('button',{name:'学习字幕单词 love'}));expect(select).toHaveBeenCalledWith({word:'love',sentence:'I love English.',sourceTitle:'Source'});
  fireEvent.click(within(pip.document.body).getByRole('button',{name:'恢复识别'}));expect(resume).toHaveBeenCalledTimes(1);
  view.rerender(<FloatingLearning {...props} state={{...props.state,phase:'live',text:'We learn.'}} subtitle={{...props.subtitle,text:'We learn.',frozen:false}}/>);
  expect(pip.document.body.textContent).toContain('We');fireEvent.click(within(pip.document.body).getByRole('button',{name:'冻结字幕'}));expect(freeze).toHaveBeenCalledTimes(1);
- pip.events.dispatchEvent(new Event('pagehide'));await waitFor(()=>expect(screen.getByRole('button',{name:'开启悬浮窗'})).toBeTruthy());expect(resume).toHaveBeenCalledTimes(1);
+ pip.events.dispatchEvent(new Event('pagehide'));await waitFor(()=>expect(screen.getByRole('button',{name:'开启独立悬浮窗'})).toBeTruthy());expect(resume).toHaveBeenCalledTimes(1);
  view.unmount();
 });
 
@@ -38,9 +38,9 @@ it('opening and closing PiP never requests a second stream or OCR worker',async(
  const api={requestWindow:async()=>pip};const onSubtitle=vi.fn();
  const view=render(<CaptureStudio onSubtitle={onSubtitle} createDependencies={()=>deps} renderFloating={props=><FloatingLearning {...props} api={api} selection={null} words={[]} busy={false} onSelect={vi.fn()} onSave={vi.fn(async()=>true)}/>}/>);
  fireEvent.click(screen.getByRole('button',{name:'开始共享画面'}));await screen.findByRole('button',{name:'冻结当前字幕'});
- fireEvent.click(screen.getByRole('button',{name:'开启悬浮窗'}));await waitFor(()=>expect(pip.document.body.textContent).toContain('实时识别'));
+ fireEvent.click(screen.getByRole('button',{name:'开启独立悬浮窗'}));await waitFor(()=>expect(pip.document.body.textContent).toContain('实时识别'));
  fireEvent.click(within(pip.document.body).getByRole('button',{name:'冻结字幕'}));await waitFor(()=>expect(screen.getByRole('button',{name:'恢复实时识别'})).toBeTruthy());
- pip.events.dispatchEvent(new Event('pagehide'));await waitFor(()=>expect(screen.getByRole('button',{name:'开启悬浮窗'})).toBeTruthy());
+ pip.events.dispatchEvent(new Event('pagehide'));await waitFor(()=>expect(screen.getByRole('button',{name:'开启独立悬浮窗'})).toBeTruthy());
  expect(request).toHaveBeenCalledTimes(1);expect(createOcr).toHaveBeenCalledTimes(1);expect(stop).not.toHaveBeenCalled();
  view.unmount();expect(stop).toHaveBeenCalledTimes(1);expect(terminate).toHaveBeenCalledTimes(1);
 });
@@ -55,6 +55,11 @@ it('keeps an older selected history item in the compact window selector',async()
  const pip=fakeWindow(),rows=Array.from({length:7},(_,i)=>({id:'h'+i,text:'Sentence '+i+'.',original:'Sentence '+i+'.',source:'Test',confidence:95,capturedAt:i,lastSeen:i,needsReview:false,edited:false}));
  const historyActions={rows,selectedId:'h6',onPick:vi.fn(),onSave:vi.fn(async()=>true),onEdit:vi.fn(),onDelete:vi.fn(),onClear:vi.fn(),onSelect:vi.fn()};
  render(<FloatingLearning state={{phase:'frozen',text:'Sentence 6.',error:'',notice:'',accepted:7}} subtitle={{text:'Sentence 6.',frozen:true,sourceTitle:'Test'}} selection={null} words={[]} busy={false} onSelect={vi.fn()} onSave={vi.fn(async()=>true)} onFreeze={vi.fn()} onResume={vi.fn()} api={{requestWindow:async()=>pip}} historyActions={historyActions}/>);
- fireEvent.click(screen.getByRole('button',{name:'开启悬浮窗'}));await waitFor(()=>expect(pip.document.body.textContent).toContain('Sentence 6.'));
+ fireEvent.click(screen.getByRole('button',{name:'开启独立悬浮窗'}));await waitFor(()=>expect(pip.document.body.textContent).toContain('Sentence 6.'));
  expect((within(pip.document.body).getByLabelText('悬浮窗最近句子') as HTMLSelectElement).value).toBe('h6');
+});
+it('does not close an active independent window when parent supplies an equivalent new API object',async()=>{
+ const pip=fakeWindow();const props={state:{phase:'frozen' as const,text:'A complete sentence.',error:'',notice:'',accepted:1},subtitle:{text:'A complete sentence.',frozen:true,sourceTitle:'Test'},selection:null,words:[],busy:false,onSelect:vi.fn(),onSave:vi.fn(async()=>true),onFreeze:vi.fn(),onResume:vi.fn()};
+ const view=render(<FloatingLearning {...props} api={{requestWindow:async()=>pip}}/>);fireEvent.click(screen.getByRole('button',{name:'开启独立悬浮窗'}));await waitFor(()=>expect(pip.document.body.textContent).toContain('complete'));
+ view.rerender(<FloatingLearning {...props} api={{requestWindow:async()=>pip}}/>);expect(pip.close).not.toHaveBeenCalled();expect(pip.document.body.textContent).toContain('complete');
 });

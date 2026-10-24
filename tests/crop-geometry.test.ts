@@ -21,3 +21,6 @@ it('keeps both aligned lines of a two-line subtitle inside the automatically loc
  const locator=new SubtitleLocator(),lines=[{text:'I realized that learning',confidence:94,x:20,y:78,width:60,height:5},{text:'English could be interesting.',confidence:94,x:20,y:85,width:60,height:5}];
  locator.update(lines);const region=locator.update(lines)!;expect(region.y).toBeLessThanOrEqual(78);expect(region.y+region.height).toBeGreaterThanOrEqual(90);
 });
+it('reports an unconfirmed lock after misses instead of calling a stale region locked',()=>{
+ const locator=new SubtitleLocator(),line={text:'We preserve the forest.',confidence:95,x:20,y:80,width:60,height:6};locator.update([line]);locator.update([line]);expect(locator.status().locked).toBe(true);locator.update([]);expect(locator.status().locked).toBe(false);expect(locator.status().retained).toBe(true);
+});

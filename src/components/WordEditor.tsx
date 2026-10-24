@@ -39,6 +39,7 @@ interface Props {
   onSave: (card: WordCard) => Promise<boolean>;
   lookup?: typeof lookupWord;
   detailsLookup?: typeof lookupWordDetails;
+  hideSourceSentence?:boolean;
 }
 export function WordEditor({
   selection,
@@ -47,6 +48,7 @@ export function WordEditor({
   onSave,
   lookup = lookupWord,
   detailsLookup = lookupWordDetails,
+  hideSourceSentence=false,
 }: Props) {
   const neighbors=tokenize(selection.sentence).filter(token=>token.word).map(token=>token.text);
   const at=neighbors.findIndex(word=>normalizeWord(word)===normalizeWord(selection.word));
@@ -309,7 +311,7 @@ export function WordEditor({
           扩展资料暂时不可用，已有词库与手动编辑仍可使用。请确认本地服务正常后重新打开词卡。
         </p>
       )}
-      <section className="knowledge-section source-quote" aria-label="来源句子">
+      {!hideSourceSentence&&<section className="knowledge-section source-quote" aria-label="来源句子">
         <h3>来源句子</h3>
         <blockquote>{selection.sentence}</blockquote>
         {translation ? (
@@ -319,7 +321,7 @@ export function WordEditor({
         )}
         <small>— {selection.sourceTitle}</small>
         <PronounceButton word={selection.sentence} compact />
-      </section>
+      </section>}
       {differentSource && (
         <div className="saved-source">
           <p>收藏词卡目前关联：{existing!.sourceTitle}</p>

@@ -1,4 +1,5 @@
-import { useSyncExternalStore } from "react";
+import { useEffect,useState,useSyncExternalStore } from "react";
+import {PreparationBudget} from "./preparation-budget";
 import {speechPlaybackOffset} from "./onset";
 import { SpeechAudioCache } from "./audio-cache";
 import { PersistentAudioCache, speechAudioKey } from "./persistent-audio";
@@ -58,6 +59,7 @@ type State = {
   activeText: string;
   activeVoice?: VoiceId;
   diagnostic: SpeechDiagnostic | null;
+  readyRevision?:number;
 };
 function readPreferences() {
   try {
@@ -163,6 +165,9 @@ type AudioResult = Metrics & {
 };
 const audioCache = new SpeechAudioCache<AudioResult>();
 const persistentCache = new PersistentAudioCache({maxBytes:state.preferences.cacheMB * 1024 * 1024});
+const bufferCache=new SpeechAudioCache<{audio:Float32Array<ArrayBuffer>;buffer:AudioBuffer}>(16,8*1024*1024);
+let modelReady=false,warming:Promise<unknown>|undefined;
+const backgroundBudget=new PreparationBudget();
 const inFlight = new Map<string, Promise<AudioResult>>();
 let cacheEpoch = 0;
 const memoryKey = (text:string, voice:VoiceId, speed:number) => JSON.stringify([MODEL_REVISION, "q8-wasm", text, voice, voice.startsWith("a") ? "us" : "gb", speed]);
@@ -171,11 +176,12 @@ async function diskKey(text:string,voice:VoiceId,speed:number){
   return speechAudioKey({text,voice,speed,accent:voice.startsWith("a")?"us":"gb"}).catch(()=>"");
 }
 async function cachedAudio(key:string,hash:string):Promise<AudioResult|undefined>{
+  const epoch=cacheEpoch;
   const memory=audioCache.get(key);
   if(memory)return {...memory,loadMs:0,generateMs:0,cold:false,cacheHit:true,cacheTier:"memory"};
   if(hash){
     const disk=await persistentCache.get(hash).catch(()=>undefined);
-    if(disk){const value:AudioResult={...disk,loadMs:0,generateMs:0,cold:false,duration:disk.audio.length/disk.sampleRate,cacheHit:true,cacheTier:"disk"};audioCache.set(key,value);return value;}
+    if(disk&&epoch===cacheEpoch){const value:AudioResult={...disk,loadMs:0,generateMs:0,cold:false,duration:disk.audio.length/disk.sampleRate,cacheHit:true,cacheTier:"disk"};audioCache.set(key,value);prepareBuffer(key,value);patch({readyRevision:(state.readyRevision??0)+1});return value;}
   }
 }
 function synthesize(text:string,voice:VoiceId,speed:number,key:string,hash:string):Promise<AudioResult>{
@@ -183,18 +189,32 @@ function synthesize(text:string,voice:VoiceId,speed:number,key:string,hash:strin
   const epoch=cacheEpoch;
   const job=generate(text,voice,speed).then(async value=>{
     if(epoch===cacheEpoch){
-      audioCache.set(key,value);
+      audioCache.set(key,value);prepareBuffer(key,value);patch({readyRevision:(state.readyRevision??0)+1});
       if(hash&&state.preferences.cacheMB)await persistentCache.put(hash,value).catch(()=>{});
     }
     return value;
   }).finally(()=>inFlight.delete(key));
   inFlight.set(key,job);return job;
 }
-export async function speechCacheStats(){return {memory:audioCache.stats(),disk:await persistentCache.stats().catch(()=>null),preparation:speechPreparationStats()};}
+export async function speechCacheStats(){return {memory:audioCache.stats(),disk:await persistentCache.stats().catch(()=>null),preparation:{...speechPreparationStats(),backgroundMs:backgroundBudget.spent()}};}
 export async function clearSpeechAudioCache(){
-  stopSpeech();cacheEpoch++;audioCache.clear();await persistentCache.clear();
+  stopSpeech();cacheEpoch++;audioCache.clear();bufferCache.clear();patch({readyRevision:(state.readyRevision??0)+1});await persistentCache.clear();
 }
-export interface PreparationOptions {sentence?:string;bothAccents?:boolean;signal?:AbortSignal}
+function prepareBuffer(key:string,value:AudioResult){
+ if(bufferCache.peek(key)||typeof AudioBuffer==='undefined')return;
+ try{const buffer=new AudioBuffer({length:value.audio.length,sampleRate:value.sampleRate,numberOfChannels:1});buffer.copyToChannel(value.audio,0);bufferCache.set(key,{audio:value.audio,buffer});}catch{/* PCM remains ready; context can allocate on click. */}
+}
+export function speechReadiness(text:string,override?:VoiceId){const p=state.preferences;return p.consent&&p.engine==='kokoro'&&!!audioCache.peek(memoryKey(text,override??voiceForAccent(p,p.accent),p.speed==='slow'?.8:1));}
+export function useAudioReady(text:string,voice?:VoiceId){const current=useSpeech();const [,tick]=useState(0);useEffect(()=>{if(!current.preferences.consent)return;const id=setInterval(()=>tick(v=>v+1),2000);return()=>clearInterval(id);},[current.preferences.consent]);return speechReadiness(text,voice);}
+export async function warmSpeechModel(){
+ const p=state.preferences;if(!p.consent||!p.preload||p.engine!=='kokoro'||state.phase!=='idle'||modelReady||document.visibilityState==='hidden')return;
+ if(warming)return warming;
+ const token=generation;
+ warming=(async()=>{if(!(await modelCached())||token!==generation||state.phase!=="idle")return;await queue.run(async()=>{if(token!==generation||state.phase!=="idle"||modelReady)return;await generate('',voiceForAccent(p,p.accent),1,'warm');});})().catch(()=>{}).finally(()=>{warming=undefined;});return warming;
+}
+const captureLoad={active:false,ms:0};
+export function setSpeechCaptureLoad(active:boolean,ms=0){captureLoad.active=active;captureLoad.ms=ms;}
+export interface PreparationOptions {sentence?:string;bothAccents?:boolean;signal?:AbortSignal;sentenceAccents?:boolean;adjacentSentences?:string[];priority?:number}
 let preparationRevision=0;
 const preparation={requested:0,hits:0,generated:0,discarded:0};
 export function speechPreparationStats(){return {...preparation};}
@@ -205,6 +225,7 @@ export async function prepareSpeech(texts:string[],options:PreparationOptions={}
   if(!prefs.preload||!prefs.consent||prefs.engine!=="kokoro"||obsolete())return;
   const nav=navigator as Navigator & {deviceMemory?:number;connection?:{saveData?:boolean}};
   if(nav.connection?.saveData||(nav.deviceMemory!==undefined&&nav.deviceMemory<4)||(nav.hardwareConcurrency&&nav.hardwareConcurrency<4))return;
+  if(captureLoad.active&&captureLoad.ms>1000)return;
   if(!(await modelCached())||obsolete())return; // Cache-only; no download or autoplay.
   const words=[...new Set(texts.filter(t=>t.trim()&&t.length<=80))].slice(0,2);
   const jobs:{text:string;voice:VoiceId}[]=[];
@@ -213,9 +234,11 @@ export async function prepareSpeech(texts:string[],options:PreparationOptions={}
     if(options.bothAccents)jobs.push({text:words[0],voice:voiceForAccent(prefs,prefs.accent==='us'?'gb':'us')});
   }
   if(options.sentence?.trim()&&options.sentence.length<=360)jobs.push({text:options.sentence,voice:voiceForAccent(prefs,prefs.accent)});
-  if(words[1])jobs.push({text:words[1],voice:voiceForAccent(prefs,prefs.accent)});
+  if(options.sentenceAccents&&options.sentence?.trim()&&options.sentence.length<=360)jobs.push({text:options.sentence,voice:voiceForAccent(prefs,prefs.accent==='us'?'gb':'us')});
+  if(words[1]){jobs.push({text:words[1],voice:voiceForAccent(prefs,prefs.accent)});if(options.sentenceAccents)jobs.push({text:words[1],voice:voiceForAccent(prefs,prefs.accent==='us'?'gb':'us')});}
+  for(const text of (options.adjacentSentences??[]).slice(0,1))if(text.trim()&&text.length<=360)jobs.push({text,voice:voiceForAccent(prefs,prefs.accent)});
   const started=performance.now();
-  for(const {text,voice} of jobs.slice(0,4)){
+  for(const {text,voice} of jobs.slice(0,6)){
     if(obsolete()||performance.now()-started>30000){preparation.discarded++;return;}
     const speed=prefs.speed==="slow"?.8:1,key=memoryKey(text,voice,speed),hash=await diskKey(text,voice,speed);
     preparation.requested++;
@@ -224,8 +247,9 @@ export async function prepareSpeech(texts:string[],options:PreparationOptions={}
     await queue.run(async()=>{
       if(obsolete())return;
       if(await cachedAudio(key,hash)){preparation.hits++;return;}
-      if(obsolete())return;
-      await synthesize(text,voice,speed,key,hash);preparation.generated++;
+      if(obsolete()||!backgroundBudget.canRun(performance.now(),captureLoad.active?6000:12000)){preparation.discarded++;return;}
+      const started=performance.now();await synthesize(text,voice,speed,key,hash);backgroundBudget.record(performance.now()-started);preparation.generated++;
+      await new Promise(resolve=>setTimeout(resolve,captureLoad.active?400:100));
     }).catch(()=>{});
   }
 }
@@ -241,6 +265,7 @@ let pending:
 function releaseWorker() {
   worker?.terminate();
   worker = undefined;
+  modelReady=false;
   if (pending) {
     clearTimeout(pending.timer);
     pending.reject(new Error("AI 语音任务中止，请重试或使用系统语音。"));
@@ -251,6 +276,7 @@ function generate(
   text: string,
   voice: VoiceId,
   speed: number,
+  action?:"warm",
 ): Promise<AudioResult> {
   if (!worker) {
     worker = new Worker(new URL("./kokoro.worker.ts", import.meta.url), {
@@ -262,14 +288,14 @@ function generate(
       pending = undefined;
       clearTimeout(current.timer);
       if (e.data.error) current.reject(new Error(e.data.error));
-      else current.resolve(e.data);
+      else {modelReady=true;current.resolve(e.data);}
     };
     worker.onerror = () => releaseWorker();
   }
   return new Promise((resolve, reject) => {
     const id = ++requestId;
     pending = { id, resolve, reject, timer: setTimeout(releaseWorker, 90000) };
-    worker!.postMessage({ id, text, voice, speed });
+    worker!.postMessage({ id, text, voice, speed,...(action?{action}:{}) });
   });
 }
 export function stopSpeech() {
@@ -410,7 +436,7 @@ export async function playSpeech(text: string, override?: VoiceId) {
       return;
     }
     if (generation !== token) return;
-    context ??= new AudioContext();
+    context ??= new AudioContext({latencyHint:"interactive"});
     const resumeStarted=performance.now();
     await context.resume();
     const resumeMs=performance.now()-resumeStarted;
@@ -425,12 +451,8 @@ export async function playSpeech(text: string, override?: VoiceId) {
     }
     if (!audio || generation !== token) return;
     const bufferStarted=performance.now();
-    const buffer = context.createBuffer(
-      1,
-      audio.audio.length,
-      audio.sampleRate,
-    );
-    buffer.copyToChannel(audio.audio, 0);
+    let buffer=bufferCache.get(cacheKey)?.buffer;
+    if(!buffer){buffer=context.createBuffer(1,audio.audio.length,audio.sampleRate);buffer.copyToChannel(audio.audio,0);bufferCache.set(cacheKey,{audio:audio.audio,buffer});}
     source = context.createBufferSource();
     source.buffer = buffer;
     gain = context.createGain();
@@ -512,7 +534,7 @@ if (typeof window !== "undefined")
   window.addEventListener("pagehide", () => {
     stopSpeech();
     releaseWorker();
-    audioCache.clear();
+    audioCache.clear();bufferCache.clear();
     persistentCache.close();
     void context?.close().catch(() => {});
     context = undefined;

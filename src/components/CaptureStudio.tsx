@@ -8,6 +8,7 @@ import {
 } from "../capture";
 import { browserCapture, configureCaptureIdentity } from "../capture-browser";
 import type {SubtitleObservation} from "../sentence-history";
+import {setSpeechCaptureLoad} from "../speech/player";
 import {useSpeechPreparation} from "../speech/use-preparation";
 import {CropOverlay} from "./CropOverlay";
 import {loadCropPreference,saveCropPreference} from "../crop-geometry";
@@ -16,6 +17,7 @@ import type { SubtitleSnapshot } from "./SubtitleSentence";
 interface Props {
   onObservation?:(observation:SubtitleObservation)=>void;
   historyPanel?:ReactNode;
+  onEnd?:()=>void;
   onSubtitle: (snapshot: SubtitleSnapshot) => void;
   createDependencies?: typeof browserCapture;
   renderFloating?: (props: {state:CaptureState;subtitle:SubtitleSnapshot;onFreeze:()=>void;onResume:()=>void})=>ReactNode;
@@ -33,6 +35,7 @@ export function CaptureStudio({
   renderFloating,
   onObservation,
   historyPanel,
+  onEnd,
 }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   const session = useRef<CaptureSession | null>(null);
@@ -70,6 +73,9 @@ export function CaptureStudio({
       session.current = null;
     };
   }, [createDependencies]);
+  useEffect(()=>{setSpeechCaptureLoad(state.phase==="live",state.ocrMs??0);return()=>setSpeechCaptureLoad(false);},[state.phase,state.ocrMs]);
+  const previousPhase=useRef(state.phase);
+  useEffect(()=>{if(previousPhase.current!=="idle"&&state.phase==="idle")onEnd?.();previousPhase.current=state.phase;},[state.phase,onEnd]);
   const observed=useRef(0);
   useEffect(()=>{const value=state.observation;if(value&&value.sequence!==observed.current){observed.current=value.sequence;onObservation?.({...value,source:sourceTitle.trim()||"共享字幕"});}},[state.observation,onObservation,sourceTitle]);
   const frozen =
@@ -249,7 +255,7 @@ export function CaptureStudio({
           onBlur={()=>{const saved=loadCropPreference(sourceTitle);if(saved)manualRegion(saved);}}
         />
         {state.phase === "frozen" ? (
-          <>
+          <details><summary>校正冻结字幕</summary>
             <label className="field-label" htmlFor="correct-subtitle">
               修正冻结字幕
             </label>
@@ -260,7 +266,7 @@ export function CaptureStudio({
               value={state.text}
               onChange={(e) => session.current?.correct(e.target.value)}
             />
-          </>
+          </details>
         ) : (
           <p className="capture-caption">
             {state.text || "尚无识别句子。共享后冻结，可手动填写或修正。"}

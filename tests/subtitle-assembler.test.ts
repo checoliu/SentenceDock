@@ -35,3 +35,15 @@ it('removes standalone cue numbers/timecodes while preserving raw fragment prove
 it('retains distinct uppercase fragments without a reliable continuation or inventing punctuation',()=>{
  const h=new SubtitleHistory();stable(h,'A long quiet evening',1000);stable(h,'The next scene begins',3000);h.flush('stop',5000);expect(h.list(5000).map(r=>r.text).reverse()).toEqual(['A long quiet evening','The next scene begins']);expect(h.list(5000).every(r=>r.needsReview)).toBe(true);
 });
+it('manual punctuation split never discards an unfinished trailing fragment',()=>{
+ const h=new SubtitleHistory();stable(h,'A starting sentence.',1000);const id=h.list(2000)[0].id;h.edit(id,'One complete sentence. Another complete sentence. unfinished tail');expect(h.split(id)).toBe(true);expect(h.list(2000).map(r=>r.text).reverse()).toEqual(['One complete sentence.','Another complete sentence.','unfinished tail']);
+});
+it('removes an already completed rolling prefix before extending the unfinished suffix',()=>{
+ const h=new SubtitleHistory();stable(h,'We meet again. I wanted',1000);stable(h,'We meet again. I wanted to tell you.',3000);expect(h.list(4000).map(r=>r.text).reverse()).toEqual(['We meet again.','I wanted to tell you.']);
+});
+it('undo keeps observation times that arrived after the manual edit',()=>{
+ const h=new SubtitleHistory({ttl:10000});stable(h,'We meet again.',1000);const id=h.list(2000)[0].id;h.edit(id,'My correction.');stable(h,'We meet again.',10000);h.undo();expect(h.list(15000)[0]).toMatchObject({id,text:'We meet again.',lastSeen:10500});
+});
+it('flushes a final high-confidence single frame on timeout even if no next frame arrives',()=>{
+ const h=new SubtitleHistory();h.observe(frame('The last sentence.',1000));expect(h.list(15000).map(r=>r.text)).toEqual(['The last sentence.']);
+});

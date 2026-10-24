@@ -48,7 +48,9 @@ export function Reader({
   const sentences = splitSentences(current?.text ?? "");
   const [focusedSentence,setFocusedSentence]=useState("");
   useEffect(()=>setFocusedSentence(""),[current?.id,current?.updatedAt]);
-  useSpeechPreparation([],selected?undefined:focusedSentence||sentences[0]);
+  const readingSentence=selected?undefined:focusedSentence||sentences[0];
+  const readingAt=sentences.indexOf(readingSentence??"");
+  useSpeechPreparation([],readingSentence,sentences.slice(readingAt+1,readingAt+2));
   const saved = new Set(words.map((w) => w.id));
   function edit(fresh = false) {
     setEditingId(fresh ? undefined : current?.id);

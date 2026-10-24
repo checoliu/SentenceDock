@@ -10,12 +10,13 @@ export class SubtitleHistory{
  private changes:{before:HistorySentence[];after:string[]}[]=[];
  constructor(private options:{limit?:number;ttl?:number;gap?:number}={}){}
  list(now=Date.now()){
+  if(this.candidate&&!this.candidate.consumed&&now-this.candidate.input.time>(this.options.gap??12000)){if(this.candidate.input.confidence>=85)this.flush("timeout",now);else this.candidate=null;}
   if(this.buffer&&now-this.buffer.fragments.at(-1)!.lastSeen>(this.options.gap??12000))this.flush('timeout',now);
   this.rows=this.rows.filter(r=>now-r.lastSeen<=(this.options.ttl??30*60000));return [...this.rows];
  }
  draft(){return this.buffer?{text:this.buffer.text,source:this.buffer.source,stable:true}:null;}
  observe(input:SubtitleObservation){
-  const text=cleanFragment(input.text);if(text.length<3||text.length>600||!Number.isFinite(input.confidence)||input.confidence<70||!/[A-Za-z]/.test(text))return;
+  const text=cleanFragment(/\n/.test(input.raw)?input.raw:input.text);if(text.length<3||text.length>600||!Number.isFinite(input.confidence)||input.confidence<70||!/[A-Za-z]/.test(text))return;
   this.list(input.time);
   const previous=this.candidate;
   const same=previous&&previous.input.source===input.source&&previous.input.speaker===input.speaker&&previous.input.scene===input.scene&&!input.sceneChange&&input.time-previous.input.time<=8000&&sameFragment(previous.input.text,text);
@@ -36,7 +37,13 @@ export class SubtitleHistory{
   for(let i=0;i<pieces.length;i++){
    const mark=pieces[i].match(/^\s*[-—]\s*(?:([A-Z][\w ]{0,25}):\s*)?/);
    const speaker=mark?(mark[1]??`${fragment.id}:${i}`):input.speaker;
-   const text=pieces[i].slice(mark?.[0].length??0).replace(/\s+/g,' ').trim();if(!text)continue;
+   let text=pieces[i].slice(mark?.[0].length??0).replace(/\s+/g,' ').trim();if(!text)continue;
+   // Rolling frames can repeat a completed sentence before an unfinished tail.
+   for(const prefix of sentenceBoundaries(text).complete){
+    const old=this.rows.find(row=>row.source===input.source&&row.speaker===speaker&&input.time-row.lastSeen<=12000&&(row.assemblyKey===fragmentKey(prefix)||fragmentKey(row.text).endsWith(' '+fragmentKey(prefix))));
+    if(!old)break;old.lastSeen=input.time;candidate.rowIds.push(old.id);text=text.slice(text.indexOf(prefix)+prefix.length).trim();
+   }
+   if(!text)continue;
    const existing=this.rows.find(row=>row.source===input.source&&row.speaker===speaker&&(row.assemblyKey===fragmentKey(text)||(!row.edited&&sameFragment(row.text,text))));
    if(existing&&!this.buffer){existing.lastSeen=input.time;candidate.rowIds.push(existing.id);continue;}
    let joined=this.buffer?joinFragments(this.buffer.text,text):{text,overlap:0};
@@ -66,14 +73,14 @@ export class SubtitleHistory{
  flush(reason='stop',_now=Date.now()){if(this.candidate&&!this.candidate.consumed&&this.candidate.input.confidence>=85)this.consume(this.candidate,true);this.flushBuffer(reason);this.candidate=null;}
  private remember(before:HistorySentence[],after:string[]){this.changes.push({before:clone(before),after});this.changes=this.changes.slice(-20);}
  edit(id:string,text:string){const row=this.rows.find(r=>r.id===id);if(row&&text.trim()&&text.length<=600){this.remember([row],[id]);row.text=text.trim();row.edited=true;row.needsReview=false;row.quality='complete';}}
- split(id:string){const row=this.rows.find(r=>r.id===id);if(!row)return false;const pieces=row.text.includes('\n')?row.text.split(/\n+/).map(t=>t.trim()).filter(Boolean):sentenceBoundaries(row.text).complete;if(pieces.length<2)return false;
-  const parts=pieces.map((text,i)=>({...row,id:i?`h-split-${++this.sequence}`:id,text,order:(row.order??0)+i*.001,edited:true,needsReview:false}));this.remember([row],parts.map(p=>p.id));this.rows.splice(this.rows.indexOf(row),1,...parts.reverse());return true;
+ split(id:string){const row=this.rows.find(r=>r.id===id);if(!row)return false;const parsed=sentenceBoundaries(row.text);const pieces=row.text.includes('\n')?row.text.split(/\n+/).map(t=>t.trim()).filter(Boolean):[...parsed.complete,...(parsed.tail?[parsed.tail]:[])];if(pieces.length<2)return false;
+  const parts=pieces.map((text,i)=>({...row,id:i?`h-split-${++this.sequence}`:id,text,order:(row.order??0)+i*.001,edited:true,needsReview:!/[.!?][\"']?$/.test(text),quality:(/[.!?][\"']?$/.test(text)?'complete':'fragment') as HistorySentence['quality']}));this.remember([row],parts.map(p=>p.id));this.rows.splice(this.rows.indexOf(row),1,...parts.reverse());return true;
  }
  merge(ids:string[]){const chosen=this.rows.filter(r=>ids.includes(r.id)).reverse();if(chosen.length<2||chosen.some(r=>r.source!==chosen[0].source||r.speaker!==chosen[0].speaker))return false;
   const first=chosen[0],text=chosen.map(r=>r.text).join(' ');if(text.length>600)return false;const merged={...first,text,original:chosen.map(r=>r.original).join('\n').slice(0,1200),lastSeen:chosen.at(-1)!.lastSeen,fragments:chosen.flatMap(r=>r.fragments??[]).slice(0,12),edited:true,needsReview:false};this.remember(chosen,[first.id]);this.rows=this.rows.filter(r=>!ids.includes(r.id));this.rows.push(merged);this.sort();return true;
  }
  group(ids:string[],groupId='g-manual-'+(++this.sequence)){const rows=this.rows.filter(r=>ids.includes(r.id));this.remember(rows,ids);rows.forEach(r=>r.groupId=groupId);}
- undo(){const change=this.changes.pop();if(!change)return false;this.rows=this.rows.filter(row=>!change.after.includes(row.id)&&!change.before.some(old=>old.id===row.id));this.rows.push(...change.before);this.sort();return true;}
+ undo(){const change=this.changes.pop();if(!change)return false;for(const old of change.before){const current=this.rows.find(r=>r.id===old.id);if(current){old.lastSeen=Math.max(old.lastSeen,current.lastSeen);for(const fragment of old.fragments??[]){const newer=current.fragments?.find(f=>f.id===fragment.id);if(newer)fragment.lastSeen=Math.max(fragment.lastSeen,newer.lastSeen);}}}this.rows=this.rows.filter(row=>!change.after.includes(row.id)&&!change.before.some(old=>old.id===row.id));this.rows.push(...change.before);this.sort();return true;}
  private sort(){this.rows.sort((a,b)=>b.capturedAt-a.capturedAt||(b.order??0)-(a.order??0));this.rows=this.rows.slice(0,this.options.limit??60);}
  remove(id:string){const rows=this.rows.filter(r=>r.id===id);this.remember(rows,[]);this.rows=this.rows.filter(r=>r.id!==id);}
  clear(){this.rows=[];this.candidate=null;this.buffer=null;this.changes=[];}

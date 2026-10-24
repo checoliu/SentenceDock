@@ -8,6 +8,7 @@ export class SpeechAudioCache<T extends { audio: Float32Array }> {
     private ttl = 5 * 60 * 1000,
     private now = () => Date.now(),
   ) {}
+  peek(key:string):T|undefined{const row=this.values.get(key);if(!row)return;if(this.now()-row.time>this.ttl){this.remove(key);return;}return row.value;}
   get(key: string): T | undefined {
     const row = this.values.get(key);
     if (!row) return;

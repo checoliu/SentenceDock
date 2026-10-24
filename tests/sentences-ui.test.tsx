@@ -24,7 +24,7 @@ it('records only bounded missing words and never source sentences or raw frames'
 });
 it('reports unavailable clipboard instead of silently claiming a copy',async()=>{
  const descriptor=Object.getOwnPropertyDescriptor(navigator,'clipboard');Object.defineProperty(navigator,'clipboard',{configurable:true,value:undefined});
- render(<SentenceHistory rows={[row]} selectedId={null} onPick={vi.fn()} onSave={vi.fn()} onEdit={vi.fn()} onSelect={vi.fn()} onDelete={vi.fn()} onClear={vi.fn()}/>);
+ render(<SentenceHistory rows={[row]} selectedId={row.id} onPick={vi.fn()} onSave={vi.fn()} onEdit={vi.fn()} onSelect={vi.fn()} onDelete={vi.fn()} onClear={vi.fn()}/>);
  fireEvent.click(screen.getByRole('button',{name:'复制'}));await screen.findByText('复制未获允许，可选择文本复制。');
  if(descriptor)Object.defineProperty(navigator,'clipboard',descriptor);else Reflect.deleteProperty(navigator,'clipboard');
 });

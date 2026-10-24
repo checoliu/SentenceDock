@@ -1,0 +1,5 @@
+import {expect,it} from 'vitest';
+import {primaryChineseEntries,dictionaryMeaning,type DictionaryResult} from '../src/dictionary';
+const result:DictionaryResult={query:'interesting',lemmas:['interest'],expansions:[],contextMatched:false,contextNote:'',entries:[{word:'interesting',pos:'adj',phonetics:[],senses:[{gloss:'有趣的',tags:[],topics:[]}]},{word:'interest',pos:'verb',phonetics:[],senses:[{gloss:'使感兴趣',tags:[],topics:[]}]}]};
+it('keeps current lexical adjective before a derived root verb and saves the matching meaning',()=>{expect(primaryChineseEntries(result).map(e=>e.word)).toEqual(['interesting']);expect(dictionaryMeaning(result)).toContain('有趣的');expect(dictionaryMeaning(result)).not.toContain('使感兴趣');});
+it('retains reliable lemma fallback when the current form has only broken templates',()=>{const value={...result,query:'realized',entries:[{...result.entries[0],word:'realized',pos:'verb',senses:[{gloss:'Template:过去式',tags:[],topics:[]}]},{...result.entries[1],word:'realize'}]};expect(primaryChineseEntries(value).map(e=>e.word)).toEqual(['realize']);});

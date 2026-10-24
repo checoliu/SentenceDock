@@ -17,6 +17,7 @@ export interface Selection {
   sourceTitle: string;
 }
 interface Props {
+  embedded?:boolean;
   documents: LearningDocument[];
   current: LearningDocument | null;
   words: WordCard[];
@@ -30,6 +31,7 @@ interface Props {
 const example =
   "A little progress, every day.\n\nLearning a language is a journey of small discoveries. A familiar word can open the door to an unfamiliar world. You do not need to understand everything at once.\n\nCollect the sentences that speak to you. Give new words a little attention, and return to them tomorrow. Small steps can take you a long way.";
 export function Reader({
+  embedded=false,
   documents,
   current,
   words,
@@ -71,7 +73,7 @@ export function Reader({
     <div className="reader-layout">
       <section className="reader-main">
         <div className="view-title">
-          <h1>
+          <h1 className={embedded?"sr-only":undefined}>
             阅读空间{" "}
             <HelpTip label="点词学习说明">
               悬浮或聚焦单词查看简要释义；点击打开完整词卡。

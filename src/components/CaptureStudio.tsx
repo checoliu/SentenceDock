@@ -15,6 +15,7 @@ import {loadCropPreference,saveCropPreference} from "../crop-geometry";
 import { HelpTip } from "./Hint";
 import type { SubtitleSnapshot } from "./SubtitleSentence";
 interface Props {
+  onReadExcerpts?:()=>void;
   onObservation?:(observation:SubtitleObservation)=>void;
   historyPanel?:ReactNode;
   onEnd?:()=>void;
@@ -31,6 +32,7 @@ const initial: CaptureState = {
 };
 export function CaptureStudio({
   onSubtitle,
+  onReadExcerpts,
   createDependencies = browserCapture,
   renderFloating,
   onObservation,
@@ -289,6 +291,7 @@ export function CaptureStudio({
           SENTENCEDOCK_CAPTURE_GUARD
         </div>
       </section>
+      {onReadExcerpts&&<button type="button" className="button secondary excerpt-link" onClick={onReadExcerpts}>前往阅读空间 · 字幕摘录</button>}
       {historyPanel}
     </div>
   );

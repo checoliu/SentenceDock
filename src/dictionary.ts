@@ -422,9 +422,15 @@ export const POS_LABELS: Record<string, string> = {
   phrase: "短语",
   unknown: "词性未标注",
 };
+// Preserve current lexical meanings; roots remain available separately as references.
+export function primaryChineseEntries(result:DictionaryResult):DictionaryEntry[]{
+ const usable=result.entries.map(e=>({...e,senses:e.senses.filter(s=>!s.tags.includes("form-of")&&!/Template:|模板:|\{\{/i.test(s.gloss))})).filter(e=>e.senses.length);
+ const direct=usable.filter(e=>normalizeWord(e.word)===normalizeWord(result.query));
+ return direct.length?direct:usable;
+}
 export function dictionaryMeaning(result: DictionaryResult): string {
   const lines: string[] = [];
-  for (const entry of result.entries)
+  for (const entry of primaryChineseEntries(result))
     for (const sense of entry.senses) {
       const line = `${POS_LABELS[entry.pos] ?? entry.pos}：${sense.gloss}`;
       if (!lines.includes(line) && [...lines, line].join("\n").length <= 2000)

@@ -27,6 +27,7 @@ import {SentenceBook} from "./components/SentenceBook";
 type View = "sentences" | "capture" | "reader" | "library" | "review" | "settings";
 export default function App() {
   const [view, setView] = useState<View>("reader");
+  const [readingTab,setReadingTab]=useState<"articles"|"subtitles"|"sentences">("articles");
   const [words, setWords] = useState<WordCard[]>([]);
   const [documents, setDocuments] = useState<LearningDocument[]>([]);
   const [current, setCurrent] = useState<LearningDocument | null>(null);
@@ -159,13 +160,12 @@ export default function App() {
   ];
   function navigate(id: View) {
     if (id === "capture" && id === view) return;
-    setView(id);
+    if(id==="sentences"){setReadingTab("sentences");setView("reader");}else setView(id);
     setSelection(null);
-    setSubtitle({ text: "", frozen: false, sourceTitle: "共享字幕" });
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   return (
-    <div className="app-shell">
+    <div className={"app-shell product-v033 "+(selection&&view!=="capture"?"word-open":"")}>
       <aside className="sidebar">
         <a
           className="brand"
@@ -207,7 +207,7 @@ export default function App() {
             <span>数据与设置</span>
           </button>
           <div className="sidebar-version">
-            <i /> 本地优先 <span>V0.3.2</span>
+            <i /> 本地优先 <span>V0.3.3</span>
           </div>
         </div>
       </aside>
@@ -252,8 +252,9 @@ export default function App() {
             </div>
           ) : (
             <>
-              {view === "reader" && (
-                <Reader
+              {view === "reader" && <><header className="reading-heading"><h1>阅读空间</h1><div className="reading-tabs" role="tablist" aria-label="阅读内容">{([["articles","文章阅读"],["subtitles","字幕摘录"],["sentences","我的句子"]] as const).map(([id,label])=><button type="button" role="tab" aria-selected={readingTab===id} key={id} onClick={()=>{setReadingTab(id);setSelection(null);}}>{label}</button>)}</div></header>{readingTab==="subtitles"&&<SentenceHistory {...historyActions}/>} {readingTab==="sentences"&&<SentenceBook rows={sentences} onSave={row=>sentenceAction(()=>sentenceStore.save(row))} onDelete={id=>sentenceAction(()=>sentenceStore.remove(id))} onSelect={setSelection} onImport={value=>sentenceAction(()=>sentenceStore.merge(value))}/>}</>}
+              {view === "reader" && readingTab==="articles" && (
+                <Reader embedded
                   key={current ? "loaded" : "empty"}
                   documents={documents}
                   current={current}
@@ -268,10 +269,7 @@ export default function App() {
                   }
                 />
               )}
-              {view === "capture" && (
-                <CaptureStudio onSubtitle={handleSubtitle} onObservation={observe} onEnd={endHistory} historyPanel={<SentenceHistory {...historyActions}/>} renderFloating={props=><FloatingLearning {...props} subtitle={studySubtitle} historyActions={historyActions} selection={selection} words={words} busy={busy} onSelect={setSelection} onSave={word=>action(()=>learningStore.saveWord(word),"词卡已保存到我的词库")}/>}/>
-              )}
-              {view === "sentences" && <SentenceBook rows={sentences} onSave={row=>sentenceAction(()=>sentenceStore.save(row))} onDelete={id=>sentenceAction(()=>sentenceStore.remove(id))} onSelect={setSelection} onImport={value=>sentenceAction(()=>sentenceStore.merge(value))}/>}
+              <div hidden={view!=="capture"} className="capture-host"><CaptureStudio onSubtitle={handleSubtitle} onObservation={observe} onEnd={endHistory} onReadExcerpts={()=>{setReadingTab("subtitles");navigate("reader");}} renderFloating={props=><FloatingLearning {...props} subtitle={studySubtitle} historyActions={historyActions} selection={selection} words={words} busy={busy} onSelect={setSelection} onSave={word=>action(()=>learningStore.saveWord(word),"词卡已保存到我的词库")}/>}/></div>
               {view === "library" && (
                 <Library
                   words={words}
@@ -323,11 +321,11 @@ export default function App() {
           )}
         </main>
       </div>
-      {!loading && (view === "reader" || view === "capture" || selection) && (
+      {!loading && view!=="capture" && selection && (
         <WordPanel
           selection={selection}
-          inlineContext={view==="capture"&&history.length>0}
-          subtitle={view === "capture" ? studySubtitle : undefined}
+          inlineContext={view==="reader"}
+          subtitle={undefined}
           onSubtitleSelect={setSelection}
           existing={words.find(
             (w) => w.id === normalizeWord(selection?.word ?? ""),

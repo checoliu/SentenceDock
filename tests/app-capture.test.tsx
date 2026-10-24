@@ -19,7 +19,7 @@ afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
 });
-it("keeps frozen subtitle words when clicking the already-active subtitle navigation", async () => {
+it("keeps frozen correction when clicking the already-active capture navigation", async () => {
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   const track = {
     stop: () => {},
@@ -49,7 +49,6 @@ it("keeps frozen subtitle words when clicking the already-active subtitle naviga
     expect(screen.queryByText("正在打开你的本地学习空间…")).toBeNull(),
   );
   fireEvent.click(screen.getByRole("button", { name: "字幕学习" }));
-  fireEvent.click(screen.getByRole("button", { name: "展开学习面板" }));
   fireEvent.click(screen.getByRole("button", { name: "开始共享画面" }));
   await waitFor(() =>
     expect(screen.getByRole("button", { name: "冻结当前字幕" })).toBeTruthy(),
@@ -58,19 +57,7 @@ it("keeps frozen subtitle words when clicking the already-active subtitle naviga
   fireEvent.change(screen.getByLabelText("修正冻结字幕"), {
     target: { value: "The hospital is nearby." },
   });
-  expect(
-    (
-      screen.getByRole("button", {
-        name: "学习字幕单词 hospital",
-      }) as HTMLButtonElement
-    ).disabled,
-  ).toBe(false);
+  expect((screen.getByLabelText("修正冻结字幕") as HTMLTextAreaElement).value).toBe("The hospital is nearby.");
   fireEvent.click(screen.getByRole("button", { name: "字幕学习" }));
-  expect(
-    (
-      screen.getByRole("button", {
-        name: "学习字幕单词 hospital",
-      }) as HTMLButtonElement
-    ).disabled,
-  ).toBe(false);
+  expect((screen.getByLabelText("修正冻结字幕") as HTMLTextAreaElement).value).toBe("The hospital is nearby.");
 });

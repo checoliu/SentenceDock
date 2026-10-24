@@ -268,9 +268,7 @@ export function CaptureStudio({
             />
           </details>
         ) : (
-          <p className="capture-caption">
-            {state.text || "尚无识别句子。共享后冻结，可手动填写或修正。"}
-          </p>
+          <details><summary>当前识别片段</summary><p className="capture-caption">{state.text || "尚无识别片段。"}</p></details>
         )}
         <p className="capture-help">
           已接收 {state.accepted} 条字幕 · 请核对识别结果

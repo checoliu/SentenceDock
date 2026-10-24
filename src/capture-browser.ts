@@ -1,3 +1,4 @@
+import {normalizeOcrPolarity} from "./ocr-contrast";
 import { cropPixels, type CaptureDependencies } from "./capture";
 import { createLocalOcr } from "./ocr";
 export const SELF_HANDLE = "sentence-dock-capture";
@@ -81,11 +82,14 @@ export function browserCapture(
         canvas.width,
         canvas.height,
       );
-      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const pixels=imageData.data;
       let lit = 0;
       for (let i = 0; i < pixels.length; i += 16)
         if (pixels[i] + pixels[i + 1] + pixels[i + 2] > 60) lit++;
-      return { image: canvas, black: lit / (pixels.length / 16) < 0.001 };
+      const black=lit / (pixels.length / 16) < 0.001;
+      if(!black&&normalizeOcrPolarity(pixels))ctx.putImageData(imageData,0,0);
+      return { image: canvas, black };
     },
   };
 }

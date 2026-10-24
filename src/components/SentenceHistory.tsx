@@ -12,7 +12,7 @@ export function SentenceHistory(props:HistoryActions){
  const [query,setQuery]=useState(''),[editing,setEditing]=useState<string|null>(null),[draft,setDraft]=useState(''),[message,setMessage]=useState(''),[confirmClear,setConfirmClear]=useState(false),[mode,setMode]=useState(initialMode);
  const target=props.rows.find(r=>r.id===props.selectedId)??props.rows.find(r=>r.quality!=="fragment");
  const prepareText=target?.text??props.draftText??"";
- const keywords=tokenize(props.draftText&&!target?props.draftText:prepareText).filter(t=>t.word&&t.text.length>=4).slice(0,2).map(t=>t.text);
+ const keywords=tokenize(props.draftText&&!props.selectedId?props.draftText:prepareText).filter(t=>t.word&&t.text.length>=4).slice(0,2).map(t=>t.text);
  useSpeechPreparation(keywords,target?.text);
  const groups=groupHistory(props.rows.filter(row=>(row.text+' '+row.source).toLowerCase().includes(query.toLowerCase())));
  const ordered=groupHistory(props.rows).flatMap(g=>g.sentences);

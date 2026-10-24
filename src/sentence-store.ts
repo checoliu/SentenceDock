@@ -1,4 +1,5 @@
-export interface SavedSentence {id:string;original:string;text:string;translation:string;source:string;createdAt:number;updatedAt:number;words:string[];status:'new'|'learning'|'mastered'}
+import type {SubtitleFragment} from "./sentence-history";
+export interface SavedSentence {id:string;original:string;text:string;translation:string;source:string;createdAt:number;updatedAt:number;words:string[];status:'new'|'learning'|'mastered';capture?:{capturedAt:number;quality:string;mergeReason?:string;fragments:SubtitleFragment[]}}
 const request=<T>(r:IDBRequest<T>)=>new Promise<T>((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
 const finish=(tx:IDBTransaction)=>new Promise<void>((resolve,reject)=>{tx.oncomplete=()=>resolve();tx.onerror=tx.onabort=()=>reject(tx.error??new Error('句子本保存失败'));});
 export function validateSentences(value:unknown):SavedSentence[]{
@@ -6,6 +7,8 @@ export function validateSentences(value:unknown):SavedSentence[]{
  if(backup?.version!==1||!Array.isArray(backup.sentences)||backup.sentences.length>1000)throw Error('句子备份格式错误或超过1000条。');
  const ids=new Set<string>();
  for(const s of backup.sentences){
+  if(s?.capture){const c=s.capture;if(!Number.isFinite(c.capturedAt)||c.capturedAt<0||!['complete','stitched','review','fragment'].includes(c.quality)||(c.mergeReason!==undefined&&(typeof c.mergeReason!=='string'||c.mergeReason.length>300))||!Array.isArray(c.fragments)||c.fragments.length>12||!c.fragments.every(f=>typeof f?.id==='string'&&f.id.length<=160&&typeof f.raw==='string'&&f.raw.length<=600&&typeof f.text==='string'&&f.text.length<=600&&[f.firstSeen,f.lastSeen,f.confidence].every(Number.isFinite)&&f.firstSeen>=0&&f.lastSeen>=f.firstSeen&&f.confidence>=0&&f.confidence<=100))throw Error('句子片段来源格式或长度错误。');}
+
   if(!s||!['id','original','text','translation','source'].every(k=>typeof s[k as keyof SavedSentence]==='string')||!s.id||s.id.length>160||ids.has(s.id)||!s.text.trim()||s.text.length>600||s.original.length>1200||s.translation.length>2000||s.source.length>200||![s.createdAt,s.updatedAt].every(v=>Number.isFinite(v)&&v>=0)||!['new','learning','mastered'].includes(s.status)||!Array.isArray(s.words)||s.words.length>30||!s.words.every(w=>typeof w==='string'&&w.length<=160))throw Error('句子记录格式或长度错误。');ids.add(s.id);
  }
  if(new TextEncoder().encode(JSON.stringify(backup)).byteLength>2*1024*1024)throw Error('句子本超过2MiB，请先备份整理。');

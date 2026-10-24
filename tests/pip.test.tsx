@@ -63,3 +63,10 @@ it('does not close an active independent window when parent supplies an equivale
  const view=render(<FloatingLearning {...props} api={{requestWindow:async()=>pip}}/>);fireEvent.click(screen.getByRole('button',{name:'开启独立悬浮窗'}));await waitFor(()=>expect(pip.document.body.textContent).toContain('complete'));
  view.rerender(<FloatingLearning {...props} api={{requestWindow:async()=>pip}}/>);expect(pip.close).not.toHaveBeenCalled();expect(pip.document.body.textContent).toContain('complete');
 });
+it('collects the current structured row with its original fragment provenance',async()=>{
+ const pip=fakeWindow(),row={id:'joined',text:'We meet again.',original:'We meet | again.',source:'Test',confidence:95,capturedAt:1,lastSeen:2,needsReview:false,edited:false,fragments:[{id:'f',raw:'again.',text:'again.',firstSeen:1,lastSeen:2,confidence:95}]};
+ const save=vi.fn(async()=>true),historyActions={rows:[row],selectedId:null,onPick:vi.fn(),onSave:save,onEdit:vi.fn(),onDelete:vi.fn(),onClear:vi.fn(),onSelect:vi.fn()};
+ render(<FloatingLearning state={{phase:'frozen',text:row.text,error:'',notice:'',accepted:1}} subtitle={{text:row.text,frozen:true,sourceTitle:'Test'}} selection={null} words={[]} busy={false} onSelect={vi.fn()} onSave={vi.fn(async()=>true)} onFreeze={vi.fn()} onResume={vi.fn()} api={{requestWindow:async()=>pip}} historyActions={historyActions}/>);
+ fireEvent.click(screen.getByRole('button',{name:'开启独立悬浮窗'}));await waitFor(()=>expect(pip.document.body.textContent).toContain('again'));
+ fireEvent.click(within(pip.document.body).getByRole('button',{name:'收藏当前句子'}));expect(save).toHaveBeenCalledWith(row);
+});

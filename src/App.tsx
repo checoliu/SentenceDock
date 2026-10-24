@@ -63,7 +63,7 @@ export default function App() {
     const job=(async()=>{
       try{const existing=await sentenceStore.all();if(existing.some(s=>s.text===row.text&&s.source===row.source)){setToast("句子已收藏");return true;}}
       catch{setError("句子本无法读取，未确认保存。");return false;}
-      const time=Date.now();return sentenceAction(()=>sentenceStore.save({id:crypto.randomUUID(),original:row.original,text:row.text,translation:"",source:row.source,createdAt:time,updatedAt:time,words:words.filter(w=>tokenize(row.text).some(t=>normalizeWord(t.text)===w.id)).map(w=>w.id).slice(0,30),status:"new"}));
+      const time=Date.now();return sentenceAction(()=>sentenceStore.save({id:crypto.randomUUID(),original:row.original,text:row.text,translation:"",source:row.source,createdAt:time,updatedAt:time,...(row.fragments?{capture:{capturedAt:row.capturedAt,quality:row.quality??(row.needsReview?"review":"complete"),mergeReason:row.mergeReason,fragments:row.fragments}}:{}),words:words.filter(w=>tokenize(row.text).some(t=>normalizeWord(t.text)===w.id)).map(w=>w.id).slice(0,30),status:"new"}));
     })().finally(()=>collectingSentences.current.delete(key));collectingSentences.current.set(key,job);return job;
   }
 
@@ -207,7 +207,7 @@ export default function App() {
             <span>数据与设置</span>
           </button>
           <div className="sidebar-version">
-            <i /> 本地优先 <span>V0.3.1</span>
+            <i /> 本地优先 <span>V0.3.2</span>
           </div>
         </div>
       </aside>

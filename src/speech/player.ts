@@ -22,6 +22,19 @@ type Metrics = {
   cold: boolean;
   cacheHit?: boolean;
 };
+export type SpeechDiagnostic = {
+  engine: "kokoro" | "system" | "unavailable";
+  voice: string;
+  language: string;
+  phonemizer: string;
+  speed: number;
+  cacheHit: boolean;
+  fallback: boolean;
+  reason: string;
+  loadMs: number;
+  generateMs: number;
+  segments: number;
+};
 type State = {
   preferences: SpeechPreferences;
   phase: Phase;
@@ -31,6 +44,7 @@ type State = {
   metrics: Metrics | null;
   activeText: string;
   activeVoice?: VoiceId;
+  diagnostic: SpeechDiagnostic | null;
 };
 function readPreferences() {
   try {
@@ -47,6 +61,7 @@ let state: State = {
   progress: 0,
   metrics: null,
   activeText: "",
+  diagnostic: null,
 };
 const listeners = new Set<() => void>();
 const subscribe = (f: () => void) => {
@@ -127,6 +142,7 @@ let requestId = 0;
 type AudioResult = Metrics & {
   audio: Float32Array<ArrayBuffer>;
   sampleRate: number;
+  segments?: number;
 };
 const audioCache = new SpeechAudioCache<AudioResult>();
 let pending:
@@ -211,21 +227,61 @@ function systemPlay(
   )
     throw new Error("未检测到对应口音的本地声音，请启用 Kokoro。");
   const finish = () => {
-    if (generation === token)
-      patch({ phase: "idle", activeText: notice ? text : "" });
+    if (generation === token) patch({ phase: "idle", activeText: text });
   };
-  speakLocalWord(
+  let systemFailed = false;
+  const utterance = speakLocalWord(
     text,
     finish,
     (m) => {
+      systemFailed = true;
       if (generation === token)
-        patch({ phase: "idle", message: m, activeText: text });
+        patch({
+          phase: "idle",
+          message: m,
+          activeText: text,
+          diagnostic: {
+            engine: "unavailable",
+            voice: state.diagnostic?.voice ?? "—",
+            language: state.diagnostic?.language ?? "—",
+            phonemizer: "浏览器系统",
+            speed: state.preferences.speed === "slow" ? 0.8 : 1,
+            cacheHit: false,
+            fallback: Boolean(notice),
+            reason: m,
+            loadMs: 0,
+            generateMs: 0,
+            segments: 0,
+          },
+        });
     },
     override
       ? { ...state.preferences, accent, systemVoice: "" }
       : state.preferences,
   );
-  patch({ phase: "playing", message: notice, activeText: text });
+  if (systemFailed) return;
+  const chosenNotice =
+    notice ||
+    "当前使用系统本地语音（由设置选择）；如需 AI 朗读，请选择 Kokoro。";
+  patch({
+    phase: "playing",
+    message: chosenNotice,
+    activeText: text,
+    diagnostic: {
+      engine: "system",
+      voice:
+        utterance.voice?.voiceURI || utterance.voice?.name || "本地英语声音",
+      language: utterance.lang,
+      phonemizer: "浏览器系统",
+      speed: utterance.rate,
+      cacheHit: false,
+      fallback: Boolean(notice),
+      reason: notice || "用户选择系统语音",
+      loadMs: 0,
+      generateMs: 0,
+      segments: 1,
+    },
+  });
 }
 export async function playSpeech(text: string, override?: VoiceId) {
   stopSpeech();
@@ -233,7 +289,9 @@ export async function playSpeech(text: string, override?: VoiceId) {
   patch({
     message: "",
     metrics: null,
-    activeVoice: override ?? state.preferences.voice,
+    activeVoice:
+      override ?? voiceForAccent(state.preferences, state.preferences.accent),
+    diagnostic: null,
   });
   try {
     splitSpeechText(text);
@@ -251,13 +309,17 @@ export async function playSpeech(text: string, override?: VoiceId) {
       systemPlay(text, token);
       return;
     }
-    if (!prefs.consent || !(await modelCached())) {
+    const hasModel = await modelCached();
+    if (!prefs.consent || !hasModel) {
       if (generation !== token) return;
-      patch({ cached: false, activeText: text });
+      patch({ cached: hasModel, activeText: text });
       systemPlay(
         text,
         token,
-        "AI 模型尚未下载。当前使用系统本地声音；请到「数据与设置」启用 Kokoro。",
+        (!prefs.consent
+          ? "尚未确认启用 Kokoro。"
+          : "Kokoro 模型缓存不完整或未下载。") +
+          "当前使用系统本地声音；请到「数据与设置」检查。",
         override,
       );
       return;
@@ -268,7 +330,7 @@ export async function playSpeech(text: string, override?: VoiceId) {
     await context.resume();
     if (generation !== token) return;
     patch({ phase: "generating", activeText: text, cached: true });
-    const voice = override ?? prefs.voice;
+    const voice = override ?? voiceForAccent(prefs, prefs.accent);
     const speed = prefs.speed === "slow" ? 0.8 : 1;
     const cacheKey = JSON.stringify([text, voice, speed]);
     const audio = await queue.run(async () => {
@@ -311,6 +373,19 @@ export async function playSpeech(text: string, override?: VoiceId) {
     source.start();
     patch({
       phase: "playing",
+      diagnostic: {
+        engine: "kokoro",
+        voice,
+        language: voice.startsWith("a") ? "en-us" : "en-gb",
+        phonemizer: voice.startsWith("a") ? "en-us" : "en",
+        speed,
+        cacheHit: Boolean(audio.cacheHit),
+        fallback: false,
+        reason: "",
+        loadMs: audio.loadMs,
+        generateMs: audio.generateMs,
+        segments: audio.segments ?? 1,
+      },
       metrics: {
         loadMs: audio.loadMs,
         generateMs: audio.generateMs,
@@ -329,6 +404,19 @@ export async function playSpeech(text: string, override?: VoiceId) {
         phase: "idle",
         activeText: text,
         message: detail + " 本地系统英语声音也不可用，请在设置中检查。",
+        diagnostic: {
+          engine: "unavailable",
+          voice: "—",
+          language: "—",
+          phonemizer: "—",
+          speed: state.preferences.speed === "slow" ? 0.8 : 1,
+          cacheHit: false,
+          fallback: true,
+          reason: detail + "；系统备用不可用，未播放。",
+          loadMs: 0,
+          generateMs: 0,
+          segments: 0,
+        },
       });
     }
   }

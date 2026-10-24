@@ -3,6 +3,9 @@ export const VOICES = [
   { id: "af_heart", name: "Heart", accent: "us", label: "美音 · 女声" },
   { id: "af_bella", name: "Bella", accent: "us", label: "美音 · 女声" },
   { id: "bf_emma", name: "Emma", accent: "gb", label: "英音 · 女声" },
+  { id: "bf_lily", name: "Lily", accent: "gb", label: "英音 · 女声" },
+  { id: "bf_alice", name: "Alice", accent: "gb", label: "英音 · 女声" },
+  { id: "bm_fable", name: "Fable", accent: "gb", label: "英音 · 男声" },
   { id: "am_michael", name: "Michael", accent: "us", label: "美音 · 男声" },
 ] as const;
 export type VoiceId = (typeof VOICES)[number]["id"];
@@ -35,10 +38,11 @@ export function parseSpeechPreferences(raw: string | null): SpeechPreferences {
       VOICES.find((x) => x.id === v.usVoice && x.accent === "us")?.id ??
       VOICES.find((x) => x.id === v.voice && x.accent === "us")?.id ??
       "af_heart";
-    const gbVoice = "bf_emma";
-    const voice =
-      VOICES.find((x) => x.id === v.voice && x.accent === accent)?.id ??
-      (accent === "gb" ? gbVoice : usVoice);
+    const gbVoice =
+      VOICES.find((x) => x.id === v.gbVoice && x.accent === "gb")?.id ??
+      VOICES.find((x) => x.id === v.voice && x.accent === "gb")?.id ??
+      "bf_emma";
+    const voice = accent === "gb" ? gbVoice : usVoice;
     return {
       engine: v.engine === "system" ? "system" : "kokoro",
       voice,
@@ -60,20 +64,28 @@ export function splitSpeechText(text: string): string[] {
   if (text.length > 1200)
     throw new Error("句子超过 1200 个字符，请选择较短的句子朗读。");
   const parts: string[] = [];
-  let rest = text;
-  while (rest.length > 160) {
-    const head = rest.slice(0, 160);
-    const at = Math.max(
-      head.lastIndexOf(". "),
-      head.lastIndexOf("! "),
-      head.lastIndexOf("? "),
-    );
-    const split = at >= 40 ? at + 2 : Math.max(head.lastIndexOf(" ") + 1, 1);
-    if (split === 1) throw new Error("单个词过长，无法可靠朗读。");
-    parts.push(rest.slice(0, split));
-    rest = rest.slice(split);
+  // A normal full sentence gets one inference. Only long input needs sentence/clause segmentation.
+  if (text.length <= 360) return [text];
+  for (const item of new Intl.Segmenter("en", {
+    granularity: "sentence",
+  }).segment(text)) {
+    let rest = item.segment;
+    while (rest.length > 360) {
+      const head = rest.slice(0, 360);
+      const boundaries = [
+        ...head.matchAll(
+          /[,;:—–]\s+|\s+(?=(?:and|but|because|while|although|which)\s)/gi,
+        ),
+      ];
+      const boundary = boundaries.filter((m) => m.index! >= 60).at(-1);
+      if (!boundary)
+        throw new Error("长句缺少自然分段边界，请添加标点或选择较短句子。");
+      const at = boundary.index! + boundary[0].length;
+      parts.push(rest.slice(0, at));
+      rest = rest.slice(at);
+    }
+    if (rest) parts.push(rest);
   }
-  if (rest) parts.push(rest);
   return parts;
 }
 export class LatestSpeechQueue {

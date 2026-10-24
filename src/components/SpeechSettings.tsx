@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { useEffect, useState } from "react";
 import {
   cancelModelDownload,
@@ -18,6 +19,14 @@ export const AUDITION_TEXTS = [
   "let's",
   "understood",
   "I realized that learning English could be interesting.",
+  "We must preserve these historical documents for future generations.",
+  "For all our scientific advances, we still have a lot to learn.",
+  "love",
+  "preserve",
+  "realized",
+  "record",
+  "water",
+  "better",
 ];
 export function SpeechSettings() {
   const state = useSpeech();
@@ -50,6 +59,7 @@ export function SpeechSettings() {
         <label>
           语音引擎
           <select
+            aria-label="语音引擎"
             value={prefs.engine}
             onChange={(e) =>
               setSpeechPreferences({
@@ -64,6 +74,7 @@ export function SpeechSettings() {
         <label>
           默认口音
           <select
+            aria-label="默认口音"
             value={prefs.accent}
             onChange={(e) =>
               setSpeechPreferences({
@@ -78,6 +89,7 @@ export function SpeechSettings() {
         <label>
           默认语速
           <select
+            aria-label="默认语速"
             value={prefs.speed}
             onChange={(e) =>
               setSpeechPreferences({
@@ -98,7 +110,7 @@ export function SpeechSettings() {
         <div className="speech-download">
           <p>
             首次需联网从 Hugging Face 下载 Kokoro-82M-v1.0-ONNX q8 模型，约 92.4
-            MB；另有约 24 MB
+            MB；另有约 28 MB
             本地运行文件。文字、原句和学习记录不会上传。缓存保留后可离线生成；浏览器清理缓存后需要重新下载。
           </p>
           <label className="check-label">
@@ -291,6 +303,37 @@ export function SpeechSettings() {
         <p role="status" className="speech-notice">
           {state.message}
         </p>
+      )}
+      {import.meta.env.DEV && state.diagnostic && (
+        <details className="speech-diagnostics">
+          <summary>上次播放诊断（开发环境）</summary>
+          <dl>
+            <dt>实际引擎</dt>
+            <dd>{state.diagnostic.engine}</dd>
+            <dt>实际 voice ID</dt>
+            <dd>{state.diagnostic.voice}</dd>
+            <dt>口音 / 音素配置</dt>
+            <dd>
+              {state.diagnostic.language} / {state.diagnostic.phonemizer}
+            </dd>
+            <dt>语速</dt>
+            <dd>{state.diagnostic.speed}</dd>
+            <dt>缓存</dt>
+            <dd>{state.diagnostic.cacheHit ? "命中" : "未命中"}</dd>
+            <dt>降级</dt>
+            <dd>
+              {state.diagnostic.fallback ? "是" : "否"}{" "}
+              {state.diagnostic.reason}
+            </dd>
+            <dt>加载 / 生成</dt>
+            <dd>
+              {(state.diagnostic.loadMs / 1000).toFixed(2)}s /{" "}
+              {(state.diagnostic.generateMs / 1000).toFixed(2)}s
+            </dd>
+            <dt>生成片段</dt>
+            <dd>{state.diagnostic.segments}</dd>
+          </dl>
+        </details>
       )}
       <p className="speech-note">
         同形异音词建议播放原句以提供上下文；模型不能保证每次读音正确。请亲自试听选择声线，音色与

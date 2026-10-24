@@ -1,3 +1,4 @@
+import { normalizeDictionaryContent } from "./chinese";
 import { normalizeWord } from "./domain";
 import type { DictionaryEntry, DictionarySense } from "./dictionary";
 export interface LexicalExample {
@@ -112,7 +113,7 @@ function validate(entries: unknown): LexicalEntry[] {
     )
       throw Error("扩展音标或词形损坏。");
   }
-  return entries as LexicalEntry[];
+  return normalizeDictionaryContent(entries as LexicalEntry[]);
 }
 export function createWordDetails(load: (name: string) => Promise<unknown>) {
   const cache = new Map<string, Promise<unknown>>();
@@ -153,10 +154,18 @@ export function createWordDetails(load: (name: string) => Promise<unknown>) {
         : [];
       if (!Array.isArray(forms) || !forms.every((x) => typeof x === "string"))
         throw Error("扩展词形索引损坏。");
-      const lemmas = [...new Set([...roots, ...forms])]
+      const candidates = [...new Set([...roots, ...forms])]
         .filter((x) => normalizeWord(x) !== key)
         .slice(0, 8);
-      const restored = (await Promise.all(lemmas.map(entries))).flat();
+      const loaded = await Promise.all(candidates.map(entries));
+      // Reject a reverse relation only when the candidate itself is explicitly an
+      // inflection of this query. A homograph's own POS must not exclude other roots.
+      const valid = candidates.map((candidate, i) => {
+        const declared = declaredLemmas(loaded[i]).map(normalizeWord);
+        return !declared.includes(key) || declared.includes(normalizeWord(candidate));
+      });
+      const lemmas = candidates.filter((_, i) => valid[i]);
+      const restored = loaded.filter((_, i) => valid[i]).flat();
       const rows = [...direct, ...restored];
       const exact = direct.filter((e) => e.word === query);
       return {
@@ -177,7 +186,17 @@ const local = createWordDetails(async (name) => {
     referrerPolicy: "no-referrer",
   });
   if (!response.ok || !response.body) throw Error("扩展词库不可用。");
-  const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+  // Content-Encoding can make fetch transparently decode .gz responses. Detect the actual bytes, not the file extension.
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (bytes[0] !== 0x1f || bytes[1] !== 0x8b)
+    return JSON.parse(new TextDecoder().decode(bytes));
+  if (typeof DecompressionStream === "undefined")
+    throw Error(
+      "浏览器不支持词库解压，请更新 Chrome；已有笔记与手动编辑仍可使用。",
+    );
+  const stream = new Blob([bytes])
+    .stream()
+    .pipeThrough(new DecompressionStream("gzip"));
   return new Response(stream).json();
 });
 export const lookupWordDetails = (word: string, lemmas: string[] = []) =>
@@ -287,4 +306,21 @@ export function contextEvidence(detail: WordDetails | null, sentence: string) {
     candidates: [],
     note: "当前原句不足以可靠确定具体词义，请结合下面的词典义项核对。",
   };
+}
+
+export function declaredLemmas(entries: LexicalEntry[]) {
+  return [
+    ...new Set(
+      entries.flatMap((e) =>
+        e.forms
+          .filter(
+            (f) =>
+              f.tags.includes("canonical") ||
+              (e.pos === "noun" &&
+                f.tags.some((t) => t.toLowerCase() === "singular")),
+          )
+          .map((f) => f.word),
+      ),
+    ),
+  ];
 }

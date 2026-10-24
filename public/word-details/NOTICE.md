@@ -28,3 +28,9 @@ Open English Wordnet 2025 core（Global Wordnet Association / English WordNet co
 未集成 ipa-dict（UK 数据来源 GPL-3.0）、ECDICT（第三方汇编来源未逐项核实）。不复制 GPL 词典程序实现。Kokoro 发音不是音标来源；发音依赖本身的独立许可/分发边界见项目 docs/SPEECH.md。
 
 牛津、剑桥只提供用户主动打开的官方查询链接，不抓取词条、例句或音频。应用没有联网查词、翻译服务或上传学习数据。数据质量可能有遗漏或历史表述，不能据收录顺序确定当前语义。
+
+## V0.2.3 repair (2026-10-24)
+
+The original source archives and Chinese dictionary are unchanged. The builder now retains EWN IPA without a variety label as `unknown`, keeps explicit Wiktionary `raw_tags`, and emits both US/GB when a source explicitly supplies both (for example General-American + Received-Pronunciation). It does not infer accent from spelling or audio filenames. A pronunciation-only love snapshot from https://kaikki.org/dictionary/English/meaning/l/lo/love.jsonl (SHA-256 aca3aedca1928610ebc227b9005bafbc28b885763ea8399d99a74965bd539f65, retrieved 2026-10-24, Wiktionary contributors / CC BY-SA 4.0) is retained separately in scripts/word-detail-ipa-supplement.json. Full regional data and updated shard hashes are in manifest.json. The reverse form index now uses an explicitly declared noun singular instead of treating a plural headword as canonical; entries and provenance are retained.
+
+Dictionary gloss/translation display is normalized to Mainland Simplified Chinese using opencc-js 1.4.2 (MIT software + Apache-2.0 conversion data); licenses are in /licenses/opencc-js/. This is an in-memory view transformation, not a rewrite of raw data or users' own notes. The original dictionary data's CC BY-SA / EWN / Princeton obligations remain in force.

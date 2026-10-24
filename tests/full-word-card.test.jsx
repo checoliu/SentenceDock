@@ -81,8 +81,11 @@ it("missing regional IPA remains missing even if a generic IPA is available", ()
       }}
     />,
   );
-  expect(screen.getAllByText("暂无音标")).toHaveLength(2);
-  expect(screen.queryByText("/generic/")).toBeNull();
+  expect(screen.getAllByText("未标注此地区")).toHaveLength(2);
+  expect(screen.getByText("/generic/")).toBeTruthy();
+  expect(
+    screen.getByRole("button", { name: "播放 test 的美音" }).textContent,
+  ).not.toContain("/generic/");
   expect(player.playSpeech).not.toHaveBeenCalled();
 });
 it("full card presents sourced sections while preserving manual meaning and the exact source", async () => {
@@ -96,7 +99,7 @@ it("full card presents sourced sections while preserving manual meaning and the 
     id: "preserve",
     original: "preserve",
     lemma: "preserve",
-    meaning: "我的保留笔记",
+    meaning: "我的保留筆記與學習",
     sentence: "Old source sentence.",
     sourceTitle: "Old source",
     status: "learning",
@@ -134,12 +137,12 @@ it("full card presents sourced sections while preserving manual meaning and the 
   expect(screen.getByRole("heading", { name: "来源句子" })).toBeTruthy();
   expect(screen.getByRole("heading", { name: "词典例句" })).toBeTruthy();
   expect(screen.getByText("拓展学习").closest("details").open).toBe(false);
-  expect(screen.getByLabelText(/中文释义/).value).toBe("我的保留笔记");
+  expect(screen.getByLabelText(/中文释义/).value).toBe("我的保留筆記與學習");
   fireEvent.click(screen.getByRole("button", { name: "保存词卡修改" }));
   await waitFor(() => expect(save).toHaveBeenCalled());
   expect(save.mock.calls[0][0]).toMatchObject({
     original: "preserve",
-    meaning: "我的保留笔记",
+    meaning: "我的保留筆記與學習",
     sentence: "Old source sentence.",
     reviews: 3,
   });
@@ -197,4 +200,50 @@ it("uses a sourced inflection lemma without losing the clicked spelling or savin
   ).toBeTruthy();
   expect(screen.getByLabelText(/中文释义/).value).toBe("");
   expect(screen.getByText("未收录可靠中文释义，请手动填写。")).toBeTruthy();
+});
+it("shows loading/error separately from missing IPA, keeping unlabelled dictionary IPA visible without inventing a region", () => {
+  prefs();
+  const view = render(
+    <AccentPronunciation word="test" details={null} loading />,
+  );
+  expect(screen.getAllByText("正在读取音标…")).toHaveLength(2);
+  view.rerender(<AccentPronunciation word="test" details={null} error />);
+  expect(screen.getAllByText("音标加载失败")).toHaveLength(2);
+  view.rerender(
+    <AccentPronunciation
+      word="test"
+      details={{
+        query: "test",
+        lemmas: [],
+        entries: [
+          {
+            word: "test",
+            pos: "noun",
+            pronunciations: [
+              {
+                ipa: "/generic/",
+                accent: "unknown",
+                source: "simple",
+                tags: [],
+              },
+            ],
+            senses: [],
+          },
+        ],
+      }}
+    />,
+  );
+  expect(screen.getByText(/词典未标地区/)).toBeTruthy();
+  expect(screen.getByText("/generic/")).toBeTruthy();
+  expect(
+    screen.getByRole("button", { name: "播放 test 的美音" }).textContent,
+  ).not.toContain("/generic/");
+});
+
+it("keeps an ambiguous homograph and shows its related lemma instead of deciding its part of speech", async () => {
+  prefs();
+  render(<WordEditor selection={{word: "saw", sentence: "I saw a saw.", sourceTitle: "Reading"}} busy={false} onSave={vi.fn()}
+    detailsLookup={(w,l)=>details.lookup(w,l)} lookup={async()=>({query:"saw",lemmas:[],expansions:[],entries:[],contextMatched:false,contextNote:""})} />);
+  await waitFor(()=>expect(screen.getByText(/词典原形候选/).textContent).toContain("see"));
+  expect(screen.getByLabelText(/词形 \/ 原形/).value).toBe("saw");
 });

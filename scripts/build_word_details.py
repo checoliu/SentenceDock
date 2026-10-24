@@ -17,11 +17,21 @@ def sounds(rows,source,pos):
  for row in rows:
   if not isinstance(row.get('ipa'),str): continue
   if row.get('poses') and pos not in row['poses']:continue
-  tags=set(row.get('tags',[]));accent='us' if tags&US else 'gb' if tags&GB else 'unknown'
-  if tags&US and tags&GB: accent='unknown'
-  p={'ipa':row['ipa'],'accent':accent,'source':source,'tags':row.get('tags',[])}
-  if p not in out:out.append(p)
+  source_tags=list(dict.fromkeys(t for t in row.get('tags',[])+row.get('raw_tags',[]) if isinstance(t,str)))
+  tags=set(source_tags)
+  accents=(['us'] if tags&US else [])+(['gb'] if tags&GB else [])
+  for accent in accents or ['unknown']:
+   p={'ipa':row['ipa'],'accent':accent,'source':source,'tags':source_tags}
+   if p not in out:out.append(p)
  return out
+
+def canonical_form(entry):
+ explicit=next((f['word'] for f in entry['forms'] if 'canonical' in f['tags']),None)
+ if explicit:return explicit
+ if entry.get('pos')=='noun':
+  singular=next((f['word'] for f in entry['forms'] if any(t.lower()=='singular' for t in f['tags'])),None)
+  if singular:return singular
+ return entry['word']
 
 def simple_entry(raw):
  if raw.get('lang_code')!='en' or not valid(raw.get('word')):return None
@@ -48,7 +58,7 @@ def build(simple,ewn,out):
    entry=simple_entry(json.loads(line))
    if not entry:continue
    add(entry)
-   canonical=next((x['word'] for x in entry['forms'] if 'canonical' in x['tags']),entry['word'])
+   canonical=canonical_form(entry)
    for form in entry['forms']:
     if key(form['word'])!=key(canonical):index[key(form['word'])].add(canonical)
  root=ET.parse(gzip.open(ewn)).getroot().find('Lexicon')
@@ -74,7 +84,7 @@ def build(simple,ewn,out):
    subcats=s.get('subcat','').split()
    senses.append({'id':s.get('id'),'definition':definition,'tags':['transitive'] if subcats and all(x.startswith(('vt','ditransitive')) for x in subcats) else ['intransitive'] if subcats and all(x.startswith('vi') for x in subcats) else [],'examples':[{'text':x.text} for x in syn.findall('Example') if x.text and not x.attrib and re.search(r'\b'+re.escape(word)+r'\b',x.text,re.I)],'synonyms':list(dict.fromkeys(synonyms)),'antonyms':list(dict.fromkeys(rel['antonym'])),'derived':list(dict.fromkeys(rel['derivation'])),'frames':[frames[x] for x in subcats if x in frames]})
   if senses:
-   pron=[{'ipa':p.text,'tags':[p.get('variety')]} for p in lemma.findall('Pronunciation') if p.text and p.get('variety') in ['US','GB']]
+   pron=[{'ipa':p.text,'tags':[p.get('variety')]} for p in lemma.findall('Pronunciation') if p.text]
    add({'word':word,'pos':POS.get(lemma.get('partOfSpeech'),'unknown'),'source':'ewn','pronunciations':sounds(pron,'ewn',POS.get(lemma.get('partOfSpeech'),'unknown')),'forms':[],'related':[],'senses':senses})
  phrase_index=defaultdict(list)
  for shard in buckets.values():

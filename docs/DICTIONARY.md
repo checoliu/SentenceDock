@@ -73,3 +73,13 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 词卡的美/英音分别调用用户保存的 Kokoro US/GB 声线，语速共用现有偏好；内存音频缓存按原文本、声线、语速区分（32 条 / 20 MiB / 5 分钟）。不会为同形异音词伪造词性发音控制：显示多读法并提示合成语音未按词性校准，可朗读原句核对。完整句子朗读保留。语音现状与离线边界见 [SPEECH.md](SPEECH.md)，此前仅 SpeechSynthesis 的说明为历史版本。
 
 浏览器运行只请求同源静态分片（gzip 由 Chrome DecompressionStream 解码）；无外网也能查询，需本机服务器仍运行，不新增 Service Worker。外部商业词典只作为显式查询链接，不读取正文/音频。词卡详情不写回词库或用户记录；手动释义和既有收藏/原句/复习状态的优先规则不变。
+
+## V0.2.3：IPA 管线与简体视图（2026-10-24）
+
+本轮从原始 gzip/LMF 字段逐层核对至真实 Chrome。love 在 Simple Wiktionary 中仅有未标地区的 `/lʌv/`，相邻的 US/UK 音频标签不能用于推断该 IPA 的地区。旧转换脚本只从 tags 取地区、将同时带 US/GB 的音标丢到 unknown，EWN 又只导出带 US/GB variety 的 IPA，造成有效通用音标丢失。现保留 tags + raw_tags，明确共享地区发音输出两条地区记录；未知地区仍不猜测。补充 love 的 English Wiktionary 音标同时明确 General-American / Received-Pronunciation，合法标成两栏相同 `/lʌv/`。
+
+其他八个重点词原分片已经有地区 IPA。前端另有可复现的兼容缺陷：HTTP 透明解压后仍盲目执行 gzip 解压，会失败；现按实际 gzip 头解析，加载中/失败/真实缺失分别显示。没有用户旧请求日志，不能据此断言当时所有缺失都由该兼容缺陷造成。当前默认 Vite 与 Chrome 的已知词查询实际验收会单独记录。
+
+可重复检查：`python3 scripts/check_ipa_coverage.py`。固定基线 99e3124 与当前分片的逐词、逐词性、地区、来源/标签比较见 [ipa-coverage-v023.json](ipa-coverage-v023.json)。九个指定词现在 9/9 均有可靠美音和英音 IPA；全库 157,222 个词头中 11,661 个有双地区 IPA、14,038 个有美音、14,975 个有英音、17,275 个只有未标地区 IPA、122,595 个无 IPA。覆盖数字不把原形的音标算作屈折词形，也不使用词形拼写或 TTS 猜测。
+
+OpenCC 授权：通过 GitHub 核实 nk2028/opencc-js 的 v1.4.2 软件 MIT、THIRD_PARTY_LICENSES.md 明确 bundled opencc-data 是 Apache-2.0；npm 固定稳定 1.4.2（没有升级其他依赖）。完整双许可证、第三方归属和使用说明在 public/licenses/opencc-js。选用词组级 `twp → cn`（大陆用词），统一转换词典副本中的 gloss / translation；英文定义、词头、IPA、标签、词源名称、授权信息、内联代码及用户已有/手动笔记不改写。头髮/發展、乾隆/著作、滑鼠/軟體等混合词组有回归；转换不是翻译，也不凭此改写含义。新收藏可采纳简体自动建议；旧记录不迁移、不批量转换。

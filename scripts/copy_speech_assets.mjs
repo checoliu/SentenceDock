@@ -1,5 +1,13 @@
 import { mkdir, copyFile } from "node:fs/promises";
-const voices = ["af_heart", "af_bella", "bf_emma", "am_michael"];
+const voices = [
+  "af_heart",
+  "af_bella",
+  "bf_emma",
+  "bf_lily",
+  "bf_alice",
+  "bm_fable",
+  "am_michael",
+];
 for (const dir of ["public/speech/voices"])
   await mkdir(dir, { recursive: true });
 for (const voice of voices)

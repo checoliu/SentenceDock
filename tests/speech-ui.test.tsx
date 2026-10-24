@@ -112,3 +112,11 @@ it("cached model with missing preferences can be explicitly enabled again", () =
   fireEvent.click(enable);
   expect(player.enableKokoro).toHaveBeenCalledOnce();
 });
+it("does not mislabel an unavailable or Australian system voice as American", () => {
+  state({
+    activeText: "test",
+    diagnostic: { engine: "system", language: "en-AU" },
+  });
+  render(<PronounceButton word="test" compact />);
+  expect(screen.getByText(/系统语音/).textContent).not.toContain("美音");
+});

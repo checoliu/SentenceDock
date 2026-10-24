@@ -2,7 +2,7 @@
 
 ## 引擎与使用
 
-`npm run dev`，进入「数据与设置 → 自然英语发音」。阅读来源/体积/联网说明并确认后，点击下载；下载完毕不会自动发音。选择试听内容，点击 Heart / Bella / Emma / Michael 的试听按钮，再勾选喜欢的声线。美音可选 af_heart、af_bella、am_michael，英音为 bf_emma。正常 speed=1，慢速=0.8；不做升降调。AI 与系统输出音量均为 0.7。
+`npm run dev`，进入「数据与设置 → 自然英语发音」。阅读来源/体积/联网说明并确认后，点击下载；下载完毕不会自动发音。选择试听内容，点击 Heart / Bella / Michael / Emma / Lily / Alice / Fable 的试听按钮，再勾选喜欢的声线。美音可选 af_heart、af_bella、am_michael，英音可选 bf_emma、bf_lily、bf_alice、bm_fable。正常 speed=1，慢速=0.8；不做升降调。AI 与系统输出音量均为 0.7。
 
 完整词卡保留原有单词、字典音标与释义；增加紧凑口音/语速和自然发音，原句下方可直接朗读当前关联句子。原词、缩写与标点原样传入引擎，不用原形替换点击词。分段不丢字符；超出 1200 字符或音素限制时明确拒绝，避免静默裁切。模型内部正规化是上游实现，并非字典读音保证；同形异音词优先试听原句，但上下文仍可能读错，不会改写词典音标。
 
@@ -13,7 +13,7 @@
 - 模型：[onnx-community/Kokoro-82M-v1.0-ONNX](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX)，固定 revision `1939ad2a8e416c0acfeecc08a694d14ef25f2231`，Apache-2.0。
 - q8 模型 `onnx/model_quantized.onnx`：92,361,116 bytes；SHA-256 `fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478`。
 - 三个 tokenizer/config 文件合计 3,654 bytes；下载到 CacheStorage `sentence-dock-kokoro-q8-v1`，校验长度与模型 SHA-256 后写入。下载失败或取消只保留完整片段，可重试，不加载半文件。
-- 声线从锁定的 kokoro-js npm 包准备；WASM/模块从锁定的 ONNX 包由 Vite 构建到本机。约 24 MB，本机静态资源，无 CDN。`public/speech` 为可重建资源，模型不写项目文件，不入 Git。
+- 声线从锁定的 kokoro-js npm 包准备；WASM/模块从锁定的 ONNX 包由 Vite 构建到本机。约 28 MB，本机静态资源，无 CDN。`public/speech` 为可重建资源，模型不写项目文件，不入 Git。
 - 只有主动下载会向 Hugging Face 及其文件 CDN 请求固定模型文件；不携带账户凭证、词、句子或学习数据。首次网络下载仍会向源站暴露普通网络请求信息（如 IP）；这不是远程合成服务。
 - 生成 Worker 关闭 Transformers 远程模型加载，只读已校验的模型缓存；声线请求映射到同源文件，其他外网 fetch 被拒绝。发音文本与音频只在内存；不持久化、不上传、不写日志。已有 IndexedDB 和备份格式完全不变，偏好使用独立 localStorage key `sentence-dock.speech.v1`。
 - Worker/模型在首次播放后复用。只运行一个推理任务；新点击立即停止现有音频，丢弃旧任务结果，只保留最新待处理请求。推理中的 WASM 不能瞬间中断；停止后不会播放其结果。90 秒超时终止 Worker，允许系统备用并在后续重试。
@@ -38,3 +38,15 @@
 ## 验证记录
 
 详见 [SPEECH-VALIDATION.md](SPEECH-VALIDATION.md)。自动化验证控制流与资源边界；听感自然度、口音偏好及个别同形异音词最终需要人耳试听。
+
+## V0.2.3 声线与句子修复
+
+保留现有 af_heart / af_bella / am_michael、q8 WASM 模型、音量 0.7、正常 1.0 / 慢速 0.8，不引入变调。新增 bf_lily、bf_alice、bm_fable 与原 bf_emma 一起试听。四种官方 UK bin 均来自已安装 kokoro-js 1.2.1，由现有 predev/prebuild 拷贝至本机；不访问音频服务。新增约 1.6MB 静态声线，本地运行文件总计提示约 28MB，模型仍约 92.4MB，不入 Git。
+
+Kokoro 1.2.1 已安装实现按 voice ID 首字母 `_validate_voice()` 选择 a/b，音素转换 a→en-us、b→en；b 是该库的英式配置，并未把 Emma 当美音。声线品质不能按名称/官方等级推断。用户在「数据与设置」分别试听 Emma / Lily / Alice / Fable 后选择英音偏好，美音偏好独立保留；不擅自替换英音默认。
+
+原句播放现从口音对应的已保存 usVoice / gbVoice 解析，修复 legacy voice 与独立偏好可能分叉、gbVoice 被固定为 Emma 的问题。词卡来源句子的简洁口音/语速控件可直接选择；设置试听列表包括三条指定完整句子。正常单句（≤360字符）作为完整文本交给 Kokoro；长文本按句子与标点/连接词分段，保持原空白、撇号和标点，不逐词合成或拼接。不足以找到自然边界时提示缩短句子，不任意切词。保留音素超过512时拒绝播放裁切结果的保护。
+
+默认选择 Kokoro 但没有确认启用/模型缓存缺失时会使用系统本地声音，界面明确说明具体原因，并显示实际“系统语音”；不会把它标作 Kokoro。主动选系统引擎也明确提示。若两者都不可用，则显示未播放，不伪报成功。每个缓存键仍包含原始完整文本、实际 voice、速率；一个 Worker 与单任务队列保留，取消旧播放/偏好变化不允许旧声音后来启动。
+
+开发模式：设置页展开“上次播放诊断（开发环境）”，核对实际引擎、voice ID、语言/音素配置、速率、缓存、降级原因、加载/生成秒数和生成片段数。诊断不包含学习文本、不写 console/文件；正式 build 不显示。真实试听和性能结果见 V023-VALIDATION.md。是否自然、重音是否合适仍需人耳确认，不能以诊断或测试通过替代。

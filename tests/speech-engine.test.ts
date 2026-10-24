@@ -42,7 +42,7 @@ describe("speech preferences and exact text", () => {
     const text =
       "I realized that learning English could be interesting. ".repeat(6);
     expect(splitSpeechText(text).join("")).toBe(text);
-    expect(splitSpeechText(text).every((x) => x.length <= 160)).toBe(true);
+    expect(splitSpeechText(text).every((x) => x.length <= 360)).toBe(true);
     expect(() => splitSpeechText(" ")).toThrow();
     expect(() => splitSpeechText("a".repeat(1201))).toThrow();
   });
@@ -130,4 +130,24 @@ describe("one inference at a time, newest click wins", () => {
     ).rejects.toThrow("failed");
     expect(await queue.run(async () => "ok")).toBe("ok");
   });
+});
+
+it("persists an explicitly selected official UK voice without changing the US preference", () => {
+  const prefs = parseSpeechPreferences(
+    JSON.stringify({
+      ...DEFAULT_SPEECH,
+      accent: "gb",
+      gbVoice: "bf_lily",
+      voice: "bf_lily",
+      usVoice: "am_michael",
+    }),
+  );
+  expect(prefs.gbVoice).toBe("bf_lily");
+  expect(prefs.voice).toBe("bf_lily");
+  expect(prefs.usVoice).toBe("am_michael");
+});
+it("keeps a complete normal-length sentence intact instead of cutting at the old character threshold", () => {
+  const text =
+    "We must preserve these historical documents for future generations, because every document helps us to understand how people lived and worked, what they believed, and how their ideas changed the world.";
+  expect(splitSpeechText(text)).toEqual([text]);
 });

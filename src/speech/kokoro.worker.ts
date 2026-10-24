@@ -94,13 +94,17 @@ self.onmessage = async (
         loadMs: loaded - start,
         generateMs: performance.now() - loaded,
         cold,
+        segments: samples.length,
       },
       { transfer: [audio.buffer] },
     );
-  } catch {
+  } catch (error) {
     self.postMessage({
       id,
-      error: "AI 语音生成失败或句子过长，请尝试较短英文或系统语音。",
+      error:
+        error instanceof Error
+          ? error.message
+          : "AI 语音生成失败，请尝试较短英文或系统语音。",
     });
   }
 };

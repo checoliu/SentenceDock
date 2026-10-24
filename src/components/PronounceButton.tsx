@@ -18,12 +18,12 @@ export function PronounceButton({
   useEffect(() => () => stopSpeech(), [word]);
   return (
     <div className="pronunciation">
-      {!compact && (
+      {
         <div className="speech-card-controls">
           <label>
-            <span className="sr-only">发音口音</span>
+            <span className="sr-only">{compact ? "句子口音" : "发音口音"}</span>
             <select
-              aria-label="发音口音"
+              aria-label={compact ? "句子口音" : "发音口音"}
               value={state.preferences.accent}
               onChange={(e) =>
                 setSpeechPreferences({ accent: e.target.value as "us" | "gb" })
@@ -34,9 +34,9 @@ export function PronounceButton({
             </select>
           </label>
           <label>
-            <span className="sr-only">发音语速</span>
+            <span className="sr-only">{compact ? "句子语速" : "发音语速"}</span>
             <select
-              aria-label="发音语速"
+              aria-label={compact ? "句子语速" : "发音语速"}
               value={state.preferences.speed}
               onChange={(e) =>
                 setSpeechPreferences({
@@ -49,7 +49,7 @@ export function PronounceButton({
             </select>
           </label>
         </div>
-      )}
+      }
       <div className="speech-actions">
         <button
           type="button"
@@ -73,6 +73,23 @@ export function PronounceButton({
           </button>
         )}
       </div>
+      {active && state.diagnostic && (
+        <span className="speech-engine-badge">
+          {state.diagnostic.engine === "kokoro"
+            ? "Kokoro"
+            : state.diagnostic.engine === "system"
+              ? "系统语音"
+              : "未播放"}{" "}
+          ·{" "}
+          {state.diagnostic.engine === "unavailable"
+            ? ""
+            : /^en[-_]gb$/i.test(state.diagnostic.language)
+              ? "英音"
+              : /^en[-_]us$/i.test(state.diagnostic.language)
+                ? "美音"
+                : state.diagnostic.language}
+        </span>
+      )}
       {active && state.message && (
         <p className="speech-notice" role="status">
           {state.message}

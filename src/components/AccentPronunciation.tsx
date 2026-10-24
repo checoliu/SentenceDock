@@ -1,5 +1,10 @@
 import { useEffect } from "react";
-import { accentIPA, lexicalPOS, type WordDetails } from "../word-details";
+import {
+  accentIPA,
+  lexicalPOS,
+  DETAIL_SOURCES,
+  type WordDetails,
+} from "../word-details";
 import { voiceForAccent, VOICES } from "../speech/preferences";
 import {
   playSpeech,
@@ -11,9 +16,13 @@ import { Icon } from "./Icon";
 export function AccentPronunciation({
   word,
   details,
+  loading = false,
+  error = false,
 }: {
   word: string;
   details: WordDetails | null;
+  loading?: boolean;
+  error?: boolean;
 }) {
   const state = useSpeech();
   const active = state.activeText === word;
@@ -24,6 +33,13 @@ export function AccentPronunciation({
     group.add(reading.ipa.replace(/[\/\[\]]/g, "").trim());
     byPOS.set(reading.pos, group);
   }
+  const unscoped = (details?.entries ?? [])
+    .filter((e) => e.word.toLowerCase() === word.toLowerCase())
+    .flatMap((e) => e.pronunciations.filter((p) => p.accent === "unknown"));
+  const showUnscoped =
+    unscoped.length > 0 &&
+    (!accentIPA(details, word, "us").length ||
+      !accentIPA(details, word, "gb").length);
   const groups = [...byPOS.values()];
   const heteronym = groups.some((a) =>
     groups.some((b) => a.size !== b.size || [...a].some((p) => !b.has(p))),
@@ -59,10 +75,23 @@ export function AccentPronunciation({
                   .map((p, i) => (
                     <span className="ipa-reading" key={i}>
                       <b>{lexicalPOS(p.pos).split(" ")[0]}</b> {p.ipa}
+                      <small className="ipa-source">
+                        {DETAIL_SOURCES[p.source as keyof typeof DETAIL_SOURCES]
+                          ?.name ?? p.source}{" "}
+                        · {accent === "us" ? "美国" : "英国"}
+                      </small>
                     </span>
                   ))
               ) : (
-                <span className="ipa-missing">暂无音标</span>
+                <span className="ipa-missing">
+                  {loading
+                    ? "正在读取音标…"
+                    : error
+                      ? "音标加载失败"
+                      : showUnscoped
+                        ? "未标注此地区"
+                        : "暂无音标"}
+                </span>
               )}
               {current && state.phase === "generating" && (
                 <span>正在生成…</span>
@@ -71,6 +100,22 @@ export function AccentPronunciation({
           );
         })}
       </div>
+      {showUnscoped && (
+        <div className="unscoped-ipa">
+          <span>词典未标地区（不据此区分英美）</span>
+          {[...new Map(unscoped.map((p) => [p.ipa, p])).values()]
+            .slice(0, 4)
+            .map((p) => (
+              <span key={p.ipa}>
+                {p.ipa}
+                <small className="ipa-source">
+                  {DETAIL_SOURCES[p.source as keyof typeof DETAIL_SOURCES]
+                    ?.name ?? "词典"}
+                </small>
+              </span>
+            ))}
+        </div>
+      )}
       <div className="accent-tools">
         <label>
           语速

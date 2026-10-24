@@ -58,3 +58,11 @@ Kokoro/模型 Apache-2.0、Transformers Apache-2.0、ONNX MIT 与 phonemizer/eSp
 新增 public/word-details 的 Simple / English Wiktionary（CC BY-SA 4.0）与 Open English Wordnet 2025 core（CC BY 4.0、Princeton WordNet 原归属）。组合加工数据按 CC BY-SA 4.0，独立数据许可、来源、固定版本/哈希与变更声明随包提供，不扩展为应用代码许可证。数据可离线及商业使用，发布须保留归属、原许可及相同方式共享 Wiktionary 派生数据的义务。未采用授权风险未排除的 ECDICT 或 GPL 英式 ipa-dict 内容。全文见 public/word-details/NOTICE.md 和 DICTIONARY.md。
 
 原材料中文翻译、语境语义、例句翻译及易混词均不通过模型生成；仅显示实际授权来源已有内容。语境匹配不足则明确不确定。音频仅留短期内存 LRU，不落入学习备份，不改变数据库结构。
+
+## V0.2.3 简体显示与区域音标
+
+唯一新增依赖 opencc-js 1.4.2：MIT 实现、Apache-2.0 转换数据（GitHub 固定 tag 和完整许可见 public/licenses/opencc-js）。只在词典读取边界处理 gloss/translation 的副本，不转换用户文本或覆盖现有学习记录。Wiktionary 派生数据仍遵守 CC BY-SA 4.0。原中文词库字节、原始归属与应用代码整体许可不变。
+
+love 的新 IPA 只来自已经核验 CC BY-SA 4.0 的 English Wiktionary / Kaikki 逐词快照；明确共享美式/RP 标签才在两栏展示，不将音频/TTS 标签当音标依据。不引入 ipa-dict GPL 数据、ECDICT 汇编或商业词典正文。新增英式声音取自锁定 kokoro-js 1.2.1 内含官方 bin，仍沿用既有 Apache-2.0 语音/模型许可与 SPEECH.md 独立混合依赖边界。
+
+开发诊断仅显示上次实际引擎、voice ID、语言、速率、缓存、降级原因及耗时，不写日志、不落盘、不带学习文本；正式构建去掉诊断区域。模型下载不包含学习数据；音频缓存仍为有界页面内存。

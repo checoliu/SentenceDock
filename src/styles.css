@@ -3091,3 +3091,11 @@ textarea::placeholder {
     font-size: 30px;
   }
 }
+
+/* Regional provenance and opt-in diagnostics stay compact. */
+.ipa-source { display:block; font-size:10px; line-height:1.5; color:#435e4b; margin-top:3px; }
+.speech-engine-badge { display:block; font-size:12px; color:#385a48; margin:5px 0; }
+.speech-diagnostics { margin:16px 0; padding:12px; border:1px solid #d7e1cc; border-radius:8px; font-size:12px; }
+.speech-diagnostics summary { cursor:pointer; color:#244c3f; }
+.speech-diagnostics dl { display:grid; grid-template-columns:110px minmax(0,1fr); gap:8px; }
+.speech-diagnostics dd { margin:0; overflow-wrap:anywhere; }

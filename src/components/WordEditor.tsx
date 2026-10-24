@@ -15,6 +15,7 @@ import { PronounceButton } from "./PronounceButton";
 import { Icon } from "./Icon";
 import {
   lookupWordDetails,
+  declaredLemmas,
   groupChineseSenses,
   type WordDetails,
 } from "../word-details";
@@ -65,8 +66,16 @@ export function WordEditor({
       .then((value) => {
         if (active) {
           setDetails(value);
-          if (!manualLemma.current && value.lemmas.length === 1)
-            setLemma(value.lemmas[0]);
+          if (!manualLemma.current) {
+            const declared = declaredLemmas(
+              value.entries.filter(
+                (entry) =>
+                  normalizeWord(entry.word) === normalizeWord(selection.word),
+              ),
+            );
+            const candidates = [...new Set([...declared, ...value.lemmas].map(normalizeWord))];
+            if (candidates.length === 1) setLemma(candidates[0]);
+          }
         }
       })
       .catch(() => {
@@ -205,7 +214,12 @@ export function WordEditor({
           词典原形候选：<strong>{details.lemmas.join(" / ")}</strong>
         </p>
       ) : null}
-      <AccentPronunciation word={selection.word} details={details} />
+      <AccentPronunciation
+        word={selection.word}
+        details={details}
+        loading={!details && !detailsError}
+        error={detailsError}
+      />
       <section
         className="knowledge-section chinese-definitions"
         aria-label="离线词典结果"

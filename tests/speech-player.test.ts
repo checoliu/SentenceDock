@@ -307,3 +307,165 @@ it("keeps independent accent voice preferences when switching accents", async ()
     JSON.parse(localStorage.getItem("sentence-dock.speech.v1")!).voice,
   ).toBe("am_michael");
 });
+
+it("sentence playback resolves the saved US voice and emits actual engine diagnostics", async () => {
+  const player = await import("../src/speech/player");
+  player.setSpeechPreferences({ usVoice: "am_michael" });
+  const text = "I realized that learning English could be interesting.";
+  const playing = player.playSpeech(text);
+  await settle();
+  expect(frames[0].data).toMatchObject({ text, voice: "am_michael", speed: 1 });
+  complete(0);
+  await playing;
+  const React = await import("react");
+  const { render, screen, cleanup } = await import(
+    "@testing-library/react/pure"
+  );
+  function Probe() {
+    return React.createElement(
+      "p",
+      null,
+      JSON.stringify(player.useSpeech().diagnostic),
+    );
+  }
+  render(React.createElement(Probe));
+  try {
+    const diagnostic = JSON.parse(screen.getByText(/"engine"/).textContent!);
+    expect(diagnostic).toMatchObject({
+      engine: "kokoro",
+      voice: "am_michael",
+      language: "en-us",
+      speed: 1,
+      cacheHit: false,
+      fallback: false,
+    });
+  } finally {
+    cleanup();
+  }
+});
+it("all three sentence texts use the chosen British voice intact and reuse cached audio", async () => {
+  const player = await import("../src/speech/player");
+  player.setSpeechPreferences({ accent: "gb", gbVoice: "bm_fable" });
+  const texts = [
+    "I realized that learning English could be interesting.",
+    "We must preserve these historical documents for future generations.",
+    "For all our scientific advances, we still have a lot to learn.",
+  ];
+  for (const [index, text] of texts.entries()) {
+    const p = player.playSpeech(text);
+    await settle();
+    expect(frames[index].data).toMatchObject({
+      text,
+      voice: "bm_fable",
+      speed: 1,
+    });
+    complete(index);
+    await p;
+  }
+  await player.playSpeech(texts[0]);
+  expect(frames).toHaveLength(3);
+  expect(starts).toBe(4);
+});
+it("reports the actual system voice and a truthful consent fallback reason rather than a Kokoro label", async () => {
+  const player = await import("../src/speech/player");
+  player.setSpeechPreferences({ consent: false, accent: "gb" });
+  vi.stubGlobal("SpeechSynthesisUtterance", class {});
+  vi.stubGlobal("speechSynthesis", {
+    getVoices: () => [
+      { lang: "en-GB", localService: true, name: "Daniel", voiceURI: "daniel" },
+    ],
+    cancel: vi.fn(),
+    speak: vi.fn(),
+  });
+  await player.playSpeech(
+    "We must preserve these historical documents for future generations.",
+  );
+  const React = await import("react");
+  const { render, screen, cleanup } = await import(
+    "@testing-library/react/pure"
+  );
+  function Probe() {
+    return React.createElement(
+      "p",
+      null,
+      JSON.stringify(player.useSpeech().diagnostic),
+    );
+  }
+  render(React.createElement(Probe));
+  try {
+    const d = JSON.parse(screen.getByText(/"engine"/).textContent!);
+    expect(d).toMatchObject({
+      engine: "system",
+      voice: "daniel",
+      language: "en-GB",
+      fallback: true,
+    });
+    expect(d.reason).toContain("尚未确认");
+  } finally {
+    cleanup();
+  }
+});
+it("does not pretend to play when neither AI nor browser speech is available", async () => {
+  const player = await import("../src/speech/player");
+  player.setSpeechPreferences({ consent: false });
+  vi.stubGlobal("speechSynthesis", undefined);
+  vi.stubGlobal("SpeechSynthesisUtterance", undefined);
+  await player.playSpeech("love");
+  const React = await import("react");
+  const { render, screen, cleanup } = await import(
+    "@testing-library/react/pure"
+  );
+  function Probe() {
+    const state = player.useSpeech();
+    return React.createElement(
+      "p",
+      null,
+      state.message + " " + JSON.stringify(state.diagnostic),
+    );
+  }
+  render(React.createElement(Probe));
+  try {
+    expect(screen.getByText(/本地系统英语声音也不可用/).textContent).toContain(
+      '"engine":"unavailable"',
+    );
+    expect(starts).toBe(0);
+  } finally {
+    cleanup();
+  }
+});
+it("updates diagnostics when system synthesis fails asynchronously after accepting playback", async () => {
+  let utterance!: SpeechSynthesisUtterance;
+  vi.stubGlobal("SpeechSynthesisUtterance", class {});
+  vi.stubGlobal("speechSynthesis", {
+    getVoices: () => [{ lang: "en-US", localService: true, name: "Samantha" }],
+    cancel: vi.fn(),
+    speak: (u: SpeechSynthesisUtterance) => {
+      utterance = u;
+    },
+  });
+  const player = await import("../src/speech/player");
+  player.setSpeechPreferences({ consent: false });
+  await player.playSpeech("love");
+  utterance.onerror?.({
+    error: "synthesis-failed",
+  } as SpeechSynthesisErrorEvent);
+  const React = await import("react");
+  const { render, screen, cleanup } = await import(
+    "@testing-library/react/pure"
+  );
+  function Probe() {
+    return React.createElement(
+      "p",
+      null,
+      JSON.stringify(player.useSpeech().diagnostic),
+    );
+  }
+  render(React.createElement(Probe));
+  try {
+    const d = JSON.parse(screen.getByText(/"engine"/).textContent!);
+    expect(d).toMatchObject({ engine: "unavailable", segments: 0 });
+    expect(d.reason).toContain("失败");
+  } finally {
+    cleanup();
+  }
+});

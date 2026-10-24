@@ -1,3 +1,4 @@
+import { normalizeDictionaryContent } from "./chinese";
 import { normalizeWord, tokenize } from "./domain";
 export interface DictionarySense {
   gloss: string;
@@ -138,7 +139,7 @@ function entriesFrom(value: unknown, word: string): DictionaryEntry[] {
       )
     )
       throw new Error("本地词条字段损坏。");
-    return row as DictionaryEntry;
+    return normalizeDictionaryContent(row as DictionaryEntry);
   });
 }
 const contextDomains = [

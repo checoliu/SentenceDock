@@ -68,11 +68,11 @@ src/
 
 ## V0.1.1 离线词典与发音
 
-中文 Wiktionary/Kaikki 数据随项目存放在 public/dictionary，按首字母懒加载，运行时只请求本机静态文件，无需外网。约 8.5 万个词头，简繁体保持来源原样。词库及加工快照适用 CC BY-SA 4.0，详见 [本地署名许可](public/dictionary/NOTICE.md) 和 [资源核实](docs/DICTIONARY.md)。词典功能不依赖付费 API 或生成式翻译。
+中文 Wiktionary/Kaikki 数据随项目存放在 public/dictionary，按首字母懒加载，运行时只请求本机静态文件，无需外网。约 8.5 万个词头，原始数据保持来源原样；V0.2.3 的词典展示统一为大陆简体，用户笔记不改写。词库及加工快照适用 CC BY-SA 4.0，详见 [本地署名许可](public/dictionary/NOTICE.md) 和 [资源核实](docs/DICTIONARY.md)。词典功能不依赖付费 API 或生成式翻译。
 
 多义项分条显示。金融、地理与计算机领域在原句出现至少两个不同线索词时，相关已收录义项靠前标为「语境参考」，所有其他义项仍保留。它是有限规则，不是语义翻译；无明确线索时不确定具体词义。缩写可能有多个展开；展开词条显示各个词的字典义，不是组合短语翻译。
 
-发音已升级为按需下载、在本机运行的 Kokoro AI，支持单词、来源句子、四种声线、美音/英音和正常/慢速；SpeechSynthesis 中 localService=true 的英语声音作为备用。下载体积、离线范围、依赖许可及试听方式见 [自然发音](docs/SPEECH.md)。音标属于各自词头；当前屈折形音标缺失时明确说明，不拿原形音标冒充。
+发音已升级为按需下载、在本机运行的 Kokoro AI，支持单词、来源句子、七种声线、美音/英音和正常/慢速；SpeechSynthesis 中 localService=true 的英语声音作为备用。下载体积、离线范围、依赖许可及试听方式见 [自然发音](docs/SPEECH.md)。音标属于各自词头；当前屈折形音标缺失时明确说明，不拿原形音标冒充。
 
 IndexedDB 和 JSON version 1 保持不变，没有数据迁移或清空。meaningOrigin、dictionarySource 是可选词卡字段；旧卡片默认手动优先，释义、来源、复习次数和掌握状态保留。
 
@@ -98,3 +98,9 @@ python3 scripts/build_dictionary.py /path/to/raw-wiktextract-data.jsonl.gz
 美音/英音偏好在「数据与设置」分别保存，卡片可直接点播；兼容正常/慢速，连续点击取消旧播放。已生成音频按文本/声线/语速保存在有界内存缓存，刷新后不保留，不自动播放。不承诺 TTS 对 record 等异读词按词性选择正确读法，可配合原句朗读核对。
 
 扩展词库约 14 MiB gzip，157,222 词头，同源分片按需读取；无需外部查词服务。须使用支持 DecompressionStream 的现代 Mac Chrome。数据及许可见 [词典核实](docs/DICTIONARY.md)、[扩展数据归属](public/word-details/NOTICE.md)，真实验收记录见 [词卡验收](docs/WORD-CARD-VALIDATION.md)。没有生成虚假音标、翻译或商业词典内容。
+
+## V0.2.3 音标与朗读修复
+
+修复地区 IPA 导出和 gzip 透明解压兼容，重点九词均有独立来源的英美音标；缺失、加载中与失败分别显示。词典中文通过 OpenCC 词组转换统一为大陆简体，不迁移旧学习记录。英音新增 Lily / Alice / Fable 与 Emma 供主动试听；美音模型与播放参数保留。句子按已保存的口音声线朗读，明确提示系统备用及原因，开发环境可查看实际引擎与生成诊断。
+
+覆盖率、真实浏览器生成时长与听感验收限制见 [V0.2.3 验证记录](docs/V023-VALIDATION.md)。

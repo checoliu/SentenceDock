@@ -179,7 +179,7 @@ async function diskKey(text:string,voice:VoiceId,speed:number){
 async function cachedAudio(key:string,hash:string):Promise<AudioResult|undefined>{
   const epoch=cacheEpoch;
   const memory=audioCache.get(key);
-  if(memory)return {...memory,loadMs:0,generateMs:0,cold:false,cacheHit:true,cacheTier:"memory"};
+  if(memory){if(prepareBuffer(key,memory))patch({readyRevision:(state.readyRevision??0)+1});return {...memory,loadMs:0,generateMs:0,cold:false,cacheHit:true,cacheTier:"memory"};}
   if(hash){
     const disk=await persistentCache.get(hash).catch(()=>undefined);
     if(disk&&epoch===cacheEpoch){const value:AudioResult={...disk,loadMs:0,generateMs:0,cold:false,duration:disk.audio.length/disk.sampleRate,cacheHit:true,cacheTier:"disk"};audioCache.set(key,value);prepareBuffer(key,value);patch({readyRevision:(state.readyRevision??0)+1});return value;}
@@ -202,10 +202,10 @@ export async function clearSpeechAudioCache(){
   stopSpeech();cacheEpoch++;audioCache.clear();bufferCache.clear();patch({readyRevision:(state.readyRevision??0)+1});await persistentCache.clear();
 }
 function prepareBuffer(key:string,value:AudioResult){
- if(bufferCache.peek(key)||typeof AudioBuffer==='undefined')return;
- try{const buffer=new AudioBuffer({length:value.audio.length,sampleRate:value.sampleRate,numberOfChannels:1});buffer.copyToChannel(value.audio,0);bufferCache.set(key,{audio:value.audio,buffer});}catch{/* PCM remains ready; context can allocate on click. */}
+ if(bufferCache.peek(key)||typeof AudioBuffer==='undefined')return false;
+ try{const buffer=new AudioBuffer({length:value.audio.length,sampleRate:value.sampleRate,numberOfChannels:1});buffer.copyToChannel(value.audio,0);bufferCache.set(key,{audio:value.audio,buffer});return !!bufferCache.peek(key);}catch{/* Keep PCM for retry, but never claim native readiness. */return false;}
 }
-export function speechReadiness(text:string,override?:VoiceId){const p=state.preferences;return p.consent&&p.engine==='kokoro'&&!!audioCache.peek(memoryKey(text,override??voiceForAccent(p,p.accent),p.speed==='slow'?.8:1));}
+export function speechReadiness(text:string,override?:VoiceId){const p=state.preferences;return p.consent&&p.engine==='kokoro'&&!!audioCache.peek(memoryKey(text,override??voiceForAccent(p,p.accent),p.speed==='slow'?.8:1))&&!!bufferCache.peek(memoryKey(text,override??voiceForAccent(p,p.accent),p.speed==='slow'?.8:1));}
 export function useAudioReady(text:string,voice?:VoiceId){const current=useSpeech();const [,tick]=useState(0);useEffect(()=>{if(!current.preferences.consent)return;const id=setInterval(()=>tick(v=>v+1),2000);return()=>clearInterval(id);},[current.preferences.consent]);return speechReadiness(text,voice);}
 export async function warmSpeechModel(){
  const p=state.preferences;if(!p.consent||!p.preload||p.engine!=='kokoro'||state.phase!=='idle'||modelReady||document.visibilityState==='hidden')return;
@@ -458,7 +458,7 @@ export async function playSpeech(text: string, override?: VoiceId, options:{prep
       });
     }
     if (!audio || generation !== token) return;
-    if(options.prepareOnly){prepareBuffer(cacheKey,audio);patch({phase:"idle",activeText:text,message:""});return;}
+    if(options.prepareOnly){prepareBuffer(cacheKey,audio);patch({phase:"idle",activeText:text,message:bufferCache.peek(cacheKey)?"":"发音缓冲暂时无法准备，请释放一些页面内存后重试。"});return;}
     const bufferStarted=performance.now();
     let buffer=bufferCache.get(cacheKey)?.buffer;
     if(!buffer){buffer=context.createBuffer(1,audio.audio.length,audio.sampleRate);buffer.copyToChannel(audio.audio,0);bufferCache.set(cacheKey,{audio:audio.audio,buffer});}

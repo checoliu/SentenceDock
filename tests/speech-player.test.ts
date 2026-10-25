@@ -44,6 +44,7 @@ beforeEach(() => {
     JSON.stringify({ consent: true }),
   );
   model.modelCached.mockResolvedValue(true);
+  vi.stubGlobal("AudioBuffer",class{copyToChannel=vi.fn();});
   vi.stubGlobal("Worker", FakeWorker);
   vi.stubGlobal(
     "AudioContext",
@@ -563,4 +564,9 @@ it('prepare-only cannot speak even when the selected engine is system TTS',async
 });
 it('retains a nearby sentence inside the bounded six-job plan rather than dropping it behind both keyword accents',async()=>{
  vi.spyOn(document,'visibilityState','get').mockReturnValue('visible');const player=await import('../src/speech/player');const prep=player.prepareSpeech(['interesting','realized'],{sentence:'Current sentence.',bothAccents:true,sentenceAccents:true,adjacentSentences:['Nearby sentence.']});for(let i=0;i<6;i++){await vi.waitFor(()=>expect(frames).toHaveLength(i+1));complete(i);}await prep;expect(frames.map(f=>f.data.text)).toContain('Nearby sentence.');expect(starts).toBe(0);
+});
+it('does not advertise ready until a native AudioBuffer exists, and restores an evicted buffer without inference',async()=>{
+ vi.stubGlobal('AudioBuffer',class{constructor(){throw Error('native buffer capacity');}});
+ const player=await import('../src/speech/player'),prep=player.playSpeech('beautiful','bf_emma',{prepareOnly:true});await vi.waitFor(()=>expect(frames).toHaveLength(1));complete(0);await prep;expect(player.speechReadiness('beautiful','bf_emma')).toBe(false);
+ vi.stubGlobal('AudioBuffer',class{copyToChannel=vi.fn();});await player.playSpeech('beautiful','bf_emma',{prepareOnly:true});expect(player.speechReadiness('beautiful','bf_emma')).toBe(true);expect(frames).toHaveLength(1);expect(starts).toBe(0);await player.playSpeech('beautiful','bf_emma');expect(starts).toBe(1);expect(frames).toHaveLength(1);
 });

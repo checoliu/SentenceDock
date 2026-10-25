@@ -25,3 +25,7 @@
 ## V0.3 selected Chinese supplement
 
 v03-*.json are independent derived shards, not changes to the original dump. Chinese Wiktionary official revision/expanded definitions and English Wiktionary explicit Mandarin translations via per-word Kaikki JSONL; Wiktionary contributors, CC BY-SA 4.0. Full revision URLs, original content hashes and shard hashes are in v03-manifest.json. Only literal Chinese meanings/translation fields are retained, no commercial quotations or audio. Source sense distinctions and POS are retained; OpenCC normalizes copies on display. This license does not change the application's code license. No claims of full CET syllabus or all-headword coverage.
+
+### V0.3.3 reviewed lexical supplement
+
+Wiktionary contributors, CC BY-SA 4.0. Four literal current-form entries were added to v03-i/l only; base dump unchanged. Fixed revisions, content hashes, selected glosses and independently checked POS are preserved in v03-manifest.json / lexicalV033 and scripts/lexical-v033-supplement.json. No quotations/audio. Normalization is display-only. Application code license is unchanged.

@@ -9,12 +9,12 @@ import {
 import { browserCapture, configureCaptureIdentity } from "../capture-browser";
 import type {SubtitleObservation} from "../sentence-history";
 import {setSpeechCaptureLoad} from "../speech/player";
-import {useSpeechPreparation} from "../speech/use-preparation";
 import {CropOverlay} from "./CropOverlay";
 import {loadCropPreference,saveCropPreference} from "../crop-geometry";
 import { HelpTip } from "./Hint";
 import type { SubtitleSnapshot } from "./SubtitleSentence";
 interface Props {
+  onFreeze?:()=>void;
   onReadExcerpts?:()=>void;
   onObservation?:(observation:SubtitleObservation)=>void;
   historyPanel?:ReactNode;
@@ -32,6 +32,7 @@ const initial: CaptureState = {
 };
 export function CaptureStudio({
   onSubtitle,
+  onFreeze,
   onReadExcerpts,
   createDependencies = browserCapture,
   renderFloating,
@@ -47,6 +48,7 @@ export function CaptureStudio({
   const [sourceTitle, setSourceTitle] = useState(
     "共享字幕 · " + new Date().toLocaleString("zh-CN"),
   );
+  const manuallyConfigured=useRef(false);
   const [preview, setPreview] = useState(false);
   useEffect(() => {
     let active = true;
@@ -77,12 +79,11 @@ export function CaptureStudio({
   }, [createDependencies]);
   useEffect(()=>{setSpeechCaptureLoad(state.phase==="live",state.ocrMs??0);return()=>setSpeechCaptureLoad(false);},[state.phase,state.ocrMs]);
   const previousPhase=useRef(state.phase);
-  useEffect(()=>{if(previousPhase.current!=="idle"&&state.phase==="idle")onEnd?.();previousPhase.current=state.phase;},[state.phase,onEnd]);
+  useEffect(()=>{if(previousPhase.current!=="idle"&&state.phase==="idle")onEnd?.();if(previousPhase.current!=="frozen"&&state.phase==="frozen")onFreeze?.();previousPhase.current=state.phase;},[state.phase,onEnd,onFreeze]);
   const observed=useRef(0);
   useEffect(()=>{const value=state.observation;if(value&&value.sequence!==observed.current){observed.current=value.sequence;onObservation?.({...value,source:sourceTitle.trim()||"共享字幕"});}},[state.observation,onObservation,sourceTitle]);
   const frozen =
     state.phase === "frozen" || (state.phase === "idle" && Boolean(state.text));
-  useSpeechPreparation([],frozen?state.text:undefined);
   useEffect(() => {
     onSubtitle({
       text: state.text,
@@ -91,7 +92,7 @@ export function CaptureStudio({
     });
   }, [state.text, frozen, sourceTitle, onSubtitle]);
   useEffect(()=>{if(state.region)setRegion(state.region);},[state.region]);
-  function manualRegion(next:CropRegion){setRegion(next);session.current?.setRegion(next);saveCropPreference(sourceTitle,next);}
+  function manualRegion(next:CropRegion){manuallyConfigured.current=true;setRegion(next);session.current?.setRegion(next);saveCropPreference(sourceTitle,next);}
   function changeRegion(key: keyof CropRegion, value: string) {
     const next = { ...region, [key]: Number(value) };
     next.width=Math.max(1,Math.min(next.width,100-next.x));next.height=Math.max(1,Math.min(next.height,100-next.y));
@@ -104,7 +105,7 @@ export function CaptureStudio({
         <h1>
           字幕学习{" "}
           <HelpTip label="字幕学习说明">
-            共享有权使用的画面，调整字幕区，冻结后修正并在学习面板点词。
+            共享有权使用的画面并调整字幕区；句子在阅读空间校正、点词和收藏。
           </HelpTip>
         </h1>
       </div>
@@ -131,6 +132,7 @@ export function CaptureStudio({
               className="button primary"
               onClick={() => {
                 setPreview(false);
+                if(!manuallyConfigured.current)session.current?.setAutoLocate(true);
                 void session.current?.start();
               }}
             >
@@ -180,7 +182,7 @@ export function CaptureStudio({
             {state.error}
           </p>
         )}
-        {state.notice && (
+        {state.notice && (state.phase!=="live"||/黑屏|无法|失败|未识别到|检测到|权限|尚未|过长/.test(state.notice)) && (
           <p className="capture-status" role="status">
             {state.notice}
           </p>
@@ -246,6 +248,7 @@ export function CaptureStudio({
             重置为底部字幕区
           </button>
         </fieldset></details>
+        <details className="capture-details"><summary>来源与识别详情</summary>
         <label className="field-label" htmlFor="capture-title">
           本次来源名称
         </label>
@@ -256,28 +259,7 @@ export function CaptureStudio({
           onChange={(e) => setSourceTitle(e.target.value)}
           onBlur={()=>{const saved=loadCropPreference(sourceTitle);if(saved)manualRegion(saved);}}
         />
-        {state.phase === "frozen" ? (
-          <details><summary>校正冻结字幕</summary>
-            <label className="field-label" htmlFor="correct-subtitle">
-              修正冻结字幕
-            </label>
-            <textarea
-              id="correct-subtitle"
-              rows={3}
-              maxLength={600}
-              value={state.text}
-              onChange={(e) => session.current?.correct(e.target.value)}
-            />
-          </details>
-        ) : (
-          <details><summary>当前识别片段</summary><p className="capture-caption">{state.text || "尚无识别片段。"}</p></details>
-        )}
-        <p className="capture-help">
-          已接收 {state.accepted} 条字幕 · 请核对识别结果
-          <HelpTip label="字幕识别说明">
-            可靠短句进入有上限的本次历史，只有主动收藏才永久保存。
-          </HelpTip>
-        </p>
+        <details><summary>当前识别原文</summary><p className="capture-caption">{state.text || "尚无识别片段。"}</p></details>
         <details>
           <summary>黑屏、权限和自身画面说明</summary>
           <p>
@@ -286,6 +268,7 @@ export function CaptureStudio({
             不允许自动恢复共享权限。系统屏幕录制权限变化后可能需要重新启动
             Chrome。建议优先共享另一个标签页；窗口/屏幕模式可手动隐藏预览；无法保证识别任意自身裁剪区域，请移动本页或缩小识别区。
           </p>
+        </details>
         </details>
         <div className="capture-guard" aria-hidden="true">
           SENTENCEDOCK_CAPTURE_GUARD

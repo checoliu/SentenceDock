@@ -3,7 +3,7 @@
   "source": "Chinese Wiktionary contributors official revisions API + English Wiktionary Chinese translations through per-word Kaikki JSONL; beautiful official expanded parse API",
   "license": "CC-BY-SA-4.0",
   "scope": "Selected missing/common/CET-oriented audit sample, not a complete exam syllabus",
-  "entries": 324,
+  "entries": 328,
   "pages": {
     "English": {
       "revision": 9598901,
@@ -2271,10 +2271,10 @@
     "f": "23cd9b18f2e7ba7814fe4bce0b3011227b05e252930b54a53b5f9d09b206fca7",
     "g": "6b381e27c010429fbb520712af831333784d1f75dd0408143a66555c3509a6bf",
     "h": "d488ceaa4d766c5ddaa200ce437791df7d0959d636ceb7894f80f2aa889eecf6",
-    "i": "fbde2f5ea5294ecc5be5718aa694c395a5e3be69d79922c9997acd13381dc3a4",
+    "i": "caaf4bda3472558ad19baf25cea25996caf26f164ef8db11cd4207286f8d0a0b",
     "j": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
     "k": "2d6fa62052e692060b3bbeeedb3f1dea8efb64dbe8f1aec49811fcff7e20b457",
-    "l": "91f36f8d6423d4fcde26b9e1cb30806da0d27cc45598110f5901f5156bf9ebb1",
+    "l": "41e9dd1b217448f23a7a14788b2f2712cb1983e4d22efaaa954356e6ef1b9112",
     "m": "57c82e1ab4b48b163ab8f58fd13ebc03757ee84d9ea646ee44812ff3eefcb48a",
     "n": "7de46cb65c56e84ed8237775e351100beec284fea94cbfb57abf5892f88e05ce",
     "o": "c7d155ad0c7347694eb8c6439a28d3a7eaab1fc529949ed83d68fcb12103e035",
@@ -2289,5 +2289,52 @@
     "x": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
     "y": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
     "z": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "lexicalV033": {
+    "date": "2026-10-25",
+    "license": "CC-BY-SA-4.0",
+    "sources": {
+      "interesting": {
+        "url": "https://zh.wiktionary.org/w/index.php?title=interesting&oldid=8441543",
+        "revision": 8441543,
+        "contentSha256": "16e0a4efe4c6ca34534f3a0bff9295bef9bc1b68e16facf4964f5c98887b1865",
+        "selectedLiteralGlosses": [
+          "有趣的",
+          "有意思"
+        ],
+        "posEvidence": "public/word-details/i.json.gz: Simple Wiktionary interesting adj",
+        "note": "Legacy Chinese entry has no POS heading; selected only adjective meanings consistent with independently sourced current-form adjective, not legacy category labels."
+      },
+      "interested": {
+        "url": "https://zh.wiktionary.org/w/index.php?title=interested&oldid=8459522",
+        "revision": 8459522,
+        "contentSha256": "c651cb31717a568014614ff8d474c5e78425bb7d82faaa36b7d3015054ac64e1",
+        "selectedLiteralGlosses": [
+          "感兴趣的",
+          "有兴趣的"
+        ],
+        "posEvidence": "public/word-details/i.json.gz: Simple Wiktionary interested adj",
+        "note": "Legacy Chinese entry has no POS heading; selected only adjective meanings consistent with independently sourced current-form adjective, not legacy category labels."
+      },
+      "learned": {
+        "url": "https://zh.wiktionary.org/w/index.php?title=learned&oldid=8446709",
+        "revision": 8446709,
+        "contentSha256": "cc575956052209934854c23894357adb9d3e07a823621e7ae68c4c315d10d855",
+        "selectedLiteralGlosses": [
+          "博学的",
+          "有学问的",
+          "学习"
+        ],
+        "posEvidence": "public/word-details/l.json.gz: Simple Wiktionary learned adj; Simple Wiktionary learned verb: past tense and past participle of learn",
+        "note": "Legacy Chinese entry has no POS heading; selected only adjective meanings consistent with independently sourced current-form adjective, not legacy category labels."
+      },
+      "learning": {
+        "url": "https://kaikki.org/dictionary/English/meaning/l/le/learning.jsonl",
+        "sha256": "af077bd7f7338ccd734e09e0bc1c8e8d0c07f9d6063d0989bcc49a4110dd9bb3",
+        "entries": 1,
+        "license": "CC-BY-SA-4.0"
+      }
+    },
+    "generator": "scripts/apply_lexical_v033.py"
   }
 }

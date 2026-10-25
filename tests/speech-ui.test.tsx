@@ -94,11 +94,11 @@ it("word and source-sentence buttons preserve exact text and expose only compact
   fireEvent.click(
     screen.getByRole("button", { name: "播放 understood 的本地英语发音" }),
   );
-  expect(player.playSpeech).toHaveBeenLastCalledWith("understood");
+  expect(player.playSpeech).toHaveBeenLastCalledWith("understood",undefined,{prepareOnly:true});
   fireEvent.click(
     screen.getByRole("button", { name: `播放 ${sentence} 的本地英语发音` }),
   );
-  expect(player.playSpeech).toHaveBeenLastCalledWith(sentence);
+  expect(player.playSpeech).toHaveBeenLastCalledWith(sentence,undefined,{prepareOnly:true});
 });
 it("keeps a failed playback notice visible", () => {
   state({ activeText: "schedule", message: "本地系统英语声音不可用" });
@@ -123,5 +123,6 @@ it("does not mislabel an unavailable or Australian system voice as American", ()
     diagnostic: { engine: "system", language: "en-AU" },
   });
   render(<PronounceButton word="test" compact />);
-  expect(screen.getByText(/系统语音/).textContent).not.toContain("美音");
+  expect(document.querySelector(".speech-engine-badge")).toBeNull();
+  expect(screen.queryByText("美音 · 系统语音")).toBeNull();
 });

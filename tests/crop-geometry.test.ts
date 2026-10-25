@@ -24,3 +24,13 @@ it('keeps both aligned lines of a two-line subtitle inside the automatically loc
 it('reports an unconfirmed lock after misses instead of calling a stale region locked',()=>{
  const locator=new SubtitleLocator(),line={text:'We preserve the forest.',confidence:95,x:20,y:80,width:60,height:6};locator.update([line]);locator.update([line]);expect(locator.status().locked).toBe(true);locator.update([]);expect(locator.status().locked).toBe(false);expect(locator.status().retained).toBe(true);
 });
+it('rejects test-page controls and off-center button text rather than locking above the subtitle',()=>{
+ const locator=new SubtitleLocator();const lines=[{text:'Run local OCR test',confidence:99,x:10,y:76,width:40,height:5},{text:'Click next sentence',confidence:99,x:1,y:90,width:25,height:4},{text:'We preserve these documents.',confidence:90,x:18,y:84,width:64,height:5}];locator.update(lines);const region=locator.update(lines)!;expect(region.y).toBeGreaterThan(79);expect(region.width).toBeGreaterThan(60);
+ const empty=new SubtitleLocator();empty.update(lines.slice(0,2));expect(empty.update(lines.slice(0,2))).toBeNull();expect(empty.status().locked).toBe(false);
+});
+it('expands a locked single line immediately to contain a reliable second subtitle line',()=>{
+ const locator=new SubtitleLocator(),line={text:'We must preserve',confidence:95,x:25,y:80,width:50,height:5};locator.update([line]);locator.update([line]);const expanded=locator.update([line,{...line,text:'these documents for the future.',y:88,width:55}])!;expect(expanded.y+expanded.height).toBeGreaterThanOrEqual(93);
+});
+it('uses a safe wider provisional region before confirming a suddenly longer caption',()=>{
+ const tracker=new SubtitleLocator(),short={text:'We would meet',confidence:95,x:35,y:80,width:30,height:5};tracker.update([short]);tracker.update([short]);const wider=tracker.update([{...short,text:'meet again I really wanted to tell you',x:15,width:70}])!;expect(wider.x).toBeLessThanOrEqual(15);expect(wider.x+wider.width).toBeGreaterThanOrEqual(85);expect(tracker.status().locked).toBe(false);
+});

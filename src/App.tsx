@@ -10,6 +10,8 @@ import {
   type Mastery,
   type WordCard,
 } from "./domain";
+import {useSpeechPreparation} from "./speech/use-preparation";
+import {wakeSpeechOutput} from "./speech/player";
 import { learningStore } from "./storage";
 import { Reader, type Selection } from "./components/Reader";
 import { WordPanel } from "./components/WordPanel";
@@ -27,6 +29,7 @@ import {SentenceBook} from "./components/SentenceBook";
 type View = "sentences" | "capture" | "reader" | "library" | "review" | "settings";
 export default function App() {
   const [view, setView] = useState<View>("reader");
+  const [captureVisited,setCaptureVisited]=useState(false);
   const [readingTab,setReadingTab]=useState<"articles"|"subtitles"|"sentences">("articles");
   const [words, setWords] = useState<WordCard[]>([]);
   const [documents, setDocuments] = useState<LearningDocument[]>([]);
@@ -57,6 +60,9 @@ export default function App() {
   const latestComplete=history.find(row=>row.quality!=="fragment");
   const currentSentence=selectedHistory??latestComplete;
   const studySubtitle=currentSentence?{text:currentSentence.text,frozen:true,sourceTitle:currentSentence.source}:subtitle;
+  const capturingPrep=view==="capture"&&!selection;
+  const stableKeywords=capturingPrep?tokenize(draftFragment||latestComplete?.text||"").filter(t=>t.word&&t.text.length>=5).sort((a,b)=>b.text.length-a.text.length).slice(0,2).map(t=>t.text):[];
+  useSpeechPreparation(stableKeywords,capturingPrep?latestComplete?.text:undefined);
   async function sentenceAction(operation:()=>Promise<void>){try{await operation();setSentences(await sentenceStore.all());setToast("句子本已保存到本机");return true;}catch(error){setError(error instanceof Error?error.message:"句子本保存失败，请保留当前内容。");return false;}}
   function collectSentence(row:HistorySentence):Promise<boolean>{
     const key=row.source+"|"+row.text;
@@ -159,13 +165,14 @@ export default function App() {
     { id: "review", name: "每日复习", icon: "repeat", count: queue.length },
   ];
   function navigate(id: View) {
+    if(id==="capture")setCaptureVisited(true);
     if (id === "capture" && id === view) return;
     if(id==="sentences"){setReadingTab("sentences");setView("reader");}else setView(id);
     setSelection(null);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   return (
-    <div className={"app-shell product-v033 "+(selection&&view!=="capture"?"word-open":"")}>
+    <div className={"app-shell product-v033 "+(selection&&view!=="capture"?"word-open":"")} onPointerDown={()=>void wakeSpeechOutput().catch(()=>{})} onKeyDown={e=>{if(e.key==="Enter"||e.key===" ")void wakeSpeechOutput().catch(()=>{});}}>
       <aside className="sidebar">
         <a
           className="brand"
@@ -269,7 +276,7 @@ export default function App() {
                   }
                 />
               )}
-              <div hidden={view!=="capture"} className="capture-host"><CaptureStudio onSubtitle={handleSubtitle} onObservation={observe} onEnd={endHistory} onReadExcerpts={()=>{setReadingTab("subtitles");navigate("reader");}} renderFloating={props=><FloatingLearning {...props} subtitle={studySubtitle} historyActions={historyActions} selection={selection} words={words} busy={busy} onSelect={setSelection} onSave={word=>action(()=>learningStore.saveWord(word),"词卡已保存到我的词库")}/>}/></div>
+              {captureVisited&&<div hidden={view!=="capture"} className="capture-host"><CaptureStudio onFreeze={()=>{historyModel.current.flush("freeze");refreshHistory();}} onSubtitle={handleSubtitle} onObservation={observe} onEnd={endHistory} onReadExcerpts={()=>{setReadingTab("subtitles");navigate("reader");}} renderFloating={props=><FloatingLearning {...props} onReturnToMain={()=>{setReadingTab("subtitles");setView("reader");}} subtitle={studySubtitle} historyActions={historyActions} selection={selection} words={words} busy={busy} onSelect={setSelection} onSave={word=>action(()=>learningStore.saveWord(word),"词卡已保存到我的词库")}/>}/></div>}
               {view === "library" && (
                 <Library
                   words={words}

@@ -145,4 +145,7 @@ def main():
   (ROOT/f'public/dictionary/v03-{bucket}.json').write_text(json.dumps(shards.get(bucket,{}),ensure_ascii=False,separators=(',',':'))+'\n')
  manifest={'date':'2026-10-24','source':'Chinese Wiktionary contributors official revisions API + English Wiktionary Chinese translations through per-word Kaikki JSONL; beautiful official expanded parse API','license':'CC-BY-SA-4.0','scope':'Selected missing/common/CET-oriented audit sample, not a complete exam syllabus','entries':sum(len(rows) for shard in shards.values() for rows in shard.values()),'pages':sources,'sha256':{b:hashlib.sha256((ROOT/f'public/dictionary/v03-{b}.json').read_bytes()).hexdigest() for b in 'abcdefghijklmnopqrstuvwxyz'}}
  (ROOT/'public/dictionary/v03-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-if __name__=='__main__':main()
+if __name__=='__main__':
+ main()
+ from apply_lexical_v033 import apply
+ apply()

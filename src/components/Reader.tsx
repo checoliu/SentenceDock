@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   MAX_TEXT,
   normalizeWord,
@@ -8,6 +8,7 @@ import {
   type WordCard,
 } from "../domain";
 import {useSpeechPreparation} from "../speech/use-preparation";
+import {PronounceButton} from "./PronounceButton";
 import { Icon } from "./Icon";
 import { WordButton } from "./WordButton";
 import { HelpTip } from "./Hint";
@@ -49,10 +50,14 @@ export function Reader({
   const [error, setError] = useState("");
   const sentences = splitSentences(current?.text ?? "");
   const [focusedSentence,setFocusedSentence]=useState("");
-  useEffect(()=>setFocusedSentence(""),[current?.id,current?.updatedAt]);
+  const [activeSentence,setActiveSentence]=useState<number|null>(null),[actionMessage,setActionMessage]=useState("");
+  useEffect(()=>{setFocusedSentence("");setActiveSentence(null);},[current?.id,current?.updatedAt]);
+  const readingArea=useRef<HTMLDivElement>(null);
+  useEffect(()=>{if(editing||!readingArea.current||typeof IntersectionObserver==='undefined')return;const visible=new Set<number>();const observer=new IntersectionObserver(entries=>{for(const entry of entries){const index=Number((entry.target as HTMLElement).dataset.readingIndex);if(entry.isIntersecting)visible.add(index);else visible.delete(index);}const first=[...visible].sort((a,b)=>a-b)[0];if(first!==undefined)setFocusedSentence(sentences[first]);},{rootMargin:"0px 0px 80px 0px",threshold:.2});readingArea.current.querySelectorAll("[data-reading-index]").forEach(row=>observer.observe(row));return()=>observer.disconnect();},[current?.id,current?.updatedAt,editing]);
   const readingSentence=selected?undefined:focusedSentence||sentences[0];
   const readingAt=sentences.indexOf(readingSentence??"");
-  useSpeechPreparation([],readingSentence,sentences.slice(readingAt+1,readingAt+2));
+  const visibleWords=selected?[]:tokenize(readingSentence??"").filter(t=>t.word&&t.text.length>=5).sort((a,b)=>b.text.length-a.text.length).slice(0,2).map(t=>t.text);
+  useSpeechPreparation(visibleWords,readingSentence,selected?[]:sentences.slice(readingAt+1,readingAt+2));
   const saved = new Set(words.map((w) => w.id));
   function edit(fresh = false) {
     setEditingId(fresh ? undefined : current?.id);
@@ -164,13 +169,13 @@ export function Reader({
                 </button>
               </div>
               <h2>{current.title}</h2>
-              <div className="sentences">
+              <div className="sentences" ref={readingArea}>
                 {sentences.map((sentence, index) => (
-                  <div className="sentence-row" key={index}>
+                  <div className="sentence-row" data-reading-index={index} data-selected={activeSentence===index} key={index}>
                     <span className="sentence-number">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <p onPointerEnter={()=>setFocusedSentence(sentence)} onFocusCapture={()=>setFocusedSentence(sentence)}>
+                    <p tabIndex={0} aria-label={"阅读句子"+(index+1)} onClick={()=>setActiveSentence(index)} onKeyDown={e=>{if(e.target===e.currentTarget&&(e.key==="Enter"||e.key===" ")){e.preventDefault();setActiveSentence(index);}}} onPointerEnter={()=>setFocusedSentence(sentence)} onFocusCapture={()=>setFocusedSentence(sentence)}>
                       {tokenize(sentence).map((token, i) =>
                         token.word ? (
                           <WordButton
@@ -205,10 +210,11 @@ export function Reader({
                         ),
                       )}
                     </p>
-                    {onCollectSentence&&<button className="text-button excerpt-button" onClick={()=>void onCollectSentence(sentence,current.title)}>摘句</button>}
+                    {activeSentence===index&&<div className="sentence-tools article-tools"><PronounceButton word={sentence} compact label="朗读" controls={false}/><div className="pip-actions"><button type="button" className="text-button" aria-label="开始点词学习" onClick={e=>e.currentTarget.closest('.sentence-row')?.querySelector<HTMLButtonElement>('.word-token')?.focus()}>点词</button>{onCollectSentence&&<button type="button" className="text-button" onClick={()=>void onCollectSentence(sentence,current.title).then(ok=>setActionMessage(ok?"已收藏句子":"收藏失败，请重试。"))}>收藏句子</button>}<button type="button" className="text-button" onClick={()=>edit()}>校正</button><button type="button" className="text-button" onClick={()=>{if(!navigator.clipboard){setActionMessage("无法复制，请选择文本手动复制。");return;}void navigator.clipboard.writeText(sentence).then(()=>setActionMessage("已复制句子")).catch(()=>setActionMessage("未获复制权限，请手动复制。"));}}>复制</button></div></div>}
                   </div>
                 ))}
               </div>
+              {actionMessage&&<p role="status" className="reader-action-message">{actionMessage}</p>}
             </article>
           )
         )}

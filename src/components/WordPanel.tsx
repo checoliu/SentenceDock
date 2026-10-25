@@ -45,7 +45,7 @@ export function WordPanel({
   useEffect(() => {
     setCollapsed(!selection);
   }, [selection]);
-  useEffect(()=>{if(selection&&!collapsed&&window.innerWidth<=700)panel.current?.scrollIntoView?.({block:"nearest",behavior:"smooth"});},[selection,collapsed]);
+  useEffect(()=>{if(selection&&!collapsed&&window.innerWidth<=1100)panel.current?.scrollIntoView?.({block:"nearest",behavior:"smooth"});},[selection,collapsed]);
   function clamp(x: number, y: number) {
     const rect = panel.current?.getBoundingClientRect();
     return {

@@ -17,3 +17,6 @@ it('switches A/C presentation without creating records and selected text appears
  expect(actions.onSave).not.toHaveBeenCalled();expect(actions.onEdit).not.toHaveBeenCalled();expect(localStorage.getItem('sentence-dock.dplus-mode.v1')).toBe('continuous');
  view.rerender(<SentenceHistory {...actions} selectedId={null}/>);expect(screen.queryByRole('button',{name:'收藏句子'})).toBeNull();fireEvent.click(screen.getByRole('button',{name:'We meet again.'}));expect(actions.onPick).toHaveBeenCalledWith('b');
 });
+it('keeps per-sentence removal in the expandable organization tools',()=>{
+ render(<SentenceHistory {...actions} selectedId="b"/>);const remove=screen.getByRole('button',{name:'移除临时句子'});expect(remove.closest('details')).toBeTruthy();fireEvent.click(remove);expect(actions.onDelete).toHaveBeenCalledWith('b');
+});

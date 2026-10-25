@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {dictionaryMeaning,lookupWord,type DictionaryResult} from '../dictionary';
+import {dictionaryMeaning,lookupWord,primaryChineseEntries,type DictionaryResult} from '../dictionary';
 import {normalizeWord,type WordCard} from '../domain';
 import {groupChineseSenses,lookupWordDetails,type WordDetails} from '../word-details';
 import {AccentPronunciation} from './AccentPronunciation';
@@ -21,7 +21,7 @@ export function MiniWordCard({selection,existing,busy,onSave,onReturn,lookup=loo
   const saved=await onSave({id:normalizeWord(selection.word),original:selection.word,lemma:result.expansions.length===1?result.expansions[0]:result.lemmas.length===1?result.lemmas[0]:normalizeWord(selection.word),meaning:dictionaryMeaning(result),meaningOrigin:'dictionary',dictionarySource:'Wiktionary contributors; CC BY-SA 4.0; /dictionary/v03-manifest.json',sentence:selection.sentence,sourceTitle:selection.sourceTitle,status:'new',createdAt:now,updatedAt:now,dueAt:now,reviews:0});
   setFeedback(saved?'已收藏；主页面词库已同步':'保存失败，尚未确认收藏，请返回主页面检查。');
  }
- const groups=groupChineseSenses(result?.entries??[]);
+ const groups=groupChineseSenses(result?primaryChineseEntries(result):[]);
  return <section className="mini-word-card" aria-label="悬浮窗词卡">
   <h2>{selection.word}</h2>
   {result?.lemmas.length?<small>原形候选：{result.lemmas.join(' / ')}</small>:null}

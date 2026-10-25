@@ -19,9 +19,10 @@ export interface TextLine extends CropRegion {text:string;confidence:number}
 const distance=(a:CropRegion,b:CropRegion)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y)+Math.abs(a.width-b.width);
 export class SubtitleLocator{
  private candidate:CropRegion|null=null;private count=0;private lock:CropRegion|null=null;private misses=0;
- status(){return {locked:!!this.lock&&this.misses===0&&this.count>=2,retained:!!this.lock};}
+ status(){return {locked:!!this.lock&&this.misses===0&&this.count>=2,retained:!!this.lock,candidate:!!this.candidate};}
  update(lines:TextLine[]):CropRegion|null{
-  const good=lines.filter(l=>l.confidence>=65&&l.y>=45&&l.width>=15&&l.height>=1&&l.height<=25&&(l.text.match(/[A-Za-z]{2,}/g)??[]).length>=2&&!/\b(play|settings|subscribe|advertisement|sign in|logo)\b/i.test(l.text));
+  const controls=/\b(?:SentenceDock|local OCR|test page|next sentence|start sharing|stop sharing|drag subtitle|adjust subtitle|toggle subtitles|run.*test|click.*button)\b|^(?:play|pause|settings|subscribe|sign in|logo|play settings subscribe)$/i;
+  const good=lines.filter(l=>l.confidence>=65&&l.y>=45&&l.width>=15&&l.height>=1&&l.height<=14&&l.x+l.width/2>=28&&l.x+l.width/2<=72&&(l.text.match(/[A-Za-z]{2,}/g)??[]).length>=2&&!controls.test(l.text));
   good.sort((a,b)=>(b.confidence+b.y*.25)-(a.confidence+a.y*.25));
   let line=good[0];if(!line){this.misses++;this.count=0;this.candidate=null;return this.lock;}
   this.misses=0;
@@ -35,8 +36,11 @@ export class SubtitleLocator{
   }
   const next={x:Math.max(0,line.x-3),y:Math.max(0,line.y-3),width:Math.min(100, line.x+line.width+3)-Math.max(0,line.x-3),height:Math.min(100,line.y+line.height+3)-Math.max(0,line.y-3)};
   this.count=this.candidate&&distance(this.candidate,next)<15?this.count+1:1;this.candidate=next;
-  if(this.lock&&distance(this.lock,next)<15){this.lock={x:this.lock.x*.7+next.x*.3,y:this.lock.y*.7+next.y*.3,width:this.lock.width*.7+next.width*.3,height:this.lock.height*.7+next.height*.3};}
+  const union=(a:CropRegion,b:CropRegion)=>{const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);return {x,y,width:Math.max(a.x+a.width,b.x+b.width)-x,height:Math.max(a.y+a.height,b.y+b.height)-y};};
+  if(this.lock&&distance(this.lock,next)<15){this.lock=union({x:this.lock.x*.7+next.x*.3,y:this.lock.y*.7+next.y*.3,width:this.lock.width*.7+next.width*.3,height:this.lock.height*.7+next.height*.3},next);}
   else if(this.count>=2)this.lock=next;
+  else if(this.lock)return union(this.lock,next); // Safe OCR crop while the wider candidate is still unconfirmed.
+
   return this.lock;
  }
 }

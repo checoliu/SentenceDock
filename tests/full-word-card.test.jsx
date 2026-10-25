@@ -40,6 +40,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 function prefs() {
+  player.useAudioReady.mockReturnValue(true);
   player.useSpeech.mockReturnValue({
     preferences: {
       ...DEFAULT_SPEECH,
@@ -166,7 +167,7 @@ it("does not mistake equivalent noun/verb IPA variants for a heteronym", async (
     screen
       .getByRole("button", { name: "播放 preserve 的美音" })
       .querySelectorAll(".ipa-reading"),
-  ).toHaveLength(2);
+  ).toHaveLength(1);
 });
 it("uses a sourced inflection lemma without losing the clicked spelling or saving unexpanded template noise", async () => {
   prefs();
@@ -251,4 +252,15 @@ it("keeps an ambiguous homograph and shows its related lemma instead of deciding
     detailsLookup={(w,l)=>details.lookup(w,l)} lookup={async()=>({query:"saw",lemmas:[],expansions:[],entries:[],contextMatched:false,contextNote:""})} />);
   await waitFor(()=>expect(screen.getByText(/词典原形候选/).textContent).toContain("see"));
   expect(screen.getByLabelText(/词形 \/ 原形/).value).toBe("saw");
+});
+it('shows one primary IPA per accent and keeps variants and roots behind details without ready copy',async()=>{
+ prefs();player.useAudioReady.mockReturnValue(true);const data=await details.lookup('interesting');render(<AccentPronunciation word="interesting" details={data}/>);
+ expect(screen.getByRole('button',{name:'播放 interesting 的美音'}).querySelectorAll('.ipa-reading')).toHaveLength(1);
+ expect(screen.getByRole('button',{name:'播放 interesting 的美音'}).textContent).not.toMatch(/adj\.|v\.|就绪/);
+ expect(screen.queryByText('就绪')).toBeNull();player.useAudioReady.mockReturnValue(false);
+});
+it('lets the user explicitly adopt a corrected current-form meaning without silently rewriting a saved note',async()=>{
+ prefs();const save=vi.fn(async()=>true),existing={id:'interesting',original:'interesting',lemma:'interest',meaning:'动词：使感兴趣',meaningOrigin:'dictionary',sentence:'It is interesting.',sourceTitle:'Old',status:'learning',createdAt:1,updatedAt:2,reviews:7,dueAt:4};
+ render(<WordEditor selection={{word:'interesting',sentence:'It is interesting.',sourceTitle:'Old'}} existing={existing} busy={false} onSave={save} detailsLookup={async()=>({query:'interesting',entries:[],lemmas:[]})} lookup={async()=>({query:'interesting',entries:[{word:'interesting',pos:'adj',phonetics:[],senses:[{gloss:'有趣的',tags:[],topics:[]}]}],lemmas:['interest'],expansions:[],contextMatched:false,contextNote:''})}/>);
+ await screen.findByRole('button',{name:'采用当前词形释义'});expect(screen.getByLabelText(/中文释义/).value).toBe('动词：使感兴趣');expect(save).not.toHaveBeenCalled();expect(existing.meaning).toBe('动词：使感兴趣');fireEvent.click(screen.getByRole('button',{name:'采用当前词形释义'}));expect(screen.getByLabelText(/中文释义/).value).toBe('形容词：有趣的');fireEvent.click(screen.getByRole('button',{name:'保存词卡修改'}));await waitFor(()=>expect(save).toHaveBeenCalled());expect(save.mock.calls[0][0]).toMatchObject({meaning:'形容词：有趣的',meaningOrigin:'dictionary',reviews:7,sentence:'It is interesting.'});
 });

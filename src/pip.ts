@@ -24,7 +24,7 @@ export class PictureInPictureSession {
   if(this.disposed)return Promise.reject(new Error('悬浮窗会话已关闭。'));
   if(this.child){this.child.focus();return Promise.resolve(this.child);}
   if(this.pending)return this.pending;
-  if(!this.api)return Promise.reject(new Error('此浏览器不支持独立悬浮窗，已保留网页内学习面板。请在桌面 Chrome 中使用。'));
+  if(!this.api)return Promise.reject(new Error('此浏览器不支持独立悬浮窗，已保留阅读空间词卡。请在桌面 Chrome 中使用。'));
   const revision=this.revision;
   // requestWindow must run before any await, directly in the click activation.
   let request:Promise<Window>;
@@ -32,16 +32,16 @@ export class PictureInPictureSession {
   catch(error){return Promise.reject(this.error(error));}
   this.pending=request.then(child=>{
    if(this.disposed||revision!==this.revision){child.close();throw new Error('悬浮窗请求已关闭。');}
-   if(child.closed){this.exit="浏览器返回的窗口已关闭";throw new Error("浏览器返回的独立窗口已关闭；可继续使用网页内学习面板。");}
+   if(child.closed){this.exit="浏览器返回的窗口已关闭";throw new Error("浏览器返回的独立窗口已关闭；可继续使用阅读空间词卡。");}
    try{copyStyles(this.owner.document,child.document);}
-   catch{child.close();throw new Error('悬浮窗样式初始化失败，网页内面板仍可使用。');}
+   catch{child.close();throw new Error('悬浮窗样式初始化失败，阅读空间仍可使用。');}
    this.exit="已打开";this.child=child;child.addEventListener('pagehide',this.childHide,{once:true});this.changed(child);return child;
   }).catch(error=>{throw this.error(error);}).finally(()=>{this.pending=undefined;});
   return this.pending;
  }
  private error(error:unknown){
-  if(error && typeof error === 'object' && 'name' in error && error.name==='NotAllowedError')return new Error('悬浮窗被拒绝，请在主页面主动点击并允许此操作；网页内面板仍可使用。');
-  return error instanceof Error?error:new Error('无法打开独立悬浮窗，网页内面板仍可使用。');
+  if(error && typeof error === 'object' && 'name' in error && error.name==='NotAllowedError')return new Error('悬浮窗被拒绝，请在主页面主动点击并允许此操作；阅读空间仍可使用。');
+  return error instanceof Error?error:new Error('无法打开独立悬浮窗，阅读空间仍可使用。');
  }
  close(reason="主动关闭"){this.exit=reason;this.revision++;const child=this.child;this.child=null;if(child){child.removeEventListener('pagehide',this.childHide);child.close();this.changed(null);}}
  dispose(){if(this.disposed)return;this.disposed=true;this.close("React卸载");this.owner.removeEventListener('pagehide',this.hide);}

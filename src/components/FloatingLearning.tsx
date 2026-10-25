@@ -8,14 +8,14 @@ import {SubtitleSentence,type SubtitleSnapshot} from './SubtitleSentence';
 import type {HistoryActions} from "./SentenceHistory";
 import {PronounceButton} from "./PronounceButton";
 import {MiniWordCard} from './MiniWordCard';
-export interface FloatingProps {state:CaptureState;subtitle:SubtitleSnapshot;selection:Selection|null;words:WordCard[];busy:boolean;onSelect:(selection:Selection)=>void;onSave:(card:WordCard)=>Promise<boolean>;onFreeze:()=>void;onResume:()=>void;api?:DocumentPipAPI;historyActions?:HistoryActions}
+export interface FloatingProps {onReturnToMain?:()=>void;state:CaptureState;subtitle:SubtitleSnapshot;selection:Selection|null;words:WordCard[];busy:boolean;onSelect:(selection:Selection)=>void;onSave:(card:WordCard)=>Promise<boolean>;onFreeze:()=>void;onResume:()=>void;api?:DocumentPipAPI;historyActions?:HistoryActions}
 export function FloatingLearning(props:FloatingProps){
  const [child,setChild]=useState<Window|null>(null),[error,setError]=useState(''),[opening,setOpening]=useState(false),[lifecycle,setLifecycle]=useState('');
  const session=useRef<PictureInPictureSession|null>(null);
  const latestApi=useRef(props.api);latestApi.current=props.api;
- useEffect(()=>{const value=new PictureInPictureSession(window,value=>{setChild(value);setLifecycle(value?"独立悬浮窗已打开。":"独立悬浮窗已关闭（"+(session.current?.status().reason??"窗口结束")+"）；网页内学习面板仍可使用。");},{requestWindow:options=>{const api=latestApi.current??documentPipAPI(window);if(!api)return Promise.reject(new Error("此浏览器不支持独立悬浮窗，网页内学习面板仍可使用。"));return api.requestWindow(options);}});session.current=value;return()=>{value.dispose();session.current=null;};},[]);
+ useEffect(()=>{const value=new PictureInPictureSession(window,value=>{setChild(value);setLifecycle(value?"独立悬浮窗已打开。":"独立悬浮窗已关闭（"+(session.current?.status().reason??"窗口结束")+"）；阅读空间词卡仍可使用。");},{requestWindow:options=>{const api=latestApi.current??documentPipAPI(window);if(!api)return Promise.reject(new Error("此浏览器不支持独立悬浮窗，阅读空间词卡仍可使用。"));return api.requestWindow(options);}});session.current=value;return()=>{value.dispose();session.current=null;};},[]);
  async function open(){setError('');setOpening(true);try{if(!session.current)throw new Error('学习窗尚未准备完成，请重试。');await session.current.open();}catch(error){setError(error instanceof Error?error.message:'无法打开独立学习窗。');}finally{setOpening(false);}}
- function returnToMain(){window.focus();session.current?.close();}
+ function returnToMain(){window.focus();session.current?.close();props.onReturnToMain?.();}
  const recent=props.historyActions?.rows.slice(0,5)??[];
  const selectedHistory=props.historyActions?.rows.find(row=>row.id===props.historyActions?.selectedId);
  if(selectedHistory&&!recent.some(row=>row.id===selectedHistory.id))recent.push(selectedHistory);

@@ -9,6 +9,7 @@ import {
 } from "../domain";
 import {
   dictionaryMeaning,
+  primaryChineseEntries,
   lookupWord,
   type DictionaryResult,
 } from "../dictionary";
@@ -195,7 +196,8 @@ export function WordEditor({
         .flatMap((e) => e.phonetics) ?? [],
     ),
   ];
-  const groups = groupChineseSenses(result?.entries ?? []);
+  const groups = groupChineseSenses(result?primaryChineseEntries(result):[]);
+  const rootGroups=groupChineseSenses(result?.entries.filter(e=>normalizeWord(e.word)!==normalizeWord(selection.word))??[]);
   const translation = sourceTranslation(details, selection.sentence);
   return (
     <form
@@ -212,17 +214,6 @@ export function WordEditor({
         <span className={"status-pill " + status}>{STATUS_LABELS[status]}</span>
       </div>
       <h2>{selection.word}</h2>
-      {lemma && normalizeWord(lemma) !== normalizeWord(selection.word) && (
-        <p className="word-lemma">
-          原形 / 展开：<strong>{lemma}</strong>
-        </p>
-      )}
-      {details?.lemmas.length &&
-      normalizeWord(lemma) === normalizeWord(selection.word) ? (
-        <p className="word-lemma">
-          词典原形候选：<strong>{details.lemmas.join(" / ")}</strong>
-        </p>
-      ) : null}
       <AccentPronunciation
         word={selection.word}
         details={details}
@@ -234,7 +225,7 @@ export function WordEditor({
         aria-label="离线词典结果"
       >
         <h3>中文释义</h3>
-        {existing?.meaning && <div className="saved-chinese"><strong>我的释义</strong><p>{existing.meaning}</p></div>}
+        {existing?.meaning && existing.meaningOrigin!=="dictionary" && <div className="saved-chinese"><strong>我的释义</strong><p>{existing.meaning}</p></div>}
         {loading ? (
           <p role="status">正在读取本机词典…</p>
         ) : error ? (
@@ -272,7 +263,7 @@ export function WordEditor({
             return (
               <article className="meaning-group" key={i}>
                 <div>
-                  <span className="pos-badge">{group.label}</span>
+                  <span className="pos-badge" title={group.label}>{group.label.replace(/[\u4e00-\u9fff].*$/, "").trim()||group.label}</span>
                   {normalizeWord(group.word) !==
                     normalizeWord(selection.word) && (
                     <strong>{group.word}</strong>
@@ -289,6 +280,7 @@ export function WordEditor({
             );
           })
         )}
+        {existing?.meaning&&existing.meaningOrigin==="dictionary"&&<details className="previous-auto-meaning"><summary>之前保存的自动释义</summary><p>{existing.meaning}</p>{result&&dictionaryMeaning(result)&&dictionaryMeaning(result)!==existing.meaning&&<button type="button" className="text-button" onClick={()=>{manualMeaning.current=true;setMeaning(dictionaryMeaning(result));setOrigin("dictionary");}}>采用当前词形释义</button>}</details>}
         {result?.expansions.length ? (
           <p>
             缩写展开：{result.expansions.join(" / ")}
@@ -337,16 +329,31 @@ export function WordEditor({
           <small>不勾选时，保存释义会保留原来的来源关联。</small>
         </div>
       )}
+      <details className="knowledge-section supplementary"><summary>例句与语境</summary>
       <details className="knowledge-section"><summary>语境线索</summary><ContextExplanation details={details} sentence={selection.sentence} note={result?.contextMatched ? result.contextNote : undefined}/></details>
-      <DictionaryExamples details={details} />
+      <details className="knowledge-section"><summary>词典例句</summary><DictionaryExamples details={details} /></details>
       <details className="knowledge-section"><summary>英文释义</summary><EnglishDefinitions details={details} /></details>
+      </details>
+      <details className="knowledge-section supplementary"><summary>原形与拓展</summary>
+      <details className="knowledge-section root-reference"><summary>原形与词义参考</summary>      {lemma && normalizeWord(lemma) !== normalizeWord(selection.word) && (
+        <p className="word-lemma">
+          原形 / 展开：<strong>{lemma}</strong>
+        </p>
+      )}
+      {details?.lemmas.length &&
+      normalizeWord(lemma) === normalizeWord(selection.word) ? (
+        <p className="word-lemma">
+          词典原形候选：<strong>{details.lemmas.join(" / ")}</strong>
+        </p>
+      ) : null}
+{rootGroups.map((g,i)=><p key={i}>{g.word} · {g.label}：{g.senses.map(s=>s.gloss).join('；')}</p>)}</details>
       <ExtendedLearning details={details} onPhrase={async phrase=>{
         const now=Date.now();const result=await lookup(phrase,selection.sentence).catch(()=>null);
         const card:WordCard={id:normalizeWord(phrase),original:phrase,lemma:normalizeWord(phrase),meaning:result?dictionaryMeaning(result):"",meaningOrigin:"dictionary",dictionarySource:"Wiktionary contributors; CC BY-SA 4.0",sentence:selection.sentence,sourceTitle:selection.sourceTitle,status:"new",createdAt:now,updatedAt:now,dueAt:now,reviews:0};
         await onSave(card);
       }}/>
-      <section className="knowledge-section manual-notes">
-        <h3>我的学习笔记</h3>
+      </details>
+      <details className="knowledge-section manual-notes"><summary>编辑释义与学习状态</summary>
         <label className="field-label" htmlFor="lemma">
           词形 / 原形 <span>可手动修正</span>
         </label>
@@ -397,11 +404,11 @@ export function WordEditor({
             </option>
           ))}
         </select>
+      </details>
         <button className="button primary full" disabled={busy} type="submit">
           <Icon name={existing ? "check" : "plus"} size={18} />
           {existing ? "保存词卡修改" : "收藏到我的词库"}
         </button>
-      </section>
       <DictionarySources word={selection.word} />
     </form>
   );

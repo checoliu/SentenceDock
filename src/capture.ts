@@ -186,7 +186,7 @@ export class CaptureSession {
       this.update({ error: captureError(error) });
     }
   }
-  setAutoLocate(enabled:boolean){this.autoLocate=enabled;this.locator=new SubtitleLocator();this.ticks=0;this.update({autoLocate:enabled,trackingNotice:enabled?"正在寻找稳定底部英文字幕；每6秒最多检测一次。":"手动区域已固定。"});if(!this.running)this.schedule(0);}
+  setAutoLocate(enabled:boolean){this.autoLocate=enabled;this.locator=new SubtitleLocator();this.ticks=0;this.update({autoLocate:enabled,trackingNotice:enabled?"正在寻找字幕…":"手动区域已固定。"});if(!this.running)this.schedule(0);}
   setRegion(region: CropRegion) {
     this.autoLocate=false;
     this.update({region:{...region},autoLocate:false,trackingNotice:"手动区域已固定。"});
@@ -201,7 +201,7 @@ export class CaptureSession {
     this.clearTimer();
     this.update({
       phase: "frozen",
-      notice: "已冻结字幕；共享仍在进行，可修正后点击单词学习。",
+      notice: "已冻结识别；共享仍在进行，可前往阅读空间校正和点词。",
     });
   }
   correct(text: string) {
@@ -233,15 +233,16 @@ export class CaptureSession {
     try {
       if (this.stream && this.deps.isSelf(this.stream))
         throw new Error("检测到自身网页，请停止并重新选择共享源。");
-      if(this.autoLocate&&this.ticks++%3===0){
-        const search={x:0,y:40,width:100,height:60};const scan=this.deps.frame(search);
+      if(this.autoLocate){
+        const locked=this.locator.status().locked;this.ticks++;
+        const search=locked?{x:5,y:Math.max(40,this.region.y-12),width:90,height:Math.min(100,this.region.y+this.region.height+12)-Math.max(40,this.region.y-12)}:{x:5,y:this.ticks%4===0?40:55,width:90,height:this.ticks%4===0?55:40};const scan=this.deps.frame(search);
         try{
           if(!scan.black){
             const located=await this.worker.recognize(scan.image,true);
             if(token!==this.generation||revision!==this.revision||this.state.phase!=="live")return;
-            const lines=(located.lines??[]).map(line=>({...line,y:40+line.y*.6,height:line.height*.6}));
+            const lines=(located.lines??[]).map(line=>({...line,x:search.x+line.x*search.width/100,y:search.y+line.y*search.height/100,width:line.width*search.width/100,height:line.height*search.height/100}));
             const region=this.locator.update(lines);
-            if(region){this.region=region;this.update({region,trackingNotice:this.locator.status().locked?"字幕区域已锁定；手动拖动可停止跟踪。":"暂未确认字幕位置，保留原区域，可手动调整。"});}
+            if(region){this.region=region;this.update({region,trackingNotice:this.locator.status().locked?"字幕区域已锁定；手动拖动可停止跟踪。":"字幕位置待确认，可手动调整。"});}
             else this.update({trackingNotice:"未找到稳定字幕位置，保留当前区域，可手动拖动。"});
           }
         }finally{scan.image.width=0;scan.image.height=0;}
@@ -308,7 +309,7 @@ export class CaptureSession {
       }
       if (token === this.generation) this.running = false;
       if (token === this.generation && this.state.phase === "live")
-        this.schedule(Math.max(0, 2000 - (Date.now() - started)));
+        this.schedule(Math.max(0, (this.autoLocate&&this.locator.status().candidate&&!this.locator.status().locked?1200:2000) - (Date.now() - started)));
     }
   }
   async stop() {

@@ -64,13 +64,14 @@ export function PronounceButton({
           type="button"
           className="text-button"
           aria-busy={waiting}
+          data-audio-ready={ready}
           disabled={state.phase === "downloading"}
-          onClick={() => void playSpeech(word)}
+          onClick={() => {if(!ready&&state.preferences.engine==="kokoro")void playSpeech(word,undefined,{prepareOnly:true});else void playSpeech(word);}}
           aria-label={"播放 " + word + " 的本地英语发音"}
         >
           <Icon name="volume" size={17} />
           {waiting&&<span className="speech-spinner" aria-hidden="true"/>}
-          {label ? label : compact
+          {!ready&&state.preferences.engine==="kokoro"?"准备朗读":label ? label : compact
               ? "朗读原句"
               : active && state.phase === "playing"
                 ? "重新播放"
@@ -82,25 +83,8 @@ export function PronounceButton({
           </button>
         )}
       </div>
-      {ready&&<small className="audio-ready">音频就绪</small>}
+
       {longWait&&<small role="status">正在本机准备，尚未播放。</small>}
-      {active && state.diagnostic && (
-        <span className="speech-engine-badge">
-          {state.diagnostic.engine === "kokoro"
-            ? "Kokoro"
-            : state.diagnostic.engine === "system"
-              ? "系统语音"
-              : "未播放"}{" "}
-          ·{" "}
-          {state.diagnostic.engine === "unavailable"
-            ? ""
-            : /^en[-_]gb$/i.test(state.diagnostic.language)
-              ? "英音"
-              : /^en[-_]us$/i.test(state.diagnostic.language)
-                ? "美音"
-                : state.diagnostic.language}
-        </span>
-      )}
       {active && state.message && (
         <p className="speech-notice" role="status">
           {state.message}

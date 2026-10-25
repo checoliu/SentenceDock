@@ -53,11 +53,14 @@ it("keeps frozen correction when clicking the already-active capture navigation"
   await waitFor(() =>
     expect(screen.getByRole("button", { name: "冻结当前字幕" })).toBeTruthy(),
   );
-  fireEvent.click(screen.getByRole("button", { name: "冻结当前字幕" }));
-  fireEvent.change(screen.getByLabelText("修正冻结字幕"), {
-    target: { value: "The hospital is nearby." },
-  });
-  expect((screen.getByLabelText("修正冻结字幕") as HTMLTextAreaElement).value).toBe("The hospital is nearby.");
-  fireEvent.click(screen.getByRole("button", { name: "字幕学习" }));
-  expect((screen.getByLabelText("修正冻结字幕") as HTMLTextAreaElement).value).toBe("The hospital is nearby.");
+  await screen.findByText("She went to the hospital.");
+  fireEvent.click(screen.getByRole("button", {name:"冻结当前字幕"}));
+  fireEvent.click(screen.getByRole("button", {name:"字幕学习"}));
+  expect(screen.getByRole("button",{name:"恢复实时识别"})).toBeTruthy();
+  fireEvent.click(screen.getByRole("button",{name:"前往阅读空间 · 字幕摘录"}));
+  fireEvent.click(await screen.findByRole("button",{name:"She went to the hospital."}));
+  fireEvent.click(screen.getByRole("button",{name:"校正"}));
+  fireEvent.change(screen.getByLabelText("校正历史句子"),{target:{value:"The hospital is nearby."}});
+  fireEvent.click(screen.getByRole("button",{name:"保存校正"}));
+  expect((screen.getByRole("button",{name:"学习字幕单词 hospital"}) as HTMLButtonElement).disabled).toBe(false);
 });

@@ -131,6 +131,7 @@ export async function enableKokoro() {
   try {
     await downloadModel(true, (p) => patch({ progress: p }), download.signal);
     setSpeechPreferences({ consent: true, engine: "kokoro" });
+    void wakeSpeechOutput().catch(()=>{});
     patch({
       cached: true,
       message: "模型已校验并缓存。可在空闲时准备选中词，仅点击后播放。",
@@ -196,7 +197,7 @@ function synthesize(text:string,voice:VoiceId,speed:number,key:string,hash:strin
   }).finally(()=>inFlight.delete(key));
   inFlight.set(key,job);return job;
 }
-export async function speechCacheStats(){return {memory:audioCache.stats(),disk:await persistentCache.stats().catch(()=>null),preparation:{...speechPreparationStats(),backgroundMs:backgroundBudget.spent()}};}
+export async function speechCacheStats(){return {memory:audioCache.stats(),nativeBuffers:bufferCache.stats(),disk:await persistentCache.stats().catch(()=>null),preparation:{...speechPreparationStats(),backgroundMs:backgroundBudget.spent()}};}
 export async function clearSpeechAudioCache(){
   stopSpeech();cacheEpoch++;audioCache.clear();bufferCache.clear();patch({readyRevision:(state.readyRevision??0)+1});await persistentCache.clear();
 }
@@ -235,8 +236,8 @@ export async function prepareSpeech(texts:string[],options:PreparationOptions={}
   }
   if(options.sentence?.trim()&&options.sentence.length<=360)jobs.push({text:options.sentence,voice:voiceForAccent(prefs,prefs.accent)});
   if(options.sentenceAccents&&options.sentence?.trim()&&options.sentence.length<=360)jobs.push({text:options.sentence,voice:voiceForAccent(prefs,prefs.accent==='us'?'gb':'us')});
-  if(words[1]){jobs.push({text:words[1],voice:voiceForAccent(prefs,prefs.accent)});if(options.sentenceAccents)jobs.push({text:words[1],voice:voiceForAccent(prefs,prefs.accent==='us'?'gb':'us')});}
   for(const text of (options.adjacentSentences??[]).slice(0,1))if(text.trim()&&text.length<=360)jobs.push({text,voice:voiceForAccent(prefs,prefs.accent)});
+  if(words[1]){jobs.push({text:words[1],voice:voiceForAccent(prefs,prefs.accent)});if(options.sentenceAccents)jobs.push({text:words[1],voice:voiceForAccent(prefs,prefs.accent==='us'?'gb':'us')});}
   const started=performance.now();
   for(const {text,voice} of jobs.slice(0,6)){
     if(obsolete()||performance.now()-started>30000){preparation.discarded++;return;}
@@ -394,7 +395,12 @@ function systemPlay(
     },
   });
 }
-export async function playSpeech(text: string, override?: VoiceId) {
+// Explicit interaction only: wake an authorized output without starting any source.
+export async function wakeSpeechOutput(){
+ if(!state.preferences.consent||state.preferences.engine!=="kokoro"||typeof AudioContext==='undefined'||context?.state==='running')return;
+ context??=new AudioContext({latencyHint:"interactive"});await context.resume();
+}
+export async function playSpeech(text: string, override?: VoiceId, options:{prepareOnly?:boolean}={}) {
   const clickStarted=performance.now();
   stopSpeech();
   const token = generation;
@@ -417,6 +423,7 @@ export async function playSpeech(text: string, override?: VoiceId) {
   try {
     const prefs = state.preferences;
     if (prefs.engine === "system" && !override) {
+      if(options.prepareOnly){patch({phase:"idle",activeText:text,message:"系统语音不支持音频预生成；请选择 Kokoro 或直接播放系统语音。"});return;}
       patch({ activeText: text });
       systemPlay(text, token);
       return;
@@ -432,6 +439,7 @@ export async function playSpeech(text: string, override?: VoiceId) {
     if (!prefs.consent || !hasModel) {
       if (generation !== token) return;
       patch({ cached: hasModel, activeText: text });
+      if(options.prepareOnly){patch({phase:"idle",message:!prefs.consent?"请先在数据与设置启用本地 AI 发音。":"本地模型尚未完整缓存，请在数据与设置下载。"});return;}
       systemPlay(text,token,(!prefs.consent ? "尚未确认启用 Kokoro。" : "Kokoro 模型缓存不完整或未下载。")+"当前使用系统本地声音；请到「数据与设置」检查。",override);
       return;
     }
@@ -450,6 +458,7 @@ export async function playSpeech(text: string, override?: VoiceId) {
       });
     }
     if (!audio || generation !== token) return;
+    if(options.prepareOnly){prepareBuffer(cacheKey,audio);patch({phase:"idle",activeText:text,message:""});return;}
     const bufferStarted=performance.now();
     let buffer=bufferCache.get(cacheKey)?.buffer;
     if(!buffer){buffer=context.createBuffer(1,audio.audio.length,audio.sampleRate);buffer.copyToChannel(audio.audio,0);bufferCache.set(cacheKey,{audio:audio.audio,buffer});}
@@ -506,6 +515,7 @@ export async function playSpeech(text: string, override?: VoiceId) {
   } catch (e) {
     if (generation !== token) return;
     const detail = e instanceof Error ? e.message : "AI 语音不可用。";
+    if(options.prepareOnly){patch({phase:"idle",activeText:text,message:detail+" 未播放，请重试或在设置选择本地系统语音。"});return;}
     try {
       systemPlay(text, token, detail + " 已切换系统本地声音。", override);
     } catch {

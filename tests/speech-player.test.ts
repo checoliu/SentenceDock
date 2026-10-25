@@ -549,3 +549,18 @@ it('model warmup is consent/cache-only and reuses the same worker without sound'
 it('an idle model warmup cannot supersede foreground speech generation',async()=>{
  const player=await import('../src/speech/player');const play=player.playSpeech('foreground speech');await vi.waitFor(()=>expect(frames).toHaveLength(1));const warm=player.warmSpeechModel();await settle();complete(0);await Promise.all([play,warm]);expect(starts).toBe(1);
 });
+it('explicit prepare-first never autoplays and the next prepared click bypasses inference',async()=>{
+ const player=await import('../src/speech/player');const prepare=player.playSpeech('interesting','bf_emma',{prepareOnly:true});await vi.waitFor(()=>expect(frames).toHaveLength(1));complete(0);await prepare;expect(starts).toBe(0);expect(player.speechReadiness('interesting','bf_emma')).toBe(true);await player.playSpeech('interesting','bf_emma');expect(starts).toBe(1);expect(frames).toHaveLength(1);
+});
+it('prepare-first with no model reports the missing model without system fallback or audio',async()=>{
+ model.modelCached.mockResolvedValue(false);const player=await import('../src/speech/player');await player.playSpeech('interesting','bf_emma',{prepareOnly:true});expect(frames).toHaveLength(0);expect(starts).toBe(0);expect(player.speechReadiness('interesting','bf_emma')).toBe(false);
+});
+it('awakens an authorized audio output without synthesis or automatic playback',async()=>{
+ const player=await import('../src/speech/player');await player.wakeSpeechOutput();expect(frames).toHaveLength(0);expect(starts).toBe(0);
+});
+it('prepare-only cannot speak even when the selected engine is system TTS',async()=>{
+ const speak=vi.fn();vi.stubGlobal('SpeechSynthesisUtterance',class{constructor(public text:string){}});vi.stubGlobal('speechSynthesis',{getVoices:()=>[{name:'Local',voiceURI:'local',lang:'en-US',localService:true}],speak,cancel:vi.fn()});const player=await import('../src/speech/player');player.setSpeechPreferences({engine:'system'});await player.playSpeech('word',undefined,{prepareOnly:true});expect(speak).not.toHaveBeenCalled();
+});
+it('retains a nearby sentence inside the bounded six-job plan rather than dropping it behind both keyword accents',async()=>{
+ vi.spyOn(document,'visibilityState','get').mockReturnValue('visible');const player=await import('../src/speech/player');const prep=player.prepareSpeech(['interesting','realized'],{sentence:'Current sentence.',bothAccents:true,sentenceAccents:true,adjacentSentences:['Nearby sentence.']});for(let i=0;i<6;i++){await vi.waitFor(()=>expect(frames).toHaveLength(i+1));complete(i);}await prep;expect(frames.map(f=>f.data.text)).toContain('Nearby sentence.');expect(starts).toBe(0);
+});

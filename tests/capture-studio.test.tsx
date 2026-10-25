@@ -13,10 +13,11 @@ afterEach(() => {
   cleanup();
   vi.useRealTimers();
 });
-it("freezes and corrects text for the panel, clears selection on resume, and releases resources on unmount", async () => {
+it("freezes a reader snapshot, resumes live text and releases resources on unmount", async () => {
   const stop = vi.fn(),
     terminate = vi.fn(async () => {}),
-    onSubtitle = vi.fn();
+    onSubtitle = vi.fn(),
+    onFreeze = vi.fn();
   const track = {
     stop,
     addEventListener: () => {},
@@ -38,20 +39,20 @@ it("freezes and corrects text for the panel, clears selection on resume, and rel
     isSelf: () => false,
   };
   const app = render(
-    <CaptureStudio onSubtitle={onSubtitle} createDependencies={() => deps} />,
+    <CaptureStudio onSubtitle={onSubtitle} onFreeze={onFreeze} createDependencies={() => deps} />,
   );
   fireEvent.click(screen.getByRole("button", { name: "开始共享画面" }));
   await waitFor(() =>
     expect(screen.getByRole("button", { name: "冻结当前字幕" })).toBeTruthy(),
   );
+  await waitFor(()=>expect(onSubtitle).toHaveBeenLastCalledWith(expect.objectContaining({text:"A small discovery."})));
   fireEvent.click(screen.getByRole("button", { name: "冻结当前字幕" }));
-  fireEvent.change(screen.getByLabelText("修正冻结字幕"), {
-    target: { value: "The hospital is nearby." },
-  });
+  expect(onFreeze).toHaveBeenCalledOnce();
+  expect(screen.queryByLabelText("修正冻结字幕")).toBeNull();
   await waitFor(() =>
     expect(onSubtitle).toHaveBeenLastCalledWith(
       expect.objectContaining({
-        text: "The hospital is nearby.",
+        text: "A small discovery.",
         frozen: true,
       }),
     ),

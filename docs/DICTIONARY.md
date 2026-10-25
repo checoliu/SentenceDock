@@ -101,3 +101,11 @@ P0 实际结果：重点词15→26/26，常用106→139/140，CET-4学习样本5
 ### V0.3.1 展示规范化
 
 无新增词库或授权来源。保留全部原始分片；仅对同词性、标点空格等价中文去重，或在明确同sourceSense及相同限定标签/领域时合并中文别名。不同核心义项保留，未知词性明确显示，不凭EWN英文生成中文。advance的预先/提前别名合并；不足的常用义项仍须以后核实数据，不冒充已完整。缺词本地记录上限100词，不存原句或外发。
+
+## V0.3.3 当前词形修复
+
+interesting的当前英文形容词和IPA已存在，但中文缺失，原先补入interest动词义，造成词性误导。新增4个当前词形的字面中文补充，不改原始a–z词库：interesting“有趣的；有意思”、interested“感兴趣的；有兴趣的”、learned“博学的；有学问的”、learning名词“学习”。不编造“引人入胜的”等未收录译义。
+
+三个旧式中文页面没有词性标题且分类标签不可靠；仅选择与本地Simple Wiktionary明确形容词词条相符的字面义项，不机械套用分类。learning来自English Wiktionary明确noun/Mandarin翻译字段。固定修订号、原文SHA-256、字面选择与POS核对说明见scripts/lexical-v033-supplement.json及public/dictionary/v03-manifest.json。维护脚本apply_lexical_v033.py可幂等重放，原始文本保持原样，展示层统一简体。
+
+2026-10-25重新核对[Wiktionary版权声明](https://en.wiktionary.org/wiki/Wiktionary:Copyrights)：选用CC BY-SA 4.0，保留Wiktionary contributors及逐词条修订/历史链接；复用已有协议全文，不抓取商业词典、引文或音频，不更改应用代码许可证。原形释义保留在“原形与词义参考”，不作为已有当前词形中文义的替代；手动释义仍优先且不重写旧记录。

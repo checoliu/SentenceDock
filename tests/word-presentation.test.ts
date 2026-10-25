@@ -26,3 +26,6 @@ it('removes invalid nested learning content and leaves only usable modules',()=>
 });
 
 it('retains primary-language nouns and adjectives as independent groups without reclassifying a proper name',()=>{const v=buildWordPresentation(result('English',[entry('English','noun','英语'),entry('English','adj','英语的；英格兰的'),entry('English','name','姓氏')]),null,'I learn English.');expect(v.groups.map(g=>g.pos)).toEqual(['noun','adj','name']);});
+it('does not leave context evidence after removing an invalid template sense with a matching example',()=>{
+ const dirty={...details,entries:[{...details.entries[0],senses:[{id:'invalid',definition:'{{broken}}',tags:[],examples:[{text:'We learn English.'}],synonyms:[],antonyms:[],derived:[],frames:[]}]}]};expect(buildWordPresentation(result('learning',[]),dirty,'We learn English.').context).toBeNull();
+});

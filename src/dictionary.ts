@@ -1,7 +1,7 @@
 import {buildWordPresentation} from './word-presentation';
 import { normalizeDictionaryContent } from "./chinese";
 import { normalizeWord, tokenize } from "./domain";
-import { lookupWordDetails, lemmaPartsOfSpeech } from "./word-details";
+import { lookupWordDetails, lemmaPartsOfSpeech, type WordDetails } from "./word-details";
 export interface DictionarySense {
   gloss: string;
   tags: string[];
@@ -429,8 +429,8 @@ export function primaryChineseEntries(result:DictionaryResult):DictionaryEntry[]
  const direct=usable.filter(e=>normalizeWord(e.word)===normalizeWord(result.query));
  return direct.length?direct:usable;
 }
-export function dictionaryMeaning(result: DictionaryResult): string {
+export function dictionaryMeaning(result: DictionaryResult, details:WordDetails|null=null, sentence=""): string {
   const lines:string[]=[];
-  for(const group of buildWordPresentation(result,null,"").groups)for(const sense of group.senses){const line=`${POS_LABELS[group.pos]??group.pos}：${sense.gloss}`;if([...lines,line].join("\n").length<=2000)lines.push(line);}
+  for(const group of buildWordPresentation(result,details,sentence).groups)for(const sense of group.senses){const line=`${POS_LABELS[group.pos]??group.pos}：${sense.gloss}`;if([...lines,line].join("\n").length<=2000)lines.push(line);}
   return lines.join("\n");
 }

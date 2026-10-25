@@ -124,11 +124,6 @@ export function WordEditor({
         if(buildWordPresentation(usable,null,selection.sentence).missingChinese)recordMissingWord(selection.word);
         setResult(usable);
         setLoading(false);
-        if (!manualMeaning.current) {
-          const automatic = dictionaryMeaning(usable);
-          setMeaning(automatic);
-          setOrigin(automatic ? "dictionary" : "manual");
-        }
         if (!manualLemma.current) {
           if (value.expansions.length === 1) setLemma(value.expansions[0]);
           else if (value.lemmas.length === 1) setLemma(value.lemmas[0]);
@@ -146,6 +141,7 @@ export function WordEditor({
       active = false;
     };
   }, [selection.word, selection.sentence, lookup, attempt]);
+  useEffect(()=>{if(result&&!manualMeaning.current){const automatic=dictionaryMeaning(result,details,selection.sentence);setMeaning(automatic);setOrigin(automatic?"dictionary":"manual");}},[result,details,selection.sentence]);
   function useSense(text: string) {
     manualMeaning.current = true;
     setMeaning(text.slice(0, 2000));
@@ -233,7 +229,7 @@ export function WordEditor({
       {inflectionLabels(model.inflections).length>0&&<p className="inflection-note">{inflectionLabels(model.inflections).map(f=>f.root+' 的'+f.label).join('；')}</p>}
       </section>}
       {(Boolean(existing?.meaning&&existing.meaningOrigin==="dictionary")||Boolean(result?.expansions.length)||currentPhonetics.length>0)&&<div className="word-secondary-data">
-        {existing?.meaning&&existing.meaningOrigin==="dictionary"&&<details className="previous-auto-meaning"><summary>之前保存的自动释义</summary><p>{existing.meaning}</p>{result&&dictionaryMeaning(result)&&dictionaryMeaning(result)!==existing.meaning&&<button type="button" className="text-button" onClick={()=>{manualMeaning.current=true;setMeaning(dictionaryMeaning(result));setOrigin("dictionary");}}>采用当前词形释义</button>}</details>}
+        {existing?.meaning&&existing.meaningOrigin==="dictionary"&&<details className="previous-auto-meaning"><summary>之前保存的自动释义</summary><p>{existing.meaning}</p>{result&&dictionaryMeaning(result,details,selection.sentence)&&dictionaryMeaning(result,details,selection.sentence)!==existing.meaning&&<button type="button" className="text-button" onClick={()=>{manualMeaning.current=true;setMeaning(dictionaryMeaning(result,details,selection.sentence));setOrigin("dictionary");}}>采用当前词形释义</button>}</details>}
         {result?.expansions.length ? (
           <p>
             缩写展开：{result.expansions.join(" / ")}
@@ -256,7 +252,7 @@ export function WordEditor({
           扩展资料暂时不可用，已有词库与手动编辑仍可使用。请确认本地服务正常后重新打开词卡。
         </p>
       )}
-      {validLearningText(selection.sentence)&&<section className="knowledge-section source-quote" aria-label="来源句子"><h3>来源句子</h3><blockquote>{selection.sentence}</blockquote>{translation&&<p lang="zh">{translation}</p>}{selection.sourceTitle&&<small>— {selection.sourceTitle}</small>}<PronounceButton word={selection.sentence} compact quietPreparation/></section>}
+      {selection.sentence.trim()&&<section className="knowledge-section source-quote" aria-label="来源句子"><h3>来源句子</h3><blockquote>{selection.sentence}</blockquote>{translation&&<p lang="zh">{translation}</p>}{selection.sourceTitle&&<small>— {selection.sourceTitle}</small>}<PronounceButton word={selection.sentence} compact quietPreparation/></section>}
       {differentSource && (
         <div className="saved-source">
           <p>收藏词卡目前关联：{existing!.sourceTitle}</p>

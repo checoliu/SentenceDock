@@ -18,7 +18,7 @@ export function MiniWordCard({selection,existing,busy,onSave,onReturn,lookup=loo
  async function collect(){
   if(existing||!result)return;
   const now=Date.now();
-  const saved=await onSave({id:normalizeWord(selection.word),original:selection.word,lemma:result.expansions.length===1?result.expansions[0]:result.lemmas.length===1?result.lemmas[0]:normalizeWord(selection.word),meaning:dictionaryMeaning(result),meaningOrigin:'dictionary',dictionarySource:'Wiktionary contributors; CC BY-SA 4.0; /dictionary/v03-manifest.json',sentence:selection.sentence,sourceTitle:selection.sourceTitle,status:'new',createdAt:now,updatedAt:now,dueAt:now,reviews:0});
+  const saved=await onSave({id:normalizeWord(selection.word),original:selection.word,lemma:result.expansions.length===1?result.expansions[0]:result.lemmas.length===1?result.lemmas[0]:normalizeWord(selection.word),meaning:dictionaryMeaning(result,details,selection.sentence),meaningOrigin:'dictionary',dictionarySource:'Wiktionary contributors; CC BY-SA 4.0; /dictionary/v03-manifest.json',sentence:selection.sentence,sourceTitle:selection.sourceTitle,status:'new',createdAt:now,updatedAt:now,dueAt:now,reviews:0});
   setFeedback(saved?'已收藏；主页面词库已同步':'保存失败，尚未确认收藏，请返回主页面检查。');
  }
  const groups=buildWordPresentation(result,details,selection.sentence).groups;

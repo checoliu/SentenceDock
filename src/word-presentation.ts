@@ -38,7 +38,8 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
   const same=sense.sourceSense?group.senses.find(s=>s.sourceSense===sense.sourceSense&&s.tags.join()===sense.tags.join()&&s.topics.join()===sense.topics.join()):undefined;
   if(same)same.gloss+='；'+gloss;else group.senses.push(normalized);
  }
- const evidence=contextEvidence(details,sentence);
+ const cleaned=details?cleanLearningDetails(details):null;
+ const evidence=contextEvidence(cleaned,sentence);
  // These are visible grammar candidates, never a unique inferred meaning or deletion of other POS.
  const escaped=key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  const perfect=new RegExp('\\b(?:have|has|had)\\s+'+escaped+'\\b','i').test(sentence)&&inflections.some(f=>f.pos==='verb'&&f.tags.includes('participle'));
@@ -48,7 +49,7 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  for(const group of groups)group.senses.sort((a,b)=>Number(!!b.contextPreferred)-Number(!!a.contextPreferred)||Number(a.tags.some(t=>['rare','dated','obsolete','archaic'].includes(t)))-Number(b.tags.some(t=>['rare','dated','obsolete','archaic'].includes(t)))||Number(!!b.sourceSense)-Number(!!a.sourceSense));
  const order:Record<string,number>={noun:0,verb:1,adj:2,adv:3,prep:4,pron:5,conj:6,det:7,name:8};
  groups.sort((a,b)=>Number(b.pos===candidatePos)-Number(a.pos===candidatePos)||Number(!!a.mappedFrom)-Number(!!b.mappedFrom)||(order[a.pos]??9)-(order[b.pos]??9));
- return {query,headword:query.trim(),groups,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:details?cleanLearningDetails(details):null,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
+ return {query,headword:query.trim(),groups,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
 }
 export function hasExtendedLearning(details:WordDetails|null){return !!details?.entries.some(e=>e.forms.length||e.related.length||e.phrases?.length||e.senses.some(s=>s.synonyms.length||s.antonyms.length||s.derived.length||s.frames.length));}
 

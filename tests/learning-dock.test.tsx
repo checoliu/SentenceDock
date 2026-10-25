@@ -15,3 +15,9 @@ it('clamps saved positions, snaps safely and rejects invalid stored coordinates'
 it('keeps full text in the compact card and invokes the main learning action',()=>{
  render(<LearningDock {...props}/>);fireEvent.click(screen.getByRole('button',{name:'展开迷你学习卡'}));expect(screen.getByRole('dialog').textContent).toContain(props.subtitle.text);fireEvent.click(screen.getByRole('button',{name:'展开完整学习'}));expect(props.onFull).toHaveBeenCalled();
 });
+it('can freeze live OCR while the displayed complete history sentence is already frozen for word learning',async()=>{
+ const {CompactLearning}=await import('../src/components/LearningDock');const freeze=vi.fn();render(<CompactLearning {...props} onFreeze={freeze}/>);fireEvent.click(screen.getByRole('button',{name:'冻结字幕'}));expect(freeze).toHaveBeenCalledOnce();
+});
+it('anchors an opening card to the orb rather than reserving a fictitious 320px height',()=>{
+ render(<LearningDock {...props}/>);fireEvent.click(screen.getByRole('button',{name:'展开迷你学习卡'}));expect(screen.getByRole('dialog').style.bottom).toBe('20px');
+});

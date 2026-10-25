@@ -208,11 +208,11 @@ it("clears a stale black-screen notice when the same readable subtitle returns",
   expect(f.session.state.accepted).toBe(1);
   await f.session.stop();
 });
-it("rejects visual recursion marker rather than turning it into a learning sentence", async () => {
+it.each(["SENTENCEDOCK_CAPTURE_GUARD","SentenceDock Local Learning"])("rejects visual recursion marker %s rather than turning it into a learning sentence", async (marker) => {
   vi.useFakeTimers();
   const f = fixture();
   f.worker.recognize.mockResolvedValue({
-    text: "SENTENCEDOCK_CAPTURE_GUARD",
+    text: marker,
     confidence: 99,
   });
   await f.session.start();

@@ -27,7 +27,7 @@ export function FloatingLearning(props:FloatingProps){
     {props.state.notice&&<p className="pip-notice" role="status">{props.state.notice}</p>}
     {props.historyActions&&<div className="pip-actions"><label>最近句子<select aria-label="悬浮窗最近句子" value={props.historyActions.selectedId??''} onChange={e=>props.historyActions?.onPick(e.target.value||null)}><option value="">当前字幕</option>{recent.map(row=><option key={row.id} value={row.id}>{row.text.slice(0,60)}</option>)}</select></label><button className="text-button" disabled={!props.subtitle.text} onClick={()=>{const old=props.historyActions?.rows.find(r=>r.id===props.historyActions?.selectedId)??props.historyActions?.rows.find(r=>r.text===props.subtitle.text&&r.source===props.subtitle.sourceTitle);if(old)void props.historyActions?.onSave(old);else if(props.subtitle.text){const now=Date.now();void props.historyActions?.onSave({id:'current',text:props.subtitle.text,original:props.subtitle.text,source:props.subtitle.sourceTitle,confidence:props.state.observation?.confidence??0,capturedAt:now,lastSeen:now,needsReview:true,edited:false});}}}>收藏当前句子</button></div>}
     <SubtitleSentence subtitle={{...props.subtitle,frozen:!!props.subtitle.text}} onSelect={props.onSelect}/><PronounceButton word={props.subtitle.text} compact/>
-    <div className="capture-guard" aria-hidden="true">SENTENCEDOCK_CAPTURE_GUARD</div>
+    <div className="capture-guard" aria-hidden="true">SentenceDock Local Learning</div>
     {props.selection&&<MiniWordCard key={props.selection.word+'|'+props.selection.sentence} selection={props.selection} existing={props.words.find(word=>word.id===normalizeWord(props.selection!.word))} busy={props.busy} onSave={props.onSave} onReturn={returnToMain}/>}
   </main>,child.document.body)}
  </div>;

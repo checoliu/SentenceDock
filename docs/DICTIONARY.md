@@ -104,7 +104,7 @@ P0 实际结果：重点词15→26/26，常用106→139/140，CET-4学习样本5
 
 ## V0.3.3 当前词形修复
 
-interesting的当前英文形容词和IPA已存在，但中文缺失，原先补入interest动词义，造成词性误导。新增4个当前词形的字面中文补充，不改原始a–z词库：interesting“有趣的；有意思”、interested“感兴趣的；有兴趣的”、learned“博学的；有学问的”、learning名词“学习”。不编造“引人入胜的”等未收录译义。
+interesting的当前英文形容词和IPA已存在，但中文缺失，原先补入interest动词义，造成词性误导。新增4个当前词形的字面中文补充，不改原始a–z词库：interesting“有趣的；有意思”、interested“感兴趣的；有兴趣的”、learned形容词“博学的；有学问的”及动词“学习”、learning名词“学习”。不编造“引人入胜的”等未收录译义。
 
 三个旧式中文页面没有词性标题且分类标签不可靠；仅选择与本地Simple Wiktionary明确形容词词条相符的字面义项，不机械套用分类。learning来自English Wiktionary明确noun/Mandarin翻译字段。固定修订号、原文SHA-256、字面选择与POS核对说明见scripts/lexical-v033-supplement.json及public/dictionary/v03-manifest.json。维护脚本apply_lexical_v033.py可幂等重放，原始文本保持原样，展示层统一简体。
 

@@ -271,7 +271,7 @@ export function CaptureStudio({
         </details>
         </details>
         <div className="capture-guard" aria-hidden="true">
-          SENTENCEDOCK_CAPTURE_GUARD
+          SentenceDock Local Learning
         </div>
       </section>
       {onReadExcerpts&&<button type="button" className="button secondary excerpt-link" onClick={onReadExcerpts}>前往阅读空间 · 字幕摘录</button>}

@@ -82,7 +82,7 @@ export function cleanSubtitle(raw: string, confidence: number): string | null {
   )
     return null;
   // A visible self-capture marker is also useful for window/monitor shares, where Capture Handle is unavailable.
-  if (/SENTENCEDOCK[_ -]CAPTURE[_ -]GUARD/i.test(text)) return null;
+  if (/SENTENCEDOCK[_ -]CAPTURE[_ -]GUARD|SENTENCEDOCK[\s·-]+LOCAL[\s·-]+LEARNING/i.test(text)) return null;
   return text;
 }
 export function captureError(error: unknown): string {
@@ -266,7 +266,7 @@ export class CaptureSession {
         return;
       this.update({ocrMs:Date.now()-started});
       this.failures = 0;
-      if (/SENTENCEDOCK[_ -]CAPTURE[_ -]GUARD/i.test(result.text)) {
+      if (/SENTENCEDOCK[_ -]CAPTURE[_ -]GUARD|SENTENCEDOCK[\s·-]+LOCAL[\s·-]+LEARNING/i.test(result.text)) {
         await this.stop();
         this.update({
           error:

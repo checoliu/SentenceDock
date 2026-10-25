@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-25T13:29:47.786Z",
+  "browser": "156.0.8078.48",
+  "aiWasInFlight": true,
+  "newKokoroInference": 0,
+  "newQwenFromPlay": 0,
+  "metrics": {
+    "loadMs": 0,
+    "generateMs": 0,
+    "duration": 2.5763333333333334,
+    "resumeMs": 0,
+    "bufferMs": 0.09999999403953552,
+    "estimatedSignalMs": 279.85833330949146,
+    "firstSignalMs": 249.625,
+    "skippedLeadMs": 148.66666666666666,
+    "outputLatencyMs": 29.333333333333332,
+    "firstChunkMs": 4120.5,
+    "cold": false,
+    "cacheHit": true,
+    "cacheTier": "memory",
+    "clickToAudioMs": 1.0999999940395355
+  },
+  "aiAfter": "AI 生成 · Qwen · 待核对\n\nAI超时或已取消，原文与词典保留。\n\n231 ms",
+  "errors": [],
+  "note": "Real cached AudioBufferSource start while actual Qwen request was in flight. Playback preempts AI; clickToAudio is scheduling, not acoustic onset. Dedicated local-only Chrome/context; unchanged am_michael voice. No user Chrome or learning data."
+}

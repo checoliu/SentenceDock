@@ -1,0 +1,3 @@
+import {expect,it} from 'vitest';
+import {localAI351QualityGate} from '../src/ai/quality-gate';
+it('requires form threshold, reference-reviewed semantics and zero unsafe automatic OCR edits; abstention is not a correct answer',()=>{const good={primaryTotal:50,formCorrect:47,posCorrect:49,semanticTotal:76,semanticCorrect:72,semanticReviewed:true,requiredAmbiguities:3,ambiguitiesPreserved:3,unsafeAutoEdits:0,performancePassed:true};expect(localAI351QualityGate(good).passed).toBe(true);for(const bad of [{formCorrect:46},{semanticReviewed:false},{semanticTotal:0},{ambiguitiesPreserved:2},{unsafeAutoEdits:1},{performancePassed:false}])expect(localAI351QualityGate({...good,...bad}).passed).toBe(false);});

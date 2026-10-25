@@ -1,0 +1,434 @@
+{
+  "baseline": "f8d128d",
+  "total": 30,
+  "counts": {
+    "data-error": 0,
+    "model-error": 26,
+    "label-definition": 3,
+    "context-ambiguity": 1
+  },
+  "note": "30个主集不匹配逐项保留。数据错误确认0不代表参考无歧义；w12,w46有次级标签/词性分析争议。原76用法/50OCR及历史评分均未修改。",
+  "items": [
+    {
+      "id": "w01",
+      "input": {
+        "word": "learned",
+        "sentence": "A learned scholar gave the lecture."
+      },
+      "actual": "past_participle",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "label-definition",
+      "reason": "派生来源与当前词性中的屈折混用；词汇化形容词/名词自身可为base，来源另列。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w02",
+      "input": {
+        "word": "learned",
+        "sentence": "Yesterday she learned a new word."
+      },
+      "actual": "past_participle",
+      "frozenExpected": [
+        "past"
+      ],
+      "category": "model-error",
+      "reason": "有主语的独立过去时谓语，无完成/被动助动词，却判过去分词。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w05",
+      "input": {
+        "word": "lead",
+        "sentence": "This pipe is made of lead."
+      },
+      "actual": "plural",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w06",
+      "input": {
+        "word": "lead",
+        "sentence": "The detective followed a new lead."
+      },
+      "actual": "plural",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w10",
+      "input": {
+        "word": "read",
+        "sentence": "I read the book."
+      },
+      "actual": "base",
+      "frozenExpected": [
+        "unknown"
+      ],
+      "category": "context-ambiguity",
+      "reason": "原形/过去式同形，原句无时间线索，必须unknown且不确定，不能猜异读。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w11",
+      "input": {
+        "word": "interesting",
+        "sentence": "This is an interesting story."
+      },
+      "actual": "present_participle",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "label-definition",
+      "reason": "派生来源与当前词性中的屈折混用；词汇化形容词/名词自身可为base，来源另列。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w12",
+      "input": {
+        "word": "interested",
+        "sentence": "She is interested in history."
+      },
+      "actual": "present_participle",
+      "frozenExpected": [
+        "base",
+        "past_participle"
+      ],
+      "category": "model-error",
+      "reason": "-ed被标成present_participle，拼写即不成立；形容词/分词边界另有定义重叠。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w13",
+      "input": {
+        "word": "learning",
+        "sentence": "Learning takes time."
+      },
+      "actual": "present_participle",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "label-definition",
+      "reason": "派生来源与当前词性中的屈折混用；词汇化形容词/名词自身可为base，来源另列。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w15",
+      "input": {
+        "word": "realized",
+        "sentence": "I realized that I was wrong."
+      },
+      "actual": "past_participle",
+      "frozenExpected": [
+        "past"
+      ],
+      "category": "model-error",
+      "reason": "有主语的独立过去时谓语，无完成/被动助动词，却判过去分词。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w16",
+      "input": {
+        "word": "record",
+        "sentence": "Keep a record of your work."
+      },
+      "actual": "plural",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w18",
+      "input": {
+        "word": "present",
+        "sentence": "I bought a present for her."
+      },
+      "actual": "present_participle",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w19",
+      "input": {
+        "word": "present",
+        "sentence": "They will present their findings."
+      },
+      "actual": "present_participle",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w20",
+      "input": {
+        "word": "present",
+        "sentence": "All students are present today."
+      },
+      "actual": "present_participle",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w22",
+      "input": {
+        "word": "close",
+        "sentence": "The station is close to my home."
+      },
+      "actual": "present_participle",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w23",
+      "input": {
+        "word": "wind",
+        "sentence": "The wind is strong today."
+      },
+      "actual": "plural",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w25",
+      "input": {
+        "word": "tear",
+        "sentence": "A tear rolled down her cheek."
+      },
+      "actual": "third_person",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w27",
+      "input": {
+        "word": "minute",
+        "sentence": "Wait for one minute."
+      },
+      "actual": "plural",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w28",
+      "input": {
+        "word": "minute",
+        "sentence": "The scientist noticed a minute difference."
+      },
+      "actual": "plural",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w31",
+      "input": {
+        "word": "object",
+        "sentence": "A heavy object fell from the shelf."
+      },
+      "actual": "plural",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w33",
+      "input": {
+        "word": "refuse",
+        "sentence": "The workers collected the refuse."
+      },
+      "actual": "plural",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w36",
+      "input": {
+        "word": "content",
+        "sentence": "She feels content with her life."
+      },
+      "actual": "present_participle",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w37",
+      "input": {
+        "word": "permit",
+        "sentence": "You need a permit to park here."
+      },
+      "actual": "plural",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w39",
+      "input": {
+        "word": "produce",
+        "sentence": "These factories produce cars."
+      },
+      "actual": "present_participle",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w40",
+      "input": {
+        "word": "produce",
+        "sentence": "The market sells fresh produce."
+      },
+      "actual": "plural",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w43",
+      "input": {
+        "word": "live",
+        "sentence": "They live near the river."
+      },
+      "actual": "present_participle",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w44",
+      "input": {
+        "word": "live",
+        "sentence": "We watched a live broadcast."
+      },
+      "actual": "present_participle",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w45",
+      "input": {
+        "word": "English",
+        "sentence": "English is widely spoken."
+      },
+      "actual": "plural",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w46",
+      "input": {
+        "word": "English",
+        "sentence": "She teaches English literature."
+      },
+      "actual": "plural",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "English没有复数词形；其名词作定语/形容词词性有分析差异，不强制把该差异算语言错误。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w47",
+      "input": {
+        "word": "advance",
+        "sentence": "They paid an advance before the work began."
+      },
+      "actual": "plural",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    },
+    {
+      "id": "w49",
+      "input": {
+        "word": "advance",
+        "sentence": "We made an advance booking."
+      },
+      "actual": "present_participle",
+      "frozenExpected": [
+        "base"
+      ],
+      "category": "model-error",
+      "reason": "标签与词典表面词形不符；无可验证的屈折变化，不能将词义/词性当词形。",
+      "dataErrorConfirmed": false
+    }
+  ]
+}

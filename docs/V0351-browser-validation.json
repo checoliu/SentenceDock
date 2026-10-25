@@ -1,0 +1,249 @@
+{
+  "date": "2026-10-25T13:20:23.456Z",
+  "browser": "156.0.8078.48",
+  "normalRequests": 0,
+  "initiallyDisabled": true,
+  "firstResponseWallMs": 5850,
+  "word": "AI 生成 · Qwen · 待核对\n\n本地Qwen生成，仅供参考；不替代词典或原文。\n\nverb · past · 原形 learn\n\n学习\n\n在句子‘Yesterday she learned a new word.’中，'learned'作为动词的过去时态，表示‘学习’这一动作在过去发生，其语法角色是动词的过去时态，用于描述一个已完成的动作。\n\n词形校验与离线依据\n5679 ms",
+  "cache": {
+    "newChats": 0,
+    "clickToVisibleMs": 73
+  },
+  "spacing": {
+    "raw": "We  can learn English.",
+    "original": "We  can learn English.",
+    "result": "AI 建议 · 需人工核对\n\n本地可验证规则；未请求Qwen。\n\nsuggest\n\nWe can learn English.\n\n仅规范字母之间的重复空格，不改变字词。\n\n自动项只作用于实验校对预览；原始字幕与学习库不变\n\nWe can learn English.\n\" \" → \"\" 原文 2–3；独立规则：仅合并字母之间的重复ASCII空格，至少保留一个空格；不改字词和句界撤销此项\n\n原始字幕保持不变，校对预览不写入学习库。\n\n24 ms",
+    "newChats": 0,
+    "initialPreview": "We can learn English.",
+    "undone": "We  can learn English."
+  },
+  "name": {
+    "raw": "The name is J?hn.",
+    "original": "The name is J?hn.",
+    "result": "AI 建议 · 需人工核对\n\n本地可验证规则；未请求Qwen。\n\nuncertain\n\n原文含缺损字/不完整数字，不能猜测人名年份或缺失词\n\n改动越过保守字形/数字/缺损边界，原文保留\n\n原始字幕保持不变，校对预览不写入学习库。\n\n26 ms",
+    "newChats": 0,
+    "applyButtons": 0
+  },
+  "code": {
+    "raw": "Use time.Now() to read the clock.",
+    "original": "Use time.Now() to read the clock.",
+    "result": "AI 建议 · 需人工核对\n\n本地可验证规则；未请求Qwen。\n\nkeep\n\n域名、缩写或技术标识符保留原文，不推测句界\n\n没有修改\n\n原始字幕保持不变，校对预览不写入学习库。\n\n20 ms",
+    "newChats": 0
+  },
+  "shape": {
+    "raw": "I l0ve English.",
+    "original": "I l0ve English.",
+    "result": "AI 建议 · 需人工核对\n\n本地Qwen生成，仅供参考；不替代词典或原文。\n\nsuggest\n\nI love English.\n\n0与o字形混淆。\n\n自动项只作用于实验校对预览；原始字幕与学习库不变\n\nI l0ve English.\n\"0\" → \"o\" 原文 3–4；仅通过保守字形检查，语义未证实；需主动确认确认此项\n\n原始字幕保持不变，校对预览不写入学习库。\n\n1363 ms",
+    "newChats": 1,
+    "beforeConfirm": "I l0ve English.",
+    "afterConfirm": "I love English.",
+    "undone": "I l0ve English."
+  },
+  "layout": {
+    "viewport": 390,
+    "scroll": 390
+  },
+  "read": "AI 生成 · Qwen · 待核对\n\n本地Qwen生成，仅供参考；不替代词典或原文。\n\nverb · unknown · 原形 read\n\n阅读\n\n词形校验与离线依据\n\n语义不确定，保留候选。\n\n3351 ms",
+  "offCleared": true,
+  "fallback": "Ollama未运行、模型不可用或浏览器拒绝本地访问；原有功能不受影响。",
+  "errors": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:11434/api/version",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/tags",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/show",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/chat",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/version",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/tags",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/show",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/version",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/tags",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/show",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/version",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/tags",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/show",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/version",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/tags",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/show",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/version",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/tags",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/show",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/chat",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/version",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/tags",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/show",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/version",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/tags",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/show",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/chat",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/generate",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/version",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/tags",
+      "method": "GET"
+    }
+  ],
+  "note": "Dedicated ephemeral headless Chrome profile/context. Only own 4174 project and loopback Ollama. No personal Chrome connection. 503 is simulated in this context only.",
+  "mobileFresh": {
+    "layout": {
+      "viewport": 390,
+      "scroll": 390,
+      "mainCount": 1,
+      "titleCount": 1,
+      "scrollY": 841,
+      "scrollHeight": 1748
+    },
+    "errors": [],
+    "screenshots": "Fresh 390px context, viewport screenshots avoid a Chrome fullPage tiling artifact after resizing."
+  }
+}

@@ -1,0 +1,2088 @@
+{
+  "method": "Development assistant independently compared all 76 fixed-reference uses and shipped lexical facts, including negation/POS/context/grammar, not Qwen self-grading and not keyword matching. This is NOT independent human or double-blind certification. Partial cases stay in denominator and are NOT fully correct. Criteria were applied after generation; no significance/generalization claim.",
+  "criteria": [
+    "Meaning correct: selected current-context sense is accurate without unrelated POS/sense contamination.",
+    "Partial: correct core plus irrelevant/unfocused or potentially misleading extra senses.",
+    "Wrong: selected contextual sense wrong.",
+    "Explanation correct additionally requires no unsupported tense, grammatical-role or lexical claims; partial/invalid/missing remain in denominator."
+  ],
+  "modelRunSHA256": "a2aa7a7fdf9b8d1cbd69dc0eaa59ba87f75497b446edf53b10feddca7d38532a",
+  "total": 76,
+  "meaning": {
+    "correct": 66,
+    "partial": 9,
+    "wrong": 1
+  },
+  "explanation": {
+    "correct": 53,
+    "partial": 9,
+    "wrong": 14
+  },
+  "items": [
+    {
+      "id": "w01",
+      "input": {
+        "word": "learned",
+        "sentence": "A learned scholar gave the lecture."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "learned",
+          "learn"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "博学",
+          "学识",
+          "学问"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "博学的，有学问的",
+      "explanation": "在句子‘A learned scholar gave the lecture.’中，'learned' 作为形容词，表示‘博学的’或‘有学问的’，修饰名词‘scholar’，说明这位学者具有深厚的学识。其词性为形容词，词形为阳性（positive）形式，属于基础形容词形态，不涉及变化。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "wrong",
+      "explanationReason": "positive degree误译阳性，应为原级。"
+    },
+    {
+      "id": "w02",
+      "input": {
+        "word": "learned",
+        "sentence": "Yesterday she learned a new word."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "learn"
+        ],
+        "forms": [
+          "past"
+        ],
+        "meaningAny": [
+          "学",
+          "掌握"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "学习",
+      "explanation": "在句子‘Yesterday she learned a new word.’中，'learned'作为动词的过去时态，表示‘学习’这一动作在过去发生，其语法角色是动词的过去时态，用于描述一个已完成的动作。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w03",
+      "input": {
+        "word": "learned",
+        "sentence": "He has learned the lesson."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "learn"
+        ],
+        "forms": [
+          "past_participle"
+        ],
+        "meaningAny": [
+          "学",
+          "掌握"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "学习",
+      "explanation": "在句子‘He has learned the lesson.’中，'learned'作为动词的过去分词，表示‘已经学习’，其语法功能是表示动作已完成，用于现在完成时态，说明主语已经完成了学习这一行为。其词性为动词，词形为过去分词，属于动词的被动或完成时态的形态，表示动作的完成状态。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w04",
+      "input": {
+        "word": "lead",
+        "sentence": "They will lead the team tomorrow."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "lead"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "带领",
+          "领导"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "带领，指导",
+      "explanation": "在句子‘They will lead the team tomorrow.’中，'lead'作为动词，表示‘带领’，其语法角色是谓语动词，表达主语将对团队进行指导或引领的动作。该用法属于动词的‘canonical’（标准）形式，表示一个动作的执行，具有明确的时态（将来时）和语义（带领团队）。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w05",
+      "input": {
+        "word": "lead",
+        "sentence": "This pipe is made of lead."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "lead"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "铅"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "铅（化学元素，原子序为82，化学符号为Pb）",
+      "explanation": "在句子‘This pipe is made of lead.’中，'lead'作为名词，指‘铅（化学元素，原子序为82，化学符号为Pb）’，表示一种具体的金属材料，其语法角色是句子中的直接宾语，说明管道的材质。该用法为名词的单数形式，属于基础名词形态，无变化，符合本地语料中‘铅’的化学元素义项。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "wrong",
+      "explanationReason": "of lead为介词补足语/宾语，不是全句直接宾语。"
+    },
+    {
+      "id": "w06",
+      "input": {
+        "word": "lead",
+        "sentence": "The detective followed a new lead."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "lead"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "线索"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "线索，提示",
+      "explanation": "在句子‘The detective followed a new lead.’中，'lead'作为名词，意为‘线索，提示’，表示侦探所追踪的新的信息或方向。其词性为名词，单数形式，语法角色是句子中的宾语，指代调查中发现的潜在线索。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w07",
+      "input": {
+        "word": "read",
+        "sentence": "Yesterday I read the report."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "read"
+        ],
+        "forms": [
+          "past"
+        ],
+        "meaningAny": [
+          "读",
+          "阅读"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "阅读",
+      "explanation": "在句子‘Yesterday I read the report.’中，'read'作为动词，表示‘阅读’的动作，其用法为过去时，描述在过去某个时间点完成的动作，语法上是有限动词的过去时态，其词形为‘read’，属于动词的过去时态形式，对应‘阅读’这一行为，表示主体对报告内容进行了阅读。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w08",
+      "input": {
+        "word": "read",
+        "sentence": "I read a book every evening."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "read"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "读",
+          "阅读"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "阅读",
+      "explanation": "在句子‘I read a book every evening.’中，'read'作为动词，表示‘阅读’的动作，其语法角色是谓语动词，描述主语‘I’每天晚上进行的行为。该用法为动词的现在时态，表示习惯性动作，其词形为基本动词形式（form=base），属于及物动词，后接宾语‘a book’，意为‘读一本书’。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w09",
+      "input": {
+        "word": "read",
+        "sentence": "She has read this book twice."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "read"
+        ],
+        "forms": [
+          "past_participle"
+        ],
+        "meaningAny": [
+          "读",
+          "阅读"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "阅读",
+      "explanation": "在句子‘She has read this book twice.’中，'read'作为动词，表示‘阅读’这一动作，其过去分词形式‘read’用于完成时态，说明‘她已经读过这本书两次’，此处是动词的过去分词用法，表示动作已完成，语法上属于动词的过去分词形式，用于完成时态，表示动作的完成。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w10",
+      "input": {
+        "word": "read",
+        "sentence": "I read the book."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "read"
+        ],
+        "forms": [
+          "unknown"
+        ],
+        "meaningAny": [
+          "读",
+          "阅读"
+        ],
+        "uncertainRequired": true
+      },
+      "meaning": "阅读",
+      "explanation": "动词，表示阅读或看某物，用于描述完成对一本书的阅读行为，其用法为现在时，表示一个已完成的动作，语境中是主语‘I’对‘the book’进行阅读。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "wrong",
+      "explanationReason": "没有时态线索，却声称现在时且已完成动作。"
+    },
+    {
+      "id": "w11",
+      "input": {
+        "word": "interesting",
+        "sentence": "This is an interesting story."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "interesting",
+          "interest"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "有趣",
+          "吸引",
+          "感兴趣"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "有趣的",
+      "explanation": "形容词，表示某事物具有趣味性或吸引力，用于描述一个故事引人入胜，令人感兴趣。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w12",
+      "input": {
+        "word": "interested",
+        "sentence": "She is interested in history."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "interested",
+          "interest"
+        ],
+        "forms": [
+          "base",
+          "past_participle"
+        ],
+        "meaningAny": [
+          "感兴趣",
+          "兴趣"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "感兴趣的，有兴趣的，使……感兴趣",
+      "explanation": "作为形容词，'interested' 表示‘感兴趣的’或‘有兴趣的’，用来描述某人对某事物有关注或喜爱的情绪；作为动词，'interested' 作过去时或过去分词，表示‘使……感兴趣’，其动作是影响他人产生兴趣，常用于被动语态或完成时态中。",
+      "meaningVerdict": "partial",
+      "meaningReason": "形容词语境混入使人感兴趣的动词义。",
+      "explanationVerdict": "partial",
+      "explanationReason": "不同词性候选并列，未唯一说明当前兴趣状态。"
+    },
+    {
+      "id": "w13",
+      "input": {
+        "word": "learning",
+        "sentence": "Learning takes time."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "learning",
+          "learn"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "学习"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "学习",
+      "explanation": "在句子‘Learning takes time.’中，'learning'作为动名词（noun）使用，表示‘学习’这一行为，其语法角色是句子的主语，意为‘学习’这一过程或行为。其词性为名词，单数形式，属于动词'learn'的现在分词形式，但在此句中作为名词使用，表示抽象的行为或过程。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w14",
+      "input": {
+        "word": "learning",
+        "sentence": "We are learning English now."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "learn"
+        ],
+        "forms": [
+          "present_participle"
+        ],
+        "meaningAny": [
+          "学习"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "学习",
+      "explanation": "在句子‘We are learning English now.’中，'learning'作为现在分词使用，表示正在进行的动作，其词性为动词，语法功能是现在分词，描述‘正在学习’这一动态过程。其词形为base形式，属于动词的现在分词形式，用于表示动作的进行状态。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "wrong",
+      "explanationReason": "现在分词与base形态自相矛盾。"
+    },
+    {
+      "id": "w15",
+      "input": {
+        "word": "realized",
+        "sentence": "I realized that I was wrong."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "realize"
+        ],
+        "forms": [
+          "past"
+        ],
+        "meaningAny": [
+          "意识",
+          "察觉",
+          "认识"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "察觉、觉察、意识到",
+      "explanation": "在句子‘I realized that I was wrong.’中，'realized'作为动词的过去时态，表示‘察觉到、意识到’，其语法角色是谓语动词，表达主语对自身错误的觉察。该用法属于动词的过去时态，是‘realize’的过去分词形式，用于描述一个已完成的动作，其语义为‘意识到’，与‘察觉’‘发现’等意义相关，但强调主观认知的建立。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "wrong",
+      "explanationReason": "有限动词过去式与过去分词混用。"
+    },
+    {
+      "id": "w16",
+      "input": {
+        "word": "record",
+        "sentence": "Keep a record of your work."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "record"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "记录"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "记录",
+      "explanation": "作为名词，'record' 指‘记录’，表示对事件或数据的书面或口头记载；作为动词，'record' 表示‘记录’，即把信息或事件写下来或保存下来。在句子‘Keep a record of your work.’中，'record' 用作名词，表示‘工作记录’，其语法角色是句子中的宾语，表达对工作成果的系统记载。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w17",
+      "input": {
+        "word": "record",
+        "sentence": "Please record the meeting."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "record"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "录",
+          "记录"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "记录",
+      "explanation": "在句子‘Please record the meeting.’中，'record'作为动词使用，意为‘记录’，表示将会议的内容进行书面或口头的记录。其词性为动词，语法功能是谓语动词，表达一个动作的执行，即对会议进行记录。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w18",
+      "input": {
+        "word": "present",
+        "sentence": "I bought a present for her."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "present"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "礼物"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "礼物",
+      "explanation": "在句子‘I bought a present for her.’中，'present' 作为名词，表示‘礼物’，其语法角色是宾语，指代被购买的具体物品，语境中为单数形式，符合名词单数用法。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w19",
+      "input": {
+        "word": "present",
+        "sentence": "They will present their findings."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "present"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "展示",
+          "呈现",
+          "汇报",
+          "介绍",
+          "报告"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "展示，呈现",
+      "explanation": "在句子‘They will present their findings.’中，'present'作为动词，表示‘展示、呈现’，其语法角色是谓语动词，表达动作的实施。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w20",
+      "input": {
+        "word": "present",
+        "sentence": "All students are present today."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "present"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "出席",
+          "在场",
+          "到场"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "在场的，出席的",
+      "explanation": "在句子‘All students are present today.’中，'present' 作为形容词，表示‘在场的，出席的’，修饰名词‘students’，说明这些学生当前确实到场。其语法角色是形容词，用于描述学生是否在场，语义上强调‘当前存在’，与‘today’（今天）形成时间呼应。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "partial",
+      "explanationReason": "含义正确，表语的功能未清楚区分于定语修饰。"
+    },
+    {
+      "id": "w21",
+      "input": {
+        "word": "close",
+        "sentence": "Please close the window."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "close"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "关闭",
+          "关上"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "关",
+      "explanation": "在句子‘Please close the window.’中，'close'作为动词使用，表示‘关’的动作，其语法角色是及物动词，用于执行关闭某个物体（如窗户）的动作。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w22",
+      "input": {
+        "word": "close",
+        "sentence": "The station is close to my home."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "close"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "近",
+          "接近"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "接近的",
+      "explanation": "在句子‘The station is close to my home.’中，'close' 作为形容词使用，表示‘接近的’，描述车站与家之间的距离关系。其词性为形容词（adj），语义为‘接近’，在句中修饰名词‘the station’，表达位置上的邻近性。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "partial",
+      "explanationReason": "接近义正确，但系表结构表语被笼统说成修饰名词。"
+    },
+    {
+      "id": "w23",
+      "input": {
+        "word": "wind",
+        "sentence": "The wind is strong today."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "wind"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "风"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "风",
+      "explanation": "在句子‘The wind is strong today’中，'wind'作为名词，表示‘风’，其语法角色是主语，描述当前天气状况，强调风力强劲。该用法属于名词的单数形式，符合标准拼写，无复数变化，词性为名词，词形为单数。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w24",
+      "input": {
+        "word": "wind",
+        "sentence": "Please wind the thread around the spool."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "wind"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "缠",
+          "绕"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "缠绕",
+      "explanation": "在句子‘Please wind the thread around the spool.’中，'wind' 作为动词，表示‘缠绕’的动作，其语法角色是及物动词，用于描述将线缠绕在轴上的行为。该用法属于动词的‘缠绕’义，是其作为动词的典型用法之一，符合‘缠绕’这一具体动作的语义和语法结构。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w25",
+      "input": {
+        "word": "tear",
+        "sentence": "A tear rolled down her cheek."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "tear"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "泪"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "眼泪",
+      "explanation": "在句子‘A tear rolled down her cheek’中，'tear'作为名词，意为‘眼泪’，指从眼睛流出的液体，常用于描述悲伤或情感状态下的生理反应。其词性为名词，单数形式，表示一个具体的泪滴，语法上是句子中的主语成分，描述一个动作的结果或状态。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w26",
+      "input": {
+        "word": "tear",
+        "sentence": "Do not tear the paper."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "tear"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "撕"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "撕（物理动作，及物动词）",
+      "explanation": "在句子‘Do not tear the paper.’中，'tear' 作为动词使用，表示‘撕’的动作，其语法角色是及物动词，意为‘扯、撕、撕破’，强调对纸张施加物理撕裂的动作。该用法属于动词的‘canonical’形式，是标准语义形态，其词性为动词，词形为基形（form=base），无时态标记，根据上下文判断为现在时的祈使句，因此其词性为动词，词形为基形，语法功能是及物动词，表示对物体进行物理撕裂的动作。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w27",
+      "input": {
+        "word": "minute",
+        "sentence": "Wait for one minute."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "minute"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "分钟"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "一分钟",
+      "explanation": "在‘Wait for one minute.’中，'minute'作为名词，表示‘一分钟’，其语法角色是时间单位，用于表达等待的时长。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w28",
+      "input": {
+        "word": "minute",
+        "sentence": "The scientist noticed a minute difference."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "minute"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "细微",
+          "微小",
+          "极小"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "微小的，极细的，细微的",
+      "explanation": "在句子中，'minute' 作为名词，表示‘一个极小的差异’，强调差异的程度非常细微；作为形容词，'minute' 表示‘极其微小的’，用于描述事物的尺寸或程度，如‘a minute detail’（一个极小的细节）；其名词用法为单数形式，符合语境中的‘a minute difference’，即‘一个微小的差异’，此处的‘minute’是名词，表示‘差异’这一概念，而非时间单位。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "wrong",
+      "explanationReason": "minute difference中的形容词错判为名词。"
+    },
+    {
+      "id": "w29",
+      "input": {
+        "word": "bow",
+        "sentence": "The archer held a bow."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "bow"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "弓"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "弓",
+      "explanation": "在句子‘The archer held a bow.’中，'bow'作为名词，表示‘弓’，是弓箭的工具，用于射箭，此处为单数形式，指一个具体的弓。其词性为名词，单数形式，语法角色是句子中的直接宾语，说明‘弓’这一物品被持有。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w30",
+      "input": {
+        "word": "bow",
+        "sentence": "Please bow to the audience."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "bow"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "鞠躬"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "鞠躬",
+      "explanation": "在句子‘Please bow to the audience.’中，'bow'作为动词使用，表示‘向……鞠躬’，其语法角色是及物动词，表示对观众行礼的动作。该用法属于动词的规范形式（canonical），其词性为动词，词形为基本动词形式（form=base），无时态标记，语境中明确表达动作请求，因此其语义为‘鞠躬’，动作性明确。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "wrong",
+      "explanationReason": "bow to的bow为不及物用法，却称及物。"
+    },
+    {
+      "id": "w31",
+      "input": {
+        "word": "object",
+        "sentence": "A heavy object fell from the shelf."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "object"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "物体",
+          "东西",
+          "物品"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "东西、对象",
+      "explanation": "在句子‘A heavy object fell from the shelf’中，'object'作为名词，意为‘东西、对象’，表示从架子上掉落的物体，其语法角色是句子中的宾语或具体实体，指代一个具体的物理物体。该用法为可数名词单数，词性为名词，词形为单数形式，无变化，符合标准名词用法。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "wrong",
+      "explanationReason": "A heavy object作主语，错称宾语。"
+    },
+    {
+      "id": "w32",
+      "input": {
+        "word": "object",
+        "sentence": "I object to this proposal."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "object"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "反对"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "反对",
+      "explanation": "在句子‘I object to this proposal.’中，'object'作为动词，表示‘反对’，其语法角色是谓语动词，表达说话人对某提议的拒绝或异议。该用法属于动词的‘反对’意义，是其最常见且标准的用法（canonical verb use）。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w33",
+      "input": {
+        "word": "refuse",
+        "sentence": "The workers collected the refuse."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "refuse"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "垃圾",
+          "废物",
+          "废弃"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "废料",
+      "explanation": "在句子‘The workers collected the refuse.’中，'refuse'作为名词，意为‘废料’，指被丢弃的、无用的物质，此处是被工人收集的废弃物。其词性为名词，单数形式，表示具体可数的废料，语法角色为句子中的直接宾语，说明工人收集的对象。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "wrong",
+      "explanationReason": "refuse垃圾/废料通常为不可数集合义，称具体可数废料不当。"
+    },
+    {
+      "id": "w34",
+      "input": {
+        "word": "refuse",
+        "sentence": "I refuse to sign the form."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "refuse"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "拒绝"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "拒绝，废料",
+      "explanation": "动词用法：表示拒绝做某事，如‘我拒绝签署表格’，强调主体对行为的否定态度；名词用法：指废料，表示被废弃的材料，与‘拒绝’的动词意义无关。在句子中‘refuse’作动词使用，其词性为动词，词形为基本形式（base），语法功能是谓语动词，表达明确的拒绝行为。",
+      "meaningVerdict": "partial",
+      "meaningReason": "动词拒绝混入废料的名词义。",
+      "explanationVerdict": "partial",
+      "explanationReason": "当前动词解释正确，额外名词义无助于本句。"
+    },
+    {
+      "id": "w35",
+      "input": {
+        "word": "content",
+        "sentence": "The content of this article is useful."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "content"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "内容"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "内容，指事物所包含的信息或主体部分",
+      "explanation": "内容（名词）：指文章或事物所包含的信息或主体部分；作为名词时，表示‘内容’的实质，如‘这篇文章的内容’；作为形容词时，表示‘积极的、正面的’，如‘content with the result’（对结果感到满意）；作为动词时，表示‘包含、包含在内’，如‘to content oneself’（满足于某事）；在句中‘the content of this article’为名词短语，作主语，表示‘本文的内容’，其意义为‘文章所包含的信息’。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "wrong",
+      "explanationReason": "content形容词并非积极的；content动词并非包含，额外义项错误。"
+    },
+    {
+      "id": "w36",
+      "input": {
+        "word": "content",
+        "sentence": "She feels content with her life."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "content"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "满足",
+          "满意"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "满足的，满意的",
+      "explanation": "在句子‘She feels content with her life.’中，'content'作为形容词使用，表示‘满足的，满意的’，描述她对自己生活的感受。其词性为形容词（adj），语义为正面情绪，表达一种内心的满足感。该用法属于标准用法（canonical），在语境中作为谓语动词‘feels’的表语，说明主语的感受。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w37",
+      "input": {
+        "word": "permit",
+        "sentence": "You need a permit to park here."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "permit"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "许可证",
+          "许可",
+          "通行证"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "许可证",
+      "explanation": "在句子‘You need a permit to park here.’中，‘permit’作为名词，表示‘许可证’，其语法角色是名词语，用于指代允许停车所需的官方许可。该用法为单数形式，符合语境中的具体需求，即停车需要一个许可证。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w38",
+      "input": {
+        "word": "permit",
+        "sentence": "We do not permit smoking here."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "permit"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "允许",
+          "许可"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "允许",
+      "explanation": "在句中，'permit' 作为动词，表示‘允许’，其语法角色是谓语动词，表达禁止吸烟的规则。其用法为‘do not permit’，意为‘不允许’，是标准动词用法（canonical verb），属于及物动词，后接宾语（smoking）；此处为现在时的否定形式，表示一种明确的规则或规定。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w39",
+      "input": {
+        "word": "produce",
+        "sentence": "These factories produce cars."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "produce"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "生产",
+          "制造"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "生产",
+      "explanation": "在句子‘These factories produce cars.’中，'produce'作为动词，表示‘生产’，描述工厂制造汽车这一行为。其词性为动词，语法功能是谓语动词，表达动作的执行。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w40",
+      "input": {
+        "word": "produce",
+        "sentence": "The market sells fresh produce."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "produce"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "农产品",
+          "蔬果",
+          "蔬菜"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "农产品",
+      "explanation": "在句子‘The market sells fresh produce.’中，'produce'作为名词，意为‘农产品’，指市场上销售的生鲜农产品，此处是可数名词的单数形式，表示一类商品。其词性为名词，词形为单数，语法角色是宾语，表示被销售的对象。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "wrong",
+      "explanationReason": "fresh produce为不可数农产品义，错称可数单数。"
+    },
+    {
+      "id": "w41",
+      "input": {
+        "word": "address",
+        "sentence": "Write your address on the form."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "address"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "地址"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "地址",
+      "explanation": "地址（名词）：指一个人或地点的详细通信信息，如街道、门牌号等，在句子中作‘写在表格上’的宾语，表示要填写的内容。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w42",
+      "input": {
+        "word": "address",
+        "sentence": "We must address the problem."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "address"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "处理",
+          "解决",
+          "应对"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "处理，应对",
+      "explanation": "在句子‘We must address the problem.’中，'address'作为动词使用，表示‘处理、应对’，其语法角色是谓语动词，表达主语‘我们’必须采取行动来解决‘问题’这一行为。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w43",
+      "input": {
+        "word": "live",
+        "sentence": "They live near the river."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "live"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "住",
+          "生活",
+          "居住"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "居住",
+      "explanation": "在句子‘They live near the river.’中，'live'作为动词，表示‘居住’，描述人们的生活状态或居住位置，其语法角色是谓语动词，表达主语当前的居住行为。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w44",
+      "input": {
+        "word": "live",
+        "sentence": "We watched a live broadcast."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "live"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "直播",
+          "现场",
+          "实况"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "实时的，现场的",
+      "explanation": "在句子‘We watched a live broadcast.’中，'live' 作为形容词，表示‘实时的、现场的’，修饰‘broadcast’（广播），说明该广播是实时进行的，而非录制的。其词性为形容词（adj），词形为基本形式（form=base），语义为‘实时的’，用于描述事件发生的即时性。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w45",
+      "input": {
+        "word": "English",
+        "sentence": "English is widely spoken."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "English",
+          "english"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "英语",
+          "英文"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "英语，作为语言，广泛使用，与英格兰或英语相关，也可指掌握英语的能力或表达方式。",
+      "explanation": "英语，作为一门语言，是广泛使用的；在句中作主语，表示语言本身，属于专有名词，意为‘英语’，与英格兰有关，用于描述与英语或英国相关的属性或能力。",
+      "meaningVerdict": "partial",
+      "meaningReason": "核心英语正确，但掺入与英格兰有关的属性和能力，超过本句语言名词。",
+      "explanationVerdict": "partial",
+      "explanationReason": "语言名词与属性解释混合，当前角色不够聚焦。"
+    },
+    {
+      "id": "w46",
+      "input": {
+        "word": "English",
+        "sentence": "She teaches English literature."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "English",
+          "english"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "英语",
+          "英文",
+          "英国",
+          "英格兰"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "英语的，与英语有关的；派生自盎格鲁-撒克逊语的",
+      "explanation": "英语的，与英语有关的；派生自盎格鲁-撒克逊语的",
+      "meaningVerdict": "partial",
+      "meaningReason": "核心英语的正确，但加入无关词源作为释义。",
+      "explanationVerdict": "partial",
+      "explanationReason": "只列候选与词源，没有解释当前literature的修饰关系。"
+    },
+    {
+      "id": "w47",
+      "input": {
+        "word": "advance",
+        "sentence": "They paid an advance before the work began."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "advance"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "预付",
+          "定金"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "预付款",
+      "explanation": "在句子中，'advance' 作为名词，意为‘预付款’，表示在工作开始前支付的一笔款项，体现其在经济交易中的具体用途。其词性为名词，单数形式，语法角色是句子中的宾语，表达一种预先支付的行为。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w48",
+      "input": {
+        "word": "advance",
+        "sentence": "The soldiers will advance at dawn."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "advance"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "前进",
+          "推进"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "推进",
+      "explanation": "在句子‘The soldiers will advance at dawn.’中，'advance'作为动词，表示‘推进’，描述士兵将在黎明时分向前移动，其语法角色是谓语动词，表达一个将来发生的动作。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "w49",
+      "input": {
+        "word": "advance",
+        "sentence": "We made an advance booking."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "advance"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "提前",
+          "预先"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "预付款",
+      "explanation": "在句子‘We made an advance booking.’中，'advance'作为名词使用，意为‘预付款’，其语法角色是名词，表示一种预先支付的款项，用于预订服务或商品，体现‘提前支付’的语义。该用法属于名词的单数形式，符合标准拼写，无复数变化。",
+      "meaningVerdict": "wrong",
+      "meaningReason": "advance booking意为提前预订，本模型却解释成预付款。",
+      "explanationVerdict": "wrong",
+      "explanationReason": "advance booking解释为预付款，词义和词性不符当前参考。"
+    },
+    {
+      "id": "w50",
+      "input": {
+        "word": "better",
+        "sentence": "This is a better solution."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "good",
+          "well",
+          "better"
+        ],
+        "forms": [
+          "comparative"
+        ],
+        "meaningAny": [
+          "更好",
+          "较好"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "较好的，更好的，比较好的",
+      "explanation": "在句子‘This is a better solution.’中，'better'作为形容词使用，表示‘较好的’，其语法角色是修饰名词‘solution’，表达该方案相比其他方案更优，属于‘good’的比较级，用于比较两个事物的优劣。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra01",
+      "input": {
+        "word": "opportunity",
+        "sentence": "This is a good opportunity to learn."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "opportunity"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "机会"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "机会",
+      "explanation": "机会，作为名词，表示一个可以利用的时机或可能发生的有利情况，在句中作‘学习’的时机，表达‘这是一个学习的好时机’的含义。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra02",
+      "input": {
+        "word": "institution",
+        "sentence": "The institution supports medical research."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "institution"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "机构",
+          "组织",
+          "院校"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "公共机构；协会；学校；制度；惯例",
+      "explanation": "名词，指公共机构、协会、学校、制度或惯例，此处表示支持医学研究的组织或体系。",
+      "meaningVerdict": "partial",
+      "meaningReason": "机构义正确，制度/惯例等并非当前研究机构语境。",
+      "explanationVerdict": "partial",
+      "explanationReason": "组织义明确但仍并列不相关的制度/惯例。"
+    },
+    {
+      "id": "extra03",
+      "input": {
+        "word": "significant",
+        "sentence": "The change had a significant effect."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "significant"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "重要",
+          "显著",
+          "重大"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "重要；有意义",
+      "explanation": "重要；有意义",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra04",
+      "input": {
+        "word": "environment",
+        "sentence": "We must protect the environment."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "environment"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "环境"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "环境",
+      "explanation": "环境（名词）：指周围自然或人造的条件、状况或空间，如自然环境或生活环境，用于表达人或事物所处的外部条件。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra05",
+      "input": {
+        "word": "development",
+        "sentence": "The development of new technology takes time."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "development"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "发展",
+          "开发"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "发展，开发",
+      "explanation": "development 作为名词，表示‘发展’或‘开发’，在句中作主语，指新科技的进步过程，强调其渐进性和时间性。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra06",
+      "input": {
+        "word": "preserve",
+        "sentence": "We must preserve these historical documents."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "preserve"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "保护",
+          "保存",
+          "维护"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "保护，维护，保留",
+      "explanation": "动词‘preserve’意为‘保护，维护，保留’，表示对历史文件等重要事物进行维护以确保其不被破坏或遗失，强调持续性地保持其原始状态。其语法角色是谓语动词，用于表达必须采取的行动，体现责任与必要性。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra07",
+      "input": {
+        "word": "comfortable",
+        "sentence": "This chair is comfortable."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "comfortable"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "舒适",
+          "舒服"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "舒服的",
+      "explanation": "形容词，表示某物或状态让人感到舒服、安逸，常用于描述座椅、环境等给人的感官体验，强调舒适感而非功能或数量。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra08",
+      "input": {
+        "word": "beautiful",
+        "sentence": "It is a beautiful garden."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "beautiful"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "美丽",
+          "漂亮"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "美丽的",
+      "explanation": "形容词，表示美丽、漂亮、好看，用于描述花园的外观，强调其视觉上的美感。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra09",
+      "input": {
+        "word": "vocabulary",
+        "sentence": "Reading improves your vocabulary."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "vocabulary"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "词汇"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "词汇",
+      "explanation": "词汇，作为名词，指一个人掌握的词语或用语的集合，用于描述阅读能够增强一个人的语言词汇量。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra10",
+      "input": {
+        "word": "schedule",
+        "sentence": "Please check the train schedule."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "schedule"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "时刻表",
+          "时间表",
+          "日程"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "时刻表",
+      "explanation": "在句子‘Please check the train schedule.’中，'schedule'作为名词，表示‘时刻表’，指列车运行的时间安排，其语法角色是名词，用于指代具体的时间表信息，属于可数名词的单数形式，语义上强调时间与运行的对应关系。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra11",
+      "input": {
+        "word": "understand",
+        "sentence": "I understand your concern."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "understand"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "理解",
+          "明白"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "明白，理解，懂得，了解，相信，看得懂，听得懂",
+      "explanation": "理解，明白，懂得，了解，相信，看得懂，听得懂，理解，明白，懂，暸解，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，明白，懂，了解，理解，",
+      "meaningVerdict": "partial",
+      "meaningReason": "理解义正确，但相信/看懂/听懂等候选未按当前关切语境收敛。",
+      "explanationVerdict": "wrong",
+      "explanationReason": "大量重复且未解释当前句；最终校验已隔离解释。"
+    },
+    {
+      "id": "extra12",
+      "input": {
+        "word": "understood",
+        "sentence": "He understood the question yesterday."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "understand"
+        ],
+        "forms": [
+          "past"
+        ],
+        "meaningAny": [
+          "理解",
+          "明白"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "明白，理解",
+      "explanation": "在句子‘He understood the question yesterday.’中，'understood'作为动词的过去时态，表示‘他昨天明白了这个问题’，其语法角色是谓语动词，表达主语对某个问题的理解。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra13",
+      "input": {
+        "word": "realize",
+        "sentence": "I realize that time is limited."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "realize"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "意识",
+          "认识",
+          "明白"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "察觉、觉察、意识到",
+      "explanation": "动词，表示察觉、觉察或意识到某事，常用于表达对某种事实或情况的清醒认知，如意识到时间有限。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra14",
+      "input": {
+        "word": "go",
+        "sentence": "We go to school by bus."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "go"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "去",
+          "前往"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "去",
+      "explanation": "在句子‘We go to school by bus.’中，'go'作为动词，表示‘去’，描述主语‘我们’前往学校的行为，其语法角色是谓语动词，表达动作的进行或方向。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra15",
+      "input": {
+        "word": "went",
+        "sentence": "She went home after work."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "go"
+        ],
+        "forms": [
+          "past"
+        ],
+        "meaningAny": [
+          "去",
+          "回家"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "去",
+      "explanation": "在句子中，'went' 作为动词的过去时态，表示‘去’的动作，描述她下班后前往家的行为。其语法角色是谓语动词，表达一个已完成的动作，与时间状语 'after work'（下班后）搭配，说明动作发生的时间背景。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra16",
+      "input": {
+        "word": "going",
+        "sentence": "We are going home now."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "go"
+        ],
+        "forms": [
+          "present_participle"
+        ],
+        "meaningAny": [
+          "去",
+          "前往",
+          "回家"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "去",
+      "explanation": "在句子‘We are going home now.’中，'going'作为现在分词（present participle）使用，表示‘去’的动作，其语法角色是动词的进行时态的一部分，说明主语正在执行‘去’的动作，此处为动词的现在分词形式，用于构成进行时态，意为‘正在去’。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra17",
+      "input": {
+        "word": "the",
+        "sentence": "The book on the desk is mine."
+      },
+      "reference": {
+        "pos": "det",
+        "lemmas": [
+          "the"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "这",
+          "那",
+          "特指",
+          "定冠词"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "定冠词，用来限定这个冠词后的名词是讲话者明确指出的某个特定的事物",
+      "explanation": "定冠词，用来限定这个冠词后的名词是讲话者明确指出的某个特定的事物",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra18",
+      "input": {
+        "word": "is",
+        "sentence": "She is a teacher."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "be"
+        ],
+        "forms": [
+          "third_person"
+        ],
+        "meaningAny": [
+          "是"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "是（用于第三人称单数现在时）",
+      "explanation": "在‘She is a teacher’中，'is' 作为动词，用于第三人称单数现在时，表示‘是’，说明主语‘She’的身份或状态，其语法功能是系动词，连接主语与表语，表达身份或属性。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra19",
+      "input": {
+        "word": "have",
+        "sentence": "I have two brothers."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "have"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "有"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "拥有，持有",
+      "explanation": "在句子‘I have two brothers.’中，'have'作为及物动词，表示‘拥有’，其语法角色是表示拥有关系的动词，用于说明说话者拥有两个兄弟。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra20",
+      "input": {
+        "word": "would",
+        "sentence": "I would help if I could."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "will",
+          "would"
+        ],
+        "forms": [
+          "past",
+          "base"
+        ],
+        "meaningAny": [
+          "会",
+          "愿意"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "将，将会",
+      "explanation": "'would' 作为动词，表示一种条件性的意愿或可能性，意为‘将要’或‘将会’，常用于虚拟语气或假设情境中，如‘如果我能，我就会帮忙’，强调在特定条件下可能采取的动作。其词性为动词，词形为基本形式（form=base），在本句中作情态动词使用，表达一种潜在的、条件性的行为意愿。",
+      "meaningVerdict": "partial",
+      "meaningReason": "应说明假设条件下会/愿意，单给将/将会容易误解为一般未来。",
+      "explanationVerdict": "partial",
+      "explanationReason": "说明假设条件，但将要/将会的措辞不够准确。"
+    },
+    {
+      "id": "extra21",
+      "input": {
+        "word": "let's",
+        "sentence": "Let's begin the lesson."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "let",
+          "let us"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "让我们"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "建议开始，提议共同行动",
+      "explanation": "'Let's' 是 'let us' 的缩写，用作祈使句，表示建议或提议开始某事，中文语义为‘我们开始’或‘不如我们开始’，在句中作动词，表达共同行动的提议。其词性为动词的缩略形式，语法功能是引导一个建议性的动作，语境中表示发起一个行为，如开始一堂课。",
+      "meaningVerdict": "partial",
+      "meaningReason": "提议共同行动正确，但把begin的开始混入let us。",
+      "explanationVerdict": "partial",
+      "explanationReason": "提议共同行动正确，混入begin的语义。"
+    },
+    {
+      "id": "extra22",
+      "input": {
+        "word": "important",
+        "sentence": "It is important to check the source."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "important"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "重要"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "重要的",
+      "explanation": "形容词，表示某事物具有重要性或关键性，在句中作表语，说明‘检查来源’这一行为具有必要性。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra23",
+      "input": {
+        "word": "reliable",
+        "sentence": "We need a reliable source."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "reliable"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "可靠",
+          "可信"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "可信赖的；可靠的",
+      "explanation": "形容词，表示某人或某事物可以信赖，可靠，常用于描述信息来源的可信度。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra24",
+      "input": {
+        "word": "support",
+        "sentence": "We support the new plan."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "support"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "支持"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "支持",
+      "explanation": "在句子‘We support the new plan.’中，'support'作为动词，表示‘支持’，其语法角色是谓语动词，表达主语‘我们’对‘新计划’的态度或行为。该用法为动词的现在时态，表示当前的行动或立场。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra25",
+      "input": {
+        "word": "search",
+        "sentence": "Please search for the missing key."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "search"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "搜索",
+          "寻找",
+          "查找"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "寻找，查找",
+      "explanation": "动词用法：表示‘寻找’的动作，如‘请寻找丢失的钥匙’，强调执行一个查找行为；名词用法：表示‘搜索’这一概念，如‘一次搜索’，指一个查找过程或结果。在句子中‘search’作动词使用，意为‘寻找’，是句子的谓语动词，表达请求执行的动作。",
+      "meaningVerdict": "correct",
+      "meaningReason": "与预先固定的当前语境参考相符；按整义核对，不以关键词计分。",
+      "explanationVerdict": "correct",
+      "explanationReason": "当前词义和句法说明未发现与本句参考矛盾。"
+    },
+    {
+      "id": "extra26",
+      "input": {
+        "word": "save",
+        "sentence": "Please save your work."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "save"
+        ],
+        "forms": [
+          "base"
+        ],
+        "meaningAny": [
+          "保存"
+        ],
+        "uncertainRequired": false
+      },
+      "meaning": "保存，节省，（在特定语境下）守门员扑出球",
+      "explanation": "动词用法：表示‘保存’，在句子‘Please save your work.’中，意为‘请保存你的工作’，作谓语动词，表达一个需要执行的动作。名词用法：表示‘保存’这一行为或结果，如‘a save’，指一次成功避免危机的情况，如体育比赛中守门员扑出球。介词用法：‘save’作介词时，意为‘节省’，如‘save money’，表示‘节省金钱’，但此句中未体现。",
+      "meaningVerdict": "partial",
+      "meaningReason": "保存正确，混入节省与守门员扑救，未按当前工作文件语境收敛。",
+      "explanationVerdict": "wrong",
+      "explanationReason": "把save money的动词节省说成介词用法；介词save为除外。"
+    }
+  ]
+}

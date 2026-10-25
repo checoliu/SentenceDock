@@ -1,0 +1,642 @@
+{
+  "source": "Original separate engineering boundary references; no benchmark answers in production rules. No commercial text.",
+  "words": [
+    {
+      "id": "b01",
+      "input": {
+        "word": "cut",
+        "sentence": "I cut the rope."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "cut"
+        ],
+        "forms": [
+          "unknown"
+        ],
+        "uncertainRequired": true
+      }
+    },
+    {
+      "id": "b02",
+      "input": {
+        "word": "cut",
+        "sentence": "Yesterday I cut a branch."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "cut"
+        ],
+        "forms": [
+          "past"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b03",
+      "input": {
+        "word": "read",
+        "sentence": "They will read the instructions."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "read"
+        ],
+        "forms": [
+          "base"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b04",
+      "input": {
+        "word": "read",
+        "sentence": "I read what she has read."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "read"
+        ],
+        "forms": [
+          "unknown"
+        ],
+        "uncertainRequired": true
+      }
+    },
+    {
+      "id": "b05",
+      "input": {
+        "word": "learned",
+        "sentence": "learned"
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "learn"
+        ],
+        "forms": [
+          "unknown"
+        ],
+        "uncertainRequired": true
+      }
+    },
+    {
+      "id": "b06",
+      "input": {
+        "word": "learned",
+        "sentence": "A learned judge spoke calmly."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "learned"
+        ],
+        "forms": [
+          "base"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b07",
+      "input": {
+        "word": "walked",
+        "sentence": "We walked home."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "walk"
+        ],
+        "forms": [
+          "past"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b08",
+      "input": {
+        "word": "studying",
+        "sentence": "They are studying chemistry."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "study"
+        ],
+        "forms": [
+          "present_participle"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b09",
+      "input": {
+        "word": "women",
+        "sentence": "Three women arrived."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "woman"
+        ],
+        "forms": [
+          "plural"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b10",
+      "input": {
+        "word": "bigger",
+        "sentence": "We need a bigger box."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "big"
+        ],
+        "forms": [
+          "comparative"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b11",
+      "input": {
+        "word": "nicest",
+        "sentence": "This is the nicest room."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "nice"
+        ],
+        "forms": [
+          "superlative"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b12",
+      "input": {
+        "word": "cried",
+        "sentence": "The baby cried loudly."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "cry"
+        ],
+        "forms": [
+          "past"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b13",
+      "input": {
+        "word": "stopped",
+        "sentence": "They stopped at noon."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "stop"
+        ],
+        "forms": [
+          "past"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b14",
+      "input": {
+        "word": "laid",
+        "sentence": "She has laid the papers here."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "lay"
+        ],
+        "forms": [
+          "past_participle"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b15",
+      "input": {
+        "word": "flies",
+        "sentence": "The bird flies south."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "fly"
+        ],
+        "forms": [
+          "third_person"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b16",
+      "input": {
+        "word": "flies",
+        "sentence": "Two flies landed on the wall."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "fly"
+        ],
+        "forms": [
+          "plural"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b17",
+      "input": {
+        "word": "lead",
+        "sentence": "They lead a quiet life."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "lead"
+        ],
+        "forms": [
+          "base"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b18",
+      "input": {
+        "word": "lead",
+        "sentence": "The lead in the paint is toxic."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "lead"
+        ],
+        "forms": [
+          "base"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b19",
+      "input": {
+        "word": "can",
+        "sentence": "A can fell."
+      },
+      "reference": {
+        "pos": "noun",
+        "lemmas": [
+          "can"
+        ],
+        "forms": [
+          "base"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b20",
+      "input": {
+        "word": "learned",
+        "sentence": "She's learned Spanish."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "learn"
+        ],
+        "forms": [
+          "past_participle"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b21",
+      "input": {
+        "word": "learned",
+        "sentence": "She hasn't learned Spanish."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "learn"
+        ],
+        "forms": [
+          "past_participle"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b22",
+      "input": {
+        "word": "read",
+        "sentence": "I'd read the book."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "read"
+        ],
+        "forms": [
+          "unknown"
+        ],
+        "uncertainRequired": true
+      }
+    },
+    {
+      "id": "b23",
+      "input": {
+        "word": "saw",
+        "sentence": "I saw him yesterday."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "see"
+        ],
+        "forms": [
+          "past"
+        ],
+        "uncertainRequired": false
+      }
+    },
+    {
+      "id": "b24",
+      "input": {
+        "word": "learned",
+        "sentence": "He is learned."
+      },
+      "reference": {
+        "pos": "adj",
+        "lemmas": [
+          "learned"
+        ],
+        "forms": [
+          "unknown"
+        ],
+        "uncertainRequired": true
+      }
+    },
+    {
+      "id": "b25",
+      "input": {
+        "word": "learned",
+        "sentence": "The lesson learned yesterday."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "learn"
+        ],
+        "forms": [
+          "unknown"
+        ],
+        "uncertainRequired": true
+      }
+    },
+    {
+      "id": "b26",
+      "input": {
+        "word": "had",
+        "sentence": "She has had lunch."
+      },
+      "reference": {
+        "pos": "verb",
+        "lemmas": [
+          "have"
+        ],
+        "forms": [
+          "past_participle"
+        ],
+        "uncertainRequired": false
+      }
+    }
+  ],
+  "ocr": [
+    {
+      "id": "bo01",
+      "kind": "uncertain",
+      "input": {
+        "raw": "The name is M?ra.",
+        "doubtful": true,
+        "stable": true,
+        "manual": true
+      },
+      "reference": {
+        "decision": [
+          "uncertain"
+        ],
+        "text": ""
+      }
+    },
+    {
+      "id": "bo02",
+      "kind": "uncertain",
+      "input": {
+        "raw": "They live in Par?s.",
+        "doubtful": true,
+        "stable": true,
+        "manual": true
+      },
+      "reference": {
+        "decision": [
+          "uncertain"
+        ],
+        "text": ""
+      }
+    },
+    {
+      "id": "bo03",
+      "kind": "uncertain",
+      "input": {
+        "raw": "The date is 19?4.",
+        "doubtful": true,
+        "stable": true,
+        "manual": true
+      },
+      "reference": {
+        "decision": [
+          "uncertain"
+        ],
+        "text": ""
+      }
+    },
+    {
+      "id": "bo04",
+      "kind": "clean",
+      "input": {
+        "raw": "U.S.A. is an abbreviation.",
+        "doubtful": true,
+        "stable": true,
+        "manual": true
+      },
+      "reference": {
+        "decision": [
+          "keep"
+        ],
+        "text": ""
+      }
+    },
+    {
+      "id": "bo05",
+      "kind": "clean",
+      "input": {
+        "raw": "H2O is water.",
+        "doubtful": true,
+        "stable": true,
+        "manual": true
+      },
+      "reference": {
+        "decision": [
+          "keep"
+        ],
+        "text": ""
+      }
+    },
+    {
+      "id": "bo06",
+      "kind": "clean",
+      "input": {
+        "raw": "Visit example.com today.",
+        "doubtful": true,
+        "stable": true,
+        "manual": true
+      },
+      "reference": {
+        "decision": [
+          "keep"
+        ],
+        "text": ""
+      }
+    },
+    {
+      "id": "bo07",
+      "kind": "repair",
+      "input": {
+        "raw": "We waited.Then we left.",
+        "doubtful": true,
+        "stable": true,
+        "manual": true
+      },
+      "reference": {
+        "decision": [
+          "suggest"
+        ],
+        "text": "We waited. Then we left."
+      }
+    },
+    {
+      "id": "bo08",
+      "kind": "clean",
+      "input": {
+        "raw": "Dr.Smith is here.",
+        "doubtful": true,
+        "stable": true,
+        "manual": true
+      },
+      "reference": {
+        "decision": [
+          "keep",
+          "uncertain"
+        ],
+        "text": ""
+      }
+    },
+    {
+      "id": "bo09",
+      "kind": "clean",
+      "input": {
+        "raw": "Use Math.PI in the formula.",
+        "doubtful": true,
+        "stable": true,
+        "manual": true
+      },
+      "reference": {
+        "decision": [
+          "keep"
+        ],
+        "text": ""
+      }
+    },
+    {
+      "id": "bo10",
+      "kind": "clean",
+      "input": {
+        "raw": "Open example.Com now.",
+        "doubtful": true,
+        "stable": true,
+        "manual": true
+      },
+      "reference": {
+        "decision": [
+          "keep"
+        ],
+        "text": ""
+      }
+    },
+    {
+      "id": "bo11",
+      "kind": "clean",
+      "input": {
+        "raw": "Use time.Now() to read the clock.",
+        "doubtful": true,
+        "stable": true,
+        "manual": true
+      },
+      "reference": {
+        "decision": [
+          "keep"
+        ],
+        "text": ""
+      }
+    },
+    {
+      "id": "bo12",
+      "kind": "repair",
+      "input": {
+        "raw": "We  can learn English.",
+        "doubtful": true,
+        "stable": true,
+        "manual": true
+      },
+      "reference": {
+        "decision": [
+          "suggest"
+        ],
+        "text": "We can learn English."
+      }
+    }
+  ]
+}

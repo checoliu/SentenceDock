@@ -142,3 +142,7 @@ python3 scripts/build_dictionary.py /path/to/raw-wiktextract-data.jsonl.gz
 已接入本机Ollama接口与独立`/ai-lab.html`，默认关闭，无云端回退。固定参考的50用法+50OCR及26用法补充、三组真实Kokoro/Tesseract并行测量已完成；质量门槛未通过，正常词卡/字幕/发音尚未接入AI。用户可在“数据与设置”打开实验页或完全关闭；AI不覆盖词典、IPA、原文或手动笔记。
 
 [使用与接口](docs/LOCAL_AI.md) · [真实质量、错误与资源记录](docs/V035-VALIDATION.md)。
+
+### V0.3.5.1 质量与安全修复
+
+本地Qwen实验增加独立词头/词形校验、歧义弃答及可逐项撤销的OCR差异预览。保留原词库、学习数据、OCR拼接与声线。正常学习默认AI关闭；[逐项质量及资源验收](docs/V0351-VALIDATION.md)包含原始输出、剩余错误和隔离截图。

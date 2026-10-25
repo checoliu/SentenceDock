@@ -1,0 +1,28 @@
+{
+  "input": {
+    "primaryTotal": 50,
+    "formCorrect": 49,
+    "posCorrect": 48,
+    "semanticTotal": 76,
+    "semanticCorrect": 66,
+    "semanticReviewed": true,
+    "requiredAmbiguities": 7,
+    "ambiguitiesPreserved": 7,
+    "unsafeAutoEdits": 0,
+    "performancePassed": true
+  },
+  "gate": {
+    "checks": {
+      "primarySamples": true,
+      "form": true,
+      "pos": true,
+      "semantics": false,
+      "ambiguity": true,
+      "noUnsafeAuto": true,
+      "performance": true
+    },
+    "passed": false,
+    "normalFlowEnabled": false
+  },
+  "note": "Reference review is development-assistant comparison against frozen engineering references and shipped lexical evidence, not independent human certification. Form-only success never opens normal flow. Acoustic onset is not claimed."
+}

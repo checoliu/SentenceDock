@@ -1,15 +1,19 @@
+import {checkUsage,type LexicalFacts,type UsageMeta} from './usage.ts';
+import {loadLexicalFacts} from './facts.ts';
+import {ocrDoubt,reviewOCR,spacingCandidates,type OCRReview} from './ocr-review.ts';
 import {AI_MODEL,AI_ORIGIN,AI_PROTOCOL,requestBody,validateWordInput,validateWordSuggestion,validateOCRSuggestion,type WordInput,type OCRInput,type WordSuggestion,type OCRSuggestion} from './protocol.ts';
-export interface AIResult<T>{status:'ok'|'disabled'|'unavailable'|'invalid'|'paused'|'skipped';value?:T;message:string;cacheHit?:boolean;elapsedMs?:number;model?:string;digest?:string;source?:'local-qwen';metrics?:{totalMs:number;loadMs:number;evalCount:number}}
+export interface AIResult<T>{status:'ok'|'disabled'|'unavailable'|'invalid'|'paused'|'skipped';value?:T;message:string;cacheHit?:boolean;elapsedMs?:number;model?:string;digest?:string;source?:'local-qwen'|'local-rules';usage?:UsageMeta;dictionaryFacts?:LexicalFacts;ocrReview?:OCRReview;metrics?:{totalMs:number;loadMs:number;evalCount:number}}
 export interface Detection{available:boolean;message:string;version?:string;digest?:string}
-interface Options{fetch?:(url:string,init?:RequestInit)=>Promise<Response>;now?:()=>number;timeoutMs?:number}
+interface Options{fetch?:(url:string,init?:RequestInit)=>Promise<Response>;now?:()=>number;timeoutMs?:number;lexicon?:(word:string)=>Promise<LexicalFacts>}
 const MiB=1024*1024;
 export class LocalAIClient{
  private fetcher:(url:string,init?:RequestInit)=>Promise<Response>;
  private now:()=>number;private timeout:number;private enabled=false;private disposed=false;private revision=0;
  private detection?:Detection;private detectedAt=0;private pending?:{key:string;job:Promise<AIResult<unknown>>;controller:AbortController};
  private cache=new Map<string,{value:AIResult<unknown>;time:number;bytes:number}>();private bytes=0;private owned=false;private ownedUntil=0;private ownedExpires="";private unloading?:Promise<void>;private controllers=new Set<AbortController>();private pauseUntil=0;private lastOCR=-Infinity;
+ private lexicon:(word:string)=>Promise<LexicalFacts>;
  private activity={speechBusy:false,ocrMs:0,hidden:false};
- constructor(options:Options={}){this.fetcher=options.fetch??((url,init)=>fetch(url,init));this.now=options.now??Date.now;this.timeout=options.timeoutMs??15000;}
+ constructor(options:Options={}){this.fetcher=options.fetch??((url,init)=>fetch(url,init));this.now=options.now??Date.now;this.timeout=options.timeoutMs??15000;this.lexicon=options.lexicon??loadLexicalFacts;}
  enable(value:boolean){if(this.disposed)return;this.enabled=value;if(!value){this.revision++;this.controllers.forEach(c=>c.abort());this.cache.clear();this.bytes=0;void this.unloadOwned();}}
  stats(){return{enabled:this.enabled,entries:this.cache.size,bytes:this.bytes,maxEntries:80,maxBytes:512*1024,pending:!!this.pending,pausedUntil:this.pauseUntil,ownedModel:this.owned&&this.ownedUntil>this.now(),disposed:this.disposed};}
  setActivity(value:Partial<typeof this.activity>){this.activity={...this.activity,...value};if(this.blocked()&&this.controllers.size){this.controllers.forEach(c=>c.abort());this.pauseUntil=this.now()+1500;void this.unloadOwned();}}
@@ -34,7 +38,7 @@ export class LocalAIClient{
  async word(input:WordInput):Promise<AIResult<WordSuggestion>>{try{validateWordInput(input);}catch(e){return{status:'invalid',message:String(e)};}return this.run('word',input) as Promise<AIResult<WordSuggestion>>;}
  async ocr(input:OCRInput):Promise<AIResult<OCRSuggestion>>{
   if(!input.raw.trim()||input.raw.length>800)return{status:'invalid',message:'OCR片段应为1–800字符'};
-  if(!input.manual&&(!input.doubtful||!input.stable))return{status:'skipped',message:'只处理稳定的疑难片段，不按帧调用AI'};
+  if(!input.stable||(!input.manual&&!input.doubtful))return{status:'skipped',message:'只处理稳定的疑难片段，不按帧调用AI'};
   return this.run('ocr',input) as Promise<AIResult<OCRSuggestion>>;
  }
  private async run(kind:'word'|'ocr',input:WordInput|OCRInput):Promise<AIResult<unknown>>{
@@ -51,16 +55,39 @@ export class LocalAIClient{
   if(kind==='ocr'&&!(input as OCRInput).manual&&this.now()-this.lastOCR<20000)return{status:'paused',message:'疑难片段冷却中，避免逐帧重复推理'};
   let monitor:ReturnType<typeof setInterval>|undefined;let monitoring=true,probing=false,probeFailures=0;
   const job=(async():Promise<AIResult<unknown>>=>{try{
+   let facts:LexicalFacts|undefined,localOCR:OCRSuggestion|undefined;const spacingHints:number[]=[];
+   const empty:LexicalFacts={entries:[],meanings:[],sources:[]};
+   const lookup=async(word:string)=>{let abort:()=>void=()=>{};try{return await Promise.race([this.lexicon(word).catch(()=>empty),new Promise<LexicalFacts>(resolve=>{abort=()=>resolve(empty);controller.signal.addEventListener('abort',abort,{once:true});if(controller.signal.aborted)abort();})]);}finally{controller.signal.removeEventListener('abort',abort);}};
+   if(kind==='word')facts=await lookup((input as WordInput).word);
+   else{
+    const raw=(input as OCRInput).raw,doubt=ocrDoubt(raw);
+    if(doubt.kind==='incomplete')localOCR={decision:'uncertain',suggestion:'',reason_zh:doubt.reason};
+    else{
+     let spacing=raw;const normalized=raw.replace(/(?<=\p{L}) {2,}(?=\p{L})/gu,' ');
+     for(const boundary of spacingCandidates(raw)){const [left,right]=await Promise.all([lookup(boundary.left),lookup(boundary.right)]);if(left.entries.some(e=>['noun','verb','adj','adv'].includes(e.pos))&&right.entries.some(e=>['pron','det','article','adv','conj','interj'].includes(e.pos)))spacingHints.push(boundary.offset);}
+     for(const at of spacingHints.slice().sort((a,b)=>b-a))spacing=spacing.slice(0,at)+' '+spacing.slice(at);
+     if(doubt.kind==='protected')localOCR={decision:'keep',suggestion:'',reason_zh:doubt.reason};
+     else if(normalized!==raw)localOCR={decision:'suggest',suggestion:normalized,reason_zh:'仅规范字母之间的重复空格，不改变字词。'};
+     else if(spacing!==raw)localOCR={decision:'suggest',suggestion:spacing,reason_zh:'独立离线词性与句界空格规则；不增加字词。'};
+     else if(doubt.kind==='clean'){
+      const tokens=[...new Set(raw.match(/[a-z]+(?:['’][a-z]+)*/gi)??[])].slice(0,80);let unknown=false;
+      for(const token of tokens){if(token.length<2)continue;const f=await lookup(token);if((token===token.toLowerCase()&&f.entries.every(e=>e.word!==token&&e.word.toLowerCase()===token))||!f.entries.some(e=>['noun','verb','adj','adv','pron','det','article','prep','conj','interj','name','contraction'].includes(e.pos))){unknown=true;break;}}
+      if(!unknown)localOCR={decision:'keep',suggestion:'',reason_zh:doubt.reason};
+     }
+    }
+   }
+   if(controller.signal.aborted||this.blocked()||!this.enabled||token!==this.revision)return{status:'paused',message:'已取消本地AI，优先发音/OCR'};
+   if(localOCR){const value=validateOCRSuggestion(localOCR,(input as OCRInput).raw);return{status:'ok',value,source:'local-rules',message:'本地可验证规则；未请求Qwen。',elapsedMs:this.now()-started,ocrReview:reviewOCR((input as OCRInput).raw,value)};}
    const ps=await this.http('/api/ps',undefined,controller.signal,3000);const models=Array.isArray(ps.models)?ps.models:[];const own=models.find(m=>(m as {name?:string}).name===AI_MODEL) as {size?:number}|undefined;
    if(this.owned&&(this.ownedUntil<=this.now()||(own&&this.ownedExpires&&String((own as {expires_at?:string}).expires_at)!==this.ownedExpires)))this.owned=false;
    const total=models.reduce((sum:number,m)=>sum+(Number((m as {size?:number}).size)||0),0);if((own?.size??0)>4096*MiB||total>6144*MiB){this.pauseUntil=this.now()+30000;await this.unloadOwned();return{status:'paused',message:'本地模型占用过高，暂停AI任务'};}
    if(!this.enabled||token!==this.revision||controller.signal.aborted||this.blocked())return{status:'paused',message:'已取消本地AI，优先发音/OCR'};
    if(!own){this.owned=true;this.ownedUntil=this.now()+this.timeout+5000;this.ownedExpires="";}monitor=setInterval(()=>{if(probing||!monitoring)return;probing=true;void this.http('/api/ps',undefined,undefined,2000).then(status=>{if(!monitoring)return;probeFailures=0;const rows=Array.isArray(status.models)?status.models:[];const selected=rows.find(m=>m.name===AI_MODEL);if(this.owned&&!this.ownedExpires&&selected?.expires_at)this.ownedExpires=String(selected.expires_at);const bytes=rows.reduce((sum:number,m)=>sum+(Number(m.size)||0),0);if((Number(selected?.size)||0)>4096*MiB||bytes>6144*MiB){this.pauseUntil=this.now()+30000;controller.abort();void this.unloadOwned();}}).catch(()=>{if(monitoring&&++probeFailures>=2){this.pauseUntil=this.now()+30000;controller.abort();void this.unloadOwned();}}).finally(()=>{probing=false;});},1000);if(kind==='ocr')this.lastOCR=this.now();
-   const wire=await this.http('/api/chat',requestBody(kind,input),controller.signal);if(!this.enabled||token!==this.revision||controller.signal.aborted)return{status:'disabled',message:'本地AI已关闭或取消'};
-   if(wire.done!==true||wire.done_reason==='length')throw Error('本地AI输出不完整');const message=wire.message as {content?:string};if(typeof message?.content!=='string')throw Error('本地AI没有结构化结果');const parsed=JSON.parse(message.content);const value=kind==='word'?validateWordSuggestion(parsed,input as WordInput):validateOCRSuggestion(parsed,(input as OCRInput).raw);
+   const wire=await this.http('/api/chat',requestBody(kind,input,facts?{entries:facts.entries.slice(0,12).map(e=>({word:e.word,pos:e.pos,forms:e.forms.filter(f=>f.word.toLowerCase()===(input as WordInput).word.toLowerCase()).slice(0,8)})),meanings:facts.meanings.slice(0,10),expansions:facts.expansions}:undefined),controller.signal);if(!this.enabled||token!==this.revision||controller.signal.aborted)return{status:'disabled',message:'本地AI已关闭或取消'};
+   if(wire.done!==true||wire.done_reason==='length')throw Error('本地AI输出不完整');const message=wire.message as {content?:string};if(typeof message?.content!=='string')throw Error('本地AI没有结构化结果');const parsed=JSON.parse(message.content);const structured=kind==='word'?validateWordSuggestion(parsed,input as WordInput):validateOCRSuggestion(parsed,(input as OCRInput).raw);const usage=kind==='word'?checkUsage(input as WordInput,structured as WordSuggestion,facts!):undefined;const value=usage?.value??structured;
    if(this.owned){try{const status=await this.http('/api/ps',undefined,controller.signal,2000),row=Array.isArray(status.models)?status.models.find(m=>m.name===AI_MODEL):undefined;this.ownedExpires=typeof row?.expires_at==='string'?row.expires_at:'';this.ownedUntil=this.now()+30000;}catch{this.owned=false;}}
    if(!this.enabled||token!==this.revision||controller.signal.aborted)return{status:'paused',message:'AI已取消，结果未采纳'};
-   const result:AIResult<unknown>={status:'ok',value,message:'本地Qwen生成，仅供参考；不替代词典或原文。',cacheHit:false,elapsedMs:this.now()-started,source:'local-qwen',model:AI_MODEL,digest:detection.digest,metrics:{totalMs:Number(wire.total_duration??0)/1e6,loadMs:Number(wire.load_duration??0)/1e6,evalCount:Number(wire.eval_count??0)}};
+   const result:AIResult<unknown>={status:'ok',value,usage:usage?.meta,dictionaryFacts:facts,ocrReview:kind==='ocr'?reviewOCR((input as OCRInput).raw,value as OCRSuggestion):undefined,message:'本地Qwen生成，仅供参考；不替代词典或原文。',cacheHit:false,elapsedMs:this.now()-started,source:'local-qwen',model:AI_MODEL,digest:detection.digest,metrics:{totalMs:Number(wire.total_duration??0)/1e6,loadMs:Number(wire.load_duration??0)/1e6,evalCount:Number(wire.eval_count??0)}};
    const bytes=new TextEncoder().encode(JSON.stringify(result)).length;if(bytes<=512*1024){this.cache.set(key,{value:result,time:this.now(),bytes});this.bytes+=bytes;while(this.cache.size>80||this.bytes>512*1024){const oldKey=this.cache.keys().next().value!;this.bytes-=this.cache.get(oldKey)!.bytes;this.cache.delete(oldKey);}}return result;
   }catch(e){const aborted=controller.signal.aborted||(e instanceof Error&&e.name==='AbortError');if(aborted){this.pauseUntil=Math.max(this.pauseUntil,this.now()+1500);void this.unloadOwned();}return{status:aborted?'paused':'invalid',message:aborted?'AI超时或已取消，原文与词典保留。':(e instanceof Error?e.message:'AI结果无效'),elapsedMs:this.now()-started};}
   })().finally(()=>{monitoring=false;clearInterval(monitor);if(this.pending?.controller===controller)this.pending=undefined;});this.pending={key,job,controller};return job;

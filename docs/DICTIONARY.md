@@ -109,3 +109,7 @@ interesting的当前英文形容词和IPA已存在，但中文缺失，原先补
 三个旧式中文页面没有词性标题且分类标签不可靠；仅选择与本地Simple Wiktionary明确形容词词条相符的字面义项，不机械套用分类。learning来自English Wiktionary明确noun/Mandarin翻译字段。固定修订号、原文SHA-256、字面选择与POS核对说明见scripts/lexical-v033-supplement.json及public/dictionary/v03-manifest.json。维护脚本apply_lexical_v033.py可幂等重放，原始文本保持原样，展示层统一简体。
 
 2026-10-25重新核对[Wiktionary版权声明](https://en.wiktionary.org/wiki/Wiktionary:Copyrights)：选用CC BY-SA 4.0，保留Wiktionary contributors及逐词条修订/历史链接；复用已有协议全文，不抓取商业词典、引文或音频，不更改应用代码许可证。原形释义保留在“原形与词义参考”，不作为已有当前词形中文义的替代；手动释义仍优先且不重写旧记录。
+
+## V0.3.4 统一词义整理（没有新增数据源）
+
+word-presentation.ts消费原始词典副本与词形表，标准化POS、按来源确认根词映射、合并精确重复与同一sourceSense别名；不同POS与核心义项保留。不以模型翻译或WordNet英文填中文。展示和收藏共用details与句子证据，手动释义不改写。排序依据明确义项与标签，不伪称频率/唯一语境。源ID与可靠性留在模型，原始数据/NOTICE/许可证不变，英文和地区IPA独立。七个真实词及空内容回归见V034-VALIDATION.md。

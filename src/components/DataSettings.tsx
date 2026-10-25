@@ -9,6 +9,7 @@ import {
   type WordCard,
 } from "../domain";
 import {missingWords,clearMissingWords} from "../missing-words";
+import {LocalAISettings} from './LocalAISettings';
 import { SpeechSettings } from "./SpeechSettings";
 import { Icon } from "./Icon";
 export function DataSettings({
@@ -65,6 +66,7 @@ export function DataSettings({
         </div>
       </div>
       <SpeechSettings />
+      <LocalAISettings/>
       <details className="capture-card"><summary>缺词记录（{missing.length}/100）</summary><p>仅记录主动打开词卡后缺少可靠中文的词和次数，不保存句子，不上传。</p><ul>{missing.map(row=><li key={row.word}>{row.word} · {row.count} 次</li>)}</ul><button className="text-button" onClick={()=>{clearMissingWords();setMissing([]);}}>清理缺词记录</button></details>
       <div className="data-grid">
         <article className="data-card">

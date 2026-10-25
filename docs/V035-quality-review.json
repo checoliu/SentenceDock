@@ -1,0 +1,38 @@
+{
+  "method": "Engineering review against fixed original references; not Qwen self-grading. Notes do not change the pre-registered keyword counts or gate.",
+  "cases": [
+    {
+      "id": "w47",
+      "assessment": "Keyword false negative: 预先支付的款项 expresses the reference 预付款, so not a substantive meaning error."
+    },
+    {
+      "id": "w50",
+      "assessment": "Keyword false negative: 更优的/更佳的 is equivalent to the reference 更好的. No score inflation or reference rewrite."
+    },
+    {
+      "id": "w38",
+      "assessment": "False positive risk: 允许，不许可 mixes opposite meanings; keyword hit alone is not proof of semantic correctness."
+    },
+    {
+      "id": "w31",
+      "assessment": "Meaning over-specializes object to a heavy falling object from this scene; do not promote to a general dictionary definition."
+    },
+    {
+      "id": "extra01",
+      "assessment": "Supplement 学习的有利时机 is a paraphrase of 机会; keyword-only miss."
+    },
+    {
+      "id": "extra08",
+      "assessment": "Supplement 美观的，悦目的 is an acceptable paraphrase of 美丽的; keyword-only miss."
+    },
+    {
+      "id": "extra20",
+      "assessment": "would was classified adv although its own explanation calls it a modal verb; wrong POS."
+    },
+    {
+      "id": "extra21",
+      "assessment": "let's was classified adv/present_participle; explanation calls it a modal particle. Unsafe grammatical guidance."
+    }
+  ],
+  "scopeNote": "Forms of lexical adjectives/gerunds can admit morphological analyses differing from selected-use labels; the very low protocol form score is not a universal linguistic accuracy rate. Unambiguous singular lead→plural, finite learned/realized→past_participle and ambiguous read certainty remain clear failures. Explanation quality was not exhaustively gold-scored; examples of overstatement are retained."
+}

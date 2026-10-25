@@ -1,0 +1,160 @@
+{
+  "method": "Isolated headless Chrome + original Canvas video → real Tesseract, real WASM Kokoro; three same-text/voice warm-model uncached pairs. Stress requests are test-only direct local API calls simulating an unmanaged concurrent model; production client still prioritizes speech. CPU snapshots/RSS are not exclusive Metal memory and not whole-machine usage. No physical acoustic loopback was measured.",
+  "conditions": {
+    "baseline": {
+      "pairs": 3,
+      "ttsGenerationWallMs": [
+        3982.0999999940395,
+        5350.79999999702,
+        6057.899999991059
+      ],
+      "ttsClickToScheduleMs": [
+        4001.800000011921,
+        5369.4000000059605,
+        6076.79999999702
+      ],
+      "ocrCount": 12,
+      "ocrServiceP95Ms": 60.79999999701977,
+      "cpu": {
+        "wallSeconds": 25.568,
+        "chromeCPUSeconds": 17.629831999999986,
+        "ollamaCPUSeconds": 0.03000000000000469,
+        "chromeOneCorePercent": 68.95272215269081,
+        "ollamaOneCorePercent": 0.11733416770965538
+      },
+      "peakSummedRSSMiB": {
+        "test-chrome": 2483.390625,
+        "ollama": 27.171875
+      },
+      "peakModelBytes": 0,
+      "peakModelVRAMBytes": 0
+    },
+    "stress": {
+      "pairs": 3,
+      "ttsGenerationWallMs": [
+        4226.79999999702,
+        5402.70000000298,
+        6208.4000000059605
+      ],
+      "ttsClickToScheduleMs": [
+        4245.20000000298,
+        5420.70000000298,
+        6226.20000000298
+      ],
+      "ocrCount": 13,
+      "ocrServiceP95Ms": 57.69999998807907,
+      "cpu": {
+        "wallSeconds": 26.782,
+        "chromeCPUSeconds": 17.79941999999999,
+        "ollamaCPUSeconds": 8.649999999999999,
+        "chromeOneCorePercent": 66.46038383989243,
+        "ollamaOneCorePercent": 32.2978119632589
+      },
+      "peakSummedRSSMiB": {
+        "test-chrome": 1260.421875,
+        "ollama": 3112.015625
+      },
+      "peakModelBytes": 3181631242,
+      "peakModelVRAMBytes": 3181631242
+    }
+  },
+  "ratios": [
+    {
+      "pair": 0,
+      "baselineMs": 3982.0999999940395,
+      "stressMs": 4226.79999999702,
+      "percentChange": 6.144998870027041,
+      "overlapMs": 2864
+    },
+    {
+      "pair": 1,
+      "baselineMs": 5350.79999999702,
+      "stressMs": 5402.70000000298,
+      "percentChange": 0.9699484190399454,
+      "overlapMs": 2835
+    },
+    {
+      "pair": 2,
+      "baselineMs": 6057.899999991059,
+      "stressMs": 6208.4000000059605,
+      "percentChange": 2.484359266662106,
+      "overlapMs": 2884
+    }
+  ],
+  "cold": {
+    "generationWallMs": 3049.5999999940395,
+    "loadMs": 671.5,
+    "generateMs": 2312.4000000059605,
+    "duration": 1.3510416666666667,
+    "resumeMs": 0.10000000894069672,
+    "bufferMs": 0.5,
+    "estimatedSignalMs": 3391.9799886740525,
+    "firstSignalMs": 218.875,
+    "skippedLeadMs": 148.95833333333334,
+    "outputLatencyMs": 101.80498866213152,
+    "firstChunkMs": 2312.1000000089407,
+    "cold": true,
+    "cacheTier": "none",
+    "clickToAudioMs": 3071.4000000059605
+  },
+  "protected": {
+    "result": "AI 生成 · Qwen · 待核对AI超时或已取消，原文与词典保留。653 ms",
+    "clickToScheduleMs": 4078.7999999970198,
+    "modelsAfter": {
+      "models": [
+        {
+          "name": "qwen3:4b-instruct",
+          "model": "qwen3:4b-instruct",
+          "size": 3181631242,
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "4.0B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-10-25T17:19:05.88756+08:00",
+          "size_vram": 3181631242,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ]
+    },
+    "note": "Abort ended this client task; model can remain resident until its 30s TTL where lease ownership cannot be confirmed. No forced kill of unrelated service."
+  },
+  "cached": {
+    "newInference": 0,
+    "loadMs": 0,
+    "generateMs": 0,
+    "duration": 2.5763333333333334,
+    "resumeMs": 0,
+    "bufferMs": 0,
+    "estimatedSignalMs": 352.22998867405244,
+    "firstSignalMs": 249.625,
+    "skippedLeadMs": 148.66666666666666,
+    "outputLatencyMs": 101.80498866213152,
+    "firstChunkMs": 4058.6000000089407,
+    "cold": false,
+    "cacheHit": true,
+    "cacheTier": "memory",
+    "clickToAudioMs": 0.9000000059604645
+  },
+  "acoustic": {
+    "samples": 0,
+    "p95": null,
+    "note": "No physical loopback was measured in this concurrency run. Schedule/estimated-signal metrics are not acoustic onset."
+  },
+  "errors": [],
+  "ocr": {
+    "total": 40,
+    "intervalP95Ms": 2028,
+    "samplesPerSecond": 0.49987823478896165
+  },
+  "performancePartialPassed": true,
+  "overallGatePassed": false,
+  "note": "Model quality failed. Physical onset and long-running/background workloads unverified. Process RSS can double-count shared/unified pages; do not sum API VRAM again or claim exclusive RAM. CPU percentages use one core, not whole-machine load. Baseline runner RSS may persist after /api/ps unload due process/OS reclamation."
+}

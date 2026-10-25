@@ -136,3 +136,9 @@ python3 scripts/build_dictionary.py /path/to/raw-wiktextract-data.jsonl.gz
 网页内56px球可拖动、吸附和记住位置，展开为最多320px高的迷你卡；独立PiP另有入口，在同一个原生窗口请求紧凑/展开尺寸，不冒充桌面无边框窗口。完整词卡按当前词形与可靠词性整理，空资料不留折叠壳，人工笔记保护不变。已解码音频才视为直接可播；陌生内容仍需准备，物理p95≤100ms尚未验证。
 
 [本轮真实截图](docs/V034-SCREENSHOTS.md) · [尺寸、性能和限制](docs/V034-VALIDATION.md)。
+
+## V0.3.5 本地 Qwen 质量实验
+
+已接入本机Ollama接口与独立`/ai-lab.html`，默认关闭，无云端回退。固定参考的50用法+50OCR及26用法补充、三组真实Kokoro/Tesseract并行测量已完成；质量门槛未通过，正常词卡/字幕/发音尚未接入AI。用户可在“数据与设置”打开实验页或完全关闭；AI不覆盖词典、IPA、原文或手动笔记。
+
+[使用与接口](docs/LOCAL_AI.md) · [真实质量、错误与资源记录](docs/V035-VALIDATION.md)。

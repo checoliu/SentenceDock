@@ -84,3 +84,7 @@ love 的新 IPA 只来自已经核验 CC BY-SA 4.0 的 English Wiktionary / Kaik
 没有新增生产依赖、商业词典或付费语音。四个当前词形字面中文保留固定Wiktionary修订、哈希、词性核对及CC BY-SA归属，见DICTIONARY.md；应用代码许可证不变。手动笔记不自动改写，旧自动释义须主动采用并保存。
 
 验收只用独立临时Playwright profile/context和项目本地页面。官方固定模型经授权下载、哈希核验，只经本机测试路由装入缓存。没有连接个人Chrome会话、读取ChatGPT或使用全局桌面输入。只保存要求的原创测试截图与测量元数据，不录制视频/麦克风文件，不上传。原始词库、学习库schema与拼句算法保持不变。
+
+## V0.3.5 本地模型实验
+
+仅向固定loopback Ollama发送用户主动输入的短句，无云端与付费API，拒绝remote模型元数据和重定向；模型不打包。AI结果单独标源，未进入正式学习存储或自动OCR修正。验收参考与场景均原创合成，不从影视/商业词典取得；结果不得作为授权词典。临时Chrome隔离、关闭与有限租约保护见LOCAL_AI.md/V035-VALIDATION.md。

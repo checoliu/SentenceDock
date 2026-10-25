@@ -13,11 +13,13 @@ export function PronounceButton({
   compact = false,
   label,
   controls = true,
+  quietPreparation=false,
 }: {
   word: string;
   compact?: boolean;
   label?: string;
   controls?: boolean;
+  quietPreparation?:boolean;
 }) {
   const state = useSpeech();
   const ready=useAudioReady(word);
@@ -64,6 +66,7 @@ export function PronounceButton({
           type="button"
           className="text-button"
           aria-busy={waiting}
+          title={!ready&&state.preferences.engine==="kokoro"?"音频尚未准备，点击先准备，完成后再次点播":"播放"}
           data-audio-ready={ready}
           disabled={state.phase === "downloading"}
           onClick={() => {if(!ready&&state.preferences.engine==="kokoro")void playSpeech(word,undefined,{prepareOnly:true});else void playSpeech(word);}}
@@ -71,7 +74,7 @@ export function PronounceButton({
         >
           <Icon name="volume" size={17} />
           {waiting&&<span className="speech-spinner" aria-hidden="true"/>}
-          {!ready&&state.preferences.engine==="kokoro"?"准备朗读":label ? label : compact
+          {!quietPreparation&&!ready&&state.preferences.engine==="kokoro"?"准备朗读":label ? label : compact
               ? "朗读原句"
               : active && state.phase === "playing"
                 ? "重新播放"
@@ -84,7 +87,7 @@ export function PronounceButton({
         )}
       </div>
 
-      {longWait&&<small role="status">正在本机准备，尚未播放。</small>}
+      {longWait&&<small role="status">{quietPreparation?"还需要一点时间":"正在本机准备，尚未播放。"}</small>}
       {active && state.message && (
         <p className="speech-notice" role="status">
           {state.message}

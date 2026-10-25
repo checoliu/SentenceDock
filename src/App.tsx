@@ -19,6 +19,7 @@ import { Library } from "./components/Library";
 import { Review } from "./components/Review";
 import { DataSettings } from "./components/DataSettings";
 import { Icon } from "./components/Icon";
+import {LearningDock} from './components/LearningDock';
 import {FloatingLearning} from "./components/FloatingLearning";
 import { CaptureStudio } from "./components/CaptureStudio";
 import type { SubtitleSnapshot } from "./components/SubtitleSentence";
@@ -214,7 +215,7 @@ export default function App() {
             <span>数据与设置</span>
           </button>
           <div className="sidebar-version">
-            <i /> 本地优先 <span>V0.3.3</span>
+            <i /> 本地优先 <span>V0.3.4</span>
           </div>
         </div>
       </aside>
@@ -345,6 +346,7 @@ export default function App() {
           onClose={() => setSelection(null)}
         />
       )}
+      {!captureVisited&&!selection&&<LearningDock subtitle={{text:current?.text.split(/(?<=[.!?])\s+/)[0]??"",frozen:true,sourceTitle:current?.title??"阅读空间"}} onSelect={setSelection} onFull={()=>{setView("reader");}}/>}
       {toast && (
         <div className="toast" role="status">
           <Icon name="check" size={18} />

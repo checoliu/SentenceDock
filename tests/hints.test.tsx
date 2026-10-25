@@ -163,7 +163,7 @@ it("starts an empty desktop panel collapsed, opens a selected card and collapses
   });
   const props = { busy: false, onSave: async () => true, onClose: () => {} };
   const app = render(<WordPanel {...props} selection={null} />);
-  expect(screen.getByRole("button", { name: "展开学习面板" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "展开迷你学习卡" })).toBeTruthy();
   app.rerender(
     <WordPanel
       {...props}
@@ -176,7 +176,7 @@ it("starts an empty desktop panel collapsed, opens a selected card and collapses
   );
   expect(screen.getByRole("button", { name: "收起学习面板" })).toBeTruthy();
   app.rerender(<WordPanel {...props} selection={null} />);
-  expect(screen.getByRole("button", { name: "展开学习面板" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "展开迷你学习卡" })).toBeTruthy();
 });
 it("cancels a pending hint when scrolling before the delay expires", async () => {
   vi.useFakeTimers();

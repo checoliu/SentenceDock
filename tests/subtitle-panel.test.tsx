@@ -47,7 +47,7 @@ it("only permits frozen subtitle words and supplies the exact containing sentenc
       }}
     />,
   );
-  fireEvent.click(screen.getByRole("button", { name: "展开学习面板" }));
+  fireEvent.click(screen.getByRole("button", { name: "展开迷你学习卡" }));
   const live = screen.getByRole("button", { name: "学习字幕单词 hospital" });
   expect((live as HTMLButtonElement).disabled).toBe(true);
   fireEvent.click(live);
@@ -94,7 +94,7 @@ it("saves a frozen corrected subtitle through the existing dictionary card witho
     );
   }
   render(<Host />);
-  fireEvent.click(screen.getByRole("button", { name: "展开学习面板" }));
+  fireEvent.click(screen.getByRole("button", { name: "展开迷你学习卡" }));
   fireEvent.click(
     screen.getByRole("button", { name: "学习字幕单词 hospital" }),
   );

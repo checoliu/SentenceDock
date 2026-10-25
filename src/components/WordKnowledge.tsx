@@ -1,3 +1,4 @@
+import {cleanLearningDetails,validLearningText} from '../word-presentation';
 import { PronounceButton } from "./PronounceButton";
 import { normalizeWord } from "../domain";
 import {
@@ -10,7 +11,7 @@ import {
 } from "../word-details";
 const source = (entry: LexicalEntry) => DETAIL_SOURCES[entry.source].name;
 function rows(details: WordDetails) {
-  return details.entries.flatMap((entry) =>
+  return cleanLearningDetails(details).entries.flatMap((entry) =>
     entry.senses.map((sense) => ({ entry, sense })),
   );
 }
@@ -63,6 +64,7 @@ export function ContextExplanation({
   note?: string;
 }) {
   const evidence = contextEvidence(details, sentence);
+  if(evidence.kind==="uncertain"&&!note)return null;
   return (
     <section
       className="knowledge-section context-explanation"
@@ -88,7 +90,7 @@ export function sourceTranslation(
   const normalize = (s: string) => s.trim().replace(/\s+/g, " ");
   return details?.entries
     .flatMap((e) => e.senses.flatMap((s) => s.examples))
-    .find((x) => normalize(x.text) === normalize(sentence) && x.translation)
+    .find((x) => normalize(x.text) === normalize(sentence) && validLearningText(x.translation))
     ?.translation;
 }
 export function DictionaryExamples({
@@ -108,7 +110,7 @@ export function DictionaryExamples({
   const render = ({ entry, sense, example }: (typeof all)[number]) => (
     <li key={example.text}>
       <blockquote>{example.text}</blockquote>
-      <PronounceButton word={example.text} compact controls={false} label="朗读例句" />
+      <PronounceButton word={example.text} compact controls={false} quietPreparation label="朗读例句" />
       {example.translation && <p lang="zh">{example.translation}</p>}
       <small>
         词典例句 · {source(entry)} · {entry.word}
@@ -131,6 +133,7 @@ export function DictionaryExamples({
 }
 export function ExtendedLearning({ details,onPhrase }: { details: WordDetails | null;onPhrase?:(word:string)=>void }) {
   if (!details) return null;
+  details=cleanLearningDetails(details);
   const all = rows(details);
   const relations = all.filter(
     ({ sense }) => sense.synonyms.length || sense.antonyms.length,

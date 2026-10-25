@@ -6,7 +6,7 @@ import {CaptureStudio} from '../src/components/CaptureStudio';
 import {FloatingLearning} from '../src/components/FloatingLearning';
 const frames:HTMLIFrameElement[]=[];
 afterEach(()=>{cleanup();vi.restoreAllMocks();frames.splice(0).forEach(frame=>frame.remove());});
-function fakeWindow(){const frame=document.createElement('iframe');document.body.append(frame);frames.push(frame);const child=frame.contentWindow!;vi.spyOn(child,'close').mockImplementation(()=>child.dispatchEvent(new Event('pagehide')));vi.spyOn(child,'focus').mockImplementation(()=>{});Object.defineProperty(child,'events',{value:child});return child as Window & {events:EventTarget};}
+function fakeWindow(){const frame=document.createElement('iframe');document.body.append(frame);frames.push(frame);const child=frame.contentWindow!;vi.spyOn(child,'close').mockImplementation(()=>child.dispatchEvent(new Event('pagehide')));vi.spyOn(child,'focus').mockImplementation(()=>{});vi.spyOn(child,'resizeTo').mockImplementation(()=>{});Object.defineProperty(child,'events',{value:child});return child as Window & {events:EventTarget};}
 it('reports unsupported API and denial without replacing the inline panel',async()=>{
  const session=new PictureInPictureSession(window,()=>{});await expect(session.open()).rejects.toThrow(/不支持/);
  const denied=new PictureInPictureSession(window,()=>{},{requestWindow:async()=>{throw new DOMException('denied','NotAllowedError');}});
@@ -38,7 +38,7 @@ it('opening and closing PiP never requests a second stream or OCR worker',async(
  const api={requestWindow:async()=>pip};const onSubtitle=vi.fn();
  const view=render(<CaptureStudio onSubtitle={onSubtitle} createDependencies={()=>deps} renderFloating={props=><FloatingLearning {...props} api={api} selection={null} words={[]} busy={false} onSelect={vi.fn()} onSave={vi.fn(async()=>true)}/>}/>);
  fireEvent.click(screen.getByRole('button',{name:'开始共享画面'}));await screen.findByRole('button',{name:'冻结当前字幕'});
- fireEvent.click(screen.getByRole('button',{name:'开启独立悬浮窗'}));await waitFor(()=>expect(pip.document.body.textContent).toContain('实时识别'));
+ fireEvent.click(screen.getByRole('button',{name:'开启独立悬浮窗'}));await waitFor(()=>expect(pip.document.querySelector('[aria-label="实时识别"]')).toBeTruthy());
  fireEvent.click(within(pip.document.body).getByRole('button',{name:'冻结字幕'}));await waitFor(()=>expect(screen.getByRole('button',{name:'恢复实时识别'})).toBeTruthy());
  pip.events.dispatchEvent(new Event('pagehide'));await waitFor(()=>expect(screen.getByRole('button',{name:'开启独立悬浮窗'})).toBeTruthy());
  expect(request).toHaveBeenCalledTimes(1);expect(createOcr).toHaveBeenCalledTimes(1);expect(stop).not.toHaveBeenCalled();
@@ -73,4 +73,11 @@ it('collects the current structured row with its original fragment provenance',a
 it('returns the mini-card to the actual main reader editor instead of only closing the child',async()=>{
  vi.spyOn(window,'focus').mockImplementation(()=>{});const pip=fakeWindow(),returnToMain=vi.fn();render(<FloatingLearning state={{phase:'frozen',text:'We love English.',error:'',notice:'',accepted:1}} subtitle={{text:'We love English.',frozen:true,sourceTitle:'Test'}} selection={{word:'love',sentence:'We love English.',sourceTitle:'Test'}} words={[]} busy={false} onSelect={vi.fn()} onSave={vi.fn(async()=>true)} onFreeze={vi.fn()} onResume={vi.fn()} onReturnToMain={returnToMain} api={{requestWindow:async()=>pip}}/>);
  fireEvent.click(screen.getByRole('button',{name:'开启独立悬浮窗'}));await waitFor(()=>expect(pip.document.body.textContent).toContain('在主页面编辑'));fireEvent.click(within(pip.document.body).getByRole('button',{name:'在主页面编辑'}));expect(returnToMain).toHaveBeenCalledOnce();expect(pip.close).toHaveBeenCalledOnce();
+});
+
+it('requests compact native dimensions and resizes the same child instead of reopening',async()=>{
+ const pip=fakeWindow(),resize=vi.spyOn(pip,'resizeTo').mockImplementation(()=>{}),requestWindow=vi.fn(async()=>pip);const session=new PictureInPictureSession(window,()=>{},{requestWindow});await session.open();expect(requestWindow).toHaveBeenCalledWith({width:248,height:110});expect(session.resize(true)?.requested).toEqual({width:336,height:300});session.resize(false);expect(resize.mock.calls).toEqual([[248,110],[336,300],[248,110]]);expect(requestWindow).toHaveBeenCalledOnce();session.dispose();
+});
+it('cleans every child and retains only the owner listener over thirty repeated native sessions',async()=>{
+ const change=vi.fn(),children:Window[]=[];const session=new PictureInPictureSession(window,change,{requestWindow:async()=>{const child=fakeWindow();children.push(child);return child;}});for(let i=0;i<30;i++){await session.open();session.close();}expect(children.every(child=>vi.mocked(child.close).mock.calls.length===1)).toBe(true);expect(session.status().open).toBe(false);session.dispose();expect(children.every(child=>vi.mocked(child.close).mock.calls.length===1)).toBe(true);
 });

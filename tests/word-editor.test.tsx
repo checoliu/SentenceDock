@@ -26,7 +26,7 @@ const result: DictionaryResult = {
       word: "hospital",
       pos: "noun",
       phonetics: ["/ˈhɒs.pɪ.tl̩/"],
-      senses: [{ gloss: "醫院", tags: [], topics: [] }],
+      senses: [{ gloss: "医院", tags: [], topics: [] }],
     },
   ],
   lemmas: [],
@@ -63,7 +63,7 @@ it("automatically displays a sourced dictionary result and saves it without chan
   await waitFor(() =>
     expect(
       (screen.getByLabelText(/中文释义/) as HTMLTextAreaElement).value,
-    ).toContain("醫院"),
+    ).toContain("医院"),
   );
   expect(screen.getByText("/ˈhɒs.pɪ.tl̩/")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "收藏到我的词库" }));
@@ -132,7 +132,7 @@ it("ignores stale responses after switching the selected word", async () => {
   );
   await screen.findByText(/未收录可靠中文释义/);
   await act(async () => resolve(result));
-  expect(screen.queryByText("醫院")).toBeNull();
+  expect(screen.queryByText("医院")).toBeNull();
   expect((screen.getByLabelText(/中文释义/) as HTMLTextAreaElement).value).toBe(
     "",
   );
@@ -152,7 +152,7 @@ it("keeps old manual notes and source until the user explicitly adopts the new c
       }}
     />,
   );
-  await screen.findByText("醫院");
+  await screen.findByText("医院");
   expect((screen.getByLabelText(/中文释义/) as HTMLTextAreaElement).value).toBe(
     "我的手动笔记",
   );
@@ -186,7 +186,8 @@ it('preserves an unsaved manual draft when collapsing and expanding the panel',a
  fireEvent.change(screen.getByLabelText(/中文释义/),{target:{value:'尚未保存的手动笔记'}});
  fireEvent.change(screen.getByLabelText(/词形 \/ 原形/),{target:{value:'my-draft'}});
  fireEvent.click(screen.getByRole('button',{name:'收起学习面板'}));
- fireEvent.click(screen.getByRole('button',{name:'展开学习面板'}));
+ fireEvent.click(screen.getByRole('button',{name:'展开迷你学习卡'}));
+ fireEvent.click(screen.getByRole('button',{name:'展开完整学习'}));
  expect((screen.getByLabelText(/中文释义/) as HTMLTextAreaElement).value).toBe('尚未保存的手动笔记');
  expect((screen.getByLabelText(/词形 \/ 原形/) as HTMLInputElement).value).toBe('my-draft');
 });

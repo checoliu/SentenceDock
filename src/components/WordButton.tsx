@@ -1,5 +1,5 @@
 import { useEffect, useState, type ButtonHTMLAttributes } from "react";
-import { lookupWord, POS_LABELS, type DictionaryResult } from "../dictionary";
+import { lookupWord, primaryChineseEntries, POS_LABELS, type DictionaryResult } from "../dictionary";
 import { Hint } from "./Hint";
 interface PreviewProps {
   word: string;
@@ -33,7 +33,7 @@ function WordPreview({
     };
   }, [word, sentence, lookup]);
   const definitions =
-    result?.entries.flatMap((entry) =>
+    (result?primaryChineseEntries(result):[]).flatMap((entry) =>
       entry.senses.map(
         (s) => `${POS_LABELS[entry.pos] ?? entry.pos} · ${s.gloss}`,
       ),

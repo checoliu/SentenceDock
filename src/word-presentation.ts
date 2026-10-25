@@ -1,0 +1,57 @@
+import type {DictionaryEntry,DictionaryResult,DictionarySense} from './dictionary';
+import type {WordDetails} from './word-details';
+import {chineseSenseKey,contextEvidence} from './word-details';
+import {dictionaryChinese} from './chinese';
+import {normalizeWord} from './domain';
+export function validLearningText(text:unknown):text is string{return typeof text==='string'&&Boolean(text.trim())&&!/Template:|模板:|\{\{|\}\}/i.test(text);}
+const POS:Record<string,string>={noun:'n.',verb:'v.',adj:'adj.',adv:'adv.',prep:'prep.',pron:'pron.',conj:'conj.',det:'det.',intj:'interj.',num:'num.',name:'专名',phrase:'phr.',article:'art.',contraction:'缩约',abbrev:'缩写',unknown:'未注'};
+export function normalizePartOfSpeech(value:string,tags:string[]=[]){
+ const alias:Record<string,string>={'n.':'noun',n:'noun','v.':'verb',v:'verb','vt.':'verb',vt:'verb','vi.':'verb',vi:'verb',adjective:'adj','adj.':'adj',adverb:'adv','adv.':'adv','prep.':'prep','pron.':'pron','conj.':'conj','det.':'det','interj.':'intj',interj:'intj'};
+ const pos=alias[value.toLowerCase()]??value.toLowerCase();const trans=/^(vt\.?)$/.test(value)||tags.includes('transitive'),intr=/^(vi\.?)$/.test(value)||tags.includes('intransitive');
+ return {pos,label:pos==='verb'?(trans&&intr?'vt./vi.':trans?'vt.':intr?'vi.':'v.'):(POS[pos]??POS.unknown)};
+}
+export function cleanLearningDetails(details:WordDetails):WordDetails{
+ const texts=(list:string[])=>[...new Set(list.filter(validLearningText).map(s=>s.trim()))];
+ return {...details,lemmas:texts(details.lemmas),entries:details.entries.filter(e=>validLearningText(e.word)).map(e=>({...e,forms:e.forms.filter(f=>validLearningText(f.word)),related:texts(e.related),phrases:e.phrases?.filter(p=>validLearningText(p.word)&&validLearningText(p.definition)),senses:e.senses.filter(s=>validLearningText(s.definition)).map(s=>({...s,examples:s.examples.filter(x=>validLearningText(x.text)).map(x=>({...x,translation:validLearningText(x.translation)?x.translation:undefined})),synonyms:texts(s.synonyms),antonyms:texts(s.antonyms),derived:texts(s.derived),frames:texts(s.frames)}))}))};
+}
+export interface LearningSense extends DictionarySense{sourceId:string;reliability:'current'|'verified-inflection'|'lemma-reference'}
+export interface LearningMeaningGroup{pos:string;label:string;word:string;mappedFrom?:string;senses:LearningSense[]}
+export function buildWordPresentation(result:DictionaryResult|null,details:WordDetails|null,sentence:string,manual=''){
+ const query=result?.query??details?.query??'',key=normalizeWord(query),groups:LearningMeaningGroup[]=[];
+ const inflections=(details?.entries??[]).flatMap(e=>{
+  const canonical=e.forms.find(f=>f.tags.includes('canonical'))?.word;
+  const root=canonical??e.word;if(normalizeWord(root)===key)return [];
+  return e.forms.filter(f=>normalizeWord(f.word)===key&&!f.tags.includes('canonical')).map(f=>({root,pos:normalizePartOfSpeech(e.pos).pos,tags:f.tags}));
+ }).filter((f,i,all)=>all.findIndex(x=>x.root===f.root&&x.pos===f.pos&&x.tags.join()===f.tags.join())===i);
+ const valid=(result?.entries??[]).map(e=>({...e,senses:e.senses.filter(s=>!s.tags.includes('form-of')&&validLearningText(s.gloss)&&/\p{Script=Han}/u.test(s.gloss))})).filter(e=>e.senses.length);
+ const direct=valid.filter(e=>normalizeWord(e.word)===key);
+ const mapped=valid.filter(e=>normalizeWord(e.word)!==key&&inflections.some(f=>normalizeWord(f.root)===normalizeWord(e.word)&&f.pos===normalizePartOfSpeech(e.pos).pos));
+ // With no lexical evidence, the dictionary's already validated lemma candidates remain references.
+ const chosen=direct.length?[...direct,...mapped.filter(e=>!direct.some(d=>normalizePartOfSpeech(d.pos).pos===normalizePartOfSpeech(e.pos).pos))]:valid;
+ for(const entry of chosen)for(const sense of entry.senses){
+  const {pos,label}=normalizePartOfSpeech(entry.pos,sense.tags);let group=groups.find(g=>g.pos===pos&&g.label===label);
+  if(!group){group={pos,label,word:query,...(normalizeWord(entry.word)!==key?{mappedFrom:entry.word}:{}),senses:[]};groups.push(group);}
+  const gloss=dictionaryChinese(sense.gloss.trim());const duplicate=group.senses.find(s=>chineseSenseKey(s.gloss)===chineseSenseKey(gloss));if(duplicate){if(!duplicate.sourceSense&&sense.sourceSense)duplicate.sourceSense=sense.sourceSense;continue;}
+  const reliability=normalizeWord(entry.word)===key?'current':mapped.includes(entry)?'verified-inflection':'lemma-reference';
+  const extended=entry as DictionaryEntry&{source?:string;sourceUrl?:string};const sourceId=extended.sourceUrl??extended.source??'Wiktionary / offline manifest';
+  const normalized={...sense,gloss,sourceId,reliability} as LearningSense;
+  const same=sense.sourceSense?group.senses.find(s=>s.sourceSense===sense.sourceSense&&s.tags.join()===sense.tags.join()&&s.topics.join()===sense.topics.join()):undefined;
+  if(same)same.gloss+='；'+gloss;else group.senses.push(normalized);
+ }
+ const evidence=contextEvidence(details,sentence);
+ // These are visible grammar candidates, never a unique inferred meaning or deletion of other POS.
+ const escaped=key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const perfect=new RegExp('\\b(?:have|has|had)\\s+'+escaped+'\\b','i').test(sentence)&&inflections.some(f=>f.pos==='verb'&&f.tags.includes('participle'));
+ const progressive=new RegExp('\\b(?:am|is|are|was|were)\\s+'+escaped+'\\b','i').test(sentence)&&inflections.some(f=>f.pos==='verb'&&f.tags.includes('present'))&&!groups.some(g=>g.pos==='adj');
+ const candidatePos=perfect||progressive?'verb':new RegExp('\\b(?:a|an|the)\\s+'+escaped+'\\s+[a-z]+','i').test(sentence)&&groups.some(g=>g.pos==='adj')?'adj':new RegExp('\\b'+escaped+'\\s+that\\b','i').test(sentence)&&evidence.kind==='grammar'?'verb':undefined;
+
+ for(const group of groups)group.senses.sort((a,b)=>Number(!!b.contextPreferred)-Number(!!a.contextPreferred)||Number(a.tags.some(t=>['rare','dated','obsolete','archaic'].includes(t)))-Number(b.tags.some(t=>['rare','dated','obsolete','archaic'].includes(t)))||Number(!!b.sourceSense)-Number(!!a.sourceSense));
+ const order:Record<string,number>={noun:0,verb:1,adj:2,adv:3,prep:4,pron:5,conj:6,det:7,name:8};
+ groups.sort((a,b)=>Number(b.pos===candidatePos)-Number(a.pos===candidatePos)||Number(!!a.mappedFrom)-Number(!!b.mappedFrom)||(order[a.pos]??9)-(order[b.pos]??9));
+ return {query,headword:query.trim(),groups,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:details?cleanLearningDetails(details):null,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
+}
+export function hasExtendedLearning(details:WordDetails|null){return !!details?.entries.some(e=>e.forms.length||e.related.length||e.phrases?.length||e.senses.some(s=>s.synonyms.length||s.antonyms.length||s.derived.length||s.frames.length));}
+
+export function inflectionLabels(forms:ReturnType<typeof buildWordPresentation>['inflections']){
+ const groups=new Map<string,string[]>();for(const form of forms){const t=form.tags;const label=t.includes('participle')?(t.includes('past')?'过去分词':t.includes('present')?'现在分词':'分词'):t.includes('past')?'过去式':t.includes('plural')?'复数':t.includes('third-person')?'第三人称单数':t.includes('comparative')?'比较级':t.includes('superlative')?'最高级':'';if(!label)continue;const labels=groups.get(form.root)??[];if(!labels.includes(label))labels.push(label);groups.set(form.root,labels);}return [...groups].map(([root,labels])=>({root,label:labels.join(' / ')}));
+}

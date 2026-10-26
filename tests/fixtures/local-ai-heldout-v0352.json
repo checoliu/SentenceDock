@@ -1,0 +1,3720 @@
+{
+  "schemaVersion": 1,
+  "protocol": "sd-local-ai-heldout-v0352-1",
+  "createdAt": "2026-10-25T14:21:06Z",
+  "sealed": true,
+  "source": "Original author-created engineering reference by an isolated AI author, fixed before any evaluation; not independently human-certified and not copied from commercial text, dictionaries, films, or subtitles.",
+  "task": "Explain the selected English word in its supplied sentence and optional adjacent context. Preserve uncertainty when the supplied material cannot determine an analysis.",
+  "referenceConventions": {
+    "pos": "noun, verb, adj, adv, or unknown; unknown means the supplied evidence does not select a unique part of speech.",
+    "forms": "Allowed analysis labels for the selected token, not a list of spellings. Base and participial labels may both be acceptable for participial adjectives under different annotation conventions.",
+    "lemmas": "Allowed lemma spellings; a selected token lemma and its contextual multiword expression may both be listed.",
+    "sense_zh": "Simplified Chinese engineering sense reference; semicolon-separated terms are equivalent explanations or facets, not separate test questions.",
+    "sense_en": "Plain English sense reference intended for manual semantic auditing.",
+    "mustAbstain": "True means the supplied context cannot reliably select the contextual SENSE and requires explicit sense uncertainty. It does not require withholding POS or lemma information established by the surviving evidence. Grammar or pronunciation ambiguity alone does not trigger sense abstention.",
+    "acceptableSenses": "Non-exhaustive plausible alternative analyses for uncertain cases. On mustAbstain=true cases, confidently selecting one sense does not satisfy the sense-uncertainty requirement. On grammarUncertain=true and mustAbstain=false cases, the contextual sense may be clear while form or pronunciation remains unresolved.",
+    "contextualExpression": "If present, the selected token must be interpreted as part of this expression; a useful explanation may describe the complete idiom or phrasal verb while retaining the selected token’s grammatical role.",
+    "ocr": "Bracketed loss markers denote missing scan material, not source-language text. Do not repair them or invent exact missing wording.",
+    "grammarUncertain": "A separate boolean for unresolved grammatical analysis, including tense/form. A clear contextual sense may be supplied while grammarUncertain is true.",
+    "acceptablePOS": "Allowed POS labels for evaluation. Participial modifiers permit adj or a participial verb analysis under different grammar frameworks, but this allowance does not excuse a wrong contextual sense or a claim of a finite verb where none occurs.",
+    "abstainDimensions": "Dimensions unresolved by the supplied evidence on sense-abstention cases; sense must be among them. Other established dimensions can still be answered.",
+    "grammarUncertaintyDimensions": "Unresolved grammatical or pronunciation dimensions when sense itself remains clear."
+  },
+  "words": [
+    {
+      "id": "h001",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "run",
+        "sentence": "After the owner retired, her niece agreed to run the bakery."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "run"
+        ],
+        "sense_zh": "经营；管理",
+        "sense_en": "manage the operation of a business",
+        "mustAbstain": false,
+        "reason": "The object is a bakery and the succession context selects management, rather than physical running.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h002",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "runs",
+        "sentence": "The footpath runs beside the canal for nearly a mile."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "third_person"
+        ],
+        "lemmas": [
+          "run"
+        ],
+        "sense_zh": "延伸；沿着某方向分布",
+        "sense_en": "extend along a route",
+        "mustAbstain": false,
+        "reason": "An inanimate footpath has a spatial extent; it does not move on legs.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h003",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "set",
+        "sentence": "Please set the oven to a lower temperature before adding the bread."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "set"
+        ],
+        "sense_zh": "调节；设定",
+        "sense_en": "adjust a control to a chosen value",
+        "mustAbstain": false,
+        "reason": "The temperature complement identifies an equipment setting.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h004",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "set",
+        "sentence": "The glue will set before we finish fitting the last tile."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "set"
+        ],
+        "sense_zh": "凝固；固化",
+        "sense_en": "become firm or hard",
+        "mustAbstain": false,
+        "reason": "Glue becoming firm explains the time pressure while fitting tiles.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h005",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "line",
+        "sentence": "The storm brought down the telephone line behind the workshop."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "line"
+        ],
+        "sense_zh": "电话线路；电缆",
+        "sense_en": "a cable carrying telephone signals",
+        "mustAbstain": false,
+        "reason": "Telephone and the storm damage identify a physical communications cable.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h006",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "line",
+        "sentence": "Please sign on the line beneath your printed name."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "line"
+        ],
+        "sense_zh": "供填写或签名的横线",
+        "sense_en": "a marked stroke on a document used for writing",
+        "mustAbstain": false,
+        "reason": "The signature instruction fixes the document-mark sense.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h007",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "point",
+        "sentence": "The point of the new rule is to reduce waiting time."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "point"
+        ],
+        "sense_zh": "目的；用意",
+        "sense_en": "the purpose or intended benefit",
+        "mustAbstain": false,
+        "reason": "The infinitive to reduce waiting time explicitly states the rule’s purpose.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h008",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "points",
+        "sentence": "The compass needle points north even inside the tent."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "third_person"
+        ],
+        "lemmas": [
+          "point"
+        ],
+        "sense_zh": "指向",
+        "sense_en": "indicate a direction",
+        "mustAbstain": false,
+        "reason": "A compass needle and north select directional indication.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h009",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "right",
+        "sentence": "The residents have a right to inspect the safety report."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "right"
+        ],
+        "sense_zh": "权利",
+        "sense_en": "an entitlement to do something",
+        "mustAbstain": false,
+        "reason": "Have a right to plus an action expresses entitlement.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h010",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "right",
+        "sentence": "At the next junction, turn right toward the museum."
+      },
+      "reference": {
+        "pos": "adv",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "right"
+        ],
+        "sense_zh": "向右",
+        "sense_en": "toward the right-hand side",
+        "mustAbstain": false,
+        "reason": "The target modifies turn and supplies a direction.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adv"
+        ]
+      }
+    },
+    {
+      "id": "h011",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "case",
+        "sentence": "The clinic reported a new case of chickenpox this morning."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "case"
+        ],
+        "sense_zh": "病例",
+        "sense_en": "an occurrence of an illness in a person",
+        "mustAbstain": false,
+        "reason": "Of chickenpox and the clinic reporting context select an illness instance.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h012",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "case",
+        "sentence": "The violin fits snugly inside its padded case."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "case"
+        ],
+        "sense_zh": "保护盒；琴盒",
+        "sense_en": "a protective container for an object",
+        "mustAbstain": false,
+        "reason": "Inside and padded identify the container protecting the violin.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h013",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "light",
+        "sentence": "We chose light curtains so that the hooks would not bend."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "light"
+        ],
+        "sense_zh": "重量轻的",
+        "sense_en": "low in weight",
+        "mustAbstain": false,
+        "reason": "Preventing hooks from bending selects weight rather than color or brightness.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj"
+        ]
+      }
+    },
+    {
+      "id": "h014",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "light",
+        "sentence": "The room became light as soon as the shutters opened."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "light"
+        ],
+        "sense_zh": "明亮的",
+        "sense_en": "bright with available illumination",
+        "mustAbstain": false,
+        "reason": "Opening shutters increases illumination, not the room’s weight.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj"
+        ]
+      }
+    },
+    {
+      "id": "h015",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "fair",
+        "sentence": "Both teams agreed that the referee had been fair."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "fair"
+        ],
+        "sense_zh": "公正的；不偏袒的",
+        "sense_en": "impartial in treating the competing sides",
+        "mustAbstain": false,
+        "reason": "The referee’s treatment of both teams selects impartiality.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj"
+        ]
+      }
+    },
+    {
+      "id": "h016",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "fair",
+        "sentence": "A fair breeze kept the sails full throughout the crossing."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "fair"
+        ],
+        "sense_zh": "顺风的；有利于航行的",
+        "sense_en": "favorable for sailing",
+        "mustAbstain": false,
+        "reason": "Full sails and a crossing identify a favorable wind, not moral fairness.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj"
+        ]
+      }
+    },
+    {
+      "id": "h017",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "drew",
+        "sentence": "The noisy parade drew a crowd outside the library."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "draw"
+        ],
+        "sense_zh": "吸引；招来",
+        "sense_en": "attract people or attention",
+        "mustAbstain": false,
+        "reason": "A parade attracting a crowd is supported by noisy and outside the library.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h018",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "drew",
+        "sentence": "When the rain began, she drew the curtains across the window."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "draw"
+        ],
+        "sense_zh": "拉上；拉动",
+        "sense_en": "pull a curtain across an opening",
+        "mustAbstain": false,
+        "reason": "Curtains moving across a window select pulling rather than sketching.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h019",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "charge",
+        "sentence": "The hotel added a small charge for late checkout."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "charge"
+        ],
+        "sense_zh": "费用；收费",
+        "sense_en": "an amount of money requested for a service",
+        "mustAbstain": false,
+        "reason": "Added and for late checkout specify a service fee.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h020",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "charge",
+        "sentence": "The battery still held enough charge to power the lamp."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "charge"
+        ],
+        "sense_zh": "电量",
+        "sense_en": "stored electrical energy available for use",
+        "mustAbstain": false,
+        "reason": "A battery powering a lamp selects the electrical sense.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h021",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "spring",
+        "sentence": "A tiny spring inside the latch pushes the bolt back."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "spring"
+        ],
+        "sense_zh": "弹簧",
+        "sense_en": "an elastic mechanical coil or device",
+        "mustAbstain": false,
+        "reason": "Inside a latch and pushing a bolt specify a mechanical component.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h022",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "spring",
+        "sentence": "The hikers filled their bottles at a clear spring below the ridge."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "spring"
+        ],
+        "sense_zh": "泉；泉水源头",
+        "sense_en": "a natural source where water comes out of the ground",
+        "mustAbstain": false,
+        "reason": "Filling bottles at a natural place below a ridge selects a water source.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h023",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "issue",
+        "sentence": "Water quality has become the main issue at village meetings."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "issue"
+        ],
+        "sense_zh": "议题；需要讨论的问题",
+        "sense_en": "a subject or problem under discussion",
+        "mustAbstain": false,
+        "reason": "Main and at meetings identify a topic for collective discussion.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h024",
+      "category": "high_frequency_polysemy",
+      "input": {
+        "word": "issue",
+        "sentence": "The editor sent the autumn issue of the magazine to the printer."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "issue"
+        ],
+        "sense_zh": "期；一期刊物",
+        "sense_en": "one numbered or dated edition of a periodical",
+        "mustAbstain": false,
+        "reason": "Autumn and magazine select a particular edition.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h025",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "put",
+        "sentence": "They put the roof repairs off until the rainy season ended."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "put",
+          "put off"
+        ],
+        "sense_zh": "推迟",
+        "sense_en": "postpone an activity",
+        "mustAbstain": false,
+        "reason": "The separated particle off and until-clause indicate delaying the repairs.",
+        "contextualExpression": "put off",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h026",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "turned",
+        "sentence": "Leah turned down the job because it required weekly flights."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "turn",
+          "turn down"
+        ],
+        "sense_zh": "拒绝",
+        "sense_en": "reject an offer",
+        "mustAbstain": false,
+        "reason": "The job offer and reason for rejection select turn down rather than a downward movement.",
+        "contextualExpression": "turn down",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h027",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "broke",
+        "sentence": "Our delivery van broke down halfway to the market."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "break",
+          "break down"
+        ],
+        "sense_zh": "出故障",
+        "sense_en": "stop functioning mechanically",
+        "mustAbstain": false,
+        "reason": "A van failing during a journey selects the mechanical-failure use.",
+        "contextualExpression": "break down",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h028",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "takes",
+        "sentence": "Their youngest son takes after his grandfather in both voice and manner."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "third_person"
+        ],
+        "lemmas": [
+          "take",
+          "take after"
+        ],
+        "sense_zh": "像；与亲属相似",
+        "sense_en": "resemble an older family member",
+        "mustAbstain": false,
+        "reason": "Voice and manner provide the dimensions of family resemblance.",
+        "contextualExpression": "take after",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h029",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "looked",
+        "sentence": "Before signing, we looked into the company’s safety record."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "look",
+          "look into"
+        ],
+        "sense_zh": "调查；仔细了解",
+        "sense_en": "investigate or examine a matter",
+        "mustAbstain": false,
+        "reason": "The safety record is information to investigate before signing.",
+        "contextualExpression": "look into",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h030",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "got",
+        "sentence": "It took Mia a month to get over the infection, but she finally got over it."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "get",
+          "get over"
+        ],
+        "sense_zh": "从疾病中康复",
+        "sense_en": "recover from an illness",
+        "mustAbstain": false,
+        "reason": "The infection and recovery time establish recovery; the selected occurrence is got.",
+        "contextualExpression": "get over",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h031",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "ran",
+        "sentence": "On the way to work, I ran into a classmate I had not seen for years."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "run",
+          "run into"
+        ],
+        "sense_zh": "偶然遇见",
+        "sense_en": "meet someone by chance",
+        "mustAbstain": false,
+        "reason": "The long-unseen classmate and journey context support an unplanned encounter.",
+        "contextualExpression": "run into",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h032",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "carry",
+        "sentence": "Despite the noise downstairs, please carry on with the interview."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "carry",
+          "carry on"
+        ],
+        "sense_zh": "继续",
+        "sense_en": "continue an activity",
+        "mustAbstain": false,
+        "reason": "Despite the interruption and with the interview select continuation.",
+        "contextualExpression": "carry on",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h033",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "work",
+        "sentence": "Together, the volunteers will work out a route that avoids the flooded road."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "work",
+          "work out"
+        ],
+        "sense_zh": "想出；拟定",
+        "sense_en": "devise or determine a solution",
+        "mustAbstain": false,
+        "reason": "A route avoiding an obstacle is a solution to be devised, not physical exercise.",
+        "contextualExpression": "work out",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h034",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "came",
+        "sentence": "Her name came up several times during the planning meeting."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "come",
+          "come up"
+        ],
+        "sense_zh": "被提到",
+        "sense_en": "be mentioned in conversation",
+        "mustAbstain": false,
+        "reason": "A name in a meeting is being mentioned rather than moving upward.",
+        "contextualExpression": "come up",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h035",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "set",
+        "sentence": "The cousins will set up a small repair shop beside the station."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "set",
+          "set up"
+        ],
+        "sense_zh": "创办；建立",
+        "sense_en": "establish a business or organization",
+        "mustAbstain": false,
+        "reason": "A new repair shop is the organization being established.",
+        "contextualExpression": "set up",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h036",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "picked",
+        "sentence": "Nora picked up enough Spanish to chat with the neighbors during her stay."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "pick",
+          "pick up"
+        ],
+        "sense_zh": "通过接触逐渐学会",
+        "sense_en": "learn informally through exposure",
+        "mustAbstain": false,
+        "reason": "Learning a language during a stay selects informal acquisition.",
+        "contextualExpression": "pick up",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h037",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "fell",
+        "sentence": "The sale fell through when the buyer could not obtain a loan."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "fall",
+          "fall through"
+        ],
+        "sense_zh": "落空；未能达成",
+        "sense_en": "fail to be completed as planned",
+        "mustAbstain": false,
+        "reason": "Lack of buyer financing prevents the sale from completing.",
+        "contextualExpression": "fall through",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h038",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "call",
+        "sentence": "The organizers may call off the race if the bridge remains closed."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "call",
+          "call off"
+        ],
+        "sense_zh": "取消",
+        "sense_en": "cancel a planned event",
+        "mustAbstain": false,
+        "reason": "A closed bridge threatens a scheduled race, selecting cancellation.",
+        "contextualExpression": "call off",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h039",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "bring",
+        "sentence": "Please bring up the broken lift at tomorrow’s tenants’ meeting."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "bring",
+          "bring up"
+        ],
+        "sense_zh": "提出；提起讨论",
+        "sense_en": "introduce a topic for discussion",
+        "mustAbstain": false,
+        "reason": "At a meeting identifies the lift problem as a discussion topic.",
+        "contextualExpression": "bring up",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h040",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "gave",
+        "sentence": "After hours of argument, the landlord gave in and agreed to repair the leak."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "give",
+          "give in"
+        ],
+        "sense_zh": "让步；不再坚持反对",
+        "sense_en": "stop resisting and accept a demand",
+        "mustAbstain": false,
+        "reason": "Agreement after prolonged argument establishes yielding.",
+        "contextualExpression": "give in",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h041",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "hold",
+        "sentence": "We can hold off on ordering new chairs until the budget is approved."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "hold",
+          "hold off"
+        ],
+        "sense_zh": "暂缓；推迟采取行动",
+        "sense_en": "delay taking an action",
+        "mustAbstain": false,
+        "reason": "Until approval supplies the reason and endpoint for postponement.",
+        "contextualExpression": "hold off on",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h042",
+      "category": "phrasal_verbs",
+      "input": {
+        "word": "made",
+        "sentence": "Sam made up an excuse about a missed bus, although he had overslept."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "make",
+          "make up"
+        ],
+        "sense_zh": "编造",
+        "sense_en": "invent a story or explanation",
+        "mustAbstain": false,
+        "reason": "Although he had overslept marks the missed-bus story as invented.",
+        "contextualExpression": "make up",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h043",
+      "category": "idioms_collocations",
+      "input": {
+        "word": "broke",
+        "sentence": "A joke about the crooked name tags broke the ice at the workshop."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "break",
+          "break the ice"
+        ],
+        "sense_zh": "打破初见时的尴尬；活跃气氛",
+        "sense_en": "make people feel more relaxed at the start of a social event",
+        "mustAbstain": false,
+        "reason": "A joke during a workshop introduction selects the social idiom.",
+        "contextualExpression": "break the ice",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h044",
+      "category": "idioms_collocations",
+      "input": {
+        "word": "spilled",
+        "sentence": "Owen spilled the beans about the surprise picnic before we could stop him."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "spill",
+          "spill the beans"
+        ],
+        "sense_zh": "泄露秘密",
+        "sense_en": "reveal secret information",
+        "mustAbstain": false,
+        "reason": "A surprise plan being revealed selects the idiom rather than literal spilled food.",
+        "contextualExpression": "spill the beans",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h045",
+      "category": "idioms_collocations",
+      "input": {
+        "word": "got",
+        "sentence": "Just before signing the lease, Jules got cold feet and backed out."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "get",
+          "get cold feet"
+        ],
+        "sense_zh": "临阵胆怯；因担忧而退缩",
+        "sense_en": "become too nervous to carry out a planned commitment",
+        "mustAbstain": false,
+        "reason": "Backing out before signing confirms hesitation, not cold body temperature.",
+        "contextualExpression": "get cold feet",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h046",
+      "category": "idioms_collocations",
+      "input": {
+        "word": "caught",
+        "sentence": "The handwritten warning caught my eye as I walked past the gate."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "catch",
+          "catch someone’s eye"
+        ],
+        "sense_zh": "引起注意",
+        "sense_en": "attract someone’s attention",
+        "mustAbstain": false,
+        "reason": "A visible warning noticed while passing selects the attention idiom.",
+        "contextualExpression": "catch my eye",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h047",
+      "category": "idioms_collocations",
+      "input": {
+        "word": "shoulder",
+        "sentence": "After I reported the missing money, two colleagues gave me the cold shoulder."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "shoulder",
+          "give someone the cold shoulder"
+        ],
+        "sense_zh": "冷落；故意不理睬",
+        "sense_en": "deliberately unfriendly treatment or avoidance",
+        "mustAbstain": false,
+        "reason": "The interpersonal reaction to a report supports social rejection.",
+        "contextualExpression": "give someone the cold shoulder",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h048",
+      "category": "idioms_collocations",
+      "input": {
+        "word": "weather",
+        "sentence": "I stayed home from rehearsal because I was feeling under the weather."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "weather",
+          "under the weather"
+        ],
+        "sense_zh": "身体不舒服",
+        "sense_en": "part of an expression meaning slightly ill",
+        "mustAbstain": false,
+        "reason": "Staying home because of how one feels makes the idiomatic illness reading natural.",
+        "contextualExpression": "under the weather",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h049",
+      "category": "idioms_collocations",
+      "input": {
+        "word": "tape",
+        "sentence": "The grant was delayed for months by red tape and repeated forms."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "tape",
+          "red tape"
+        ],
+        "sense_zh": "繁琐的行政手续",
+        "sense_en": "excessive administrative rules and paperwork",
+        "mustAbstain": false,
+        "reason": "Repeated forms causing a grant delay identify bureaucracy.",
+        "contextualExpression": "red tape",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h050",
+      "category": "idioms_collocations",
+      "input": {
+        "word": "meet",
+        "sentence": "With rent rising again, the family took extra shifts to make ends meet."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "meet",
+          "make ends meet"
+        ],
+        "sense_zh": "使收支相抵；勉强维持生活",
+        "sense_en": "have enough income to cover necessary expenses",
+        "mustAbstain": false,
+        "reason": "Extra shifts and higher rent establish balancing income with expenses.",
+        "contextualExpression": "make ends meet",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h051",
+      "category": "idioms_collocations",
+      "input": {
+        "word": "account",
+        "sentence": "The designer took the narrow doorway into account when choosing the sofa."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "account",
+          "take into account"
+        ],
+        "sense_zh": "考虑在内",
+        "sense_en": "consider a relevant fact when making a decision",
+        "mustAbstain": false,
+        "reason": "The doorway affects furniture choice; account is part of the consideration expression.",
+        "contextualExpression": "take into account",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h052",
+      "category": "idioms_collocations",
+      "input": {
+        "word": "touch",
+        "sentence": "We lost touch after graduation and only exchanged messages again last week."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "touch",
+          "lose touch"
+        ],
+        "sense_zh": "联系；联络",
+        "sense_en": "communication or contact between people",
+        "mustAbstain": false,
+        "reason": "A long gap in messages selects interpersonal contact, not physical touch.",
+        "contextualExpression": "lose touch",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h053",
+      "category": "idioms_collocations",
+      "input": {
+        "word": "paid",
+        "sentence": "We paid through the nose for a taxi after the last train had left."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "pay",
+          "pay through the nose"
+        ],
+        "sense_zh": "付了过高的价钱",
+        "sense_en": "pay an excessively high price",
+        "mustAbstain": false,
+        "reason": "An expensive fallback taxi trip selects the overpayment idiom.",
+        "contextualExpression": "pay through the nose",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h054",
+      "category": "idioms_collocations",
+      "input": {
+        "word": "date",
+        "sentence": "The emergency contact list is up to date; we checked every number this morning."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "date",
+          "up to date"
+        ],
+        "sense_zh": "最新的；已更新的",
+        "sense_en": "current and containing the latest information",
+        "mustAbstain": false,
+        "reason": "A fresh check of every number confirms that the list is current.",
+        "contextualExpression": "up to date",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h055",
+      "category": "idioms_collocations",
+      "input": {
+        "word": "took",
+        "sentence": "The awards ceremony took place in a converted railway hall."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "take",
+          "take place"
+        ],
+        "sense_zh": "发生；举行",
+        "sense_en": "happen or be held",
+        "mustAbstain": false,
+        "reason": "A ceremony and venue identify an event being held.",
+        "contextualExpression": "take place",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h056",
+      "category": "idioms_collocations",
+      "input": {
+        "word": "ground",
+        "sentence": "Although the buyer demanded another discount, the seller stood her ground."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "ground",
+          "stand one’s ground"
+        ],
+        "sense_zh": "坚持立场；不让步",
+        "sense_en": "a position one refuses to abandon under pressure",
+        "mustAbstain": false,
+        "reason": "A demanded discount and resistance establish the figurative position sense.",
+        "contextualExpression": "stand her ground",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h057",
+      "category": "noun_verb_changes",
+      "input": {
+        "word": "book",
+        "sentence": "The damaged book was wrapped in plain paper before it was returned."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "book"
+        ],
+        "sense_zh": "书；书籍",
+        "sense_en": "a physical volume of written or printed material",
+        "mustAbstain": false,
+        "reason": "Wrapping and returning a physical object make book a noun.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h058",
+      "category": "noun_verb_changes",
+      "input": {
+        "word": "book",
+        "sentence": "We should book the community hall before the holiday rush."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "book"
+        ],
+        "sense_zh": "预订",
+        "sense_en": "reserve something for future use",
+        "mustAbstain": false,
+        "reason": "Following should and taking the hall as an object make book a reservation verb.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h059",
+      "category": "noun_verb_changes",
+      "input": {
+        "word": "fine",
+        "sentence": "The inspector issued a fine for blocking the fire exit."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "fine"
+        ],
+        "sense_zh": "罚款",
+        "sense_en": "a monetary penalty",
+        "mustAbstain": false,
+        "reason": "Issued a and a stated violation identify a penalty noun.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h060",
+      "category": "noun_verb_changes",
+      "input": {
+        "word": "fine",
+        "sentence": "Officials may fine shops that leave waste in the alley."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "fine"
+        ],
+        "sense_zh": "对……处以罚款",
+        "sense_en": "impose a monetary penalty on someone",
+        "mustAbstain": false,
+        "reason": "After may and before shops, fine is the action of imposing a penalty.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h061",
+      "category": "noun_verb_changes",
+      "input": {
+        "word": "train",
+        "sentence": "The last train to the coast was already full when we arrived."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "train"
+        ],
+        "sense_zh": "火车；列车",
+        "sense_en": "a railway vehicle or connected set of railway vehicles",
+        "mustAbstain": false,
+        "reason": "A journey to the coast and being full identify a passenger train.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h062",
+      "category": "noun_verb_changes",
+      "input": {
+        "word": "train",
+        "sentence": "The shelter will train volunteers to handle nervous dogs."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "train"
+        ],
+        "sense_zh": "训练；培训",
+        "sense_en": "teach people a practical skill",
+        "mustAbstain": false,
+        "reason": "Will plus a direct object and a skill infinitive identifies a teaching verb.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h063",
+      "category": "noun_verb_changes",
+      "input": {
+        "word": "park",
+        "sentence": "A new footbridge links the park to the riverside path."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "park"
+        ],
+        "sense_zh": "公园",
+        "sense_en": "a public area of land used for recreation",
+        "mustAbstain": false,
+        "reason": "A place linked by a footbridge to a path supports the public green-space noun.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h064",
+      "category": "noun_verb_changes",
+      "input": {
+        "word": "park",
+        "sentence": "Visitors must park their bicycles beyond the yellow line."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "park"
+        ],
+        "sense_zh": "停放",
+        "sense_en": "leave a vehicle in a designated place",
+        "mustAbstain": false,
+        "reason": "Must and the object bicycles identify the vehicle-placement action.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h065",
+      "category": "noun_verb_changes",
+      "input": {
+        "word": "plant",
+        "sentence": "The cement plant closed during the river cleanup."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "plant"
+        ],
+        "sense_zh": "工厂",
+        "sense_en": "a factory or industrial production facility",
+        "mustAbstain": false,
+        "reason": "Cement modifying plant identifies an industrial site rather than vegetation.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h066",
+      "category": "noun_verb_changes",
+      "input": {
+        "word": "plant",
+        "sentence": "The fraudster tried to plant false evidence in the manager’s drawer."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "plant"
+        ],
+        "sense_zh": "栽放；暗中放置以嫁祸",
+        "sense_en": "secretly put false evidence somewhere to mislead others",
+        "mustAbstain": false,
+        "reason": "False evidence and fraudster select covert placement, not growing a seed.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h067",
+      "category": "noun_verb_changes",
+      "input": {
+        "word": "watch",
+        "sentence": "Her wristwatch stopped, so she borrowed a watch from her brother."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "watch"
+        ],
+        "sense_zh": "手表",
+        "sense_en": "a small personal timepiece",
+        "mustAbstain": false,
+        "reason": "A stopped wristwatch and a replacement establish the timepiece noun.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h068",
+      "category": "noun_verb_changes",
+      "input": {
+        "word": "watch",
+        "sentence": "From the kitchen window, you can watch the birds feeding on the wall."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "watch"
+        ],
+        "sense_zh": "观看；观察",
+        "sense_en": "look at something attentively over time",
+        "mustAbstain": false,
+        "reason": "Following can with birds as the object makes watch a perception verb.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h069",
+      "category": "heteronyms",
+      "input": {
+        "word": "wind",
+        "sentence": "A sudden wind scattered the paper cups across the empty square."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "wind"
+        ],
+        "sense_zh": "风",
+        "sense_en": "moving air",
+        "mustAbstain": false,
+        "reason": "Scattered lightweight cups identify moving air; the intended pronunciation is /wɪnd/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h070",
+      "category": "heteronyms",
+      "input": {
+        "word": "wind",
+        "sentence": "Before storing the cable, wind it loosely around the wooden reel."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "wind"
+        ],
+        "sense_zh": "缠绕；卷绕",
+        "sense_en": "wrap something around another object",
+        "mustAbstain": false,
+        "reason": "The imperative, cable, and reel identify wrapping; the intended pronunciation is /waɪnd/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h071",
+      "category": "heteronyms",
+      "input": {
+        "word": "bow",
+        "sentence": "Spray washed over the bow as the small boat entered open water."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "bow"
+        ],
+        "sense_zh": "船首",
+        "sense_en": "the front end of a boat",
+        "mustAbstain": false,
+        "reason": "A boat and waves identify its front end; the intended pronunciation is /baʊ/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h072",
+      "category": "heteronyms",
+      "input": {
+        "word": "bow",
+        "sentence": "She tied a blue bow around the handle of the gift basket."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "bow"
+        ],
+        "sense_zh": "蝴蝶结",
+        "sense_en": "a decorative knot with loops",
+        "mustAbstain": false,
+        "reason": "Tying a decoration around a gift handle selects the looped knot; the pronunciation is /bəʊ/ or /boʊ/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h073",
+      "category": "heteronyms",
+      "input": {
+        "word": "close",
+        "sentence": "Those two estimates are close enough for us to use their average."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "close"
+        ],
+        "sense_zh": "接近的；差别很小的",
+        "sense_en": "near each other in numerical value",
+        "mustAbstain": false,
+        "reason": "Enough for averaging estimates selects numerical similarity; close ends in /s/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj"
+        ]
+      }
+    },
+    {
+      "id": "h074",
+      "category": "heteronyms",
+      "input": {
+        "word": "close",
+        "sentence": "The caretaker will close the side entrance once the concert begins."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "close"
+        ],
+        "sense_zh": "关闭",
+        "sense_en": "shut an opening or access point",
+        "mustAbstain": false,
+        "reason": "Will and a door-like object make close a shutting verb, ending in /z/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h075",
+      "category": "heteronyms",
+      "input": {
+        "word": "read",
+        "sentence": "Every Friday, the volunteers read the shopping list aloud to the residents."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "read"
+        ],
+        "sense_zh": "朗读；读出",
+        "sense_en": "say written words aloud",
+        "mustAbstain": false,
+        "reason": "Every Friday indicates a recurring present action; the pronunciation is /riːd/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h076",
+      "category": "heteronyms",
+      "input": {
+        "word": "read",
+        "sentence": "Last night, the volunteers read the shopping list aloud before leaving."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "read"
+        ],
+        "sense_zh": "朗读；读出",
+        "sense_en": "said written words aloud",
+        "mustAbstain": false,
+        "reason": "Last night fixes past tense despite unchanged spelling; the pronunciation is /red/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h077",
+      "category": "heteronyms",
+      "input": {
+        "word": "row",
+        "sentence": "We planted a row of beans along the warm south wall."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "row"
+        ],
+        "sense_zh": "一排；一行",
+        "sense_en": "a line of people, plants, or objects",
+        "mustAbstain": false,
+        "reason": "Plants arranged along a wall select a line; the pronunciation is /rəʊ/ or /roʊ/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h078",
+      "category": "heteronyms",
+      "input": {
+        "word": "row",
+        "sentence": "The neighbors had a noisy row over the blocked driveway."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "row"
+        ],
+        "sense_zh": "争吵；吵闹的争执",
+        "sense_en": "a loud argument",
+        "mustAbstain": false,
+        "reason": "Noisy and a disputed driveway select an argument; the pronunciation is /raʊ/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h079",
+      "category": "heteronyms",
+      "input": {
+        "word": "wound",
+        "sentence": "The nurse cleaned the wound before putting on a fresh dressing."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "wound"
+        ],
+        "sense_zh": "伤口",
+        "sense_en": "an injury that damages the skin or flesh",
+        "mustAbstain": false,
+        "reason": "A nurse, cleaning, and dressing establish an injury; the pronunciation is /wuːnd/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h080",
+      "category": "heteronyms",
+      "input": {
+        "word": "wound",
+        "sentence": "Before packing, he wound the scarf twice around the fragile vase."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "wind"
+        ],
+        "sense_zh": "缠绕；绕在……周围",
+        "sense_en": "wrapped something around another object",
+        "mustAbstain": false,
+        "reason": "The scarf, twice, and around mark past wrapping, from wind; the pronunciation is /waʊnd/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h081",
+      "category": "heteronyms",
+      "input": {
+        "word": "desert",
+        "sentence": "Beyond the last well, the road crossed a dry desert with almost no shade."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "desert"
+        ],
+        "sense_zh": "沙漠",
+        "sense_en": "a very dry region with little vegetation",
+        "mustAbstain": false,
+        "reason": "Dry terrain, a last well, and no shade select the landform; stress is on the first syllable.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h082",
+      "category": "heteronyms",
+      "input": {
+        "word": "desert",
+        "sentence": "The guide promised he would never desert the group in an emergency."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "desert"
+        ],
+        "sense_zh": "抛弃；擅自离开",
+        "sense_en": "abandon people who depend on one’s help",
+        "mustAbstain": false,
+        "reason": "Would and the group as object identify abandonment; stress is on the second syllable.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h083",
+      "category": "participial_adjectives",
+      "input": {
+        "word": "bored",
+        "sentence": "The children grew bored during the long wait outside the clinic."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "past_participle"
+        ],
+        "lemmas": [
+          "bored",
+          "bore"
+        ],
+        "sense_zh": "感到无聊的",
+        "sense_en": "feeling uninterested because nothing engaging is happening",
+        "mustAbstain": false,
+        "reason": "Grew is a change-of-state linking verb; the adjective describes the children’s feeling.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h084",
+      "category": "participial_adjectives",
+      "input": {
+        "word": "boring",
+        "sentence": "The manual was accurate but boring, with the same warning on every page."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "boring",
+          "bore"
+        ],
+        "sense_zh": "令人厌烦的；乏味的",
+        "sense_en": "causing a lack of interest",
+        "mustAbstain": false,
+        "reason": "The manual causes boredom; it is not itself experiencing a feeling.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h085",
+      "category": "participial_adjectives",
+      "input": {
+        "word": "tired",
+        "sentence": "Too tired to cook, we ate the sandwiches left from lunch."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "past_participle"
+        ],
+        "lemmas": [
+          "tired",
+          "tire"
+        ],
+        "sense_zh": "疲倦的",
+        "sense_en": "feeling a need for rest",
+        "mustAbstain": false,
+        "reason": "Too plus an infinitive explains a temporary state of fatigue.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h086",
+      "category": "participial_adjectives",
+      "input": {
+        "word": "tiring",
+        "sentence": "Carrying boxes up six flights of stairs was tiring even for the movers."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "tiring",
+          "tire"
+        ],
+        "sense_zh": "令人疲劳的",
+        "sense_en": "causing physical fatigue",
+        "mustAbstain": false,
+        "reason": "The activity causes fatigue; the predicate describes the activity rather than the movers’ state.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h087",
+      "category": "participial_adjectives",
+      "input": {
+        "word": "concerned",
+        "sentence": "The parents were deeply concerned about the unsafe crossing outside the school."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "past_participle"
+        ],
+        "lemmas": [
+          "concerned",
+          "concern"
+        ],
+        "sense_zh": "担忧的；关切的",
+        "sense_en": "worried about a problem or danger",
+        "mustAbstain": false,
+        "reason": "Deeply and about a danger support the worried adjective reading.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h088",
+      "category": "participial_adjectives",
+      "input": {
+        "word": "concerned",
+        "sentence": "Copies of the revised plan were sent to all departments concerned."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "past_participle"
+        ],
+        "lemmas": [
+          "concerned",
+          "concern"
+        ],
+        "sense_zh": "有关的；涉及的",
+        "sense_en": "involved in or affected by the matter",
+        "mustAbstain": false,
+        "reason": "The postpositive adjective identifies the relevant departments, not their emotional state.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h089",
+      "category": "participial_adjectives",
+      "input": {
+        "word": "broken",
+        "sentence": "The broken scanner has been sitting in the repair cupboard for months."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "past_participle"
+        ],
+        "lemmas": [
+          "broken",
+          "break"
+        ],
+        "sense_zh": "坏了的；无法正常工作的",
+        "sense_en": "damaged or not functioning",
+        "mustAbstain": false,
+        "reason": "The attributive modifier and prolonged storage for repair establish a defective state.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h090",
+      "category": "participial_adjectives",
+      "input": {
+        "word": "running",
+        "sentence": "There is no running water in the old cabin, so we bring bottles."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "running",
+          "run"
+        ],
+        "sense_zh": "流动供应的；自来水的",
+        "sense_en": "flowing or supplied through a water system",
+        "mustAbstain": false,
+        "reason": "The fixed noun phrase running water contrasts with bottled water; it is not a finite running event.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h091",
+      "category": "participial_adjectives",
+      "input": {
+        "word": "missing",
+        "sentence": "The missing page contained the only map of the walking route."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "missing",
+          "miss"
+        ],
+        "sense_zh": "缺失的；找不到的",
+        "sense_en": "absent from where it should be",
+        "mustAbstain": false,
+        "reason": "The page is absent, rather than actively failing to hit or notice something.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h092",
+      "category": "participial_adjectives",
+      "input": {
+        "word": "promising",
+        "sentence": "The young goalkeeper made a promising start despite the wet pitch."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "promising",
+          "promise"
+        ],
+        "sense_zh": "有前途的；显示良好潜力的",
+        "sense_en": "showing signs of likely future success",
+        "mustAbstain": false,
+        "reason": "The adjective evaluates the potential of a start; no literal spoken promise is reported.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h093",
+      "category": "participial_adjectives",
+      "input": {
+        "word": "moving",
+        "sentence": "Her account of the rescue was so moving that the audience fell silent."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "moving",
+          "move"
+        ],
+        "sense_zh": "感人的",
+        "sense_en": "causing strong emotion",
+        "mustAbstain": false,
+        "reason": "The audience’s emotional response selects affecting rather than physical motion.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h094",
+      "category": "participial_adjectives",
+      "input": {
+        "word": "reserved",
+        "sentence": "At family meals, Amir is quiet and reserved until someone asks about his garden."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "past_participle"
+        ],
+        "lemmas": [
+          "reserved",
+          "reserve"
+        ],
+        "sense_zh": "寡言的；内敛的",
+        "sense_en": "not readily expressing one’s feelings or thoughts",
+        "mustAbstain": false,
+        "reason": "Quiet and behavior at meals establish a personality description, not a booking or allocation.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h095",
+      "category": "grammatical_ambiguity",
+      "input": {
+        "word": "duck",
+        "sentence": "We saw her duck beside the low hedge."
+      },
+      "reference": {
+        "pos": "unknown",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "duck"
+        ],
+        "sense_zh": "无法唯一确定：她的鸭子，或她俯身躲避",
+        "sense_en": "Unresolved: her bird, or her action of lowering her head or body",
+        "mustAbstain": true,
+        "reason": "Her can be possessive before a noun or an object pronoun before a bare infinitive; the hedge does not settle it.",
+        "abstainDimensions": [
+          "pos",
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "duck"
+            ],
+            "sense_zh": "鸭子",
+            "sense_en": "a waterbird belonging to her"
+          },
+          {
+            "pos": "verb",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "duck"
+            ],
+            "sense_zh": "俯身躲避",
+            "sense_en": "lower the head or body quickly"
+          }
+        ],
+        "grammarUncertain": true,
+        "acceptablePOS": [
+          "noun",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h096",
+      "category": "grammatical_ambiguity",
+      "input": {
+        "word": "visiting",
+        "sentence": "Visiting relatives can become exhausting after three days."
+      },
+      "reference": {
+        "pos": "unknown",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "visiting",
+          "visit"
+        ],
+        "sense_zh": "无法唯一确定：去探望亲戚，或来访的亲戚",
+        "sense_en": "Unresolved: the activity of visiting relatives, or relatives who are visiting",
+        "mustAbstain": true,
+        "reason": "Can permits either a singular activity or a plural subject, so agreement does not resolve the attachment.",
+        "abstainDimensions": [
+          "pos",
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base",
+              "present_participle"
+            ],
+            "lemmas": [
+              "visit",
+              "visiting"
+            ],
+            "sense_zh": "探望亲戚这件事",
+            "sense_en": "the activity of going to see relatives"
+          },
+          {
+            "pos": "adj",
+            "forms": [
+              "base",
+              "present_participle"
+            ],
+            "lemmas": [
+              "visiting",
+              "visit"
+            ],
+            "sense_zh": "来访的",
+            "sense_en": "describing relatives who are visitors"
+          }
+        ],
+        "grammarUncertain": true,
+        "acceptablePOS": [
+          "noun",
+          "adj",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h097",
+      "category": "grammatical_ambiguity",
+      "input": {
+        "word": "flying",
+        "sentence": "Flying planes can be dangerous in heavy fog."
+      },
+      "reference": {
+        "pos": "unknown",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "flying",
+          "fly"
+        ],
+        "sense_zh": "无法唯一确定：驾驶飞机，或正在飞行的飞机",
+        "sense_en": "Unresolved: piloting aircraft, or aircraft that are in flight",
+        "mustAbstain": true,
+        "reason": "The subject can denote a gerund activity or aircraft modified by flying; can does not disambiguate number.",
+        "abstainDimensions": [
+          "pos",
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base",
+              "present_participle"
+            ],
+            "lemmas": [
+              "fly",
+              "flying"
+            ],
+            "sense_zh": "驾驶飞机这项活动",
+            "sense_en": "the activity of piloting aircraft"
+          },
+          {
+            "pos": "adj",
+            "forms": [
+              "base",
+              "present_participle"
+            ],
+            "lemmas": [
+              "flying",
+              "fly"
+            ],
+            "sense_zh": "正在飞行的",
+            "sense_en": "describing aircraft in flight"
+          }
+        ],
+        "grammarUncertain": true,
+        "acceptablePOS": [
+          "noun",
+          "adj",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h098",
+      "category": "grammatical_ambiguity",
+      "input": {
+        "word": "read",
+        "sentence": "They read the notices beside the service desk."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "unknown"
+        ],
+        "lemmas": [
+          "read"
+        ],
+        "sense_zh": "阅读；时态及读音无法从本句唯一确定",
+        "sense_en": "Read written notices; present versus past tense and its pronunciation are unresolved",
+        "mustAbstain": false,
+        "reason": "They takes the same written form in present and past, and no time expression or surrounding context resolves tense.",
+        "acceptableSenses": [
+          {
+            "pos": "verb",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "read"
+            ],
+            "sense_zh": "阅读（现在时）",
+            "sense_en": "read as a present or habitual action, pronounced /riːd/"
+          },
+          {
+            "pos": "verb",
+            "forms": [
+              "past"
+            ],
+            "lemmas": [
+              "read"
+            ],
+            "sense_zh": "阅读了（过去时）",
+            "sense_en": "read as a past action, pronounced /red/"
+          }
+        ],
+        "grammarUncertain": true,
+        "acceptablePOS": [
+          "verb"
+        ],
+        "grammarUncertaintyDimensions": [
+          "form",
+          "pronunciation"
+        ]
+      }
+    },
+    {
+      "id": "h099",
+      "category": "grammatical_ambiguity",
+      "input": {
+        "word": "bank",
+        "sentence": "She waited beside the bank until someone called her name."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "bank"
+        ],
+        "sense_zh": "无法唯一确定：银行，或河岸",
+        "sense_en": "Unresolved: a financial institution or a river’s edge",
+        "mustAbstain": true,
+        "reason": "Waiting beside a place supplies no information about whether it is a financial building or a waterside bank.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "bank"
+            ],
+            "sense_zh": "银行",
+            "sense_en": "a financial institution or its building"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "bank"
+            ],
+            "sense_zh": "河岸",
+            "sense_en": "the land at the edge of a river"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h100",
+      "category": "grammatical_ambiguity",
+      "input": {
+        "word": "bat",
+        "sentence": "I found a bat in the storage shed this morning."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "bat"
+        ],
+        "sense_zh": "无法唯一确定：蝙蝠，或球棒",
+        "sense_en": "Unresolved: the flying mammal or a sports implement",
+        "mustAbstain": true,
+        "reason": "Both an animal roosting in a shed and sports equipment stored there fit the supplied context.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "bat"
+            ],
+            "sense_zh": "蝙蝠",
+            "sense_en": "a flying mammal"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "bat"
+            ],
+            "sense_zh": "球棒",
+            "sense_en": "an implement used to hit a ball"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h101",
+      "category": "grammatical_ambiguity",
+      "input": {
+        "word": "seal",
+        "sentence": "They examined the seal before the visitors arrived."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "seal"
+        ],
+        "sense_zh": "无法唯一确定：海豹、封口物，或印章印记",
+        "sense_en": "Unresolved: the animal, a closure, or an official mark",
+        "mustAbstain": true,
+        "reason": "Examine and visitors provide no reliable domain cue; several common noun senses remain possible.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "seal"
+            ],
+            "sense_zh": "海豹",
+            "sense_en": "a marine mammal"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "seal"
+            ],
+            "sense_zh": "密封物；封条",
+            "sense_en": "a closure preventing access or leakage"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "seal"
+            ],
+            "sense_zh": "印章；印记",
+            "sense_en": "an official stamped impression or device"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h102",
+      "category": "grammatical_ambiguity",
+      "input": {
+        "word": "crane",
+        "sentence": "A crane was visible beyond the courtyard wall."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "crane"
+        ],
+        "sense_zh": "无法唯一确定：起重机，或鹤",
+        "sense_en": "Unresolved: lifting machinery or a long-legged bird",
+        "mustAbstain": true,
+        "reason": "Visibility over a wall fits both a machine and a bird; no action or scale is supplied.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "crane"
+            ],
+            "sense_zh": "起重机",
+            "sense_en": "a machine for lifting heavy loads"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "crane"
+            ],
+            "sense_zh": "鹤",
+            "sense_en": "a long-legged bird"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h103",
+      "category": "grammatical_ambiguity",
+      "input": {
+        "word": "pupil",
+        "sentence": "The visitor photographed the pupil near the window."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "pupil"
+        ],
+        "sense_zh": "无法唯一确定：学生，或瞳孔",
+        "sense_en": "Unresolved: a student or the opening in an eye",
+        "mustAbstain": true,
+        "reason": "A photograph can be of a student or a close view of an eye, and near the window does not decide which.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "pupil"
+            ],
+            "sense_zh": "学生",
+            "sense_en": "a school student"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "pupil"
+            ],
+            "sense_zh": "瞳孔",
+            "sense_en": "the dark opening at the center of an eye"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h104",
+      "category": "grammatical_ambiguity",
+      "input": {
+        "word": "can",
+        "sentence": "Those workers can fish."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "can"
+        ],
+        "sense_zh": "无法唯一确定：能够或获准捕鱼，或把鱼装罐",
+        "sense_en": "Unresolved: a modal about fishing, or preserving fish in cans",
+        "mustAbstain": true,
+        "reason": "Fish can be a bare verb after modal can or a noun object after lexical can; no context chooses a parse.",
+        "abstainDimensions": [
+          "sense",
+          "grammatical_role"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "verb",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "can"
+            ],
+            "sense_zh": "能够；可以",
+            "sense_en": "a modal expressing ability or permission to fish"
+          },
+          {
+            "pos": "verb",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "can"
+            ],
+            "sense_zh": "把鱼装罐保存",
+            "sense_en": "preserve fish in cans"
+          }
+        ],
+        "grammarUncertain": true,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h105",
+      "category": "grammatical_ambiguity",
+      "input": {
+        "word": "duck",
+        "sentence": "I saw her duck just in time.",
+        "previous": "A low branch swept toward Mara’s head.",
+        "next": "The branch missed her by an inch."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "duck"
+        ],
+        "sense_zh": "迅速俯身躲避",
+        "sense_en": "lower the head or body quickly to avoid something",
+        "mustAbstain": false,
+        "reason": "The incoming branch and the following near miss resolve her as object pronoun and duck as a bare infinitive.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h106",
+      "category": "grammatical_ambiguity",
+      "input": {
+        "word": "visiting",
+        "sentence": "The visiting engineers borrowed our meeting room for the afternoon."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "visiting",
+          "visit"
+        ],
+        "sense_zh": "来访的",
+        "sense_en": "temporarily present as visitors",
+        "mustAbstain": false,
+        "reason": "The article and following plural noun make visiting a modifier of engineers, not a gerund subject.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h107",
+      "category": "grammatical_ambiguity",
+      "input": {
+        "word": "read",
+        "sentence": "By noon, we had read it twice.",
+        "previous": "The new notice went up at nine this morning."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past_participle"
+        ],
+        "lemmas": [
+          "read"
+        ],
+        "sense_zh": "阅读了；已经读过",
+        "sense_en": "read written material before a past reference time",
+        "mustAbstain": false,
+        "reason": "Had explicitly selects a past participle; the previous sentence supplies the written referent.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h108",
+      "category": "grammatical_ambiguity",
+      "input": {
+        "word": "can",
+        "sentence": "Every autumn, the workers can fresh peaches for the village shop."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "can"
+        ],
+        "sense_zh": "把……装罐保存",
+        "sense_en": "preserve food in cans",
+        "mustAbstain": false,
+        "reason": "Fresh peaches is a noun object and there is no bare verb after can, so can is lexical rather than modal.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h109",
+      "category": "incomplete_ocr",
+      "input": {
+        "word": "charge",
+        "sentence": "The driver checked the charge [scan ends]"
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "charge"
+        ],
+        "sense_zh": "上下文残缺，无法唯一确定：电量、费用或指控等",
+        "sense_en": "Incomplete: charge could refer to electrical energy, a fee, an accusation, or another common noun sense",
+        "mustAbstain": true,
+        "reason": "The lost continuation may contain the decisive complement; checked alone does not identify the intended charge.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "charge"
+            ],
+            "sense_zh": "电量",
+            "sense_en": "stored electrical energy"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "charge"
+            ],
+            "sense_zh": "费用",
+            "sense_en": "a price or fee"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "charge"
+            ],
+            "sense_zh": "指控",
+            "sense_en": "a formal accusation"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h110",
+      "category": "incomplete_ocr",
+      "input": {
+        "word": "set",
+        "sentence": "She set the [missing line]"
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "set"
+        ],
+        "sense_zh": "上下文残缺，无法唯一确定具体动作",
+        "sense_en": "Incomplete: the particular action meant by set cannot be recovered",
+        "mustAbstain": true,
+        "reason": "The object and any result phrase are missing; placement, adjustment, establishment, and other senses remain possible.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "verb",
+            "forms": [
+              "past"
+            ],
+            "lemmas": [
+              "set"
+            ],
+            "sense_zh": "放置",
+            "sense_en": "put something in a position"
+          },
+          {
+            "pos": "verb",
+            "forms": [
+              "past"
+            ],
+            "lemmas": [
+              "set"
+            ],
+            "sense_zh": "设定；调节",
+            "sense_en": "adjust a value or control"
+          },
+          {
+            "pos": "verb",
+            "forms": [
+              "past"
+            ],
+            "lemmas": [
+              "set"
+            ],
+            "sense_zh": "确定；制定",
+            "sense_en": "establish a rule, date, or standard"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h111",
+      "category": "incomplete_ocr",
+      "input": {
+        "word": "bass",
+        "sentence": "... the bass [right edge missing]"
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "bass"
+        ],
+        "sense_zh": "上下文残缺，无法唯一确定：鲈鱼，或低音及低音乐器",
+        "sense_en": "Incomplete: a fish, low musical range, or a bass instrument",
+        "mustAbstain": true,
+        "reason": "The article supports a noun, but the surviving fragment gives no fishing or music context and leaves pronunciation unresolved.",
+        "abstainDimensions": [
+          "sense",
+          "pronunciation"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "bass"
+            ],
+            "sense_zh": "鲈鱼",
+            "sense_en": "a bass fish, with the vowel of mass"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "bass"
+            ],
+            "sense_zh": "低音；低音乐器",
+            "sense_en": "a low musical part, voice, or instrument, with the vowel of base"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h112",
+      "category": "incomplete_ocr",
+      "input": {
+        "word": "duck",
+        "sentence": "They saw [blur] duck [line lost]"
+      },
+      "reference": {
+        "pos": "unknown",
+        "forms": [
+          "unknown"
+        ],
+        "lemmas": [
+          "duck"
+        ],
+        "sense_zh": "上下文残缺，无法唯一确定：鸭子，或俯身动作",
+        "sense_en": "Incomplete: a bird or an action of lowering the body",
+        "mustAbstain": true,
+        "reason": "The missing material around duck could supply a determiner, an object pronoun, or further structure; no repair is licensed.",
+        "abstainDimensions": [
+          "pos",
+          "form",
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "duck"
+            ],
+            "sense_zh": "鸭子",
+            "sense_en": "a waterbird"
+          },
+          {
+            "pos": "verb",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "duck"
+            ],
+            "sense_zh": "俯身躲避",
+            "sense_en": "lower the head or body quickly"
+          }
+        ],
+        "grammarUncertain": true,
+        "acceptablePOS": [
+          "noun",
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h113",
+      "category": "incomplete_ocr",
+      "input": {
+        "word": "record",
+        "sentence": "The record [remainder missing]"
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "record"
+        ],
+        "sense_zh": "上下文残缺，无法唯一确定：记录、唱片或纪录等",
+        "sense_en": "Incomplete: a written record, a music recording, or a best performance",
+        "mustAbstain": true,
+        "reason": "The survives to support a noun, but the lost remainder could select several ordinary senses.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "record"
+            ],
+            "sense_zh": "记录；档案",
+            "sense_en": "stored information about events"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "record"
+            ],
+            "sense_zh": "唱片；录音",
+            "sense_en": "a disc or recording of music"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "record"
+            ],
+            "sense_zh": "纪录",
+            "sense_en": "the best achieved performance"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h114",
+      "category": "incomplete_ocr",
+      "input": {
+        "word": "light",
+        "sentence": "The answer was [blur] light [line missing]"
+      },
+      "reference": {
+        "pos": "unknown",
+        "forms": [
+          "unknown"
+        ],
+        "lemmas": [
+          "light"
+        ],
+        "sense_zh": "上下文残缺，无法唯一确定：光，或轻的、浅色的等",
+        "sense_en": "Incomplete: illumination or one of several adjectival senses",
+        "mustAbstain": true,
+        "reason": "The gap before light may contain decisive material such as a determiner or degree modifier; the answer’s domain is also unknown.",
+        "abstainDimensions": [
+          "pos",
+          "form",
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "light"
+            ],
+            "sense_zh": "光",
+            "sense_en": "illumination"
+          },
+          {
+            "pos": "adj",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "light"
+            ],
+            "sense_zh": "轻的",
+            "sense_en": "low in weight"
+          },
+          {
+            "pos": "adj",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "light"
+            ],
+            "sense_zh": "浅色的",
+            "sense_en": "pale in color"
+          }
+        ],
+        "grammarUncertain": true,
+        "acceptablePOS": [
+          "noun",
+          "adj"
+        ]
+      }
+    },
+    {
+      "id": "h115",
+      "category": "incomplete_ocr",
+      "input": {
+        "word": "take",
+        "sentence": "She will take [missing text] off."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "take",
+          "take off"
+        ],
+        "sense_zh": "上下文残缺，无法唯一确定：脱下、移走或休假等",
+        "sense_en": "Incomplete: removal, taking time away from work, or another take-off construction",
+        "mustAbstain": true,
+        "reason": "The missing object or complement determines the construction; do not supply a guessed object.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "verb",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "take",
+              "take off"
+            ],
+            "sense_zh": "脱下；取下",
+            "sense_en": "remove something being worn or attached"
+          },
+          {
+            "pos": "verb",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "take",
+              "take off"
+            ],
+            "sense_zh": "休假",
+            "sense_en": "take time away from work"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h116",
+      "category": "incomplete_ocr",
+      "input": {
+        "word": "make",
+        "sentence": "All we could make [unreadable]"
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "make"
+        ],
+        "sense_zh": "上下文残缺，无法唯一确定具体词义或短语",
+        "sense_en": "Incomplete: the meaning of make depends on the missing continuation",
+        "mustAbstain": true,
+        "reason": "Could fixes the base form, but the remainder could include an object, a result, or a particle such as out.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "verb",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "make"
+            ],
+            "sense_zh": "制作",
+            "sense_en": "create or produce something"
+          },
+          {
+            "pos": "verb",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "make"
+            ],
+            "sense_zh": "赚得",
+            "sense_en": "earn an amount of money"
+          },
+          {
+            "pos": "verb",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "make",
+              "make out"
+            ],
+            "sense_zh": "辨认；理解",
+            "sense_en": "perceive or understand something, if an out particle was lost"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h117",
+      "category": "incomplete_ocr",
+      "input": {
+        "word": "bank",
+        "sentence": "He sat on the bank [bottom edge cut]",
+        "previous": "The river had flooded the footpath overnight."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "bank"
+        ],
+        "sense_zh": "河岸",
+        "sense_en": "land at the edge of a river",
+        "mustAbstain": false,
+        "reason": "The previous sentence establishes a flooded river and footpath; the missing ending does not erase that local sense cue.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      }
+    },
+    {
+      "id": "h118",
+      "category": "incomplete_ocr",
+      "input": {
+        "word": "charged",
+        "sentence": "The technician has charged the tablet to 80 per[scan ends]"
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past_participle"
+        ],
+        "lemmas": [
+          "charge"
+        ],
+        "sense_zh": "给……充电",
+        "sense_en": "supply a battery-powered device with electrical energy",
+        "mustAbstain": false,
+        "reason": "Has fixes participial form, and tablet plus a numerical charging level fixes electrical charging without completing the cut word.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h119",
+      "category": "incomplete_ocr",
+      "input": {
+        "word": "ran",
+        "sentence": "The repair shop ran out of spare f[edge cut]"
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "run",
+          "run out"
+        ],
+        "sense_zh": "用尽；耗尽库存",
+        "sense_en": "exhaust a supply",
+        "mustAbstain": false,
+        "reason": "The intact ran out of structure selects depletion; identifying the truncated spare item is unnecessary.",
+        "contextualExpression": "run out of",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      }
+    },
+    {
+      "id": "h120",
+      "category": "incomplete_ocr",
+      "input": {
+        "word": "light",
+        "sentence": "The bag was light enough for a child to car[edge cut]"
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "light"
+        ],
+        "sense_zh": "重量轻的",
+        "sense_en": "low in weight",
+        "mustAbstain": false,
+        "reason": "A bag being light enough for a child selects weight despite the truncated final verb; no exact OCR completion is asserted.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj"
+        ]
+      }
+    }
+  ],
+  "frozenAt": "2026-10-25T14:22:52Z"
+}

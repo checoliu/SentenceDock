@@ -3,7 +3,7 @@ import 'fake-indexeddb/auto';
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
 const calls=vi.hoisted(()=>({word:vi.fn(async()=>({status:'ok',message:'本地AI建议',value:{word:'learned',lemma:'learned',pos:'adj',form:'base',meaning_zh:'博学的',explanation_zh:'修饰teacher',uncertain:false}})),ocr:vi.fn(async()=>({status:'ok',message:'仅建议',value:{decision:'suggest',suggestion:'I realized the truth.',reason_zh:'字形混淆'}})),enable:vi.fn(),dispose:vi.fn()}));
-vi.mock('../src/ai/client',()=>({LocalAIClient:class{word=calls.word;ocr=calls.ocr;enable=calls.enable;dispose=calls.dispose;detect=async()=>({available:false,message:'Ollama未运行'});setActivity(){}stats(){return{enabled:false};}}}));
+vi.mock('../src/ai/client',()=>({LocalAIClient:class{word=calls.word;context=calls.word;ocr=calls.ocr;enable=calls.enable;dispose=calls.dispose;detect=async()=>({available:false,message:'Ollama未运行'});setActivity(){}stats(){return{enabled:false};}}}));
 import {AILab} from '../src/ai-lab';
 import {LocalAISettings} from '../src/components/LocalAISettings';
 beforeEach(()=>{localStorage.removeItem('sentence-dock.local-ai.enabled');vi.spyOn(HTMLMediaElement.prototype,'pause').mockImplementation(()=>{});vi.spyOn(HTMLMediaElement.prototype,'load').mockImplementation(()=>{});});

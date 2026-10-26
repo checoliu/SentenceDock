@@ -1,0 +1,3026 @@
+{
+  "version": "0.3.5.2",
+  "retrieved": "2026-10-25",
+  "scope": "Whole-headword licensed lexical enrichment for minute, lead, and advance, plus a read-only audit of explicitly authorized development words. No holdout data, future results, runtime code, or new test data were read.",
+  "dataFile": "public/context-lexicon/v0352.json",
+  "dataSha256": "72924cbd06ee7cb3764ccac60364555b9be3db38c3c0d23d7cbdd527e7453b7d",
+  "schema": {
+    "version": "string",
+    "sources": "Array<{id:string,url:string,revision?:number,sha256:string,license:string,attribution:string}>",
+    "entries": "Array<{word:string,pos:string,gloss_zh:string,definition_en?:string,sourceId:string,sourceSense?:string,examples?:string[]}>"
+  },
+  "sources": [
+    {
+      "id": "zhwiktionary-minute-r5967382",
+      "url": "https://zh.wiktionary.org/w/index.php?title=minute&oldid=5967382",
+      "revision": 5967382,
+      "sha256": "957482b16b5c456a4c117dfa7f63b4056ddd7d4149fa08ce614dd97bf8d7039c",
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Chinese Wiktionary contributors, minute, revision 5967382. Contributor history: https://zh.wiktionary.org/w/index.php?title=minute&action=history . SentenceDock split the literal mixed line into noun/adjective records; source gloss text is unchanged. License: https://creativecommons.org/licenses/by-sa/4.0/ ."
+    },
+    {
+      "id": "enwiktionary-minute-r93707798",
+      "url": "https://en.wiktionary.org/w/index.php?title=minute&oldid=93707798",
+      "revision": 93707798,
+      "sha256": "a2ee505bc8c17a4b8fa0d7d073fffb446c82370defb1d82062516feea5f290e9",
+      "license": "CC-BY-SA-4.0",
+      "attribution": "English Wiktionary contributors, minute, revision 93707798. Contributor history: https://en.wiktionary.org/w/index.php?title=minute&action=history . SentenceDock selected all literal Mandarin translations, removed link/template markup, and retained their existing translation-section labels. License: https://creativecommons.org/licenses/by-sa/4.0/ ."
+    },
+    {
+      "id": "kaikki-en-lead-sha256-c0c633d60592314d",
+      "url": "https://kaikki.org/dictionary/English/meaning/l/le/lead.jsonl",
+      "sha256": "c0c633d60592314d45709515e9c4876258ba4836bfc5723cbebd22a524f9aefe",
+      "license": "CC-BY-SA-4.0",
+      "attribution": "English Wiktionary contributors, lead; extracted by Wiktextract / Kaikki.org. Whole-headword source snapshot identified by SHA-256. Contributor history: https://en.wiktionary.org/w/index.php?title=lead&action=history . Original English definitions, explicit Mandarin translation labels, and contributor-authored usage examples selected; quotation/citation and media fields excluded. License: https://creativecommons.org/licenses/by-sa/4.0/ . Primary text corroboration: https://en.wiktionary.org/w/index.php?title=lead&oldid=93704537 ."
+    },
+    {
+      "id": "kaikki-en-advance-sha256-552c66a0fba94e5d",
+      "url": "https://kaikki.org/dictionary/English/meaning/a/ad/advance.jsonl",
+      "sha256": "552c66a0fba94e5d96f7b108519255ff5939a3079dc916c4335815ce778218d3",
+      "license": "CC-BY-SA-4.0",
+      "attribution": "English Wiktionary contributors, advance; extracted by Wiktextract / Kaikki.org. Whole-headword source snapshot identified by SHA-256. Contributor history: https://en.wiktionary.org/w/index.php?title=advance&action=history . Original English definitions, explicit Mandarin translation labels, and contributor-authored usage examples selected; quotation/citation and media fields excluded. License: https://creativecommons.org/licenses/by-sa/4.0/ . Primary text corroboration: https://en.wiktionary.org/w/index.php?title=advance&oldid=93675293 ."
+    }
+  ],
+  "sourceEvidence": {
+    "chineseOfficialApi": {
+      "revision": 5967382,
+      "timestamp": "2021-03-31T09:36:00Z",
+      "responseSha256": "a5597dcfb126b7ec8cbcf944a6a9077c5485a54d3bb7f81d7421127ab9ca837b",
+      "contentSha256": "957482b16b5c456a4c117dfa7f63b4056ddd7d4149fa08ce614dd97bf8d7039c",
+      "fixedApiUrl": "https://zh.wiktionary.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&format=json&revids=5967382",
+      "literalDefinitionLine": "分钟、微小的",
+      "posStructuring": "The legacy page has no POS headings and has conflicting noun/verb category tags. The two literal expressions are split on the source delimiter. noun/adj assignments are corroborated only at the word/POS level by existing Simple Wiktionary minute noun/adj and EWN minute noun/adj. No EWN English definition is inserted or presented as the Chinese source definition.",
+      "requestUrl": "https://zh.wiktionary.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&format=json&titles=minute"
+    },
+    "englishOfficialApi": {
+      "revision": 93707798,
+      "timestamp": "2026-10-19T10:32:15Z",
+      "responseSha256": "66c7a5f54e94f143ea8d852cd639643b992c26326e00db78df67fdf2bd9113dd",
+      "contentSha256": "a2ee505bc8c17a4b8fa0d7d073fffb446c82370defb1d82062516feea5f290e9",
+      "fixedApiUrl": "https://en.wiktionary.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&format=json&revids=93707798",
+      "selectedTranslationSections": [
+        "unit of time",
+        "record of meeting"
+      ],
+      "literalMandarinTranslations": [
+        "分鐘",
+        "分",
+        "記錄",
+        "會議記錄",
+        "紀要"
+      ],
+      "transformation": "Remove wiki links and template syntax only. The English definitions and sourceSense labels come from the same noun entry and explicitly corresponding translation sections. No cross-dictionary pairing.",
+      "requestUrl": "https://en.wiktionary.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&format=json&titles=minute%7CWiktionary%3ACopyrights"
+    },
+    "kaikkiCrossCheck": {
+      "url": "https://kaikki.org/dictionary/English/meaning/m/mi/minute.jsonl",
+      "bytes": 104366,
+      "sha256": "10c6cbd03f7c8636cf58409bd063aff61603c023247cced23c802c37911e7723",
+      "purpose": "Small single-word independent extraction check only. Runtime data uses the immutable official revision above, not the mutable Kaikki URL. Mandarin noun translations match; noun other senses, verb, and adjective have no Mandarin translation field in this snapshot.",
+      "rawDataDocumentation": "https://kaikki.org/dictionary/rawdata.html"
+    },
+    "leadAdvanceEnrichment": {
+      "retrieved": "2026-10-25",
+      "method": "Only two Kaikki English single-headword JSONL resources, plus fixed official English Wiktionary headword revisions and the lead translation subpage. No dump or third-party dictionary.",
+      "primaryPages": [
+        {
+          "title": "lead",
+          "revision": 93704537,
+          "timestamp": "2026-10-19T10:24:28Z",
+          "url": "https://en.wiktionary.org/w/index.php?title=lead&oldid=93704537",
+          "contentSha256": "e8e485573c7c88fe742d02562ddeb8e43fbc7e6206b4658dd4818070635e0f77",
+          "fixedApiUrl": "https://en.wiktionary.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&format=json&revids=93704537"
+        },
+        {
+          "title": "advance",
+          "revision": 93675293,
+          "timestamp": "2026-10-19T08:44:54Z",
+          "url": "https://en.wiktionary.org/w/index.php?title=advance&oldid=93675293",
+          "contentSha256": "cd5152aa9a0d2854d04db395d7891b9d871e06f884f9e39b2e04ad0700a133e9",
+          "fixedApiUrl": "https://en.wiktionary.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&format=json&revids=93675293"
+        },
+        {
+          "title": "lead/translations",
+          "revision": 92739270,
+          "timestamp": "2026-09-20T08:29:55Z",
+          "url": "https://en.wiktionary.org/w/index.php?title=lead/translations&oldid=92739270",
+          "contentSha256": "88ade5bde58acef9b32ca7c12535d17b6fbc398458d7c3d17343f8e3b15f5c16",
+          "fixedApiUrl": "https://en.wiktionary.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&format=json&revids=92739270"
+        }
+      ],
+      "headwordApiResponseSha256": "591a3c7a1bdb2b6f82aa35ab747008b63ad645356cc9fcd4af7e0adfb1a921b2",
+      "translationApiResponseSha256": "88c06cfad9b5ddacbbba355f36db5d04c68a38ca2b08fe61a5a9fb04f333f926",
+      "kaikkiSnapshots": [
+        {
+          "word": "lead",
+          "url": "https://kaikki.org/dictionary/English/meaning/l/le/lead.jsonl",
+          "bytes": 218883,
+          "sha256": "c0c633d60592314d45709515e9c4876258ba4836bfc5723cbebd22a524f9aefe"
+        },
+        {
+          "word": "advance",
+          "url": "https://kaikki.org/dictionary/English/meaning/a/ad/advance.jsonl",
+          "bytes": 105062,
+          "sha256": "552c66a0fba94e5d96f7b108519255ff5939a3079dc916c4335815ce778218d3"
+        }
+      ],
+      "revisionCaveat": "Kaikki raw snapshot identity is its exact content SHA-256; no claim is made that its dump revision equals the subsequently inspected official revision. Every selected normalized leaf definition was independently matched to the official fixed headword text after wiki markup/template removal. Exact Mandarin labels and literals were verified on the fixed headword or translation subpage.",
+      "senseSelection": "Retain every usable lexical English leaf sense across all source POS/etymologies, including historical/technical senses. Exact upstream sourceSense leaf text is preserved. The exact final raw_glosses string is definition_en when available so explicit usage/domain qualifiers survive. No heading-only sense, quote, cited passage, or new phrase record is created.",
+      "englishSenseCounts": {
+        "lead": 62,
+        "advance": 20
+      },
+      "englishSenseCount": 82,
+      "translationRows": 7,
+      "ownExampleCount": 41,
+      "englishSenseInventory": [
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "1",
+          "entryOrdinal": 0,
+          "senseIndex": 0,
+          "sourceSense": "A heavy, pliable, inelastic metal element, having a bright, bluish color, but easily tarnished; both malleable and ductile, though with little tenacity. It is easily fusible, forms alloys with other metals, and is an ingredient of solder and type metal. Atomic number 82.",
+          "rawDefinition": "(uncountable) A heavy, pliable, inelastic metal element, having a bright, bluish color, but easily tarnished; both malleable and ductile, though with little tenacity. It is easily fusible, forms alloys with other metals, and is an ingredient of solder and type metal. Atomic number 82.",
+          "upstreamSenseIds": [
+            "en:Q708"
+          ],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "1",
+          "entryOrdinal": 0,
+          "senseIndex": 1,
+          "sourceSense": "A plummet or mass of lead attached to a line, used in sounding depth at sea or to estimate velocity in knots.",
+          "rawDefinition": "(countable, nautical) A plummet or mass of lead attached to a line, used in sounding depth at sea or to estimate velocity in knots.",
+          "upstreamSenseIds": [
+            "en:Q1382947"
+          ],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "1",
+          "entryOrdinal": 0,
+          "senseIndex": 2,
+          "sourceSense": "A thin strip of type metal, used to separate lines of type in printing.",
+          "rawDefinition": "A thin strip of type metal, used to separate lines of type in printing.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "1",
+          "entryOrdinal": 0,
+          "senseIndex": 3,
+          "sourceSense": "Vertical space in advance of a row or between rows of text. Also known as leading.",
+          "rawDefinition": "(uncountable, typography) Vertical space in advance of a row or between rows of text. Also known as leading.",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "1",
+          "entryOrdinal": 0,
+          "senseIndex": 4,
+          "sourceSense": "Sheets or plates of lead used as a covering for roofs.",
+          "rawDefinition": "Sheets or plates of lead used as a covering for roofs.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "1",
+          "entryOrdinal": 0,
+          "senseIndex": 5,
+          "sourceSense": "A roof covered with lead sheets or terne plates.",
+          "rawDefinition": "(countable) A roof covered with lead sheets or terne plates.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "1",
+          "entryOrdinal": 0,
+          "senseIndex": 6,
+          "sourceSense": "A thin cylinder of graphite used in pencils.",
+          "rawDefinition": "(countable) A thin cylinder of graphite used in pencils.",
+          "upstreamSenseIds": [
+            "en:Q1936519"
+          ],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "1",
+          "entryOrdinal": 0,
+          "senseIndex": 7,
+          "sourceSense": "Bullets; ammunition.",
+          "rawDefinition": "(slang) Bullets; ammunition.",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "1",
+          "entryOrdinal": 0,
+          "senseIndex": 8,
+          "sourceSense": "X-ray protective clothing lined with lead.",
+          "rawDefinition": "(medicine, in the plural) X-ray protective clothing lined with lead.",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "1",
+          "entryOrdinal": 1,
+          "senseIndex": 0,
+          "sourceSense": "To cover, fill, or affect with lead.",
+          "rawDefinition": "(transitive) To cover, fill, or affect with lead.",
+          "upstreamSenseIds": [
+            "en:to cover in lead"
+          ],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "1",
+          "entryOrdinal": 1,
+          "senseIndex": 1,
+          "sourceSense": "To place leads between the lines of.",
+          "rawDefinition": "(transitive, printing, historical) To place leads between the lines of.",
+          "upstreamSenseIds": [],
+          "examples": 2
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 0,
+          "sourceSense": "To guide or conduct with the hand, or by means of some physical contact connection.",
+          "rawDefinition": "To guide or conduct with the hand, or by means of some physical contact connection.",
+          "upstreamSenseIds": [
+            "en:guide"
+          ],
+          "examples": 3
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 1,
+          "sourceSense": "To guide or conduct in a certain course, or to a certain place or end, by making the way known; to show the way, especially by going with or going in advance of; to guide somebody somewhere or to bring somebody somewhere by means of instructions.",
+          "rawDefinition": "To guide or conduct in a certain course, or to a certain place or end, by making the way known; to show the way, especially by going with or going in advance of; to guide somebody somewhere or to bring somebody somewhere by means of instructions.",
+          "upstreamSenseIds": [
+            "en:guide"
+          ],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 2,
+          "sourceSense": "To direct; to counsel; to instruct.",
+          "rawDefinition": "(figuratively): To direct; to counsel; to instruct.",
+          "upstreamSenseIds": [
+            "en:guide"
+          ],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 3,
+          "sourceSense": "To conduct or direct with authority; to have direction or charge of; to command, especially a military or business unit.",
+          "rawDefinition": "To conduct or direct with authority; to have direction or charge of; to command, especially a military or business unit.",
+          "upstreamSenseIds": [
+            "en:guide"
+          ],
+          "examples": 2
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 4,
+          "sourceSense": "To draw or direct by influence, whether good or bad; to prevail on; to induce; to entice; to allure.",
+          "rawDefinition": "To draw or direct by influence, whether good or bad; to prevail on; to induce; to entice; to allure.",
+          "upstreamSenseIds": [
+            "en:guide"
+          ],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 5,
+          "sourceSense": "To influence towards a belief, a conclusion, etc.",
+          "rawDefinition": "To influence towards a belief, a conclusion, etc.",
+          "upstreamSenseIds": [
+            "en:guide"
+          ],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 6,
+          "sourceSense": "To guide or conduct, as by accompanying, going before, showing, influencing, directing with authority, etc.; to have precedence or preeminence; to be first or chief; — used in most of the senses of the transitive verb.",
+          "rawDefinition": "(intransitive) To guide or conduct, as by accompanying, going before, showing, influencing, directing with authority, etc.; to have precedence or preeminence; to be first or chief; — used in most of the senses of the transitive verb.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 7,
+          "sourceSense": "To go or to be in advance of; to precede; hence, to be foremost or chief among.",
+          "rawDefinition": "(transitive) To go or to be in advance of; to precede; hence, to be foremost or chief among.",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 8,
+          "sourceSense": "To proceed in front of others; to go first.",
+          "rawDefinition": "(intransitive) To proceed in front of others; to go first.",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 9,
+          "sourceSense": "To be more advanced in technology or business than others.",
+          "rawDefinition": "(intransitive) To be more advanced in technology or business than others.",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 10,
+          "sourceSense": "To begin a game, round, or trick, with",
+          "rawDefinition": "(transitive, card games, dominoes) To begin a game, round, or trick, with",
+          "upstreamSenseIds": [],
+          "examples": 2
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 11,
+          "sourceSense": "To be ahead of others, e.g., in a race.",
+          "rawDefinition": "(intransitive) To be ahead of others, e.g., in a race.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 12,
+          "sourceSense": "To have the highest interim score in a game.",
+          "rawDefinition": "(intransitive) To have the highest interim score in a game.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 13,
+          "sourceSense": "To step off base and move towards the next base.",
+          "rawDefinition": "(baseball) To step off base and move towards the next base.",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 14,
+          "sourceSense": "To aim in front of a moving target, in order that the shot may hit the target as it passes.",
+          "rawDefinition": "(shooting) To aim in front of a moving target, in order that the shot may hit the target as it passes.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 15,
+          "sourceSense": "To lead climb.",
+          "rawDefinition": "(transitive, climbing) To lead climb.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 16,
+          "sourceSense": "To tend or reach in a certain spatial direction, or to a certain place.",
+          "rawDefinition": "(intransitive) To tend or reach in a certain spatial direction, or to a certain place.",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 17,
+          "sourceSense": "To be a cause of.",
+          "rawDefinition": "(intransitive) To be a cause of. [with to]",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "etymology": "2",
+          "entryOrdinal": 2,
+          "senseIndex": 18,
+          "sourceSense": "To live or experience (a particular way of life).",
+          "rawDefinition": "(transitive, usually with \"life\") To live or experience (a particular way of life).",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 0,
+          "sourceSense": "The act of leading or conducting; guidance; direction, course",
+          "rawDefinition": "(countable) The act of leading or conducting; guidance; direction, course",
+          "upstreamSenseIds": [],
+          "examples": 2
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 1,
+          "sourceSense": "Precedence; advance position; also, the measure of precedence; the state of being ahead in a race; the highest score in an incomplete game.",
+          "rawDefinition": "(countable) Precedence; advance position; also, the measure of precedence; the state of being ahead in a race; the highest score in an incomplete game.",
+          "upstreamSenseIds": [],
+          "examples": 4
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 2,
+          "sourceSense": "An insulated metallic wire for electrical devices and equipment.",
+          "rawDefinition": "(UK, countable) An insulated metallic wire for electrical devices and equipment.",
+          "upstreamSenseIds": [
+            "en:wire"
+          ],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 3,
+          "sourceSense": "The situation where a runner steps away from a base while waiting for the pitch to be thrown.",
+          "rawDefinition": "(baseball) The situation where a runner steps away from a base while waiting for the pitch to be thrown.",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 4,
+          "sourceSense": "The act or right of playing first in a game or round; the card suit, or piece, so played",
+          "rawDefinition": "(uncountable, card games, dominoes) The act or right of playing first in a game or round; the card suit, or piece, so played",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 5,
+          "sourceSense": "The main role in a play or film; the lead role.",
+          "rawDefinition": "(acting, theater) The main role in a play or film; the lead role.",
+          "upstreamSenseIds": [
+            "en:role"
+          ],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 6,
+          "sourceSense": "The actor who plays the main role; lead actor.",
+          "rawDefinition": "(acting) The actor who plays the main role; lead actor.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 7,
+          "sourceSense": "The person in charge of a project or a work shift etc.",
+          "rawDefinition": "(business) The person in charge of a project or a work shift etc.",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 8,
+          "sourceSense": "A channel of open water in an ice field.",
+          "rawDefinition": "(countable) A channel of open water in an ice field.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 9,
+          "sourceSense": "A lode.",
+          "rawDefinition": "(countable, mining) A lode.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 10,
+          "sourceSense": "The course of a rope from end to end.",
+          "rawDefinition": "(nautical) The course of a rope from end to end.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 11,
+          "sourceSense": "A rope, leather strap, or similar device with which to lead an animal; a leash",
+          "rawDefinition": "A rope, leather strap, or similar device with which to lead an animal; a leash",
+          "upstreamSenseIds": [
+            "en:leash"
+          ],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 12,
+          "sourceSense": "In a steam engine, the width of port opening which is uncovered by the valve, for the admission or release of steam, at the instant when the piston is at end of its stroke.",
+          "rawDefinition": "In a steam engine, the width of port opening which is uncovered by the valve, for the admission or release of steam, at the instant when the piston is at end of its stroke.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 13,
+          "sourceSense": "The distance of haul, as from a cutting to an embankment.",
+          "rawDefinition": "(civil engineering) The distance of haul, as from a cutting to an embankment.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 14,
+          "sourceSense": "The action of a tooth, such as a tooth of a wheel, in impelling another tooth or a pallet.",
+          "rawDefinition": "(horology) The action of a tooth, such as a tooth of a wheel, in impelling another tooth or a pallet.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 15,
+          "sourceSense": "Hypothesis that has not been pursued",
+          "rawDefinition": "Hypothesis that has not been pursued",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 16,
+          "sourceSense": "Information obtained by a detective or police officer that allows him or her to discover further details about a crime or incident.",
+          "rawDefinition": "Information obtained by a detective or police officer that allows him or her to discover further details about a crime or incident.",
+          "upstreamSenseIds": [
+            "en:criminal information"
+          ],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 17,
+          "sourceSense": "Potential opportunity for a sale or transaction, a potential customer.",
+          "rawDefinition": "(marketing) Potential opportunity for a sale or transaction, a potential customer.",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 18,
+          "sourceSense": "Information obtained by a news reporter about an issue or subject that allows him or her to discover more details.",
+          "rawDefinition": "Information obtained by a news reporter about an issue or subject that allows him or her to discover more details.",
+          "upstreamSenseIds": [
+            "en:news information"
+          ],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 19,
+          "sourceSense": "The player who throws the first two rocks for a team.",
+          "rawDefinition": "(curling) The player who throws the first two rocks for a team.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 20,
+          "sourceSense": "The introductory paragraph or paragraphs of a newspaper, or a news or other type of article. (Sometimes spelled as lede for this usage to avoid ambiguity.)",
+          "rawDefinition": "(US, journalism) The introductory paragraph or paragraphs of a newspaper, or a news or other type of article. (Sometimes spelled as lede for this usage to avoid ambiguity.)",
+          "upstreamSenseIds": [
+            "en:lede"
+          ],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 21,
+          "sourceSense": "An important news story that appears on the front page of a newspaper or at the beginning of a news broadcast",
+          "rawDefinition": "An important news story that appears on the front page of a newspaper or at the beginning of a news broadcast",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 22,
+          "sourceSense": "The axial distance a screw thread travels in one revolution. It is equal to the pitch times the number of starts.",
+          "rawDefinition": "(engineering) The axial distance a screw thread travels in one revolution. It is equal to the pitch times the number of starts.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 23,
+          "sourceSense": "In a barbershop quartet, the person who sings the melody, usually the second tenor.",
+          "rawDefinition": "(music) In a barbershop quartet, the person who sings the melody, usually the second tenor.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 24,
+          "sourceSense": "The announcement by one voice part of a theme to be repeated by the other parts.",
+          "rawDefinition": "(music) The announcement by one voice part of a theme to be repeated by the other parts.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 25,
+          "sourceSense": "A mark or a short passage in one voice part, as of a canon, serving as a cue for the entrance of others.",
+          "rawDefinition": "(music) A mark or a short passage in one voice part, as of a canon, serving as a cue for the entrance of others.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 26,
+          "sourceSense": "A primary synth, often composed of square, sawtooth, triangle or sine waveforms.",
+          "rawDefinition": "(music) A primary synth, often composed of square, sawtooth, triangle or sine waveforms.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 27,
+          "sourceSense": "The excess above a right angle in the angle between two consecutive cranks, as of a compound engine, on the same shaft.",
+          "rawDefinition": "(engineering) The excess above a right angle in the angle between two consecutive cranks, as of a compound engine, on the same shaft.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 28,
+          "sourceSense": "The angle between the line joining the brushes of a continuous-current dynamo and the diameter symmetrical between the poles.",
+          "rawDefinition": "(electricity) The angle between the line joining the brushes of a continuous-current dynamo and the diameter symmetrical between the poles.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "etymology": "2",
+          "entryOrdinal": 3,
+          "senseIndex": 29,
+          "sourceSense": "The advance of the current phase in an alternating circuit beyond that of the electromotive force producing it.",
+          "rawDefinition": "(electricity) The advance of the current phase in an alternating circuit beyond that of the electromotive force producing it.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "lead",
+          "pos": "adj",
+          "etymology": "2",
+          "entryOrdinal": 4,
+          "senseIndex": 0,
+          "sourceSense": "Foremost.",
+          "rawDefinition": "(not comparable) Foremost.",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "lead",
+          "pos": "adj",
+          "etymology": "2",
+          "entryOrdinal": 4,
+          "senseIndex": 1,
+          "sourceSense": "Main, principal, primary, first, chief, foremost.",
+          "rawDefinition": "Main, principal, primary, first, chief, foremost.",
+          "upstreamSenseIds": [],
+          "examples": 2
+        },
+        {
+          "word": "advance",
+          "pos": "verb",
+          "etymology": null,
+          "entryOrdinal": 0,
+          "senseIndex": 0,
+          "sourceSense": "To help the progress of (something); to further.",
+          "rawDefinition": "To help the progress of (something); to further.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "verb",
+          "etymology": null,
+          "entryOrdinal": 0,
+          "senseIndex": 1,
+          "sourceSense": "To raise (someone) in rank or office; to prefer, to promote.",
+          "rawDefinition": "To raise (someone) in rank or office; to prefer, to promote.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "verb",
+          "etymology": null,
+          "entryOrdinal": 0,
+          "senseIndex": 2,
+          "sourceSense": "To move or push (something) forwards, especially forcefully.",
+          "rawDefinition": "To move or push (something) forwards, especially forcefully.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "verb",
+          "etymology": null,
+          "entryOrdinal": 0,
+          "senseIndex": 3,
+          "sourceSense": "To make (something) happen at an earlier time or date; to bring forward, to hasten.",
+          "rawDefinition": "To make (something) happen at an earlier time or date; to bring forward, to hasten.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "verb",
+          "etymology": null,
+          "entryOrdinal": 0,
+          "senseIndex": 4,
+          "sourceSense": "To move forwards; to approach.",
+          "rawDefinition": "(intransitive) To move forwards; to approach.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "verb",
+          "etymology": null,
+          "entryOrdinal": 0,
+          "senseIndex": 5,
+          "sourceSense": "To provide (money or other value) before it is due, or in expectation of some work; to lend.",
+          "rawDefinition": "To provide (money or other value) before it is due, or in expectation of some work; to lend.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "verb",
+          "etymology": null,
+          "entryOrdinal": 0,
+          "senseIndex": 6,
+          "sourceSense": "To put forward (an idea, argument etc.); to propose.",
+          "rawDefinition": "To put forward (an idea, argument etc.); to propose.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "verb",
+          "etymology": null,
+          "entryOrdinal": 0,
+          "senseIndex": 7,
+          "sourceSense": "To make progress; to do well, to succeed.",
+          "rawDefinition": "(intransitive) To make progress; to do well, to succeed.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "verb",
+          "etymology": null,
+          "entryOrdinal": 0,
+          "senseIndex": 8,
+          "sourceSense": "To move forward in time; to progress towards completion.",
+          "rawDefinition": "(intransitive) To move forward in time; to progress towards completion.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "verb",
+          "etymology": null,
+          "entryOrdinal": 0,
+          "senseIndex": 9,
+          "sourceSense": "To raise; to lift or elevate.",
+          "rawDefinition": "(transitive, now archaic) To raise; to lift or elevate.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "verb",
+          "etymology": null,
+          "entryOrdinal": 0,
+          "senseIndex": 10,
+          "sourceSense": "To raise or increase (a price, rate).",
+          "rawDefinition": "To raise or increase (a price, rate).",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "verb",
+          "etymology": null,
+          "entryOrdinal": 0,
+          "senseIndex": 11,
+          "sourceSense": "To increase (a number or amount).",
+          "rawDefinition": "To increase (a number or amount).",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "verb",
+          "etymology": null,
+          "entryOrdinal": 0,
+          "senseIndex": 12,
+          "sourceSense": "To make a higher bid at an auction.",
+          "rawDefinition": "(intransitive) To make a higher bid at an auction.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "noun",
+          "etymology": null,
+          "entryOrdinal": 1,
+          "senseIndex": 0,
+          "sourceSense": "A forward move; improvement or progression.",
+          "rawDefinition": "A forward move; improvement or progression.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "noun",
+          "etymology": null,
+          "entryOrdinal": 1,
+          "senseIndex": 1,
+          "sourceSense": "An amount of money or credit, especially given as a loan, or paid before it is due; an advancement.",
+          "rawDefinition": "An amount of money or credit, especially given as a loan, or paid before it is due; an advancement.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "noun",
+          "etymology": null,
+          "entryOrdinal": 1,
+          "senseIndex": 2,
+          "sourceSense": "An addition to the price; rise in price or value.",
+          "rawDefinition": "An addition to the price; rise in price or value.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "noun",
+          "etymology": null,
+          "entryOrdinal": 1,
+          "senseIndex": 3,
+          "sourceSense": "An opening approach or overture, now especially of an unwelcome or sexual nature.",
+          "rawDefinition": "(often in the plural) An opening approach or overture, now especially of an unwelcome or sexual nature.",
+          "upstreamSenseIds": [],
+          "examples": 0
+        },
+        {
+          "word": "advance",
+          "pos": "adj",
+          "etymology": null,
+          "entryOrdinal": 2,
+          "senseIndex": 0,
+          "sourceSense": "Completed before necessary or a milestone event.",
+          "rawDefinition": "Completed before necessary or a milestone event.",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "advance",
+          "pos": "adj",
+          "etymology": null,
+          "entryOrdinal": 2,
+          "senseIndex": 1,
+          "sourceSense": "Preceding.",
+          "rawDefinition": "Preceding.",
+          "upstreamSenseIds": [],
+          "examples": 1
+        },
+        {
+          "word": "advance",
+          "pos": "adj",
+          "etymology": null,
+          "entryOrdinal": 2,
+          "senseIndex": 2,
+          "sourceSense": "Forward.",
+          "rawDefinition": "Forward.",
+          "upstreamSenseIds": [],
+          "examples": 1
+        }
+      ],
+      "translationInventory": [
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "chemical element",
+          "gloss_zh": "鉛 /铅",
+          "included": true,
+          "reason": "Literal Mandarin translation field and exact upstream translation-section label; kept as a translation record without inventing an EN-definition alignment."
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "guide or conduct with the hand, or by means of some physical contact connection",
+          "gloss_zh": "引導 /引导",
+          "included": true,
+          "reason": "Literal Mandarin translation field and exact upstream translation-section label; kept as a translation record without inventing an EN-definition alignment."
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "information obtained by a news reporter",
+          "gloss_zh": "導語 /导语",
+          "included": false,
+          "reason": "The source attaches these forms to news information, whereas they appear to describe a news introduction; omitted rather than silently reassigned to the separate lede sense."
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "information obtained by a news reporter",
+          "gloss_zh": "新聞導語 /新闻导语",
+          "included": false,
+          "reason": "The source attaches these forms to news information, whereas they appear to describe a news introduction; omitted rather than silently reassigned to the separate lede sense."
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "potential customer",
+          "gloss_zh": "潜在客户",
+          "included": true,
+          "reason": "Literal Mandarin translation field and exact upstream translation-section label; kept as a translation record without inventing an EN-definition alignment."
+        },
+        {
+          "word": "advance",
+          "pos": "verb",
+          "sourceSense": "to move forwards, to approach",
+          "gloss_zh": "推進 /推进",
+          "included": true,
+          "reason": "Literal Mandarin translation field and exact upstream translation-section label; kept as a translation record without inventing an EN-definition alignment."
+        },
+        {
+          "word": "advance",
+          "pos": "noun",
+          "sourceSense": "amount of money",
+          "gloss_zh": "預付款 /预付款",
+          "included": true,
+          "reason": "Literal Mandarin translation field and exact upstream translation-section label; kept as a translation record without inventing an EN-definition alignment."
+        },
+        {
+          "word": "advance",
+          "pos": "adj",
+          "sourceSense": "completed before necessary or a milestone event",
+          "gloss_zh": "提前的",
+          "included": true,
+          "reason": "Literal Mandarin translation field and exact upstream translation-section label; kept as a translation record without inventing an EN-definition alignment."
+        },
+        {
+          "word": "advance",
+          "pos": "adj",
+          "sourceSense": "completed before necessary or a milestone event",
+          "gloss_zh": "預先的 /预先的",
+          "included": true,
+          "reason": "Literal Mandarin translation field and exact upstream translation-section label; kept as a translation record without inventing an EN-definition alignment."
+        }
+      ],
+      "ownExampleInventory": [
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "Vertical space in advance of a row or between rows of text. Also known as leading.",
+          "text": "This copy has too much lead; I prefer less space between the lines.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "Bullets; ammunition.",
+          "text": "They pumped him full of lead.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "X-ray protective clothing lined with lead.",
+          "text": "You must remember to wear your leads.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To cover, fill, or affect with lead.",
+          "text": "continuous firing leads the grooves of a rifle.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To place leads between the lines of.",
+          "text": "to lead a page",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To place leads between the lines of.",
+          "text": "leaded matter",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To guide or conduct with the hand, or by means of some physical contact connection.",
+          "text": "a father leads a child",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To guide or conduct with the hand, or by means of some physical contact connection.",
+          "text": "a jockey leads a horse with a halter",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To guide or conduct with the hand, or by means of some physical contact connection.",
+          "text": "a dog leads a blind man",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To guide or conduct in a certain course, or to a certain place or end, by making the way known; to show the way, especially by going with or going in advance of; to guide somebody somewhere or to bring somebody somewhere by means of instructions.",
+          "text": "The guide was able to lead the tourists through the jungle safely.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To direct; to counsel; to instruct.",
+          "text": "A good teacher should lead their students to the right answer.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To conduct or direct with authority; to have direction or charge of; to command, especially a military or business unit.",
+          "text": "to lead a political party",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To conduct or direct with authority; to have direction or charge of; to command, especially a military or business unit.",
+          "text": "to lead the search team",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To draw or direct by influence, whether good or bad; to prevail on; to induce; to entice; to allure.",
+          "text": "to lead someone to a righteous cause",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To influence towards a belief, a conclusion, etc.",
+          "text": "The evidence leads me to believe he is guilty.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To go or to be in advance of; to precede; hence, to be foremost or chief among.",
+          "text": "the big sloop led the fleet of yachts;  the Guards led the attack;  Demosthenes leads the orators of all ages",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To proceed in front of others; to go first.",
+          "text": "The standard-bearers led and the rest of the marchers followed.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To be more advanced in technology or business than others.",
+          "text": "It leads in the information technology sector.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To begin a game, round, or trick, with",
+          "text": "to lead trumps",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To begin a game, round, or trick, with",
+          "text": "He led the ace of spades.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To step off base and move towards the next base.",
+          "text": "The batter always leads off base.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To tend or reach in a certain spatial direction, or to a certain place.",
+          "text": "the path leads to the mill",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "sourceSense": "To be a cause of.",
+          "text": "gambling leads to other vices",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "The act of leading or conducting; guidance; direction, course",
+          "text": "to take the lead",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "The act of leading or conducting; guidance; direction, course",
+          "text": "to be under the lead of another",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "Precedence; advance position; also, the measure of precedence; the state of being ahead in a race; the highest score in an incomplete game.",
+          "text": "the white horse had the lead.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "Precedence; advance position; also, the measure of precedence; the state of being ahead in a race; the highest score in an incomplete game.",
+          "text": "to be in the lead",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "Precedence; advance position; also, the measure of precedence; the state of being ahead in a race; the highest score in an incomplete game.",
+          "text": "She lost the lead.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "Precedence; advance position; also, the measure of precedence; the state of being ahead in a race; the highest score in an incomplete game.",
+          "text": "Smith managed to extend her lead over the second place to half a second.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "The situation where a runner steps away from a base while waiting for the pitch to be thrown.",
+          "text": "The runner took his lead from first.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "The act or right of playing first in a game or round; the card suit, or piece, so played",
+          "text": "your partner has the lead",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "The person in charge of a project or a work shift etc.",
+          "text": "John is the development lead on this software product.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "Hypothesis that has not been pursued",
+          "text": "The investigation stalled when all leads turned out to be dead ends.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "Information obtained by a detective or police officer that allows him or her to discover further details about a crime or incident.",
+          "text": "The police have a couple of leads they will follow to solve the case.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "noun",
+          "sourceSense": "Potential opportunity for a sale or transaction, a potential customer.",
+          "text": "Joe is a great addition to our sales team, he has numerous leads in the paper industry.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "adj",
+          "sourceSense": "Foremost.",
+          "text": "The contestants are all tied; no one has the lead position.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "adj",
+          "sourceSense": "Main, principal, primary, first, chief, foremost.",
+          "text": "the lead guitarist in band",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "lead",
+          "pos": "adj",
+          "sourceSense": "Main, principal, primary, first, chief, foremost.",
+          "text": "the lead developer on a software project",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "advance",
+          "pos": "adj",
+          "sourceSense": "Completed before necessary or a milestone event.",
+          "text": "He made an advance payment on the prior shipment to show good faith.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "advance",
+          "pos": "adj",
+          "sourceSense": "Preceding.",
+          "text": "The advance man came a month before the candidate.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        },
+        {
+          "word": "advance",
+          "pos": "adj",
+          "sourceSense": "Forward.",
+          "text": "The scouts found a site for an advance base.",
+          "provenance": "Kaikki type=example; exact normalized text matched an official revision ux/usex/coi template"
+        }
+      ],
+      "excluded": [
+        {
+          "word": "lead",
+          "pos": "verb",
+          "entryOrdinal": 2,
+          "senseIndex": 19,
+          "sourceSense": "Used in phrasal verbs: lead off, lead on, lead out, lead to (“be the cause of, bring about”), lead up, lead up to.",
+          "reason": "Phrasal-verb index metadata, not a separate lexical definition; no phrase headword manufactured"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "entryOrdinal": 2,
+          "senseIndex": 20,
+          "sourceSense": "Misspelling of led.",
+          "reason": "Spelling-error relation, not a lexical sense of this headword"
+        },
+        {
+          "word": "lead",
+          "pos": "verb",
+          "entryOrdinal": 5,
+          "senseIndex": 0,
+          "sourceSense": "Misspelling of led.",
+          "reason": "Spelling-error relation, not a lexical sense of this headword"
+        }
+      ],
+      "allLeafDefinitionsMatchedOfficialRevision": true,
+      "noGeneratedTranslation": true,
+      "noPhraseEntriesCreated": true
+    }
+  },
+  "licenseEvidence": {
+    "selectedDataLicense": "CC-BY-SA-4.0",
+    "chineseOfficialCopyright": {
+      "url": "https://zh.wiktionary.org/w/index.php?title=Wiktionary:%E7%89%88%E6%9D%83%E4%BF%A1%E6%81%AF&oldid=8368252",
+      "verified": "2026-10-25",
+      "basis": "Original article text is offered under CC BY-SA 4.0; choose that option."
+    },
+    "englishOfficialCopyright": {
+      "url": "https://en.wiktionary.org/w/index.php?title=Wiktionary:Copyrights&oldid=87545419",
+      "revision": 87545419,
+      "contentSha256": "d184773bca30b7b23245a50d1d07c3d672b378a1e51757640e97b994b50c3689",
+      "verified": "2026-10-25",
+      "basis": "Original entry text is dual licensed; CC BY-SA 4.0 selected. External quoted material can carry different terms and is excluded."
+    },
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "existingFullLicense": "public/dictionary/CC-BY-SA-4.0.txt",
+    "obligations": [
+      "Attribute Wiktionary contributors and retain each revision/history link.",
+      "Retain the CC BY-SA 4.0 notice and license link/full text.",
+      "Identify structural selection/markup removal as modifications.",
+      "Distribute this derived lexical data under CC BY-SA 4.0 without additional restrictions.",
+      "This data license does not change the application code license."
+    ],
+    "wiktextractSoftwareLicenseCheck": {
+      "via": "GitHub official connector fetch",
+      "url": "https://github.com/tatuylonen/wiktextract/blob/f9fe161b9dd1e898352c51bef7295e774bba2ef1/LICENSE",
+      "revision": "f9fe161b9dd1e898352c51bef7295e774bba2ef1",
+      "verified": "2026-10-25",
+      "finding": "Software is MIT with noted per-file exceptions; it links Wiktionary-derived text to Wiktionary licensing. Software MIT is not used as data permission. No extractor program or test file was copied."
+    },
+    "thirdPartyConstraints": "Only original lexical definitions, literal Mandarin translation fields, and contributor-authored usage examples/collocations verified against official ux/usex/coi templates are retained. All quotation/RQ/citation fields, unknown-type examples, media links and audio are excluded. No commercial dictionary text, GPL source, program dependency, dump, or model is imported."
+  },
+  "coverage": {
+    "headwords": [
+      "minute",
+      "lead",
+      "advance"
+    ],
+    "entries": 96,
+    "pos": {
+      "noun": 52,
+      "adj": 8,
+      "verb": 36
+    },
+    "allReliableLiteralChineseRetained": "Applies only to the original minute supplement. Additional headwords retain only literal, explicitly sense-labelled Mandarin fields; two questionable lead news-information translations are intentionally omitted, without reassignment.",
+    "limitations": [
+      "Coverage is all reliable literal Chinese present for minute in the two verified sources, not every English minute sense.",
+      "No literal Mandarin translation was available for the careful/exact adjective or minute verb; these remain absent.",
+      "No phrase headwords or translations were added.",
+      "The English source uses meeting minutes chiefly in the plural; this is not a claim that every minute noun sense means meeting records.",
+      "Chinese tradition/simplification remains an existing presentation concern; stored source glosses remain literal.",
+      "The lead lifestyle English sense has no explicit Mandarin translation in the inspected source. Its examples are quotations and therefore are excluded; only its source definition is retained.",
+      "English-only records have an empty gloss_zh by design. No original Chinese gloss is inferred to align with them.",
+      "All retained technical/historical English senses remain separate; broad nested headings are not substituted for their distinct leaf meanings.",
+      "The source lead card-playing definition ends in with; source-authored usage examples are retained and no completion is invented."
+    ],
+    "minuteEntriesPreserved": 7,
+    "minuteRowsCanonicalSha256": "a5c3d4345938d49221e2978b4978970c504d62009c915ddf3c335c4cadcf7e61"
+  },
+  "lexicalAudit": [
+    {
+      "word": "minute",
+      "chinese": [],
+      "english": [
+        {
+          "id": "simple:minute:noun:0",
+          "pos": "noun",
+          "source": "simple",
+          "definition": "A minute is a short time equal to sixty seconds. There are sixty minutes in one hour.",
+          "examples": [
+            "He ran the race in 1 minute and ten seconds."
+          ],
+          "frames": [],
+          "tags": [
+            "countable"
+          ]
+        },
+        {
+          "id": "simple:minute:noun:1",
+          "pos": "noun",
+          "source": "simple",
+          "definition": "A minute is a short time.",
+          "examples": [
+            "Please wait a minute while I get my coat and then I will come with you."
+          ],
+          "frames": [],
+          "tags": [
+            "uncountable"
+          ]
+        },
+        {
+          "id": "simple:minute:adj:0",
+          "pos": "adj",
+          "source": "simple",
+          "definition": "Minute things are small.",
+          "examples": [
+            "The pictures appear similar, with only a few, minute differences."
+          ],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-minute__5.00.00.small.00",
+          "pos": "adj",
+          "source": "ewn",
+          "definition": "infinitely or immeasurably small",
+          "examples": [
+            "two minute whiplike threads of protoplasm",
+            "reduced to a minute scale"
+          ],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-minute__5.00.00.careful.00",
+          "pos": "adj",
+          "source": "ewn",
+          "definition": "characterized by painstaking care and detailed examination",
+          "examples": [
+            "a minute inspection of the grounds",
+            "an exact and minute report"
+          ],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-minute__1.28.00..",
+          "pos": "noun",
+          "source": "ewn",
+          "definition": "a unit of time equal to 60 seconds or 1/60th of an hour",
+          "examples": [
+            "he ran a 4 minute mile"
+          ],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-minute__1.28.01..",
+          "pos": "noun",
+          "source": "ewn",
+          "definition": "an indefinitely short time",
+          "examples": [
+            "it only takes a minute"
+          ],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-minute__1.28.02..",
+          "pos": "noun",
+          "source": "ewn",
+          "definition": "a particular point in time",
+          "examples": [],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-minute__1.23.00..",
+          "pos": "noun",
+          "source": "ewn",
+          "definition": "a unit of angular distance equal to a 60th of a degree",
+          "examples": [],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-minute__1.10.00..",
+          "pos": "noun",
+          "source": "ewn",
+          "definition": "a short note",
+          "examples": [],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-minute__1.07.00..",
+          "pos": "noun",
+          "source": "ewn",
+          "definition": "distance measured by the time taken to cover it",
+          "examples": [],
+          "frames": [],
+          "tags": []
+        }
+      ],
+      "notes": "No pre-existing Chinese record. Existing simple:minute:adj:0 has a literal small-things definition and an example containing minute differences. EWN adjective small/careful senses are separate. The supplement adds only source-literal Chinese, without translating either EWN sense."
+    },
+    {
+      "word": "advance",
+      "chinese": [
+        {
+          "pos": "verb",
+          "gloss": "推進 /推进",
+          "sourceSense": "to move forwards, to approach",
+          "path": "public/dictionary/v03-a.json",
+          "sourceOrder": 0
+        },
+        {
+          "pos": "noun",
+          "gloss": "預付款 /预付款",
+          "sourceSense": "amount of money",
+          "path": "public/dictionary/v03-a.json",
+          "sourceOrder": 0
+        },
+        {
+          "pos": "adj",
+          "gloss": "提前的",
+          "sourceSense": "completed before necessary or a milestone event",
+          "path": "public/dictionary/v03-a.json",
+          "sourceOrder": 0
+        },
+        {
+          "pos": "adj",
+          "gloss": "預先的 /预先的",
+          "sourceSense": "completed before necessary or a milestone event",
+          "path": "public/dictionary/v03-a.json",
+          "sourceOrder": 1
+        }
+      ],
+      "english": [
+        {
+          "id": "simple:advance:noun:0",
+          "pos": "noun",
+          "source": "simple",
+          "definition": "If something is in advance of something else, it is before it.",
+          "examples": [
+            "They gave us notice 30 days in advance of closing the factory.",
+            "Hotel rooms are often booked up months in advance.",
+            "We cannot make the changes without advance notice.",
+            "Tickets are $25 dollars at the door. Advance tickets are available from Cal Performances Box Office."
+          ],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "simple:advance:noun:1",
+          "pos": "noun",
+          "source": "simple",
+          "definition": "An advance is a move forward.",
+          "examples": [
+            "The advances in technology will be amazing in the next decade or so.",
+            "Despite exciting advances, doctors still have a poor understanding of many diseases.",
+            "The army made significant military advances in Iraq.",
+            "He improper sexual advances toward her when she was his assistant.",
+            "Advances outnumbered declines 1,631 to 1,177 on the New York Stock Exchange."
+          ],
+          "frames": [],
+          "tags": [
+            "countable"
+          ]
+        },
+        {
+          "id": "simple:advance:noun:2",
+          "pos": "noun",
+          "source": "simple",
+          "definition": "An advance is an amount of money given to someone before they normally get it.",
+          "examples": [
+            "The band received a $6 million advance on the new album even before they started recording."
+          ],
+          "frames": [],
+          "tags": [
+            "countable"
+          ]
+        },
+        {
+          "id": "simple:advance:verb:0",
+          "pos": "verb",
+          "source": "simple",
+          "definition": "If you advance something, you bring or move it forward.",
+          "examples": [
+            "In separate attacks, the Khmer Rouge was advancing toward Siem Reap, 200 miles northwest of Phnom Penh.",
+            "After winning 1-0, Morocco has a chance to advance to the second round.",
+            "This research advances our understanding of the disease.",
+            "The technology has advanced far beyond the early days of computer beeps and fuzzy graphics."
+          ],
+          "frames": [],
+          "tags": [
+            "transitive & intransitive"
+          ]
+        },
+        {
+          "id": "simple:advance:verb:1",
+          "pos": "verb",
+          "source": "simple",
+          "definition": "If you advance someone some money, you pay it to them before they would normally get it.",
+          "examples": [
+            "They advanced her $12,000 against future earnings."
+          ],
+          "frames": [],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-advance__5.00.00.early.00",
+          "pos": "adj",
+          "source": "ewn",
+          "definition": "being ahead of time or need",
+          "examples": [
+            "gave advance warning"
+          ],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-advance__5.00.00.front.00",
+          "pos": "adj",
+          "source": "ewn",
+          "definition": "situated ahead or going before",
+          "examples": [
+            "an advance party"
+          ],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-advance__1.11.00..",
+          "pos": "noun",
+          "source": "ewn",
+          "definition": "a movement forward",
+          "examples": [],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-advance__1.11.01..",
+          "pos": "noun",
+          "source": "ewn",
+          "definition": "a change for the better; progress in development",
+          "examples": [],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-advance__1.10.00..",
+          "pos": "noun",
+          "source": "ewn",
+          "definition": "a tentative suggestion designed to elicit the reactions of others",
+          "examples": [],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-advance__1.04.00..",
+          "pos": "noun",
+          "source": "ewn",
+          "definition": "the act of moving forward (as toward a goal)",
+          "examples": [],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-advance__1.21.00..",
+          "pos": "noun",
+          "source": "ewn",
+          "definition": "an amount paid before it is earned",
+          "examples": [],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-advance__1.04.01..",
+          "pos": "noun",
+          "source": "ewn",
+          "definition": "increase in price or value",
+          "examples": [
+            "the news caused a general advance on the stock market"
+          ],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-advance__2.38.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "move forward, also in the metaphorical sense",
+          "examples": [],
+          "frames": [
+            "Somebody ----s",
+            "Something ----s"
+          ],
+          "tags": [
+            "intransitive"
+          ]
+        },
+        {
+          "id": "oewn-advance__2.32.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "bring forward for consideration or acceptance",
+          "examples": [
+            "advance an argument"
+          ],
+          "frames": [
+            "Somebody ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-advance__2.41.01..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "contribute to the progress or growth of",
+          "examples": [],
+          "frames": [
+            "Somebody ----s somebody",
+            "Somebody ----s something",
+            "Something ----s somebody",
+            "Something ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-advance__2.38.01..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "cause to move forward",
+          "examples": [],
+          "frames": [
+            "Somebody ----s somebody",
+            "Somebody ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-advance__2.33.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "obtain advantages, such as points, etc.",
+          "examples": [],
+          "frames": [
+            "Somebody ----s",
+            "Something ----s"
+          ],
+          "tags": [
+            "intransitive"
+          ]
+        },
+        {
+          "id": "oewn-advance__2.30.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "develop in a positive way",
+          "examples": [],
+          "frames": [
+            "Somebody ----s",
+            "Something ----s"
+          ],
+          "tags": [
+            "intransitive"
+          ]
+        },
+        {
+          "id": "oewn-advance__2.30.09..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "develop further",
+          "examples": [],
+          "frames": [
+            "Somebody ----s something",
+            "Something ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-advance__2.41.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "give a promotion to or assign to a higher position",
+          "examples": [
+            "Women tend not to advance in the major law firms"
+          ],
+          "frames": [
+            "Somebody ----s somebody"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-advance__2.40.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "pay in advance",
+          "examples": [
+            "Can you advance me some money?"
+          ],
+          "frames": [
+            "Somebody ----s somebody something",
+            "Somebody ----s something",
+            "Somebody ----s something to somebody"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-advance__2.38.04..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "move forward",
+          "examples": [
+            "we have to advance clocks and watches when we travel eastward"
+          ],
+          "frames": [
+            "Somebody ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-advance__2.30.01..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "rise in rate or price",
+          "examples": [],
+          "frames": [
+            "Something ----s",
+            "Something ----s something"
+          ],
+          "tags": []
+        },
+        {
+          "id": "oewn-advance__2.30.08..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "increase or raise",
+          "examples": [],
+          "frames": [
+            "Somebody ----s something",
+            "Something ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        }
+      ],
+      "notes": "Existing v03 adjective glosses share sourceSense completed before necessary or a milestone event. Existing EWN adjective oewn-advance__5.00.00.early.00 is available; no dedicated advance booking phrase headword in the three checked shards. No added translation."
+    },
+    {
+      "word": "lead",
+      "chinese": [
+        {
+          "pos": "noun",
+          "gloss": "铅(化學元素，原子序為82，化學符號為Pb)",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 0
+        },
+        {
+          "pos": "noun",
+          "gloss": "指導，榜樣",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 1
+        },
+        {
+          "pos": "noun",
+          "gloss": "領先地位",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 2
+        },
+        {
+          "pos": "noun",
+          "gloss": "領先的程度(或距離)",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 3
+        },
+        {
+          "pos": "noun",
+          "gloss": "(牽狗的)皮帶",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 4
+        },
+        {
+          "pos": "noun",
+          "gloss": "導線",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 5
+        },
+        {
+          "pos": "noun",
+          "gloss": "線索，提示",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 6
+        },
+        {
+          "pos": "noun",
+          "gloss": "(戲劇的)主角，主要演員",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 7
+        },
+        {
+          "pos": "noun",
+          "gloss": "(新聞報導的)導語",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 8
+        },
+        {
+          "pos": "noun",
+          "gloss": "(電子計算機)引線",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 9
+        },
+        {
+          "pos": "noun",
+          "gloss": "冰间水道",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 10
+        },
+        {
+          "pos": "verb",
+          "gloss": "用鉛包",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 0
+        },
+        {
+          "pos": "verb",
+          "gloss": "引導，領路",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 1
+        },
+        {
+          "pos": "verb",
+          "gloss": "走在(隊伍等的)最前端",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 2
+        },
+        {
+          "pos": "verb",
+          "gloss": "誘使，致使",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 3
+        },
+        {
+          "pos": "verb",
+          "gloss": "領導",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 4
+        },
+        {
+          "pos": "verb",
+          "gloss": "(在比賽中)領先",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 5
+        },
+        {
+          "pos": "verb",
+          "gloss": "過活",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 6
+        },
+        {
+          "pos": "verb",
+          "gloss": "(打牌時)先出",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 7
+        },
+        {
+          "pos": "verb",
+          "gloss": "被鉛覆蓋",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 8
+        },
+        {
+          "pos": "verb",
+          "gloss": "領路",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 9
+        },
+        {
+          "pos": "verb",
+          "gloss": "導致",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 10
+        },
+        {
+          "pos": "verb",
+          "gloss": "領先",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 11
+        },
+        {
+          "pos": "verb",
+          "gloss": "先出牌",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 12
+        },
+        {
+          "pos": "adj",
+          "gloss": "領先的",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 0
+        },
+        {
+          "pos": "adj",
+          "gloss": "最重要的",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 1
+        }
+      ],
+      "english": [
+        {
+          "id": "simple:lead:verb:0",
+          "pos": "verb",
+          "source": "simple",
+          "definition": "Someone is leading other people if the person is going first and the other people are following or coming after.",
+          "examples": [
+            "Please lead us to the house, because you know how to go there."
+          ],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "simple:lead:verb:1",
+          "pos": "verb",
+          "source": "simple",
+          "definition": "Showing or telling other people what to do.",
+          "examples": [
+            "He moves that little stick in the air to lead the people making music."
+          ],
+          "frames": [],
+          "tags": []
+        },
+        {
+          "id": "oewn-lead__2.38.01..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "take somebody somewhere",
+          "examples": [],
+          "frames": [
+            "Somebody ----s somebody",
+            "Somebody ----s something",
+            "Something ----s somebody",
+            "Something ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-lead__2.42.04..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "produce as a result or residue",
+          "examples": [],
+          "frames": [
+            "Something ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-lead__2.42.12..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "tend to or result in",
+          "examples": [],
+          "frames": [
+            "Something is ----ing PP"
+          ],
+          "tags": [
+            "intransitive"
+          ]
+        },
+        {
+          "id": "oewn-lead__2.38.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "travel in front of; go in advance of others",
+          "examples": [],
+          "frames": [
+            "Somebody ----s somebody",
+            "Somebody ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-lead__2.32.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "cause to undertake a certain action",
+          "examples": [],
+          "frames": [
+            "Somebody ----s somebody to INFINITIVE"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-lead__2.42.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "stretch out over a distance, space, time, or scope; run or extend between two points or beyond a certain point",
+          "examples": [],
+          "frames": [
+            "Something is ----ing PP"
+          ],
+          "tags": [
+            "intransitive"
+          ]
+        },
+        {
+          "id": "oewn-lead__2.41.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "be in charge of",
+          "examples": [],
+          "frames": [
+            "Somebody ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-lead__2.42.01..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "be ahead of others; be the first",
+          "examples": [],
+          "frames": [
+            "Somebody ----s",
+            "Somebody ----s PP",
+            "Somebody ----s somebody",
+            "Somebody ----s something",
+            "Something ----s somebody",
+            "Something ----s something"
+          ],
+          "tags": []
+        },
+        {
+          "id": "oewn-lead__2.41.12..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "be conducive to",
+          "examples": [],
+          "frames": [
+            "Something is ----ing PP"
+          ],
+          "tags": [
+            "intransitive"
+          ]
+        },
+        {
+          "id": "oewn-lead__2.36.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "lead, as in the performance of a composition",
+          "examples": [],
+          "frames": [
+            "Somebody ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-lead__2.42.03..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "lead, extend, or afford access",
+          "examples": [],
+          "frames": [
+            "Something is ----ing PP"
+          ],
+          "tags": [
+            "intransitive"
+          ]
+        },
+        {
+          "id": "oewn-lead__2.38.02..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "move ahead (of others) in time or space",
+          "examples": [],
+          "frames": [
+            "Somebody ----s",
+            "Something ----s",
+            "Somebody ----s somebody",
+            "Somebody ----s something",
+            "Something ----s somebody",
+            "Something ----s something"
+          ],
+          "tags": []
+        },
+        {
+          "id": "oewn-lead__2.42.02..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "cause something to pass or lead somewhere",
+          "examples": [],
+          "frames": [
+            "Somebody ----s something PP"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-lead__2.32.01..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "preside over",
+          "examples": [],
+          "frames": [
+            "Somebody ----s",
+            "Somebody ----s something"
+          ],
+          "tags": []
+        }
+      ],
+      "notes": "The original Chinese verb record already contains 過活. Existing Simple/EWN verb records contain no corresponding live-a-life English definition. No dedicated lead a life headword exists in the checked shards. No automatic cross-dictionary sense alignment is claimed."
+    },
+    {
+      "word": "lead a life",
+      "chinese": [],
+      "english": [],
+      "notes": "No headword in original Chinese, v03 Chinese, or word-details shards. A source-confirmed phrase record was not available in existing data, so no phrase translation or frame is invented."
+    },
+    {
+      "word": "take place",
+      "chinese": [],
+      "english": [
+        {
+          "id": "oewn-take_place__2.30.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "come to pass",
+          "examples": [],
+          "frames": [
+            "It ----s that CLAUSE",
+            "Something ----s",
+            "Something is ----ing PP"
+          ],
+          "tags": []
+        }
+      ],
+      "notes": "EWN phrase headword and frames exist; no Chinese headword in base or v03. No Chinese translation is generated from English."
+    },
+    {
+      "word": "look forward to",
+      "chinese": [
+        {
+          "pos": "verb",
+          "gloss": "期待，向往",
+          "sourceSense": null,
+          "path": "public/dictionary/l.json",
+          "sourceOrder": 0
+        }
+      ],
+      "english": [
+        {
+          "id": "simple:look forward to:phrase:0",
+          "pos": "phrase",
+          "source": "simple",
+          "definition": "If you look forward to something, you wait for it, expecting that it will be nice.",
+          "examples": [
+            "I look forward to meeting your mother.",
+            "She looks forward to having a good time.",
+            "They looked forward to buying their own home.",
+            "I was not looking forward to meeting her mother."
+          ],
+          "frames": [],
+          "tags": []
+        }
+      ],
+      "notes": "Both original Chinese idiomatic gloss and Simple English phrase record/examples exist. Inflected examples demonstrate looks/looked/looking; no extra phrase translation is needed."
+    },
+    {
+      "word": "make up",
+      "chinese": [],
+      "english": [
+        {
+          "id": "oewn-make_up__2.42.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "form or compose",
+          "examples": [],
+          "frames": [
+            "Somebody ----s something",
+            "Something ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-make_up__2.36.03..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "devise or compose",
+          "examples": [],
+          "frames": [
+            "Somebody ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-make_up__2.40.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "do or give something to somebody in return",
+          "examples": [],
+          "frames": [
+            "Somebody ----s somebody PP"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-make_up__2.41.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "make up work that was missed due to absence at a later point",
+          "examples": [
+            "I have to make up a French exam"
+          ],
+          "frames": [
+            "Somebody ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-make_up__2.36.01..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "concoct something artificial or untrue",
+          "examples": [],
+          "frames": [
+            "Somebody ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-make_up__2.30.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "put in order or neaten",
+          "examples": [
+            "make up a room"
+          ],
+          "frames": [
+            "Somebody ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-make_up__2.42.03..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "adjust for",
+          "examples": [],
+          "frames": [
+            "Something ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-make_up__2.32.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "come to terms",
+          "examples": [],
+          "frames": [
+            "Somebody ----s"
+          ],
+          "tags": [
+            "intransitive"
+          ]
+        },
+        {
+          "id": "oewn-make_up__2.29.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "apply make-up or cosmetics to one's face to appear prettier",
+          "examples": [],
+          "frames": [
+            "Somebody ----s",
+            "Somebody ----s somebody"
+          ],
+          "tags": []
+        }
+      ],
+      "notes": "Nine existing EWN senses with frames; no Chinese headword in base or v03. Different senses must remain separate and cannot be translated by combining make and up."
+    },
+    {
+      "word": "get over",
+      "chinese": [],
+      "english": [
+        {
+          "id": "oewn-get_over__2.38.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "travel across or pass over",
+          "examples": [],
+          "frames": [
+            "Somebody ----s PP",
+            "Something is ----ing PP",
+            "Somebody ----s something"
+          ],
+          "tags": []
+        },
+        {
+          "id": "oewn-get_over__2.36.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "to bring (a necessary but unpleasant task) to an end",
+          "examples": [],
+          "frames": [
+            "Somebody ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        },
+        {
+          "id": "oewn-get_over__2.30.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "improve in health",
+          "examples": [],
+          "frames": [
+            "Somebody ----s",
+            "Somebody ----s something"
+          ],
+          "tags": []
+        },
+        {
+          "id": "oewn-get_over__2.33.00..",
+          "pos": "verb",
+          "source": "ewn",
+          "definition": "get on top of; deal with successfully",
+          "examples": [],
+          "frames": [
+            "Somebody ----s something"
+          ],
+          "tags": [
+            "transitive"
+          ]
+        }
+      ],
+      "notes": "Four existing EWN senses with frames; no Chinese headword in base or v03. Recovery/overcoming/traversing/completion are separate English source senses; no Chinese translation is generated."
+    }
+  ],
+  "originalAssets": [
+    {
+      "path": "public/dictionary/CC-BY-SA-4.0.txt",
+      "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2"
+    },
+    {
+      "path": "public/dictionary/NOTICE.md",
+      "sha256": "c4cc06be134b0dae4334f19f9b38c85f311b2a100b01e20ad0c559c7af21992c"
+    },
+    {
+      "path": "public/dictionary/a.json",
+      "sha256": "2c53d8c9fcea0c8c680817b58385b9897d1b0c6e0d309df1aca57f63fb28e1ce"
+    },
+    {
+      "path": "public/dictionary/b.json",
+      "sha256": "37f3a3f32da8b678159a546a2acff65902b9eb39d10e5279f1711fd219907427"
+    },
+    {
+      "path": "public/dictionary/c.json",
+      "sha256": "2dd4787a80c450ad51e17ace69aeefbf86ad3ffcdbb905716ca1fada563503bb"
+    },
+    {
+      "path": "public/dictionary/d.json",
+      "sha256": "2d7cdb03a975788955ae984c0a18cdbe65445db3082692b88a89882173f62234"
+    },
+    {
+      "path": "public/dictionary/e.json",
+      "sha256": "00157514fc659f0beae063984af3388f5ba417b83586740a1a4e6a1602526fc4"
+    },
+    {
+      "path": "public/dictionary/f.json",
+      "sha256": "dd1ef8502b49509d21bd244feaff5269e39b503c1ea3ce7aec53108ac9080c28"
+    },
+    {
+      "path": "public/dictionary/g.json",
+      "sha256": "801e34213bab7a4ad9cb05f2cd1d3ad2b3e17373bc92bb50752320c21b7c98b9"
+    },
+    {
+      "path": "public/dictionary/h.json",
+      "sha256": "d8af829b8d7a80ba1bfc9b80b368fd9a80499409449fa24225d4afb0f8337304"
+    },
+    {
+      "path": "public/dictionary/i.json",
+      "sha256": "12808c0ea34cdb76585d49bdf0e28fae4a73f26401f1010b402b93471c78637b"
+    },
+    {
+      "path": "public/dictionary/inflections.json",
+      "sha256": "3cc46d2a3190c684d0404a7bd5d2957daab98894a63e4883bdec3dc67a0287a6"
+    },
+    {
+      "path": "public/dictionary/j.json",
+      "sha256": "2d404f080fd30a31b4208a017ea23589ba50fd26703945dc90d17935c4fbc3fd"
+    },
+    {
+      "path": "public/dictionary/k.json",
+      "sha256": "7585f35f268ff8ffd6fde1c9bcfd863a5856dee57e82f20551aa34c7d6ccaac9"
+    },
+    {
+      "path": "public/dictionary/l.json",
+      "sha256": "56e5f6e7a8f203efa96d785f1e98e10ead4139e4977cdaaa964be2c4dc813439"
+    },
+    {
+      "path": "public/dictionary/m.json",
+      "sha256": "2db8e6214249d664b85972d92be0ccb01aff0095d15a3ddf27aedf1193c47881"
+    },
+    {
+      "path": "public/dictionary/manifest.json",
+      "sha256": "8ad4de00ebcda5361eb7bc61db17e21fa737d9c9e9145cb1a9318ae091050f8b"
+    },
+    {
+      "path": "public/dictionary/n.json",
+      "sha256": "7706db27e59003a48291aa38a030b26b5ee318bc1dcbef329f74fe412bf10d48"
+    },
+    {
+      "path": "public/dictionary/o.json",
+      "sha256": "52b710da51d3712d590c326bc5be16473d5a5fdcd14b9e17411527cbfafa764a"
+    },
+    {
+      "path": "public/dictionary/p.json",
+      "sha256": "1df9c4b88d4408989d2cd9ddc2a72870937cb66a7b98935f7283070e7048006a"
+    },
+    {
+      "path": "public/dictionary/q.json",
+      "sha256": "50cc775e4663b024ffa62972137dbe681f2dfa7ec31f513ee99c3dee540e337f"
+    },
+    {
+      "path": "public/dictionary/r.json",
+      "sha256": "8baf98a019ba80008cd4c4be9e432d32b5423fa2bec882a39da600e8be731bf5"
+    },
+    {
+      "path": "public/dictionary/s.json",
+      "sha256": "d2bbd2cf3abb1dc01dad45efe2c25c27362a9eeb72d3f1d088522b1d5ed4e3c9"
+    },
+    {
+      "path": "public/dictionary/t.json",
+      "sha256": "e44f6aa11dbb01f26e76a92a1054251d0bc9b683dd3f78944e391f9fcda550b2"
+    },
+    {
+      "path": "public/dictionary/u.json",
+      "sha256": "e1ff09b9bfa4e6959d8d12271380216b8e434fb792d9ada7dc04e21b9bad9b35"
+    },
+    {
+      "path": "public/dictionary/v.json",
+      "sha256": "1f42a6e2e68fc299113c47ffe9423064440b3360915ac4249a561aa62ddaf4fe"
+    },
+    {
+      "path": "public/dictionary/v03-a.json",
+      "sha256": "8b06ba98340333f07b5cdec8c3dedbea3580045f997a001b5f707f75cf1427c6"
+    },
+    {
+      "path": "public/dictionary/v03-b.json",
+      "sha256": "1a5618955abf6351d7663cec3b73f7f48a10c7c34c9de08f02005c69cd5e9fce"
+    },
+    {
+      "path": "public/dictionary/v03-c.json",
+      "sha256": "55caeece2c18c0a303463ebad825a5fc346f066e1419db759364af8ec36309c9"
+    },
+    {
+      "path": "public/dictionary/v03-d.json",
+      "sha256": "9d7917d16b7764f41623de9988771651f9a52d2d3fdf1e9d6f319a59d5b2db84"
+    },
+    {
+      "path": "public/dictionary/v03-e.json",
+      "sha256": "e90c1244539fef44341f59619ee480e6bc181f37f2dc80de556c71cb74c0534e"
+    },
+    {
+      "path": "public/dictionary/v03-f.json",
+      "sha256": "23cd9b18f2e7ba7814fe4bce0b3011227b05e252930b54a53b5f9d09b206fca7"
+    },
+    {
+      "path": "public/dictionary/v03-g.json",
+      "sha256": "6b381e27c010429fbb520712af831333784d1f75dd0408143a66555c3509a6bf"
+    },
+    {
+      "path": "public/dictionary/v03-h.json",
+      "sha256": "d488ceaa4d766c5ddaa200ce437791df7d0959d636ceb7894f80f2aa889eecf6"
+    },
+    {
+      "path": "public/dictionary/v03-i.json",
+      "sha256": "caaf4bda3472558ad19baf25cea25996caf26f164ef8db11cd4207286f8d0a0b"
+    },
+    {
+      "path": "public/dictionary/v03-j.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "public/dictionary/v03-k.json",
+      "sha256": "2d6fa62052e692060b3bbeeedb3f1dea8efb64dbe8f1aec49811fcff7e20b457"
+    },
+    {
+      "path": "public/dictionary/v03-l.json",
+      "sha256": "41e9dd1b217448f23a7a14788b2f2712cb1983e4d22efaaa954356e6ef1b9112"
+    },
+    {
+      "path": "public/dictionary/v03-m.json",
+      "sha256": "57c82e1ab4b48b163ab8f58fd13ebc03757ee84d9ea646ee44812ff3eefcb48a"
+    },
+    {
+      "path": "public/dictionary/v03-manifest.json",
+      "sha256": "5212893a94f1bb94a8cb0b93c7433f8ca1995cbac4aefb18ba47da8fd94a20a5"
+    },
+    {
+      "path": "public/dictionary/v03-n.json",
+      "sha256": "7de46cb65c56e84ed8237775e351100beec284fea94cbfb57abf5892f88e05ce"
+    },
+    {
+      "path": "public/dictionary/v03-o.json",
+      "sha256": "c7d155ad0c7347694eb8c6439a28d3a7eaab1fc529949ed83d68fcb12103e035"
+    },
+    {
+      "path": "public/dictionary/v03-p.json",
+      "sha256": "4baa08dc37d30b676bad1e0b1bb2c590a0a7e8a2f4af9e391455aa8765dee051"
+    },
+    {
+      "path": "public/dictionary/v03-q.json",
+      "sha256": "d094c5f010d913b2cfe908b26af9d0dabc8e83bb7caa3c0540be4333aafe4aa2"
+    },
+    {
+      "path": "public/dictionary/v03-r.json",
+      "sha256": "8857e08e5f676e426a8e637797d36c76669317a2e7a2105121e23695018ce49b"
+    },
+    {
+      "path": "public/dictionary/v03-s.json",
+      "sha256": "bd51b9d61134a9fbd2c2ee37ed85ef3e362c35824200690fac041eee0525ae33"
+    },
+    {
+      "path": "public/dictionary/v03-t.json",
+      "sha256": "88d13809007e19e618a3646bf87522fab9b9b9d4801aa046be340c55626e9558"
+    },
+    {
+      "path": "public/dictionary/v03-u.json",
+      "sha256": "11302561b3d2b84e582d2d5f561859eac5e906008c897b7d0cac6ae2bab492c9"
+    },
+    {
+      "path": "public/dictionary/v03-v.json",
+      "sha256": "b5df51c9cb3b00f68b12efa84074f38279e8808c53b9250d7ca3f18a46a80327"
+    },
+    {
+      "path": "public/dictionary/v03-w.json",
+      "sha256": "260095cf033c86744e509d8eb37cc4bd105555e9c68399b01b99d2727671165e"
+    },
+    {
+      "path": "public/dictionary/v03-x.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "public/dictionary/v03-y.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "public/dictionary/v03-z.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "public/dictionary/w.json",
+      "sha256": "f5a7ebcb3ca862cc27fabe63aa75fa7474d66ab05f3ebe9bb9b2a8861a86050c"
+    },
+    {
+      "path": "public/dictionary/x.json",
+      "sha256": "ec49e925df8b044bfbb1f2a842f4bff8aa62a94c1f9d9eedd2912afd112426bc"
+    },
+    {
+      "path": "public/dictionary/y.json",
+      "sha256": "420cc1ad2f07338c1f3dde3efa58fbfa4ab89e3328ff17eab391f7cef476ee02"
+    },
+    {
+      "path": "public/dictionary/z.json",
+      "sha256": "048300df0c23d9bd3b910d9d4c4ed10c9b26facd11d561d5ea169a1050aad609"
+    },
+    {
+      "path": "public/word-details/CC-BY-SA-4.0.txt",
+      "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2"
+    },
+    {
+      "path": "public/word-details/EWN-LICENSE.md",
+      "sha256": "59c91634cdb7f0eea7fa187ad34e883dc136b101325a7da1aa47f3659466eb39"
+    },
+    {
+      "path": "public/word-details/NOTICE.md",
+      "sha256": "f61cf375d781f5a058d4dfee01e70fa8d7571029c8d5d9380b5b550abcb9ef63"
+    },
+    {
+      "path": "public/word-details/WordNet-LICENSE.txt",
+      "sha256": "6a6c749aff877248c62452a3362af1a8048a129f13ac48f9213e267f25d23519"
+    },
+    {
+      "path": "public/word-details/a.json.gz",
+      "sha256": "eff645fb921de454b0354e31a06e4f64b4c899639d5aceaaa909a14bb84c5ecf"
+    },
+    {
+      "path": "public/word-details/b.json.gz",
+      "sha256": "b2081df0052961a55e97eae7c775652a46245db362f148769ad26300bb420fed"
+    },
+    {
+      "path": "public/word-details/c.json.gz",
+      "sha256": "637197c67e4beb6462063de082e31368c341f71a433d2f635127b3fb789b9a95"
+    },
+    {
+      "path": "public/word-details/d.json.gz",
+      "sha256": "b2d8056ded0bbef0c02fe3f96b055f28c17e6175cf1162227ca3598d1d42a1bc"
+    },
+    {
+      "path": "public/word-details/e.json.gz",
+      "sha256": "ea6bb43130fc1148f50c6e1ca1fc94de9e1547315c62364d00fcedde2bc3eac5"
+    },
+    {
+      "path": "public/word-details/f.json.gz",
+      "sha256": "b7363b0627ae133265c02fe056112233fd73bfeba2a09c316713af65b94670f1"
+    },
+    {
+      "path": "public/word-details/forms.json.gz",
+      "sha256": "2acc5929d6a73f47ae93b5a0a4801e0bf76d971ac7d9782ed0e3d624e05e14dc"
+    },
+    {
+      "path": "public/word-details/g.json.gz",
+      "sha256": "6ca0895375e0d0cbf7b259597bfce1e5d24312bec9c00f099b2647704f031a10"
+    },
+    {
+      "path": "public/word-details/h.json.gz",
+      "sha256": "fa2c1c7a5e5740a71999689b03fc80475baaefc76c9fd73b583f1bfed119699d"
+    },
+    {
+      "path": "public/word-details/i.json.gz",
+      "sha256": "c8c1e3334e4ae37f78735ee0bc2241547880641cacd3d945fb290e8f530d2ce7"
+    },
+    {
+      "path": "public/word-details/j.json.gz",
+      "sha256": "211e7a0284d9c25b64284d402cc5a4844e74132c35e3b14ffe2e6f5bffb65f4e"
+    },
+    {
+      "path": "public/word-details/k.json.gz",
+      "sha256": "95f015274ae66ac47ae81c9396582378dd58cc5f05edcba9091fc6c92346d383"
+    },
+    {
+      "path": "public/word-details/l.json.gz",
+      "sha256": "4280a76c5fdc22163c57eba47958f7026826c806fe9ce7b886ae3bc6b7f49c5b"
+    },
+    {
+      "path": "public/word-details/m.json.gz",
+      "sha256": "1d48258a40cb555facc7f42ae8d9e6689089efeb1af4819dd16929ee9672cdbf"
+    },
+    {
+      "path": "public/word-details/manifest.json",
+      "sha256": "f4b24d267a55167ef1be7b1d3f66d41626a442e1aeb34ae3739e274800427885"
+    },
+    {
+      "path": "public/word-details/n.json.gz",
+      "sha256": "0ee8b3b9f982c131eb9627426935b634dd53b7de3e194e33f96bd1fc4e0c1369"
+    },
+    {
+      "path": "public/word-details/o.json.gz",
+      "sha256": "5cea9dc4be360b3164ca9502ea0e398184423fafa73ef94ab3954b51a2ac8f14"
+    },
+    {
+      "path": "public/word-details/p.json.gz",
+      "sha256": "3aae735d1339f8c925c34d74ff63d103af12e7d4be46718969cf4b8caa3d072e"
+    },
+    {
+      "path": "public/word-details/q.json.gz",
+      "sha256": "8df03ae3618f75a32094a4f7b9725db99af0d81527101e3ba9d2b98c78f6e9de"
+    },
+    {
+      "path": "public/word-details/r.json.gz",
+      "sha256": "cfa104c5ae7c02772a904f241e355d20779159cd3632877f6c2b477cb0d8fc8e"
+    },
+    {
+      "path": "public/word-details/s.json.gz",
+      "sha256": "bf2404c60383813f0df48233914d191b246c385ad7051abb06335ed6035ca55e"
+    },
+    {
+      "path": "public/word-details/t.json.gz",
+      "sha256": "0e5992cdc6f201800ca5bdfd5e71a0d9a74226e07df503acd64ac666840eabd5"
+    },
+    {
+      "path": "public/word-details/u.json.gz",
+      "sha256": "018c3f910144e6d16d7dd64d232c10d833876dd043747ee13eea21d7ac765fa5"
+    },
+    {
+      "path": "public/word-details/v.json.gz",
+      "sha256": "e5d99b16d5a41fc64dc6880b13967a9b69ea8e8312c729dee47ae09c8681356f"
+    },
+    {
+      "path": "public/word-details/w.json.gz",
+      "sha256": "866243c8939ce8644289f6342dc56cad0ccdc2df27d9de12d1531d4f6a9f07e9"
+    },
+    {
+      "path": "public/word-details/x.json.gz",
+      "sha256": "e442982b285fee96519e0d049ea41a55cc67b60020c07ae73f535ca3330db472"
+    },
+    {
+      "path": "public/word-details/y.json.gz",
+      "sha256": "bd5a6fe7f665962f7a7dfaa0ddf63719ef7a3d5139548b72c77bc944b5fa9ed8"
+    },
+    {
+      "path": "public/word-details/z.json.gz",
+      "sha256": "e86eda0e92f67cfe8ef1c2496565cdcac5dad794b7ac67a62aef1ffb6157c310"
+    }
+  ],
+  "validation": {
+    "literalChineseSourceSubstringCheck": "passed for both Chinese expressions and all five English Mandarin template values",
+    "allEntriesHaveSource": "passed",
+    "originalAssetsUnchanged": "passed: all 89 original dictionary and word-details assets retain identical SHA-256 values",
+    "noRuntimeNetwork": "Static same-origin JSON only; no executable fetch code is included.",
+    "englishLeafDefinitions": "passed: all 82 selected English leaf definitions matched fixed official headword revision text after markup removal",
+    "ownExamples": "passed: selected examples have Kaikki type=example and match own dictionary ux/usex/coi source templates",
+    "minuteRowsUnchanged": "passed: all 7 prior rows have identical canonical content hash",
+    "sourceEntries": "passed: every entry resolves to one source ID"
+  }
+}

@@ -4,7 +4,7 @@ export const AI_PROTOCOL='sd-local-ai-3';
 export const NORMAL_FLOW_AI=false; // Quality/performance gate is deliberately closed for this validation release.
 export const POS=['noun','verb','adj','adv','prep','pron','conj','det','interj','unknown'] as const;
 export const FORMS=['base','past','past_participle','present_participle','third_person','plural','comparative','superlative','unknown'] as const;
-export interface WordInput{word:string;sentence:string}
+export interface WordInput{word:string;sentence:string;previous?:string;next?:string}
 export interface OCRInput{raw:string;doubtful:boolean;stable:boolean;manual?:boolean}
 export interface WordSuggestion{word:string;lemma:string;pos:typeof POS[number];form:typeof FORMS[number];meaning_zh:string;explanation_zh:string;uncertain:boolean}
 export interface OCRSuggestion{decision:'keep'|'suggest'|'uncertain';suggestion:string;reason_zh:string}

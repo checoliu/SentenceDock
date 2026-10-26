@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   STATUS_LABELS,
   searchWords,
@@ -23,6 +23,21 @@ export function Library({
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Mastery | "all">("all");
   const [deleting, setDeleting] = useState<string | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const deleteTrigger = useRef<HTMLButtonElement | null>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!deleting || !dialog.current) return;
+    const modal = dialog.current;
+    modal.showModal();
+    return () => {
+      if (modal.open) modal.close();
+      const target = deleteTrigger.current?.isConnected
+        ? deleteTrigger.current
+        : searchInput.current;
+      target?.focus({ preventScroll: true });
+    };
+  }, [deleting]);
   const results = searchWords(words, query)
     .filter((w) => filter === "all" || w.status === filter)
     .sort((a, b) => b.createdAt - a.createdAt);
@@ -38,6 +53,7 @@ export function Library({
         <div className="search-field">
           <Icon name="search" />
           <input
+            ref={searchInput}
             aria-label="搜索词库"
             placeholder="搜索单词、释义或来源句子…"
             value={query}
@@ -83,7 +99,10 @@ export function Library({
                 <button
                   className="icon-button"
                   aria-label={"删除 " + w.original}
-                  onClick={() => setDeleting(w.id)}
+                  onClick={(event) => {
+                    deleteTrigger.current = event.currentTarget;
+                    setDeleting(w.id);
+                  }}
                 >
                   <Icon name="trash" size={17} />
                 </button>
@@ -113,35 +132,51 @@ export function Library({
         </div>
       )}
       {deleting && (
-        <div className="modal-backdrop">
-          <section
-            className="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="delete-title"
-          >
-            <h2 id="delete-title">删除这张词卡？</h2>
-            <p>词卡与复习记录将从当前浏览器移除，阅读材料不受影响。</p>
-            <div className="modal-actions">
-              <button
-                autoFocus
-                className="button secondary"
-                onClick={() => setDeleting(null)}
-              >
-                取消
-              </button>
-              <button
-                className="button danger"
-                disabled={busy}
-                onClick={() =>
-                  void onDelete(deleting).then(() => setDeleting(null))
-                }
-              >
-                确认删除
-              </button>
-            </div>
-          </section>
-        </div>
+        <dialog
+          ref={dialog}
+          className="modal library-delete-dialog"
+          aria-labelledby="delete-title"
+          aria-describedby="delete-description"
+          onKeyDown={(event) => {
+            if (event.key !== "Tab") return;
+            const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)");
+            const first = buttons[0], last = buttons[buttons.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last?.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first?.focus();
+            }
+          }}
+          onCancel={(event) => {
+            event.preventDefault();
+            setDeleting(null);
+          }}
+        >
+          <h2 id="delete-title">删除这张词卡？</h2>
+          <p id="delete-description">词卡与复习记录将从当前浏览器移除，阅读材料不受影响。</p>
+          <div className="modal-actions">
+            <button
+              type="button"
+              autoFocus
+              className="button secondary"
+              onClick={() => setDeleting(null)}
+            >
+              取消
+            </button>
+            <button
+              type="button"
+              className="button danger"
+              disabled={busy}
+              onClick={() =>
+                void onDelete(deleting).then(() => setDeleting(null))
+              }
+            >
+              确认删除
+            </button>
+          </div>
+        </dialog>
       )}
     </section>
   );

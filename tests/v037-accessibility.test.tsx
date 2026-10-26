@@ -1,0 +1,70 @@
+// @vitest-environment jsdom
+import './dialog-test-support';
+import {StrictMode,useState} from 'react';
+import {afterEach,describe,expect,it,vi} from 'vitest';
+import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
+import {Library} from '../src/components/Library';
+import {WordPanel} from '../src/components/WordPanel';
+import type {WordCard} from '../src/domain';
+vi.mock('../src/components/WordEditor',()=>({WordEditor:()=> <div>词卡内容</div>}));
+vi.mock('../src/components/LearningDock',()=>({LearningDock:({onFull}:{onFull:()=>void})=><button onClick={onFull}>展开完整学习</button>}));
+vi.mock('../src/components/WordButton',()=>({WordButton:({children,onClick}:{children:React.ReactNode;onClick:()=>void})=><button onClick={onClick}>{children}</button>}));
+const word:WordCard={id:'useful',original:'useful',lemma:'useful',meaning:'有用的',sentence:'Learning English can be useful.',sourceTitle:'Reading',status:'new',createdAt:1,updatedAt:1,dueAt:1,reviews:0};
+const originalScroll=Object.getOwnPropertyDescriptor(Element.prototype,'scrollIntoView');
+afterEach(()=>{cleanup();vi.restoreAllMocks();vi.unstubAllGlobals();if(originalScroll)Object.defineProperty(Element.prototype,'scrollIntoView',originalScroll);else delete (Element.prototype as Partial<Element>).scrollIntoView;});
+describe('native deletion confirmation',()=>{
+ function show(onDelete=vi.fn(async(_id:string)=>{})){return render(<StrictMode><Library words={[word]} busy={false} onDelete={onDelete} onOpen={vi.fn()} onRead={vi.fn()}/></StrictMode>);}
+ it('opens one modal, describes the impact and focuses the safe cancel action',()=>{
+  show();fireEvent.click(screen.getByRole('button',{name:'删除 useful'}));const dialog=screen.getByRole('dialog',{name:'删除这张词卡？'}) as HTMLDialogElement;
+  expect(dialog.tagName).toBe('DIALOG');expect(dialog.open).toBe(true);expect(screen.getAllByRole('dialog')).toHaveLength(1);
+  expect(dialog.getAttribute('aria-describedby')).toBe('delete-description');expect(document.activeElement).toBe(screen.getByRole('button',{name:'取消'}));
+ });
+ it('wraps keyboard focus at both modal boundaries, including a disabled confirm action',()=>{
+  const view=show();fireEvent.click(screen.getByRole('button',{name:'删除 useful'}));const cancel=screen.getByRole('button',{name:'取消'}),confirm=screen.getByRole('button',{name:'确认删除'});
+  cancel.focus();fireEvent.keyDown(cancel,{key:'Tab',shiftKey:true});expect(document.activeElement).toBe(confirm);
+  fireEvent.keyDown(confirm,{key:'Tab'});expect(document.activeElement).toBe(cancel);
+  view.rerender(<Library words={[word]} busy={true} onDelete={vi.fn(async()=>{})} onOpen={vi.fn()} onRead={vi.fn()}/>);
+  fireEvent.click(screen.getByRole('button',{name:'删除 useful'}));const only=screen.getByRole('button',{name:'取消'});only.focus();fireEvent.keyDown(only,{key:'Tab'});expect(document.activeElement).toBe(only);
+ });
+ it('handles native Escape cancellation without deleting, and restores the trigger',()=>{
+  const remove=vi.fn(async(_id:string)=>{});show(remove);const trigger=screen.getByRole('button',{name:'删除 useful'});trigger.focus();fireEvent.click(trigger);
+  fireEvent(screen.getByRole('dialog'),new Event('cancel',{bubbles:false,cancelable:true}));
+  expect(screen.queryByRole('dialog')).toBeNull();expect(remove).not.toHaveBeenCalled();expect(document.activeElement).toBe(trigger);
+ });
+ it('restores the original trigger after explicit cancellation and can reopen',()=>{
+  show();const trigger=screen.getByRole('button',{name:'删除 useful'});
+  for(let i=0;i<2;i++){fireEvent.click(trigger);fireEvent.click(screen.getByRole('button',{name:'取消'}));expect(document.activeElement).toBe(trigger);expect(screen.queryByRole('dialog')).toBeNull();}
+ });
+ it('keeps the delete callback once, and focuses search if the trigger was removed',async()=>{
+  const remove=vi.fn(async(_id:string)=>{});
+  function Harness(){const[words,setWords]=useState([word]);return <Library words={words} busy={false} onOpen={vi.fn()} onRead={vi.fn()} onDelete={async id=>{await remove(id);setWords([]);}}/>;}
+  render(<Harness/>);fireEvent.click(screen.getByRole('button',{name:'删除 useful'}));fireEvent.click(screen.getByRole('button',{name:'确认删除'}));
+  await waitFor(()=>expect(screen.queryByRole('dialog')).toBeNull());expect(remove).toHaveBeenCalledExactlyOnceWith('useful');expect(document.activeElement).toBe(screen.getByRole('textbox',{name:'搜索词库'}));
+ });
+});
+describe('word card positioning and focus',()=>{
+ const selection={word:'useful',sentence:word.sentence,sourceTitle:word.sourceTitle};
+ function setup(reduce=false){
+  let reduced=reduce;vi.stubGlobal('matchMedia',vi.fn(()=>({matches:reduced})));vi.stubGlobal('innerWidth',390);
+  const scroll=vi.fn();Object.defineProperty(Element.prototype,'scrollIntoView',{configurable:true,writable:true,value:scroll});
+  const props={busy:false,onSave:vi.fn(async()=>true),onClose:vi.fn()};
+  const view=render(<><button>阅读原词</button><WordPanel {...props} selection={null}/></>);
+  const open=(value=selection)=>view.rerender(<><button>阅读原词</button><WordPanel {...props} selection={value}/></>);
+  return{...view,open,scroll,props,setReduced:(value:boolean)=>{reduced=value;}};
+ }
+ it('uses instant positioning under reduced motion',()=>{const t=setup(true);t.open();expect(t.scroll).toHaveBeenLastCalledWith({block:'nearest',behavior:'instant'});});
+ it('reads the current preference when the selection changes, including rapid switching',()=>{
+  const t=setup();t.open();expect(t.scroll).toHaveBeenLastCalledWith({block:'nearest',behavior:'smooth'});t.setReduced(true);t.open({...selection,word:'English'});expect(t.scroll).toHaveBeenLastCalledWith({block:'nearest',behavior:'instant'});t.setReduced(false);t.open();expect(t.scroll).toHaveBeenLastCalledWith({block:'nearest',behavior:'smooth'});
+ });
+ it('moves keyboard focus without scrolling again and returns it on close',()=>{
+  const t=setup(true),trigger=screen.getByRole('button',{name:'阅读原词'});trigger.focus();vi.spyOn(trigger,'matches').mockReturnValue(true);t.open();const panel=screen.getByRole('complementary',{name:'单词学习面板'});expect(document.activeElement).toBe(panel);
+  const focus=vi.spyOn(trigger,'focus');fireEvent.click(screen.getByRole('button',{name:'关闭单词卡片'}));expect(t.props.onClose).toHaveBeenCalledOnce();expect(focus).toHaveBeenCalledWith({preventScroll:true});expect(document.activeElement).toBe(trigger);
+ });
+ it('preserves pointer focus and returns it when collapsing',()=>{
+  const t=setup(),trigger=screen.getByRole('button',{name:'阅读原词'});trigger.focus();vi.spyOn(trigger,'matches').mockReturnValue(false);t.open();expect(document.activeElement).toBe(trigger);fireEvent.click(screen.getByRole('button',{name:'收起学习面板'}));expect(document.activeElement).toBe(trigger);expect(screen.queryByRole('complementary')).toBeNull();
+ });
+ it('hands keyboard focus from the unmounted mini-card trigger to the full panel',()=>{
+  const t=setup(true);t.open();fireEvent.click(screen.getByRole('button',{name:'收起学习面板'}));const trigger=screen.getByRole('button',{name:'展开完整学习'});trigger.focus();vi.spyOn(trigger,'matches').mockReturnValue(true);fireEvent.click(trigger);expect(trigger.isConnected).toBe(false);expect(document.activeElement).toBe(screen.getByRole('complementary',{name:'单词学习面板'}));
+ });
+ it('does not scroll the desktop page when focusing a card',()=>{const t=setup();vi.stubGlobal('innerWidth',1440);t.open();expect(t.scroll).not.toHaveBeenCalled();});
+});

@@ -384,11 +384,22 @@ pointer-events:none}
 
 
 .product-v033 .capture-preview{height:auto;aspect-ratio:16 / 9;min-height:0;}
-.product-v033 .article-card .sentence-row{position:relative;grid-template-columns:18px minmax(0,1fr);padding-bottom:36px;margin-bottom:14px;}
-.product-v033 .article-tools{left:30px;bottom:0;}
+.product-v033 .article-card .sentence-row{position:relative;grid-template-columns:18px minmax(0,1fr);row-gap:0;padding-bottom:0;margin-bottom:14px;}
+/* Reserve one grid row even when unselected; errors can grow without covering text. */
+.product-v033 .article-card .sentence-row::after{content:"";grid-column:2;grid-row:2;min-height:36px;}
+.product-v033 .article-tools{position:relative;left:auto;bottom:auto;grid-column:2;grid-row:2;justify-self:start;max-width:100%;min-height:36px;padding:0 4px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;}
+.product-v033 .article-tools .pip-actions,.product-v033 .article-tools .pronunciation,.product-v033 .article-tools .speech-actions{flex-wrap:nowrap;flex-shrink:0;}
+.product-v033 .article-tools .pronunciation{flex-direction:column;align-items:flex-start;max-width:100%;}
+.product-v033 .article-tools .speech-notice,.product-v033 .article-tools .pronunciation>small{white-space:normal;}
+.product-v033 .article-tools .speech-notice{font-family:inherit;font-size:13px;line-height:1.6;margin:4px 0;}
+.product-v033 .article-tools button{flex-shrink:0;}
+.product-v033 .article-tools button:focus-visible{outline-offset:-2px;}
+.product-v033 .word-panel:focus-visible{outline:2px solid #416950;outline-offset:2px;}
+.library-delete-dialog{border:0;margin:auto;width:min(440px,calc(100% - 40px));max-height:calc(100dvh - 40px);color:inherit;overflow:auto;}
+.library-delete-dialog::backdrop{background:#162e2459;backdrop-filter:blur(3px);}
 .product-v033 .sentence-row>p:focus-visible{outline:2px solid #416950;outline-offset:4px;border-radius:4px;}
 .product-v033 .reader-action-message{font-size:13px;color:#4f6758;margin-top:8px;}
-@media(max-width:700px){.product-v033 .article-card .sentence-row{grid-template-columns:16px minmax(0,1fr);}.product-v033 .article-tools{left:22px;}}
+@media(max-width:700px){.product-v033 .article-card .sentence-row{grid-template-columns:16px minmax(0,1fr);}}
 .product-v033 .sentence-row[data-selected=true]>p{background:#edf3e5;border-radius:4px;}
 .product-v033 .previous-auto-meaning{font-size:12px;margin-top:10px;color:#607267;}
 /* Invisible 32px touch targets, with a small visual corner instead of a block. */

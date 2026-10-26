@@ -11,6 +11,7 @@ import {cropPixels} from './capture';
 import type {WordCard} from './domain';
 import './styles.css';
 import "./product.css";
+import "./experience.css";
 function CaptureTest(){
  const canvas=useRef<HTMLCanvasElement>(null),model=useRef(new SubtitleHistory());
  const [index,setIndex]=useState(0),[run,setRun]=useState(false),[triple,setTriple]=useState(false),[frameIndex,setFrameIndex]=useState(0),[draftText,setDraftText]=useState(""),[shift,setShift]=useState(false),[twoLines,setTwoLines]=useState(false),[rows,setRows]=useState<HistorySentence[]>([]),[selectedId,setSelectedId]=useState<string|null>(null),[selection,setSelection]=useState<Selection|null>(null),[words,setWords]=useState<WordCard[]>([]),[saved,setSaved]=useState<string[]>([]),[pixels,setPixels]=useState('尚未采样'),[workers,setWorkers]=useState(0),[ocrTimes,setOcrTimes]=useState<number[]>([]);

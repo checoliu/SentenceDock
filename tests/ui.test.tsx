@@ -168,3 +168,8 @@ it("refreshes the currently open material after importing a newer version", asyn
     ).toBe("Updated content."),
   );
 });
+it('returns to the same reading position after visiting another page without keeping audio components mounted',async()=>{
+ const now=Date.now();await learningStore.saveDocument({id:'position-memory',title:'Position memory',text:'A readable sentence. Another useful sentence.',kind:'text',createdAt:now,updatedAt:now});
+ let position=0;const descriptor=Object.getOwnPropertyDescriptor(window,'scrollY');Object.defineProperty(window,'scrollY',{configurable:true,get:()=>position});vi.mocked(window.scrollTo).mockImplementation((first?:number|ScrollToOptions,second?:number)=>{position=typeof first==='object'?first.top??position:second??position;});
+ try{render(<App/>);await screen.findByRole('heading',{name:'Position memory'});position=360;fireEvent.click(screen.getByRole('button',{name:'数据与设置'}));await screen.findByRole('heading',{name:'数据与设置'});fireEvent.click(screen.getByRole('button',{name:'阅读空间'}));await screen.findByRole('heading',{name:'Position memory'});expect(position).toBe(360);}finally{if(descriptor)Object.defineProperty(window,'scrollY',descriptor);}
+});

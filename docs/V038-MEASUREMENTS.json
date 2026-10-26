@@ -1,0 +1,915 @@
+{
+  "baseline": "94e8e39ae98682f62393e284ee9aecacb2a234c1",
+  "dates": [
+    "2026-10-26",
+    "2026-10-27"
+  ],
+  "environment": "Mac local isolated headless Chrome 156.0.8078.48; 1440x1000 performance viewport; no model inference/download; developer-run, not independent human certification.",
+  "before": {
+    "stage": "before",
+    "browser": "156.0.8078.48",
+    "viewport": 1440,
+    "samples": [
+      {
+        "word": "interesting",
+        "ms": 14.064999997615814
+      },
+      {
+        "word": "English",
+        "ms": 16.17500001192093
+      },
+      {
+        "word": "preserve",
+        "ms": 13.370000004768372
+      },
+      {
+        "word": "realized",
+        "ms": 14.074999988079071
+      },
+      {
+        "word": "interesting",
+        "ms": 16.819999992847443
+      },
+      {
+        "word": "English",
+        "ms": 13.75
+      },
+      {
+        "word": "preserve",
+        "ms": 14.840000003576279
+      },
+      {
+        "word": "realized",
+        "ms": 14.895000010728836
+      },
+      {
+        "word": "interesting",
+        "ms": 10.23999997973442
+      },
+      {
+        "word": "English",
+        "ms": 13.599999994039536
+      },
+      {
+        "word": "preserve",
+        "ms": 11.875
+      },
+      {
+        "word": "realized",
+        "ms": 11.259999990463257
+      },
+      {
+        "word": "interesting",
+        "ms": 13.199999988079071
+      },
+      {
+        "word": "English",
+        "ms": 14.685000002384186
+      },
+      {
+        "word": "preserve",
+        "ms": 14.214999973773956
+      },
+      {
+        "word": "realized",
+        "ms": 14.419999986886978
+      },
+      {
+        "word": "interesting",
+        "ms": 11.2950000166893
+      },
+      {
+        "word": "English",
+        "ms": 15.21000000834465
+      },
+      {
+        "word": "preserve",
+        "ms": 13.63000002503395
+      },
+      {
+        "word": "realized",
+        "ms": 12.735000014305115
+      },
+      {
+        "word": "interesting",
+        "ms": 12.11499997973442
+      },
+      {
+        "word": "English",
+        "ms": 15.159999996423721
+      },
+      {
+        "word": "preserve",
+        "ms": 11.925000011920929
+      },
+      {
+        "word": "realized",
+        "ms": 12.504999995231628
+      }
+    ],
+    "clickToVisibleFrameMs": {
+      "n": 24,
+      "p50": 13.63000002503395,
+      "p95": 15.21000000834465,
+      "max": 16.819999992847443
+    },
+    "rafMs": {
+      "n": 227,
+      "p50": 16.664999999999964,
+      "p95": 16.670000000000073,
+      "max": 16.670000000000073
+    },
+    "longTasks": [],
+    "layoutShift": 4.385197909673997,
+    "layoutShiftWithoutInput": 0.0011739583333333333,
+    "readRectBefore": {
+      "x": 329,
+      "y": 327.25,
+      "width": 680,
+      "height": 38
+    },
+    "readRectAfter": {
+      "x": 329,
+      "y": 327.25,
+      "width": 680,
+      "height": 38
+    },
+    "heapBytes": 95231679,
+    "hardwareConcurrency": 10,
+    "trace": {
+      "drawFrames": 177,
+      "dropped": 0,
+      "drawIntervalMs": {
+        "n": 176,
+        "p50": 16.655000001192093,
+        "p95": 19.735000014305115,
+        "max": 100.53499999642372
+      }
+    },
+    "method": "24 real Playwright pointer clicks; click to first rAF with correct word and panel opacity > .1 (visual scheduling, not audio); independent DevTools DrawFrame trace; no screenshots/video during timing; no model download/inference."
+  },
+  "after": {
+    "stage": "after",
+    "browser": "156.0.8078.48",
+    "viewport": 1440,
+    "samples": [
+      {
+        "word": "interesting",
+        "ms": 14.444999992847443
+      },
+      {
+        "word": "English",
+        "ms": 14.469999998807907
+      },
+      {
+        "word": "preserve",
+        "ms": 15.155000001192093
+      },
+      {
+        "word": "realized",
+        "ms": 13.625
+      },
+      {
+        "word": "interesting",
+        "ms": 16.634999990463257
+      },
+      {
+        "word": "English",
+        "ms": 13.98999997973442
+      },
+      {
+        "word": "preserve",
+        "ms": 15.490000009536743
+      },
+      {
+        "word": "realized",
+        "ms": 14.984999984502792
+      },
+      {
+        "word": "interesting",
+        "ms": 12.655000001192093
+      },
+      {
+        "word": "English",
+        "ms": 10.319999992847443
+      },
+      {
+        "word": "preserve",
+        "ms": 12.254999995231628
+      },
+      {
+        "word": "realized",
+        "ms": 12.51000002026558
+      },
+      {
+        "word": "interesting",
+        "ms": 14.365000009536743
+      },
+      {
+        "word": "English",
+        "ms": 14.219999998807907
+      },
+      {
+        "word": "preserve",
+        "ms": 15.870000004768372
+      },
+      {
+        "word": "realized",
+        "ms": 14.405000001192093
+      },
+      {
+        "word": "interesting",
+        "ms": 10.394999980926514
+      },
+      {
+        "word": "English",
+        "ms": 14.205000013113022
+      },
+      {
+        "word": "preserve",
+        "ms": 13.070000022649765
+      },
+      {
+        "word": "realized",
+        "ms": 13.330000013113022
+      },
+      {
+        "word": "interesting",
+        "ms": 13.844999998807907
+      },
+      {
+        "word": "English",
+        "ms": 10.905000001192093
+      },
+      {
+        "word": "preserve",
+        "ms": 15.034999996423721
+      },
+      {
+        "word": "realized",
+        "ms": 12.530000001192093
+      }
+    ],
+    "clickToVisibleFrameMs": {
+      "n": 24,
+      "p50": 13.98999997973442,
+      "p95": 15.490000009536743,
+      "max": 16.634999990463257
+    },
+    "rafMs": {
+      "n": 228,
+      "p50": 16.664999999999964,
+      "p95": 16.670000000000073,
+      "max": 16.670000000000073
+    },
+    "longTasks": [],
+    "layoutShift": 0.10222380246009355,
+    "layoutShiftWithoutInput": 0,
+    "readRectBefore": {
+      "x": 299,
+      "y": 313.75,
+      "width": 666,
+      "height": 38.84375
+    },
+    "readRectAfter": {
+      "x": 299,
+      "y": 313.75,
+      "width": 666,
+      "height": 38.84375
+    },
+    "heapBytes": 95536081,
+    "hardwareConcurrency": 10,
+    "trace": {
+      "drawFrames": 127,
+      "dropped": 0,
+      "drawIntervalMs": {
+        "n": 126,
+        "p50": 16.87000000476837,
+        "p95": 82.98100000619888,
+        "max": 100.5780000090599
+      }
+    },
+    "method": "24 real Playwright pointer clicks; click to first rAF with correct word and panel opacity > .1 (visual scheduling, not audio); independent DevTools DrawFrame trace; no screenshots/video during timing; no model download/inference."
+  },
+  "beforeLayouts": {
+    "browser": "156.0.8078.48",
+    "layouts": [
+      {
+        "width": 1440,
+        "before": {
+          "rect": {
+            "x": 329,
+            "y": 327.25,
+            "width": 680,
+            "height": 38,
+            "top": 327.25,
+            "right": 1009,
+            "bottom": 365.25,
+            "left": 329
+          },
+          "scrollY": 0
+        },
+        "after": {
+          "rect": {
+            "x": 315,
+            "y": 327.25,
+            "width": 602,
+            "height": 38,
+            "top": 327.25,
+            "right": 917,
+            "bottom": 365.25,
+            "left": 315
+          },
+          "scrollY": 0,
+          "scrollWidth": 1440
+        }
+      },
+      {
+        "width": 390,
+        "before": {
+          "rect": {
+            "x": 54,
+            "y": 364.890625,
+            "width": 305,
+            "height": 66.59375,
+            "top": 364.890625,
+            "right": 359,
+            "bottom": 431.484375,
+            "left": 54
+          },
+          "scrollY": 0
+        },
+        "after": {
+          "rect": {
+            "x": 54,
+            "y": -760.109375,
+            "width": 305,
+            "height": 66.59375,
+            "top": -760.109375,
+            "right": 359,
+            "bottom": -693.515625,
+            "left": 54
+          },
+          "scrollY": 1125,
+          "scrollWidth": 390
+        }
+      },
+      {
+        "width": 320,
+        "before": {
+          "rect": {
+            "x": 54,
+            "y": 361.890625,
+            "width": 235,
+            "height": 99.890625,
+            "top": 361.890625,
+            "right": 289,
+            "bottom": 461.78125,
+            "left": 54
+          },
+          "scrollY": 0
+        },
+        "after": {
+          "rect": {
+            "x": 54,
+            "y": -920.109375,
+            "width": 235,
+            "height": 99.890625,
+            "top": -920.109375,
+            "right": 289,
+            "bottom": -820.21875,
+            "left": 54
+          },
+          "scrollY": 1282,
+          "scrollWidth": 320
+        }
+      }
+    ],
+    "errors": [],
+    "external": []
+  },
+  "afterLayouts": {
+    "browser": "156.0.8078.48",
+    "layouts": [
+      {
+        "width": 1440,
+        "before": {
+          "rect": {
+            "x": 299,
+            "y": 313.75,
+            "width": 666,
+            "height": 38.84375,
+            "top": 313.75,
+            "right": 965,
+            "bottom": 352.59375,
+            "left": 299
+          },
+          "scrollY": 0
+        },
+        "after": {
+          "rect": {
+            "x": 299,
+            "y": 313.75,
+            "width": 666,
+            "height": 38.84375,
+            "top": 313.75,
+            "right": 965,
+            "bottom": 352.59375,
+            "left": 299
+          },
+          "scrollY": 0,
+          "scrollWidth": 1440
+        }
+      },
+      {
+        "width": 390,
+        "before": {
+          "rect": {
+            "x": 53,
+            "y": 377.046875,
+            "width": 304,
+            "height": 72,
+            "top": 377.046875,
+            "right": 357,
+            "bottom": 449.046875,
+            "left": 53
+          },
+          "scrollY": 0
+        },
+        "after": {
+          "rect": {
+            "x": 53,
+            "y": -30.953125,
+            "width": 304,
+            "height": 72,
+            "top": -30.953125,
+            "right": 357,
+            "bottom": 41.046875,
+            "left": 53
+          },
+          "scrollY": 408,
+          "scrollWidth": 390
+        }
+      },
+      {
+        "width": 320,
+        "before": {
+          "rect": {
+            "x": 53,
+            "y": 377.046875,
+            "width": 234,
+            "height": 108,
+            "top": 377.046875,
+            "right": 287,
+            "bottom": 485.046875,
+            "left": 53
+          },
+          "scrollY": 0
+        },
+        "after": {
+          "rect": {
+            "x": 53,
+            "y": -66.953125,
+            "width": 234,
+            "height": 108,
+            "top": -66.953125,
+            "right": 287,
+            "bottom": 41.046875,
+            "left": 53
+          },
+          "scrollY": 444,
+          "scrollWidth": 320
+        }
+      }
+    ],
+    "errors": [],
+    "external": []
+  },
+  "browserValidation": {
+    "browser": "156.0.8078.48",
+    "viewports": [
+      {
+        "label": "1440",
+        "width": 1440,
+        "before": {
+          "x": 299,
+          "y": 398.59375,
+          "width": 666,
+          "height": 38.84375
+        },
+        "after": {
+          "x": 299,
+          "y": 398.59375,
+          "width": 666,
+          "height": 38.84375
+        },
+        "panel": {
+          "x": 1048,
+          "y": 24,
+          "width": 368,
+          "height": 952,
+          "top": 24,
+          "right": 1416,
+          "bottom": 976,
+          "left": 1048
+        },
+        "pageWidth": 1440,
+        "scrollWidth": 1440,
+        "cardOverflow": false,
+        "saveVisible": true,
+        "meaningVisible": true,
+        "topScroll": 0,
+        "saveY": 917,
+        "scrollerHeight": 828,
+        "scrollerContent": 1048,
+        "source": {
+          "top": 398.59375,
+          "bottom": 437.4375,
+          "visible": true
+        },
+        "nextSentenceShift": 0
+      },
+      {
+        "label": "390",
+        "width": 390,
+        "before": {
+          "x": 53,
+          "y": 495.046875,
+          "width": 304,
+          "height": 108
+        },
+        "after": {
+          "x": 53,
+          "y": 495.046875,
+          "width": 304,
+          "height": 108
+        },
+        "panel": {
+          "x": 10,
+          "y": 210.96875,
+          "width": 370,
+          "height": 557.03125,
+          "top": 210.96875,
+          "right": 380,
+          "bottom": 768,
+          "left": 10
+        },
+        "pageWidth": 390,
+        "scrollWidth": 390,
+        "cardOverflow": false,
+        "saveVisible": true,
+        "meaningVisible": true,
+        "topScroll": 0,
+        "saveY": 713,
+        "scrollerHeight": 445,
+        "scrollerContent": 1029,
+        "source": {
+          "top": 87.046875,
+          "bottom": 123.046875,
+          "visible": true
+        },
+        "nextSentenceShift": 0
+      },
+      {
+        "label": "320",
+        "width": 320,
+        "before": {
+          "x": 53,
+          "y": 531.046875,
+          "width": 234,
+          "height": 108
+        },
+        "after": {
+          "x": 53,
+          "y": 531.046875,
+          "width": 234,
+          "height": 108
+        },
+        "panel": {
+          "x": 10,
+          "y": 210.96875,
+          "width": 300,
+          "height": 557.03125,
+          "top": 210.96875,
+          "right": 310,
+          "bottom": 768,
+          "left": 10
+        },
+        "pageWidth": 320,
+        "scrollWidth": 320,
+        "cardOverflow": false,
+        "saveVisible": true,
+        "meaningVisible": true,
+        "topScroll": 0,
+        "saveY": 713,
+        "scrollerHeight": 445,
+        "scrollerContent": 1078,
+        "source": {
+          "top": 87.046875,
+          "bottom": 123.046875,
+          "visible": true
+        },
+        "nextSentenceShift": 0
+      },
+      {
+        "label": "768",
+        "width": 768,
+        "before": {
+          "x": 299,
+          "y": 428.875,
+          "width": 402,
+          "height": 77.6875
+        },
+        "after": {
+          "x": 299,
+          "y": 428.875,
+          "width": 402,
+          "height": 77.6875
+        },
+        "panel": {
+          "x": 226,
+          "y": 364,
+          "width": 520,
+          "height": 620,
+          "top": 364,
+          "right": 746,
+          "bottom": 984,
+          "left": 226
+        },
+        "pageWidth": 768,
+        "scrollWidth": 768,
+        "cardOverflow": false,
+        "saveVisible": true,
+        "meaningVisible": true,
+        "topScroll": 0,
+        "saveY": 925,
+        "scrollerHeight": 496,
+        "scrollerContent": 1048,
+        "source": {
+          "top": 269.875,
+          "bottom": 308.71875,
+          "visible": true
+        },
+        "nextSentenceShift": 0
+      },
+      {
+        "label": "1100",
+        "width": 1100,
+        "before": {
+          "x": 299,
+          "y": 390.03125,
+          "width": 734,
+          "height": 38.84375
+        },
+        "after": {
+          "x": 299,
+          "y": 390.03125,
+          "width": 734,
+          "height": 38.84375
+        },
+        "panel": {
+          "x": 392,
+          "y": 364,
+          "width": 520,
+          "height": 620,
+          "top": 364,
+          "right": 912,
+          "bottom": 984,
+          "left": 392
+        },
+        "pageWidth": 1100,
+        "scrollWidth": 1100,
+        "cardOverflow": false,
+        "saveVisible": true,
+        "meaningVisible": true,
+        "topScroll": 0,
+        "saveY": 925,
+        "scrollerHeight": 496,
+        "scrollerContent": 1048,
+        "source": {
+          "top": 309.03125,
+          "bottom": 347.875,
+          "visible": true
+        },
+        "nextSentenceShift": 0
+      },
+      {
+        "label": "zoom200",
+        "width": 720,
+        "before": {
+          "x": 299,
+          "y": 428.3828125,
+          "width": 354,
+          "height": 77.6875
+        },
+        "after": {
+          "x": 299,
+          "y": 428.3828125,
+          "width": 354,
+          "height": 77.6875
+        },
+        "panel": {
+          "x": 220,
+          "y": 139.2109375,
+          "width": 484,
+          "height": 301.2890625,
+          "top": 139.2109375,
+          "right": 704,
+          "bottom": 440.5,
+          "left": 220
+        },
+        "pageWidth": 720,
+        "scrollWidth": 720,
+        "cardOverflow": false,
+        "saveVisible": true,
+        "meaningVisible": false,
+        "topScroll": 0,
+        "saveY": 381.5,
+        "scrollerHeight": 177,
+        "scrollerContent": 1048,
+        "source": {
+          "top": 45.3828125,
+          "bottom": 84.2265625,
+          "visible": true
+        },
+        "nextSentenceShift": 0
+      }
+    ],
+    "motion": [
+      {
+        "dynamicReduced": true,
+        "noAnimation": true
+      }
+    ],
+    "keyboard": [
+      {
+        "label": "1440",
+        "fullFocus": true,
+        "miniHandoff": true,
+        "escape": true,
+        "noMotion": true
+      },
+      {
+        "label": "390",
+        "fullFocus": true,
+        "miniHandoff": true,
+        "escape": true,
+        "noMotion": true
+      },
+      {
+        "label": "320",
+        "fullFocus": true,
+        "miniHandoff": true,
+        "escape": true,
+        "noMotion": true
+      },
+      {
+        "label": "768",
+        "fullFocus": true,
+        "miniHandoff": true,
+        "escape": true,
+        "noMotion": true
+      },
+      {
+        "label": "1100",
+        "fullFocus": true,
+        "miniHandoff": true,
+        "escape": true,
+        "noMotion": true
+      },
+      {
+        "label": "zoom200",
+        "fullFocus": true,
+        "miniHandoff": true,
+        "escape": true,
+        "noMotion": true
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [],
+    "external": [],
+    "stableOuterSurface": true,
+    "exitReversal": true,
+    "persistence": true,
+    "dialogRegression": true,
+    "reviewHidden": true,
+    "documentPreserved": true,
+    "readingPositionMemory": {
+      "before": 120,
+      "after": 120
+    },
+    "speechNotice": "请先在数据与设置启用本地 AI 发音。",
+    "captureEntry": true,
+    "touch": {
+      "wordCard": true,
+      "zoomAllowed": "width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content",
+      "inputFont": "16px",
+      "miniReversal": true
+    },
+    "zoom": {
+      "outerWidth": 1440,
+      "innerWidth": 720,
+      "devicePixelRatio": 2,
+      "visualScale": 1,
+      "passed": true
+    },
+    "requestSummary": {
+      "total": 203,
+      "unique": [
+        "http://127.0.0.1:4180/",
+        "http://127.0.0.1:4180/assets/SpeechSettings-Dz36skha.js",
+        "http://127.0.0.1:4180/assets/capture-browser-BWt_0FTU.js",
+        "http://127.0.0.1:4180/assets/chinese-BfGbN10R.js",
+        "http://127.0.0.1:4180/assets/dictionary-C_LjgzBf.js",
+        "http://127.0.0.1:4180/assets/experience-BXQxRvKE.css",
+        "http://127.0.0.1:4180/assets/experience-CfFWEPUT.js",
+        "http://127.0.0.1:4180/assets/main-D1pEA4eX.js",
+        "http://127.0.0.1:4180/assets/modulepreload-polyfill-B5Qt9EMX.js",
+        "http://127.0.0.1:4180/assets/preferences-BhC-YDGD.js",
+        "http://127.0.0.1:4180/assets/styles-BGHXr6DD.js",
+        "http://127.0.0.1:4180/assets/styles-DKxlmHKO.css",
+        "http://127.0.0.1:4180/assets/word-details-kq_BQncQ.js",
+        "http://127.0.0.1:4180/dictionary/e.json",
+        "http://127.0.0.1:4180/dictionary/i.json",
+        "http://127.0.0.1:4180/dictionary/inflections.json",
+        "http://127.0.0.1:4180/dictionary/p.json",
+        "http://127.0.0.1:4180/dictionary/r.json",
+        "http://127.0.0.1:4180/dictionary/reliable-zh-v0353.json",
+        "http://127.0.0.1:4180/dictionary/v03-e.json",
+        "http://127.0.0.1:4180/dictionary/v03-i.json",
+        "http://127.0.0.1:4180/dictionary/v03-p.json",
+        "http://127.0.0.1:4180/dictionary/v03-r.json",
+        "http://127.0.0.1:4180/favicon.svg",
+        "http://127.0.0.1:4180/word-details/e.json.gz",
+        "http://127.0.0.1:4180/word-details/forms.json.gz",
+        "http://127.0.0.1:4180/word-details/i.json.gz",
+        "http://127.0.0.1:4180/word-details/p.json.gz",
+        "http://127.0.0.1:4180/word-details/r.json.gz"
+      ]
+    }
+  },
+  "failureInjection": {
+    "imeRetained": true,
+    "error": "暂未确认保存成功，请保留输入并重试。",
+    "visible": true,
+    "geometry": {
+      "panelTop": 210.96875,
+      "panelBottom": 768,
+      "headerTop": 211.96875,
+      "footerBottom": 767,
+      "layers": [
+        {
+          "className": "word-panel",
+          "scroll": 0,
+          "height": 555,
+          "content": 703,
+          "overflow": "clip"
+        },
+        {
+          "className": "panel-editor",
+          "scroll": 0,
+          "height": 510,
+          "content": 510,
+          "overflow": "hidden"
+        },
+        {
+          "className": "word-form full-word-card",
+          "scroll": 0,
+          "height": 510,
+          "content": 510,
+          "overflow": "hidden"
+        },
+        {
+          "className": "word-card-scroll",
+          "scroll": 643,
+          "height": 398,
+          "content": 1356,
+          "overflow": "auto"
+        }
+      ]
+    },
+    "retry": true
+  },
+  "activeFrameSwapMs": {
+    "n": 25,
+    "p50": 16.665935516357422,
+    "p95": 16.666889190673828,
+    "max": 16.66712760925293,
+    "method": "Chrome native frame swap timestamp intervals within three 160ms active entry windows, selected by recorder receive time; screencast overhead present, not physical display FPS."
+  },
+  "miniInterrupt": {
+    "openToCloseMs": 35,
+    "closeToReopenMs": 32
+  },
+  "snapshot": {
+    "before": 794,
+    "snapshot": 794
+  },
+  "automated": {
+    "testFiles": 66,
+    "testsPassed": 418,
+    "testsFailed": 0,
+    "typecheck": true,
+    "build": true
+  }
+}

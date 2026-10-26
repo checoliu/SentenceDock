@@ -79,15 +79,37 @@ export function Reader({
       <section className="reader-main">
         <div className="view-title">
           <h1 className={embedded?"sr-only":undefined}>
-            阅读空间{" "}
-            <HelpTip label="点词学习说明">
-              悬浮或聚焦单词查看简要释义；点击打开完整词卡。
-            </HelpTip>
+            阅读空间
           </h1>
+        {documents.length > 0 && (
+          <div className="saved-materials">
+            <label htmlFor="material-select">我的阅读材料</label>
+            <select
+              id="material-select"
+              value={current?.id ?? ""}
+              onChange={(e) => {
+                const d = documents.find((d) => d.id === e.target.value);
+                if (d) {
+                  onDocument(d);
+                  setEditing(false);
+                }
+              }}
+            >
+              {!current && <option value="">选择材料</option>}
+              {documents.map((d) => (
+                <option value={d.id} key={d.id}>
+                  {d.title}
+                </option>
+              ))}
+            </select>
+            <span>{documents.length} 篇</span>
+          </div>
+        )}
           <button className="text-button" onClick={() => edit(true)}>
             <Icon name="plus" size={16} />
             新建材料
           </button>
+          <span className="reader-help"><HelpTip label="点词学习说明">悬浮或聚焦单词查看简要释义；点击打开完整词卡。</HelpTip></span>
         </div>
         {editing ? (
           <div className="editor-card">
@@ -218,30 +240,7 @@ export function Reader({
             </article>
           )
         )}
-        {documents.length > 0 && (
-          <div className="saved-materials">
-            <label htmlFor="material-select">我的阅读材料</label>
-            <select
-              id="material-select"
-              value={current?.id ?? ""}
-              onChange={(e) => {
-                const d = documents.find((d) => d.id === e.target.value);
-                if (d) {
-                  onDocument(d);
-                  setEditing(false);
-                }
-              }}
-            >
-              {!current && <option value="">选择材料</option>}
-              {documents.map((d) => (
-                <option value={d.id} key={d.id}>
-                  {d.title}
-                </option>
-              ))}
-            </select>
-            <span>{documents.length} 篇</span>
-          </div>
-        )}
+
       </section>
     </div>
   );

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   DataLimitError,
   dueWords,
@@ -45,6 +45,16 @@ export default function App() {
   }, []);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [loading, setLoading] = useState(true);
+  // Session-only view state. Keep the original conditional mounts and audio cleanup.
+  const readingPositions=useRef(new Map<string,number>());
+  const readingPositionKey=readingTab==="articles"?"article:"+(current?.id??"empty"):readingTab;
+  useLayoutEffect(()=>{if(view==="reader"&&!loading)window.scrollTo({top:readingPositions.current.get(readingPositionKey)??0,behavior:"instant"});},[view,readingPositionKey,loading]);
+  function rememberReadingPosition(){
+    if(view!=="reader")return;
+    readingPositions.current.set(readingPositionKey,window.scrollY);
+    if(readingPositions.current.size>64)readingPositions.current.delete(readingPositions.current.keys().next().value!);
+  }
+  function chooseReadingTab(tab:typeof readingTab){rememberReadingPosition();setReadingTab(tab);setSelection(null);}
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [toast, setToast] = useState("");
@@ -166,6 +176,7 @@ export default function App() {
     { id: "review", name: "每日复习", icon: "repeat", count: queue.length },
   ];
   function navigate(id: View) {
+    rememberReadingPosition();
     if(id==="capture")setCaptureVisited(true);
     if (id === "capture" && id === view) return;
     if(id==="sentences"){setReadingTab("sentences");setView("reader");}else setView(id);
@@ -173,7 +184,7 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   return (
-    <div className={"app-shell product-v033 "+(selection&&view!=="capture"?"word-open":"")} onPointerDown={()=>void wakeSpeechOutput().catch(()=>{})} onKeyDown={e=>{if(e.key==="Enter"||e.key===" ")void wakeSpeechOutput().catch(()=>{});}}>
+    <div className={"app-shell product-v033 product-v038 "+(selection&&view!=="capture"?"word-open":"")} data-view={view} onPointerDown={()=>void wakeSpeechOutput().catch(()=>{})} onKeyDown={e=>{if(e.key==="Enter"||e.key===" ")void wakeSpeechOutput().catch(()=>{});}}>
       <aside className="sidebar">
         <a
           className="brand"
@@ -260,7 +271,7 @@ export default function App() {
             </div>
           ) : (
             <>
-              {view === "reader" && <><header className="reading-heading"><h1>阅读空间</h1><div className="reading-tabs" role="tablist" aria-label="阅读内容">{([["articles","文章阅读"],["subtitles","字幕摘录"],["sentences","我的句子"]] as const).map(([id,label])=><button type="button" role="tab" aria-selected={readingTab===id} key={id} onClick={()=>{setReadingTab(id);setSelection(null);}}>{label}</button>)}</div></header>{readingTab==="subtitles"&&<SentenceHistory {...historyActions}/>} {readingTab==="sentences"&&<SentenceBook rows={sentences} onSave={row=>sentenceAction(()=>sentenceStore.save(row))} onDelete={id=>sentenceAction(()=>sentenceStore.remove(id))} onSelect={setSelection} onImport={value=>sentenceAction(()=>sentenceStore.merge(value))}/>}</>}
+              {view === "reader" && <><header className="reading-heading"><h1>阅读空间</h1><div className="reading-tabs" role="tablist" aria-label="阅读内容">{([["articles","文章阅读"],["subtitles","字幕摘录"],["sentences","我的句子"]] as const).map(([id,label])=><button type="button" role="tab" aria-selected={readingTab===id} key={id} onClick={()=>chooseReadingTab(id)}>{label}</button>)}</div></header>{readingTab==="subtitles"&&<SentenceHistory {...historyActions}/>} {readingTab==="sentences"&&<SentenceBook rows={sentences} onSave={row=>sentenceAction(()=>sentenceStore.save(row))} onDelete={id=>sentenceAction(()=>sentenceStore.remove(id))} onSelect={setSelection} onImport={value=>sentenceAction(()=>sentenceStore.merge(value))}/>}</>}
               {view === "reader" && readingTab==="articles" && (
                 <Reader embedded
                   key={current ? "loaded" : "empty"}
@@ -271,7 +282,7 @@ export default function App() {
                   onSave={saveDocument}
                   onCollectSentence={(text,source)=>collectSentence({id:"reading",original:text,text,source,confidence:100,capturedAt:Date.now(),lastSeen:Date.now(),needsReview:false,edited:false})}
                   onSelect={setSelection}
-                  onDocument={setCurrent}
+                  onDocument={doc=>{rememberReadingPosition();setCurrent(doc);}}
                   selected={
                     selection ? normalizeWord(selection.word) : undefined
                   }
@@ -329,6 +340,7 @@ export default function App() {
           )}
         </main>
       </div>
+      {!loading&&view==="reader"&&!selection&&<aside className="reading-companion" aria-label="单词学习提示"><span className="companion-symbol"><Icon name="book" size={24}/></span><h2>单词学习</h2><p>点选正文中的单词，<br/>在这里查看释义、发音与笔记。</p><span className="companion-meta">离线词典 · 双口音朗读</span></aside>}
       {!loading && view!=="capture" && selection && (
         <WordPanel
           selection={selection}

@@ -49,19 +49,20 @@ describe('word card positioning and focus',()=>{
   const scroll=vi.fn();Object.defineProperty(Element.prototype,'scrollIntoView',{configurable:true,writable:true,value:scroll});
   const props={busy:false,onSave:vi.fn(async()=>true),onClose:vi.fn()};
   const view=render(<><button>阅读原词</button><WordPanel {...props} selection={null}/></>);
+  const trigger=screen.getByRole('button',{name:'阅读原词'});trigger.focus();const nativeMatches=trigger.matches.bind(trigger);let keyboard=false;vi.spyOn(trigger,'matches').mockImplementation(selector=>selector===':focus-visible'?keyboard:nativeMatches(selector));
   const open=(value=selection)=>view.rerender(<><button>阅读原词</button><WordPanel {...props} selection={value}/></>);
-  return{...view,open,scroll,props,setReduced:(value:boolean)=>{reduced=value;}};
+  return{...view,open,scroll,props,setKeyboard:(value:boolean)=>{keyboard=value;},setReduced:(value:boolean)=>{reduced=value;}};
  }
  it('uses instant positioning under reduced motion',()=>{const t=setup(true);t.open();expect(t.scroll).toHaveBeenLastCalledWith({block:'nearest',behavior:'instant'});});
  it('reads the current preference when the selection changes, including rapid switching',()=>{
   const t=setup();t.open();expect(t.scroll).toHaveBeenLastCalledWith({block:'nearest',behavior:'smooth'});t.setReduced(true);t.open({...selection,word:'English'});expect(t.scroll).toHaveBeenLastCalledWith({block:'nearest',behavior:'instant'});t.setReduced(false);t.open();expect(t.scroll).toHaveBeenLastCalledWith({block:'nearest',behavior:'smooth'});
  });
  it('moves keyboard focus without scrolling again and returns it on close',()=>{
-  const t=setup(true),trigger=screen.getByRole('button',{name:'阅读原词'});trigger.focus();vi.spyOn(trigger,'matches').mockReturnValue(true);t.open();const panel=screen.getByRole('complementary',{name:'单词学习面板'});expect(document.activeElement).toBe(panel);
+  const t=setup(true),trigger=screen.getByRole('button',{name:'阅读原词'});trigger.focus();t.setKeyboard(true);t.open();const panel=screen.getByRole('complementary',{name:'单词学习面板'});expect(document.activeElement).toBe(panel);
   const focus=vi.spyOn(trigger,'focus');fireEvent.click(screen.getByRole('button',{name:'关闭单词卡片'}));expect(t.props.onClose).toHaveBeenCalledOnce();expect(focus).toHaveBeenCalledWith({preventScroll:true});expect(document.activeElement).toBe(trigger);
  });
  it('preserves pointer focus and returns it when collapsing',()=>{
-  const t=setup(),trigger=screen.getByRole('button',{name:'阅读原词'});trigger.focus();vi.spyOn(trigger,'matches').mockReturnValue(false);t.open();expect(document.activeElement).toBe(trigger);fireEvent.click(screen.getByRole('button',{name:'收起学习面板'}));expect(document.activeElement).toBe(trigger);expect(screen.queryByRole('complementary')).toBeNull();
+  const t=setup(),trigger=screen.getByRole('button',{name:'阅读原词'});trigger.focus();t.setKeyboard(false);t.open();expect(document.activeElement).toBe(trigger);fireEvent.click(screen.getByRole('button',{name:'收起学习面板'}));expect(document.activeElement).toBe(trigger);expect(screen.queryByRole('complementary')).toBeNull();
  });
  it('hands keyboard focus from the unmounted mini-card trigger to the full panel',()=>{
   const t=setup(true);t.open();fireEvent.click(screen.getByRole('button',{name:'收起学习面板'}));const trigger=screen.getByRole('button',{name:'展开完整学习'});trigger.focus();vi.spyOn(trigger,'matches').mockReturnValue(true);fireEvent.click(trigger);expect(trigger.isConnected).toBe(false);expect(document.activeElement).toBe(screen.getByRole('complementary',{name:'单词学习面板'}));

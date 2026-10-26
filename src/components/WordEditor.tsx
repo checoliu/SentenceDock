@@ -60,6 +60,7 @@ export function WordEditor({
   const [origin, setOrigin] = useState<"manual" | "dictionary">(
     existing?.meaningOrigin ?? "manual",
   );
+  const [saving,setSaving]=useState(false),[saveFailure,setSaveFailure]=useState("");
   const [chosenSense,setChosenSense]=useState<string|null>(null);
   const [chosenPOS,setChosenPOS]=useState<string|undefined>();
   const [dictionarySource,setDictionarySource]=useState(existing?.dictionarySource??"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)");
@@ -156,7 +157,7 @@ export function WordEditor({
     if (differentSource) setAdoptSource(true);
   }
   async function save() {
-    if (!lemma.trim()) return;
+    if (!lemma.trim() || saving || busy) return;
     // A fast save may precede passive autofill effects; derive the same sourced default here.
     const defaultMeaning=!manualMeaning.current&&result?dictionaryMeaning(result,details,selection.sentence):undefined;
     const savedOrigin=defaultMeaning?"dictionary":origin;
@@ -192,7 +193,10 @@ export function WordEditor({
             ? existing.dueAt
             : now,
     };
-    await onSave(card);
+    setSaveFailure("");setSaving(true);
+    try{if(!await onSave(card))setSaveFailure("暂未确认保存成功，请保留输入并重试。");}
+    catch{setSaveFailure("保存出现问题，请保留输入并重试。");}
+    finally{setSaving(false);}
   }
   const currentPhonetics = [
     ...new Set(
@@ -216,6 +220,7 @@ export function WordEditor({
         void save();
       }}
     >
+      <div className="word-card-scroll">
       <div className="word-topline">
         <span className="collection-state">
           {existing ? "已收藏" : "未收藏"}
@@ -235,10 +240,11 @@ export function WordEditor({
       {error&&<div role="alert"><p>{error}</p><button type="button" className="text-button" onClick={()=>setAttempt(n=>n+1)}>重试词典</button></div>}
       {!loading&&!error&&model.missingChinese&&<p className="missing-meaning">未收录可靠中文释义，请手动填写。</p>}
       {(groups.length>0||model.manual.trim())&&<section className="knowledge-section chinese-definitions" aria-label="离线词典结果"><h3>中文释义</h3>
-      {!chosenSense&&groups.reduce((n,g)=>n+g.senses.length,0)>1&&<p role="status" className="knowledge-note">多义词候选，不自动确定当前句义；可选用一项保存。</p>}
+
       {chosenSense&&<div className="saved-chinese" aria-label="本次选择的句义"><strong>当前句义（由我选择）</strong><p>{chosenSense}</p><small>保存词卡后保留此选择。</small></div>}
       {!chosenSense&&existing?.meaning&&existing.meaningOrigin==="dictionary"&&<div className="saved-chinese" aria-label="已保存的学习释义"><strong>此词卡已保存的释义</strong><p>{existing.meaning}</p></div>}
       {model.manual.trim()&&<div className="saved-chinese"><strong>我的释义</strong><p>{model.manual}</p></div>}
+      {!chosenSense&&groups.reduce((n,g)=>n+g.senses.length,0)>1&&<p role="status" className="knowledge-note">多义词候选，不自动确定当前句义；可选用一项保存。</p>}
       {groups.map((group,i)=><article className="meaning-group" key={i}><span className="pos-badge" title={group.pos}>{group.label}</span><div className="meaning-content"><ol>{group.senses.slice(0,3).map((sense,j)=><li key={j}><span>{sense.gloss}</span><button type="button" className="text-button sense-use" aria-label={'填入释义：'+sense.gloss} aria-pressed={chosenSense===group.label+" "+sense.gloss} onClick={()=>useSense(sense,group.label,group.pos)}>选用</button></li>)}</ol>{group.senses.length>3&&<details><summary>其余 {group.senses.length-3} 条释义</summary><ol>{group.senses.slice(3).map((sense,j)=><li key={j}>{sense.gloss}<button type="button" className="text-button sense-use" aria-label={'填入释义：'+sense.gloss} aria-pressed={chosenSense===group.label+" "+sense.gloss} onClick={()=>useSense(sense,group.label,group.pos)}>选用</button></li>)}</ol></details>}</div></article>)}
       {inflectionLabels(model.inflections).length>0&&<p className="inflection-note">{inflectionLabels(model.inflections).map(f=>f.root+' 的'+f.label).join('；')}</p>}
       </section>}
@@ -347,12 +353,16 @@ export function WordEditor({
           ))}
         </select>
       </details>
-        <button className="button primary" disabled={busy} type="submit">
+      </div>
+      <DictionarySources word={selection.word} />
+      </div>
+      <footer className="word-card-footer" role="group" aria-label="词卡操作">
+        {saveFailure&&<p role="alert" className="word-save-error">{saveFailure}</p>}
+        <button className="button primary" disabled={busy||saving} aria-busy={saving} type="submit">
           <Icon name={existing ? "check" : "plus"} size={18} />
           {existing ? "保存词卡修改" : "收藏到我的词库"}
         </button>
-      </div>
-      <DictionarySources word={selection.word} />
+      </footer>
     </form>
   );
 }

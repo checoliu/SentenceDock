@@ -1,3 +1,4 @@
+import {reliableChinese} from './reliable-dictionary';
 import {buildWordPresentation} from './word-presentation';
 import { normalizeDictionaryContent } from "./chinese";
 import { normalizeWord, tokenize } from "./domain";
@@ -10,6 +11,8 @@ export interface DictionarySense {
   sourceSense?:string;
 }
 export interface DictionaryEntry {
+  source?: string;
+  sourceUrl?: string;
   word: string;
   pos: string;
   phonetics: string[];
@@ -403,8 +406,11 @@ const localDictionary = createDictionary(loadDictionaryAsset, {
   lemmas: async word => (await lookupWordDetails(word)).lemmas,
   partsOfSpeech: async (word, root) => lemmaPartsOfSpeech(await lookupWordDetails(word), word, root),
 });
-export const lookupWord = (word: string, sentence = "") =>
-  localDictionary.lookup(word, sentence);
+export const lookupWord = async (word: string, sentence = "") => {
+  const result=await localDictionary.lookup(word,sentence);
+  const extra=await reliableChinese([word,...result.lemmas]);
+  return {...result,entries:[...result.entries,...extra]};
+};
 export const POS_LABELS: Record<string, string> = {
   noun: "名词",
   verb: "动词",

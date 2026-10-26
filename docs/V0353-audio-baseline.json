@@ -1,0 +1,496 @@
+{
+  "at": "2026-10-26T05:54:25.893Z",
+  "browser": "156.0.8078.48",
+  "method": "Dedicated temporary local-only headless Chrome, existing authorized Kokoro files served locally, unchanged WASM engine. am_michael/normal matches prior engineering baseline; GB uses existing default preference. No Ollama requests permitted. WallMs includes playback completion; clickToAudioMs is scheduling only, not acoustic onset.",
+  "cold": {
+    "wallMs": 4329,
+    "newInference": 1,
+    "metrics": {
+      "loadMs": 621.4000000059605,
+      "generateMs": 2224.399999976158,
+      "duration": 1.3510416666666667,
+      "resumeMs": 0.10000002384185791,
+      "bufferMs": 0.10000002384185791,
+      "estimatedSignalMs": 3165.308333327373,
+      "firstSignalMs": 218.875,
+      "skippedLeadMs": 148.95833333333334,
+      "outputLatencyMs": 29.333333333333332,
+      "firstChunkMs": 2224.199999988079,
+      "cold": true,
+      "cacheTier": "none",
+      "clickToAudioMs": 2917.199999988079
+    },
+    "voice": "am_michael",
+    "cache": {
+      "memory": {
+        "entries": 1,
+        "bytes": 144000,
+        "limit": 20971520
+      },
+      "nativeBuffers": {
+        "entries": 1,
+        "bytes": 144000,
+        "limit": 8388608
+      },
+      "disk": {
+        "entries": 1,
+        "bytes": 144000,
+        "limit": 67108864
+      },
+      "preparation": {
+        "requested": 0,
+        "hits": 0,
+        "generated": 0,
+        "discarded": 0,
+        "backgroundMs": 0
+      }
+    }
+  },
+  "cached": [
+    {
+      "wallMs": 1408,
+      "newInference": 0,
+      "metrics": {
+        "loadMs": 0,
+        "generateMs": 0,
+        "duration": 1.3510416666666667,
+        "resumeMs": 0.09999999403953552,
+        "bufferMs": 0,
+        "estimatedSignalMs": 249.20833333333334,
+        "firstSignalMs": 218.875,
+        "skippedLeadMs": 148.95833333333334,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 2224.199999988079,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 1.2000000178813934
+      },
+      "voice": "am_michael",
+      "cache": {
+        "memory": {
+          "entries": 1,
+          "bytes": 144000,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 1,
+          "bytes": 144000,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 1,
+          "bytes": 144000,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      }
+    },
+    {
+      "wallMs": 1404,
+      "newInference": 0,
+      "metrics": {
+        "loadMs": 0,
+        "generateMs": 0,
+        "duration": 1.3510416666666667,
+        "resumeMs": 0.09999999403953552,
+        "bufferMs": 0.10000002384185791,
+        "estimatedSignalMs": 249.4083333214124,
+        "firstSignalMs": 218.875,
+        "skippedLeadMs": 148.95833333333334,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 2224.199999988079,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 1.2999999821186066
+      },
+      "voice": "am_michael",
+      "cache": {
+        "memory": {
+          "entries": 1,
+          "bytes": 144000,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 1,
+          "bytes": 144000,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 1,
+          "bytes": 144000,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      }
+    },
+    {
+      "wallMs": 1410,
+      "newInference": 0,
+      "metrics": {
+        "loadMs": 0,
+        "generateMs": 0,
+        "duration": 1.3510416666666667,
+        "resumeMs": 0,
+        "bufferMs": 0.09999999403953552,
+        "estimatedSignalMs": 249.50833334525427,
+        "firstSignalMs": 218.875,
+        "skippedLeadMs": 148.95833333333334,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 2224.199999988079,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 1.4000000059604645
+      },
+      "voice": "am_michael",
+      "cache": {
+        "memory": {
+          "entries": 1,
+          "bytes": 144000,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 1,
+          "bytes": 144000,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 1,
+          "bytes": 144000,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      }
+    },
+    {
+      "wallMs": 1410,
+      "newInference": 0,
+      "metrics": {
+        "loadMs": 0,
+        "generateMs": 0,
+        "duration": 1.3510416666666667,
+        "resumeMs": 0.10000002384185791,
+        "bufferMs": 0.09999999403953552,
+        "estimatedSignalMs": 249.30833332737288,
+        "firstSignalMs": 218.875,
+        "skippedLeadMs": 148.95833333333334,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 2224.199999988079,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 1.2999999821186066
+      },
+      "voice": "am_michael",
+      "cache": {
+        "memory": {
+          "entries": 1,
+          "bytes": 144000,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 1,
+          "bytes": 144000,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 1,
+          "bytes": 144000,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      }
+    },
+    {
+      "wallMs": 1410,
+      "newInference": 0,
+      "metrics": {
+        "loadMs": 0,
+        "generateMs": 0,
+        "duration": 1.3510416666666667,
+        "resumeMs": 0,
+        "bufferMs": 0.09999999403953552,
+        "estimatedSignalMs": 249.30833332737288,
+        "firstSignalMs": 218.875,
+        "skippedLeadMs": 148.95833333333334,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 2224.199999988079,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 1.199999988079071
+      },
+      "voice": "am_michael",
+      "cache": {
+        "memory": {
+          "entries": 1,
+          "bytes": 144000,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 1,
+          "bytes": 144000,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 1,
+          "bytes": 144000,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      }
+    }
+  ],
+  "sentence": {
+    "wallMs": 9590,
+    "newInference": 1,
+    "metrics": {
+      "loadMs": 0,
+      "generateMs": 5659.0999999940395,
+      "duration": 3.851125,
+      "resumeMs": 0,
+      "bufferMs": 0.09999999403953552,
+      "estimatedSignalMs": 5896.583333333333,
+      "firstSignalMs": 188.25,
+      "skippedLeadMs": 148.875,
+      "outputLatencyMs": 29.333333333333332,
+      "firstChunkMs": 5658.5,
+      "cold": false,
+      "cacheTier": "none",
+      "clickToAudioMs": 5679
+    },
+    "voice": "am_michael",
+    "cache": {
+      "memory": {
+        "entries": 2,
+        "bytes": 528000,
+        "limit": 20971520
+      },
+      "nativeBuffers": {
+        "entries": 2,
+        "bytes": 528000,
+        "limit": 8388608
+      },
+      "disk": {
+        "entries": 2,
+        "bytes": 528000,
+        "limit": 67108864
+      },
+      "preparation": {
+        "requested": 0,
+        "hits": 0,
+        "generated": 0,
+        "discarded": 0,
+        "backgroundMs": 0
+      }
+    }
+  },
+  "sentenceCached": {
+    "wallMs": 3908,
+    "newInference": 0,
+    "metrics": {
+      "loadMs": 0,
+      "generateMs": 0,
+      "duration": 3.851125,
+      "resumeMs": 0,
+      "bufferMs": 0.10000002384185791,
+      "estimatedSignalMs": 218.68333332737288,
+      "firstSignalMs": 188.25,
+      "skippedLeadMs": 148.875,
+      "outputLatencyMs": 29.333333333333332,
+      "firstChunkMs": 5658.5,
+      "cold": false,
+      "cacheHit": true,
+      "cacheTier": "memory",
+      "clickToAudioMs": 1.199999988079071
+    },
+    "voice": "am_michael",
+    "cache": {
+      "memory": {
+        "entries": 2,
+        "bytes": 528000,
+        "limit": 20971520
+      },
+      "nativeBuffers": {
+        "entries": 2,
+        "bytes": 528000,
+        "limit": 8388608
+      },
+      "disk": {
+        "entries": 2,
+        "bytes": 528000,
+        "limit": 67108864
+      },
+      "preparation": {
+        "requested": 0,
+        "hits": 0,
+        "generated": 0,
+        "discarded": 0,
+        "backgroundMs": 0
+      }
+    }
+  },
+  "gbVoice": "bf_emma",
+  "gb": {
+    "wallMs": 2500,
+    "newInference": 1,
+    "metrics": {
+      "loadMs": 0,
+      "generateMs": 1503.5,
+      "duration": 0.9279583333333334,
+      "resumeMs": 0,
+      "bufferMs": 0,
+      "estimatedSignalMs": 1645.3333333333333,
+      "firstSignalMs": 92,
+      "skippedLeadMs": 122.04166666666666,
+      "outputLatencyMs": 29.333333333333332,
+      "firstChunkMs": 1503.3999999761581,
+      "cold": false,
+      "cacheTier": "none",
+      "clickToAudioMs": 1524
+    },
+    "voice": "bf_emma",
+    "cache": {
+      "memory": {
+        "entries": 3,
+        "bytes": 628800,
+        "limit": 20971520
+      },
+      "nativeBuffers": {
+        "entries": 3,
+        "bytes": 628800,
+        "limit": 8388608
+      },
+      "disk": {
+        "entries": 3,
+        "bytes": 628800,
+        "limit": 67108864
+      },
+      "preparation": {
+        "requested": 0,
+        "hits": 0,
+        "generated": 0,
+        "discarded": 0,
+        "backgroundMs": 0
+      }
+    }
+  },
+  "gbCached": {
+    "wallMs": 977,
+    "newInference": 0,
+    "metrics": {
+      "loadMs": 0,
+      "generateMs": 0,
+      "duration": 0.9279583333333334,
+      "resumeMs": 0,
+      "bufferMs": 0.10000002384185791,
+      "estimatedSignalMs": 122.53333335121472,
+      "firstSignalMs": 92,
+      "skippedLeadMs": 122.04166666666666,
+      "outputLatencyMs": 29.333333333333332,
+      "firstChunkMs": 1503.3999999761581,
+      "cold": false,
+      "cacheHit": true,
+      "cacheTier": "memory",
+      "clickToAudioMs": 1.4000000059604645
+    },
+    "voice": "bf_emma",
+    "cache": {
+      "memory": {
+        "entries": 3,
+        "bytes": 628800,
+        "limit": 20971520
+      },
+      "nativeBuffers": {
+        "entries": 3,
+        "bytes": 628800,
+        "limit": 8388608
+      },
+      "disk": {
+        "entries": 3,
+        "bytes": 628800,
+        "limit": 67108864
+      },
+      "preparation": {
+        "requested": 0,
+        "hits": 0,
+        "generated": 0,
+        "discarded": 0,
+        "backgroundMs": 0
+      }
+    }
+  },
+  "modelRequests": [],
+  "errors": [],
+  "acoustic": {
+    "samples": 0,
+    "p95": null,
+    "verified": false
+  },
+  "observed": {
+    "jobs": [
+      {
+        "text": "beautiful",
+        "voice": "am_michael",
+        "start": 551.5,
+        "ms": 2900
+      },
+      {
+        "text": "I realized that learning English could be interesting.",
+        "voice": "am_michael",
+        "start": 11971.199999988079,
+        "ms": 5660.5
+      },
+      {
+        "text": "beautiful",
+        "voice": "bf_emma",
+        "start": 25486.19999998808,
+        "ms": 1503.800000011921
+      }
+    ],
+    "starts": [
+      3453.0999999940395,
+      4872.5,
+      6288.699999988079,
+      7705.0999999940395,
+      9122.299999982119,
+      10539.199999988079,
+      17633.29999998212,
+      21552.59999999404,
+      26991.09999999404,
+      27988.09999999404
+    ]
+  }
+}

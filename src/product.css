@@ -425,3 +425,8 @@ pointer-events:none}
 .product-v033 .word-panel:has(.full-word-card){width:424px;overflow:hidden}.product-v033 .word-panel .panel-editor{padding:0;overflow:hidden;min-height:0;flex:1}.product-v033 .panel-editor>.full-word-card{padding:4px 22px 22px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 @media(max-width:1100px){.product-v033 .word-panel:not([hidden]):has(.full-word-card){width:min(424px,calc(100% - 24px))}}
 @media(max-width:520px){.product-v033 .panel-editor>.full-word-card{padding:4px 16px 18px}}
+
+/* Explicit sense choice must also work with touch and keyboard, without hover overlays. */
+.product-v033 .chinese-definitions .sense-use{position:static;display:inline-block;opacity:1;pointer-events:auto;margin-left:8px;padding:3px 6px;min-height:28px;font-size:13px;background:transparent;vertical-align:baseline}
+.product-v033 .chinese-definitions .sense-use[aria-pressed="true"]{font-weight:600;color:#204d3d;text-decoration:none;background:#edf2e8;border-radius:5px}
+@media(max-width:360px){.product-v033 .sidebar{padding-inline:10px;gap:4px}.product-v033 .sidebar nav{min-width:0;gap:0}.product-v033 .brand>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

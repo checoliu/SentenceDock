@@ -3,7 +3,7 @@ import {dictionaryMeaning,lookupWord,type DictionaryResult} from '../dictionary'
 import {normalizeWord,type WordCard} from '../domain';
 import {lookupWordDetails,type WordDetails} from '../word-details';
 import {AccentPronunciation} from './AccentPronunciation';
-import {buildWordPresentation} from '../word-presentation';
+import {dictionaryCitation,buildWordPresentation} from '../word-presentation';
 import {useSpeechPreparation} from '../speech/use-preparation';
 import type {Selection} from './Reader';
 export function MiniWordCard({selection,existing,busy,onSave,onReturn,lookup=lookupWord,detailsLookup=lookupWordDetails}:{selection:Selection;existing?:WordCard;busy:boolean;onSave:(card:WordCard)=>Promise<boolean>;onReturn:()=>void;lookup?:typeof lookupWord;detailsLookup?:typeof lookupWordDetails}){
@@ -18,14 +18,15 @@ export function MiniWordCard({selection,existing,busy,onSave,onReturn,lookup=loo
  async function collect(){
   if(existing||!result)return;
   const now=Date.now();
-  const saved=await onSave({id:normalizeWord(selection.word),original:selection.word,lemma:result.expansions.length===1?result.expansions[0]:result.lemmas.length===1?result.lemmas[0]:normalizeWord(selection.word),meaning:dictionaryMeaning(result,details,selection.sentence),meaningOrigin:'dictionary',dictionarySource:'Wiktionary contributors; CC BY-SA 4.0; /dictionary/v03-manifest.json',sentence:selection.sentence,sourceTitle:selection.sourceTitle,status:'new',createdAt:now,updatedAt:now,dueAt:now,reviews:0});
+  const saved=await onSave({id:normalizeWord(selection.word),original:selection.word,lemma:result.expansions.length===1?result.expansions[0]:result.lemmas.length===1?result.lemmas[0]:normalizeWord(selection.word),meaning:dictionaryMeaning(result,details,selection.sentence),meaningOrigin:'dictionary',dictionarySource:dictionaryCitation(result,details,selection.sentence),sentence:selection.sentence,sourceTitle:selection.sourceTitle,status:'new',createdAt:now,updatedAt:now,dueAt:now,reviews:0});
   setFeedback(saved?'已收藏；主页面词库已同步':'保存失败，尚未确认收藏，请返回主页面检查。');
  }
  const groups=buildWordPresentation(result,details,selection.sentence).groups;
  return <section className="mini-word-card" aria-label="悬浮窗词卡">
   <h2>{selection.word}</h2>
-  <AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError}/>
+  <AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError} unconfirmed/>
   {(groups.length>0||existing?.meaning)&&<h3>中文释义</h3>}
+  {!existing&&groups.reduce((n,g)=>n+g.senses.length,0)>1&&<p role="status">词典候选，未确定当前句义；请在主页面选用。</p>}
   {existing?.meaning?<p className="mini-meaning">{existing.meaning}</p>:error?<p role="alert">{error}</p>:!result?<p role="status">正在查词…</p>:groups.length?groups.map((group,i)=><div className="mini-meaning" key={i}><span className="pos-badge">{group.label}</span>{normalizeWord(group.word)!==normalizeWord(selection.word)&&<strong>{group.word}</strong>}<p>{group.senses.slice(0,2).map(s=>s.gloss).join('；')}</p></div>):<p>未收录可靠中文释义，可返回主页面手动填写。</p>}
   <div className="pip-actions"><button type="button" className="button primary" disabled={busy||!!existing||!result} onClick={()=>void collect()}>{existing?'已收藏':'收藏单词'}</button><button type="button" className="text-button" onClick={onReturn}>在主页面编辑</button></div>
   {feedback&&<p role="status">{feedback}</p>}

@@ -29,7 +29,7 @@ import {
   DictionarySources,
   sourceTranslation,
 } from "./WordKnowledge";
-import {buildWordPresentation,hasExtendedLearning,validLearningText,inflectionLabels} from '../word-presentation';
+import {type LearningSense,dictionaryCitation,buildWordPresentation,hasExtendedLearning,validLearningText,inflectionLabels} from '../word-presentation';
 import {recordMissingWord} from "../missing-words";
 import { HelpTip } from "./Hint";
 interface Props {
@@ -60,6 +60,9 @@ export function WordEditor({
   const [origin, setOrigin] = useState<"manual" | "dictionary">(
     existing?.meaningOrigin ?? "manual",
   );
+  const [chosenSense,setChosenSense]=useState<string|null>(null);
+  const [chosenPOS,setChosenPOS]=useState<string|undefined>();
+  const [dictionarySource,setDictionarySource]=useState(existing?.dictionarySource??"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)");
   const [status, setStatus] = useState<Mastery>(existing?.status ?? "new");
   const [result, setResult] = useState<DictionaryResult | null>(null);
   const [loading, setLoading] = useState(true);
@@ -141,8 +144,12 @@ export function WordEditor({
       active = false;
     };
   }, [selection.word, selection.sentence, lookup, attempt]);
-  useEffect(()=>{if(result&&!manualMeaning.current){const automatic=dictionaryMeaning(result,details,selection.sentence);setMeaning(automatic);setOrigin(automatic?"dictionary":"manual");}},[result,details,selection.sentence]);
-  function useSense(text: string) {
+  useEffect(()=>{if(result&&!manualMeaning.current){const automatic=dictionaryMeaning(result,details,selection.sentence);setMeaning(automatic);setOrigin(automatic?"dictionary":"manual");setDictionarySource(dictionaryCitation(result,details,selection.sentence));}},[result,details,selection.sentence]);
+  function useSense(sense: LearningSense,label:string,pos:string) {
+    const text=label+" "+sense.gloss;
+    setChosenSense(text);
+    setChosenPOS(pos);
+    setDictionarySource(sense.sourceId+"; CC BY-SA 4.0");
     manualMeaning.current = true;
     setMeaning(text.slice(0, 2000));
     setOrigin("dictionary");
@@ -150,17 +157,20 @@ export function WordEditor({
   }
   async function save() {
     if (!lemma.trim()) return;
+    // A fast save may precede passive autofill effects; derive the same sourced default here.
+    const defaultMeaning=!manualMeaning.current&&result?dictionaryMeaning(result,details,selection.sentence):undefined;
+    const savedOrigin=defaultMeaning?"dictionary":origin;
+    const savedCitation=defaultMeaning&&result?dictionaryCitation(result,details,selection.sentence):dictionarySource;
     const now = Date.now();
     const card: WordCard = {
       id: normalizeWord(selection.word),
       original: selection.word,
       lemma: lemma.trim(),
-      meaning: meaning.trim(),
-      meaningOrigin: origin,
-      ...(origin === "dictionary" || existing?.dictionarySource
+      meaning: (defaultMeaning??meaning).trim(),
+      meaningOrigin: savedOrigin,
+      ...(savedOrigin === "dictionary" || existing?.dictionarySource
         ? {
-            dictionarySource:
-              "https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)",
+            dictionarySource:savedCitation,
           }
         : {}),
       sentence:
@@ -218,18 +228,22 @@ export function WordEditor({
         details={details}
         loading={!details && !detailsError}
         error={detailsError}
-        preferredPOS={model.candidatePos}
+        preferredPOS={chosenPOS}
+        unconfirmed={!chosenPOS}
       />
       {loading&&<p role="status" className="lookup-state">正在读取本机词典…</p>}
       {error&&<div role="alert"><p>{error}</p><button type="button" className="text-button" onClick={()=>setAttempt(n=>n+1)}>重试词典</button></div>}
       {!loading&&!error&&model.missingChinese&&<p className="missing-meaning">未收录可靠中文释义，请手动填写。</p>}
       {(groups.length>0||model.manual.trim())&&<section className="knowledge-section chinese-definitions" aria-label="离线词典结果"><h3>中文释义</h3>
+      {!chosenSense&&groups.reduce((n,g)=>n+g.senses.length,0)>1&&<p role="status" className="knowledge-note">多义词候选，不自动确定当前句义；可选用一项保存。</p>}
+      {chosenSense&&<div className="saved-chinese" aria-label="本次选择的句义"><strong>当前句义（由我选择）</strong><p>{chosenSense}</p><small>保存词卡后保留此选择。</small></div>}
+      {!chosenSense&&existing?.meaning&&existing.meaningOrigin==="dictionary"&&<div className="saved-chinese" aria-label="已保存的学习释义"><strong>此词卡已保存的释义</strong><p>{existing.meaning}</p></div>}
       {model.manual.trim()&&<div className="saved-chinese"><strong>我的释义</strong><p>{model.manual}</p></div>}
-      {groups.map((group,i)=><article className="meaning-group" key={i}><span className="pos-badge" title={group.pos}>{group.label}</span><div className="meaning-content"><ol>{group.senses.slice(0,3).map((sense,j)=><li key={j}><span>{sense.gloss}</span><button type="button" className="text-button sense-use" aria-label={'填入释义：'+sense.gloss} onClick={()=>useSense(sense.gloss)}>填入笔记</button></li>)}</ol>{group.senses.length>3&&<details><summary>其余 {group.senses.length-3} 条释义</summary><ol>{group.senses.slice(3).map((sense,j)=><li key={j}>{sense.gloss}</li>)}</ol></details>}</div></article>)}
+      {groups.map((group,i)=><article className="meaning-group" key={i}><span className="pos-badge" title={group.pos}>{group.label}</span><div className="meaning-content"><ol>{group.senses.slice(0,3).map((sense,j)=><li key={j}><span>{sense.gloss}</span><button type="button" className="text-button sense-use" aria-label={'填入释义：'+sense.gloss} aria-pressed={chosenSense===group.label+" "+sense.gloss} onClick={()=>useSense(sense,group.label,group.pos)}>选用</button></li>)}</ol>{group.senses.length>3&&<details><summary>其余 {group.senses.length-3} 条释义</summary><ol>{group.senses.slice(3).map((sense,j)=><li key={j}>{sense.gloss}<button type="button" className="text-button sense-use" aria-label={'填入释义：'+sense.gloss} aria-pressed={chosenSense===group.label+" "+sense.gloss} onClick={()=>useSense(sense,group.label,group.pos)}>选用</button></li>)}</ol></details>}</div></article>)}
       {inflectionLabels(model.inflections).length>0&&<p className="inflection-note">{inflectionLabels(model.inflections).map(f=>f.root+' 的'+f.label).join('；')}</p>}
       </section>}
       {(Boolean(existing?.meaning&&existing.meaningOrigin==="dictionary")||Boolean(result?.expansions.length)||currentPhonetics.length>0)&&<div className="word-secondary-data">
-        {existing?.meaning&&existing.meaningOrigin==="dictionary"&&<details className="previous-auto-meaning"><summary>之前保存的自动释义</summary><p>{existing.meaning}</p>{result&&dictionaryMeaning(result,details,selection.sentence)&&dictionaryMeaning(result,details,selection.sentence)!==existing.meaning&&<button type="button" className="text-button" onClick={()=>{manualMeaning.current=true;setMeaning(dictionaryMeaning(result,details,selection.sentence));setOrigin("dictionary");}}>采用当前词形释义</button>}</details>}
+        {existing?.meaning&&existing.meaningOrigin==="dictionary"&&<details className="previous-auto-meaning"><summary>已保存的词典释义（不自动重判语境）</summary>{result&&dictionaryMeaning(result,details,selection.sentence)&&dictionaryMeaning(result,details,selection.sentence)!==existing.meaning&&<button type="button" className="text-button" onClick={()=>{manualMeaning.current=true;setMeaning(dictionaryMeaning(result,details,selection.sentence));setOrigin("dictionary");setDictionarySource(dictionaryCitation(result,details,selection.sentence));setChosenSense(null);setChosenPOS(undefined);}}>采用当前词形释义</button>}</details>}
         {result?.expansions.length ? (
           <p>
             缩写展开：{result.expansions.join(" / ")}
@@ -308,6 +322,7 @@ export function WordEditor({
           onChange={(e) => {
             manualMeaning.current = true;
             setOrigin("manual");
+            setChosenSense(null);setChosenPOS(undefined);
             setMeaning(e.target.value);
           }}
           placeholder="写下你理解的词义…"

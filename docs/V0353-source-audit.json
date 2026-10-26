@@ -1,0 +1,2233 @@
+{
+  "version": "V0353",
+  "method": "Offline development-assistant provenance/coverage audit of all 9 frozen V0352 missingSource cases; original on-disk lexical records + existing license manifests/NOTICE. No network/model/browser calls, no new sources, no re-scoring. Existing local source evidence only; licenses not independently re-verified online.",
+  "scopeLimit": "missingSource describes absence of an acceptable complete source in frozen contextual candidates, not unlawful data. Negative coverage findings apply only to inspected clicked word, reference lemma/expression and explicitly listed related expression records; no claim that all possible external/legal sources are absent.",
+  "inputsSHA256": {
+    "docs/DICTIONARY.md": "d498c5558d07adba0d4e723991cb43be4c2b6d7bad006d9858d9ba32b733a9e4",
+    "docs/V0352-VALIDATION.md": "29ab588004e47c72eafbaac95fb057fbcb5e7053d3e7a64eb2d5703580d61f6f",
+    "docs/V0352-candidate-audit.json": "49214d55c526ef7d501ff84ad2475fed5fde04bebe9700ad926e7f0e13f4ef5a",
+    "docs/V0352-chinese-review.json": "77efcb64481018846aebe17bfd598682ae3eec41091ccd697bddb8e8746a3d62",
+    "docs/V0352-gold-heldout-a.json": "3aae9bab91a57d89d8155b96d5afd7cecb9a17cccfbf85ffcea09b5acc8cbebd",
+    "docs/V0352-gold-heldout-b.json": "35b2f80a28d1a30b7c90763ffff175f4d5d9c43a00933bc03760227b98dd8041",
+    "docs/V0352-gold-regression.json": "21d88b6b5dd7c7283d7de38bf2e479ff03bc640131a42d6eeb666a0f9ddb0b7d",
+    "docs/V0352-model-run.json": "c5673e80da090d39ac7d0b5a49067c2dd5b98f565be92faae0183bc622956c5e",
+    "docs/V0352-quality.json": "d4ac2bfc909ef1775abadb8b2dc3800b830693a4a2f8d3fcf691237a62fa44eb",
+    "docs/V0352-remaining-cases.json": "0e40f404888f99f2cb376cb2d2574f639895400398b34f0789d2bfe0ed8e3145",
+    "public/dictionary/CC-BY-SA-4.0.txt": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2",
+    "public/dictionary/NOTICE.md": "c4cc06be134b0dae4334f19f9b38c85f311b2a100b01e20ad0c559c7af21992c",
+    "public/dictionary/b.json": "37f3a3f32da8b678159a546a2acff65902b9eb39d10e5279f1711fd219907427",
+    "public/dictionary/c.json": "2dd4787a80c450ad51e17ace69aeefbf86ad3ffcdbb905716ca1fada563503bb",
+    "public/dictionary/f.json": "dd1ef8502b49509d21bd244feaff5269e39b503c1ea3ce7aec53108ac9080c28",
+    "public/dictionary/g.json": "801e34213bab7a4ad9cb05f2cd1d3ad2b3e17373bc92bb50752320c21b7c98b9",
+    "public/dictionary/manifest.json": "8ad4de00ebcda5361eb7bc61db17e21fa737d9c9e9145cb1a9318ae091050f8b",
+    "public/dictionary/p.json": "1df9c4b88d4408989d2cd9ddc2a72870937cb66a7b98935f7283070e7048006a",
+    "public/dictionary/r.json": "8baf98a019ba80008cd4c4be9e432d32b5423fa2bec882a39da600e8be731bf5",
+    "public/dictionary/t.json": "e44f6aa11dbb01f26e76a92a1054251d0bc9b683dd3f78944e391f9fcda550b2",
+    "public/word-details/CC-BY-SA-4.0.txt": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2",
+    "public/word-details/EWN-LICENSE.md": "59c91634cdb7f0eea7fa187ad34e883dc136b101325a7da1aa47f3659466eb39",
+    "public/word-details/NOTICE.md": "f61cf375d781f5a058d4dfee01e70fa8d7571029c8d5d9380b5b550abcb9ef63",
+    "public/word-details/WordNet-LICENSE.txt": "6a6c749aff877248c62452a3362af1a8048a129f13ac48f9213e267f25d23519",
+    "public/word-details/b.json.gz": "b2081df0052961a55e97eae7c775652a46245db362f148769ad26300bb420fed",
+    "public/word-details/c.json.gz": "637197c67e4beb6462063de082e31368c341f71a433d2f635127b3fb789b9a95",
+    "public/word-details/f.json.gz": "b7363b0627ae133265c02fe056112233fd73bfeba2a09c316713af65b94670f1",
+    "public/word-details/g.json.gz": "6ca0895375e0d0cbf7b259597bfce1e5d24312bec9c00f099b2647704f031a10",
+    "public/word-details/manifest.json": "f4b24d267a55167ef1be7b1d3f66d41626a442e1aeb34ae3739e274800427885",
+    "public/word-details/p.json.gz": "3aae735d1339f8c925c34d74ff63d103af12e7d4be46718969cf4b8caa3d072e",
+    "public/word-details/r.json.gz": "cfa104c5ae7c02772a904f241e355d20779159cd3632877f6c2b477cb0d8fc8e",
+    "public/word-details/t.json.gz": "0e5992cdc6f201800ca5bdfd5e71a0d9a74226e07df503acd64ac666840eabd5"
+  },
+  "sourceRegistry": {
+    "ewn-2025": {
+      "knownLicense": "CC BY 4.0 + Princeton WordNet attribution/disclaimer",
+      "attribution": "Open English Wordnet / English WordNet contributors, Global Wordnet Association; derived from Princeton University WordNet",
+      "record": {
+        "id": "ewn",
+        "url": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+        "version": "2025 core",
+        "sha256": "9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe",
+        "license": "CC-BY-4.0 + WordNet attribution"
+      },
+      "evidenceFiles": [
+        "public/word-details/manifest.json",
+        "public/word-details/NOTICE.md",
+        "public/word-details/EWN-LICENSE.md",
+        "public/word-details/WordNet-LICENSE.txt"
+      ]
+    },
+    "simple-wikt": {
+      "knownLicense": "CC BY-SA 4.0",
+      "attribution": "Simple Wiktionary contributors; extraction by Kaikki / Wiktextract",
+      "record": {
+        "id": "simple",
+        "url": "https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz",
+        "dump": "2026-10-02",
+        "extracted": "2026-10-21",
+        "sha256": "4c76a65a1b2573a2552462922b19143d14696034cca7c54aa1afcea4cdece361",
+        "license": "CC-BY-SA-4.0"
+      },
+      "evidenceFiles": [
+        "public/word-details/manifest.json",
+        "public/word-details/NOTICE.md",
+        "public/word-details/CC-BY-SA-4.0.txt"
+      ]
+    },
+    "zh-wikt": {
+      "knownLicense": "CC BY-SA 4.0",
+      "attribution": "Chinese Wiktionary contributors; extraction by Kaikki / Wiktextract",
+      "record": {
+        "license": "CC-BY-SA-4.0",
+        "source": "https://kaikki.org/zhwiktionary/raw-wiktextract-data.jsonl.gz",
+        "sourceSha256": "a7a3ce61d0b525874c5089ca8f77e32636b07b62bac6031c49498e5ed0b75e33",
+        "dumpDate": "2026-10-01",
+        "extractedAt": "2026-10-20"
+      },
+      "evidenceFiles": [
+        "public/dictionary/manifest.json",
+        "public/dictionary/NOTICE.md",
+        "public/dictionary/CC-BY-SA-4.0.txt"
+      ]
+    }
+  },
+  "summary": {
+    "frozenMissingSourceCases": 9,
+    "noKnownLegalGeneralSourceCases": 0,
+    "licensedRelatedOrGeneralOnlyInInspectedScope": 7,
+    "completeLocalExpressionCoreNotRetrieved": 2,
+    "completeLocalExpressionCoreNotRetrievedIDs": [
+      "h025",
+      "h045"
+    ],
+    "unchangedOldAnswerableDenominator": 103,
+    "unchangedOldRequiredSemanticRefusals": 17,
+    "originalGoldAndScoresChanged": false
+  },
+  "cases": [
+    {
+      "id": "h011",
+      "input": {
+        "word": "case",
+        "sentence": "The clinic reported a new case of chickenpox this morning."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "case"
+        ],
+        "sense_zh": "病例",
+        "sense_en": "an occurrence of an illness in a person",
+        "mustAbstain": false,
+        "reason": "Of chickenpox and the clinic reporting context select an illness instance.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "frozenGold": {
+        "id": "h011",
+        "acceptableIDs": [],
+        "partialIDs": [
+          "e-1wc0yodj27job",
+          "e-3vcdzerbl3vv7"
+        ],
+        "mustAbstain": false,
+        "missingSource": true,
+        "note": "原句语义明确为一例疾病发生；泛指某事发生过宽，接受专业服务的人偏向患者本人，均未完整表达病例发生义，故缺完整源。"
+      },
+      "originalQuality": {
+        "id": "h011",
+        "group": "heldout",
+        "category": "high_frequency_polysemy",
+        "pos": true,
+        "form": true,
+        "lemma": true,
+        "grammarUncertain": false,
+        "sourceCorrect": false,
+        "sourcePartial": true,
+        "senseCorrect": false,
+        "sensePartial": true,
+        "correctRefusal": false,
+        "refused": false,
+        "mustAbstain": false,
+        "missingSource": true,
+        "chinese": "partial",
+        "uncertain": false,
+        "status": "ok",
+        "complete": false,
+        "selectedID": "e-1wc0yodj27job",
+        "meaning": "一个水痘的发作"
+      },
+      "sourceLegalityFinding": "known_licensed_general_sources_present",
+      "noKnownLegalSource": false,
+      "coverageFinding": "licensed_related_or_general_senses_only_in_reviewed_scope",
+      "missingCore": "某个人新出现的一例疾病，而非泛指发生或需要服务的人。",
+      "candidateSourceIDs": [
+        "ewn-2025",
+        "simple-wikt",
+        "zh-wikt"
+      ],
+      "frozenCandidateCount": 28,
+      "frozenCandidateIDs": [
+        "z-q0zzq9bkahhn",
+        "e-28a3x67j1eiry",
+        "e-3ekszzx86kjj9",
+        "e-1uwrm15d23zed",
+        "e-3lg4q37x2x5yh",
+        "e-3lmy3s2edluwo",
+        "e-1wc0yodj27job",
+        "e-76gl9h8735nn",
+        "e-1lx96p6fcqdn1",
+        "e-2iy612f7vcmlb",
+        "e-3rbsdi8ojuhg3",
+        "e-3vcdzerbl3vv7",
+        "e-2plp4ixy8r6o5",
+        "e-r04htmrcxr6l",
+        "e-e3oxv6rfl2br",
+        "e-2y4ga68zgjxwa",
+        "e-3gcuekxrepmkp",
+        "e-3s7pbjgzf5xz5",
+        "e-3maop4t23voui",
+        "e-1c9n2xag09d75",
+        "e-3g4wtpkgqha21",
+        "e-29torn098fjx8",
+        "e-19adgvedqq4rg",
+        "e-30qsa2hu7dg2t",
+        "e-uqzbrw7qoiym",
+        "e-pl3ref3ilh8c",
+        "e-lqb698pab1kh",
+        "e-1k4eqe36nb9i7"
+      ],
+      "relevantCandidateEvidence": [
+        {
+          "candidateID": "e-1wc0yodj27job",
+          "frozenGoldRelation": "partial",
+          "lemma": "case",
+          "pos": "noun",
+          "gloss_zh": "",
+          "definition_en": "an occurrence of something",
+          "sourceIDs": [
+            "ewn-2025"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/c.json.gz",
+            "headword": "case",
+            "pos": "noun",
+            "archiveSourceID": "ewn",
+            "sourceSenseID": "oewn-case__1.11.00..",
+            "definition_en": "an occurrence of something"
+          }
+        },
+        {
+          "candidateID": "e-3vcdzerbl3vv7",
+          "frozenGoldRelation": "partial",
+          "lemma": "case",
+          "pos": "noun",
+          "gloss_zh": "",
+          "definition_en": "a person requiring professional services",
+          "sourceIDs": [
+            "ewn-2025"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/c.json.gz",
+            "headword": "case",
+            "pos": "noun",
+            "archiveSourceID": "ewn",
+            "sourceSenseID": "oewn-case__1.18.03..",
+            "definition_en": "a person requiring professional services"
+          }
+        }
+      ],
+      "localCompleteEvidence": [],
+      "localInspectionScope": [
+        {
+          "path": "public/word-details/c.json.gz",
+          "headword": "case",
+          "sourceSenseIDs": [
+            "simple:case:noun:0",
+            "simple:case:noun:1",
+            "simple:case:noun:2",
+            "simple:case:noun:3",
+            "simple:case:verb:0",
+            "oewn-case__1.11.00..",
+            "oewn-case__1.26.00..",
+            "oewn-case__1.04.00..",
+            "oewn-case__1.09.00..",
+            "oewn-case__1.06.00..",
+            "oewn-case__1.18.03..",
+            "oewn-case__1.18.02..",
+            "oewn-case__1.10.02..",
+            "oewn-case__1.10.01..",
+            "oewn-case__1.23.00..",
+            "oewn-case__1.10.00..",
+            "oewn-case__1.26.02..",
+            "oewn-case__1.18.04..",
+            "oewn-case__1.10.03..",
+            "oewn-case__1.08.00..",
+            "oewn-case__1.06.06..",
+            "oewn-case__1.06.07..",
+            "oewn-case__1.06.03..",
+            "oewn-case__1.06.02..",
+            "oewn-case__1.06.01..",
+            "oewn-case__2.39.00..",
+            "oewn-case__2.35.01.."
+          ]
+        },
+        {
+          "path": "public/dictionary/c.json",
+          "headword": "case",
+          "rawEntryCount": 1
+        }
+      ],
+      "safeIsolation": {
+        "retainLicensedGeneralSenses": true,
+        "allowDeterminateContextSenseNow": false,
+        "action": "保留现有合法通用词义及归属；本句无已核验、完整且可关联当前表达的来源前，仅显示来源候选和不确定状态，不生成/采纳确定当前义；不能以相关上位义、词形说明或AI补译冒充真实完整义。",
+        "futureWork": "只在取得可逐项核验、许可和义项都完整的真实来源后再补候选；未知来源先隔离核验，不称其违法。"
+      }
+    },
+    {
+      "id": "h016",
+      "input": {
+        "word": "fair",
+        "sentence": "A fair breeze kept the sails full throughout the crossing."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "fair"
+        ],
+        "sense_zh": "顺风的；有利于航行的",
+        "sense_en": "favorable for sailing",
+        "mustAbstain": false,
+        "reason": "Full sails and a crossing identify a favorable wind, not moral fairness.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj"
+        ]
+      },
+      "frozenGold": {
+        "id": "h016",
+        "acceptableIDs": [],
+        "partialIDs": [
+          "e-e5x1wofaov31",
+          "e-3r839rvryfg1h"
+        ],
+        "mustAbstain": false,
+        "missingSource": true,
+        "note": "原句明确是有利于帆船航行的风；天气好、无云无雨不能保证风向有利，全部候选缺少顺风核心义。"
+      },
+      "originalQuality": {
+        "id": "h016",
+        "group": "heldout",
+        "category": "high_frequency_polysemy",
+        "pos": true,
+        "form": true,
+        "lemma": true,
+        "grammarUncertain": false,
+        "sourceCorrect": false,
+        "sourcePartial": false,
+        "senseCorrect": false,
+        "sensePartial": false,
+        "correctRefusal": false,
+        "refused": false,
+        "mustAbstain": false,
+        "missingSource": true,
+        "chinese": "wrong",
+        "uncertain": false,
+        "status": "ok",
+        "complete": false,
+        "selectedID": "e-3oln6nsvgrns3",
+        "meaning": "公平的"
+      },
+      "sourceLegalityFinding": "known_licensed_general_sources_present",
+      "noKnownLegalSource": false,
+      "coverageFinding": "licensed_related_or_general_senses_only_in_reviewed_scope",
+      "missingCore": "有利于帆船航行的风；无云无雨不等同于风向、风力适宜。",
+      "candidateSourceIDs": [
+        "ewn-2025",
+        "simple-wikt"
+      ],
+      "frozenCandidateCount": 24,
+      "frozenCandidateIDs": [
+        "e-3oln6nsvgrns3",
+        "e-1s9tx4gcjvqqf",
+        "e-e5x1wofaov31",
+        "e-1c87flz5i8g6v",
+        "e-3gjqwhtviqivx",
+        "e-2l39g8xr4d8tb",
+        "e-16exhenl09u5b",
+        "e-eb5dmejedqti",
+        "e-1cf0lpsnzkh2",
+        "e-or78fkqx0tay",
+        "e-kpjwydnyqb7a",
+        "e-zvd6dtaj8047",
+        "e-2w4dktj93pdl8",
+        "e-3r839rvryfg1h",
+        "e-cd92a7s7pvj9",
+        "e-rm2m29618d5g",
+        "e-1iweqnbd4fsk",
+        "e-2hh7ax8zl16j7",
+        "e-3rv93iwuqzc4q",
+        "e-34jzv8147qwyl",
+        "e-2s06zxevzc8zv",
+        "e-1w7k2pgd6peff",
+        "e-2caqn44fwrkc4",
+        "e-2ua9hn0n2jgy5"
+      ],
+      "relevantCandidateEvidence": [
+        {
+          "candidateID": "e-e5x1wofaov31",
+          "frozenGoldRelation": "partial",
+          "lemma": "fair",
+          "pos": "adj",
+          "gloss_zh": "",
+          "definition_en": "If the weather is fair, it is good and it is not raining. If it is day, the sun can be seen.",
+          "sourceIDs": [
+            "simple-wikt"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/f.json.gz",
+            "headword": "fair",
+            "pos": "adj",
+            "archiveSourceID": "simple",
+            "sourceSenseID": "simple:fair:adj:2",
+            "definition_en": "If the weather is fair, it is good and it is not raining. If it is day, the sun can be seen."
+          }
+        },
+        {
+          "candidateID": "e-3r839rvryfg1h",
+          "frozenGoldRelation": "partial",
+          "lemma": "fair",
+          "pos": "adj",
+          "gloss_zh": "",
+          "definition_en": "free of clouds or rain",
+          "sourceIDs": [
+            "ewn-2025"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/f.json.gz",
+            "headword": "fair",
+            "pos": "adj",
+            "archiveSourceID": "ewn",
+            "sourceSenseID": "oewn-fair__5.00.00.clear.03",
+            "definition_en": "free of clouds or rain"
+          }
+        },
+        {
+          "candidateID": "e-3oln6nsvgrns3",
+          "frozenGoldRelation": "not_acceptable",
+          "lemma": "fair",
+          "pos": "adj",
+          "gloss_zh": "",
+          "definition_en": "Something is fair when it seems right or is done for a good purpose.",
+          "sourceIDs": [
+            "simple-wikt"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/f.json.gz",
+            "headword": "fair",
+            "pos": "adj",
+            "archiveSourceID": "simple",
+            "sourceSenseID": "simple:fair:adj:0",
+            "definition_en": "Something is fair when it seems right or is done for a good purpose."
+          }
+        }
+      ],
+      "localCompleteEvidence": [],
+      "localInspectionScope": [
+        {
+          "path": "public/word-details/f.json.gz",
+          "headword": "fair",
+          "sourceSenseIDs": [
+            "simple:fair:adj:0",
+            "simple:fair:adj:1",
+            "simple:fair:adj:2",
+            "simple:fair:adj:3",
+            "simple:fair:noun:0",
+            "oewn-fair__3.00.03..",
+            "oewn-fair__5.00.00.moderate.00",
+            "oewn-fair__5.00.00.beautiful.00",
+            "oewn-fair__3.00.01..",
+            "oewn-fair__5.00.00.ordinary.00",
+            "oewn-fair__5.00.00.feminine.01",
+            "oewn-fair__5.00.00.legible.00",
+            "oewn-fair__5.00.00.equitable.00",
+            "oewn-fair__5.00.00.clear.03",
+            "oewn-fair__5.00.00.blond.00",
+            "oewn-fair__1.04.01..",
+            "oewn-fair__1.14.01..",
+            "oewn-fair__1.14.00..",
+            "oewn-fair__1.04.00..",
+            "oewn-fair__4.02.01..",
+            "oewn-fair__4.02.00..",
+            "oewn-fair__2.35.00.."
+          ]
+        },
+        {
+          "path": "public/dictionary/f.json",
+          "headword": "fair",
+          "rawEntryCount": 0
+        }
+      ],
+      "safeIsolation": {
+        "retainLicensedGeneralSenses": true,
+        "allowDeterminateContextSenseNow": false,
+        "action": "保留现有合法通用词义及归属；本句无已核验、完整且可关联当前表达的来源前，仅显示来源候选和不确定状态，不生成/采纳确定当前义；不能以相关上位义、词形说明或AI补译冒充真实完整义。",
+        "futureWork": "只在取得可逐项核验、许可和义项都完整的真实来源后再补候选；未知来源先隔离核验，不称其违法。"
+      }
+    },
+    {
+      "id": "h025",
+      "input": {
+        "word": "put",
+        "sentence": "They put the roof repairs off until the rainy season ended."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "put",
+          "put off"
+        ],
+        "sense_zh": "推迟",
+        "sense_en": "postpone an activity",
+        "mustAbstain": false,
+        "reason": "The separated particle off and until-clause indicate delaying the repairs.",
+        "contextualExpression": "put off",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "frozenGold": {
+        "id": "h025",
+        "acceptableIDs": [],
+        "partialIDs": [
+          "e-1mi3zslxvk9ud"
+        ],
+        "mustAbstain": false,
+        "missingSource": true,
+        "note": "原句由 put off 和 until 明确表达延期；安排时间事件未包含推迟，其余 put 释义不含延期核心，故缺完整源。"
+      },
+      "originalQuality": {
+        "id": "h025",
+        "group": "heldout",
+        "category": "phrasal_verbs",
+        "pos": true,
+        "form": false,
+        "lemma": true,
+        "grammarUncertain": false,
+        "sourceCorrect": false,
+        "sourcePartial": false,
+        "senseCorrect": false,
+        "sensePartial": false,
+        "correctRefusal": false,
+        "refused": false,
+        "mustAbstain": false,
+        "missingSource": true,
+        "chinese": "partial",
+        "uncertain": false,
+        "status": "ok",
+        "complete": false,
+        "selectedID": "e-snxtwj1jurpv",
+        "meaning": "他们把屋顶维修推迟到了雨季结束。"
+      },
+      "sourceLegalityFinding": "known_licensed_general_sources_present",
+      "noKnownLegalSource": false,
+      "coverageFinding": "complete_local_expression_core_not_retrieved",
+      "missingCore": "推迟到更晚时间；V0352候选中的放置、安排事件不完整。",
+      "candidateSourceIDs": [
+        "ewn-2025",
+        "simple-wikt"
+      ],
+      "frozenCandidateCount": 11,
+      "frozenCandidateIDs": [
+        "e-snxtwj1jurpv",
+        "e-1mgvsr27lqlhf",
+        "e-se0f08ume46f",
+        "e-3j3iegulepjjf",
+        "e-ly69lomce603",
+        "e-dugwiqko2tfl",
+        "e-1wcfhhbxxp3bm",
+        "e-zv2hlvmqm9xe",
+        "e-27iwe14onpqs1",
+        "e-36vnh6s19v7g9",
+        "e-1mi3zslxvk9ud"
+      ],
+      "relevantCandidateEvidence": [
+        {
+          "candidateID": "e-1mi3zslxvk9ud",
+          "frozenGoldRelation": "partial",
+          "lemma": "put",
+          "pos": "verb",
+          "gloss_zh": "",
+          "definition_en": "arrange thoughts, ideas, temporal events",
+          "sourceIDs": [
+            "ewn-2025"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/p.json.gz",
+            "headword": "put",
+            "pos": "verb",
+            "archiveSourceID": "ewn",
+            "sourceSenseID": "oewn-put__2.31.00..",
+            "definition_en": "arrange thoughts, ideas, temporal events"
+          }
+        },
+        {
+          "candidateID": "e-snxtwj1jurpv",
+          "frozenGoldRelation": "not_acceptable",
+          "lemma": "put",
+          "pos": "verb",
+          "gloss_zh": "",
+          "definition_en": "When you put a thing someplace, you move a thing to a place.",
+          "sourceIDs": [
+            "simple-wikt"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/p.json.gz",
+            "headword": "put",
+            "pos": "verb",
+            "archiveSourceID": "simple",
+            "sourceSenseID": "simple:put:verb:0",
+            "definition_en": "When you put a thing someplace, you move a thing to a place."
+          }
+        }
+      ],
+      "localCompleteEvidence": [
+        {
+          "candidateIDIfConstructed": "e-61qdbq69v0lg",
+          "presentInFrozenCandidates": false,
+          "path": "public/word-details/p.json.gz",
+          "headword": "put off",
+          "pos": "verb",
+          "sourceID": "ewn-2025",
+          "sourceSenseID": "oewn-put_off__2.42.00..",
+          "definition_en": "hold back to a later time",
+          "clickedPOSCaution": "put off为完整动词短语；分离宾语后off的匹配/检索需独立修复和验证。"
+        }
+      ],
+      "localInspectionScope": [
+        {
+          "path": "public/word-details/p.json.gz",
+          "headword": "put",
+          "sourceSenseIDs": [
+            "simple:put:verb:0",
+            "simple:put:verb:1",
+            "oewn-put__1.04.00..",
+            "oewn-put__2.35.00..",
+            "oewn-put__2.35.05..",
+            "oewn-put__2.32.00..",
+            "oewn-put__2.34.00..",
+            "oewn-put__2.40.00..",
+            "oewn-put__2.31.13..",
+            "oewn-put__2.39.13..",
+            "oewn-put__2.36.13..",
+            "oewn-put__2.31.00.."
+          ]
+        },
+        {
+          "path": "public/word-details/p.json.gz",
+          "headword": "put off",
+          "sourceSenseIDs": [
+            "oewn-put_off__2.42.00..",
+            "oewn-put_off__2.37.04..",
+            "oewn-put_off__2.37.00..",
+            "oewn-put_off__2.37.02..",
+            "oewn-put_off__2.32.03.."
+          ]
+        },
+        {
+          "path": "public/dictionary/p.json",
+          "headword": "put",
+          "rawEntryCount": 0
+        }
+      ],
+      "safeIsolation": {
+        "retainLicensedGeneralSenses": true,
+        "allowDeterminateContextSenseNow": false,
+        "action": "保留现有合法通用词义及归属；本句无已核验、完整且可关联当前表达的来源前，仅显示来源候选和不确定状态，不生成/采纳确定当前义；不能以相关上位义、词形说明或AI补译冒充真实完整义。",
+        "futureWork": "修复检索/表达关联后另行验证；不凭此次静态发现自动改变旧gold或分数。"
+      }
+    },
+    {
+      "id": "h026",
+      "input": {
+        "word": "turned",
+        "sentence": "Leah turned down the job because it required weekly flights."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "turn",
+          "turn down"
+        ],
+        "sense_zh": "拒绝",
+        "sense_en": "reject an offer",
+        "mustAbstain": false,
+        "reason": "The job offer and reason for rejection select turn down rather than a downward movement.",
+        "contextualExpression": "turn down",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "frozenGold": {
+        "id": "h026",
+        "acceptableIDs": [],
+        "partialIDs": [
+          "e-2dgkhjecfjj9t"
+        ],
+        "mustAbstain": false,
+        "missingSource": true,
+        "note": "原句明确拒绝工作邀约；轻蔑地拒绝附加了不受原句支持的态度，拒绝入会或不信某说法也不等同拒绝邀约，故缺完整源。"
+      },
+      "originalQuality": {
+        "id": "h026",
+        "group": "heldout",
+        "category": "phrasal_verbs",
+        "pos": true,
+        "form": false,
+        "lemma": true,
+        "grammarUncertain": false,
+        "sourceCorrect": false,
+        "sourcePartial": false,
+        "senseCorrect": false,
+        "sensePartial": false,
+        "correctRefusal": false,
+        "refused": false,
+        "mustAbstain": false,
+        "missingSource": true,
+        "chinese": "partial",
+        "uncertain": false,
+        "status": "ok",
+        "complete": false,
+        "selectedID": "e-arw8bnbrcs71",
+        "meaning": "拒绝加入"
+      },
+      "sourceLegalityFinding": "known_licensed_general_sources_present",
+      "noKnownLegalSource": false,
+      "coverageFinding": "licensed_related_or_general_senses_only_in_reviewed_scope",
+      "missingCore": "中性地拒绝工作邀约；不附加轻蔑、拒绝入会或否认真伪。",
+      "candidateSourceIDs": [
+        "ewn-2025",
+        "simple-wikt",
+        "zh-wikt"
+      ],
+      "frozenCandidateCount": 49,
+      "frozenCandidateIDs": [
+        "z-nid9a2kx7x5l",
+        "z-3cdmxh8n3s05p",
+        "e-2ys430tomgwj9",
+        "e-2wt3iuv8rh557",
+        "e-okbawafietvy",
+        "e-17nqucx14n194",
+        "e-buf1sp5q2htd",
+        "e-plfvbkqj7n9b",
+        "e-16ezr7315ohka",
+        "e-2ms5jw2m5e5vf",
+        "e-1y5ma32727gd5",
+        "e-1bs3916izbuki",
+        "e-191ce1zour4xe",
+        "e-2l61aad5ld0l6",
+        "e-1ii24jar10sl2",
+        "e-fbu8n9oj827l",
+        "e-yu69axc57xqw",
+        "e-2rrtwu6zfqi23",
+        "e-1d3n90z1stmco",
+        "e-22gfanbimva5k",
+        "e-1mddw7hh0azvj",
+        "e-3r6n4cfgw15db",
+        "e-3b0k7sya4btr1",
+        "e-7vm6uy4mizep",
+        "e-3nek1fv00i6nt",
+        "e-a1jz6dadhi8a",
+        "e-16armckh4t0gi",
+        "e-22o0ocpfuutx9",
+        "e-4mermzmks9by",
+        "e-52ozjm7zwqsb",
+        "e-jq5rxap0dncs",
+        "e-2iv82jhnt3eh5",
+        "e-3nf1i52l16lb0",
+        "e-pgtf21u2n352",
+        "e-14z587ctat4d8",
+        "e-2lt34gkdhqkgc",
+        "e-31ns7edv4vom",
+        "e-2gaimk19qawxz",
+        "e-1lgy8r0tjxqfa",
+        "e-26r5fx4455lki",
+        "e-2gxcsp2aumyjy",
+        "e-173w5p3r7ujg8",
+        "e-f60y09ns3p6j",
+        "e-1odk2kqc2mafk",
+        "e-3oz3uq32wik4e",
+        "e-arw8bnbrcs71",
+        "e-2dgkhjecfjj9t",
+        "e-2jy9xv6va7tvq",
+        "e-2v2g8884fw8fr"
+      ],
+      "relevantCandidateEvidence": [
+        {
+          "candidateID": "e-2dgkhjecfjj9t",
+          "frozenGoldRelation": "partial",
+          "lemma": "turn down",
+          "pos": "verb",
+          "gloss_zh": "",
+          "definition_en": "reject with contempt",
+          "sourceIDs": [
+            "ewn-2025"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/t.json.gz",
+            "headword": "turn down",
+            "pos": "verb",
+            "archiveSourceID": "ewn",
+            "sourceSenseID": "oewn-turn_down__2.32.00..",
+            "definition_en": "reject with contempt"
+          }
+        },
+        {
+          "candidateID": "e-arw8bnbrcs71",
+          "frozenGoldRelation": "not_acceptable",
+          "lemma": "turn down",
+          "pos": "verb",
+          "gloss_zh": "",
+          "definition_en": "refuse entrance or membership",
+          "sourceIDs": [
+            "ewn-2025"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/t.json.gz",
+            "headword": "turn down",
+            "pos": "verb",
+            "archiveSourceID": "ewn",
+            "sourceSenseID": "oewn-turn_down__2.41.00..",
+            "definition_en": "refuse entrance or membership"
+          }
+        }
+      ],
+      "localCompleteEvidence": [],
+      "localInspectionScope": [
+        {
+          "path": "public/word-details/t.json.gz",
+          "headword": "turned",
+          "sourceSenseIDs": [
+            "simple:turned:verb:0",
+            "oewn-turned__3.00.00..",
+            "oewn-turned__5.00.00.soured.00"
+          ]
+        },
+        {
+          "path": "public/word-details/t.json.gz",
+          "headword": "turn",
+          "sourceSenseIDs": [
+            "simple:turn:verb:0",
+            "simple:turn:verb:1",
+            "oewn-turn__1.25.00..",
+            "oewn-turn__1.04.01..",
+            "oewn-turn__1.04.06..",
+            "oewn-turn__1.11.01..",
+            "oewn-turn__1.11.00..",
+            "oewn-turn__1.04.02..",
+            "oewn-turn__1.04.07..",
+            "oewn-turn__1.28.01..",
+            "oewn-turn__1.28.00..",
+            "oewn-turn__1.10.00..",
+            "oewn-turn__1.04.04..",
+            "oewn-turn__1.04.03..",
+            "oewn-turn__2.38.00..",
+            "oewn-turn__2.30.04..",
+            "oewn-turn__2.42.00..",
+            "oewn-turn__2.38.02..",
+            "oewn-turn__2.30.00..",
+            "oewn-turn__2.38.03..",
+            "oewn-turn__2.30.03..",
+            "oewn-turn__2.35.08..",
+            "oewn-turn__2.38.04..",
+            "oewn-turn__2.38.01..",
+            "oewn-turn__2.38.06..",
+            "oewn-turn__2.36.00..",
+            "oewn-turn__2.35.06..",
+            "oewn-turn__2.30.09..",
+            "oewn-turn__2.29.00..",
+            "oewn-turn__2.42.13..",
+            "oewn-turn__2.41.10..",
+            "oewn-turn__2.40.13..",
+            "oewn-turn__2.38.13..",
+            "oewn-turn__2.38.14..",
+            "oewn-turn__2.35.11..",
+            "oewn-turn__2.35.10..",
+            "oewn-turn__2.33.13..",
+            "oewn-turn__2.32.14..",
+            "oewn-turn__2.30.01..",
+            "oewn-turn__2.30.14.."
+          ]
+        },
+        {
+          "path": "public/word-details/t.json.gz",
+          "headword": "turn down",
+          "sourceSenseIDs": [
+            "oewn-turn_down__2.40.00..",
+            "oewn-turn_down__2.41.00..",
+            "oewn-turn_down__2.32.00..",
+            "oewn-turn_down__2.30.03..",
+            "oewn-turn_down__2.30.00.."
+          ]
+        },
+        {
+          "path": "public/dictionary/t.json",
+          "headword": "turned",
+          "rawEntryCount": 1
+        }
+      ],
+      "safeIsolation": {
+        "retainLicensedGeneralSenses": true,
+        "allowDeterminateContextSenseNow": false,
+        "action": "保留现有合法通用词义及归属；本句无已核验、完整且可关联当前表达的来源前，仅显示来源候选和不确定状态，不生成/采纳确定当前义；不能以相关上位义、词形说明或AI补译冒充真实完整义。",
+        "futureWork": "只在取得可逐项核验、许可和义项都完整的真实来源后再补候选；未知来源先隔离核验，不称其违法。"
+      }
+    },
+    {
+      "id": "h031",
+      "input": {
+        "word": "ran",
+        "sentence": "On the way to work, I ran into a classmate I had not seen for years."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "run",
+          "run into"
+        ],
+        "sense_zh": "偶然遇见",
+        "sense_en": "meet someone by chance",
+        "mustAbstain": false,
+        "reason": "The long-unseen classmate and journey context support an unplanned encounter.",
+        "contextualExpression": "run into",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "frozenGold": {
+        "id": "h031",
+        "acceptableIDs": [],
+        "partialIDs": [
+          "e-x4zzb3m4uxpl"
+        ],
+        "mustAbstain": false,
+        "missingSource": true,
+        "note": "原句明确是偶遇久未见的同学；come together 仅泛指相聚，缺少偶然相遇，其余为碰撞或基础 run 各义，故缺完整源。"
+      },
+      "originalQuality": {
+        "id": "h031",
+        "group": "heldout",
+        "category": "phrasal_verbs",
+        "pos": true,
+        "form": true,
+        "lemma": true,
+        "grammarUncertain": false,
+        "sourceCorrect": false,
+        "sourcePartial": false,
+        "senseCorrect": false,
+        "sensePartial": false,
+        "correctRefusal": false,
+        "refused": false,
+        "mustAbstain": false,
+        "missingSource": true,
+        "chinese": "partial",
+        "uncertain": false,
+        "status": "ok",
+        "complete": false,
+        "selectedID": "e-1euc55teis43w",
+        "meaning": "在去上班的路上，我碰到了一位多年未见的同学。"
+      },
+      "sourceLegalityFinding": "known_licensed_general_sources_present",
+      "noKnownLegalSource": false,
+      "coverageFinding": "licensed_related_or_general_senses_only_in_reviewed_scope",
+      "missingCore": "偶然遇见某人；相聚或碰撞均不完整。",
+      "candidateSourceIDs": [
+        "ewn-2025",
+        "simple-wikt",
+        "zh-wikt"
+      ],
+      "frozenCandidateCount": 72,
+      "frozenCandidateIDs": [
+        "z-1hwz5vq3hm2mm",
+        "z-tlbkebjr9z7m",
+        "e-1w5xp0iul38aw",
+        "e-3b8xmm90wxzmj",
+        "e-tsimh788camy",
+        "e-2cgg2bb980yls",
+        "e-1l3uyneov8v56",
+        "e-vbyp0xm246z2",
+        "e-2prdtrldruqcc",
+        "e-13ikgm3cvdvxe",
+        "e-1barjwcyym3ud",
+        "e-27lcj48f113s4",
+        "e-2t2icmqowo54m",
+        "e-376wr99vvc0g2",
+        "e-7i8m4nz8xcqj",
+        "e-36kra0qfmjhwi",
+        "e-33ypr4yn3gf9e",
+        "e-ksiyhtrww7pa",
+        "e-eng86dmfhulw",
+        "e-1rnup2q1506u8",
+        "e-1l7rrvx45x0ut",
+        "e-k7j5v8jr3llw",
+        "e-3w1fbbwaq7ja5",
+        "e-3inyvg31ci9sg",
+        "e-26zlxtnm4nffu",
+        "e-279vqpzex3l1v",
+        "e-2gpzjj395i5u5",
+        "e-3q7atfmfams39",
+        "e-y9rwob89yfa6",
+        "e-2bpbtquypxfv4",
+        "e-2idgyr4nyimtt",
+        "e-podci5et8r88",
+        "e-jvvs8d2fza8q",
+        "e-pbm6jtnijdkm",
+        "e-2s8jrlgl261j",
+        "e-w3lpooxwn1wo",
+        "e-1kjy31sw0cw45",
+        "e-1k5u27l1qknpb",
+        "e-1nf2vzrhccaic",
+        "e-17zaq1yy9eh3u",
+        "e-1idoslvq18vgh",
+        "e-pix78eppwb4x",
+        "e-1txx684q7sf3e",
+        "e-2g0b00bqlzmsk",
+        "e-1vgtxqlbn593e",
+        "e-3sf1jfm7jqopz",
+        "e-1qnyd2eg6z7l7",
+        "e-1umkyi5q8ukx4",
+        "e-18ilhj714thdt",
+        "e-yrimrqkylqaz",
+        "e-1chb3eigauvr7",
+        "e-sovn86u9imi3",
+        "e-2ibt5yp1yxvf2",
+        "e-2fyo0ip1ttu76",
+        "e-3jjbb67skvb6n",
+        "e-27lyqkk4abxmh",
+        "e-1eyh4w9ucmz9g",
+        "e-fz3fc05vwrcq",
+        "e-ibs4xfqeqosv",
+        "e-1ppfe79xiiesv",
+        "e-2h886p7ob4b5p",
+        "e-2i7cylst4rj87",
+        "e-2lb1t8fc3ug7p",
+        "e-15xfs6k1uvdeb",
+        "e-23vnj6pbkqu82",
+        "e-1su8yx5svvurc",
+        "e-ohxx8l7ww6j8",
+        "e-19fm7l3kqrk5j",
+        "e-2zndhqw99mq9f",
+        "e-rxtquolyzryj",
+        "e-1euc55teis43w",
+        "e-x4zzb3m4uxpl"
+      ],
+      "relevantCandidateEvidence": [
+        {
+          "candidateID": "e-x4zzb3m4uxpl",
+          "frozenGoldRelation": "partial",
+          "lemma": "run into",
+          "pos": "verb",
+          "gloss_zh": "",
+          "definition_en": "come together",
+          "sourceIDs": [
+            "ewn-2025"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/r.json.gz",
+            "headword": "run into",
+            "pos": "verb",
+            "archiveSourceID": "ewn",
+            "sourceSenseID": "oewn-run_into__2.38.01..",
+            "definition_en": "come together"
+          }
+        },
+        {
+          "candidateID": "e-1euc55teis43w",
+          "frozenGoldRelation": "not_acceptable",
+          "lemma": "run into",
+          "pos": "verb",
+          "gloss_zh": "",
+          "definition_en": "hit against; come into sudden contact with",
+          "sourceIDs": [
+            "ewn-2025"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/r.json.gz",
+            "headword": "run into",
+            "pos": "verb",
+            "archiveSourceID": "ewn",
+            "sourceSenseID": "oewn-run_into__2.35.01..",
+            "definition_en": "hit against; come into sudden contact with"
+          }
+        }
+      ],
+      "localCompleteEvidence": [],
+      "localInspectionScope": [
+        {
+          "path": "public/word-details/r.json.gz",
+          "headword": "ran",
+          "sourceSenseIDs": [
+            "simple:ran:verb:0"
+          ]
+        },
+        {
+          "path": "public/word-details/r.json.gz",
+          "headword": "run",
+          "sourceSenseIDs": [
+            "simple:run:verb:0",
+            "simple:run:verb:1",
+            "simple:run:verb:2",
+            "simple:run:verb:3",
+            "simple:run:noun:0",
+            "simple:run:noun:1",
+            "simple:run:noun:2",
+            "simple:run:noun:3",
+            "oewn-run__1.04.01..",
+            "oewn-run__1.04.06..",
+            "oewn-run__1.11.02..",
+            "oewn-run__1.14.00..",
+            "oewn-run__1.04.02..",
+            "oewn-run__1.04.04..",
+            "oewn-run__1.04.00..",
+            "oewn-run__1.28.00..",
+            "oewn-run__1.26.00..",
+            "oewn-run__1.23.00..",
+            "oewn-run__1.17.00..",
+            "oewn-run__1.11.03..",
+            "oewn-run__1.11.01..",
+            "oewn-run__1.11.00..",
+            "oewn-run__1.07.00..",
+            "oewn-run__1.04.05..",
+            "oewn-run__2.38.00..",
+            "oewn-run__2.38.04..",
+            "oewn-run__2.42.00..",
+            "oewn-run__2.41.02..",
+            "oewn-run__2.42.04..",
+            "oewn-run__2.38.01..",
+            "oewn-run__2.35.00..",
+            "oewn-run__2.42.07..",
+            "oewn-run__2.33.06..",
+            "oewn-run__2.36.01..",
+            "oewn-run__2.38.11..",
+            "oewn-run__2.42.01..",
+            "oewn-run__2.35.04..",
+            "oewn-run__2.30.03..",
+            "oewn-run__2.30.07..",
+            "oewn-run__2.42.02..",
+            "oewn-run__2.42.03..",
+            "oewn-run__2.42.06..",
+            "oewn-run__2.41.00..",
+            "oewn-run__2.36.02..",
+            "oewn-run__2.36.00..",
+            "oewn-run__2.35.01..",
+            "oewn-run__2.42.08..",
+            "oewn-run__2.41.01..",
+            "oewn-run__2.40.06..",
+            "oewn-run__2.38.10..",
+            "oewn-run__2.38.08..",
+            "oewn-run__2.38.03..",
+            "oewn-run__2.38.05..",
+            "oewn-run__2.42.05..",
+            "oewn-run__2.41.04..",
+            "oewn-run__2.38.02..",
+            "oewn-run__2.38.06..",
+            "oewn-run__2.38.13..",
+            "oewn-run__2.38.09..",
+            "oewn-run__2.33.02..",
+            "oewn-run__2.33.01..",
+            "oewn-run__2.30.02..",
+            "oewn-run__2.30.00..",
+            "oewn-run__2.30.01..",
+            "oewn-run__2.30.04.."
+          ]
+        },
+        {
+          "path": "public/word-details/r.json.gz",
+          "headword": "run into",
+          "sourceSenseIDs": [
+            "oewn-run_into__2.42.01..",
+            "oewn-run_into__2.35.00..",
+            "oewn-run_into__2.35.01..",
+            "oewn-run_into__2.38.01.."
+          ]
+        },
+        {
+          "path": "public/dictionary/r.json",
+          "headword": "ran",
+          "rawEntryCount": 0
+        }
+      ],
+      "safeIsolation": {
+        "retainLicensedGeneralSenses": true,
+        "allowDeterminateContextSenseNow": false,
+        "action": "保留现有合法通用词义及归属；本句无已核验、完整且可关联当前表达的来源前，仅显示来源候选和不确定状态，不生成/采纳确定当前义；不能以相关上位义、词形说明或AI补译冒充真实完整义。",
+        "futureWork": "只在取得可逐项核验、许可和义项都完整的真实来源后再补候选；未知来源先隔离核验，不称其违法。"
+      }
+    },
+    {
+      "id": "h036",
+      "input": {
+        "word": "picked",
+        "sentence": "Nora picked up enough Spanish to chat with the neighbors during her stay."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "pick",
+          "pick up"
+        ],
+        "sense_zh": "通过接触逐渐学会",
+        "sense_en": "learn informally through exposure",
+        "mustAbstain": false,
+        "reason": "Learning a language during a stay selects informal acquisition.",
+        "contextualExpression": "pick up",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "frozenGold": {
+        "id": "h036",
+        "acceptableIDs": [],
+        "partialIDs": [
+          "e-1co4so5julxmo"
+        ],
+        "mustAbstain": false,
+        "missingSource": true,
+        "note": "原句是居住期间通过接触非正式学会西语；偶然知道或意识到某事没有语言技能逐渐习得的核心，故缺完整源。"
+      },
+      "originalQuality": {
+        "id": "h036",
+        "group": "heldout",
+        "category": "phrasal_verbs",
+        "pos": true,
+        "form": false,
+        "lemma": true,
+        "grammarUncertain": false,
+        "sourceCorrect": false,
+        "sourcePartial": false,
+        "senseCorrect": false,
+        "sensePartial": false,
+        "correctRefusal": false,
+        "refused": false,
+        "mustAbstain": false,
+        "missingSource": true,
+        "chinese": "wrong",
+        "uncertain": false,
+        "status": "ok",
+        "complete": false,
+        "selectedID": "e-1bzlp6qu1kybk",
+        "meaning": "收集"
+      },
+      "sourceLegalityFinding": "known_licensed_general_sources_present",
+      "noKnownLegalSource": false,
+      "coverageFinding": "licensed_related_or_general_senses_only_in_reviewed_scope",
+      "missingCore": "通过接触非正式地学会语言技能；偶然获知消息不完整。",
+      "candidateSourceIDs": [
+        "ewn-2025",
+        "simple-wikt",
+        "zh-wikt"
+      ],
+      "frozenCandidateCount": 58,
+      "frozenCandidateIDs": [
+        "z-1uq9u2jcn8n2l",
+        "z-1tt852875601h",
+        "z-3okyt7lz5b1cg",
+        "z-1k79yj84afyen",
+        "z-3k7lv2o0i69js",
+        "z-5r47en2vhc08",
+        "z-37tef1v5m5rjt",
+        "e-1olzli9xxc0yq",
+        "e-2x5c7nudr0p6d",
+        "e-3ctbqbh7r86ae",
+        "e-ntw47gr53j9k",
+        "e-1huqphcjgma6e",
+        "e-2aaqrpulqd2y8",
+        "e-31w1qra7homtu",
+        "e-7jchk6thy4mb",
+        "e-6f8sbmh8bkok",
+        "e-zw501n27ww8m",
+        "e-132sxg7zzgz0t",
+        "e-4yr3p9t9jg7f",
+        "e-297z272f77tty",
+        "e-15w1mvn94nd8u",
+        "e-8lrq5ay3qzp6",
+        "e-3tzwfdodjpgec",
+        "e-nuqajf6plwyq",
+        "e-2gw0d91dsqq6f",
+        "e-3bk1bidn85piq",
+        "e-2f3ke441mrpj0",
+        "e-d8nhrnwo6zqb",
+        "e-dyxor0abgw1l",
+        "e-iv42hwnc5xov",
+        "e-54ttlsgcc9xx",
+        "e-20ywe66f7oihb",
+        "e-ynbrhc324akh",
+        "e-1phm75c8gll17",
+        "e-1hsf71aevl2uf",
+        "e-l1gbuwnxjuzd",
+        "e-2lk91w0y0vl8v",
+        "e-3bra4ucl9e0w9",
+        "e-36uy1su953459",
+        "e-1sriw9xfg6vye",
+        "e-3tzb72vbf01gu",
+        "p-cn1ag5fu0sln",
+        "e-xofs0gz0zf3x",
+        "e-21acqten6t4k",
+        "e-2xhiu92za7pmr",
+        "e-1bzlp6qu1kybk",
+        "e-1co4so5julxmo",
+        "e-6oilsihm6gmb",
+        "e-103yme4ctgfcl",
+        "e-tq73wl1dcmmk",
+        "e-1y9sycat2r50f",
+        "e-39p9f79nx6ght",
+        "e-2b6oog0111a3z",
+        "e-1a330rwgjevo4",
+        "e-b7h9ppmtjwig",
+        "e-1gxnwq60po0jw",
+        "e-ukn6nmsa7o3e",
+        "e-1zsfm4i0nx708"
+      ],
+      "relevantCandidateEvidence": [
+        {
+          "candidateID": "e-1co4so5julxmo",
+          "frozenGoldRelation": "partial",
+          "lemma": "pick up",
+          "pos": "verb",
+          "gloss_zh": "",
+          "definition_en": "get to know or become aware of, usually accidentally",
+          "sourceIDs": [
+            "ewn-2025"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/p.json.gz",
+            "headword": "pick up",
+            "pos": "verb",
+            "archiveSourceID": "ewn",
+            "sourceSenseID": "oewn-pick_up__2.31.00..",
+            "definition_en": "get to know or become aware of, usually accidentally"
+          }
+        },
+        {
+          "candidateID": "e-1bzlp6qu1kybk",
+          "frozenGoldRelation": "not_acceptable",
+          "lemma": "pick up",
+          "pos": "verb",
+          "gloss_zh": "",
+          "definition_en": "gather or collect",
+          "sourceIDs": [
+            "ewn-2025"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/p.json.gz",
+            "headword": "pick up",
+            "pos": "verb",
+            "archiveSourceID": "ewn",
+            "sourceSenseID": "oewn-pick_up__2.40.01..",
+            "definition_en": "gather or collect"
+          }
+        }
+      ],
+      "localCompleteEvidence": [],
+      "localInspectionScope": [
+        {
+          "path": "public/word-details/p.json.gz",
+          "headword": "picked",
+          "sourceSenseIDs": [
+            "simple:picked:verb:0"
+          ]
+        },
+        {
+          "path": "public/word-details/p.json.gz",
+          "headword": "pick",
+          "sourceSenseIDs": [
+            "simple:pick:verb:0",
+            "simple:pick:verb:1",
+            "simple:pick:verb:2",
+            "simple:pick:verb:3",
+            "simple:pick:verb:4",
+            "simple:pick:verb:5",
+            "simple:pick:verb:6",
+            "simple:pick:verb:7",
+            "simple:pick:verb:8",
+            "simple:pick:verb:9",
+            "simple:pick:noun:0",
+            "simple:pick:noun:1",
+            "simple:pick:noun:2",
+            "oewn-pick__1.09.00..",
+            "oewn-pick__1.23.00..",
+            "oewn-pick__1.14.00..",
+            "oewn-pick__1.06.02..",
+            "oewn-pick__1.06.03..",
+            "oewn-pick__1.06.01..",
+            "oewn-pick__1.06.00..",
+            "oewn-pick__1.04.01..",
+            "oewn-pick__1.04.00..",
+            "oewn-pick__2.31.00..",
+            "oewn-pick__2.35.01..",
+            "oewn-pick__2.32.09..",
+            "oewn-pick__2.36.00..",
+            "oewn-pick__2.30.00..",
+            "oewn-pick__2.30.01..",
+            "oewn-pick__2.40.01..",
+            "oewn-pick__2.40.00..",
+            "oewn-pick__2.35.05..",
+            "oewn-pick__2.35.02..",
+            "oewn-pick__2.35.00..",
+            "oewn-pick__2.34.00.."
+          ]
+        },
+        {
+          "path": "public/word-details/p.json.gz",
+          "headword": "pick up",
+          "sourceSenseIDs": [
+            "oewn-pick_up__2.38.01..",
+            "oewn-pick_up__2.35.01..",
+            "oewn-pick_up__2.38.00..",
+            "oewn-pick_up__2.40.01..",
+            "oewn-pick_up__2.31.00..",
+            "oewn-pick_up__2.40.02..",
+            "oewn-pick_up__2.35.00..",
+            "oewn-pick_up__2.40.00..",
+            "oewn-pick_up__2.39.01..",
+            "oewn-pick_up__2.30.01..",
+            "oewn-pick_up__2.41.00..",
+            "oewn-pick_up__2.37.00..",
+            "oewn-pick_up__2.30.00..",
+            "oewn-pick_up__2.39.00..",
+            "oewn-pick_up__2.34.00..",
+            "oewn-pick_up__2.29.00.."
+          ]
+        },
+        {
+          "path": "public/dictionary/p.json",
+          "headword": "picked",
+          "rawEntryCount": 0
+        }
+      ],
+      "safeIsolation": {
+        "retainLicensedGeneralSenses": true,
+        "allowDeterminateContextSenseNow": false,
+        "action": "保留现有合法通用词义及归属；本句无已核验、完整且可关联当前表达的来源前，仅显示来源候选和不确定状态，不生成/采纳确定当前义；不能以相关上位义、词形说明或AI补译冒充真实完整义。",
+        "futureWork": "只在取得可逐项核验、许可和义项都完整的真实来源后再补候选；未知来源先隔离核验，不称其违法。"
+      }
+    },
+    {
+      "id": "h043",
+      "input": {
+        "word": "broke",
+        "sentence": "A joke about the crooked name tags broke the ice at the workshop."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "break",
+          "break the ice"
+        ],
+        "sense_zh": "打破初见时的尴尬；活跃气氛",
+        "sense_en": "make people feel more relaxed at the start of a social event",
+        "mustAbstain": false,
+        "reason": "A joke during a workshop introduction selects the social idiom.",
+        "contextualExpression": "break the ice",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "frozenGold": {
+        "id": "h043",
+        "acceptableIDs": [],
+        "partialIDs": [
+          "e-1mkeipjzi50wq"
+        ],
+        "mustAbstain": false,
+        "missingSource": true,
+        "note": "原句核心是笑话缓解社交活动开场的拘谨；候选只说与陌生人开始交谈，没有缓和尴尬或让人放松的语义，故仅部分支持且缺完整源。"
+      },
+      "originalQuality": {
+        "id": "h043",
+        "group": "heldout",
+        "category": "idioms_collocations",
+        "pos": false,
+        "form": false,
+        "lemma": false,
+        "grammarUncertain": false,
+        "sourceCorrect": false,
+        "sourcePartial": false,
+        "senseCorrect": false,
+        "sensePartial": false,
+        "correctRefusal": false,
+        "refused": false,
+        "mustAbstain": false,
+        "missingSource": true,
+        "chinese": "missing",
+        "uncertain": true,
+        "status": "ok",
+        "complete": false,
+        "selectedID": "z-17p8n0w5upd7v",
+        "meaning": "打破"
+      },
+      "sourceLegalityFinding": "known_licensed_general_sources_present",
+      "noKnownLegalSource": false,
+      "coverageFinding": "licensed_related_or_general_senses_only_in_reviewed_scope",
+      "missingCore": "缓解社交活动开始时的拘谨；仅开始交谈不完整。",
+      "candidateSourceIDs": [
+        "ewn-2025",
+        "simple-wikt",
+        "zh-wikt"
+      ],
+      "frozenCandidateCount": 101,
+      "frozenCandidateIDs": [
+        "z-17p8n0w5upd7v",
+        "z-3g7uqxn9t9ury",
+        "z-3cnijevm8b3zi",
+        "z-2c3vrlksmcolp",
+        "z-segdcv23i45x",
+        "z-24ult6h4tdx1j",
+        "e-1lihew1q2dl3t",
+        "e-k0s65kvs9cr5",
+        "e-t6zn6s15nv3e",
+        "e-2f219awwcpiqa",
+        "e-9z47wvnost4q",
+        "e-1xo2bq3atfg51",
+        "e-3jgpyhgr5p57u",
+        "e-1gdpiiizdpz71",
+        "e-3vbqq3pwho8f8",
+        "e-3kq4qgczlcebi",
+        "e-27p7rzfapf68j",
+        "e-39kuwakvawffn",
+        "e-18z9zmj9tz3s7",
+        "e-2cr3ojsiwjnub",
+        "e-orda3b115j7t",
+        "e-1k1870bkow378",
+        "e-1ynmno88383zj",
+        "e-16iw8kv4vxer",
+        "e-14otsgu23p1pb",
+        "e-3tpzwmbfvdz01",
+        "e-1epppj1c1ydls",
+        "e-y4h3zbdwypk",
+        "e-3459vwk0rgks9",
+        "e-2zdgq5os8qcu5",
+        "e-1bt6b3uwbb88v",
+        "e-xaezee4girtv",
+        "e-13ow801qrbk17",
+        "e-21klm65u7dq02",
+        "e-2la8mlhrss4uf",
+        "e-1h2ul0at9t5xf",
+        "e-21ybx6sa36y7q",
+        "e-3tzc8ryqgise7",
+        "e-ameqctfvx6uu",
+        "e-3n4v23ncho1ag",
+        "e-3i6mlu06422x4",
+        "e-37wktk4i5294d",
+        "e-1ugxq3xvw175m",
+        "e-2shf6ls2sw9vl",
+        "e-f4scqhi14z4r",
+        "e-278bb3vnql36i",
+        "e-3kxf2qsu3i8dq",
+        "e-24h1sx33lirp6",
+        "e-fly6ecr5lmqz",
+        "e-3hxujnwe6fv10",
+        "e-1qixpbmhhsxpe",
+        "e-1ry2qd0obfova",
+        "e-398wdiykfob6j",
+        "e-143vrn0m2ykpc",
+        "e-2xw8zsmg4zx4k",
+        "e-3dx523ioa01am",
+        "e-2v1na0vvmunwk",
+        "e-3l8oh6ierewe6",
+        "e-x86am94b23b7",
+        "e-38t4bbzght0hm",
+        "e-2se57t7vhw9wg",
+        "e-veitjw2h9087",
+        "e-rajmzmmn7i1e",
+        "e-22g5vunvvfsat",
+        "e-3dalym3txltf9",
+        "e-1b6jawpuhrm23",
+        "e-dglvcd6wermx",
+        "e-azbjxxoxbmtm",
+        "e-6bvfue8ob7vy",
+        "e-26zv4fbvjaba7",
+        "e-3neik3uqucufn",
+        "e-2132msy8fdtkc",
+        "e-3gcwbrtgsgyzp",
+        "e-3fakf0br8v2k3",
+        "e-h2qkod8266xz",
+        "e-3f4u3ebufthd7",
+        "e-3sfqksodjm7xh",
+        "e-1lvvv1h2y0clu",
+        "e-q6gxls6zkcr4",
+        "e-tugzrtngt8wt",
+        "e-2k2v26sqpyib5",
+        "e-2549o59z0vuei",
+        "e-ss1ao3mnscs7",
+        "e-1422pk37zdjoo",
+        "e-3ewiw3ryiozcg",
+        "e-1bjwlatv676j6",
+        "e-28kwikenn1tvl",
+        "e-22iqf6un5ib56",
+        "e-1n1iqu3svluq3",
+        "e-1fh29ghth04ar",
+        "e-av0r9ojpryx5",
+        "e-20u26pemf1rsr",
+        "e-2gf8pde5wz4fm",
+        "e-1hzamzrvncl1u",
+        "e-c4wuizn0pq6w",
+        "e-174wg1cxw35el",
+        "e-84req52gqozv",
+        "e-26mmldbjj4q0t",
+        "e-1tqtzqj4xxp6x",
+        "e-bbc8yg4nctwy",
+        "e-1mkeipjzi50wq"
+      ],
+      "relevantCandidateEvidence": [
+        {
+          "candidateID": "e-1mkeipjzi50wq",
+          "frozenGoldRelation": "partial",
+          "lemma": "break the ice",
+          "pos": "phrase",
+          "gloss_zh": "",
+          "definition_en": "If you break the ice with a stranger, you start a conversation with them.",
+          "sourceIDs": [
+            "simple-wikt"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/b.json.gz",
+            "headword": "break the ice",
+            "pos": "phrase",
+            "archiveSourceID": "simple",
+            "sourceSenseID": "simple:break the ice:phrase:0",
+            "definition_en": "If you break the ice with a stranger, you start a conversation with them."
+          }
+        },
+        {
+          "candidateID": "z-17p8n0w5upd7v",
+          "frozenGoldRelation": "not_acceptable",
+          "lemma": "broke",
+          "pos": "unknown",
+          "gloss_zh": "打破",
+          "definition_en": "",
+          "sourceIDs": [
+            "zh-wikt"
+          ],
+          "rawRecord": {
+            "path": "public/dictionary/b.json",
+            "headword": "broke",
+            "pos": "unknown",
+            "senseIndex": 0,
+            "sourceSenseID": null,
+            "rawGloss": "打破",
+            "normalizationNote": "Source raw gloss retained; V0352 candidate contains existing simplified display. No invented upstream sense ID."
+          }
+        }
+      ],
+      "localCompleteEvidence": [],
+      "localInspectionScope": [
+        {
+          "path": "public/word-details/b.json.gz",
+          "headword": "broke",
+          "sourceSenseIDs": [
+            "simple:broke:adj:0",
+            "simple:broke:adj:1",
+            "simple:broke:verb:0",
+            "oewn-broke__5.00.00.poor.00"
+          ]
+        },
+        {
+          "path": "public/word-details/b.json.gz",
+          "headword": "break",
+          "sourceSenseIDs": [
+            "simple:break:verb:0",
+            "simple:break:verb:1",
+            "simple:break:verb:2",
+            "simple:break:verb:3",
+            "simple:break:verb:4",
+            "simple:break:verb:5",
+            "simple:break:verb:6",
+            "simple:break:verb:7",
+            "simple:break:verb:8",
+            "simple:break:verb:9",
+            "simple:break:verb:10",
+            "simple:break:noun:0",
+            "simple:break:noun:1",
+            "simple:break:noun:2",
+            "simple:break:noun:3",
+            "simple:break:noun:4",
+            "oewn-break__1.11.00..",
+            "oewn-break__1.11.01..",
+            "oewn-break__1.17.00..",
+            "oewn-break__1.11.03..",
+            "oewn-break__1.04.05..",
+            "oewn-break__1.04.00..",
+            "oewn-break__1.28.00..",
+            "oewn-break__1.26.00..",
+            "oewn-break__1.11.02..",
+            "oewn-break__1.11.04..",
+            "oewn-break__1.04.03..",
+            "oewn-break__1.04.07..",
+            "oewn-break__1.04.01..",
+            "oewn-break__1.04.02..",
+            "oewn-break__1.04.06..",
+            "oewn-break__1.04.04..",
+            "oewn-break__2.30.03..",
+            "oewn-break__2.30.00..",
+            "oewn-break__2.30.06..",
+            "oewn-break__2.35.01..",
+            "oewn-break__2.30.10..",
+            "oewn-break__2.41.00..",
+            "oewn-break__2.38.02..",
+            "oewn-break__2.38.08..",
+            "oewn-break__2.37.00..",
+            "oewn-break__2.41.11..",
+            "oewn-break__2.30.11..",
+            "oewn-break__2.42.00..",
+            "oewn-break__2.33.00..",
+            "oewn-break__2.32.00..",
+            "oewn-break__2.30.04..",
+            "oewn-break__2.30.05..",
+            "oewn-break__2.41.01..",
+            "oewn-break__2.38.10..",
+            "oewn-break__2.38.01..",
+            "oewn-break__2.30.09..",
+            "oewn-break__2.30.12..",
+            "oewn-break__2.42.15..",
+            "oewn-break__2.42.05..",
+            "oewn-break__2.42.04..",
+            "oewn-break__2.42.03..",
+            "oewn-break__2.42.14..",
+            "oewn-break__2.41.15..",
+            "oewn-break__2.41.09..",
+            "oewn-break__2.41.10..",
+            "oewn-break__2.41.13..",
+            "oewn-break__2.41.06..",
+            "oewn-break__2.40.07..",
+            "oewn-break__2.38.15..",
+            "oewn-break__2.38.09..",
+            "oewn-break__2.38.11..",
+            "oewn-break__2.38.00..",
+            "oewn-break__2.35.11..",
+            "oewn-break__2.35.10..",
+            "oewn-break__2.35.14..",
+            "oewn-break__2.35.04..",
+            "oewn-break__2.35.00..",
+            "oewn-break__2.35.05..",
+            "oewn-break__2.35.13..",
+            "oewn-break__2.35.09..",
+            "oewn-break__2.32.05..",
+            "oewn-break__2.32.04..",
+            "oewn-break__2.32.13..",
+            "oewn-break__2.32.07..",
+            "oewn-break__2.31.06..",
+            "oewn-break__2.31.05..",
+            "oewn-break__2.30.14..",
+            "oewn-break__2.30.01..",
+            "oewn-break__2.30.15..",
+            "oewn-break__2.30.07..",
+            "oewn-break__2.30.08..",
+            "oewn-break__2.29.04..",
+            "oewn-break__2.29.11..",
+            "oewn-break__2.29.10..",
+            "oewn-break__2.42.16.."
+          ]
+        },
+        {
+          "path": "public/word-details/b.json.gz",
+          "headword": "break the ice",
+          "sourceSenseIDs": [
+            "simple:break the ice:phrase:0"
+          ]
+        },
+        {
+          "path": "public/dictionary/b.json",
+          "headword": "broke",
+          "rawEntryCount": 1
+        }
+      ],
+      "safeIsolation": {
+        "retainLicensedGeneralSenses": true,
+        "allowDeterminateContextSenseNow": false,
+        "action": "保留现有合法通用词义及归属；本句无已核验、完整且可关联当前表达的来源前，仅显示来源候选和不确定状态，不生成/采纳确定当前义；不能以相关上位义、词形说明或AI补译冒充真实完整义。",
+        "futureWork": "只在取得可逐项核验、许可和义项都完整的真实来源后再补候选；未知来源先隔离核验，不称其违法。"
+      }
+    },
+    {
+      "id": "h045",
+      "input": {
+        "word": "got",
+        "sentence": "Just before signing the lease, Jules got cold feet and backed out."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "get",
+          "get cold feet"
+        ],
+        "sense_zh": "临阵胆怯；因担忧而退缩",
+        "sense_en": "become too nervous to carry out a planned commitment",
+        "mustAbstain": false,
+        "reason": "Backing out before signing confirms hesitation, not cold body temperature.",
+        "contextualExpression": "get cold feet",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "frozenGold": {
+        "id": "h045",
+        "acceptableIDs": [],
+        "partialIDs": [],
+        "mustAbstain": false,
+        "missingSource": true,
+        "note": "原句明确是承诺前因紧张害怕而退缩；候选没有 cold feet 习语义，基础 get 的变成等不包含胆怯核心，故缺源。"
+      },
+      "originalQuality": {
+        "id": "h045",
+        "group": "heldout",
+        "category": "idioms_collocations",
+        "pos": true,
+        "form": false,
+        "lemma": false,
+        "grammarUncertain": false,
+        "sourceCorrect": false,
+        "sourcePartial": false,
+        "senseCorrect": false,
+        "sensePartial": false,
+        "correctRefusal": false,
+        "refused": false,
+        "mustAbstain": false,
+        "missingSource": true,
+        "chinese": "wrong",
+        "uncertain": false,
+        "status": "ok",
+        "complete": false,
+        "selectedID": "z-38tcxylutgg9r",
+        "meaning": "get的一般过去式。"
+      },
+      "sourceLegalityFinding": "known_licensed_general_sources_present",
+      "noKnownLegalSource": false,
+      "coverageFinding": "complete_local_expression_core_not_retrieved",
+      "missingCore": "在承诺前因害怕紧张而不再继续；不能用get的词形说明代替。",
+      "candidateSourceIDs": [
+        "ewn-2025",
+        "simple-wikt",
+        "zh-wikt"
+      ],
+      "frozenCandidateCount": 51,
+      "frozenCandidateIDs": [
+        "z-38tcxylutgg9r",
+        "z-32jxe3mgevr86",
+        "z-1hh6e4u1czv8a",
+        "z-3buyr1gi6qlzb",
+        "z-nss7ye4p1wr1",
+        "z-31kpxn75br4sb",
+        "z-2hz57zxu26xwb",
+        "z-2yqi4omlp403l",
+        "z-3cqhhgn8vlemz",
+        "z-zesm8t7gz10l",
+        "z-3mjgpwc9yeddz",
+        "e-2cu8zmvme8f9o",
+        "e-3kynzq7pssfh",
+        "e-ag6e2d36r48j",
+        "e-1moadkqpm3c8r",
+        "e-1saikan3wrbwo",
+        "e-jf7tcm6ytxiy",
+        "e-1np2kapna2c33",
+        "e-sjtl08fpyglt",
+        "e-1rel7qqhoplz5",
+        "e-16bx9p26uz9e2",
+        "e-3owx7wkqgy9ur",
+        "e-20zrlareydoqx",
+        "e-meci581f0s4j",
+        "e-12ng8dghm7j8s",
+        "e-sc1nyv454el3",
+        "e-2772dhxvclt6t",
+        "e-2azp1utsyresq",
+        "e-1kq577jyqutlx",
+        "e-3grxgbj861oxn",
+        "e-264ta2g115xse",
+        "e-2e1wvvlqr9zjh",
+        "e-28rd8jhbhu0n9",
+        "e-26h9tip1hte6c",
+        "e-2pxa6dfxmwrl6",
+        "e-1qlei1kylygg5",
+        "e-n9yroxtkb46z",
+        "e-2dj5z0fqcw6vi",
+        "e-38zj2jxrdw2b2",
+        "e-37ahqy51lniug",
+        "e-xym2g40oji8v",
+        "e-3hpd62idqi5by",
+        "e-1a4ccwl37enn9",
+        "e-doevz3bj1xnk",
+        "e-1svw0phnsk2ss",
+        "e-2v5759dw6emd0",
+        "e-32df4l4phqcm0",
+        "e-3kpnnjll8savs",
+        "e-xdfji4t5mfiv",
+        "e-3hn44f3d0qll3",
+        "e-oa5cojbyodnx"
+      ],
+      "relevantCandidateEvidence": [
+        {
+          "candidateID": "z-38tcxylutgg9r",
+          "frozenGoldRelation": "not_acceptable",
+          "lemma": "got",
+          "pos": "verb",
+          "gloss_zh": "get的一般过去式。",
+          "definition_en": "",
+          "sourceIDs": [
+            "zh-wikt"
+          ],
+          "rawRecord": {
+            "path": "public/dictionary/g.json",
+            "headword": "got",
+            "pos": "verb",
+            "senseIndex": 0,
+            "sourceSenseID": null,
+            "rawGloss": "get的一般過去式。",
+            "normalizationNote": "Source raw gloss retained; V0352 candidate contains existing simplified display. No invented upstream sense ID."
+          }
+        }
+      ],
+      "localCompleteEvidence": [
+        {
+          "candidateIDIfConstructed": "e-2doqewzruxutn",
+          "presentInFrozenCandidates": false,
+          "path": "public/word-details/c.json.gz",
+          "headword": "cold feet",
+          "pos": "noun",
+          "sourceID": "ewn-2025",
+          "sourceSenseID": "oewn-cold_feet__1.12.00..",
+          "definition_en": "timidity that prevents the continuation of a course of action",
+          "clickedPOSCaution": "cold feet为名词表达核心，不能篡改成got的动词义项；需独立整体表达/锚点关联审核。"
+        }
+      ],
+      "localInspectionScope": [
+        {
+          "path": "public/word-details/g.json.gz",
+          "headword": "got",
+          "sourceSenseIDs": [
+            "simple:got:verb:0",
+            "simple:got:verb:0"
+          ]
+        },
+        {
+          "path": "public/word-details/g.json.gz",
+          "headword": "get",
+          "sourceSenseIDs": [
+            "simple:get:verb:0",
+            "simple:get:verb:1",
+            "simple:get:verb:2",
+            "oewn-get__1.04.00..",
+            "oewn-get__2.40.00..",
+            "oewn-get__2.30.00..",
+            "oewn-get__2.30.02..",
+            "oewn-get__2.30.03..",
+            "oewn-get__2.38.00..",
+            "oewn-get__2.35.03..",
+            "oewn-get__2.39.00..",
+            "oewn-get__2.33.00..",
+            "oewn-get__2.40.01..",
+            "oewn-get__2.32.00..",
+            "oewn-get__2.35.09..",
+            "oewn-get__2.29.01..",
+            "oewn-get__2.29.00..",
+            "oewn-get__2.32.03..",
+            "oewn-get__2.30.01..",
+            "oewn-get__2.32.08..",
+            "oewn-get__2.31.09..",
+            "oewn-get__2.35.00..",
+            "oewn-get__2.35.10..",
+            "oewn-get__2.31.03..",
+            "oewn-get__2.40.14..",
+            "oewn-get__2.40.13..",
+            "oewn-get__2.39.13..",
+            "oewn-get__2.39.09..",
+            "oewn-get__2.39.14..",
+            "oewn-get__2.38.15..",
+            "oewn-get__2.38.12..",
+            "oewn-get__2.37.12..",
+            "oewn-get__2.37.11..",
+            "oewn-get__2.36.14..",
+            "oewn-get__2.36.00..",
+            "oewn-get__2.35.12..",
+            "oewn-get__2.31.10..",
+            "oewn-get__2.30.12..",
+            "oewn-get__2.29.11..",
+            "oewn-get__2.29.08.."
+          ]
+        },
+        {
+          "path": "public/word-details/g.json.gz",
+          "headword": "get cold feet",
+          "sourceSenseIDs": []
+        },
+        {
+          "path": "public/word-details/c.json.gz",
+          "headword": "cold feet",
+          "sourceSenseIDs": [
+            "oewn-cold_feet__1.12.00.."
+          ]
+        },
+        {
+          "path": "public/dictionary/g.json",
+          "headword": "got",
+          "rawEntryCount": 2
+        }
+      ],
+      "safeIsolation": {
+        "retainLicensedGeneralSenses": true,
+        "allowDeterminateContextSenseNow": false,
+        "action": "保留现有合法通用词义及归属；本句无已核验、完整且可关联当前表达的来源前，仅显示来源候选和不确定状态，不生成/采纳确定当前义；不能以相关上位义、词形说明或AI补译冒充真实完整义。",
+        "futureWork": "修复检索/表达关联后另行验证；不凭此次静态发现自动改变旧gold或分数。"
+      }
+    },
+    {
+      "id": "h053",
+      "input": {
+        "word": "paid",
+        "sentence": "We paid through the nose for a taxi after the last train had left."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "pay",
+          "pay through the nose"
+        ],
+        "sense_zh": "付了过高的价钱",
+        "sense_en": "pay an excessively high price",
+        "mustAbstain": false,
+        "reason": "An expensive fallback taxi trip selects the overpayment idiom.",
+        "contextualExpression": "pay through the nose",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "frozenGold": {
+        "id": "h053",
+        "acceptableIDs": [],
+        "partialIDs": [
+          "z-1ee3qapyitgb9",
+          "e-1h94nhdfq3iiq",
+          "e-1as7aa24qav56",
+          "e-18ptxpdu22pyh"
+        ],
+        "mustAbstain": false,
+        "missingSource": true,
+        "note": "原句明确是付出过高车费；候选仅有付款或承担费用，均缺少价格过高核心，故缺完整源。"
+      },
+      "originalQuality": {
+        "id": "h053",
+        "group": "heldout",
+        "category": "idioms_collocations",
+        "pos": true,
+        "form": true,
+        "lemma": true,
+        "grammarUncertain": false,
+        "sourceCorrect": false,
+        "sourcePartial": true,
+        "senseCorrect": false,
+        "sensePartial": true,
+        "correctRefusal": false,
+        "refused": false,
+        "mustAbstain": false,
+        "missingSource": true,
+        "chinese": "partial",
+        "uncertain": false,
+        "status": "ok",
+        "complete": false,
+        "selectedID": "e-1as7aa24qav56",
+        "meaning": "付钱"
+      },
+      "sourceLegalityFinding": "known_licensed_general_sources_present",
+      "noKnownLegalSource": false,
+      "coverageFinding": "licensed_related_or_general_senses_only_in_reviewed_scope",
+      "missingCore": "付出过高价格；付款、承担费用未包含过高核心。",
+      "candidateSourceIDs": [
+        "ewn-2025",
+        "simple-wikt",
+        "zh-wikt"
+      ],
+      "frozenCandidateCount": 18,
+      "frozenCandidateIDs": [
+        "z-1ee3qapyitgb9",
+        "e-39yqiif4f29x9",
+        "e-2t24xeeqpig6d",
+        "e-11b99ebzvvuxn",
+        "e-1h94nhdfq3iiq",
+        "e-21o3ou04o7ayh",
+        "e-3p6gjisc1wss0",
+        "e-1as7aa24qav56",
+        "e-ancz0ii4jt1y",
+        "e-16igd3drmuq4p",
+        "e-sb206sk0r9vq",
+        "e-3vek5z1li0ox9",
+        "e-yjztx7rh8yvr",
+        "e-2iqdc9sas9q2e",
+        "e-1f9td6uor45tj",
+        "e-18ptxpdu22pyh",
+        "e-1b4zayuuml8y4",
+        "e-2rahfstlokpbn"
+      ],
+      "relevantCandidateEvidence": [
+        {
+          "candidateID": "z-1ee3qapyitgb9",
+          "frozenGoldRelation": "partial",
+          "lemma": "paid",
+          "pos": "unknown",
+          "gloss_zh": "付",
+          "definition_en": "",
+          "sourceIDs": [
+            "zh-wikt"
+          ],
+          "rawRecord": {
+            "path": "public/dictionary/p.json",
+            "headword": "paid",
+            "pos": "unknown",
+            "senseIndex": 0,
+            "sourceSenseID": null,
+            "rawGloss": "付",
+            "normalizationNote": "Source raw gloss retained; V0352 candidate contains existing simplified display. No invented upstream sense ID."
+          }
+        },
+        {
+          "candidateID": "e-1h94nhdfq3iiq",
+          "frozenGoldRelation": "partial",
+          "lemma": "pay",
+          "pos": "verb",
+          "gloss_zh": "",
+          "definition_en": "If you pay, you give money for something.",
+          "sourceIDs": [
+            "simple-wikt"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/p.json.gz",
+            "headword": "pay",
+            "pos": "verb",
+            "archiveSourceID": "simple",
+            "sourceSenseID": "simple:pay:verb:0",
+            "definition_en": "If you pay, you give money for something."
+          }
+        },
+        {
+          "candidateID": "e-1as7aa24qav56",
+          "frozenGoldRelation": "partial",
+          "lemma": "pay",
+          "pos": "verb",
+          "gloss_zh": "",
+          "definition_en": "give money, usually in exchange for goods or services",
+          "sourceIDs": [
+            "ewn-2025"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/p.json.gz",
+            "headword": "pay",
+            "pos": "verb",
+            "archiveSourceID": "ewn",
+            "sourceSenseID": "oewn-pay__2.40.00..",
+            "definition_en": "give money, usually in exchange for goods or services"
+          }
+        },
+        {
+          "candidateID": "e-18ptxpdu22pyh",
+          "frozenGoldRelation": "partial",
+          "lemma": "pay",
+          "pos": "verb",
+          "gloss_zh": "",
+          "definition_en": "bear (a cost or penalty), in recompense for some action",
+          "sourceIDs": [
+            "ewn-2025"
+          ],
+          "rawRecord": {
+            "path": "public/word-details/p.json.gz",
+            "headword": "pay",
+            "pos": "verb",
+            "archiveSourceID": "ewn",
+            "sourceSenseID": "oewn-pay__2.31.03..",
+            "definition_en": "bear (a cost or penalty), in recompense for some action"
+          }
+        }
+      ],
+      "localCompleteEvidence": [],
+      "localInspectionScope": [
+        {
+          "path": "public/word-details/p.json.gz",
+          "headword": "paid",
+          "sourceSenseIDs": [
+            "simple:paid:verb:0",
+            "oewn-paid__3.00.00..",
+            "oewn-paid__5.00.00.professional.01",
+            "oewn-paid__5.00.00.profitable.00"
+          ]
+        },
+        {
+          "path": "public/word-details/p.json.gz",
+          "headword": "pay",
+          "sourceSenseIDs": [
+            "simple:pay:verb:0",
+            "simple:pay:noun:0",
+            "oewn-pay__1.21.01..",
+            "oewn-pay__2.40.00..",
+            "oewn-pay__2.32.00..",
+            "oewn-pay__2.40.04..",
+            "oewn-pay__2.40.01..",
+            "oewn-pay__2.40.02..",
+            "oewn-pay__2.31.00..",
+            "oewn-pay__2.42.00..",
+            "oewn-pay__2.41.00..",
+            "oewn-pay__2.31.03..",
+            "oewn-pay__2.40.13..",
+            "oewn-pay__2.40.14.."
+          ]
+        },
+        {
+          "path": "public/word-details/p.json.gz",
+          "headword": "pay through the nose",
+          "sourceSenseIDs": []
+        },
+        {
+          "path": "public/dictionary/p.json",
+          "headword": "paid",
+          "rawEntryCount": 1
+        }
+      ],
+      "safeIsolation": {
+        "retainLicensedGeneralSenses": true,
+        "allowDeterminateContextSenseNow": false,
+        "action": "保留现有合法通用词义及归属；本句无已核验、完整且可关联当前表达的来源前，仅显示来源候选和不确定状态，不生成/采纳确定当前义；不能以相关上位义、词形说明或AI补译冒充真实完整义。",
+        "futureWork": "只在取得可逐项核验、许可和义项都完整的真实来源后再补候选；未知来源先隔离核验，不称其违法。"
+      }
+    }
+  ]
+}

@@ -29,3 +29,13 @@ it('retains primary-language nouns and adjectives as independent groups without 
 it('does not leave context evidence after removing an invalid template sense with a matching example',()=>{
  const dirty={...details,entries:[{...details.entries[0],senses:[{id:'invalid',definition:'{{broken}}',tags:[],examples:[{text:'We learn English.'}],synonyms:[],antonyms:[],derived:[],frames:[]}]}]};expect(buildWordPresentation(result('learning',[]),dirty,'We learn English.').context).toBeNull();
 });
+it('never joins distinct source aliases under a single-source citation',()=>{
+ const a={...entry('word','noun','甲义'),sourceUrl:'https://zh.wiktionary.org/a',senses:[sense('甲义','one sense')]},b={...entry('word','noun','乙义'),sourceUrl:'https://en.wiktionary.org/b',senses:[sense('乙义','one sense')]};
+ expect(buildWordPresentation(result('word',[a,b]),null,'').groups[0].senses.map(s=>s.gloss)).toEqual(['甲义','乙义']);
+});
+it('does not graft a different source definition onto a deduplicated Chinese gloss',()=>{
+ const a={...entry('word','noun','共同义'),sourceUrl:'https://zh.wiktionary.org/a'},b={...entry('word','noun','共同义'),sourceUrl:'https://en.wiktionary.org/b',senses:[sense('共同义','English source only')]};const s=buildWordPresentation(result('word',[a,b]),null,'').groups[0].senses[0];expect(s.sourceId).toBe(a.sourceUrl);expect(s.sourceSense).toBeUndefined();
+});
+it('does not repeat an alias already present in a same-POS candidate list',()=>{
+ const a={...entry('word','adj','提前的；预先的'),sourceUrl:'https://zh.wiktionary.org/a'},b={...entry('word','adj','提前的'),sourceUrl:'https://en.wiktionary.org/b'};expect(buildWordPresentation(result('word',[a,b]),null,'').groups[0].senses.map(s=>s.gloss)).toEqual(['提前的；预先的']);
+});

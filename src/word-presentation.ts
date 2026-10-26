@@ -14,7 +14,7 @@ export function cleanLearningDetails(details:WordDetails):WordDetails{
  const texts=(list:string[])=>[...new Set(list.filter(validLearningText).map(s=>s.trim()))];
  return {...details,lemmas:texts(details.lemmas),entries:details.entries.filter(e=>validLearningText(e.word)).map(e=>({...e,forms:e.forms.filter(f=>validLearningText(f.word)),related:texts(e.related),phrases:e.phrases?.filter(p=>validLearningText(p.word)&&validLearningText(p.definition)),senses:e.senses.filter(s=>validLearningText(s.definition)).map(s=>({...s,examples:s.examples.filter(x=>validLearningText(x.text)).map(x=>({...x,translation:validLearningText(x.translation)?x.translation:undefined})),synonyms:texts(s.synonyms),antonyms:texts(s.antonyms),derived:texts(s.derived),frames:texts(s.frames)}))}))};
 }
-export interface LearningSense extends DictionarySense{sourceId:string;reliability:'current'|'verified-inflection'|'lemma-reference'}
+export interface LearningSense extends DictionarySense{sourceAlias?:boolean;sourceId:string;reliability:'current'|'verified-inflection'|'lemma-reference'}
 export interface LearningMeaningGroup{pos:string;label:string;word:string;mappedFrom?:string;senses:LearningSense[]}
 export function buildWordPresentation(result:DictionaryResult|null,details:WordDetails|null,sentence:string,manual=''){
  const query=result?.query??details?.query??'',key=normalizeWord(query),groups:LearningMeaningGroup[]=[];
@@ -31,11 +31,11 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  for(const entry of chosen)for(const sense of entry.senses){
   const {pos,label}=normalizePartOfSpeech(entry.pos,sense.tags);let group=groups.find(g=>g.pos===pos&&g.label===label);
   if(!group){group={pos,label,word:query,...(normalizeWord(entry.word)!==key?{mappedFrom:entry.word}:{}),senses:[]};groups.push(group);}
-  const gloss=dictionaryChinese(sense.gloss.trim());const duplicate=group.senses.find(s=>chineseSenseKey(s.gloss)===chineseSenseKey(gloss));if(duplicate){if(!duplicate.sourceSense&&sense.sourceSense)duplicate.sourceSense=sense.sourceSense;continue;}
+  const extended=entry as DictionaryEntry&{source?:string;sourceUrl?:string};const sourceId=extended.sourceUrl??extended.source??'https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)';
+  const gloss=dictionaryChinese(sense.gloss.trim());const duplicate=group.senses.find(s=>chineseSenseKey(s.gloss)===chineseSenseKey(gloss)||s.gloss.split("；").some(alias=>chineseSenseKey(alias)===chineseSenseKey(gloss)));if(duplicate){if(duplicate.sourceId===sourceId&&!duplicate.sourceSense&&sense.sourceSense)duplicate.sourceSense=sense.sourceSense;else if(sense.sourceSense)duplicate.sourceAlias=true;continue;}
   const reliability=normalizeWord(entry.word)===key?'current':mapped.includes(entry)?'verified-inflection':'lemma-reference';
-  const extended=entry as DictionaryEntry&{source?:string;sourceUrl?:string};const sourceId=extended.sourceUrl??extended.source??'Wiktionary / offline manifest';
   const normalized={...sense,gloss,sourceId,reliability} as LearningSense;
-  const same=sense.sourceSense?group.senses.find(s=>s.sourceSense===sense.sourceSense&&s.tags.join()===sense.tags.join()&&s.topics.join()===sense.topics.join()):undefined;
+  const same=sense.sourceSense?group.senses.find(s=>s.sourceSense===sense.sourceSense&&s.sourceId===sourceId&&s.tags.join()===sense.tags.join()&&s.topics.join()===sense.topics.join()):undefined;
   if(same)same.gloss+='；'+gloss;else group.senses.push(normalized);
  }
  const cleaned=details?cleanLearningDetails(details):null;
@@ -46,7 +46,7 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  const progressive=new RegExp('\\b(?:am|is|are|was|were)\\s+'+escaped+'\\b','i').test(sentence)&&inflections.some(f=>f.pos==='verb'&&f.tags.includes('present'))&&!groups.some(g=>g.pos==='adj');
  const candidatePos=perfect||progressive?'verb':new RegExp('\\b(?:a|an|the)\\s+'+escaped+'\\s+[a-z]+','i').test(sentence)&&groups.some(g=>g.pos==='adj')?'adj':new RegExp('\\b'+escaped+'\\s+that\\b','i').test(sentence)&&evidence.kind==='grammar'?'verb':undefined;
 
- for(const group of groups)group.senses.sort((a,b)=>Number(!!b.contextPreferred)-Number(!!a.contextPreferred)||Number(a.tags.some(t=>['rare','dated','obsolete','archaic'].includes(t)))-Number(b.tags.some(t=>['rare','dated','obsolete','archaic'].includes(t)))||Number(!!b.sourceSense)-Number(!!a.sourceSense));
+ for(const group of groups)group.senses.sort((a,b)=>Number(!!b.contextPreferred)-Number(!!a.contextPreferred)||Number(a.tags.some(t=>['rare','dated','obsolete','archaic'].includes(t)))-Number(b.tags.some(t=>['rare','dated','obsolete','archaic'].includes(t)))||Number(!!b.sourceSense||!!b.sourceAlias)-Number(!!a.sourceSense||!!a.sourceAlias));
  const order:Record<string,number>={noun:0,verb:1,adj:2,adv:3,prep:4,pron:5,conj:6,det:7,name:8};
  groups.sort((a,b)=>Number(b.pos===candidatePos)-Number(a.pos===candidatePos)||Number(!!a.mappedFrom)-Number(!!b.mappedFrom)||(order[a.pos]??9)-(order[b.pos]??9));
  return {query,headword:query.trim(),groups,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
@@ -55,4 +55,9 @@ export function hasExtendedLearning(details:WordDetails|null){return !!details?.
 
 export function inflectionLabels(forms:ReturnType<typeof buildWordPresentation>['inflections']){
  const groups=new Map<string,string[]>();for(const form of forms){const t=form.tags;const label=t.includes('participle')?(t.includes('past')?'过去分词':t.includes('present')?'现在分词':'分词'):t.includes('past')?'过去式':t.includes('plural')?'复数':t.includes('third-person')?'第三人称单数':t.includes('comparative')?'比较级':t.includes('superlative')?'最高级':'';if(!label)continue;const labels=groups.get(form.root)??[];if(!labels.includes(label))labels.push(label);groups.set(form.root,labels);}return [...groups].map(([root,labels])=>({root,label:labels.join(' / ')}));
+}
+
+export function dictionaryCitation(result:DictionaryResult,details:WordDetails|null,sentence:string){
+  const sources=[...new Set(buildWordPresentation(result,details,sentence).groups.flatMap(g=>g.senses.map(s=>s.sourceId)))].join("; ");
+  return sources.length<=470?sources+"; CC BY-SA 4.0":"Wiktionary contributors; CC BY-SA 4.0; /dictionary/NOTICE.md; /dictionary/reliable-zh-v0353.json";
 }

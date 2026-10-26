@@ -297,6 +297,7 @@ export function DictionarySources({ word }: { word: string }) {
       <a href="/dictionary/NOTICE.md" target="_blank" rel="noreferrer">
         中文词库许可与来源
       </a>
+      <a href="/dictionary/reliable-zh-v0353.json" target="_blank" rel="noreferrer">原文中文补充、版本与逐条归属（CC BY-SA 4.0）</a>
       <div className="dictionary-links">
         <a
           href={`https://zh.wiktionary.org/wiki/${encoded}`}

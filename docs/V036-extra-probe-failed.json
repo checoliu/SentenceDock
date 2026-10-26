@@ -1,0 +1,4906 @@
+{
+  "at": "2026-10-26T07:36:03.681Z",
+  "browser": "156.0.8078.48",
+  "cold": [
+    {
+      "text": "realized",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 641.4050000011921,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.6349999904632568,
+          "inferenceMs": 1731.6599999964237,
+          "styleMs": 6.784999996423721,
+          "pcmMs": 0.36500000953674316,
+          "preprocessMs": 25.270000010728836
+        },
+        "pipeline": {
+          "workerRoundTripMs": 2467.2849999964237,
+          "nativeBufferMs": 0.14000001549720764,
+          "diskWriteMs": 0,
+          "clickAt": 192.87999999523163,
+          "lookupMs": 16.58500000834465,
+          "queueMs": 0.3499999940395355,
+          "handoffAt": 2680.9150000214577
+        },
+        "generateMs": 1764.7150000035763,
+        "duration": 1.4974166666666666,
+        "resumeMs": 0.17499998211860657,
+        "bufferMs": 0.125,
+        "estimatedSignalMs": 2755.6500000059605,
+        "firstSignalMs": 238.41666666666666,
+        "skippedLeadMs": 152.58333333333334,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 1764.344999998808,
+        "cold": true,
+        "cacheTier": "none",
+        "clickToAudioMs": 2488.050000011921
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 641.4050000011921,
+        "generateMs": 1764.7150000035763,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 2488.030000001192
+      },
+      "stats": {
+        "memory": {
+          "entries": 1,
+          "bytes": 158400,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 1,
+          "bytes": 158400,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 1,
+          "bytes": 158400,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 2488.235000014305,
+      "renderObservedMs": 2725.3850000202656,
+      "schedule": 2680.895000010729,
+      "click": 192.65999999642372,
+      "render": 2918.0450000166893,
+      "output": {
+        "contextTime": 2.6528413333333334,
+        "performanceTime": 2933.5349999964237
+      },
+      "overlap": 1
+    },
+    {
+      "text": "realized",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 449.5799999833107,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.5399999916553497,
+          "inferenceMs": 1200.5150000154972,
+          "styleMs": 4.439999997615814,
+          "pcmMs": 0.2750000059604645,
+          "preprocessMs": 24.625
+        },
+        "pipeline": {
+          "workerRoundTripMs": 1742.2600000202656,
+          "nativeBufferMs": 0.06000000238418579,
+          "diskWriteMs": 0,
+          "clickAt": 165.77499997615814,
+          "lookupMs": 17.71500000357628,
+          "queueMs": 0.3150000274181366,
+          "handoffAt": 1929.1399999856949
+        },
+        "generateMs": 1230.3900000154972,
+        "duration": 1.1272083333333334,
+        "resumeMs": 0.004999995231628418,
+        "bufferMs": 0.06000000238418579,
+        "estimatedSignalMs": 1905.7650000154972,
+        "firstSignalMs": 113.16666666666667,
+        "skippedLeadMs": 122.79166666666666,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 1230.1200000047684,
+        "cold": true,
+        "cacheTier": "none",
+        "clickToAudioMs": 1763.380000025034
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 449.5799999833107,
+        "generateMs": 1230.3900000154972,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 1763.3600000143051
+      },
+      "stats": {
+        "memory": {
+          "entries": 1,
+          "bytes": 120000,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 1,
+          "bytes": 120000,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 1,
+          "bytes": 120000,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 1763.3599999845028,
+      "renderObservedMs": 1879.2849999964237,
+      "schedule": 1929.1149999797344,
+      "click": 165.75499999523163,
+      "render": 2045.0399999916553,
+      "output": {
+        "contextTime": 1.7941586666666667,
+        "performanceTime": 2050.1749999821186
+      },
+      "overlap": 1
+    },
+    {
+      "text": "realized",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 414.8899999856949,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.5600000023841858,
+          "inferenceMs": 1634.3199999928474,
+          "styleMs": 0.6899999976158142,
+          "pcmMs": 0.35999998450279236,
+          "preprocessMs": 22.55000001192093
+        },
+        "pipeline": {
+          "workerRoundTripMs": 2136.6599999964237,
+          "nativeBufferMs": 0.05500000715255737,
+          "diskWriteMs": 0,
+          "clickAt": 186.2800000011921,
+          "lookupMs": 17.354999989271164,
+          "queueMs": 0.38499999046325684,
+          "handoffAt": 2343.9600000083447
+        },
+        "generateMs": 1658.469999998808,
+        "duration": 1.4974166666666666,
+        "resumeMs": 0.004999995231628418,
+        "bufferMs": 0.05500000715255737,
+        "estimatedSignalMs": 2425.3350000083447,
+        "firstSignalMs": 238.41666666666666,
+        "skippedLeadMs": 152.58333333333334,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 1658.1200000047684,
+        "cold": true,
+        "cacheTier": "none",
+        "clickToAudioMs": 2157.6949999928474
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 414.8899999856949,
+        "generateMs": 1658.469999998808,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 2157.669999986887
+      },
+      "stats": {
+        "memory": {
+          "entries": 1,
+          "bytes": 158400,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 1,
+          "bytes": 158400,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 1,
+          "bytes": 158400,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 2157.689999997616,
+      "renderObservedMs": 2395.169999986887,
+      "schedule": 2343.935000002384,
+      "click": 186.24500000476837,
+      "render": 2581.4149999916553,
+      "output": {
+        "contextTime": 2.311495,
+        "performanceTime": 2586.6500000059605
+      },
+      "overlap": 1
+    },
+    {
+      "text": "I realized that learning English could be interesting.",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 433.9050000011921,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.5850000381469727,
+          "inferenceMs": 3424.8650000095367,
+          "styleMs": 2.1500000059604645,
+          "pcmMs": 0.5499999821186066,
+          "preprocessMs": 56.76499995589256
+        },
+        "pipeline": {
+          "workerRoundTripMs": 3979.1800000071526,
+          "nativeBufferMs": 0.10500001907348633,
+          "diskWriteMs": 0,
+          "clickAt": 158.46499997377396,
+          "lookupMs": 15.775000005960464,
+          "queueMs": 0.24500000476837158,
+          "handoffAt": 4156.674999982119
+        },
+        "generateMs": 3484.9099999964237,
+        "duration": 3.3015416666666666,
+        "resumeMs": 0.005000025033950806,
+        "bufferMs": 0.05500000715255737,
+        "estimatedSignalMs": 4117.9383333524065,
+        "firstSignalMs": 90.50000000000003,
+        "skippedLeadMs": 173.45833333333331,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 3484.3650000095367,
+        "cold": true,
+        "cacheTier": "none",
+        "clickToAudioMs": 3998.2300000190735
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 433.9050000011921,
+        "generateMs": 3484.9099999964237,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 3998.2000000178814
+      },
+      "stats": {
+        "memory": {
+          "entries": 1,
+          "bytes": 333600,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 1,
+          "bytes": 333600,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 1,
+          "bytes": 333600,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 3998.2049999833107,
+      "renderObservedMs": 4110.829999983311,
+      "schedule": 4156.6449999809265,
+      "click": 158.4399999976158,
+      "render": 4269.2699999809265,
+      "output": {
+        "contextTime": 4.028832333333334,
+        "performanceTime": 4274.489999979734
+      },
+      "overlap": 1
+    },
+    {
+      "text": "I realized that learning English could be interesting.",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 428.44499999284744,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.5799999833106995,
+          "inferenceMs": 3931.2400000095367,
+          "styleMs": 1.0199999809265137,
+          "pcmMs": 0.625,
+          "preprocessMs": 52.19000002741814
+        },
+        "pipeline": {
+          "workerRoundTripMs": 4475.960000008345,
+          "nativeBufferMs": 0.08000001311302185,
+          "diskWriteMs": 0,
+          "clickAt": 159.08499997854233,
+          "lookupMs": 14.810000002384186,
+          "queueMs": 0.30000001192092896,
+          "handoffAt": 4653.324999988079
+        },
+        "generateMs": 3985.6500000059605,
+        "duration": 3.851125,
+        "resumeMs": 0,
+        "bufferMs": 0.050000011920928955,
+        "estimatedSignalMs": 4711.728333344062,
+        "firstSignalMs": 188.25,
+        "skippedLeadMs": 148.875,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 3985.030000001192,
+        "cold": true,
+        "cacheTier": "none",
+        "clickToAudioMs": 4494.25
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 428.44499999284744,
+        "generateMs": 3985.6500000059605,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 4494.225000023842
+      },
+      "stats": {
+        "memory": {
+          "entries": 1,
+          "bytes": 384000,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 1,
+          "bytes": 384000,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 1,
+          "bytes": 384000,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 4494.229999989271,
+      "renderObservedMs": 4708.784999996424,
+      "schedule": 4653.299999982119,
+      "click": 159.06999999284744,
+      "render": 4867.854999989271,
+      "output": {
+        "contextTime": 4.626173666666667,
+        "performanceTime": 4872.924999982119
+      },
+      "overlap": 1
+    }
+  ],
+  "render": [
+    {
+      "text": "interesting",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0.014999985694885254,
+          "diskWriteMs": 0,
+          "clickAt": 46159.89499998093,
+          "lookupMs": 0.6300000250339508,
+          "queueMs": 0,
+          "handoffAt": 46160.935000002384
+        },
+        "generateMs": 0,
+        "duration": 1.49925,
+        "resumeMs": 0.02499997615814209,
+        "bufferMs": 0.07499998807907104,
+        "estimatedSignalMs": 280.748333354791,
+        "firstSignalMs": 250.5,
+        "skippedLeadMs": 150.75,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 1.050000011920929
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 1.030000001192093
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 1.0699999928474426,
+      "renderObservedMs": 249.4699999988079,
+      "schedule": 46160.914999991655,
+      "click": 46159.84499999881,
+      "render": 46409.314999997616,
+      "output": {
+        "contextTime": 46.17817066666667,
+        "performanceTime": 46424.92999997735
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0.005000025033950806,
+          "diskWriteMs": 0,
+          "clickAt": 46508.75999999046,
+          "lookupMs": 0.41499999165534973,
+          "queueMs": 0,
+          "handoffAt": 46509.38499999046
+        },
+        "generateMs": 0,
+        "duration": 1.397875,
+        "resumeMs": 0.009999990463256836,
+        "bufferMs": 0.054999977350234985,
+        "estimatedSignalMs": 134.8149999976158,
+        "firstSignalMs": 104.91666666666666,
+        "skippedLeadMs": 127.12500000000001,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.625
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.6200000047683716
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.6450000107288361,
+      "renderObservedMs": 103.1550000011921,
+      "schedule": 46509.37999999523,
+      "click": 46508.7349999845,
+      "render": 46611.889999985695,
+      "output": {
+        "contextTime": 46.375506,
+        "performanceTime": 46622.264999985695
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0.005000025033950806,
+          "diskWriteMs": 0,
+          "clickAt": 46691.42999997735,
+          "lookupMs": 0.4000000059604645,
+          "queueMs": 0,
+          "handoffAt": 46692.09499999881
+        },
+        "generateMs": 0,
+        "duration": 1.49925,
+        "resumeMs": 0.014999985694885254,
+        "bufferMs": 0.03999999165534973,
+        "estimatedSignalMs": 280.41833334167796,
+        "firstSignalMs": 250.5,
+        "skippedLeadMs": 150.75,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.6700000166893005
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.6650000214576721
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.6899999976158142,
+      "renderObservedMs": 251.22999998927116,
+      "schedule": 46692.09499999881,
+      "click": 46691.40500000119,
+      "render": 46942.63499999046,
+      "output": {
+        "contextTime": 46.711504999999995,
+        "performanceTime": 46958.25999999046
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0.004999995231628418,
+          "diskWriteMs": 0,
+          "clickAt": 47041.439999997616,
+          "lookupMs": 0.5,
+          "queueMs": 0,
+          "handoffAt": 47042.24500000477
+        },
+        "generateMs": 0,
+        "duration": 1.397875,
+        "resumeMs": 0.02499997615814209,
+        "bufferMs": 0.08000001311302185,
+        "estimatedSignalMs": 134.94999998807907,
+        "firstSignalMs": 104.91666666666666,
+        "skippedLeadMs": 127.12500000000001,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.8050000071525574
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.7999999821186066
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.8199999928474426,
+      "renderObservedMs": 103.79499998688698,
+      "schedule": 47042.2349999845,
+      "click": 47041.414999991655,
+      "render": 47145.20999997854,
+      "output": {
+        "contextTime": 46.90884033333333,
+        "performanceTime": 47155.59999999404
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0,
+          "diskWriteMs": 0,
+          "clickAt": 47241.189999997616,
+          "lookupMs": 0.4650000035762787,
+          "queueMs": 0,
+          "handoffAt": 47241.9849999845
+        },
+        "generateMs": 0,
+        "duration": 1.49925,
+        "resumeMs": 0.014999985694885254,
+        "bufferMs": 0.05500000715255737,
+        "estimatedSignalMs": 280.55833332737285,
+        "firstSignalMs": 250.5,
+        "skippedLeadMs": 150.75,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.7999999821186066
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.7949999868869781
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.8199999928474426,
+      "renderObservedMs": 250.6899999976158,
+      "schedule": 47241.97999998927,
+      "click": 47241.159999996424,
+      "render": 47491.84999999404,
+      "output": {
+        "contextTime": 47.260840333333334,
+        "performanceTime": 47507.59999999404
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0.004999995231628418,
+          "diskWriteMs": 0,
+          "clickAt": 47591.82499998808,
+          "lookupMs": 0.5100000202655792,
+          "queueMs": 0,
+          "handoffAt": 47592.664999991655
+        },
+        "generateMs": 0,
+        "duration": 1.397875,
+        "resumeMs": 0.019999980926513672,
+        "bufferMs": 0.07500001788139343,
+        "estimatedSignalMs": 135.00999999046326,
+        "firstSignalMs": 104.91666666666666,
+        "skippedLeadMs": 127.12500000000001,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.8449999988079071
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.8400000035762787
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.8600000143051147,
+      "renderObservedMs": 102.67500001192093,
+      "schedule": 47592.65500000119,
+      "click": 47591.79499998689,
+      "render": 47694.46999999881,
+      "output": {
+        "contextTime": 47.463505,
+        "performanceTime": 47710.264999985695
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0,
+          "diskWriteMs": 0,
+          "clickAt": 47791.80499997735,
+          "lookupMs": 0.5099999904632568,
+          "queueMs": 0,
+          "handoffAt": 47792.62999999523
+        },
+        "generateMs": 0,
+        "duration": 1.49925,
+        "resumeMs": 0.02000001072883606,
+        "bufferMs": 0.06999999284744263,
+        "estimatedSignalMs": 280.5783333381017,
+        "firstSignalMs": 250.5,
+        "skippedLeadMs": 150.75,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.8300000131130219
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.8250000178813934
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.8449999988079071,
+      "renderObservedMs": 249.41999998688698,
+      "schedule": 47792.625,
+      "click": 47791.78000000119,
+      "render": 48041.19999998808,
+      "output": {
+        "contextTime": 47.810172666666666,
+        "performanceTime": 48056.92499998212
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0,
+          "diskWriteMs": 0,
+          "clickAt": 48141,
+          "lookupMs": 0.5550000071525574,
+          "queueMs": 0,
+          "handoffAt": 48141.84999999404
+        },
+        "generateMs": 0,
+        "duration": 1.397875,
+        "resumeMs": 0.019999980926513672,
+        "bufferMs": 0.07500001788139343,
+        "estimatedSignalMs": 135.00499999523163,
+        "firstSignalMs": 104.91666666666666,
+        "skippedLeadMs": 127.12500000000001,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.8499999940395355
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.8449999988079071
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.8700000047683716,
+      "renderObservedMs": 102.91499999165535,
+      "schedule": 48141.840000003576,
+      "click": 48140.96999999881,
+      "render": 48243.88499999046,
+      "output": {
+        "contextTime": 48.01283933333334,
+        "performanceTime": 48259.59499999881
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0.005000025033950806,
+          "diskWriteMs": 0,
+          "clickAt": 48343.01999998093,
+          "lookupMs": 0.5699999928474426,
+          "queueMs": 0,
+          "handoffAt": 48343.96999999881
+        },
+        "generateMs": 0,
+        "duration": 1.49925,
+        "resumeMs": 0.025000005960464478,
+        "bufferMs": 0.06999999284744263,
+        "estimatedSignalMs": 280.66833334167796,
+        "firstSignalMs": 250.5,
+        "skippedLeadMs": 150.75,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.9500000178813934
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.9500000178813934
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.9699999988079071,
+      "renderObservedMs": 247.5150000154972,
+      "schedule": 48343.95999997854,
+      "click": 48342.989999979734,
+      "render": 48590.50499999523,
+      "output": {
+        "contextTime": 48.359505,
+        "performanceTime": 48606.25999999046
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0.005000025033950806,
+          "diskWriteMs": 0,
+          "clickAt": 48691.90500000119,
+          "lookupMs": 0.5099999904632568,
+          "queueMs": 0,
+          "handoffAt": 48692.69499999285
+        },
+        "generateMs": 0,
+        "duration": 1.397875,
+        "resumeMs": 0.025000005960464478,
+        "bufferMs": 0.07999998331069946,
+        "estimatedSignalMs": 134.95999997854233,
+        "firstSignalMs": 104.91666666666666,
+        "skippedLeadMs": 127.12500000000001,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.7899999916553497
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.7899999916553497
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.8149999976158142,
+      "renderObservedMs": 106.59999999403954,
+      "schedule": 48692.689999997616,
+      "click": 48691.875,
+      "render": 48798.47499999404,
+      "output": {
+        "contextTime": 48.56217266666667,
+        "performanceTime": 48808.92999997735
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0,
+          "diskWriteMs": 0,
+          "clickAt": 48892.04499998689,
+          "lookupMs": 0.5049999952316284,
+          "queueMs": 0,
+          "handoffAt": 48892.87000000477
+        },
+        "generateMs": 0,
+        "duration": 1.49925,
+        "resumeMs": 0.025000005960464478,
+        "bufferMs": 0.07000002264976501,
+        "estimatedSignalMs": 280.57333334287006,
+        "firstSignalMs": 250.5,
+        "skippedLeadMs": 150.75,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.8250000178813934
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.8250000178813934
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.8400000035762787,
+      "renderObservedMs": 247.80500000715256,
+      "schedule": 48892.8599999845,
+      "click": 48892.01999998093,
+      "render": 49139.82499998808,
+      "output": {
+        "contextTime": 48.90883933333333,
+        "performanceTime": 49155.59499999881
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0.004999995231628418,
+          "diskWriteMs": 0,
+          "clickAt": 49242.935000002384,
+          "lookupMs": 0.5600000023841858,
+          "queueMs": 0,
+          "handoffAt": 49243.87000000477
+        },
+        "generateMs": 0,
+        "duration": 1.397875,
+        "resumeMs": 0.019999980926513672,
+        "bufferMs": 0.08000001311302185,
+        "estimatedSignalMs": 135.0799999833107,
+        "firstSignalMs": 104.91666666666666,
+        "skippedLeadMs": 127.12500000000001,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.9399999976158142
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.9350000023841858
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.9549999833106995,
+      "renderObservedMs": 104.97999998927116,
+      "schedule": 49243.864999979734,
+      "click": 49242.909999996424,
+      "render": 49347.889999985695,
+      "output": {
+        "contextTime": 49.111514,
+        "performanceTime": 49358.26999998093
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0,
+          "diskWriteMs": 0,
+          "clickAt": 49443.00999999046,
+          "lookupMs": 0.4449999928474426,
+          "queueMs": 0,
+          "handoffAt": 49443.75
+        },
+        "generateMs": 0,
+        "duration": 1.49925,
+        "resumeMs": 0.015000015497207642,
+        "bufferMs": 0.06000000238418579,
+        "estimatedSignalMs": 280.50833334525424,
+        "firstSignalMs": 250.5,
+        "skippedLeadMs": 150.75,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.7400000095367432
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.7350000143051147
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.75,
+      "renderObservedMs": 251.50500002503395,
+      "schedule": 49443.739999979734,
+      "click": 49442.989999979734,
+      "render": 49694.49500000477,
+      "output": {
+        "contextTime": 49.463505,
+        "performanceTime": 49710.25999999046
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0,
+          "diskWriteMs": 0,
+          "clickAt": 49792.27499997616,
+          "lookupMs": 0.5999999940395355,
+          "queueMs": 0,
+          "handoffAt": 49793.2349999845
+        },
+        "generateMs": 0,
+        "duration": 1.397875,
+        "resumeMs": 0.014999985694885254,
+        "bufferMs": 0.08499997854232788,
+        "estimatedSignalMs": 135.08000001311302,
+        "firstSignalMs": 104.91666666666666,
+        "skippedLeadMs": 127.12500000000001,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.9650000035762787
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.9600000083446503
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.9849999845027924,
+      "renderObservedMs": 104.89499998092651,
+      "schedule": 49793.22999998927,
+      "click": 49792.24500000477,
+      "render": 49897.139999985695,
+      "output": {
+        "contextTime": 49.660836333333336,
+        "performanceTime": 49907.590000003576
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0.004999995231628418,
+          "diskWriteMs": 0,
+          "clickAt": 49993.54999998212,
+          "lookupMs": 0.5100000202655792,
+          "queueMs": 0,
+          "handoffAt": 49994.60499998927
+        },
+        "generateMs": 0,
+        "duration": 1.49925,
+        "resumeMs": 0.030000001192092896,
+        "bufferMs": 0.07999998331069946,
+        "estimatedSignalMs": 280.72833334406215,
+        "firstSignalMs": 250.5,
+        "skippedLeadMs": 150.75,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 1.0550000071525574
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 1.0550000071525574
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 1.070000022649765,
+      "renderObservedMs": 250.4050000011921,
+      "schedule": 49994.59499999881,
+      "click": 49993.52499997616,
+      "render": 50243.92999997735,
+      "output": {
+        "contextTime": 50.01283633333334,
+        "performanceTime": 50259.590000003576
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0.004999995231628418,
+          "diskWriteMs": 0,
+          "clickAt": 50324.965000003576,
+          "lookupMs": 0.5299999713897705,
+          "queueMs": 0,
+          "handoffAt": 50325.75
+        },
+        "generateMs": 0,
+        "duration": 1.397875,
+        "resumeMs": 0.014999985694885254,
+        "bufferMs": 0.08000001311302185,
+        "estimatedSignalMs": 134.9699999988079,
+        "firstSignalMs": 104.91666666666666,
+        "skippedLeadMs": 127.12500000000001,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.7899999916553497
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.7849999964237213
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.8050000071525574,
+      "renderObservedMs": 105.56499999761581,
+      "schedule": 50325.74500000477,
+      "click": 50324.939999997616,
+      "render": 50430.50499999523,
+      "output": {
+        "contextTime": 50.19416966666667,
+        "performanceTime": 50440.92499998212
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0.004999995231628418,
+          "diskWriteMs": 0,
+          "clickAt": 50508.78000000119,
+          "lookupMs": 0.4050000011920929,
+          "queueMs": 0,
+          "handoffAt": 50509.47999998927
+        },
+        "generateMs": 0,
+        "duration": 1.49925,
+        "resumeMs": 0.014999985694885254,
+        "bufferMs": 0.06000000238418579,
+        "estimatedSignalMs": 280.4583333333333,
+        "firstSignalMs": 250.5,
+        "skippedLeadMs": 150.75,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.7049999833106995
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.699999988079071
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.7150000035762787,
+      "renderObservedMs": 247.43000000715256,
+      "schedule": 50509.47499999404,
+      "click": 50508.75999999046,
+      "render": 50756.189999997616,
+      "output": {
+        "contextTime": 50.53017066666667,
+        "performanceTime": 50776.92499998212
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0.004999995231628418,
+          "diskWriteMs": 0,
+          "clickAt": 50842.17999997735,
+          "lookupMs": 0.4399999976158142,
+          "queueMs": 0,
+          "handoffAt": 50842.92499998212
+        },
+        "generateMs": 0,
+        "duration": 1.397875,
+        "resumeMs": 0.0350000262260437,
+        "bufferMs": 0.07999998331069946,
+        "estimatedSignalMs": 134.89500001072884,
+        "firstSignalMs": 104.91666666666666,
+        "skippedLeadMs": 127.12500000000001,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.75
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.7450000047683716
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.7599999904632568,
+      "renderObservedMs": 105.66999998688698,
+      "schedule": 50842.914999991655,
+      "click": 50842.15500000119,
+      "render": 50947.82499998808,
+      "output": {
+        "contextTime": 50.711504999999995,
+        "performanceTime": 50958.25999999046
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0,
+          "diskWriteMs": 0,
+          "clickAt": 51024.19499999285,
+          "lookupMs": 0.3499999940395355,
+          "queueMs": 0,
+          "handoffAt": 51024.76999998093
+        },
+        "generateMs": 0,
+        "duration": 1.49925,
+        "resumeMs": 0.014999985694885254,
+        "bufferMs": 0.0350000262260437,
+        "estimatedSignalMs": 280.3483333190282,
+        "firstSignalMs": 250.5,
+        "skippedLeadMs": 150.75,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.574999988079071
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.574999988079071
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.5949999988079071,
+      "renderObservedMs": 249.1400000154972,
+      "schedule": 51024.764999985695,
+      "click": 51024.16999998689,
+      "render": 51273.310000002384,
+      "output": {
+        "contextTime": 51.04217166666667,
+        "performanceTime": 51288.92499998212
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "pipeline": {
+          "workerRoundTripMs": 0,
+          "nativeBufferMs": 0.004999995231628418,
+          "diskWriteMs": 0,
+          "clickAt": 51374.19999998808,
+          "lookupMs": 0.5649999976158142,
+          "queueMs": 0,
+          "handoffAt": 51375.05499997735
+        },
+        "generateMs": 0,
+        "duration": 1.397875,
+        "resumeMs": 0.015000015497207642,
+        "bufferMs": 0.07499998807907104,
+        "estimatedSignalMs": 135.0150000154972,
+        "firstSignalMs": 104.91666666666666,
+        "skippedLeadMs": 127.12500000000001,
+        "outputLatencyMs": 29.333333333333332,
+        "cold": false,
+        "cacheHit": true,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.8549999892711639
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": true,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 0,
+        "segments": 1,
+        "cacheTier": "memory",
+        "clickToAudioMs": 0.8549999892711639
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 0.8799999952316284,
+      "renderObservedMs": 107.02500000596046,
+      "schedule": 51375.04999998212,
+      "click": 51374.16999998689,
+      "render": 51481.19499999285,
+      "output": {
+        "contextTime": 51.24483933333334,
+        "performanceTime": 51491.590000003576
+      },
+      "overlap": 1
+    }
+  ],
+  "quality": [
+    {
+      "text": "realized",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.16999998688697815,
+          "inferenceMs": 1586.5149999856949,
+          "styleMs": 0.030000001192092896,
+          "pcmMs": 0.7199999988079071,
+          "preprocessMs": 16.05000004172325
+        },
+        "pipeline": {
+          "workerRoundTripMs": 1604.5199999809265,
+          "nativeBufferMs": 0.050000011920928955,
+          "diskWriteMs": 0,
+          "clickAt": 4942.664999991655,
+          "lookupMs": 16.0450000166893,
+          "queueMs": 0.46000000834465027,
+          "handoffAt": 6564.844999998808
+        },
+        "generateMs": 1603.4850000143051,
+        "duration": 1.4974166666666666,
+        "resumeMs": 0.02499997615814209,
+        "bufferMs": 0.054999977350234985,
+        "estimatedSignalMs": 1889.8400000035763,
+        "firstSignalMs": 238.41666666666666,
+        "skippedLeadMs": 152.58333333333334,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 1602.7450000047684,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 1622.1899999976158
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 1603.4850000143051,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 1622.1800000071526
+      },
+      "stats": {
+        "memory": {
+          "entries": 2,
+          "bytes": 542400,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 2,
+          "bytes": 542400,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 2,
+          "bytes": 542400,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 1622.1949999928474,
+      "renderObservedMs": 1861.3199999928474,
+      "schedule": 6564.834999978542,
+      "click": 4942.639999985695,
+      "render": 6803.959999978542,
+      "output": {
+        "contextTime": 6.562173666666667,
+        "performanceTime": 6808.924999982119
+      },
+      "overlap": 1
+    },
+    {
+      "text": "realized",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.1599999964237213,
+          "inferenceMs": 1219.0850000083447,
+          "styleMs": 0.8849999904632568,
+          "pcmMs": 0.17499998211860657,
+          "preprocessMs": 3.5550000071525574
+        },
+        "pipeline": {
+          "workerRoundTripMs": 1224.300000011921,
+          "nativeBufferMs": 0.04499998688697815,
+          "diskWriteMs": 0,
+          "clickAt": 8127.344999998808,
+          "lookupMs": 14.939999997615814,
+          "queueMs": 0.6099999845027924,
+          "handoffAt": 9368.530000001192
+        },
+        "generateMs": 1223.8599999845028,
+        "duration": 1.1272083333333334,
+        "resumeMs": 0.02000001072883606,
+        "bufferMs": 0.03999999165534973,
+        "estimatedSignalMs": 1383.6349999904633,
+        "firstSignalMs": 113.16666666666667,
+        "skippedLeadMs": 122.79166666666666,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 1223.6799999773502,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 1241.1850000023842
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 1223.8599999845028,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 1241.1799999773502
+      },
+      "stats": {
+        "memory": {
+          "entries": 3,
+          "bytes": 662400,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 3,
+          "bytes": 662400,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 3,
+          "bytes": 662400,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 1241.3199999928474,
+      "renderObservedMs": 1353.8499999940395,
+      "schedule": 9368.524999976158,
+      "click": 8127.204999983311,
+      "render": 9481.05499997735,
+      "output": {
+        "contextTime": 9.239509,
+        "performanceTime": 9486.264999985695
+      },
+      "overlap": 1
+    },
+    {
+      "text": "learned",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.2549999952316284,
+          "inferenceMs": 1406.294999986887,
+          "styleMs": 0.034999996423721313,
+          "pcmMs": 0.17499998211860657,
+          "preprocessMs": 2.900000035762787
+        },
+        "pipeline": {
+          "workerRoundTripMs": 1410.050000011921,
+          "nativeBufferMs": 0.04999998211860657,
+          "diskWriteMs": 0,
+          "clickAt": 10558.169999986887,
+          "lookupMs": 16.569999992847443,
+          "queueMs": 0.4350000023841858,
+          "handoffAt": 11986.354999989271
+        },
+        "generateMs": 1409.6599999964237,
+        "duration": 1.300625,
+        "resumeMs": 0.014999985694885254,
+        "bufferMs": 0.03999999165534973,
+        "estimatedSignalMs": 1684.9266666571298,
+        "firstSignalMs": 227.45833333333334,
+        "skippedLeadMs": 149.375,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 1409.4799999892712,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 1428.1850000023842
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 1409.6599999964237,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 1428.1850000023842
+      },
+      "stats": {
+        "memory": {
+          "entries": 4,
+          "bytes": 801600,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 4,
+          "bytes": 801600,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 4,
+          "bytes": 801600,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 1428.2299999892712,
+      "renderObservedMs": 1659.1049999892712,
+      "schedule": 11986.34999999404,
+      "click": 10558.120000004768,
+      "render": 12217.22499999404,
+      "output": {
+        "contextTime": 11.980838333333333,
+        "performanceTime": 12227.590000003576
+      },
+      "overlap": 1
+    },
+    {
+      "text": "learned",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0.004999995231628418,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.2150000035762787,
+          "inferenceMs": 888.1150000095367,
+          "styleMs": 0.030000001192092896,
+          "pcmMs": 0.10999998450279236,
+          "preprocessMs": 2.469999998807907
+        },
+        "pipeline": {
+          "workerRoundTripMs": 891.2649999856949,
+          "nativeBufferMs": 0.04500001668930054,
+          "diskWriteMs": 0,
+          "clickAt": 13342.75,
+          "lookupMs": 15.359999984502792,
+          "queueMs": 0.5,
+          "handoffAt": 14250.899999976158
+        },
+        "generateMs": 890.9350000023842,
+        "duration": 0.7938333333333334,
+        "resumeMs": 0.025000005960464478,
+        "bufferMs": 0.03999999165534973,
+        "estimatedSignalMs": 1040.3549999892712,
+        "firstSignalMs": 102.91666666666669,
+        "skippedLeadMs": 106.16666666666666,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 890.8250000178814,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 908.1499999761581
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0.004999995231628418,
+        "generateMs": 890.9350000023842,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 908.1499999761581
+      },
+      "stats": {
+        "memory": {
+          "entries": 5,
+          "bytes": 888000,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 5,
+          "bytes": 888000,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 5,
+          "bytes": 888000,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 908.1949999928474,
+      "renderObservedMs": 1012.9699999988079,
+      "schedule": 14250.894999980927,
+      "click": 13342.699999988079,
+      "render": 14355.669999986887,
+      "output": {
+        "contextTime": 14.124843333333333,
+        "performanceTime": 14371.594999998808
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.13499999046325684,
+          "inferenceMs": 1620.4650000035763,
+          "styleMs": 0.025000005960464478,
+          "pcmMs": 0.20999997854232788,
+          "preprocessMs": 3.130000025033951
+        },
+        "pipeline": {
+          "workerRoundTripMs": 1625.0399999916553,
+          "nativeBufferMs": 0.03999999165534973,
+          "diskWriteMs": 0,
+          "clickAt": 15110.044999986887,
+          "lookupMs": 13.419999986886978,
+          "queueMs": 0.8349999785423279,
+          "handoffAt": 16750.75499999523
+        },
+        "generateMs": 1623.9650000035763,
+        "duration": 1.49925,
+        "resumeMs": 0.030000001192092896,
+        "bufferMs": 0.03999999165534973,
+        "estimatedSignalMs": 1920.4683333237965,
+        "firstSignalMs": 250.5,
+        "skippedLeadMs": 150.75,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 1623.75,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 1640.7100000083447
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 1623.9650000035763,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 1640.705000013113
+      },
+      "stats": {
+        "memory": {
+          "entries": 6,
+          "bytes": 1046400,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 6,
+          "bytes": 1046400,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 6,
+          "bytes": 1046400,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 1640.7600000202656,
+      "renderObservedMs": 1891.2100000083447,
+      "schedule": 16750.75,
+      "click": 15109.989999979734,
+      "render": 17001.19999998808,
+      "output": {
+        "contextTime": 16.76483933333333,
+        "performanceTime": 17011.594999998808
+      },
+      "overlap": 1
+    },
+    {
+      "text": "interesting",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.0949999988079071,
+          "inferenceMs": 1477.214999973774,
+          "styleMs": 0.030000030994415283,
+          "pcmMs": 0.20000001788139343,
+          "preprocessMs": 2.0999999940395355
+        },
+        "pipeline": {
+          "workerRoundTripMs": 1480.9600000083447,
+          "nativeBufferMs": 0.050000011920928955,
+          "diskWriteMs": 0,
+          "clickAt": 18309.030000001192,
+          "lookupMs": 13.794999986886978,
+          "queueMs": 0.32499998807907104,
+          "handoffAt": 19805.340000003576
+        },
+        "generateMs": 1479.6400000154972,
+        "duration": 1.397875,
+        "resumeMs": 0.015000015497207642,
+        "bufferMs": 0.03999999165534973,
+        "estimatedSignalMs": 1630.369999974966,
+        "firstSignalMs": 104.91666666666666,
+        "skippedLeadMs": 127.12500000000001,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 1479.4399999976158,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 1496.3149999976158
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 1479.6400000154972,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 1496.3100000023842
+      },
+      "stats": {
+        "memory": {
+          "entries": 7,
+          "bytes": 1192800,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 7,
+          "bytes": 1192800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 7,
+          "bytes": 1192800,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 1496.3599999845028,
+      "renderObservedMs": 1598.7049999833107,
+      "schedule": 19805.334999978542,
+      "click": 18308.97499999404,
+      "render": 19907.67999997735,
+      "output": {
+        "contextTime": 19.676825333333333,
+        "performanceTime": 19923.584999978542
+      },
+      "overlap": 1
+    },
+    {
+      "text": "lead",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0.004999995231628418,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.1599999964237213,
+          "inferenceMs": 1345.8849999904633,
+          "styleMs": 0.04499998688697815,
+          "pcmMs": 0.16999998688697815,
+          "preprocessMs": 2.5400000512599945
+        },
+        "pipeline": {
+          "workerRoundTripMs": 1349.1949999928474,
+          "nativeBufferMs": 0.025000005960464478,
+          "diskWriteMs": 0,
+          "clickAt": 21259.239999979734,
+          "lookupMs": 15.159999996423721,
+          "queueMs": 0.5099999904632568,
+          "handoffAt": 22625.435000002384
+        },
+        "generateMs": 1348.800000011921,
+        "duration": 1.2510416666666666,
+        "resumeMs": 0.025000005960464478,
+        "bufferMs": 0.03999999165534973,
+        "estimatedSignalMs": 1627.1083333392937,
+        "firstSignalMs": 231.625,
+        "skippedLeadMs": 148.95833333333334,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 1348.630000025034,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 1366.1950000226498
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0.004999995231628418,
+        "generateMs": 1348.800000011921,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 1366.1950000226498
+      },
+      "stats": {
+        "memory": {
+          "entries": 8,
+          "bytes": 1327200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 8,
+          "bytes": 1327200,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 8,
+          "bytes": 1327200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 1366.244999974966,
+      "renderObservedMs": 1603.3349999785423,
+      "schedule": 22625.42999997735,
+      "click": 21259.185000002384,
+      "render": 22862.519999980927,
+      "output": {
+        "contextTime": 22.626171666666664,
+        "performanceTime": 22872.92999997735
+      },
+      "overlap": 1
+    },
+    {
+      "text": "lead",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.09499996900558472,
+          "inferenceMs": 833.2100000083447,
+          "styleMs": 0.02000001072883606,
+          "pcmMs": 0.125,
+          "preprocessMs": 1.8849999904632568
+        },
+        "pipeline": {
+          "workerRoundTripMs": 835.6100000143051,
+          "nativeBufferMs": 0.03999999165534973,
+          "diskWriteMs": 0,
+          "clickAt": 23942.039999991655,
+          "lookupMs": 15.394999980926514,
+          "queueMs": 0.38499999046325684,
+          "handoffAt": 24794.67499998212
+        },
+        "generateMs": 835.3349999785423,
+        "duration": 0.7490416666666666,
+        "resumeMs": 0.010000020265579224,
+        "bufferMs": 0.034999996423721313,
+        "estimatedSignalMs": 991.9933333297571,
+        "firstSignalMs": 110.24999999999999,
+        "skippedLeadMs": 100.95833333333334,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 835.2049999833107,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 852.6399999856949
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 835.3349999785423,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 852.6349999904633
+      },
+      "stats": {
+        "memory": {
+          "entries": 9,
+          "bytes": 1408800,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 9,
+          "bytes": 1408800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 9,
+          "bytes": 1408800,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 852.6749999821186,
+      "renderObservedMs": 963.0249999761581,
+      "schedule": 24794.669999986887,
+      "click": 23941.99500000477,
+      "render": 24905.019999980927,
+      "output": {
+        "contextTime": 24.658157666666668,
+        "performanceTime": 24904.914999991655
+      },
+      "overlap": 1
+    },
+    {
+      "text": "read",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.14000001549720764,
+          "inferenceMs": 1062.705000013113,
+          "styleMs": 0.034999996423721313,
+          "pcmMs": 0.15000000596046448,
+          "preprocessMs": 2.709999978542328
+        },
+        "pipeline": {
+          "workerRoundTripMs": 1066.1350000202656,
+          "nativeBufferMs": 0.034999996423721313,
+          "diskWriteMs": 0,
+          "clickAt": 25610.25499999523,
+          "lookupMs": 14.534999996423721,
+          "queueMs": 0.8800000250339508,
+          "handoffAt": 26693.489999979734
+        },
+        "generateMs": 1065.7400000095367,
+        "duration": 0.9268749999999999,
+        "resumeMs": 0.030000001192092896,
+        "bufferMs": 0.034999996423721313,
+        "estimatedSignalMs": 1277.221666673819,
+        "firstSignalMs": 164.70833333333334,
+        "skippedLeadMs": 148.125,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 1065.5850000083447,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 1083.2400000095367
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 1065.7400000095367,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 1083.2349999845028
+      },
+      "stats": {
+        "memory": {
+          "entries": 10,
+          "bytes": 1512000,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 10,
+          "bytes": 1512000,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 10,
+          "bytes": 1512000,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 1083.3049999773502,
+      "renderObservedMs": 1273.5799999833107,
+      "schedule": 26693.489999979734,
+      "click": 25610.185000002384,
+      "render": 26883.764999985695,
+      "output": {
+        "contextTime": 26.642172666666667,
+        "performanceTime": 26888.92999997735
+      },
+      "overlap": 1
+    },
+    {
+      "text": "read",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.1600000262260437,
+          "inferenceMs": 770.8249999880791,
+          "styleMs": 0.030000001192092896,
+          "pcmMs": 0.11499997973442078,
+          "preprocessMs": 2.4300000071525574
+        },
+        "pipeline": {
+          "workerRoundTripMs": 773.8850000202656,
+          "nativeBufferMs": 0.02499997615814209,
+          "diskWriteMs": 0,
+          "clickAt": 27677.82999998331,
+          "lookupMs": 13.689999997615814,
+          "queueMs": 0.7249999940395355,
+          "handoffAt": 28467.35499998927
+        },
+        "generateMs": 773.5550000071526,
+        "duration": 0.6537916666666667,
+        "resumeMs": 0.034999996423721313,
+        "bufferMs": 0.034999996423721313,
+        "estimatedSignalMs": 920.2983333369096,
+        "firstSignalMs": 101.5,
+        "skippedLeadMs": 121.20833333333333,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 773.4450000226498,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 789.5250000059605
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 773.5550000071526,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 789.5250000059605
+      },
+      "stats": {
+        "memory": {
+          "entries": 11,
+          "bytes": 1586400,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 11,
+          "bytes": 1586400,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 11,
+          "bytes": 1586400,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 789.5900000035763,
+      "renderObservedMs": 891.3050000071526,
+      "schedule": 28467.34999999404,
+      "click": 27677.759999990463,
+      "render": 28569.064999997616,
+      "output": {
+        "contextTime": 28.327511,
+        "performanceTime": 28574.269999980927
+      },
+      "overlap": 1
+    },
+    {
+      "text": "live",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.125,
+          "inferenceMs": 1118.2299999892712,
+          "styleMs": 0.04500001668930054,
+          "pcmMs": 0.12999999523162842,
+          "preprocessMs": 2.2549999952316284
+        },
+        "pipeline": {
+          "workerRoundTripMs": 1121.125,
+          "nativeBufferMs": 0.05500000715255737,
+          "diskWriteMs": 0,
+          "clickAt": 29176.47499999404,
+          "lookupMs": 12.46000000834465,
+          "queueMs": 0.5499999821186066,
+          "handoffAt": 30312.219999998808
+        },
+        "generateMs": 1120.780000001192,
+        "duration": 0.9768749999999999,
+        "resumeMs": 0.02000001072883606,
+        "bufferMs": 0.03999999165534973,
+        "estimatedSignalMs": 1354.9600000083447,
+        "firstSignalMs": 189.91666666666669,
+        "skippedLeadMs": 148.125,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 1120.655000001192,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 1135.7450000047684
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 1120.780000001192,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 1135.7450000047684
+      },
+      "stats": {
+        "memory": {
+          "entries": 12,
+          "bytes": 1694400,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 12,
+          "bytes": 1694400,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 12,
+          "bytes": 1694400,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 1135.8050000071526,
+      "renderObservedMs": 1323.3650000095367,
+      "schedule": 30312.219999998808,
+      "click": 29176.414999991655,
+      "render": 30499.780000001192,
+      "output": {
+        "contextTime": 30.25816766666667,
+        "performanceTime": 30504.92499998212
+      },
+      "overlap": 1
+    },
+    {
+      "text": "live",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.1600000262260437,
+          "inferenceMs": 757.0200000107288,
+          "styleMs": 0.04499998688697815,
+          "pcmMs": 0.20500001311302185,
+          "preprocessMs": 1.879999965429306
+        },
+        "pipeline": {
+          "workerRoundTripMs": 759.5649999976158,
+          "nativeBufferMs": 0.03999999165534973,
+          "diskWriteMs": 0,
+          "clickAt": 31324.560000002384,
+          "lookupMs": 15.849999994039536,
+          "queueMs": 0.2800000011920929,
+          "handoffAt": 32101.10499998927
+        },
+        "generateMs": 759.3100000023842,
+        "duration": 0.65325,
+        "resumeMs": 0.015000015497207642,
+        "bufferMs": 0.034999996423721313,
+        "estimatedSignalMs": 897.25,
+        "firstSignalMs": 91.41666666666667,
+        "skippedLeadMs": 121.75,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 759.0999999940395,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 776.544999986887
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 759.3100000023842,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 776.544999986887
+      },
+      "stats": {
+        "memory": {
+          "entries": 13,
+          "bytes": 1768800,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 13,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 13,
+          "bytes": 1768800,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 776.5600000023842,
+      "renderObservedMs": 871.1200000047684,
+      "schedule": 32101.094999998808,
+      "click": 31324.534999996424,
+      "render": 32195.655000001192,
+      "output": {
+        "contextTime": 31.959509,
+        "performanceTime": 32206.264999985695
+      },
+      "overlap": 1
+    },
+    {
+      "text": "minute",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.13999998569488525,
+          "inferenceMs": 1264.25,
+          "styleMs": 0.02000001072883606,
+          "pcmMs": 0.1599999964237213,
+          "preprocessMs": 2.2249999940395355
+        },
+        "pipeline": {
+          "workerRoundTripMs": 1267.2049999833107,
+          "nativeBufferMs": 0.034999996423721313,
+          "diskWriteMs": 0,
+          "clickAt": 32807.41999998689,
+          "lookupMs": 15.495000004768372,
+          "queueMs": 0.5250000059604645,
+          "handoffAt": 34092.03000000119
+        },
+        "generateMs": 1266.794999986887,
+        "duration": 1.1510416666666667,
+        "resumeMs": 0.02000001072883606,
+        "bufferMs": 0.030000001192092896,
+        "estimatedSignalMs": 1524.8149999976158,
+        "firstSignalMs": 210.91666666666666,
+        "skippedLeadMs": 148.95833333333334,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 1266.6349999904633,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 1284.6100000143051
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 1266.794999986887,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 1284.6100000143051
+      },
+      "stats": {
+        "memory": {
+          "entries": 14,
+          "bytes": 1893600,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 14,
+          "bytes": 1893600,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 14,
+          "bytes": 1893600,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 1284.6599999964237,
+      "renderObservedMs": 1495.0700000226498,
+      "schedule": 34092.02499997616,
+      "click": 32807.364999979734,
+      "render": 34302.435000002384,
+      "output": {
+        "contextTime": 34.06082133333333,
+        "performanceTime": 34307.57999998331
+      },
+      "overlap": 1
+    },
+    {
+      "text": "minute",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.12499997019767761,
+          "inferenceMs": 945.6850000023842,
+          "styleMs": 0.015000015497207642,
+          "pcmMs": 0.2750000059604645,
+          "preprocessMs": 1.844999998807907
+        },
+        "pipeline": {
+          "workerRoundTripMs": 948.2750000059605,
+          "nativeBufferMs": 0.03999999165534973,
+          "diskWriteMs": 0,
+          "clickAt": 35309.13499999046,
+          "lookupMs": 14.7950000166893,
+          "queueMs": 0.4650000035762787,
+          "handoffAt": 36273.64999997616
+        },
+        "generateMs": 947.9449999928474,
+        "duration": 0.8494166666666666,
+        "resumeMs": 0.025000005960464478,
+        "bufferMs": 0.030000001192092896,
+        "estimatedSignalMs": 1104.9016666809716,
+        "firstSignalMs": 111.08333333333334,
+        "skippedLeadMs": 100.58333333333333,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 947.6649999916553,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 964.5149999856949
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 947.9449999928474,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 964.5149999856949
+      },
+      "stats": {
+        "memory": {
+          "entries": 15,
+          "bytes": 1984800,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 15,
+          "bytes": 1984800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 15,
+          "bytes": 1984800,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 964.5649999976158,
+      "renderObservedMs": 1073.2750000059605,
+      "schedule": 36273.64499998093,
+      "click": 35309.07999998331,
+      "render": 36382.35499998927,
+      "output": {
+        "contextTime": 36.140841333333334,
+        "performanceTime": 36387.59499999881
+      },
+      "overlap": 1
+    },
+    {
+      "text": "record",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0.004999995231628418,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.12499997019767761,
+          "inferenceMs": 1376.0150000154972,
+          "styleMs": 0.030000001192092896,
+          "pcmMs": 0.19499999284744263,
+          "preprocessMs": 2.375
+        },
+        "pipeline": {
+          "workerRoundTripMs": 1379.1149999797344,
+          "nativeBufferMs": 0.030000001192092896,
+          "diskWriteMs": 0,
+          "clickAt": 37193.7349999845,
+          "lookupMs": 12.070000022649765,
+          "queueMs": 0.7650000154972076,
+          "handoffAt": 38587.12999999523
+        },
+        "generateMs": 1378.7399999797344,
+        "duration": 1.272875,
+        "resumeMs": 0.04999998211860657,
+        "bufferMs": 0.034999996423721313,
+        "estimatedSignalMs": 1636.844999998808,
+        "firstSignalMs": 214.16666666666669,
+        "skippedLeadMs": 152.125,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 1378.544999986887,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 1393.3950000107288
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0.004999995231628418,
+        "generateMs": 1378.7399999797344,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 1393.3900000154972
+      },
+      "stats": {
+        "memory": {
+          "entries": 16,
+          "bytes": 2121600,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 2121600,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 16,
+          "bytes": 2121600,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 1393.4900000095367,
+      "renderObservedMs": 1610.3350000083447,
+      "schedule": 38587.125,
+      "click": 37193.63499999046,
+      "render": 38803.96999999881,
+      "output": {
+        "contextTime": 38.56216766666667,
+        "performanceTime": 38808.92499998212
+      },
+      "overlap": 1
+    },
+    {
+      "text": "record",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.14500001072883606,
+          "inferenceMs": 924.5550000071526,
+          "styleMs": 0.034999996423721313,
+          "pcmMs": 0.13499999046325684,
+          "preprocessMs": 2.5999999940395355
+        },
+        "pipeline": {
+          "workerRoundTripMs": 927.7950000166893,
+          "nativeBufferMs": 0.03999999165534973,
+          "diskWriteMs": 0,
+          "clickAt": 39926.96999999881,
+          "lookupMs": 14.230000019073486,
+          "queueMs": 0.7199999988079071,
+          "handoffAt": 40871.189999997616
+        },
+        "generateMs": 927.4699999988079,
+        "duration": 0.7991250000000001,
+        "resumeMs": 0.034999996423721313,
+        "bufferMs": 0.034999996423721313,
+        "estimatedSignalMs": 1079.5199999809265,
+        "firstSignalMs": 106.16666666666666,
+        "skippedLeadMs": 125.87500000000001,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 927.3350000083447,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 944.2199999988079
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 927.4699999988079,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 944.2199999988079
+      },
+      "stats": {
+        "memory": {
+          "entries": 17,
+          "bytes": 2210400,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1826400,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 17,
+          "bytes": 2210400,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 944.2900000214577,
+      "renderObservedMs": 1052.8150000274181,
+      "schedule": 40871.189999997616,
+      "click": 39926.89999997616,
+      "render": 40979.715000003576,
+      "output": {
+        "contextTime": 40.743491,
+        "performanceTime": 40990.25
+      },
+      "overlap": 1
+    },
+    {
+      "text": "present",
+      "voice": "am_michael",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0.004999995231628418,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.13499999046325684,
+          "inferenceMs": 1297.7150000035763,
+          "styleMs": 0.025000005960464478,
+          "pcmMs": 0.1599999964237213,
+          "preprocessMs": 2.4850000143051147
+        },
+        "pipeline": {
+          "workerRoundTripMs": 1300.869999974966,
+          "nativeBufferMs": 0.2750000059604645,
+          "diskWriteMs": 0,
+          "clickAt": 41727.17499998212,
+          "lookupMs": 13.314999997615814,
+          "queueMs": 0.6399999856948853,
+          "handoffAt": 43043.3599999845
+        },
+        "generateMs": 1300.5200000107288,
+        "duration": 1.2015833333333334,
+        "resumeMs": 0.019999980926513672,
+        "bufferMs": 0.030000001192092896,
+        "estimatedSignalMs": 1573.2750000059602,
+        "firstSignalMs": 227.79166666666663,
+        "skippedLeadMs": 148.41666666666666,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 1300.3499999940395,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 1316.1850000023842
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "language": "en-us",
+        "phonemizer": "en-us",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0.004999995231628418,
+        "generateMs": 1300.5200000107288,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 1316.1850000023842
+      },
+      "stats": {
+        "memory": {
+          "entries": 18,
+          "bytes": 2340000,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1797600,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 18,
+          "bytes": 2340000,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 1316.2450000047684,
+      "renderObservedMs": 1546.0450000166893,
+      "schedule": 43043.35499998927,
+      "click": 41727.1099999845,
+      "render": 43273.15500000119,
+      "output": {
+        "contextTime": 43.047506000000006,
+        "performanceTime": 43294.25999999046
+      },
+      "overlap": 1
+    },
+    {
+      "text": "present",
+      "voice": "bf_emma",
+      "phase": "playing",
+      "metrics": {
+        "loadMs": 0,
+        "workerTimings": {
+          "threads": 2,
+          "tokenizeMs": 0.1250000298023224,
+          "inferenceMs": 923.7349999845028,
+          "styleMs": 0.02000001072883606,
+          "pcmMs": 0.125,
+          "preprocessMs": 2.149999976158142
+        },
+        "pipeline": {
+          "workerRoundTripMs": 926.4850000143051,
+          "nativeBufferMs": 0.034999996423721313,
+          "diskWriteMs": 0,
+          "clickAt": 44310.239999979734,
+          "lookupMs": 13.004999995231628,
+          "queueMs": 0.5750000178813934,
+          "handoffAt": 45251.90500000119
+        },
+        "generateMs": 926.1550000011921,
+        "duration": 0.8515416666666666,
+        "resumeMs": 0.025000005960464478,
+        "bufferMs": 0.030000001192092896,
+        "estimatedSignalMs": 1077.0633333524067,
+        "firstSignalMs": 106.125,
+        "skippedLeadMs": 98.45833333333334,
+        "outputLatencyMs": 29.333333333333332,
+        "firstChunkMs": 926.0250000059605,
+        "cold": false,
+        "cacheTier": "none",
+        "clickToAudioMs": 941.6650000214577
+      },
+      "diagnostic": {
+        "engine": "kokoro",
+        "voice": "bf_emma",
+        "language": "en-gb",
+        "phonemizer": "en",
+        "speed": 1,
+        "cacheHit": false,
+        "fallback": false,
+        "reason": "",
+        "loadMs": 0,
+        "generateMs": 926.1550000011921,
+        "segments": 1,
+        "cacheTier": "none",
+        "clickToAudioMs": 941.6650000214577
+      },
+      "stats": {
+        "memory": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 16,
+          "bytes": 1768800,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 19,
+          "bytes": 2431200,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      },
+      "scheduleMs": 941.7650000154972,
+      "renderObservedMs": 1053.5900000035763,
+      "schedule": 45251.90500000119,
+      "click": 44310.139999985695,
+      "render": 45363.72999998927,
+      "output": {
+        "contextTime": 45.122174666666666,
+        "performanceTime": 45368.92999997735
+      },
+      "overlap": 1
+    }
+  ],
+  "race": [
+    {
+      "type": "same-text-double-click",
+      "newJobs": 1,
+      "newStarts": 1
+    },
+    {
+      "type": "switch-in-flight",
+      "starts": 1,
+      "record": {
+        "phase": "playing",
+        "metrics": {
+          "loadMs": 0.004999995231628418,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.10499998927116394,
+            "inferenceMs": 3205.1050000190735,
+            "styleMs": 0.004999995231628418,
+            "pcmMs": 0.5300000011920929,
+            "preprocessMs": 13.514999985694885
+          },
+          "pipeline": {
+            "workerRoundTripMs": 3219.8499999940395,
+            "nativeBufferMs": 0.04999998211860657,
+            "diskWriteMs": 0,
+            "clickAt": 54590.439999997616,
+            "lookupMs": 15.409999996423721,
+            "queueMs": 3179.139999985695,
+            "handoffAt": 61006.53000000119
+          },
+          "generateMs": 3219.2599999904633,
+          "duration": 3.1768750000000003,
+          "resumeMs": 0.010000020265579224,
+          "bufferMs": 0.034999996423721313,
+          "estimatedSignalMs": 6540.935000002384,
+          "firstSignalMs": 95.54166666666666,
+          "skippedLeadMs": 148.125,
+          "outputLatencyMs": 29.333333333333332,
+          "firstChunkMs": 3218.729999989271,
+          "cold": false,
+          "cacheTier": "none",
+          "clickToAudioMs": 6416.094999998808
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "bf_emma",
+          "language": "en-gb",
+          "phonemizer": "en",
+          "speed": 1,
+          "cacheHit": false,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0.004999995231628418,
+          "generateMs": 3219.2599999904633,
+          "segments": 1,
+          "cacheTier": "none",
+          "clickToAudioMs": 6416.090000003576
+        },
+        "stats": {
+          "memory": {
+            "entries": 22,
+            "bytes": 3357600,
+            "limit": 20971520
+          },
+          "nativeBuffers": {
+            "entries": 16,
+            "bytes": 2335200,
+            "limit": 8388608
+          },
+          "disk": {
+            "entries": 22,
+            "bytes": 3357600,
+            "limit": 67108864
+          },
+          "preparation": {
+            "requested": 0,
+            "hits": 0,
+            "generated": 0,
+            "discarded": 0,
+            "backgroundMs": 0
+          }
+        }
+      }
+    }
+  ],
+  "ocr": {
+    "before": {
+      "capture": {
+        "phase": "live",
+        "ocrMs": 71,
+        "observations": [
+          {
+            "at": 305.0600000023842,
+            "ms": 82
+          },
+          {
+            "at": 2293.8199999928474,
+            "ms": 67
+          },
+          {
+            "at": 4300.909999996424,
+            "ms": 71
+          },
+          {
+            "at": 6302.384999990463,
+            "ms": 70
+          },
+          {
+            "at": 8305.694999992847,
+            "ms": 71
+          }
+        ]
+      },
+      "speech": {
+        "phase": "idle",
+        "metrics": null
+      },
+      "ai": {
+        "enabled": false,
+        "entries": 0,
+        "bytes": 0,
+        "maxEntries": 80,
+        "maxBytes": 524288,
+        "pending": false,
+        "pausedUntil": 0,
+        "ownedModel": false,
+        "disposed": false,
+        "contextCache": {
+          "raw": {
+            "entries": 0,
+            "bytes": 0,
+            "maxEntries": 64,
+            "maxBytes": 3145728
+          },
+          "contexts": {
+            "entries": 0,
+            "bytes": 0,
+            "maxEntries": 24,
+            "maxBytes": 1048576
+          },
+          "pending": 0
+        },
+        "readingsCache": {
+          "entries": 0,
+          "bytes": 0,
+          "maxEntries": 32,
+          "maxBytes": 262144
+        }
+      },
+      "audioStats": null
+    },
+    "speech": [
+      {
+        "text": "An original subtitle stays visible.",
+        "capture": {
+          "phase": "live",
+          "ocrMs": 74,
+          "observations": [
+            {
+              "at": 305.0600000023842,
+              "ms": 82
+            },
+            {
+              "at": 2293.8199999928474,
+              "ms": 67
+            },
+            {
+              "at": 4300.909999996424,
+              "ms": 71
+            },
+            {
+              "at": 6302.384999990463,
+              "ms": 70
+            },
+            {
+              "at": 8305.694999992847,
+              "ms": 71
+            },
+            {
+              "at": 10285.764999985695,
+              "ms": 50
+            },
+            {
+              "at": 12285.90000000596,
+              "ms": 47
+            },
+            {
+              "at": 14306.180000007153,
+              "ms": 64
+            },
+            {
+              "at": 16318.835000008345,
+              "ms": 74
+            }
+          ]
+        },
+        "speech": {
+          "phase": "idle",
+          "metrics": {
+            "loadMs": 625.3550000190735,
+            "workerTimings": {
+              "threads": 2,
+              "tokenizeMs": 0.5899999737739563,
+              "inferenceMs": 2860.2549999952316,
+              "styleMs": 6.069999992847443,
+              "pcmMs": 0.4699999988079071,
+              "preprocessMs": 53.325000047683716
+            },
+            "pipeline": {
+              "workerRoundTripMs": 3605.6599999964237,
+              "nativeBufferMs": 0.09000000357627869,
+              "diskWriteMs": 0,
+              "clickAt": 10164.90000000596,
+              "lookupMs": 16.17500001192093,
+              "queueMs": 0.35500001907348633,
+              "handoffAt": 13791.319999992847
+            },
+            "generateMs": 2920.7100000083447,
+            "duration": 2.6984166666666667,
+            "resumeMs": 0.015000015497207642,
+            "bufferMs": 0.06000000238418579,
+            "estimatedSignalMs": 3825.185000002384,
+            "firstSignalMs": 169.54166666666666,
+            "skippedLeadMs": 151.58333333333334,
+            "outputLatencyMs": 29.333333333333332,
+            "firstChunkMs": 2920.234999984503,
+            "cold": true,
+            "cacheTier": "none",
+            "clickToAudioMs": 3626.4299999773502
+          }
+        },
+        "ai": {
+          "enabled": false,
+          "entries": 0,
+          "bytes": 0,
+          "maxEntries": 80,
+          "maxBytes": 524288,
+          "pending": false,
+          "pausedUntil": 0,
+          "ownedModel": false,
+          "disposed": false,
+          "contextCache": {
+            "raw": {
+              "entries": 0,
+              "bytes": 0,
+              "maxEntries": 64,
+              "maxBytes": 3145728
+            },
+            "contexts": {
+              "entries": 0,
+              "bytes": 0,
+              "maxEntries": 24,
+              "maxBytes": 1048576
+            },
+            "pending": 0
+          },
+          "readingsCache": {
+            "entries": 0,
+            "bytes": 0,
+            "maxEntries": 32,
+            "maxBytes": 262144
+          }
+        },
+        "audioStats": {
+          "memory": {
+            "entries": 1,
+            "bytes": 273600,
+            "limit": 20971520
+          },
+          "nativeBuffers": {
+            "entries": 1,
+            "bytes": 273600,
+            "limit": 8388608
+          },
+          "disk": {
+            "entries": 23,
+            "bytes": 3631200,
+            "limit": 67108864
+          },
+          "preparation": {
+            "requested": 0,
+            "hits": 0,
+            "generated": 0,
+            "discarded": 0,
+            "backgroundMs": 0
+          }
+        }
+      },
+      {
+        "text": "Fast pronunciation should not stop reading.",
+        "capture": {
+          "phase": "live",
+          "ocrMs": 76,
+          "observations": [
+            {
+              "at": 305.0600000023842,
+              "ms": 82
+            },
+            {
+              "at": 2293.8199999928474,
+              "ms": 67
+            },
+            {
+              "at": 4300.909999996424,
+              "ms": 71
+            },
+            {
+              "at": 6302.384999990463,
+              "ms": 70
+            },
+            {
+              "at": 8305.694999992847,
+              "ms": 71
+            },
+            {
+              "at": 10285.764999985695,
+              "ms": 50
+            },
+            {
+              "at": 12285.90000000596,
+              "ms": 47
+            },
+            {
+              "at": 14306.180000007153,
+              "ms": 64
+            },
+            {
+              "at": 16318.835000008345,
+              "ms": 74
+            },
+            {
+              "at": 18302.284999996424,
+              "ms": 56
+            },
+            {
+              "at": 20322.70499998331,
+              "ms": 76
+            },
+            {
+              "at": 22324.055000007153,
+              "ms": 76
+            }
+          ]
+        },
+        "speech": {
+          "phase": "idle",
+          "metrics": {
+            "loadMs": 0,
+            "workerTimings": {
+              "threads": 2,
+              "tokenizeMs": 0.20500001311302185,
+              "inferenceMs": 3002.1949999928474,
+              "styleMs": 0.030000001192092896,
+              "pcmMs": 0.5949999988079071,
+              "preprocessMs": 16.71000000834465
+            },
+            "pipeline": {
+              "workerRoundTripMs": 3021.7549999952316,
+              "nativeBufferMs": 0.04999998211860657,
+              "diskWriteMs": 0,
+              "clickAt": 16548.805000007153,
+              "lookupMs": 14.615000009536743,
+              "queueMs": 0.49000000953674316,
+              "handoffAt": 19587.22499999404
+            },
+            "generateMs": 3019.735000014305,
+            "duration": 2.901041666666667,
+            "resumeMs": 0.030000001192092896,
+            "bufferMs": 0.030000001192092896,
+            "estimatedSignalMs": 3195.8716666499777,
+            "firstSignalMs": 128.20833333333331,
+            "skippedLeadMs": 173.95833333333331,
+            "outputLatencyMs": 29.333333333333332,
+            "firstChunkMs": 3019.125,
+            "cold": false,
+            "cacheTier": "none",
+            "clickToAudioMs": 3038.4249999821186
+          }
+        },
+        "ai": {
+          "enabled": false,
+          "entries": 0,
+          "bytes": 0,
+          "maxEntries": 80,
+          "maxBytes": 524288,
+          "pending": false,
+          "pausedUntil": 0,
+          "ownedModel": false,
+          "disposed": false,
+          "contextCache": {
+            "raw": {
+              "entries": 0,
+              "bytes": 0,
+              "maxEntries": 64,
+              "maxBytes": 3145728
+            },
+            "contexts": {
+              "entries": 0,
+              "bytes": 0,
+              "maxEntries": 24,
+              "maxBytes": 1048576
+            },
+            "pending": 0
+          },
+          "readingsCache": {
+            "entries": 0,
+            "bytes": 0,
+            "maxEntries": 32,
+            "maxBytes": 262144
+          }
+        },
+        "audioStats": {
+          "memory": {
+            "entries": 2,
+            "bytes": 568800,
+            "limit": 20971520
+          },
+          "nativeBuffers": {
+            "entries": 2,
+            "bytes": 568800,
+            "limit": 8388608
+          },
+          "disk": {
+            "entries": 24,
+            "bytes": 3926400,
+            "limit": 67108864
+          },
+          "preparation": {
+            "requested": 0,
+            "hits": 0,
+            "generated": 0,
+            "discarded": 0,
+            "backgroundMs": 0
+          }
+        }
+      },
+      {
+        "text": "interesting",
+        "capture": {
+          "phase": "live",
+          "ocrMs": 61,
+          "observations": [
+            {
+              "at": 305.0600000023842,
+              "ms": 82
+            },
+            {
+              "at": 2293.8199999928474,
+              "ms": 67
+            },
+            {
+              "at": 4300.909999996424,
+              "ms": 71
+            },
+            {
+              "at": 6302.384999990463,
+              "ms": 70
+            },
+            {
+              "at": 8305.694999992847,
+              "ms": 71
+            },
+            {
+              "at": 10285.764999985695,
+              "ms": 50
+            },
+            {
+              "at": 12285.90000000596,
+              "ms": 47
+            },
+            {
+              "at": 14306.180000007153,
+              "ms": 64
+            },
+            {
+              "at": 16318.835000008345,
+              "ms": 74
+            },
+            {
+              "at": 18302.284999996424,
+              "ms": 56
+            },
+            {
+              "at": 20322.70499998331,
+              "ms": 76
+            },
+            {
+              "at": 22324.055000007153,
+              "ms": 76
+            },
+            {
+              "at": 24311.060000002384,
+              "ms": 61
+            }
+          ]
+        },
+        "speech": {
+          "phase": "idle",
+          "metrics": {
+            "loadMs": 0.004999995231628418,
+            "workerTimings": {
+              "threads": 2,
+              "tokenizeMs": 0.19999998807907104,
+              "inferenceMs": 1538.580000013113,
+              "styleMs": 0.050000011920928955,
+              "pcmMs": 0.20000001788139343,
+              "preprocessMs": 3.979999989271164
+            },
+            "pipeline": {
+              "workerRoundTripMs": 1543.8600000143051,
+              "nativeBufferMs": 0.02499997615814209,
+              "diskWriteMs": 0,
+              "clickAt": 22549.539999991655,
+              "lookupMs": 15.134999990463257,
+              "queueMs": 0.6899999976158142,
+              "handoffAt": 24110.680000007153
+            },
+            "generateMs": 1543.0100000202656,
+            "duration": 1.4072916666666668,
+            "resumeMs": 0.034999996423721313,
+            "bufferMs": 0.034999996423721313,
+            "estimatedSignalMs": 1800.0083333452542,
+            "firstSignalMs": 209.75,
+            "skippedLeadMs": 192.70833333333331,
+            "outputLatencyMs": 29.333333333333332,
+            "firstChunkMs": 1542.800000011921,
+            "cold": false,
+            "cacheTier": "none",
+            "clickToAudioMs": 1561.1400000154972
+          }
+        },
+        "ai": {
+          "enabled": false,
+          "entries": 0,
+          "bytes": 0,
+          "maxEntries": 80,
+          "maxBytes": 524288,
+          "pending": false,
+          "pausedUntil": 0,
+          "ownedModel": false,
+          "disposed": false,
+          "contextCache": {
+            "raw": {
+              "entries": 0,
+              "bytes": 0,
+              "maxEntries": 64,
+              "maxBytes": 3145728
+            },
+            "contexts": {
+              "entries": 0,
+              "bytes": 0,
+              "maxEntries": 24,
+              "maxBytes": 1048576
+            },
+            "pending": 0
+          },
+          "readingsCache": {
+            "entries": 0,
+            "bytes": 0,
+            "maxEntries": 32,
+            "maxBytes": 262144
+          }
+        },
+        "audioStats": {
+          "memory": {
+            "entries": 3,
+            "bytes": 722400,
+            "limit": 20971520
+          },
+          "nativeBuffers": {
+            "entries": 3,
+            "bytes": 722400,
+            "limit": 8388608
+          },
+          "disk": {
+            "entries": 25,
+            "bytes": 4080000,
+            "limit": 67108864
+          },
+          "preparation": {
+            "requested": 0,
+            "hits": 0,
+            "generated": 0,
+            "discarded": 0,
+            "backgroundMs": 0
+          }
+        }
+      },
+      {
+        "text": "vocabulary",
+        "capture": {
+          "phase": "live",
+          "ocrMs": 72,
+          "observations": [
+            {
+              "at": 305.0600000023842,
+              "ms": 82
+            },
+            {
+              "at": 2293.8199999928474,
+              "ms": 67
+            },
+            {
+              "at": 4300.909999996424,
+              "ms": 71
+            },
+            {
+              "at": 6302.384999990463,
+              "ms": 70
+            },
+            {
+              "at": 8305.694999992847,
+              "ms": 71
+            },
+            {
+              "at": 10285.764999985695,
+              "ms": 50
+            },
+            {
+              "at": 12285.90000000596,
+              "ms": 47
+            },
+            {
+              "at": 14306.180000007153,
+              "ms": 64
+            },
+            {
+              "at": 16318.835000008345,
+              "ms": 74
+            },
+            {
+              "at": 18302.284999996424,
+              "ms": 56
+            },
+            {
+              "at": 20322.70499998331,
+              "ms": 76
+            },
+            {
+              "at": 22324.055000007153,
+              "ms": 76
+            },
+            {
+              "at": 24311.060000002384,
+              "ms": 61
+            },
+            {
+              "at": 26301.04999998212,
+              "ms": 49
+            },
+            {
+              "at": 28325.74500000477,
+              "ms": 72
+            }
+          ]
+        },
+        "speech": {
+          "phase": "idle",
+          "metrics": {
+            "loadMs": 0,
+            "workerTimings": {
+              "threads": 2,
+              "tokenizeMs": 0.14500001072883606,
+              "inferenceMs": 1689.7150000035763,
+              "styleMs": 0.019999980926513672,
+              "pcmMs": 0.21000000834465027,
+              "preprocessMs": 16.405000001192093
+            },
+            "pipeline": {
+              "workerRoundTripMs": 1707.0399999916553,
+              "nativeBufferMs": 0.034999996423721313,
+              "diskWriteMs": 0,
+              "clickAt": 25582.639999985695,
+              "lookupMs": 14.875,
+              "queueMs": 0.4350000023841858,
+              "handoffAt": 27306.414999991655
+            },
+            "generateMs": 1706.4950000047684,
+            "duration": 1.5822916666666667,
+            "resumeMs": 0.025000005960464478,
+            "bufferMs": 0.04000002145767212,
+            "estimatedSignalMs": 1960.616666684548,
+            "firstSignalMs": 207.58333333333334,
+            "skippedLeadMs": 167.70833333333334,
+            "outputLatencyMs": 29.333333333333332,
+            "firstChunkMs": 1706.2849999964237,
+            "cold": false,
+            "cacheTier": "none",
+            "clickToAudioMs": 1723.7750000059605
+          }
+        },
+        "ai": {
+          "enabled": false,
+          "entries": 0,
+          "bytes": 0,
+          "maxEntries": 80,
+          "maxBytes": 524288,
+          "pending": false,
+          "pausedUntil": 0,
+          "ownedModel": false,
+          "disposed": false,
+          "contextCache": {
+            "raw": {
+              "entries": 0,
+              "bytes": 0,
+              "maxEntries": 64,
+              "maxBytes": 3145728
+            },
+            "contexts": {
+              "entries": 0,
+              "bytes": 0,
+              "maxEntries": 24,
+              "maxBytes": 1048576
+            },
+            "pending": 0
+          },
+          "readingsCache": {
+            "entries": 0,
+            "bytes": 0,
+            "maxEntries": 32,
+            "maxBytes": 262144
+          }
+        },
+        "audioStats": {
+          "memory": {
+            "entries": 4,
+            "bytes": 890400,
+            "limit": 20971520
+          },
+          "nativeBuffers": {
+            "entries": 4,
+            "bytes": 890400,
+            "limit": 8388608
+          },
+          "disk": {
+            "entries": 26,
+            "bytes": 4248000,
+            "limit": 67108864
+          },
+          "preparation": {
+            "requested": 0,
+            "hits": 0,
+            "generated": 0,
+            "discarded": 0,
+            "backgroundMs": 0
+          }
+        }
+      },
+      {
+        "text": "We must preserve these historical documents for future generations.",
+        "capture": {
+          "phase": "live",
+          "ocrMs": 80,
+          "observations": [
+            {
+              "at": 305.0600000023842,
+              "ms": 82
+            },
+            {
+              "at": 2293.8199999928474,
+              "ms": 67
+            },
+            {
+              "at": 4300.909999996424,
+              "ms": 71
+            },
+            {
+              "at": 6302.384999990463,
+              "ms": 70
+            },
+            {
+              "at": 8305.694999992847,
+              "ms": 71
+            },
+            {
+              "at": 10285.764999985695,
+              "ms": 50
+            },
+            {
+              "at": 12285.90000000596,
+              "ms": 47
+            },
+            {
+              "at": 14306.180000007153,
+              "ms": 64
+            },
+            {
+              "at": 16318.835000008345,
+              "ms": 74
+            },
+            {
+              "at": 18302.284999996424,
+              "ms": 56
+            },
+            {
+              "at": 20322.70499998331,
+              "ms": 76
+            },
+            {
+              "at": 22324.055000007153,
+              "ms": 76
+            },
+            {
+              "at": 24311.060000002384,
+              "ms": 61
+            },
+            {
+              "at": 26301.04999998212,
+              "ms": 49
+            },
+            {
+              "at": 28325.74500000477,
+              "ms": 72
+            },
+            {
+              "at": 30301.090000003576,
+              "ms": 44
+            },
+            {
+              "at": 32303.509999990463,
+              "ms": 45
+            },
+            {
+              "at": 34337.409999996424,
+              "ms": 76
+            },
+            {
+              "at": 36340.84999999404,
+              "ms": 80
+            }
+          ]
+        },
+        "speech": {
+          "phase": "idle",
+          "metrics": {
+            "loadMs": 0,
+            "workerTimings": {
+              "threads": 2,
+              "tokenizeMs": 0.16999998688697815,
+              "inferenceMs": 4600.6500000059605,
+              "styleMs": 0.009999990463256836,
+              "pcmMs": 0.6500000059604645,
+              "preprocessMs": 6.46000000834465
+            },
+            "pipeline": {
+              "workerRoundTripMs": 4609.009999990463,
+              "nativeBufferMs": 0.05500000715255737,
+              "diskWriteMs": 0,
+              "clickAt": 28931.734999984503,
+              "lookupMs": 15.634999990463257,
+              "queueMs": 0.4950000047683716,
+              "handoffAt": 33558.715000003576
+            },
+            "generateMs": 4607.939999997616,
+            "duration": 4.556791666666666,
+            "resumeMs": 0.02000001072883606,
+            "bufferMs": 0.034999996423721313,
+            "estimatedSignalMs": 4816.034999996424,
+            "firstSignalMs": 159.91666666666666,
+            "skippedLeadMs": 168.20833333333334,
+            "outputLatencyMs": 29.333333333333332,
+            "firstChunkMs": 4607.289999991655,
+            "cold": false,
+            "cacheTier": "none",
+            "clickToAudioMs": 4626.9800000190735
+          }
+        },
+        "ai": {
+          "enabled": false,
+          "entries": 0,
+          "bytes": 0,
+          "maxEntries": 80,
+          "maxBytes": 524288,
+          "pending": false,
+          "pausedUntil": 0,
+          "ownedModel": false,
+          "disposed": false,
+          "contextCache": {
+            "raw": {
+              "entries": 0,
+              "bytes": 0,
+              "maxEntries": 64,
+              "maxBytes": 3145728
+            },
+            "contexts": {
+              "entries": 0,
+              "bytes": 0,
+              "maxEntries": 24,
+              "maxBytes": 1048576
+            },
+            "pending": 0
+          },
+          "readingsCache": {
+            "entries": 0,
+            "bytes": 0,
+            "maxEntries": 32,
+            "maxBytes": 262144
+          }
+        },
+        "audioStats": {
+          "memory": {
+            "entries": 5,
+            "bytes": 1344000,
+            "limit": 20971520
+          },
+          "nativeBuffers": {
+            "entries": 5,
+            "bytes": 1344000,
+            "limit": 8388608
+          },
+          "disk": {
+            "entries": 27,
+            "bytes": 4701600,
+            "limit": 67108864
+          },
+          "preparation": {
+            "requested": 0,
+            "hits": 0,
+            "generated": 0,
+            "discarded": 0,
+            "backgroundMs": 0
+          }
+        }
+      }
+    ],
+    "after": {
+      "capture": {
+        "phase": "live",
+        "ocrMs": 69,
+        "observations": [
+          {
+            "at": 305.0600000023842,
+            "ms": 82
+          },
+          {
+            "at": 2293.8199999928474,
+            "ms": 67
+          },
+          {
+            "at": 4300.909999996424,
+            "ms": 71
+          },
+          {
+            "at": 6302.384999990463,
+            "ms": 70
+          },
+          {
+            "at": 8305.694999992847,
+            "ms": 71
+          },
+          {
+            "at": 10285.764999985695,
+            "ms": 50
+          },
+          {
+            "at": 12285.90000000596,
+            "ms": 47
+          },
+          {
+            "at": 14306.180000007153,
+            "ms": 64
+          },
+          {
+            "at": 16318.835000008345,
+            "ms": 74
+          },
+          {
+            "at": 18302.284999996424,
+            "ms": 56
+          },
+          {
+            "at": 20322.70499998331,
+            "ms": 76
+          },
+          {
+            "at": 22324.055000007153,
+            "ms": 76
+          },
+          {
+            "at": 24311.060000002384,
+            "ms": 61
+          },
+          {
+            "at": 26301.04999998212,
+            "ms": 49
+          },
+          {
+            "at": 28325.74500000477,
+            "ms": 72
+          },
+          {
+            "at": 30301.090000003576,
+            "ms": 44
+          },
+          {
+            "at": 32303.509999990463,
+            "ms": 45
+          },
+          {
+            "at": 34337.409999996424,
+            "ms": 76
+          },
+          {
+            "at": 36340.84999999404,
+            "ms": 80
+          },
+          {
+            "at": 38328.1099999845,
+            "ms": 64
+          },
+          {
+            "at": 40329.84999999404,
+            "ms": 64
+          },
+          {
+            "at": 42336.62000000477,
+            "ms": 69
+          }
+        ]
+      },
+      "speech": {
+        "phase": "idle",
+        "metrics": {
+          "loadMs": 0,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.16999998688697815,
+            "inferenceMs": 4600.6500000059605,
+            "styleMs": 0.009999990463256836,
+            "pcmMs": 0.6500000059604645,
+            "preprocessMs": 6.46000000834465
+          },
+          "pipeline": {
+            "workerRoundTripMs": 4609.009999990463,
+            "nativeBufferMs": 0.05500000715255737,
+            "diskWriteMs": 0,
+            "clickAt": 28931.734999984503,
+            "lookupMs": 15.634999990463257,
+            "queueMs": 0.4950000047683716,
+            "handoffAt": 33558.715000003576
+          },
+          "generateMs": 4607.939999997616,
+          "duration": 4.556791666666666,
+          "resumeMs": 0.02000001072883606,
+          "bufferMs": 0.034999996423721313,
+          "estimatedSignalMs": 4816.034999996424,
+          "firstSignalMs": 159.91666666666666,
+          "skippedLeadMs": 168.20833333333334,
+          "outputLatencyMs": 29.333333333333332,
+          "firstChunkMs": 4607.289999991655,
+          "cold": false,
+          "cacheTier": "none",
+          "clickToAudioMs": 4626.9800000190735
+        }
+      },
+      "ai": {
+        "enabled": false,
+        "entries": 0,
+        "bytes": 0,
+        "maxEntries": 80,
+        "maxBytes": 524288,
+        "pending": false,
+        "pausedUntil": 0,
+        "ownedModel": false,
+        "disposed": false,
+        "contextCache": {
+          "raw": {
+            "entries": 0,
+            "bytes": 0,
+            "maxEntries": 64,
+            "maxBytes": 3145728
+          },
+          "contexts": {
+            "entries": 0,
+            "bytes": 0,
+            "maxEntries": 24,
+            "maxBytes": 1048576
+          },
+          "pending": 0
+        },
+        "readingsCache": {
+          "entries": 0,
+          "bytes": 0,
+          "maxEntries": 32,
+          "maxBytes": 262144
+        }
+      },
+      "audioStats": {
+        "memory": {
+          "entries": 5,
+          "bytes": 1344000,
+          "limit": 20971520
+        },
+        "nativeBuffers": {
+          "entries": 5,
+          "bytes": 1344000,
+          "limit": 8388608
+        },
+        "disk": {
+          "entries": 27,
+          "bytes": 4701600,
+          "limit": 67108864
+        },
+        "preparation": {
+          "requested": 0,
+          "hits": 0,
+          "generated": 0,
+          "discarded": 0,
+          "backgroundMs": 0
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "at": 1793000120186,
+      "rssMiB": 2433.359375,
+      "cpuPercent": 16.3
+    },
+    {
+      "at": 1793000121178,
+      "rssMiB": 2166.359375,
+      "cpuPercent": 6
+    },
+    {
+      "at": 1793000122189,
+      "rssMiB": 2171.953125,
+      "cpuPercent": 3.1
+    },
+    {
+      "at": 1793000123190,
+      "rssMiB": 2175.21875,
+      "cpuPercent": 1.9
+    },
+    {
+      "at": 1793000124191,
+      "rssMiB": 2181.03125,
+      "cpuPercent": 6
+    },
+    {
+      "at": 1793000125192,
+      "rssMiB": 2180.765625,
+      "cpuPercent": 1.9
+    },
+    {
+      "at": 1793000126194,
+      "rssMiB": 2186.25,
+      "cpuPercent": 2.7
+    },
+    {
+      "at": 1793000127195,
+      "rssMiB": 2186.0625,
+      "cpuPercent": 2.5
+    },
+    {
+      "at": 1793000128196,
+      "rssMiB": 2185.21875,
+      "cpuPercent": 5.2
+    },
+    {
+      "at": 1793000129201,
+      "rssMiB": 2185.21875,
+      "cpuPercent": 1.7
+    },
+    {
+      "at": 1793000130194,
+      "rssMiB": 2621.609375,
+      "cpuPercent": 370.9
+    },
+    {
+      "at": 1793000131184,
+      "rssMiB": 2597.140625,
+      "cpuPercent": 215.5
+    },
+    {
+      "at": 1793000132187,
+      "rssMiB": 2602.640625,
+      "cpuPercent": 173
+    },
+    {
+      "at": 1793000133208,
+      "rssMiB": 2593.90625,
+      "cpuPercent": 73.6
+    },
+    {
+      "at": 1793000134210,
+      "rssMiB": 2596.4375,
+      "cpuPercent": 12.200000000000001
+    },
+    {
+      "at": 1793000135212,
+      "rssMiB": 2596.234375,
+      "cpuPercent": 9.4
+    },
+    {
+      "at": 1793000136193,
+      "rssMiB": 2602.015625,
+      "cpuPercent": 169.8
+    },
+    {
+      "at": 1793000137195,
+      "rssMiB": 2602.03125,
+      "cpuPercent": 171.9
+    },
+    {
+      "at": 1793000138197,
+      "rssMiB": 2607.484375,
+      "cpuPercent": 172
+    },
+    {
+      "at": 1793000139220,
+      "rssMiB": 2608.171875,
+      "cpuPercent": 48.7
+    },
+    {
+      "at": 1793000140224,
+      "rssMiB": 2604.984375,
+      "cpuPercent": 12.4
+    },
+    {
+      "at": 1793000141226,
+      "rssMiB": 2604.734375,
+      "cpuPercent": 9.7
+    },
+    {
+      "at": 1793000142204,
+      "rssMiB": 2610.453125,
+      "cpuPercent": 170.79999999999998
+    },
+    {
+      "at": 1793000143205,
+      "rssMiB": 2610.671875,
+      "cpuPercent": 174.9
+    },
+    {
+      "at": 1793000144228,
+      "rssMiB": 2616.34375,
+      "cpuPercent": 16.1
+    },
+    {
+      "at": 1793000145210,
+      "rssMiB": 2616.84375,
+      "cpuPercent": 172.5
+    },
+    {
+      "at": 1793000146211,
+      "rssMiB": 2617.296875,
+      "cpuPercent": 176.79999999999998
+    },
+    {
+      "at": 1793000147234,
+      "rssMiB": 2618.90625,
+      "cpuPercent": 25.8
+    },
+    {
+      "at": 1793000148216,
+      "rssMiB": 2624.203125,
+      "cpuPercent": 91.39999999999999
+    },
+    {
+      "at": 1793000149219,
+      "rssMiB": 2624.421875,
+      "cpuPercent": 185.2
+    },
+    {
+      "at": 1793000150220,
+      "rssMiB": 2629.015625,
+      "cpuPercent": 168.8
+    },
+    {
+      "at": 1793000151222,
+      "rssMiB": 2628.84375,
+      "cpuPercent": 164.79999999999998
+    },
+    {
+      "at": 1793000152222,
+      "rssMiB": 2648.203125,
+      "cpuPercent": 165.5
+    },
+    {
+      "at": 1793000153244,
+      "rssMiB": 2651.3125,
+      "cpuPercent": 41.4
+    },
+    {
+      "at": 1793000154248,
+      "rssMiB": 2656.421875,
+      "cpuPercent": 12.2
+    },
+    {
+      "at": 1793000155250,
+      "rssMiB": 2656.328125,
+      "cpuPercent": 9.299999999999999
+    },
+    {
+      "at": 1793000156251,
+      "rssMiB": 2661.453125,
+      "cpuPercent": 10.4
+    },
+    {
+      "at": 1793000157245,
+      "rssMiB": 2661.515625,
+      "cpuPercent": 10.299999999999999
+    },
+    {
+      "at": 1793000158255,
+      "rssMiB": 2661.90625,
+      "cpuPercent": 5.3999999999999995
+    },
+    {
+      "at": 1793000159257,
+      "rssMiB": 2661.8125,
+      "cpuPercent": 17.3
+    },
+    {
+      "at": 1793000160259,
+      "rssMiB": 2575.890625,
+      "cpuPercent": 26.300000000000004
+    },
+    {
+      "at": 1793000161259,
+      "rssMiB": 2575.78125,
+      "cpuPercent": 4.8
+    },
+    {
+      "at": 1793000162262,
+      "rssMiB": 2581.109375,
+      "cpuPercent": 4.699999999999999
+    },
+    {
+      "at": 1793000163259,
+      "rssMiB": 2580.953125,
+      "cpuPercent": 4.299999999999999
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "isolated": true
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "isolated": true
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "isolated": true
+    }
+  ],
+  "acousticVerified": false,
+  "maxOverlap": 1,
+  "blocked": [],
+  "errors": [
+    "Failed to load worklet module script: blob:http://127.0.0.1:4176/54f0e2de-0986-4b1e-8892-c0dc7c4070ca (a dependency or cross-origin script failed to load)"
+  ]
+}

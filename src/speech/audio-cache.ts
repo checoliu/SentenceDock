@@ -22,6 +22,7 @@ export class SpeechAudioCache<T extends { audio: Float32Array }> {
   }
   set(key: string, value: T) {
     this.remove(key);
+    for(const [id,row] of this.values)if(this.now()-row.time>this.ttl)this.remove(id);
     if (value.audio.byteLength > this.maxBytes) return;
     this.values.set(key, { value, time: this.now() });
     this.bytes += value.audio.byteLength;

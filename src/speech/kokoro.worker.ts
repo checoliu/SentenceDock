@@ -3,6 +3,7 @@ import wasmModuleUrl from "../../node_modules/onnxruntime-web/dist/ort-wasm-simd
 import wasmBinaryUrl from "../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.wasm?url";
 import { KokoroTTS, TextSplitterStream } from "kokoro-js";
 import { env } from "@huggingface/transformers";
+import {speechThreadCount} from "./runtime";
 import { MODEL_CACHE, MODEL_ROOT } from "./model";
 import { splitSpeechText, VOICES, type VoiceId } from "./preferences";
 
@@ -17,7 +18,8 @@ env.customCache = {
   put: async () => {},
 };
 env.backends.onnx.wasm!.wasmPaths = { mjs: wasmModuleUrl, wasm: wasmBinaryUrl };
-env.backends.onnx.wasm!.numThreads = 1;
+const threads=speechThreadCount(globalThis.crossOriginIsolated,navigator.hardwareConcurrency);
+env.backends.onnx.wasm!.numThreads = threads;
 env.backends.onnx.wasm!.proxy = false;
 const nativeFetch = globalThis.fetch.bind(globalThis);
 globalThis.fetch = async (input, init) => {
@@ -41,6 +43,14 @@ globalThis.fetch = async (input, init) => {
   return nativeFetch(input, init);
 };
 let model: Promise<KokoroTTS> | undefined;
+let timing={tokenizeMs:0,inferenceMs:0,styleMs:0};
+function instrument(tts:KokoroTTS){
+ tts.tokenizer=new Proxy(tts.tokenizer,{apply(target,receiver,args){const at=performance.now();try{return Reflect.apply(target,receiver,args);}finally{timing.tokenizeMs+=performance.now()-at;}}});
+ tts.model=new Proxy(tts.model,{async apply(target,receiver,args){const at=performance.now();try{return await Reflect.apply(target,receiver,args);}finally{timing.inferenceMs+=performance.now()-at;}}});
+ const generate=tts.generate_from_ids.bind(tts);
+ tts.generate_from_ids=async (...args)=>{const at=performance.now(),inference=timing.inferenceMs;try{return await generate(...args);}finally{timing.styleMs+=performance.now()-at-(timing.inferenceMs-inference);}};
+ return tts;
+}
 self.onmessage = async (
   event: MessageEvent<{
     id: number;
@@ -58,13 +68,14 @@ self.onmessage = async (
     model ??= KokoroTTS.from_pretrained("kokoro", {
       dtype: "q8",
       device: "wasm",
-    }).catch((e) => {
+    }).then(instrument).catch((e) => {
       model = undefined;
       throw e;
     });
     const tts = await model;
     const loaded = performance.now();
     if(event.data.action==="warm"){self.postMessage({id,audio:new Float32Array(0),sampleRate:24000,loadMs:loaded-start,generateMs:0,cold,segments:0});return;}
+    timing={tokenizeMs:0,inferenceMs:0,styleMs:0};
     const samples: Float32Array<ArrayBufferLike>[] = [];
     let firstChunkMs=0;
     for (const chunk of splitSpeechText(text)) {
@@ -81,6 +92,7 @@ self.onmessage = async (
         samples.push(result.audio.audio);
       }
     }
+    const pcmAt=performance.now();
     const length = samples.reduce((n, a) => n + a.length, 0);
     const audio = new Float32Array(length);
     let offset = 0;
@@ -97,6 +109,7 @@ self.onmessage = async (
         sampleRate: 24000,
         loadMs: loaded - start,
         generateMs: performance.now() - loaded,
+        workerTimings:{threads,...timing,pcmMs:performance.now()-pcmAt,preprocessMs:Math.max(0,pcmAt-loaded-timing.tokenizeMs-timing.inferenceMs-timing.styleMs)},
         cold,
         firstChunkMs,
         segments: samples.length,

@@ -30,3 +30,10 @@ it('expires aged PCM and surfaces storage denial for the caller to degrade safel
  const denied=new PersistentAudioCache({factory:{open(){throw new Error('denied');}} as unknown as IDBFactory});
  await expect(denied.get('a')).rejects.toThrow('denied');
 });
+it('evicts expired PCM before live LRU rows and never refills a disabled cache from a pending open',async()=>{
+ let now=0;const c=new PersistentAudioCache({factory:new IDBFactory(),name:'prune',maxBytes:16,now:()=>now,ttl:100});
+ await c.put('expired',audio);now=50;await c.put('live',audio);now=90;await c.get('expired');now=101;await c.put('new',audio);
+ expect(await c.get('live')).toBeDefined();expect(await c.get('expired')).toBeUndefined();c.close();
+ const disabled=new PersistentAudioCache({factory:new IDBFactory(),name:'pending-disable'});const pending=disabled.put('a',audio);await disabled.setLimit(0);await pending;
+ expect((await disabled.stats()).entries).toBe(0);disabled.close();
+});

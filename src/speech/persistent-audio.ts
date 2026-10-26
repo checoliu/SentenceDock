@@ -41,11 +41,14 @@ export class PersistentAudioCache {
  async put(key:string,value:CachedPCM){
   const bytes=value.audio.byteLength;
   if(!this.limit||!bytes||bytes>this.limit||value.sampleRate!==24000||!value.audio.every(Number.isFinite))return;
-  const db=await this.db(),tx=db.transaction(['audio','meta'],'readwrite'),done=finished(tx);
+  const db=await this.db();if(!this.limit||bytes>this.limit)return;
+  const tx=db.transaction(['audio','meta'],'readwrite'),done=finished(tx);
   const meta=tx.objectStore('meta'),audio=tx.objectStore('audio');
   const rows=(await request(meta.getAll()) as Meta[]).filter(row=>row.key!==key).sort((a,b)=>a.lastUsed-b.lastUsed);
   let total=rows.reduce((sum,row)=>sum+row.bytes,bytes);
+  for(let i=rows.length-1;i>=0;i--)if(this.now()-rows[i].created>this.ttl){const [old]=rows.splice(i,1);total-=old.bytes;meta.delete(old.key);audio.delete(old.key);}
   while(rows.length&&(total>this.limit||rows.length>=255)){const old=rows.shift()!;total-=old.bytes;meta.delete(old.key);audio.delete(old.key);}
+  if(!this.limit){await done;return;}
   audio.put({audio:value.audio.slice().buffer,sampleRate:value.sampleRate},key);
   meta.put({key,bytes,lastUsed:this.now(),created:this.now()});await done;
  }

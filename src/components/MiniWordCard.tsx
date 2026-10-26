@@ -8,7 +8,7 @@ import {useSpeechPreparation} from '../speech/use-preparation';
 import type {Selection} from './Reader';
 export function MiniWordCard({selection,existing,busy,onSave,onReturn,lookup=lookupWord,detailsLookup=lookupWordDetails}:{selection:Selection;existing?:WordCard;busy:boolean;onSave:(card:WordCard)=>Promise<boolean>;onReturn:()=>void;lookup?:typeof lookupWord;detailsLookup?:typeof lookupWordDetails}){
  const [result,setResult]=useState<DictionaryResult|null>(null),[details,setDetails]=useState<WordDetails|null>(null),[error,setError]=useState(''),[detailsError,setDetailsError]=useState(false),[feedback,setFeedback]=useState('');
- useSpeechPreparation([selection.word],selection.sentence);
+ useSpeechPreparation([selection.word],selection.sentence,[],10);
  useEffect(()=>{
   let active=true;setResult(null);setDetails(null);setError('');setDetailsError(false);setFeedback('');
   lookup(selection.word,selection.sentence).then(value=>{if(active)setResult(value);}).catch(()=>{if(active)setError('中文词典暂不可用，请返回主页面重试或手动补充。');});

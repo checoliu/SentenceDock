@@ -570,3 +570,51 @@ it('does not advertise ready until a native AudioBuffer exists, and restores an 
  const player=await import('../src/speech/player'),prep=player.playSpeech('beautiful','bf_emma',{prepareOnly:true});await vi.waitFor(()=>expect(frames).toHaveLength(1));complete(0);await prep;expect(player.speechReadiness('beautiful','bf_emma')).toBe(false);
  vi.stubGlobal('AudioBuffer',class{copyToChannel=vi.fn();});await player.playSpeech('beautiful','bf_emma',{prepareOnly:true});expect(player.speechReadiness('beautiful','bf_emma')).toBe(true);expect(frames).toHaveLength(1);expect(starts).toBe(0);await player.playSpeech('beautiful','bf_emma');expect(starts).toBe(1);expect(frames).toHaveLength(1);
 });
+it('hands prepared PCM to the player without waiting for optional disk persistence',async()=>{
+ const {IDBFactory}=await import('fake-indexeddb');vi.stubGlobal('indexedDB',new IDBFactory());vi.stubGlobal('crypto',{subtle:{digest:async()=>new ArrayBuffer(32)}});
+ const {PersistentAudioCache}=await import('../src/speech/persistent-audio');let finish!:()=>void;
+ const put=vi.spyOn(PersistentAudioCache.prototype,'put').mockImplementation(()=>new Promise<void>(r=>{finish=r;}));
+ const player=await import('../src/speech/player'),play=player.playSpeech('prepared');await vi.waitFor(()=>expect(frames).toHaveLength(1));complete(0);await settle();
+ try{expect(starts).toBe(1);}finally{finish?.();await play;put.mockRestore();}
+});
+it('does not start stale inference when stopped during the queued disk lookup',async()=>{
+ const {IDBFactory}=await import('fake-indexeddb');vi.stubGlobal('indexedDB',new IDBFactory());vi.stubGlobal('crypto',{subtle:{digest:async()=>new ArrayBuffer(32)}});
+ const {PersistentAudioCache}=await import('../src/speech/persistent-audio');let finish!:(value:undefined)=>void;
+ const get=vi.spyOn(PersistentAudioCache.prototype,'get').mockResolvedValueOnce(undefined).mockImplementationOnce(()=>new Promise(r=>{finish=r;}));
+ const player=await import('../src/speech/player'),play=player.playSpeech('stopped');await vi.waitFor(()=>expect(finish).toBeTypeOf('function'));player.stopSpeech();finish(undefined);await settle();
+ try{expect(frames).toHaveLength(0);}finally{if(frames.length)complete(0);await play;get.mockRestore();}
+});
+it('does not make a foreground miss wait for the OCR background cooldown',async()=>{
+ vi.useFakeTimers();vi.spyOn(document,'visibilityState','get').mockReturnValue('visible');const player=await import('../src/speech/player');player.setSpeechCaptureLoad(true,100);
+ const prep=player.prepareSpeech(['background']);await settle();expect(frames).toHaveLength(1);complete(0);await settle();
+ const play=player.playSpeech('foreground');await settle();
+ try{expect(frames).toHaveLength(2);}finally{await vi.advanceTimersByTimeAsync(400);if(frames.length>1)complete(1);await Promise.all([play,prep]);vi.useRealTimers();}
+});
+it('keeps selected preparation ahead of a later speculative viewport plan',async()=>{
+ vi.spyOn(document,'visibilityState','get').mockReturnValue('visible');const player=await import('../src/speech/player');
+ const selected=player.prepareSpeech(['selected'],{bothAccents:true,priority:10});await vi.waitFor(()=>expect(frames).toHaveLength(1));
+ const viewport=player.prepareSpeech(['viewport'],{priority:0});complete(0);await vi.waitFor(()=>expect(frames).toHaveLength(2));
+ try{expect(frames[1].data).toMatchObject({text:'selected',voice:'bf_emma'});}finally{complete(1);await Promise.all([selected,viewport]);}
+});
+it('reports cache hits as zero current inference rather than inheriting old worker timings',async()=>{
+ const player=await import('../src/speech/player');const play=player.playSpeech('cached');await settle();complete(0);await play;await player.playSpeech('cached');
+ const {renderHook}=await import('@testing-library/react');const hook=renderHook(()=>player.useSpeech());
+ expect(hook.result.current.metrics?.pipeline?.workerRoundTripMs).toBe(0);expect(hook.result.current.metrics?.pipeline?.diskWriteMs).toBe(0);hook.unmount();
+});
+it('reserves selected preparation priority while the first model lookup is pending',async()=>{
+ vi.spyOn(document,'visibilityState','get').mockReturnValue('visible');let finish!:(value:boolean)=>void;model.modelCached.mockImplementationOnce(()=>new Promise(r=>{finish=r;}));
+ const player=await import('../src/speech/player'),selected=player.prepareSpeech(['selected'],{priority:10});await settle();const viewport=player.prepareSpeech(['viewport'],{priority:0});await settle();finish(true);await vi.waitFor(()=>expect(frames).toHaveLength(1));
+ try{expect(frames[0].data.text).toBe('selected');}finally{complete(0);await Promise.all([selected,viewport]);}
+});
+it('marks a foreground intent before async lookups so canceled warmup cannot overtake it',async()=>{
+ let warm!:(v:boolean)=>void,foreground!:(v:boolean)=>void;model.modelCached.mockImplementationOnce(()=>new Promise(r=>{warm=r;})).mockImplementationOnce(()=>new Promise(r=>{foreground=r;}));
+ const player=await import('../src/speech/player'),warming=player.warmSpeechModel();await settle();const play=player.playSpeech('foreground');await settle();warm(true);await warming;
+ const prep=player.prepareSpeech(['background']);await settle();foreground(true);await vi.waitFor(()=>expect(frames).toHaveLength(1));
+ try{expect(frames[0].data.text).toBe('foreground');}finally{complete(0);await Promise.all([prep,play]);}
+});
+it('does not claim playing or infer when resume resolves with a suspended output',async()=>{
+ vi.stubGlobal('AudioContext',class{state='suspended';resume=async()=>{};close=async()=>{};});
+ const player=await import('../src/speech/player');const play=player.playSpeech('quiet');await settle();
+ try{expect(frames).toHaveLength(0);}finally{if(frames.length)complete(0);await play;}
+ const {renderHook}=await import('@testing-library/react');const h=renderHook(()=>player.useSpeech());expect(h.result.current.phase).toBe('idle');expect(h.result.current.message).toContain('音频输出');h.unmount();
+});

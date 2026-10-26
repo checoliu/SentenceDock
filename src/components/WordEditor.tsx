@@ -52,7 +52,7 @@ export function WordEditor({
 }: Props) {
   const neighbors=tokenize(selection.sentence).filter(token=>token.word).map(token=>token.text);
   const at=neighbors.findIndex(word=>normalizeWord(word)===normalizeWord(selection.word));
-  useSpeechPreparation([selection.word,...neighbors.slice(at+1,at+2)],selection.sentence);
+  useSpeechPreparation([selection.word,...neighbors.slice(at+1,at+2)],selection.sentence,[],10);
   const [lemma, setLemma] = useState(
     existing?.lemma ?? normalizeWord(selection.word),
   );

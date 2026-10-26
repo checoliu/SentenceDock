@@ -57,7 +57,7 @@ export function Reader({
   const readingSentence=selected?undefined:focusedSentence||sentences[0];
   const readingAt=sentences.indexOf(readingSentence??"");
   const visibleWords=selected?[]:tokenize(readingSentence??"").filter(t=>t.word&&t.text.length>=5).sort((a,b)=>b.text.length-a.text.length).slice(0,2).map(t=>t.text);
-  useSpeechPreparation(visibleWords,readingSentence,selected?[]:sentences.slice(readingAt+1,readingAt+2));
+  useSpeechPreparation(visibleWords,readingSentence,selected?[]:sentences.slice(readingAt+1,readingAt+2),activeSentence===readingAt?5:0,activeSentence===readingAt);
   const saved = new Set(words.map((w) => w.id));
   function edit(fresh = false) {
     setEditingId(fresh ? undefined : current?.id);
@@ -175,7 +175,7 @@ export function Reader({
                     <span className="sentence-number">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <p tabIndex={0} aria-label={"阅读句子"+(index+1)} onClick={()=>setActiveSentence(index)} onKeyDown={e=>{if(e.target===e.currentTarget&&(e.key==="Enter"||e.key===" ")){e.preventDefault();setActiveSentence(index);}}} onPointerEnter={()=>setFocusedSentence(sentence)} onFocusCapture={()=>setFocusedSentence(sentence)}>
+                    <p tabIndex={0} aria-label={"阅读句子"+(index+1)} onClick={()=>{setActiveSentence(index);setFocusedSentence(sentence);}} onKeyDown={e=>{if(e.target===e.currentTarget&&(e.key==="Enter"||e.key===" ")){e.preventDefault();setActiveSentence(index);}}} onPointerEnter={()=>setFocusedSentence(sentence)} onFocusCapture={()=>setFocusedSentence(sentence)}>
                       {tokenize(sentence).map((token, i) =>
                         token.word ? (
                           <WordButton

@@ -21,3 +21,8 @@ it("expires cached audio at its bounded lifetime", () => {
   time = 101;
   expect(cache.get("word")).toBeUndefined();
 });
+it('prunes expired recently accessed entries before evicting live LRU audio',()=>{
+ let now=0;const cache=new SpeechAudioCache(2,16,100,()=>now),audio=new Float32Array([1]);
+ cache.set('expired',{audio});now=50;cache.set('live',{audio});now=90;cache.get('expired');now=101;cache.set('new',{audio});
+ expect(cache.get('live')).toBeDefined();expect(cache.get('expired')).toBeUndefined();
+});

@@ -1,0 +1,600 @@
+{
+  "method": "Development semantic comparison, not Qwen self-scoring or human certification.",
+  "rows": [
+    {
+      "id": "h001",
+      "input": {
+        "word": "run",
+        "sentence": "After the owner retired, her niece agreed to run the bakery."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "run"
+        ],
+        "sense_zh": "经营；管理",
+        "sense_en": "manage the operation of a business",
+        "mustAbstain": false,
+        "reason": "The object is a bakery and the succession context selects management, rather than physical running.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "如果一个人经营一个地方，那就是管理它。",
+      "selected": [
+        {
+          "id": "e-1l3uyneov8v56",
+          "lemma": "run",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "If you run a place, you manage it."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h003",
+      "input": {
+        "word": "set",
+        "sentence": "Please set the oven to a lower temperature before adding the bread."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "set"
+        ],
+        "sense_zh": "调节；设定",
+        "sense_en": "adjust a control to a chosen value",
+        "mustAbstain": false,
+        "reason": "The temperature complement identifies an equipment setting.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "请在加入面包前将烤箱温度调低。",
+      "selected": [
+        {
+          "id": "e-3f5keqwpj265g",
+          "lemma": "set",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "If you set something somewhere, you put something into a place."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h004",
+      "input": {
+        "word": "set",
+        "sentence": "The glue will set before we finish fitting the last tile."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "set"
+        ],
+        "sense_zh": "凝固；固化",
+        "sense_en": "become firm or hard",
+        "mustAbstain": false,
+        "reason": "Glue becoming firm explains the time pressure while fitting tiles.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "会变硬并变得坚实",
+      "selected": [
+        {
+          "id": "e-30wykwcbh5sww",
+          "lemma": "set",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "If something sets, it dries and becomes solid."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h005",
+      "input": {
+        "word": "line",
+        "sentence": "The storm brought down the telephone line behind the workshop."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "line"
+        ],
+        "sense_zh": "电话线路；电缆",
+        "sense_en": "a cable carrying telephone signals",
+        "mustAbstain": false,
+        "reason": "Telephone and the storm damage identify a physical communications cable.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "电话线",
+      "selected": [
+        {
+          "id": "e-2csj9hl14jhsq",
+          "lemma": "telephone line",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "the wire that carries telegraph and telephone signals"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h006",
+      "input": {
+        "word": "line",
+        "sentence": "Please sign on the line beneath your printed name."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "line"
+        ],
+        "sense_zh": "供填写或签名的横线",
+        "sense_en": "a marked stroke on a document used for writing",
+        "mustAbstain": false,
+        "reason": "The signature instruction fixes the document-mark sense.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "请在您打印姓名下方的横线上签名。",
+      "selected": [
+        {
+          "id": "e-2d3i2ggedpoo7",
+          "lemma": "line",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "A line is a mark that is long, straight and very thin."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h007",
+      "input": {
+        "word": "point",
+        "sentence": "The point of the new rule is to reduce waiting time."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "point"
+        ],
+        "sense_zh": "目的；用意",
+        "sense_en": "the purpose or intended benefit",
+        "mustAbstain": false,
+        "reason": "The infinitive to reduce waiting time explicitly states the rule’s purpose.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "这条新规则的目的在于减少等待时间。",
+      "selected": [
+        {
+          "id": "e-1violk5johi25",
+          "lemma": "point",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "The point of something is the reason or purpose for it."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h008",
+      "input": {
+        "word": "points",
+        "sentence": "The compass needle points north even inside the tent."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "third_person"
+        ],
+        "lemmas": [
+          "point"
+        ],
+        "sense_zh": "指向",
+        "sense_en": "indicate a direction",
+        "mustAbstain": false,
+        "reason": "A compass needle and north select directional indication.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "指向",
+      "selected": [
+        {
+          "id": "e-16vzp80j0pf62",
+          "lemma": "point",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "To point at something is to hold one finger (or a stick, arrow or other long, thin thing) in the direction of the thing so that people will look at the thing."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h009",
+      "input": {
+        "word": "right",
+        "sentence": "The residents have a right to inspect the safety report."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "right"
+        ],
+        "sense_zh": "权利",
+        "sense_en": "an entitlement to do something",
+        "mustAbstain": false,
+        "reason": "Have a right to plus an action expresses entitlement.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "有权",
+      "selected": [
+        {
+          "id": "e-28v0wf4vr2rrk",
+          "lemma": "right",
+          "pos": "adj",
+          "glossZh": "",
+          "definition": "free from error; especially conforming to fact or truth"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h010",
+      "input": {
+        "word": "right",
+        "sentence": "At the next junction, turn right toward the museum."
+      },
+      "reference": {
+        "pos": "adv",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "right"
+        ],
+        "sense_zh": "向右",
+        "sense_en": "toward the right-hand side",
+        "mustAbstain": false,
+        "reason": "The target modifies turn and supplies a direction.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adv"
+        ]
+      },
+      "meaning": "朝博物馆方向直行。",
+      "selected": [
+        {
+          "id": "e-1ativdtbx8kmw",
+          "lemma": "right",
+          "pos": "adv",
+          "glossZh": "",
+          "definition": "In the direction 90º clockwise."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h011",
+      "input": {
+        "word": "case",
+        "sentence": "The clinic reported a new case of chickenpox this morning."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "case"
+        ],
+        "sense_zh": "病例",
+        "sense_en": "an occurrence of an illness in a person",
+        "mustAbstain": false,
+        "reason": "Of chickenpox and the clinic reporting context select an illness instance.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "一个水痘的发作",
+      "selected": [
+        {
+          "id": "e-1wc0yodj27job",
+          "lemma": "case",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "an occurrence of something"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h012",
+      "input": {
+        "word": "case",
+        "sentence": "The violin fits snugly inside its padded case."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "case"
+        ],
+        "sense_zh": "保护盒；琴盒",
+        "sense_en": "a protective container for an object",
+        "mustAbstain": false,
+        "reason": "Inside and padded identify the container protecting the violin.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "一个盒子",
+      "selected": [
+        {
+          "id": "e-28a3x67j1eiry",
+          "lemma": "case",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "A case is a container to hold something."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h015",
+      "input": {
+        "word": "fair",
+        "sentence": "Both teams agreed that the referee had been fair."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "fair"
+        ],
+        "sense_zh": "公正的；不偏袒的",
+        "sense_en": "impartial in treating the competing sides",
+        "mustAbstain": false,
+        "reason": "The referee’s treatment of both teams selects impartiality.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj"
+        ]
+      },
+      "meaning": "公正的",
+      "selected": [
+        {
+          "id": "e-2l39g8xr4d8tb",
+          "lemma": "fair",
+          "pos": "adj",
+          "glossZh": "",
+          "definition": "free from favoritism or self-interest or bias or deception; conforming with established standards or rules"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h016",
+      "input": {
+        "word": "fair",
+        "sentence": "A fair breeze kept the sails full throughout the crossing."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "fair"
+        ],
+        "sense_zh": "顺风的；有利于航行的",
+        "sense_en": "favorable for sailing",
+        "mustAbstain": false,
+        "reason": "Full sails and a crossing identify a favorable wind, not moral fairness.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj"
+        ]
+      },
+      "meaning": "公平的",
+      "selected": [
+        {
+          "id": "e-3oln6nsvgrns3",
+          "lemma": "fair",
+          "pos": "adj",
+          "glossZh": "",
+          "definition": "Something is fair when it seems right or is done for a good purpose."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h017",
+      "input": {
+        "word": "drew",
+        "sentence": "The noisy parade drew a crowd outside the library."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "draw"
+        ],
+        "sense_zh": "吸引；招来",
+        "sense_en": "attract people or attention",
+        "mustAbstain": false,
+        "reason": "A parade attracting a crowd is supported by noisy and outside the library.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "吸引了",
+      "selected": [
+        {
+          "id": "e-2gvglwmsqma27",
+          "lemma": "draw",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "If a person is attracted or interested in an event, then he is drawn to it."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h018",
+      "input": {
+        "word": "drew",
+        "sentence": "When the rain began, she drew the curtains across the window."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "draw"
+        ],
+        "sense_zh": "拉上；拉动",
+        "sense_en": "pull a curtain across an opening",
+        "mustAbstain": false,
+        "reason": "Curtains moving across a window select pulling rather than sketching.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "她把窗帘拉过窗子。",
+      "selected": [
+        {
+          "id": "e-15dzi644wdf98",
+          "lemma": "draw",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "pass over, across, or through"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h019",
+      "input": {
+        "word": "charge",
+        "sentence": "The hotel added a small charge for late checkout."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "charge"
+        ],
+        "sense_zh": "费用；收费",
+        "sense_en": "an amount of money requested for a service",
+        "mustAbstain": false,
+        "reason": "Added and for late checkout specify a service fee.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "收取费用",
+      "selected": [
+        {
+          "id": "e-ganib12ryv8y",
+          "lemma": "charge",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "When you charge someone money, you ask them to pay the money for something that you have done for them or sold to them."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h020",
+      "input": {
+        "word": "charge",
+        "sentence": "The battery still held enough charge to power the lamp."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "charge"
+        ],
+        "sense_zh": "电量",
+        "sense_en": "stored electrical energy available for use",
+        "mustAbstain": false,
+        "reason": "A battery powering a lamp selects the electrical sense.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "充电",
+      "selected": [
+        {
+          "id": "e-1jnal70sdnd42",
+          "lemma": "charge",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "When you charge (up) a battery, or when you charge (up) something that has a battery, you put electrical energy into it to be stored."
+        }
+      ],
+      "uncertain": false
+    }
+  ]
+}

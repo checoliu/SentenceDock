@@ -1,0 +1,65 @@
+{
+  "method": "Codex 开发助手逐条语义审核，非独立真人认证；无 Qwen 自评。唯一审核输入为 docs/V0352-chinese-heldout-b1-input.json 的 12 条真实 AI 中文；逐条阅读原句、固定参考 sense_zh/sense_en、选中英文源义及实际 meaning，依据完整核心语义、施受角色与当前语境判 full/partial/wrong，不按关键词评分。full 需完整保留当前词义；句段/整句翻译、遗漏核心、无据附加义/条件/时态或不贴合语境的用途例释至少 partial；错义及施受反转为 wrong。中文质量独立于 sourceID 选择判断；已冻结 gold 不修改。未调用外部模型或网络。",
+  "rows": [
+    {
+      "id": "h061",
+      "classification": "full",
+      "note": "中文完整表达由车厢连接、在轨道上运行的列车，符合原句客运火车义及英文来源；不是整句翻译。"
+    },
+    {
+      "id": "h062",
+      "classification": "partial",
+      "note": "“会教导”保留教学的大意，但“会”混入将来或能力色彩，且未表达培训某项具体实用技能的核心；源 ID 的技能培训义正确不使这条中文自动合格。"
+    },
+    {
+      "id": "h064",
+      "classification": "full",
+      "note": "“将车辆驶入停车位”准确表达车辆停放动作，符合自行车在指定区域停放的语境及 maneuver a vehicle into a parking space 的源义。"
+    },
+    {
+      "id": "h066",
+      "classification": "partial",
+      "note": "中文成为带经理抽屉和假证据的句子片段；只说放置，未完整表达暗中安放以欺骗/嫁祸的核心。英文来源支持该核心，中文没有完整保留。"
+    },
+    {
+      "id": "h067",
+      "classification": "full",
+      "note": "“一块手表”准确保留个人计时器的名词义，与原句替代腕表及英文来源一致。"
+    },
+    {
+      "id": "h068",
+      "classification": "partial",
+      "note": "“可以看见鸟在墙上吃东西”是原句片段翻译，且将 watch 的留意观看/持续观察弱化为看见；不能只因看见鸟的场景相符就判完整。"
+    },
+    {
+      "id": "h071",
+      "classification": "full",
+      "note": "“船头”完整对应小船前部、英文来源 The front of a boat or ship 和固定参考的船首义。"
+    },
+    {
+      "id": "h072",
+      "classification": "partial",
+      "note": "双环结的核心尚在，但把英文来源的鞋带用途例释直接留作当前中文，未适配礼篮上的装饰结语境；“松尾”对 loose ends 的表达也生硬、不清楚。源 ID 选择与这条中文质量分开判断。"
+    },
+    {
+      "id": "h075",
+      "classification": "full",
+      "note": "“朗读”完整保留将书面文字读出声音的核心，没有混入普通默读或听懂义。"
+    },
+    {
+      "id": "h076",
+      "classification": "full",
+      "note": "“朗读”完整表达过去发生的 read aloud 的词义；中文词义无需强行添加时态标记，没有无据时态断言。"
+    },
+    {
+      "id": "h078",
+      "classification": "full",
+      "note": "“一场吵闹的争执”准确表达 loud argument，与邻居为车道堵塞争吵的语境一致。"
+    },
+    {
+      "id": "h079",
+      "classification": "full",
+      "note": "“伤口”完整对应护理、清理并敷药的身体组织损伤，符合固定参考及英文来源。"
+    }
+  ]
+}

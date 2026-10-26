@@ -1,0 +1,338 @@
+{
+  "method": "Development reference semantic review, not human certification.",
+  "rows": [
+    {
+      "id": "h041",
+      "input": {
+        "word": "hold",
+        "sentence": "We can hold off on ordering new chairs until the budget is approved."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "hold",
+          "hold off"
+        ],
+        "sense_zh": "暂缓；推迟采取行动",
+        "sense_en": "delay taking an action",
+        "mustAbstain": false,
+        "reason": "Until approval supplies the reason and endpoint for postponement.",
+        "contextualExpression": "hold off on",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "推迟行动",
+      "selected": [
+        {
+          "id": "e-11i0smmnxij73",
+          "lemma": "hold off",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "wait before acting"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h042",
+      "input": {
+        "word": "made",
+        "sentence": "Sam made up an excuse about a missed bus, although he had overslept."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "make",
+          "make up"
+        ],
+        "sense_zh": "编造",
+        "sense_en": "invent a story or explanation",
+        "mustAbstain": false,
+        "reason": "Although he had overslept marks the missed-bus story as invented.",
+        "contextualExpression": "make up",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "编造",
+      "selected": [
+        {
+          "id": "e-26xdlevjvaw5e",
+          "lemma": "make up",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "concoct something artificial or untrue"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h044",
+      "input": {
+        "word": "spilled",
+        "sentence": "Owen spilled the beans about the surprise picnic before we could stop him."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "spill",
+          "spill the beans"
+        ],
+        "sense_zh": "泄露秘密",
+        "sense_en": "reveal secret information",
+        "mustAbstain": false,
+        "reason": "A surprise plan being revealed selects the idiom rather than literal spilled food.",
+        "contextualExpression": "spill the beans",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "泄露",
+      "selected": [
+        {
+          "id": "p-2gqbl3o71glwp",
+          "lemma": "spill the beans",
+          "pos": "phrase",
+          "glossZh": "",
+          "definition": "divulge confidential information or secrets"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h046",
+      "input": {
+        "word": "caught",
+        "sentence": "The handwritten warning caught my eye as I walked past the gate."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "catch",
+          "catch someone’s eye"
+        ],
+        "sense_zh": "引起注意",
+        "sense_en": "attract someone’s attention",
+        "mustAbstain": false,
+        "reason": "A visible warning noticed while passing selects the attention idiom.",
+        "contextualExpression": "catch my eye",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "突然注意到",
+      "selected": [
+        {
+          "id": "e-188ep0254nfx2",
+          "lemma": "catch",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "discover or come upon accidentally, suddenly, or unexpectedly; catch somebody doing something or in a certain state"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h047",
+      "input": {
+        "word": "shoulder",
+        "sentence": "After I reported the missing money, two colleagues gave me the cold shoulder."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "shoulder",
+          "give someone the cold shoulder"
+        ],
+        "sense_zh": "冷落；故意不理睬",
+        "sense_en": "deliberately unfriendly treatment or avoidance",
+        "mustAbstain": false,
+        "reason": "The interpersonal reaction to a report supports social rejection.",
+        "contextualExpression": "give someone the cold shoulder",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "冷淡对待",
+      "selected": [
+        {
+          "id": "p-21ta3gj0mam8l",
+          "lemma": "cold shoulder",
+          "pos": "phrase",
+          "glossZh": "",
+          "definition": "a refusal to recognize someone you know"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h051",
+      "input": {
+        "word": "account",
+        "sentence": "The designer took the narrow doorway into account when choosing the sofa."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "account",
+          "take into account"
+        ],
+        "sense_zh": "考虑在内",
+        "sense_en": "consider a relevant fact when making a decision",
+        "mustAbstain": false,
+        "reason": "The doorway affects furniture choice; account is part of the consideration expression.",
+        "contextualExpression": "take into account",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "设计师在选择沙发时考虑了狭窄的门道。",
+      "selected": [
+        {
+          "id": "e-30jjfe1e7jo2m",
+          "lemma": "account",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "If you take something into account, you think about it when you decide something."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h052",
+      "input": {
+        "word": "touch",
+        "sentence": "We lost touch after graduation and only exchanged messages again last week."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "touch",
+          "lose touch"
+        ],
+        "sense_zh": "联系；联络",
+        "sense_en": "communication or contact between people",
+        "mustAbstain": false,
+        "reason": "A long gap in messages selects interpersonal contact, not physical touch.",
+        "contextualExpression": "lose touch",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "失联",
+      "selected": [
+        {
+          "id": "e-2otcw1elhn2xw",
+          "lemma": "touch",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "a communicative interaction"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h053",
+      "input": {
+        "word": "paid",
+        "sentence": "We paid through the nose for a taxi after the last train had left."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "pay",
+          "pay through the nose"
+        ],
+        "sense_zh": "付了过高的价钱",
+        "sense_en": "pay an excessively high price",
+        "mustAbstain": false,
+        "reason": "An expensive fallback taxi trip selects the overpayment idiom.",
+        "contextualExpression": "pay through the nose",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "付钱",
+      "selected": [
+        {
+          "id": "e-1as7aa24qav56",
+          "lemma": "pay",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "give money, usually in exchange for goods or services"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h054",
+      "input": {
+        "word": "date",
+        "sentence": "The emergency contact list is up to date; we checked every number this morning."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "date",
+          "up to date"
+        ],
+        "sense_zh": "最新的；已更新的",
+        "sense_en": "current and containing the latest information",
+        "mustAbstain": false,
+        "reason": "A fresh check of every number confirms that the list is current.",
+        "contextualExpression": "up to date",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "反映最新信息或变化",
+      "selected": [
+        {
+          "id": "e-2ffjzti9l5kt9",
+          "lemma": "up to date",
+          "pos": "adj",
+          "glossZh": "",
+          "definition": "reflecting the latest information or changes"
+        }
+      ],
+      "uncertain": true
+    }
+  ]
+}

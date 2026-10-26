@@ -1,0 +1,50 @@
+{
+  "method": "开发助手逐条语义审核，非独立真人认证。唯一审核输入为 V0352-chinese-heldout-a3-input.json 的 9 条；逐条阅读原句、固定参考、所选英文源义及实际 meaning 后比较，不使用关键词评分、模型自评或 uncertain 自报结论，不调用外部模型或网络。完整表达上下文核心且无多余情境成分为 full；整句或搭配扩展、额外条件时态宾语、核心不全或过宽混义为 partial；错误义项或核心施受关系反转为 wrong。中文意义与 source ID 选择独立评分；保持 gold 冻结，不据本次译文修改源义 gold。",
+  "rows": [
+    {
+      "id": "h041",
+      "classification": "full",
+      "note": "推迟行动完整表达暂缓采取行动，与参考及 wait before acting 相符，没有加入具体订购对象或预算条件。"
+    },
+    {
+      "id": "h042",
+      "classification": "full",
+      "note": "编造完整表达捏造不真实的借口或解释，保留原句虚假说明的核心。"
+    },
+    {
+      "id": "h044",
+      "classification": "full",
+      "note": "泄露在这里自身包含把不应公开的信息透露出去的含义，完整保留秘密暴露的核心，无须另加野餐等原句宾语。"
+    },
+    {
+      "id": "h046",
+      "classification": "wrong",
+      "note": "本句的警告是吸引注意的事物，meaning 突然注意到却是感知者发现事物的动作；用作 caught 的释义会把刺激物与感知者的施受角色反转。"
+    },
+    {
+      "id": "h047",
+      "classification": "full",
+      "note": "冷淡对待准确给出人际冷落或故意不理睬的核心，没有转到身体肩膀等字面义。"
+    },
+    {
+      "id": "h051",
+      "classification": "partial",
+      "note": "考虑核心正确，但实际 meaning 是整句翻译，带入设计师、沙发选择和狭窄门道，并加入了的体信息。"
+    },
+    {
+      "id": "h052",
+      "classification": "partial",
+      "note": "失联能表达原句 lose touch 这个完整搭配，但把 lose 的失去含义一并加入；冻结参考针对 touch 本身要求联系或联络，因此超出目标名词的词义。"
+    },
+    {
+      "id": "h053",
+      "classification": "partial",
+      "note": "付钱只保留基本付款动作，缺少 through the nose 所要求的价钱过高核心，释义过宽。"
+    },
+    {
+      "id": "h054",
+      "classification": "full",
+      "note": "反映最新信息或变化准确表达名单保持最新或已更新；变化与信息更新属于同一核心，没有额外情境条件。输入中的 uncertain 不用于代替中文语义判断。"
+    }
+  ]
+}

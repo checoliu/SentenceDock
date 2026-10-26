@@ -1,0 +1,139 @@
+{
+  "method": "Isolated headless Chrome + original Canvas video → real Tesseract, real WASM Kokoro; three same-text/voice warm-model uncached pairs. Stress uses the frozen multi-stage context client on known development inputs in a test process without browser speech-activity notifications, to measure worst-case overlap. Protected browser client prioritizes speech. CPU snapshots/RSS are not exclusive Metal memory and not whole-machine usage. No physical acoustic loopback was measured.",
+  "conditions": {
+    "baseline": {
+      "pairs": 3,
+      "ttsGenerationWallMs": [
+        3968,
+        5310.700000017881,
+        5915
+      ],
+      "ttsClickToScheduleMs": [
+        3986.9000000059605,
+        5329,
+        5934.899999976158
+      ],
+      "ocrCount": 13,
+      "ocrServiceP95Ms": 63.19999998807907,
+      "cpu": {
+        "wallSeconds": 25.391,
+        "chromeCPUSeconds": 17.70477999999999,
+        "ollamaCPUSeconds": 0.020000000000003126,
+        "chromeOneCorePercent": 69.7285652396518,
+        "ollamaOneCorePercent": 0.07876806742547804
+      },
+      "peakSummedRSSMiB": {
+        "test-chrome": 2220.34375,
+        "ollama": 30.078125
+      },
+      "peakModelBytes": 0,
+      "peakModelVRAMBytes": 0
+    },
+    "stress": {
+      "pairs": 3,
+      "ttsGenerationWallMs": [
+        4116.0999999940395,
+        5589.9000000059605,
+        6388.0999999940395
+      ],
+      "ttsClickToScheduleMs": [
+        4129.0999999940395,
+        5608.5999999940395,
+        6409.5999999940395
+      ],
+      "ocrCount": 13,
+      "ocrServiceP95Ms": 58,
+      "cpu": {
+        "wallSeconds": 27.081000000000003,
+        "chromeCPUSeconds": 18.541064000000016,
+        "ollamaCPUSeconds": 3.9,
+        "chromeOneCorePercent": 68.46521177209118,
+        "ollamaOneCorePercent": 14.401240722277608
+      },
+      "peakSummedRSSMiB": {
+        "test-chrome": 1571.515625,
+        "ollama": 3395.828125
+      },
+      "peakModelBytes": 3181631242,
+      "peakModelVRAMBytes": 3181631242
+    }
+  },
+  "ratios": [
+    {
+      "pair": 0,
+      "baselineMs": 3968,
+      "stressMs": 4116.0999999940395,
+      "percentChange": 3.7323588708175315,
+      "overlapMs": 4117
+    },
+    {
+      "pair": 1,
+      "baselineMs": 5310.700000017881,
+      "stressMs": 5589.9000000059605,
+      "percentChange": 5.257310712093299,
+      "overlapMs": 5590
+    },
+    {
+      "pair": 2,
+      "baselineMs": 5915,
+      "stressMs": 6388.0999999940395,
+      "percentChange": 7.998309382823998,
+      "overlapMs": 6388
+    }
+  ],
+  "cold": {
+    "generationWallMs": 3042.2000000178814,
+    "loadMs": 681,
+    "generateMs": 2302.300000011921,
+    "duration": 1.3510416666666667,
+    "resumeMs": 0.20000001788139343,
+    "bufferMs": 0,
+    "estimatedSignalMs": 3308.508333315452,
+    "firstSignalMs": 218.875,
+    "skippedLeadMs": 148.95833333333334,
+    "outputLatencyMs": 29.333333333333332,
+    "firstChunkMs": 2301.9000000059605,
+    "cold": true,
+    "cacheTier": "none",
+    "clickToAudioMs": 3060.5
+  },
+  "protected": {
+    "result": "AI 生成 · Qwen · 待核对AI超时或已取消，原文与词典保留。离线中文释义adj博学的；有学问的verb学习当前句中的意思无法可靠确定，保留候选。AI cancelled; no contextual meaning accepted词形或句法仍不确定；不据此推测读音。候选与来源（17 项）z-qg8ohephnb1x · learned · adj · 博学的 来源 · CC BY-SA 4.0z-s3wutey0lh42 · learned · adj · 有学问的 来源 · CC BY-SA 4.0z-358vvrsttzhha · learned · verb · 学习 来源 · CC BY-SA 4.0z-3tueqe1xoyk3o · learn · verb · 学习 来源 · CC BY-SA 4.0e-1ie8zc4j966n8 · learned · adj · If you are learned, then you are highly educated. 来源 · CC BY-SA 4.0e-zpz5ij0m56ty · learned · adj · having or showing profound knowledge 来源 · CC BY 4.0 + WordNet attributione-a1s21gqles7g · learned · adj · highly educated; having extensive information or understanding 来源 · CC BY 4.0 + WordNet attributione-2errl2ikq5r5i · learned · adj · established by conditioning or learning 来源 · CC BY 4.0 + WordNet attributione-1m66m8yf5rfs8 · learn · verb · When you learn something, you start to know how to do things that you didn't know before. 来源 · CC BY-SA 4.0e-244kctzw3n2w6 · learn · verb · When you learn something, you start to know something that you didn't know before. 来源 · CC BY-SA 4.0e-2xm0ey8f3uhra · learn · verb · When you learn, you start to know more than you knew before. 来源 · CC BY-SA 4.0e-riari52evsuy · learn · verb · gain knowledge or skills 来源 · CC BY 4.0 + WordNet attributione-1ky4vxicvsnsc · learn · verb · get to know or become aware of, usually accidentally 来源 · CC BY 4.0 + WordNet attributione-j2iylxy9h6ny · learn · verb · commit to memory; learn by heart 来源 · CC BY 4.0 + WordNet attributione-3tafzdrx75ij3 · learn · verb · be a student of a certain subject 来源 · CC BY 4.0 + WordNet attributione-2o93p0zypc8fk · learn · verb · impart skills or knowledge to 来源 · CC BY 4.0 + WordNet attributione-1ljwbkas00sdf · learn · verb · find out, learn, or determine with certainty, usually by making an inquiry or other effort 来源 · CC BY 4.0 + WordNet attribution646 ms",
+    "clickToScheduleMs": 4050.7000000178814,
+    "modelsAfter": {
+      "models": []
+    },
+    "note": "Abort ended this client task; model can remain resident until its 30s TTL where lease ownership cannot be confirmed. No forced kill of unrelated service."
+  },
+  "cached": {
+    "newInference": 0,
+    "loadMs": 0,
+    "generateMs": 0,
+    "duration": 2.5763333333333334,
+    "resumeMs": 0,
+    "bufferMs": 0.10000002384185791,
+    "estimatedSignalMs": 279.4583333333333,
+    "firstSignalMs": 249.625,
+    "skippedLeadMs": 148.66666666666666,
+    "outputLatencyMs": 29.333333333333332,
+    "firstChunkMs": 4030.800000011921,
+    "cold": false,
+    "cacheHit": true,
+    "cacheTier": "memory",
+    "clickToAudioMs": 0.5999999940395355
+  },
+  "acoustic": {
+    "samples": 0,
+    "p95": null,
+    "note": "No physical loopback was measured in this concurrency run. Schedule/estimated-signal metrics are not acoustic onset."
+  },
+  "errors": [],
+  "ocr": {
+    "total": 37,
+    "intervalP95Ms": 2030,
+    "samplesPerSecond": 0.4997293132886353
+  },
+  "performancePartialPassed": true,
+  "overallGatePassed": false,
+  "note": "Model quality failed. Physical onset and long-running/background workloads unverified. Process RSS can double-count shared/unified pages; do not sum API VRAM again or claim exclusive RAM. CPU percentages use one core, not whole-machine load. Baseline runner RSS may persist after /api/ps unload due process/OS reclamation."
+}

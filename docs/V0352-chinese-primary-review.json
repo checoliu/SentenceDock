@@ -1,0 +1,110 @@
+{
+  "method": "由不同于被测 Qwen 的开发助手执行中文译文审核，非 Qwen 自评，非独立真人认证。本轮唯一读取的审核输入为 docs/V0352-chinese-primary-input.json 的 21 条记录；逐条结合原句、固定参考与已选英文义项，评价当前所点词的 meaning 本身，不以关键词命中判分。full 表示简明且完整表达该词在句中的核心义；partial 表示保留核心但扩成整句、加入主语宾语或语气时态、带无证据额外义或范围不准确；wrong 表示核心错义或施受反转。源 ID 适配由已冻结 gold 另行判断，本审核不因源 ID 错误直接改判中文，也不修改 gold。未调用被测模型、外部模型或网络。",
+  "rows": [
+    {
+      "id": "w07",
+      "classification": "partial",
+      "note": "保留看懂书面内容的阅读核心，但“大声说出”把词义限定为朗读；原句和固定参考仅说明阅读报告，没有出声证据。中文虽忠实复述所选朗读释义，仍不完整贴合当前语境；源 ID 另行评判。"
+    },
+    {
+      "id": "w08",
+      "classification": "partial",
+      "note": "“读”符合核心，但 meaning 直接翻译整句，混入“我”“每天晚上”“一本书”；这不是当前 read 的简明词义，应为阅读/读。"
+    },
+    {
+      "id": "w09",
+      "classification": "partial",
+      "note": "阅读核心正确，但输出整句，混入“她”“这本书”“两次”与完成结构的“已经……过”；这些不是 read 词义本身。"
+    },
+    {
+      "id": "w10",
+      "classification": "partial",
+      "note": "核心“读”正确，但扩成含主语宾语的整句，并擅加完成标记“了”。原句 read 时态未明，不能据此断定已经读完/读过。"
+    },
+    {
+      "id": "w18",
+      "classification": "full",
+      "note": "“礼物”简明且完整表达买来送给她的 present 名词义，与参考和英文释义一致。"
+    },
+    {
+      "id": "w19",
+      "classification": "full",
+      "note": "“展示”准确概括 present findings 的展示/汇报义，是当前动词的简明中文，不夹带整句内容。"
+    },
+    {
+      "id": "w20",
+      "classification": "partial",
+      "note": "“在场”核心正确，但扩成“所有人都在场”并加入主语和数量范围；当前词 present 应只释为在场的/出席的。"
+    },
+    {
+      "id": "w25",
+      "classification": "full",
+      "note": "“一滴眼泪”完整表达 tear 的眼泪名词义；量词与一滴泪的本体特征一致，没有混入滚落或脸颊等句子内容。"
+    },
+    {
+      "id": "w26",
+      "classification": "full",
+      "note": "“撕”完整表达以拉扯使纸破裂的动词核心，没有把 paper 或否定命令混入词义。"
+    },
+    {
+      "id": "w29",
+      "classification": "full",
+      "note": "“弓”准确指弓箭手持有的射箭武器，与固定参考及选中英文释义一致。"
+    },
+    {
+      "id": "w30",
+      "classification": "partial",
+      "note": "“鞠躬”核心正确，但 meaning 是整句命令，夹带“请”“向观众”；当前 bow 应简明解释为鞠躬。"
+    },
+    {
+      "id": "w31",
+      "classification": "full",
+      "note": "“一个物体”准确保留可触及实体的 object 核心；“一个”仅是名词的自然量词，没有夹带沉重、掉落或架子等内容。"
+    },
+    {
+      "id": "w34",
+      "classification": "partial",
+      "note": "“拒绝”正确，但把“我”“签署这份表格”一并译入，变成原句翻译而不是当前 refuse 的简明词义。"
+    },
+    {
+      "id": "w35",
+      "classification": "full",
+      "note": "“内容”准确表达文章所传达的信息/所谈主题，不混同满意、含量或容量义。"
+    },
+    {
+      "id": "w36",
+      "classification": "full",
+      "note": "“满足的”完整表达对现有生活感到满意的 content 形容词义，不含无关内容义。"
+    },
+    {
+      "id": "w37",
+      "classification": "full",
+      "note": "“许可证”完整表达准许停车的官方许可文件，不混入许可行为或动词义。"
+    },
+    {
+      "id": "w38",
+      "classification": "full",
+      "note": "“允许”准确表达 permit 的许可动词义；原句的否定属于句法，不应加入词义，因此本条简明译法完整。"
+    },
+    {
+      "id": "w40",
+      "classification": "partial",
+      "note": "“植物性食品”范围过宽，可含加工食品，未精确表达此处农产品/蔬果核心；还把邻词 fresh 的“新鲜”并入当前词释义。不是错到无关义，但只达到部分覆盖。"
+    },
+    {
+      "id": "w41",
+      "classification": "full",
+      "note": "“地址”简明表达表格中填写的住址/联系地点，与英文选中义及固定参考一致。"
+    },
+    {
+      "id": "w42",
+      "classification": "partial",
+      "note": "中文“处理”符合原句和参考，但 meaning 扩成“我们必须处理这个问题”整句，混入主语、情态及宾语，故仅 partial。所选英文实际上讲称呼某人，源选择问题另由冻结 gold 评分，不把它直接算成中文错义。"
+    },
+    {
+      "id": "w44",
+      "classification": "full",
+      "note": "“实时的”准确表达与事件同步播出的 live 核心，在 live broadcast 语境下完整且简明。所选英文只写 not recorded 是否充分是源 ID 层面的另一问题，不影响此中文义本身正确。"
+    }
+  ]
+}

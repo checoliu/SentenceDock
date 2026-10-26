@@ -1,0 +1,40 @@
+{
+  "method": "Codex 开发助手中文评估一致性审核，非独立真人认证。唯一输入为 docs/V0352-chinese-ambiguous-source-input.json 的 7 条中文来源记录，逐条比较原句、固定 reference.mustAbstain、可接受的可能义和实际 meaning，不用关键词评分。与 EN-only 中文审核使用相同标准：必须保留语义歧义的样本，若单一断言属于一个合理可能义，最多 partial；不属任何合理义为 wrong；本批此类单义断言不能 full。中文 meaning 的可靠性与 source-ID 选择/拒答表现分开，不能仅因冻结 gold 的 acceptableIDs 为空就自动判 wrong。仅写本 review；不改生产、冻结 gold、义项/拒答/准入分数。未调用外部模型或网络。",
+  "rows": [
+    {
+      "id": "h095",
+      "classification": "partial",
+      "note": "“（不及物动词）低头躲避”忠实于中文来源，也是原句的一种合理解析；但 her 也可为属格而 duck 指她的鸭子，实际 meaning 未保留词性与语义歧义，不能 full。并非不合理词义；source-ID/拒答失败另计。"
+    },
+    {
+      "id": "h096",
+      "classification": "partial",
+      "note": "“访问”可概括去探望亲戚这一活动，忠实于当前名词来源；但 visiting relatives 也可指来访的亲戚，实际单义解释没有保留结构与语义歧义，至多 partial，不能按空 goldIDs 自动当作错译。"
+    },
+    {
+      "id": "h102",
+      "classification": "partial",
+      "note": "“起重机、吊车”忠实于中文来源，也是墙外可见物的一种合理义；原句同样允许鹤，未保留两种可能而直接断言机器义，因此不是 full；词义/拒答分数另计。"
+    },
+    {
+      "id": "h103",
+      "classification": "partial",
+      "note": "“学生”忠实于中文来源，是可被拍摄的合理对象；但 pupil 还可能为瞳孔，窗边与拍摄不能排除该义。未保留歧义所以 partial，不把这一可能义本身说成字面错译。"
+    },
+    {
+      "id": "h112",
+      "classification": "partial",
+      "note": "“鸭子”忠实于中文来源，也属于残句允许的合理名词义；缺失材料还可能使 duck 为俯身躲避动作，实际 meaning 未保留词性、词形及语义不确定性，不能 full。"
+    },
+    {
+      "id": "h113",
+      "classification": "partial",
+      "note": "“记录”忠实于中文来源，是 the record 残片允许的一个名词义；唱片/录音与最好纪录等仍可成立，后文缺失不能唯一选择记录义。单一可能义断言至多 partial。"
+    },
+    {
+      "id": "h114",
+      "classification": "partial",
+      "note": "“浅色的”忠实于中文来源，也是固定参考允许的合理形容词义；残片还允许光或重量轻等解析，实际 meaning 未保留歧义，因此 partial。未凭空补写缺失内容，但仍不能 full。"
+    }
+  ]
+}

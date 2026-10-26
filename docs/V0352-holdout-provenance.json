@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "datasetPath": "tests/fixtures/local-ai-heldout-v0352.json",
+  "createdAt": "2026-10-25T14:21:06Z",
+  "frozenAt": "2026-10-25T14:22:52Z",
+  "status": "frozen-before-evaluation",
+  "sha256": "dbad6f3b1b7c573b8883f34ceb90a3d0c7e5e1af7947002df6017a2190693067",
+  "hashScope": "Exact UTF-8 bytes of the frozen dataset file, including its final newline. This provenance file is hashed separately in the author handoff.",
+  "caseCount": 120,
+  "uniqueSelectedWordCount": 81,
+  "categoryCounts": {
+    "high_frequency_polysemy": 24,
+    "phrasal_verbs": 18,
+    "idioms_collocations": 14,
+    "noun_verb_changes": 12,
+    "heteronyms": 14,
+    "participial_adjectives": 12,
+    "grammatical_ambiguity": 14,
+    "incomplete_ocr": 12
+  },
+  "mustAbstainCount": 17,
+  "mustAbstainByCategory": {
+    "grammatical_ambiguity": 9,
+    "incomplete_ocr": 8
+  },
+  "contextCaseCount": 3,
+  "authorship": {
+    "authorType": "isolated AI subagent",
+    "authorTask": "v0352_holdout",
+    "referenceProvenance": "Author-created engineering reference with explicit linguistic rationale in each case; not independently human-certified.",
+    "sentenceProvenance": "Newly constructed examples for this evaluation. Common words and expressions are intentionally reused; no commercial text or dictionary entries were consulted or copied.",
+    "humanCertification": false,
+    "separation": "Authoring occurred in a separate subagent from the implementation work. No implementation, prompts, current model behavior, new tests, prior output reports, or model results were inspected.",
+    "repositoryReadAllowlist": [
+      "AGENTS.md",
+      "tests/fixtures/local-ai-quality.json",
+      "tests/fixtures/local-ai-supplement.json"
+    ],
+    "legacyFixtureUse": "Allowed legacy input fixtures were read solely to avoid exact sentence reuse, not to optimize against model outcomes. Existing reference fields were visible in the initial permitted fixture read; new labels were independently authored.",
+    "forbiddenInputsRead": false,
+    "networkCalls": 0,
+    "browserCalls": 0,
+    "externalModelToolCalls": 0,
+    "productionEdits": false
+  },
+  "legacyOverlapAudit": {
+    "sources": [
+      {
+        "path": "tests/fixtures/local-ai-quality.json",
+        "sha256": "6dc3ac468fa334f29a886dba7d8b3de7b1b8daa63d3d930d569969d070973a21",
+        "inputTextCount": 100
+      },
+      {
+        "path": "tests/fixtures/local-ai-supplement.json",
+        "sha256": "c78a04e8a5fd28b67adc3d4195afea9ee9591a9d1c213d8d09766b5798d35910",
+        "inputTextCount": 26
+      }
+    ],
+    "legacyInputTextCount": 126,
+    "legacyUniqueInputTextCount": 123,
+    "newInputAndAdjacentContextTextCount": 124,
+    "exactFullTextOverlapCount": 0,
+    "caseWhitespaceNormalizedFullTextOverlapCount": 0,
+    "asciiAlphanumericNormalizedFullTextOverlapCount": 0,
+    "duplicateHeldoutMainSentenceCount": 0,
+    "selectedWordOverlapCount": 5,
+    "selectedWordOverlapPolicy": "Allowed and intentional. This is a new-context holdout, not a vocabulary-disjoint holdout.",
+    "notClaimed": "No claim of zero shared phrases, semantic novelty, corpus-wide sentence uniqueness, or absence from language-model training data."
+  },
+  "design": {
+    "coverage": "High-frequency polysemy, separable and inseparable phrasal verbs, idioms and collocations, noun/verb changes, heteronym contrasts, participial adjectives, resolvable and unresolved grammar, and damaged OCR context.",
+    "selection": "Ordinary reading and everyday situations; cases were not selected from an observed production dictionary or from model success/failure.",
+    "uncertainty": "Nine grammatical or lexical ambiguity cases and eight incomplete OCR cases require contextual-sense uncertainty. One additional grammar case has a clear sense but unresolved tense and pronunciation, recorded separately as grammarUncertain=true and mustAbstain=false. Four grammar cases and four damaged OCR cases remain resolvable, preventing blanket sense abstention from succeeding.",
+    "pairedContrasts": "Selected categories contain contrasting uses of the same surface word to test context sensitivity rather than single-headword recognition.",
+    "referenceScope": "Sense labels concern the supplied context. Inflection labels use the selected token; whole-expression paraphrases are acceptable for idioms and phrasal verbs.",
+    "noCompletionFabrication": "Truncation markers remain untouched. The four resolvable OCR cases use surviving cues without claiming exact missing text.",
+    "posConventions": "Every reference has acceptablePOS. Participial modifiers permit adjective or participial-verb annotation while retaining the required contextual sense; unresolved parses list the possible POS labels instead of inventing a single gold parse."
+  },
+  "preFreezeValidation": {
+    "jsonSerializable": true,
+    "uniqueIds": true,
+    "allSelectedWordsPresentInMainSentence": true,
+    "allCasesHaveBilingualSensePosFormsLemmasAndRationale": true,
+    "allUnresolvedCasesHaveDimensionsAndMultiplePlausibleAlternatives": true,
+    "categoryCountsMatchDeclaredDesign": true,
+    "caseCountAtLeast100": true,
+    "mustAbstainCountAtLeast15": true,
+    "noLegacySentenceOverlapUnderThreeNormalizations": true,
+    "productionImplementationTestsRun": false,
+    "modelEvaluationRun": false,
+    "senseAbstentionSeparateFromGrammarUncertainty": true,
+    "allCasesHaveAcceptablePOSAndGrammarUncertaintyFlag": true
+  },
+  "freezePolicy": "A documented pre-evaluation contract clarification was completed before final handoff. These final two files are now frozen. Do not revise cases or labels after observing model results. Any later adjudication must use a separately versioned artifact and preserve these final original bytes.",
+  "limitations": [
+    "Synthetic engineering sample authored by an AI, not an independently adjudicated linguistic benchmark or a representative corpus sample.",
+    "No independent human expert certification; references can contain debatable annotation conventions or linguistic judgments and require manual audit.",
+    "Small, deliberately stratified set; aggregate accuracy does not establish production prevalence, calibrated confidence, or broad language coverage.",
+    "Related cases and paired contrasts are not statistically independent; confidence intervals based on independent identical trials would be inappropriate without adjustment.",
+    "Participial adjective, gerund, and multiword-expression analyses can vary by grammar framework; allowed labels acknowledge common alternatives but are not exhaustive.",
+    "Unresolved alternatives are illustrative and non-exhaustive. Correct uncertainty can coexist with reliable POS, lemma, or partial sense information.",
+    "Heteronym rationales include pronunciation cues for manual audit, but there is no independently recorded audio or human listening certification.",
+    "No paid models, network sources, production cache lookups, browser evaluation, or actual OCR extraction were used.",
+    "Novel wording was checked only against the two allowed legacy fixtures; no claim is made about training-set contamination or uniqueness elsewhere.",
+    "Input-level separation does not by itself guarantee a blind downstream evaluation; the implementation agent must preserve the recorded freeze and avoid tuning after seeing results."
+  ],
+  "grammarUncertainCount": 7,
+  "preEvaluationContractClarification": {
+    "receivedBeforeFinalHandoff": true,
+    "observedModelResults": false,
+    "previousPreliminaryDatasetSha256": "ed19058c556cb9a12c91378e2db1c8904792536487cf31d4b693eb3f8b7f4968",
+    "reason": "A parent schema clarification arrived while the initial write was pending. Before any evaluation or final handoff, grammar-only uncertainty was separated from sense abstention and accepted POS conventions were made explicit.",
+    "sentencesChanged": 0,
+    "senseReferencesChanged": 0,
+    "casesAddedOrRemoved": 0,
+    "finalFreezeAt": "2026-10-25T14:22:52Z"
+  }
+}

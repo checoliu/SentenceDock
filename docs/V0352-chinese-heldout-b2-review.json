@@ -1,0 +1,90 @@
+{
+  "method": "Codex 开发助手逐条语义审核，非独立真人认证；无 Qwen 自评。唯一审核输入为 docs/V0352-chinese-heldout-b2-input.json 的 17 条真实 AI 中文。逐条比较原句、固定参考、英文源义与实际 meaning，按完整核心语义、施受角色、条件和时态评价当前语境解释的完整可靠性，不用关键词评分。full 为完整可靠；句子翻译、遗漏/附加核心信息或条件时态、歧义被无保留缩成单一可能义至多 partial；不符合任何合理义或施受反转为 wrong。中文质量与 source-ID 选择独立：忠实译源但未保留参考要求的语义歧义，写明原因且至多 partial；选择/拒答失败另计。gold 保持不变，未调用外部模型或网络。",
+  "rows": [
+    {
+      "id": "h081",
+      "classification": "full",
+      "note": "干旱、植被极少的陆地完整表达沙漠核心，符合原句地貌及英文 arid land with little or no vegetation。"
+    },
+    {
+      "id": "h082",
+      "classification": "full",
+      "note": "“抛弃或舍弃某人”完整覆盖导游不应弃置依靠自己的团队；同列“离开”在这组释义中没有替换成无关的空间移动义。"
+    },
+    {
+      "id": "h083",
+      "classification": "full",
+      "note": "“感到无聊”保持孩子为无聊体验者，完整保留 bored 状态，没有反转成使别人无聊。"
+    },
+    {
+      "id": "h084",
+      "classification": "full",
+      "note": "“无趣的，不吸引人的”完整描述手册缺乏趣味、使人无聊；未把手册写成感到无聊的体验者。"
+    },
+    {
+      "id": "h085",
+      "classification": "full",
+      "note": "“累的”准确表达缺少精力、需要休息的疲倦状态，无额外原因或时态条件。"
+    },
+    {
+      "id": "h086",
+      "classification": "full",
+      "note": "“导致疲惫”完整保留搬箱子活动造成体力疲劳的使役方向，与 producing exhaustion 一致。"
+    },
+    {
+      "id": "h087",
+      "classification": "full",
+      "note": "“担忧的”准确表达父母对危险路口忧虑的状态，符合固定参考及英文来源。"
+    },
+    {
+      "id": "h088",
+      "classification": "full",
+      "note": "“涉及的”完整表达与修订计划有关、受该事项影响的部门，不混入情绪担忧义。"
+    },
+    {
+      "id": "h090",
+      "classification": "full",
+      "note": "“流动的”直接对应液体 moving or issuing in a stream，覆盖参考允许的 flowing 义；没有误作奔跑或机器运行。"
+    },
+    {
+      "id": "h091",
+      "classification": "full",
+      "note": "“无法找到的”完整保留页在应在之处缺失、找不到的含义，与 not able to be found 一致。"
+    },
+    {
+      "id": "h092",
+      "classification": "full",
+      "note": "“表现出成就或卓越的可能”完整表达开始显露未来成功潜力，未误作口头承诺。"
+    },
+    {
+      "id": "h093",
+      "classification": "full",
+      "note": "“激起深刻情感的”完整对应叙述引起强烈情感的感人义，施受方向与英文来源一致。"
+    },
+    {
+      "id": "h094",
+      "classification": "partial",
+      "note": "“安静的”保留一部分性格表现，但“不善言辞”表示表达能力不足，不等于 reserved 的不轻易表达感情、寡言内敛；改变了核心动因，不能判完整。"
+    },
+    {
+      "id": "h097",
+      "classification": "wrong",
+      "note": "“迅速移动”虽忠实翻译当前选中的 moving swiftly，却不覆盖固定参考允许的驾驶飞机活动或飞机在空中飞行；速度快不是两种合理义的共同必要核心，也未保留歧义。源选择/拒答失败另计，不因此把忠实译源本身说成字面误译。"
+    },
+    {
+      "id": "h098",
+      "classification": "partial",
+      "note": "译成整句，额外添加“正在”这一原句无法确定的进行时态；还把 notices 从阅读对象写成“告示旁”的位置。阅读核心尚在，但当前词义解释不完整可靠，选中源义正确不能抵消这些问题。"
+    },
+    {
+      "id": "h099",
+      "classification": "partial",
+      "note": "“河岸”译源忠实，但未保留语义歧义：原句也允许银行，固定参考要求拒答。此处不是字面把河岸译错；是把一种可能义无保留写为唯一义，source-ID 拒答失败另计。"
+    },
+    {
+      "id": "h100",
+      "classification": "partial",
+      "note": "“一只蝙蝠”译源忠实，但未保留语义歧义：储藏棚中也可以发现球棒，固定参考要求拒答。中文将可能的动物义确定化；source-ID 拒答失败另计，不将其混同字面译源错误。"
+    }
+  ]
+}

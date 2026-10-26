@@ -1,0 +1,49 @@
+{
+  "frozenAt": "2026-10-25T15:40:46.560369+00:00",
+  "base": "e2f4435d22b5fc02cbb3ec36699ba3d077ac9d87",
+  "protocol": "sd-context-5",
+  "method": "Implementation, prompts and data frozen before heldout inspection. No production tuning after reveal. Reference-to-source gold mapping must precede model predictions. Development review, not independent human certification.",
+  "sha256": {
+    "src/ai/client.ts": "69209873cff3c3571a3e5c71156bfed6afa92c85fa4020118f57fe976e40b3c5",
+    "src/ai/protocol.ts": "05a22d7748f4e34bc5a69416877c3ac9d2aa7ef474d7863f1943a1b05f537da8",
+    "src/ai/context-senses.ts": "82fbe0d1b75fb7884df0a147f131dbe67349f6ebfcafcff55e4a9377c840ecf8",
+    "src/ai/context-lexicon.ts": "2db51c4c71fef815312870f5a80614a7455c3cc0e821c490a508aa686da1d145",
+    "src/ai/usage.ts": "798eb7a379351aa83844597216ce96b8d03cf5e9e6c5d65d68de53ccae124e41",
+    "src/ai/facts.ts": "80ea084be756b2e17cf36041dad3164d16fb77b8154ba688e28f72a536605f2c",
+    "src/ai/ocr-review.ts": "25910bce6ea5b8b4e2f393db121ba6a6dd299b9d7047d2bc6ac492bd3beee8c9",
+    "src/ai-lab.tsx": "aa8553ea6b16dc85334d721a6e38e2f6939b6c5c76fc964a05e2a36a9ada9dab",
+    "src/components/ContextExplanation.tsx": "bf19243a952c40ac3b11007748161ecb566cad37bed20488d64aa668f9e44e68",
+    "src/dictionary.ts": "655215a125d38fd17d41c96afc651181b2b65629e3f47335323ab339cdc8c4d1",
+    "src/word-details.ts": "ae45a64aa1bc1ce7139253c55c3282c1843ca9a7153dd73ece95c0777e81b198",
+    "src/chinese.ts": "2a9e204f30c1e6b0982f93f53388375942b0db74bb0faaa062d4855b3cf373be",
+    "public/context-lexicon/v0352.json": "72924cbd06ee7cb3764ccac60364555b9be3db38c3c0d23d7cbdd527e7453b7d",
+    "tests/fixtures/local-ai-quality.json": "6dc3ac468fa334f29a886dba7d8b3de7b1b8daa63d3d930d569969d070973a21",
+    "tests/fixtures/local-ai-supplement.json": "c78a04e8a5fd28b67adc3d4195afea9ee9591a9d1c213d8d09766b5798d35910",
+    "tests/fixtures/local-ai-boundaries.json": "f3468ad2f47236bdd192560a34316ba152f6125502767d808525304c7c238db8",
+    "tests/fixtures/local-ai-heldout-v0352.json": "dbad6f3b1b7c573b8883f34ceb90a3d0c7e5e1af7947002df6017a2190693067"
+  },
+  "preRevealReview": "Before any heldout inspection, bounded source labels and aligned max output budget fixed following static review.",
+  "postFreezeSafetyFix": {
+    "at": "2026-10-25T15:43:14.081243+00:00",
+    "reason": "Export failed on OLD regression w25: Simple Wiktionary homonym sections reuse a local sense index. Include source+lemma+POS+definition in source-ID identity; no sense-answer rules or prompt tuning. Heldout not evaluated; first three fixture rows had been read after initial freeze.",
+    "previousHashes": {
+      "src/ai/client.ts": "69209873cff3c3571a3e5c71156bfed6afa92c85fa4020118f57fe976e40b3c5",
+      "src/ai/protocol.ts": "05a22d7748f4e34bc5a69416877c3ac9d2aa7ef474d7863f1943a1b05f537da8",
+      "src/ai/context-senses.ts": "76ea5f7d0302c455dfa417fef7e280c05fd75d59760b8bcd60ef5f4a0fb15843",
+      "src/ai/context-lexicon.ts": "2db51c4c71fef815312870f5a80614a7455c3cc0e821c490a508aa686da1d145",
+      "src/ai/usage.ts": "798eb7a379351aa83844597216ce96b8d03cf5e9e6c5d65d68de53ccae124e41",
+      "src/ai/facts.ts": "80ea084be756b2e17cf36041dad3164d16fb77b8154ba688e28f72a536605f2c",
+      "src/ai/ocr-review.ts": "25910bce6ea5b8b4e2f393db121ba6a6dd299b9d7047d2bc6ac492bd3beee8c9",
+      "src/ai-lab.tsx": "aa8553ea6b16dc85334d721a6e38e2f6939b6c5c76fc964a05e2a36a9ada9dab",
+      "src/components/ContextExplanation.tsx": "bf19243a952c40ac3b11007748161ecb566cad37bed20488d64aa668f9e44e68",
+      "src/dictionary.ts": "655215a125d38fd17d41c96afc651181b2b65629e3f47335323ab339cdc8c4d1",
+      "src/word-details.ts": "ae45a64aa1bc1ce7139253c55c3282c1843ca9a7153dd73ece95c0777e81b198",
+      "src/chinese.ts": "2a9e204f30c1e6b0982f93f53388375942b0db74bb0faaa062d4855b3cf373be",
+      "public/context-lexicon/v0352.json": "72924cbd06ee7cb3764ccac60364555b9be3db38c3c0d23d7cbdd527e7453b7d",
+      "tests/fixtures/local-ai-quality.json": "6dc3ac468fa334f29a886dba7d8b3de7b1b8daa63d3d930d569969d070973a21",
+      "tests/fixtures/local-ai-supplement.json": "c78a04e8a5fd28b67adc3d4195afea9ee9591a9d1c213d8d09766b5798d35910",
+      "tests/fixtures/local-ai-boundaries.json": "f3468ad2f47236bdd192560a34316ba152f6125502767d808525304c7c238db8",
+      "tests/fixtures/local-ai-heldout-v0352.json": "dbad6f3b1b7c573b8883f34ceb90a3d0c7e5e1af7947002df6017a2190693067"
+    }
+  }
+}

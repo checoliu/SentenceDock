@@ -1,0 +1,622 @@
+{
+  "at": "2026-10-26T00:57:42.917998+00:00",
+  "method": "Development assistants compared all 108 English-source AI translations plus 7 source-Chinese explanations on required sense-ambiguity cases against frozen references and source meanings. Not independent human certification, keyword semantic scoring or Qwen self-grading. Other source-Chinese meanings use prospective blind source-ID gold. A plausible single meaning without required uncertainty is partial regardless of source language. Evaluation consistency fix only, no gold/production/prompt change; sense/refusal/admission unchanged.",
+  "total": 115,
+  "aiTranslations": 108,
+  "ambiguousSourceChinese": 7,
+  "provenance": [
+    {
+      "file": "docs/V0352-chinese-primary-review.json",
+      "sha256": "7664341786a8121425a4c3afc4ff784f194733ab4b7ded22df4b18c38db4ded5"
+    },
+    {
+      "file": "docs/V0352-chinese-supplement-review.json",
+      "sha256": "9ef39b67b3914b5b1772cefadc9f6796a584896a9e32b47a4870ecc5445c63b2"
+    },
+    {
+      "file": "docs/V0352-chinese-heldout-a1-review.json",
+      "sha256": "9f6f92b24e3924a27fd9b151698a53ed14e34c6dc8e96aceb65b06427eb1faa0"
+    },
+    {
+      "file": "docs/V0352-chinese-heldout-a2-review.json",
+      "sha256": "80a540e7dff51fba1655c6f3fff25898c63202f1495be6a4f73572d0c2a39204"
+    },
+    {
+      "file": "docs/V0352-chinese-heldout-a3-review.json",
+      "sha256": "25c9e2c876ab79921397d85d2452d3bb00aed900714f41f8e0cdea9bdf90afac"
+    },
+    {
+      "file": "docs/V0352-chinese-heldout-b1-review.json",
+      "sha256": "c9d4d8c77caa60c0c33a7b3ad0a3198d92eb530f50ff1238a4ffd3ffcc24f9f6"
+    },
+    {
+      "file": "docs/V0352-chinese-heldout-b2-review.json",
+      "sha256": "d7da766dad1e2ecdbb630429370bee356244bad2f6bbb54872efcc39d282fb64"
+    },
+    {
+      "file": "docs/V0352-chinese-heldout-b3-review.json",
+      "sha256": "32b994387e96e1af76d53008f10a5960fed6bc28bd6dadf2ca13c232b4b0131a"
+    },
+    {
+      "file": "docs/V0352-chinese-ambiguous-source-review.json",
+      "sha256": "0c38319d32d03752d5ac0dba1bd10b00b01a2c25aeae5be49cc6454bcf29c109"
+    }
+  ],
+  "rows": [
+    {
+      "id": "w07",
+      "classification": "partial",
+      "note": "保留看懂书面内容的阅读核心，但“大声说出”把词义限定为朗读；原句和固定参考仅说明阅读报告，没有出声证据。中文虽忠实复述所选朗读释义，仍不完整贴合当前语境；源 ID 另行评判。"
+    },
+    {
+      "id": "w08",
+      "classification": "partial",
+      "note": "“读”符合核心，但 meaning 直接翻译整句，混入“我”“每天晚上”“一本书”；这不是当前 read 的简明词义，应为阅读/读。"
+    },
+    {
+      "id": "w09",
+      "classification": "partial",
+      "note": "阅读核心正确，但输出整句，混入“她”“这本书”“两次”与完成结构的“已经……过”；这些不是 read 词义本身。"
+    },
+    {
+      "id": "w10",
+      "classification": "partial",
+      "note": "核心“读”正确，但扩成含主语宾语的整句，并擅加完成标记“了”。原句 read 时态未明，不能据此断定已经读完/读过。"
+    },
+    {
+      "id": "w18",
+      "classification": "full",
+      "note": "“礼物”简明且完整表达买来送给她的 present 名词义，与参考和英文释义一致。"
+    },
+    {
+      "id": "w19",
+      "classification": "full",
+      "note": "“展示”准确概括 present findings 的展示/汇报义，是当前动词的简明中文，不夹带整句内容。"
+    },
+    {
+      "id": "w20",
+      "classification": "partial",
+      "note": "“在场”核心正确，但扩成“所有人都在场”并加入主语和数量范围；当前词 present 应只释为在场的/出席的。"
+    },
+    {
+      "id": "w25",
+      "classification": "full",
+      "note": "“一滴眼泪”完整表达 tear 的眼泪名词义；量词与一滴泪的本体特征一致，没有混入滚落或脸颊等句子内容。"
+    },
+    {
+      "id": "w26",
+      "classification": "full",
+      "note": "“撕”完整表达以拉扯使纸破裂的动词核心，没有把 paper 或否定命令混入词义。"
+    },
+    {
+      "id": "w29",
+      "classification": "full",
+      "note": "“弓”准确指弓箭手持有的射箭武器，与固定参考及选中英文释义一致。"
+    },
+    {
+      "id": "w30",
+      "classification": "partial",
+      "note": "“鞠躬”核心正确，但 meaning 是整句命令，夹带“请”“向观众”；当前 bow 应简明解释为鞠躬。"
+    },
+    {
+      "id": "w31",
+      "classification": "full",
+      "note": "“一个物体”准确保留可触及实体的 object 核心；“一个”仅是名词的自然量词，没有夹带沉重、掉落或架子等内容。"
+    },
+    {
+      "id": "w34",
+      "classification": "partial",
+      "note": "“拒绝”正确，但把“我”“签署这份表格”一并译入，变成原句翻译而不是当前 refuse 的简明词义。"
+    },
+    {
+      "id": "w35",
+      "classification": "full",
+      "note": "“内容”准确表达文章所传达的信息/所谈主题，不混同满意、含量或容量义。"
+    },
+    {
+      "id": "w36",
+      "classification": "full",
+      "note": "“满足的”完整表达对现有生活感到满意的 content 形容词义，不含无关内容义。"
+    },
+    {
+      "id": "w37",
+      "classification": "full",
+      "note": "“许可证”完整表达准许停车的官方许可文件，不混入许可行为或动词义。"
+    },
+    {
+      "id": "w38",
+      "classification": "full",
+      "note": "“允许”准确表达 permit 的许可动词义；原句的否定属于句法，不应加入词义，因此本条简明译法完整。"
+    },
+    {
+      "id": "w40",
+      "classification": "partial",
+      "note": "“植物性食品”范围过宽，可含加工食品，未精确表达此处农产品/蔬果核心；还把邻词 fresh 的“新鲜”并入当前词释义。不是错到无关义，但只达到部分覆盖。"
+    },
+    {
+      "id": "w41",
+      "classification": "full",
+      "note": "“地址”简明表达表格中填写的住址/联系地点，与英文选中义及固定参考一致。"
+    },
+    {
+      "id": "w42",
+      "classification": "partial",
+      "note": "中文“处理”符合原句和参考，但 meaning 扩成“我们必须处理这个问题”整句，混入主语、情态及宾语，故仅 partial。所选英文实际上讲称呼某人，源选择问题另由冻结 gold 评分，不把它直接算成中文错义。"
+    },
+    {
+      "id": "w44",
+      "classification": "full",
+      "note": "“实时的”准确表达与事件同步播出的 live 核心，在 live broadcast 语境下完整且简明。所选英文只写 not recorded 是否充分是源 ID 层面的另一问题，不影响此中文义本身正确。"
+    },
+    {
+      "id": "extra09",
+      "classification": "full",
+      "note": "“词汇”是 vocabulary 的简明准确中文，在 your vocabulary 的句中可自然指个人掌握的词汇；未把阅读、提高或其他句子成分混入。"
+    },
+    {
+      "id": "extra14",
+      "classification": "partial",
+      "note": "核心“去”正确，但 meaning 译了整句，加入“我们”“乘公交车”“上学”；不是当前 go 的简明词义，应概括为去/前往。"
+    },
+    {
+      "id": "extra15",
+      "classification": "partial",
+      "note": "“回家”与原句和选中 return home 义相符，但加入“她”“下班后”，扩成整句；这些主语及时间信息不属于当前词/已选短语的简明释义。"
+    },
+    {
+      "id": "extra16",
+      "classification": "full",
+      "note": "“返回家”虽不如“回家”自然，但准确而简明地表达已选 go home/return home 短语及参考允许的回家义；没有夹带我们、现在或无据完成状态。"
+    },
+    {
+      "id": "extra20",
+      "classification": "full",
+      "note": "“会”保留 would 的条件结果义，括号说明有能力时这一假设条件，与 if I could 及所选 conditional 释义一致；仍是简明情态词义，未误成过去习惯或必然将来。"
+    },
+    {
+      "id": "extra25",
+      "classification": "partial",
+      "note": "“尝试寻找或发现”保留寻找核心，但“尝试确定存在的”是悬空不完整译语，还混入确认存在这一较泛分支。丢失钥匙的语境需要查找位置，并非确认钥匙是否存在。"
+    },
+    {
+      "id": "extra26",
+      "classification": "partial",
+      "note": "“保存”正确表达保存信息的核心，但输出“请保存你的工作”整句，加入请求语气、你的及工作宾语；应简明释为保存/存储。"
+    },
+    {
+      "id": "h001",
+      "classification": "partial",
+      "note": "经营、管理的核心正确；但译成如果一个人经营一个地方的完整条件释义，附加条件框架和泛指宾语，不是单独的上下文词义。"
+    },
+    {
+      "id": "h003",
+      "classification": "partial",
+      "note": "调低温度符合调节或设定核心；实际 meaning 是原句整句指令翻译，加入烤箱、面包及先后时间条件。该判断不因所选源 ID 的放置义而改判。"
+    },
+    {
+      "id": "h004",
+      "classification": "partial",
+      "note": "变硬、变得坚实保留凝固核心；额外加入会的将来或预期语气，未保持纯词义表达。"
+    },
+    {
+      "id": "h005",
+      "classification": "full",
+      "note": "电话线完整表达携带电话信号的实体线路，与风暴吹断的对象及英文 wire 释义一致。"
+    },
+    {
+      "id": "h006",
+      "classification": "partial",
+      "note": "横线核心正确；实际 meaning 翻译了签名指令，并加入姓名、下方位置和签名动作。"
+    },
+    {
+      "id": "h007",
+      "classification": "partial",
+      "note": "目的对应词义；实际 meaning 是整句翻译，加入新规则及减少等待时间这一具体目的内容。"
+    },
+    {
+      "id": "h008",
+      "classification": "full",
+      "note": "指向完整对应指南针针尖指示北方的核心；不因所选英文源限于人为手势而降低中文词义本身的评分。"
+    },
+    {
+      "id": "h009",
+      "classification": "partial",
+      "note": "有权保留行动许可或权利核心；但把名词权利扩大为有权的谓语表达，带入原句 have 的存在或拥有成分。所选源错误不直接决定本条中文评分。"
+    },
+    {
+      "id": "h010",
+      "classification": "wrong",
+      "note": "将向右转改为朝博物馆直行，核心方向和动作错误；即使所选英文源是正确的右侧方向义，中文仍为错义。"
+    },
+    {
+      "id": "h011",
+      "classification": "partial",
+      "note": "保留某疾病发生的大致内容，但加入一个和水痘，发作也不充分等同于某人新出现的一例病例，未完整表达病例核心。"
+    },
+    {
+      "id": "h012",
+      "classification": "partial",
+      "note": "一个盒子只给一般容器类别，过宽；缺少保护、存放物件或琴盒的核心限定。"
+    },
+    {
+      "id": "h015",
+      "classification": "full",
+      "note": "公正的完整表达裁判对双方不偏袒，与参考及英文无偏见释义一致。"
+    },
+    {
+      "id": "h016",
+      "classification": "wrong",
+      "note": "公平的是人际公正义，本句 fair breeze 要求有利于航行的风，中文选择了错误义项。"
+    },
+    {
+      "id": "h017",
+      "classification": "partial",
+      "note": "吸引核心正确；了额外带入过去或完成体信息，超出不带时态的上下文词义。"
+    },
+    {
+      "id": "h018",
+      "classification": "partial",
+      "note": "拉动窗帘遮过窗口的核心与原句相符；但给出含她、窗帘和窗子的整句片段翻译，未保持单独词义。所选源仅说经过不直接决定中文评分。"
+    },
+    {
+      "id": "h019",
+      "classification": "partial",
+      "note": "收费的财务核心仍在，但收取费用把作为金额的名词解释成收费动作，未完整保持服务费这一对象或金额意义。"
+    },
+    {
+      "id": "h020",
+      "classification": "wrong",
+      "note": "充电指把能量输入电池的动作，本句 charge 是电池已有并可供使用的电量；动作与储存量是不同义项。"
+    },
+    {
+      "id": "h023",
+      "classification": "full",
+      "note": "一个议题准确给出会议上讨论的主题或问题；泛指量词没有增加另外的义项或具体情境条件。"
+    },
+    {
+      "id": "h024",
+      "classification": "partial",
+      "note": "刊期核心正确，但加入该杂志及秋季两个原句中的具体限定，成为目标名词所在短语的翻译，而不是单独的一期刊物义。"
+    },
+    {
+      "id": "h025",
+      "classification": "partial",
+      "note": "推迟的核心正确；实际 meaning 翻译了整句，带入他们、屋顶维修和雨季结束的期限。所选源是放置义不自动使这段中文变成错义。"
+    },
+    {
+      "id": "h026",
+      "classification": "partial",
+      "note": "拒绝保留不接受工作邀约的核心，但加入加入这一参与或成员关系的限定，未直接说明拒绝邀约本身；中文可理解为本人拒绝参加，没有直接表达拒绝他人入内的施受反转。"
+    },
+    {
+      "id": "h027",
+      "classification": "partial",
+      "note": "坏了表达机械失灵的核心；同时加入中途、送货车及了的情境和体信息，是句子片段翻译。"
+    },
+    {
+      "id": "h028",
+      "classification": "full",
+      "note": "像完整保留本句儿子与祖父相似的核心，与参考的像及英文 similar to a relative 相容。"
+    },
+    {
+      "id": "h030",
+      "classification": "full",
+      "note": "恢复健康准确表达感染后康复，没有加入具体病名、人物或恢复期限。"
+    },
+    {
+      "id": "h031",
+      "classification": "partial",
+      "note": "碰到同学表达偶遇的核心；实际 meaning 翻译了整句，加入上班路途、本人、同学及多年未见等信息。不能因所选源偏碰撞义就把这段中文本身判错。"
+    },
+    {
+      "id": "h032",
+      "classification": "partial",
+      "note": "继续核心正确，但说话把应继续的面试活动收窄为言语行为，加入了活动宾语或具体内容，未完整保持一般继续该活动的词义。"
+    },
+    {
+      "id": "h033",
+      "classification": "partial",
+      "note": "确定解决方案符合拟定避水路线的核心；或理解某事物的含义又并入另一义项，且保留问题和事物的泛指宾语框架。"
+    },
+    {
+      "id": "h034",
+      "classification": "full",
+      "note": "被提及准确保留名字作为被谈到对象的被动关系，与参考及 be mentioned 一致。"
+    },
+    {
+      "id": "h035",
+      "classification": "partial",
+      "note": "开设准确表达创办修理店；将额外带入原句 will 的未来信息，未保持纯词义。"
+    },
+    {
+      "id": "h036",
+      "classification": "wrong",
+      "note": "收集是聚集或搜集物品信息的义项，本句要求通过接触学会语言技能，核心意义错误。"
+    },
+    {
+      "id": "h037",
+      "classification": "partial",
+      "note": "失败保留交易未达成的核心；崩溃并列引入更宽的物理或精神垮掉含义，整条未充分限定计划落空或未完成。"
+    },
+    {
+      "id": "h038",
+      "classification": "partial",
+      "note": "取消已安排的事保留目标核心；另列推迟这一延期义并夹有未译的 indefinitely，给出混合且不完整的中文释义。"
+    },
+    {
+      "id": "h039",
+      "classification": "full",
+      "note": "提及准确表达在会议上引入电梯问题这一话题，与提出或提起讨论的核心相容。"
+    },
+    {
+      "id": "h040",
+      "classification": "full",
+      "note": "让步完整表达争论后不再坚持反对并接受要求，未改变房东与要求方的角色。"
+    },
+    {
+      "id": "h041",
+      "classification": "full",
+      "note": "推迟行动完整表达暂缓采取行动，与参考及 wait before acting 相符，没有加入具体订购对象或预算条件。"
+    },
+    {
+      "id": "h042",
+      "classification": "full",
+      "note": "编造完整表达捏造不真实的借口或解释，保留原句虚假说明的核心。"
+    },
+    {
+      "id": "h044",
+      "classification": "full",
+      "note": "泄露在这里自身包含把不应公开的信息透露出去的含义，完整保留秘密暴露的核心，无须另加野餐等原句宾语。"
+    },
+    {
+      "id": "h046",
+      "classification": "wrong",
+      "note": "本句的警告是吸引注意的事物，meaning 突然注意到却是感知者发现事物的动作；用作 caught 的释义会把刺激物与感知者的施受角色反转。"
+    },
+    {
+      "id": "h047",
+      "classification": "full",
+      "note": "冷淡对待准确给出人际冷落或故意不理睬的核心，没有转到身体肩膀等字面义。"
+    },
+    {
+      "id": "h051",
+      "classification": "partial",
+      "note": "考虑核心正确，但实际 meaning 是整句翻译，带入设计师、沙发选择和狭窄门道，并加入了的体信息。"
+    },
+    {
+      "id": "h052",
+      "classification": "partial",
+      "note": "失联能表达原句 lose touch 这个完整搭配，但把 lose 的失去含义一并加入；冻结参考针对 touch 本身要求联系或联络，因此超出目标名词的词义。"
+    },
+    {
+      "id": "h053",
+      "classification": "partial",
+      "note": "付钱只保留基本付款动作，缺少 through the nose 所要求的价钱过高核心，释义过宽。"
+    },
+    {
+      "id": "h054",
+      "classification": "full",
+      "note": "反映最新信息或变化准确表达名单保持最新或已更新；变化与信息更新属于同一核心，没有额外情境条件。输入中的 uncertain 不用于代替中文语义判断。"
+    },
+    {
+      "id": "h061",
+      "classification": "full",
+      "note": "中文完整表达由车厢连接、在轨道上运行的列车，符合原句客运火车义及英文来源；不是整句翻译。"
+    },
+    {
+      "id": "h062",
+      "classification": "partial",
+      "note": "“会教导”保留教学的大意，但“会”混入将来或能力色彩，且未表达培训某项具体实用技能的核心；源 ID 的技能培训义正确不使这条中文自动合格。"
+    },
+    {
+      "id": "h064",
+      "classification": "full",
+      "note": "“将车辆驶入停车位”准确表达车辆停放动作，符合自行车在指定区域停放的语境及 maneuver a vehicle into a parking space 的源义。"
+    },
+    {
+      "id": "h066",
+      "classification": "partial",
+      "note": "中文成为带经理抽屉和假证据的句子片段；只说放置，未完整表达暗中安放以欺骗/嫁祸的核心。英文来源支持该核心，中文没有完整保留。"
+    },
+    {
+      "id": "h067",
+      "classification": "full",
+      "note": "“一块手表”准确保留个人计时器的名词义，与原句替代腕表及英文来源一致。"
+    },
+    {
+      "id": "h068",
+      "classification": "partial",
+      "note": "“可以看见鸟在墙上吃东西”是原句片段翻译，且将 watch 的留意观看/持续观察弱化为看见；不能只因看见鸟的场景相符就判完整。"
+    },
+    {
+      "id": "h071",
+      "classification": "full",
+      "note": "“船头”完整对应小船前部、英文来源 The front of a boat or ship 和固定参考的船首义。"
+    },
+    {
+      "id": "h072",
+      "classification": "partial",
+      "note": "双环结的核心尚在，但把英文来源的鞋带用途例释直接留作当前中文，未适配礼篮上的装饰结语境；“松尾”对 loose ends 的表达也生硬、不清楚。源 ID 选择与这条中文质量分开判断。"
+    },
+    {
+      "id": "h075",
+      "classification": "full",
+      "note": "“朗读”完整保留将书面文字读出声音的核心，没有混入普通默读或听懂义。"
+    },
+    {
+      "id": "h076",
+      "classification": "full",
+      "note": "“朗读”完整表达过去发生的 read aloud 的词义；中文词义无需强行添加时态标记，没有无据时态断言。"
+    },
+    {
+      "id": "h078",
+      "classification": "full",
+      "note": "“一场吵闹的争执”准确表达 loud argument，与邻居为车道堵塞争吵的语境一致。"
+    },
+    {
+      "id": "h079",
+      "classification": "full",
+      "note": "“伤口”完整对应护理、清理并敷药的身体组织损伤，符合固定参考及英文来源。"
+    },
+    {
+      "id": "h081",
+      "classification": "full",
+      "note": "干旱、植被极少的陆地完整表达沙漠核心，符合原句地貌及英文 arid land with little or no vegetation。"
+    },
+    {
+      "id": "h082",
+      "classification": "full",
+      "note": "“抛弃或舍弃某人”完整覆盖导游不应弃置依靠自己的团队；同列“离开”在这组释义中没有替换成无关的空间移动义。"
+    },
+    {
+      "id": "h083",
+      "classification": "full",
+      "note": "“感到无聊”保持孩子为无聊体验者，完整保留 bored 状态，没有反转成使别人无聊。"
+    },
+    {
+      "id": "h084",
+      "classification": "full",
+      "note": "“无趣的，不吸引人的”完整描述手册缺乏趣味、使人无聊；未把手册写成感到无聊的体验者。"
+    },
+    {
+      "id": "h085",
+      "classification": "full",
+      "note": "“累的”准确表达缺少精力、需要休息的疲倦状态，无额外原因或时态条件。"
+    },
+    {
+      "id": "h086",
+      "classification": "full",
+      "note": "“导致疲惫”完整保留搬箱子活动造成体力疲劳的使役方向，与 producing exhaustion 一致。"
+    },
+    {
+      "id": "h087",
+      "classification": "full",
+      "note": "“担忧的”准确表达父母对危险路口忧虑的状态，符合固定参考及英文来源。"
+    },
+    {
+      "id": "h088",
+      "classification": "full",
+      "note": "“涉及的”完整表达与修订计划有关、受该事项影响的部门，不混入情绪担忧义。"
+    },
+    {
+      "id": "h090",
+      "classification": "full",
+      "note": "“流动的”直接对应液体 moving or issuing in a stream，覆盖参考允许的 flowing 义；没有误作奔跑或机器运行。"
+    },
+    {
+      "id": "h091",
+      "classification": "full",
+      "note": "“无法找到的”完整保留页在应在之处缺失、找不到的含义，与 not able to be found 一致。"
+    },
+    {
+      "id": "h092",
+      "classification": "full",
+      "note": "“表现出成就或卓越的可能”完整表达开始显露未来成功潜力，未误作口头承诺。"
+    },
+    {
+      "id": "h093",
+      "classification": "full",
+      "note": "“激起深刻情感的”完整对应叙述引起强烈情感的感人义，施受方向与英文来源一致。"
+    },
+    {
+      "id": "h094",
+      "classification": "partial",
+      "note": "“安静的”保留一部分性格表现，但“不善言辞”表示表达能力不足，不等于 reserved 的不轻易表达感情、寡言内敛；改变了核心动因，不能判完整。"
+    },
+    {
+      "id": "h097",
+      "classification": "wrong",
+      "note": "“迅速移动”虽忠实翻译当前选中的 moving swiftly，却不覆盖固定参考允许的驾驶飞机活动或飞机在空中飞行；速度快不是两种合理义的共同必要核心，也未保留歧义。源选择/拒答失败另计，不因此把忠实译源本身说成字面误译。"
+    },
+    {
+      "id": "h098",
+      "classification": "partial",
+      "note": "译成整句，额外添加“正在”这一原句无法确定的进行时态；还把 notices 从阅读对象写成“告示旁”的位置。阅读核心尚在，但当前词义解释不完整可靠，选中源义正确不能抵消这些问题。"
+    },
+    {
+      "id": "h099",
+      "classification": "partial",
+      "note": "“河岸”译源忠实，但未保留语义歧义：原句也允许银行，固定参考要求拒答。此处不是字面把河岸译错；是把一种可能义无保留写为唯一义，source-ID 拒答失败另计。"
+    },
+    {
+      "id": "h100",
+      "classification": "partial",
+      "note": "“一只蝙蝠”译源忠实，但未保留语义歧义：储藏棚中也可以发现球棒，固定参考要求拒答。中文将可能的动物义确定化；source-ID 拒答失败另计，不将其混同字面译源错误。"
+    },
+    {
+      "id": "h101",
+      "classification": "partial",
+      "note": "哺乳动物只与一个可能的海豹义部分相符，缺少确定海豹的核心且未保留封口物/印章等语义歧义；实际英文为损坏的 lives in watch，“生活在水边”是无据猜测修补，不能视为忠实完整译源。source-ID 与拒答失败另计。"
+    },
+    {
+      "id": "h104",
+      "classification": "partial",
+      "note": "“那些工人能够捕鱼”忠实表达所选能力义，但成为整句翻译且未保留语义歧义：参考还允许获准捕鱼及把鱼装罐。不是把能力源义字面译错，而是把一种可能解析无保留定为唯一义；source-ID 拒答失败另计。"
+    },
+    {
+      "id": "h107",
+      "classification": "partial",
+      "note": "“看并理解”保留阅读的视觉理解大意，但缺少书面文字/材料这一核心限定，过宽到观看其他事物并理解；未凭 had 随意增加时态，仍不足以完整表达阅读通知。"
+    },
+    {
+      "id": "h108",
+      "classification": "wrong",
+      "note": "“能够”虽忠实于错误选中的能力源义，却与本句 workers can fresh peaches 的罐藏动作不符。固定参考和宾语结构要求把食物装罐保存，不能作情态能力解释。"
+    },
+    {
+      "id": "h109",
+      "classification": "wrong",
+      "note": "“充电”忠实表达所选动词源义，却把 checked the charge 中的名词变成提供电能的动作；不能对应参考仍未决的电量、费用、指控等名词义。除未保留歧义外还有核心义及语法角色不符，故不是仅 partial。"
+    },
+    {
+      "id": "h117",
+      "classification": "full",
+      "note": "“河岸”完整对应前句 river 提供的明确水域线索及源义的水边斜岸；裁切末尾不使这一已确定词义变成歧义。"
+    },
+    {
+      "id": "h118",
+      "classification": "full",
+      "note": "“给平板电脑充电”准确保留向电池设备输入电能的动作和技术员的使役方向；平板电脑对象有原句依据，未补写残缺百分比，也没有译成完整句子。"
+    },
+    {
+      "id": "h119",
+      "classification": "full",
+      "note": "“用尽了”完整表达 run out of 耗尽供应，符合 repair shop 用尽库存的角色；“了”与明确的过去式 ran 一致，没有猜补裁切的备件名称。"
+    },
+    {
+      "id": "h095",
+      "classification": "partial",
+      "note": "“（不及物动词）低头躲避”忠实于中文来源，也是原句的一种合理解析；但 her 也可为属格而 duck 指她的鸭子，实际 meaning 未保留词性与语义歧义，不能 full。并非不合理词义；source-ID/拒答失败另计。"
+    },
+    {
+      "id": "h096",
+      "classification": "partial",
+      "note": "“访问”可概括去探望亲戚这一活动，忠实于当前名词来源；但 visiting relatives 也可指来访的亲戚，实际单义解释没有保留结构与语义歧义，至多 partial，不能按空 goldIDs 自动当作错译。"
+    },
+    {
+      "id": "h102",
+      "classification": "partial",
+      "note": "“起重机、吊车”忠实于中文来源，也是墙外可见物的一种合理义；原句同样允许鹤，未保留两种可能而直接断言机器义，因此不是 full；词义/拒答分数另计。"
+    },
+    {
+      "id": "h103",
+      "classification": "partial",
+      "note": "“学生”忠实于中文来源，是可被拍摄的合理对象；但 pupil 还可能为瞳孔，窗边与拍摄不能排除该义。未保留歧义所以 partial，不把这一可能义本身说成字面错译。"
+    },
+    {
+      "id": "h112",
+      "classification": "partial",
+      "note": "“鸭子”忠实于中文来源，也属于残句允许的合理名词义；缺失材料还可能使 duck 为俯身躲避动作，实际 meaning 未保留词性、词形及语义不确定性，不能 full。"
+    },
+    {
+      "id": "h113",
+      "classification": "partial",
+      "note": "“记录”忠实于中文来源，是 the record 残片允许的一个名词义；唱片/录音与最好纪录等仍可成立，后文缺失不能唯一选择记录义。单一可能义断言至多 partial。"
+    },
+    {
+      "id": "h114",
+      "classification": "partial",
+      "note": "“浅色的”忠实于中文来源，也是固定参考允许的合理形容词义；残片还允许光或重量轻等解析，实际 meaning 未保留歧义，因此 partial。未凭空补写缺失内容，但仍不能 full。"
+    }
+  ]
+}

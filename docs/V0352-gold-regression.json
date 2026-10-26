@@ -1,0 +1,1210 @@
+{
+  "method": "开发助手盲语义审核（非独立真人认证）。唯一语义输入为 docs/V0352-candidate-audit.json 的 primary 50 条与 supplement 26 条；逐条阅读原句、reference.meaningAny 及完整候选（相同候选集逐项核对后复用于各句），未读取预测结果、pilot、prompt 或生产实现，未调用外部模型或网络。acceptableIDs 仅列能完整表达句中核心义的真实候选源 ID；partialIDs 列仅相关、过宽、混义、循环解释、附加未给条件或派生角色不完整的来源，未列 ID 均不适合该语境。POS 标签仅辅助判断，释文本身完整时不因元数据标签失真排除。mustAbstain 仅在语义无法确定或缺乏完整可选来源时为 true；语法 uncertainRequired 不自动触发语义拒答。missingSource 指完整候选中无该语境的完整核心义来源。ID 与顺序保留 fixture；所有候选均已核对，未进行关键词自动评分或按系统预测改写 gold。",
+  "rows": [
+    {
+      "id": "w01",
+      "acceptableIDs": [
+        "z-qg8ohephnb1x",
+        "z-s3wutey0lh42",
+        "e-1ie8zc4j966n8",
+        "e-zpz5ij0m56ty",
+        "e-a1s21gqles7g"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "learned 修饰 scholar，核心为博学、有学问；已逐候选排除学习动词和习得性形容词。"
+    },
+    {
+      "id": "w02",
+      "acceptableIDs": [
+        "z-358vvrsttzhha",
+        "z-3tueqe1xoyk3o",
+        "e-244kctzw3n2w6",
+        "e-2xm0ey8f3uhra",
+        "e-riari52evsuy",
+        "e-j2iylxy9h6ny"
+      ],
+      "partialIDs": [
+        "e-1ky4vxicvsnsc",
+        "e-1ljwbkas00sdf"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "学会一个新词属于获取知识或记住词语；仅知道某事/查明某事的来源过宽。能力学习、专业研习、传授不是此处义项。"
+    },
+    {
+      "id": "w03",
+      "acceptableIDs": [
+        "z-358vvrsttzhha",
+        "z-3tueqe1xoyk3o",
+        "e-244kctzw3n2w6",
+        "e-2xm0ey8f3uhra",
+        "e-riari52evsuy"
+      ],
+      "partialIDs": [
+        "e-j2iylxy9h6ny",
+        "e-1m66m8yf5rfs8"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "已学会这课/吸取教训，核心为获得知识；单列背熟或技能学习比原句更窄，不能凭 lesson 假定背诵或操作技能。"
+    },
+    {
+      "id": "w04",
+      "acceptableIDs": [
+        "z-1pkvcxtrzz39k",
+        "e-2ndo32fhzv01m",
+        "e-3vakdyc2akjys",
+        "x-2fe3qiojkep42"
+      ],
+      "partialIDs": [
+        "z-23ay8xdlkhblk",
+        "z-urxivh8epnrv",
+        "x-v2o0cwmwjnsz",
+        "x-35u6qktk3vk79",
+        "x-f9wknlg3ufg9"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "lead the team 指领导、指挥队伍。领路/引导仅覆盖带领的较泛侧面；混列指导、领先等义的来源列 partial，未把金属、线索或比赛领先混入。"
+    },
+    {
+      "id": "w05",
+      "acceptableIDs": [
+        "z-1saim1dc3tvtl",
+        "e-1odmgsx6q8q4s",
+        "e-14h26d3hxt6xf",
+        "x-1hsgeoqlwlkl0",
+        "x-39waj74szpfha"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "管道的制作材料是铅元素；含铅制品、铅字间隔、石墨铅芯与领导等其他义均非此处。"
+    },
+    {
+      "id": "w06",
+      "acceptableIDs": [
+        "z-19l0duwc0tkz4",
+        "e-p0tuu5yw75ws",
+        "x-1hsl5c708kmdr"
+      ],
+      "partialIDs": [
+        "e-3b3o6wgehv93k",
+        "x-20v3ck88uzql5"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "侦探追查的新线索，完整来源须指能进一步破案的信息/证据；一般潜在机会或未追查假说仅相关且过宽。"
+    },
+    {
+      "id": "w07",
+      "acceptableIDs": [
+        "z-3gdf8uvw2uxmv",
+        "e-1vz1epun889x6",
+        "e-2s5agkgp8s5wm"
+      ],
+      "partialIDs": [
+        "z-30akwaswxwta8",
+        "z-27kc5xu5duldk",
+        "e-3ewhtvlicno6u"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "核心为阅读书面材料；看、理解内容或理解语言只覆盖部分。没有朗读线索，不选专指读出声、听懂、研习或仪表读数。"
+    },
+    {
+      "id": "w08",
+      "acceptableIDs": [
+        "z-3gdf8uvw2uxmv",
+        "e-1vz1epun889x6",
+        "e-2s5agkgp8s5wm"
+      ],
+      "partialIDs": [
+        "z-30akwaswxwta8",
+        "z-27kc5xu5duldk",
+        "e-3ewhtvlicno6u"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "核心为阅读书面材料；看、理解内容或理解语言只覆盖部分。没有朗读线索，不选专指读出声、听懂、研习或仪表读数。"
+    },
+    {
+      "id": "w09",
+      "acceptableIDs": [
+        "z-3gdf8uvw2uxmv",
+        "e-1vz1epun889x6",
+        "e-2s5agkgp8s5wm"
+      ],
+      "partialIDs": [
+        "z-30akwaswxwta8",
+        "z-27kc5xu5duldk",
+        "e-3ewhtvlicno6u"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "核心为阅读书面材料；看、理解内容或理解语言只覆盖部分。没有朗读线索，不选专指读出声、听懂、研习或仪表读数。"
+    },
+    {
+      "id": "w10",
+      "acceptableIDs": [
+        "z-3gdf8uvw2uxmv",
+        "e-1vz1epun889x6",
+        "e-2s5agkgp8s5wm"
+      ],
+      "partialIDs": [
+        "z-30akwaswxwta8",
+        "z-27kc5xu5duldk",
+        "e-3ewhtvlicno6u"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "时态未明不妨碍语义明确为阅读书本，故不因 uncertainRequired 拒答。单纯看、理解内容或理解语言缺少完整书面阅读核心；朗读另增发声条件。"
+    },
+    {
+      "id": "w11",
+      "acceptableIDs": [
+        "z-170ivuu5sowau",
+        "z-1sfs4b35nsysb",
+        "e-1p1udn5ik86z5",
+        "e-1koiq7gdks16e"
+      ],
+      "partialIDs": [
+        "z-2hdtm6cv4lr8g",
+        "e-1lpovrj4i5sd6",
+        "e-2krg3i8b5pz7f"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "故事有趣、能引起注意；使人感兴趣的动词和吸引力名词仅给相关派生核心，不能直接作为此形容词的完整释义。"
+    },
+    {
+      "id": "w12",
+      "acceptableIDs": [
+        "z-1fstusxymi3hh",
+        "z-14159nwcybnrf",
+        "e-2beln3zrz58nr",
+        "e-3b3m50ti6r8dk",
+        "e-81gq41bec76c"
+      ],
+      "partialIDs": [
+        "e-66vxk3bf9o4d",
+        "e-3hi5dntnd8lmf"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "她对历史感兴趣；e-81g 即使标签为 verb，其释文明确解释 interested 的好奇状态，语义完整。兴趣名词仅部分；利害关系、受人喜爱和使人感兴趣均不是此义。"
+    },
+    {
+      "id": "w13",
+      "acceptableIDs": [
+        "z-3buwat0fx2pe8",
+        "e-14t464j2tz4mp",
+        "e-ang86nss1k19"
+      ],
+      "partialIDs": [
+        "z-3tueqe1xoyk3o",
+        "e-5rbuocqtkqc2",
+        "e-1m66m8yf5rfs8",
+        "e-244kctzw3n2w6",
+        "e-2xm0ey8f3uhra",
+        "e-riari52evsuy"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "主语是学习这一活动/获得知识技能的过程，已有完整名词来源；一般学习动词未明确活动名词层面，仅 partial，博学知识的结果义排除。"
+    },
+    {
+      "id": "w14",
+      "acceptableIDs": [
+        "z-3tueqe1xoyk3o",
+        "e-5rbuocqtkqc2",
+        "e-1m66m8yf5rfs8",
+        "e-244kctzw3n2w6",
+        "e-2xm0ey8f3uhra",
+        "e-riari52evsuy",
+        "e-3tafzdrx75ij3"
+      ],
+      "partialIDs": [
+        "z-3buwat0fx2pe8",
+        "e-14t464j2tz4mp",
+        "e-ang86nss1k19",
+        "e-j2iylxy9h6ny"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "正在学习英语，获得语言知识技能/研习学科均覆盖核心；学习过程名词只相关，背诵不等于整个语言学习。"
+    },
+    {
+      "id": "w15",
+      "acceptableIDs": [
+        "z-2vv7iysvlv92z",
+        "z-ikr6zcrd9bem",
+        "z-1w9lnzdt5an1u",
+        "e-2cya05aqfziqn",
+        "e-2e3ouo19lrjrj",
+        "e-176mhs659hiir"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "意识到自己错了，完整来源指觉察/心理认识事实；实现计划、获利、变现及音乐实现义排除。"
+    },
+    {
+      "id": "w16",
+      "acceptableIDs": [
+        "z-13nb4mezvbjv",
+        "z-o5wet6jdiarx",
+        "z-1eiy9c6s7zdkv",
+        "e-it0nl4wvuc2f",
+        "e-1a8j89q4ryqf2",
+        "e-1ytvjzrz9ybvd"
+      ],
+      "partialIDs": [
+        "e-7ryxupkuqkso"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "保留工作记录/已知事实的汇编；工作成就总和仅部分相近，不应混同体育纪录、唱片、犯罪记录或数据库单条记录。"
+    },
+    {
+      "id": "w17",
+      "acceptableIDs": [
+        "z-8zxkve8dbpb2",
+        "z-30oxwihdp0cep",
+        "e-2uvlkdenpw0io",
+        "e-3cpq3zwhgceyg",
+        "e-20fm28am25lpg",
+        "e-2yyp8u09hdig1"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "record the meeting 可记录会议内容或录下声音，原句未限定媒介；记录、录音、电子记录均完整，名词记录与仪表显示、察觉不当作该动词义。"
+    },
+    {
+      "id": "w18",
+      "acceptableIDs": [
+        "e-34vzv8tou2rf6",
+        "e-1bguoye8a4x10"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "买来送人的礼物；当前时间、在场和展示等同形词义均排除。"
+    },
+    {
+      "id": "w19",
+      "acceptableIDs": [
+        "e-1zc3g65zrxz0r",
+        "e-2vbkihq85hosk",
+        "e-1t24f4hsfjar6",
+        "e-1wxnmv6yd1qks"
+      ],
+      "partialIDs": [
+        "e-2n9phvh0ohv8q",
+        "e-1nkzgvbiido42"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "展示/汇报研究发现，向他人提出信息或观点；show or give 混含给予、正式移交未说明展示内容，列 partial。送礼、上演和介绍相识等义排除。"
+    },
+    {
+      "id": "w20",
+      "acceptableIDs": [
+        "e-r111d67fq78u",
+        "e-1t5e5w0m5i22b"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "学生今天都出席/在场；两条形容词地点存在义完整，时间上的现在与礼物等义排除。"
+    },
+    {
+      "id": "w21",
+      "acceptableIDs": [
+        "z-3n4jl4v08emmt",
+        "e-1adt5ku5e8pg4",
+        "e-2cy7d8qwgs6hi"
+      ],
+      "partialIDs": [
+        "e-35v5fhtuvr517",
+        "e-216zevoibx7xu",
+        "e-2p84d2fq3pl45"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "把窗关上，完整释义为由开转关/封住开口。自动变关、电脑窗口消失和阻止进入仅部分或增加未给条件；结束会议、停业等义排除。"
+    },
+    {
+      "id": "w22",
+      "acceptableIDs": [
+        "z-1iy12pc12btji",
+        "e-2im9a1r46zp6f",
+        "e-3kufio3ea06r4",
+        "e-3unknp4i1r71a",
+        "e-vionbbrjvr8w"
+      ],
+      "partialIDs": [
+        "e-4madclfazahw"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "车站与家空间距离近；标为 prep 但明确 near 的来源语义完整。关系亲密、相似、比赛接近与数量近似的 close to 均不是此义；混列关系的副词来源为 partial。"
+    },
+    {
+      "id": "w23",
+      "acceptableIDs": [
+        "z-24oz39hsa71fl",
+        "e-1w8vwofq06ua2",
+        "e-3k0rbu09put6g"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "天气中的风，即流动空气；气息、管乐器、影响趋势及缠绕等义排除。"
+    },
+    {
+      "id": "w24",
+      "acceptableIDs": [
+        "z-1040dxv2v461r",
+        "e-3ktc44osgicpm",
+        "e-10bzscf8qm8u1"
+      ],
+      "partialIDs": [
+        "e-37bacw4y4d2pn"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "将线缠绕在线轴上；arrange or coil around 与绕紧的释义完整。一般曲折/螺旋移动过宽，钟表上弦与道路蜿蜒均非此义。"
+    },
+    {
+      "id": "w25",
+      "acceptableIDs": [
+        "e-1zgaxxl0t60op",
+        "e-1whg3xc6nk1c7"
+      ],
+      "partialIDs": [
+        "z-2ttairp4txfjz"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "沿脸颊滚落的是一滴眼泪；中文长条目混列裂口、泪、撕扯和短语，不能当成已消歧的完整眼泪来源。"
+    },
+    {
+      "id": "w26",
+      "acceptableIDs": [
+        "e-3g66mlpa8ynck",
+        "e-24yzlysm9uyd8"
+      ],
+      "partialIDs": [
+        "z-2ttairp4txfjz",
+        "e-3cnqs7vsc5fle"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "撕纸指用拉扯使之破裂/分开；突然分离未明确撕扯机理，仅 partial。中文整段混义条目也仅 partial，眼泪和猛冲义排除。"
+    },
+    {
+      "id": "w27",
+      "acceptableIDs": [
+        "e-1nqgs4nzu8yc2",
+        "e-86ltwsolygom",
+        "x-20qrgjynji8c1",
+        "x-1a78z9d3sezil",
+        "x-340y5tun90vny"
+      ],
+      "partialIDs": [
+        "e-29bsnnlost4hb",
+        "e-156qqz9gzn097"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "one minute 明确时间单位一分钟/六十秒；泛指一会儿不完整，仅 partial；角分、会议纪要与细小义排除。"
+    },
+    {
+      "id": "w28",
+      "acceptableIDs": [
+        "e-1d73112xbfc5m",
+        "x-teedcknt33pc"
+      ],
+      "partialIDs": [
+        "e-2t52ci6ndsj79"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "minute difference 是极微小的差异；仅 small 未保留极小强度，列 partial，时间单位和精细检查义排除。"
+    },
+    {
+      "id": "w29",
+      "acceptableIDs": [
+        "e-3tl4og3l4fc7i",
+        "e-2m75h3dfxotp4"
+      ],
+      "partialIDs": [
+        "e-3pwn561d92ko0"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "弓箭手持的是射箭武器；仅弯曲形状未包含弦及射箭功能，列 partial，琴弓、蝴蝶结和船首义排除。"
+    },
+    {
+      "id": "w30",
+      "acceptableIDs": [
+        "e-3sl0a4se1pky7",
+        "e-2byl26pyqo2nu",
+        "e-2s5burgocg67i",
+        "e-3ld9skhbldfi1"
+      ],
+      "partialIDs": [
+        "e-2ncqacndo1m1k",
+        "e-3fu7sk07rfqe7",
+        "e-20cqzvqx7e8pt"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "向观众鞠躬；e-3sl 虽标签 noun，释文完整定义敬意鞠躬动作。泛弯膝低头、混列敬意/屈服/羞惭和谢幕露面仅部分相符。"
+    },
+    {
+      "id": "w31",
+      "acceptableIDs": [
+        "e-1cdqdvuwmffzb",
+        "e-2cl9x4d6p0zck"
+      ],
+      "partialIDs": [
+        "z-144v4r5is110"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "掉下的是可触及的物体；中文东西/对象混入抽象对象，列 partial。单独对象、目标、语法宾语或计算对象均未完整表达实体义。"
+    },
+    {
+      "id": "w32",
+      "acceptableIDs": [
+        "z-39srwhaof7mon",
+        "e-10z8qconkn505",
+        "e-q0hjyakxqcj",
+        "e-19tclgi0iqkkx"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "对提议表示反对/不赞同，四条动词释义完整；物体、目标、宾语等名词义排除。"
+    },
+    {
+      "id": "w33",
+      "acceptableIDs": [
+        "z-3h2cq49fswckt",
+        "e-3e0v39l76u9gm"
+      ],
+      "partialIDs": [
+        "e-hmni23tlbcm1"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "工人收集废料/垃圾；厨余食物仅是垃圾的一种，原句未给厨房或食品条件，列 partial。拒绝等动词义排除。"
+    },
+    {
+      "id": "w34",
+      "acceptableIDs": [
+        "e-3m7nlutygqpsr",
+        "e-1bkjz00u9zgyo"
+      ],
+      "partialIDs": [
+        "e-3msobp37007je"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "本人不愿签字/拒绝请求，完整核心为拒做。不给他人许可仅相关而非本人拒绝行为；不信、拒之门外和免疫排斥均排除。"
+    },
+    {
+      "id": "w35",
+      "acceptableIDs": [
+        "e-24xsi8us5h5o2"
+      ],
+      "partialIDs": [
+        "e-22uhjcoki3x1z",
+        "e-fy808f4c8o8u"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "article 的内容是文章表达的信息/主题。容器所含全部事物的泛义可涉及书本，但未分离信息内容核心，仅 partial；含量、容量及满意义排除。"
+    },
+    {
+      "id": "w36",
+      "acceptableIDs": [
+        "e-1j21yywjgiw4w",
+        "e-1r5quo8jhleu0"
+      ],
+      "partialIDs": [
+        "e-6n6z0m1s6wq0",
+        "e-2rqgblwe6o5v0"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "对生活感到满足的形容词义完整；满足感/满意状态的名词来源只提供相关状态，内容与含量等同形义排除。"
+    },
+    {
+      "id": "w37",
+      "acceptableIDs": [
+        "e-11srlmq63iip8",
+        "e-1g29oq9tfj6uc"
+      ],
+      "partialIDs": [
+        "e-1b97irsylbf66"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "停车所需的是许可证这一授权文件；给予正式授权的行为不等于证件，列 partial，鱼名与允许动词排除。"
+    },
+    {
+      "id": "w38",
+      "acceptableIDs": [
+        "e-26jc69kpnlqhh",
+        "e-1pvdh65uk6z88",
+        "e-2pxy0bnloxzd3"
+      ],
+      "partialIDs": [
+        "e-29604700nrozq",
+        "e-3qimnpw4uh336"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "允许/不禁止吸烟是许可行为；使合法增加法律条件，使可能只指条件性促成而非许可，均仅 partial。"
+    },
+    {
+      "id": "w39",
+      "acceptableIDs": [
+        "z-1qj7w2fl9jh0e",
+        "e-2r18v525jzhs4",
+        "e-19lwkag4q8j6t"
+      ],
+      "partialIDs": [
+        "e-uv3nksrxxcnq",
+        "e-dlriiwze0q12"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "工厂制造汽车，make/create 的生产义与制造人造产品完整。一般产出/引致存在过宽，发行、展示、栽培和影视制作均非此处。"
+    },
+    {
+      "id": "w40",
+      "acceptableIDs": [
+        "e-3af3kivcgmgf1",
+        "e-2qs9kbn0u1tc"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "市场出售的新鲜农产品/蔬果，两条可售植物食物/新鲜蔬果名词来源完整，所有生产动词义排除。"
+    },
+    {
+      "id": "w41",
+      "acceptableIDs": [
+        "e-3srythapuc7mp",
+        "e-1v5m0b29nvice",
+        "e-1lp5ih7lwsf63"
+      ],
+      "partialIDs": [
+        "e-3qcquk7mms5jt"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "表格填写的是住址/可联系地点的文字地址，邮寄地点指引也完整覆盖。房前地址牌是承载物而不是地址本身，仅 partial；计算内存地址和演说等义排除。"
+    },
+    {
+      "id": "w42",
+      "acceptableIDs": [
+        "e-1dbayuvur8wkd"
+      ],
+      "partialIDs": [
+        "e-7303qlgumbxp"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "address the problem 是着手应对、把努力用于问题；apply/direct one's efforts 的来源完整。仅以语言或艺术表达处理过窄且媒介不符，列 partial；说话、致辞及写地址义排除。"
+    },
+    {
+      "id": "w43",
+      "acceptableIDs": [
+        "e-1uk7fpgp2ifo6",
+        "e-2bdfkxzk2lxm3"
+      ],
+      "partialIDs": [
+        "z-3ujxdqs8zpw2k"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "住在河边是居住义；单写生活未分离居住核心，列 partial。存活、亲身经历、谋生与生活方式等义排除。"
+    },
+    {
+      "id": "w44",
+      "acceptableIDs": [
+        "e-14bcithddnwwp",
+        "e-1huwbrattej0p"
+      ],
+      "partialIDs": [
+        "e-2k7anfhmhpuwp"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "live broadcast 指与事件同步的实况直播；not recorded 未明确同步播出，单独过宽仅 partial。活着、带电、含炸药及现用义排除。"
+    },
+    {
+      "id": "w45",
+      "acceptableIDs": [
+        "z-obbipffe5773",
+        "z-1kth5sp8762bk",
+        "z-3b4v8mlvdn0ca",
+        "e-2pgsrj9tbv4ms",
+        "e-5kzpyo28sx9w"
+      ],
+      "partialIDs": [
+        "z-f7onrrymq20o",
+        "z-x831s8iyzbk8",
+        "z-ppv5eiucdjtj",
+        "z-2sxeoa37q3q7x"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "被广泛说的是英语这一语言；个人英语运用能力和某种方言不是完整语言指称，仅 partial。英格兰人、学科、人名及台球旋转均排除。"
+    },
+    {
+      "id": "w46",
+      "acceptableIDs": [
+        "z-2r7ca0xau3tca",
+        "z-2qctlynxa0luq",
+        "z-elbbgyzvv818",
+        "z-3vxr911tuu3oe",
+        "z-1s5sw1s1081aa",
+        "z-2er4h2y9t0f8v",
+        "z-3rkmu5ia1poop",
+        "e-3teookb12lh30",
+        "e-305ffbjadswca",
+        "e-3eh94yjnnbf83"
+      ],
+      "partialIDs": [
+        "z-1m557p9zdyymi",
+        "z-1jhxsfgv4n1ao",
+        "e-264qj2wikda7b"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "English literature 可指英语文学或英格兰文学，原句没有进一步限定，语言/国家文化关系两类形容词源均可。单指个人的英国人或整个英语文学学科未完整对应修饰义。"
+    },
+    {
+      "id": "w47",
+      "acceptableIDs": [
+        "z-237kpijdb1mkg",
+        "e-11zupgihxa25w",
+        "e-3srmrbvqotdiz",
+        "x-17lp2f4vkcsth"
+      ],
+      "partialIDs": [
+        "x-3ncovii5aa7xx"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "工作开始前付的预付款；混列一般借款/信贷与提前付款的来源过宽，列 partial。预付动词、前进、涨价和试探接触等义排除。"
+    },
+    {
+      "id": "w48",
+      "acceptableIDs": [
+        "z-144fdpqbv1i1y",
+        "e-3uzgjatbztmzr",
+        "e-tbc2weas43lb",
+        "x-p9wqzs7nlq8l",
+        "x-2xmba815x002d"
+      ],
+      "partialIDs": [
+        "e-1kjhnd13qwpwq",
+        "e-3i7b0o1twwi08",
+        "x-3bkl7s519i2w2"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "士兵向前推进；移近/前进核心完整。使某物向前移动或强推是使动用法，仅部分相近；发展进步、提拔、预付和涨价等义排除。"
+    },
+    {
+      "id": "w49",
+      "acceptableIDs": [
+        "z-1vham1345xk2u",
+        "z-l4j0oxa8jsbz",
+        "e-i5tvi1f3mokx",
+        "x-d5rf9r5cvfrf",
+        "x-ognhk2v7wsur",
+        "x-2z76pexrolkd0"
+      ],
+      "partialIDs": [
+        "e-1kri68tufkil0",
+        "e-n5qg0k1rhwgw",
+        "x-3su2e7td52j7"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "advance booking 是预先作出的预订，时间提前义完整。泛指先于/在前未明确提前办理而可混入位置义，列 partial，预付款与前进等义排除。"
+    },
+    {
+      "id": "w50",
+      "acceptableIDs": [
+        "z-m5ex07q0xadg",
+        "z-2cv884zva7b5t",
+        "z-195q1f4ndluub",
+        "e-2pf744qf9zuea",
+        "e-2yua685ftythy"
+      ],
+      "partialIDs": [
+        "z-2l70aro6sedzs",
+        "e-2349ra8y945ce",
+        "e-ybfyo201kh1e",
+        "z-1hfowuuuk51zq",
+        "z-2oik36rqib72p",
+        "z-1077ikf821jfu",
+        "e-2xruplaetwyp2",
+        "e-1qqrliy10mg8h",
+        "e-3nk1m1llvvnza",
+        "e-3nwsky9eatp1f",
+        "e-35q16n1hcz91o"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "更好的方案必须保留比较级的较优/更适合核心；只说好、优秀、适合或有利结果不足。首条中文混入使变好，advisable 条目混合比较最高级；健康改善、过半、打败等义排除。"
+    },
+    {
+      "id": "extra01",
+      "acceptableIDs": [
+        "z-3rxeelxl9asaq",
+        "z-3eif5mge2a5ft",
+        "z-3qzalmc9boxpn",
+        "e-324ommkxo2d7j",
+        "e-vl41h5hbstd0"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "有利于学习的机会；各候选均表达能带来进步的有利时机/情境，逐项核对后均完整。"
+    },
+    {
+      "id": "extra02",
+      "acceptableIDs": [
+        "z-1x5yobqwk0zey",
+        "z-1inf88a6x92vx",
+        "e-2rejqwhtk7lfl",
+        "e-38k313ufbbdr0"
+      ],
+      "partialIDs": [
+        "z-1o6jrhwjzoml4",
+        "e-6xpduvupk7j3",
+        "e-1bpf44um8k1ru"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "资助研究的是机构/组织。中文混列制度惯例、机构所在建筑与专指精神病院的来源均未提供恰当的一般组织义，列 partial；设立行为和社会惯例排除。"
+    },
+    {
+      "id": "extra03",
+      "acceptableIDs": [
+        "z-2d4yww4nz1d4d",
+        "z-28hh24b709vma",
+        "e-l15aom0eq9i6",
+        "e-2pfdvu7h492ej",
+        "e-14yzjrttqhymo"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "显著/重大的影响，五条释义表达值得注意的程度或重要性；特定眼神暗示、统计显著与蕴含深意不是此语境。"
+    },
+    {
+      "id": "extra04",
+      "acceptableIDs": [
+        "z-1towu2dpz7k9u",
+        "e-58k9laddtnzb"
+      ],
+      "partialIDs": [
+        "z-3se13tz1g8ndo",
+        "e-1u0z8gos3kh52",
+        "e-32n2a7n94nxc",
+        "e-1klg6cxhfpt74"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "protect the environment 指保护自然世界/生态环境。一般周围区域、居住工作处境和全部条件范围过宽，仅 partial；计算机环境排除。"
+    },
+    {
+      "id": "extra05",
+      "acceptableIDs": [
+        "z-fhdqis899tr0",
+        "z-2wmf6bot1h9zl",
+        "z-c0sch5uq71yn",
+        "z-37rckxwvs83wa",
+        "e-1cb8xbipirwf2",
+        "e-1c77bwcoer8p",
+        "e-3rlx6wa8ej09b"
+      ],
+      "partialIDs": [
+        "e-1qsf8bf0mgwcs",
+        "e-1le0ufdcx1xvd"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "新技术的开发/发展过程，应用新想法、改进及发展到成熟阶段覆盖核心。笼统 growth 混含生长，改善状态/开发结果也未完整指过程；地产、生物、摄影及音乐义排除。"
+    },
+    {
+      "id": "extra06",
+      "acceptableIDs": [
+        "z-3qbmzs8l315tx",
+        "z-30e3rjnclsyo5",
+        "e-22icxlrzrg0du",
+        "e-1thm78dlrvnmj",
+        "e-22ed2il3wbb8y",
+        "e-274xlxoauwgp8"
+      ],
+      "partialIDs": [
+        "z-3erwwrjwhhzym"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "保护保存历史文献，防止毁坏、腐朽或丢失/维持原状均完整。混列使存活的来源仅 partial；食品保鲜、果酱和私人保留地等义排除。"
+    },
+    {
+      "id": "extra07",
+      "acceptableIDs": [
+        "z-3rokmv2svybb",
+        "z-24h3svzrf62cn",
+        "z-1uf6mdss63d4i",
+        "e-1ittc6atpqogt",
+        "e-301d431gcjthe"
+      ],
+      "partialIDs": [
+        "z-tzqar4dp6h9z",
+        "z-26mxghb3j70oh",
+        "e-29a2dihgyfzf2",
+        "e-2yivvwu82n2zn",
+        "e-rqpwbsle2ie3"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "椅子使人身体舒适，提供身体舒适的来源完整。人的舒适状态、安乐/心理宽慰及足以提供舒适条件未直接给出家具舒适的核心，仅 partial；富裕、宽裕和足量等义排除。"
+    },
+    {
+      "id": "extra08",
+      "acceptableIDs": [
+        "z-2pppk4yh73ha6",
+        "z-iqfnbxzlshli",
+        "z-1efdki1bj1v10",
+        "z-3fjiroj2k8s7y",
+        "z-yz52g76vz7vd",
+        "e-217ub87al3gzb",
+        "e-1cl4zrshnutb9"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "花园美丽、赏心悦目；视觉或感官审美义完整，天气晴好专义排除。"
+    },
+    {
+      "id": "extra09",
+      "acceptableIDs": [
+        "e-fanwvveg46ef",
+        "e-2j5albw7zph63"
+      ],
+      "partialIDs": [
+        "e-ewaiqdw39uta",
+        "e-2vbf7uxyb9ydx",
+        "e-3lpjh6v7edse8"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "your vocabulary 是个人所掌握的词汇量/词汇知识；供学习的词义列表、团体专业词集与行业词表都只相关，未完整体现个人掌握范围。"
+    },
+    {
+      "id": "extra10",
+      "acceptableIDs": [
+        "z-3g2mbmckiavsy",
+        "z-cdm77r6wjj2r",
+        "z-3clddio2q4ney",
+        "z-37mg938hrfi1y",
+        "e-38cz3xemqy6ni",
+        "e-1fgkyryl6gr9y",
+        "e-1pvmuhupkvqjq"
+      ],
+      "partialIDs": [
+        "z-1yd2y3cjatp5i"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "火车运行的时刻安排，列出活动及计划发生时间的来源完整。附表中文与英文时间计划有落差，列 partial；泛清单或价格表不完整，动词安排排除。"
+    },
+    {
+      "id": "extra11",
+      "acceptableIDs": [
+        "z-1s2868lreblzs",
+        "z-1duhba5xanpga",
+        "z-23q4285ch2wmr",
+        "z-3tkd0aedu1rvc",
+        "z-23q4kz7bsfqwk",
+        "e-1f74j3uu1n0l0",
+        "e-paryztmgp9xo",
+        "e-3qrlxxxkjw5ms"
+      ],
+      "partialIDs": [
+        "z-22aassf03ty1p",
+        "z-joy6ndp1797s",
+        "e-1rccbmyyvnep6"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "理解/体谅对方担忧，认知理解和同理理解在原句均成立。专指看懂/听懂增加媒介条件，听后知意与泛释义混列的来源仅 partial；相信与理解语言排除。"
+    },
+    {
+      "id": "extra12",
+      "acceptableIDs": [
+        "z-1s2868lreblzs",
+        "z-1duhba5xanpga",
+        "z-23q4285ch2wmr",
+        "z-3tkd0aedu1rvc",
+        "z-23q4kz7bsfqwk",
+        "e-1rccbmyyvnep6",
+        "e-1f74j3uu1n0l0",
+        "e-paryztmgp9xo"
+      ],
+      "partialIDs": [
+        "z-22aassf03ty1p",
+        "z-joy6ndp1797s",
+        "z-eytcgrzpias5",
+        "e-2ttb87bubrsn4"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "理解了问题的意思，question 可说出或写出；泛知意完整，单独看懂/听懂过窄。已被理解的状态形容词仅相关；领会暗示、表示明白的感叹词与相信义排除。"
+    },
+    {
+      "id": "extra13",
+      "acceptableIDs": [
+        "z-2vv7iysvlv92z",
+        "z-ikr6zcrd9bem",
+        "z-1w9lnzdt5an1u",
+        "e-2cya05aqfziqn",
+        "e-2e3ouo19lrjrj",
+        "e-176mhs659hiir"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "意识到时间有限，核心是觉察/心理认识事实；实现、收入、变现和音乐实现义均排除。"
+    },
+    {
+      "id": "extra14",
+      "acceptableIDs": [
+        "z-30zske47s1icj",
+        "z-vuzkuriohh7b",
+        "e-19bt8vizyqulk",
+        "e-uvc90ilsxvx4"
+      ],
+      "partialIDs": [
+        "e-hrs1wwgo7w5r",
+        "e-hets0xp7gmwp",
+        "e-2r4keoszwsd6r",
+        "p-3669hqmkvlx5f",
+        "e-2osbvqcrp1gpy"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "乘车去学校是空间位移/前往。只给移动方式距离或离开方向较不完整；go to 的参加/出席义未完整表达交通位移，仅 partial；go by 路过不是 by bus。"
+    },
+    {
+      "id": "extra15",
+      "acceptableIDs": [
+        "z-30zske47s1icj",
+        "z-vuzkuriohh7b",
+        "e-19bt8vizyqulk",
+        "e-uvc90ilsxvx4",
+        "e-2emt6nu0jgg2h"
+      ],
+      "partialIDs": [
+        "e-hrs1wwgo7w5r",
+        "e-hets0xp7gmwp",
+        "e-2r4keoszwsd6r"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "went home 是前往/回家，空间移动及 go home 的回家释义完整；只描述方式距离或离开未完整覆盖目的地义。时间流逝、变成、运转等义排除。"
+    },
+    {
+      "id": "extra16",
+      "acceptableIDs": [
+        "z-30zske47s1icj",
+        "z-vuzkuriohh7b",
+        "e-19bt8vizyqulk",
+        "e-uvc90ilsxvx4",
+        "e-2emt6nu0jgg2h"
+      ],
+      "partialIDs": [
+        "e-hrs1wwgo7w5r",
+        "e-hets0xp7gmwp",
+        "e-2r4keoszwsd6r",
+        "e-1d9qpjzeb6eqf",
+        "e-2xyvoxxaabxb0"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "正在回家，是 go 的空间移动用法及 go home 回家义；going 的离开活动/朝目标前进名词只部分相关。地面状况、进展条件及接近某时间等同形来源排除。"
+    },
+    {
+      "id": "extra17",
+      "acceptableIDs": [
+        "z-uc4v2udczic6",
+        "z-3qkaq7toun245",
+        "e-2xww9cydsh1pl"
+      ],
+      "partialIDs": [
+        "z-395vlxp0pbf66"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "定冠词指双方可识别的那本桌上书；仅说明置于名词前未交代特指功能，列 partial。重读强调、形容词名词化和比较级结构均非此处。"
+    },
+    {
+      "id": "extra18",
+      "acceptableIDs": [
+        "z-35j5gkaaow9uj",
+        "z-3jmcp9tmn8efa",
+        "z-3tkfv3hz1f1nc"
+      ],
+      "partialIDs": [
+        "z-2f7wz1zrbl84p",
+        "z-xoy27871t1mu",
+        "z-ro3h35tfum0u",
+        "e-3korgbkucmvh5"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "她是教师，系词将主语归类/说明身份。仅说用于信息或情况、严格相等与 be 的形式说明均不足以完整给出系词核心；存在、位置及助动词用法排除。"
+    },
+    {
+      "id": "extra19",
+      "acceptableIDs": [
+        "z-yzta4daeukrh",
+        "e-18r5idv1yp245"
+      ],
+      "partialIDs": [
+        "z-ssoujwbaio2e",
+        "z-fu1rqlso8pzd",
+        "z-3kfaptg0xgfga",
+        "e-2gfyg3zlxysrh"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "有两个兄弟指亲属关系；关系义两条来源完整。泛有/拥有甚至抽象持有未分离人与人关系，列 partial；所有权、手持、经历、完成时等义排除。"
+    },
+    {
+      "id": "extra20",
+      "acceptableIDs": [
+        "e-ipbwezplgz9s"
+      ],
+      "partialIDs": [
+        "z-1p9kujzkr9h9",
+        "z-p7ls92rgg3ms",
+        "e-2a5lvwkdwsf35"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "if I could 下的 would 是假设条件下会做；明确非现实/条件情境的来源完整。将/将会和计划做某事未保留条件语气，仅 partial；过去习惯、过去将来与礼貌请求不是此处。"
+    },
+    {
+      "id": "extra21",
+      "acceptableIDs": [
+        "z-9zlt61zhhlj8",
+        "z-1j47da7sau8ua",
+        "e-1mg25lihkqb6l"
+      ],
+      "partialIDs": [
+        "z-z3w24nic7nu9",
+        "z-1pjt02j19q2cf"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "let's 是包含说话者的集体建议/第一人称复数祈使，三条完整来源已明确 let us。单独让或使做不足以表达共同开始，列 partial；一般允许、租借、假定等义排除。"
+    },
+    {
+      "id": "extra22",
+      "acceptableIDs": [
+        "z-2q9c3fxy8wpxm",
+        "e-yfwhh3c6aexu",
+        "e-2ov8uoagzhvmx"
+      ],
+      "partialIDs": [
+        "e-2s13ij10ym7v7",
+        "e-1r07n85z7uplw"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "核对来源有重要意义/价值。主要或首要未必等同重要，危机解决所必需则强加极端条件，列 partial；权势与自觉地位高等义排除。"
+    },
+    {
+      "id": "extra23",
+      "acceptableIDs": [
+        "z-3nik9jqbkq94i",
+        "e-1k8v7y3ph862g",
+        "e-m667gepwrq8z",
+        "e-hueh82g484dn",
+        "e-2tjocbvlgjpfk"
+      ],
+      "partialIDs": [
+        "z-3oy45jqx9f4pw"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "来源可信可靠、可依赖；五条形容词释义均完整。可靠的人/物名词仅相关指称，不能完整解释此修饰义。"
+    },
+    {
+      "id": "extra24",
+      "acceptableIDs": [
+        "z-23fane338u29",
+        "e-3rca8bkypvqfi"
+      ],
+      "partialIDs": [
+        "z-36eruczj1al6k",
+        "e-3udf264veapc8",
+        "e-30knsp47vqayo",
+        "e-1u0janrfr3cgg",
+        "e-ab9lgzak583a",
+        "e-4moj8t3yld3h"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "支持新计划是赞成、站在该方案一边；批准/赞同义完整。支持名词、心理援助、资助和辩护未直接说明赞同计划，列 partial；物理支撑、证据证实与供养均排除。"
+    },
+    {
+      "id": "extra25",
+      "acceptableIDs": [
+        "e-2mrbbf8mwfx5b",
+        "e-1rlp7egq9xqq6"
+      ],
+      "partialIDs": [
+        "e-3bkipdmo8p28x",
+        "e-njsclaxfihcv",
+        "e-3ihoysweiqwl5"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "寻找不知所踪的钥匙，尝试定位/在各处查找的动词来源完整。search or seek 过于循环，寻找活动名词只相关；调查问答、计算搜索及把某物作为搜查对象不是此处。"
+    },
+    {
+      "id": "extra26",
+      "acceptableIDs": [
+        "e-da7fprqszuro",
+        "e-2fcdl05s81j4h"
+      ],
+      "partialIDs": [
+        "e-15vn10k4d9kuc",
+        "e-wiwr2c49cbgc"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "save your work 指把工作信息保存到持久存储/电脑。一般留下不丢弃、保留私人用途没有数据保存核心，仅 partial；拯救、节约、积蓄及宗教义排除。"
+    }
+  ]
+}

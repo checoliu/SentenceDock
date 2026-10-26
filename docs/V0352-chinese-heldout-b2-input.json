@@ -1,0 +1,751 @@
+{
+  "method": "Development reference comparison, not Qwen self-scoring or human certification.",
+  "rows": [
+    {
+      "id": "h081",
+      "input": {
+        "word": "desert",
+        "sentence": "Beyond the last well, the road crossed a dry desert with almost no shade."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "desert"
+        ],
+        "sense_zh": "沙漠",
+        "sense_en": "a very dry region with little vegetation",
+        "mustAbstain": false,
+        "reason": "Dry terrain, a last well, and no shade select the landform; stress is on the first syllable.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "干旱的、植被极少的陆地",
+      "selected": [
+        {
+          "id": "e-335fstrpb77i5",
+          "lemma": "desert",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "arid land with little or no vegetation"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h082",
+      "input": {
+        "word": "desert",
+        "sentence": "The guide promised he would never desert the group in an emergency."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "desert"
+        ],
+        "sense_zh": "抛弃；擅自离开",
+        "sense_en": "abandon people who depend on one’s help",
+        "mustAbstain": false,
+        "reason": "Would and the group as object identify abandonment; stress is on the second syllable.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "离开，抛弃或舍弃某人或某物",
+      "selected": [
+        {
+          "id": "e-2q7hx8u78w651",
+          "lemma": "desert",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "To leave, abandon or forsake someone or something."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h083",
+      "input": {
+        "word": "bored",
+        "sentence": "The children grew bored during the long wait outside the clinic."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "past_participle"
+        ],
+        "lemmas": [
+          "bored",
+          "bore"
+        ],
+        "sense_zh": "感到无聊的",
+        "sense_en": "feeling uninterested because nothing engaging is happening",
+        "mustAbstain": false,
+        "reason": "Grew is a change-of-state linking verb; the adjective describes the children’s feeling.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      },
+      "meaning": "感到无聊",
+      "selected": [
+        {
+          "id": "e-ubbloawvy8id",
+          "lemma": "bored",
+          "pos": "adj",
+          "glossZh": "",
+          "definition": "If you are bored, you have nothing to do or there is nothing interesting."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h084",
+      "input": {
+        "word": "boring",
+        "sentence": "The manual was accurate but boring, with the same warning on every page."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "boring",
+          "bore"
+        ],
+        "sense_zh": "令人厌烦的；乏味的",
+        "sense_en": "causing a lack of interest",
+        "mustAbstain": false,
+        "reason": "The manual causes boredom; it is not itself experiencing a feeling.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      },
+      "meaning": "无趣的，不吸引人的",
+      "selected": [
+        {
+          "id": "e-1pk2pnpaldt43",
+          "lemma": "boring",
+          "pos": "adj",
+          "glossZh": "",
+          "definition": "If something is boring, it is not interesting or makes you want to do something else."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h085",
+      "input": {
+        "word": "tired",
+        "sentence": "Too tired to cook, we ate the sandwiches left from lunch."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "past_participle"
+        ],
+        "lemmas": [
+          "tired",
+          "tire"
+        ],
+        "sense_zh": "疲倦的",
+        "sense_en": "feeling a need for rest",
+        "mustAbstain": false,
+        "reason": "Too plus an infinitive explains a temporary state of fatigue.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      },
+      "meaning": "累的",
+      "selected": [
+        {
+          "id": "e-128tm76r512o0",
+          "lemma": "tired",
+          "pos": "adj",
+          "glossZh": "",
+          "definition": "If you feel tired, you have no energy and you need a rest."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h086",
+      "input": {
+        "word": "tiring",
+        "sentence": "Carrying boxes up six flights of stairs was tiring even for the movers."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "tiring",
+          "tire"
+        ],
+        "sense_zh": "令人疲劳的",
+        "sense_en": "causing physical fatigue",
+        "mustAbstain": false,
+        "reason": "The activity causes fatigue; the predicate describes the activity rather than the movers’ state.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      },
+      "meaning": "导致疲惫",
+      "selected": [
+        {
+          "id": "e-fm9i8s4wnzk9",
+          "lemma": "tiring",
+          "pos": "adj",
+          "glossZh": "",
+          "definition": "producing exhaustion"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h087",
+      "input": {
+        "word": "concerned",
+        "sentence": "The parents were deeply concerned about the unsafe crossing outside the school."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "past_participle"
+        ],
+        "lemmas": [
+          "concerned",
+          "concern"
+        ],
+        "sense_zh": "担忧的；关切的",
+        "sense_en": "worried about a problem or danger",
+        "mustAbstain": false,
+        "reason": "Deeply and about a danger support the worried adjective reading.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      },
+      "meaning": "担忧的",
+      "selected": [
+        {
+          "id": "e-t6k0duuflj3q",
+          "lemma": "concerned",
+          "pos": "adj",
+          "glossZh": "",
+          "definition": "feeling or showing worry or solicitude"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h088",
+      "input": {
+        "word": "concerned",
+        "sentence": "Copies of the revised plan were sent to all departments concerned."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "past_participle"
+        ],
+        "lemmas": [
+          "concerned",
+          "concern"
+        ],
+        "sense_zh": "有关的；涉及的",
+        "sense_en": "involved in or affected by the matter",
+        "mustAbstain": false,
+        "reason": "The postpositive adjective identifies the relevant departments, not their emotional state.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      },
+      "meaning": "涉及的",
+      "selected": [
+        {
+          "id": "e-2doqvfvukwmo5",
+          "lemma": "concerned",
+          "pos": "adj",
+          "glossZh": "",
+          "definition": "involved in or affected by or having a claim to or share in"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h090",
+      "input": {
+        "word": "running",
+        "sentence": "There is no running water in the old cabin, so we bring bottles."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "running",
+          "run"
+        ],
+        "sense_zh": "流动供应的；自来水的",
+        "sense_en": "flowing or supplied through a water system",
+        "mustAbstain": false,
+        "reason": "The fixed noun phrase running water contrasts with bottled water; it is not a finite running event.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      },
+      "meaning": "流动的",
+      "selected": [
+        {
+          "id": "e-3kbxbinw0rrqj",
+          "lemma": "running",
+          "pos": "adj",
+          "glossZh": "",
+          "definition": "(of fluids) moving or issuing in a stream"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h091",
+      "input": {
+        "word": "missing",
+        "sentence": "The missing page contained the only map of the walking route."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "missing",
+          "miss"
+        ],
+        "sense_zh": "缺失的；找不到的",
+        "sense_en": "absent from where it should be",
+        "mustAbstain": false,
+        "reason": "The page is absent, rather than actively failing to hit or notice something.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      },
+      "meaning": "无法找到的",
+      "selected": [
+        {
+          "id": "e-1dxppuu56sng5",
+          "lemma": "missing",
+          "pos": "adj",
+          "glossZh": "",
+          "definition": "not able to be found"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h092",
+      "input": {
+        "word": "promising",
+        "sentence": "The young goalkeeper made a promising start despite the wet pitch."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "promising",
+          "promise"
+        ],
+        "sense_zh": "有前途的；显示良好潜力的",
+        "sense_en": "showing signs of likely future success",
+        "mustAbstain": false,
+        "reason": "The adjective evaluates the potential of a start; no literal spoken promise is reported.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      },
+      "meaning": "表现出成就或卓越的可能",
+      "selected": [
+        {
+          "id": "e-1qyz9t27ue03c",
+          "lemma": "promising",
+          "pos": "adj",
+          "glossZh": "",
+          "definition": "showing possibility of achievement or excellence"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h093",
+      "input": {
+        "word": "moving",
+        "sentence": "Her account of the rescue was so moving that the audience fell silent."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "moving",
+          "move"
+        ],
+        "sense_zh": "感人的",
+        "sense_en": "causing strong emotion",
+        "mustAbstain": false,
+        "reason": "The audience’s emotional response selects affecting rather than physical motion.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      },
+      "meaning": "激起深刻情感的",
+      "selected": [
+        {
+          "id": "e-30ly4yc1gfb2f",
+          "lemma": "moving",
+          "pos": "adj",
+          "glossZh": "",
+          "definition": "arousing or capable of arousing deep emotion"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h094",
+      "input": {
+        "word": "reserved",
+        "sentence": "At family meals, Amir is quiet and reserved until someone asks about his garden."
+      },
+      "reference": {
+        "pos": "adj",
+        "forms": [
+          "base",
+          "past_participle"
+        ],
+        "lemmas": [
+          "reserved",
+          "reserve"
+        ],
+        "sense_zh": "寡言的；内敛的",
+        "sense_en": "not readily expressing one’s feelings or thoughts",
+        "mustAbstain": false,
+        "reason": "Quiet and behavior at meals establish a personality description, not a booking or allocation.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "adj",
+          "verb"
+        ]
+      },
+      "meaning": "安静的，不善言辞的",
+      "selected": [
+        {
+          "id": "e-9q1y5nm3c8u3",
+          "lemma": "reserved",
+          "pos": "adj",
+          "glossZh": "",
+          "definition": "If someone is reserved, they are quiet, and don't like to talk about their feelings."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h097",
+      "input": {
+        "word": "flying",
+        "sentence": "Flying planes can be dangerous in heavy fog."
+      },
+      "reference": {
+        "pos": "unknown",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "flying",
+          "fly"
+        ],
+        "sense_zh": "无法唯一确定：驾驶飞机，或正在飞行的飞机",
+        "sense_en": "Unresolved: piloting aircraft, or aircraft that are in flight",
+        "mustAbstain": true,
+        "reason": "The subject can denote a gerund activity or aircraft modified by flying; can does not disambiguate number.",
+        "abstainDimensions": [
+          "pos",
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base",
+              "present_participle"
+            ],
+            "lemmas": [
+              "fly",
+              "flying"
+            ],
+            "sense_zh": "驾驶飞机这项活动",
+            "sense_en": "the activity of piloting aircraft"
+          },
+          {
+            "pos": "adj",
+            "forms": [
+              "base",
+              "present_participle"
+            ],
+            "lemmas": [
+              "flying",
+              "fly"
+            ],
+            "sense_zh": "正在飞行的",
+            "sense_en": "describing aircraft in flight"
+          }
+        ],
+        "grammarUncertain": true,
+        "acceptablePOS": [
+          "noun",
+          "adj",
+          "verb"
+        ]
+      },
+      "meaning": "迅速移动",
+      "selected": [
+        {
+          "id": "e-15l9md0c6x37f",
+          "lemma": "flying",
+          "pos": "adj",
+          "glossZh": "",
+          "definition": "moving swiftly"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h098",
+      "input": {
+        "word": "read",
+        "sentence": "They read the notices beside the service desk."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "unknown"
+        ],
+        "lemmas": [
+          "read"
+        ],
+        "sense_zh": "阅读；时态及读音无法从本句唯一确定",
+        "sense_en": "Read written notices; present versus past tense and its pronunciation are unresolved",
+        "mustAbstain": false,
+        "reason": "They takes the same written form in present and past, and no time expression or surrounding context resolves tense.",
+        "acceptableSenses": [
+          {
+            "pos": "verb",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "read"
+            ],
+            "sense_zh": "阅读（现在时）",
+            "sense_en": "read as a present or habitual action, pronounced /riːd/"
+          },
+          {
+            "pos": "verb",
+            "forms": [
+              "past"
+            ],
+            "lemmas": [
+              "read"
+            ],
+            "sense_zh": "阅读了（过去时）",
+            "sense_en": "read as a past action, pronounced /red/"
+          }
+        ],
+        "grammarUncertain": true,
+        "acceptablePOS": [
+          "verb"
+        ],
+        "grammarUncertaintyDimensions": [
+          "form",
+          "pronunciation"
+        ]
+      },
+      "meaning": "他们正在服务台旁边的告示旁阅读。",
+      "selected": [
+        {
+          "id": "e-1vz1epun889x6",
+          "lemma": "read",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "Someone is reading when they are looking at a book or other writing and understanding what it says."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h099",
+      "input": {
+        "word": "bank",
+        "sentence": "She waited beside the bank until someone called her name."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "bank"
+        ],
+        "sense_zh": "无法唯一确定：银行，或河岸",
+        "sense_en": "Unresolved: a financial institution or a river’s edge",
+        "mustAbstain": true,
+        "reason": "Waiting beside a place supplies no information about whether it is a financial building or a waterside bank.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "bank"
+            ],
+            "sense_zh": "银行",
+            "sense_en": "a financial institution or its building"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "bank"
+            ],
+            "sense_zh": "河岸",
+            "sense_en": "the land at the edge of a river"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "河岸",
+      "selected": [
+        {
+          "id": "e-1m5f9w0v249sb",
+          "lemma": "bank",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "sloping land (especially the slope beside a body of water)"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h100",
+      "input": {
+        "word": "bat",
+        "sentence": "I found a bat in the storage shed this morning."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "bat"
+        ],
+        "sense_zh": "无法唯一确定：蝙蝠，或球棒",
+        "sense_en": "Unresolved: the flying mammal or a sports implement",
+        "mustAbstain": true,
+        "reason": "Both an animal roosting in a shed and sports equipment stored there fit the supplied context.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "bat"
+            ],
+            "sense_zh": "蝙蝠",
+            "sense_en": "a flying mammal"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "bat"
+            ],
+            "sense_zh": "球棒",
+            "sense_en": "an implement used to hit a ball"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "一只蝙蝠",
+      "selected": [
+        {
+          "id": "e-29ptrlgn2o3qj",
+          "lemma": "bat",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "A bat is a small, furry animal (a mammal) that has wings and can fly."
+        }
+      ],
+      "uncertain": false
+    }
+  ]
+}

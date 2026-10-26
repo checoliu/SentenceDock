@@ -1,0 +1,749 @@
+{
+  "method": "开发助手盲语义审核；唯一任务数据为冻结的 V0352-candidate-audit.json 中 heldout h001-h060。逐条阅读原句、参考 sense_zh/sense_en 及完整候选的 lemma、POS、zh/en、来源；完全相同候选集核对相等后复用展示，新增候选逐项阅读。人工式语义判断后以候选位置仅转录真实源 ID，无关键词自动评分、外部模型调用或联网；未读取模型结果、pilot、prompt 或生产代码。acceptableIDs 仅收完整覆盖上下文核心语义并兼容用法的释义；过宽、过窄、混义、只给部分核心或源 POS 与本句不一致的条目列 partialIDs；固定表达按整个表达的含义判断，不要求词组 POS 与其中选中单词相同。词义明确但无完整候选时 missingSource=true；mustAbstain 严格复制冻结参考，不因缺源改变 answerable 分母。本审核不是独立真人认证。",
+  "rows": [
+    {
+      "id": "h001",
+      "acceptableIDs": [
+        "e-1l3uyneov8v56",
+        "e-2idgyr4nyimtt"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "面包店的接手经营对应管理场所、控制企业运营；奔跑、机器运转等均不符。"
+    },
+    {
+      "id": "h002",
+      "acceptableIDs": [
+        "e-2bpbtquypxfv4"
+      ],
+      "partialIDs": [
+        "z-tlbkebjr9z7m"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "小路在空间上沿运河延伸，完整匹配空间延展义；中文走向仅给方向，未说明延伸。"
+    },
+    {
+      "id": "h003",
+      "acceptableIDs": [
+        "e-p94dqm2lahz8",
+        "e-3ikks63apqes6"
+      ],
+      "partialIDs": [
+        "e-23ikygi98fjao",
+        "e-2fqji3g5yumnw",
+        "e-17qxaxn9lkkc8"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "调节烤箱到选定温度对应设定装置位置或调节到标准；泛指使处于某状态、固定数值未完整限定设备调节。"
+    },
+    {
+      "id": "h004",
+      "acceptableIDs": [
+        "e-30wykwcbh5sww"
+      ],
+      "partialIDs": [
+        "e-1ho6w58m6e7ae"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "胶水干燥变硬直接匹配凝固义；变成胶状未充分覆盖本句变硬固化。"
+    },
+    {
+      "id": "h005",
+      "acceptableIDs": [
+        "e-1cmn5ggqmycz3",
+        "e-2csj9hl14jhsq"
+      ],
+      "partialIDs": [
+        "z-7lyz1751zjeg",
+        "e-1dri6iahzqk64",
+        "e-58wd2u51sw1u",
+        "e-14gsrh1zhg5zi",
+        "e-2xos26y8pyra"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "风暴吹断的是传输电话信号的实体导线；电话连接、联络手段、普通细长绳线或单字线均未完整限定该电缆。"
+    },
+    {
+      "id": "h006",
+      "acceptableIDs": [
+        "e-2d3i2ggedpoo7",
+        "e-eje28urqv8pa"
+      ],
+      "partialIDs": [
+        "z-7lyz1751zjeg"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "签名所在的是纸面上细长的标记；中文线过宽，几何抽象线、文字行和排队均不符。"
+    },
+    {
+      "id": "h007",
+      "acceptableIDs": [
+        "e-1violk5johi25",
+        "e-3f3m7sgkrqm5a"
+      ],
+      "partialIDs": [
+        "e-31yyx96oggdir"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "规则用意是减少等待，匹配目的或活动目标；要旨或核心含义与目的相关但不等同。"
+    },
+    {
+      "id": "h008",
+      "acceptableIDs": [
+        "e-1vh1qw9nu2mk6",
+        "e-2zdoig30a3n4n"
+      ],
+      "partialIDs": [
+        "e-16vzp80j0pf62"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "指南针针尖指示或朝向北方；手指、手持长物指给别人看的解释过于限定人为手势。"
+    },
+    {
+      "id": "h009",
+      "acceptableIDs": [
+        "e-3fxc1vz2qwnjp",
+        "e-2it6d3bl3kqmq"
+      ],
+      "partialIDs": [
+        "e-12hjhzavizpjw"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "居民有权查看报告，匹配按身份或法律享有的权利；无形财产中的权益未完整覆盖行动许可。"
+    },
+    {
+      "id": "h010",
+      "acceptableIDs": [
+        "e-1ativdtbx8kmw",
+        "e-2hkphp4ongp9x"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "右转所需的是向右的副词方向义；名词方位、形容词正确和政治倾向均不符。"
+    },
+    {
+      "id": "h011",
+      "acceptableIDs": [],
+      "partialIDs": [
+        "e-1wc0yodj27job",
+        "e-3vcdzerbl3vv7"
+      ],
+      "mustAbstain": false,
+      "missingSource": true,
+      "note": "原句语义明确为一例疾病发生；泛指某事发生过宽，接受专业服务的人偏向患者本人，均未完整表达病例发生义，故缺完整源。"
+    },
+    {
+      "id": "h012",
+      "acceptableIDs": [
+        "e-3rbsdi8ojuhg3"
+      ],
+      "partialIDs": [
+        "e-28a3x67j1eiry",
+        "e-29torn098fjx8"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "便于携带物件的容器与加衬琴盒的容器义相符；完全泛化的容器及任意设备外壳未充分限定可携带的保护盒。"
+    },
+    {
+      "id": "h013",
+      "acceptableIDs": [
+        "z-fphpgrikq68c",
+        "e-1xpduvgomsatb",
+        "e-28nzy2me32yaf"
+      ],
+      "partialIDs": [
+        "z-83kycgkfgdt6",
+        "e-3j92nj5ve2g42",
+        "e-2fttv1lor8w5r"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "挂钩不弯曲明确选择重量轻；轻便或轻型、薄而不结实、为携带或移动设计只部分支持低重量。"
+    },
+    {
+      "id": "h014",
+      "acceptableIDs": [
+        "z-k9f1gmr6by2y",
+        "e-igo80ywqj599"
+      ],
+      "partialIDs": [
+        "e-mvh3bblgpsu8"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "开窗板使房间光照充足，匹配明亮或具有光照；having abundant light 的释义接近但源条目标为名词，与形容词用法不一致。"
+    },
+    {
+      "id": "h015",
+      "acceptableIDs": [
+        "e-2l39g8xr4d8tb"
+      ],
+      "partialIDs": [
+        "e-3oln6nsvgrns3"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "裁判公平对待双方，完整匹配不偏袒无偏见；似乎正确或目的良好过宽，不保证公平。"
+    },
+    {
+      "id": "h016",
+      "acceptableIDs": [],
+      "partialIDs": [
+        "e-e5x1wofaov31",
+        "e-3r839rvryfg1h"
+      ],
+      "mustAbstain": false,
+      "missingSource": true,
+      "note": "原句明确是有利于帆船航行的风；天气好、无云无雨不能保证风向有利，全部候选缺少顺风核心义。"
+    },
+    {
+      "id": "h017",
+      "acceptableIDs": [
+        "e-2gvglwmsqma27",
+        "e-1h6umow05qjkt"
+      ],
+      "partialIDs": [
+        "e-233je8wy5jwur",
+        "e-3lad5kwt94qcy"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "游行吸引人群，匹配被活动吸引及凭特性向自身吸引；泛指带来某行为或用力使向某方向移动过宽。"
+    },
+    {
+      "id": "h018",
+      "acceptableIDs": [
+        "e-3oegsxijppkxq",
+        "e-5rnctszfb8ey"
+      ],
+      "partialIDs": [
+        "e-3lad5kwt94qcy"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "把窗帘拉过窗面，匹配拉动及通过拉动遮盖开口；一般施力使移动方向未限定拉动。"
+    },
+    {
+      "id": "h019",
+      "acceptableIDs": [
+        "e-26hur0g3ug94d",
+        "e-11vt653b4uqtu"
+      ],
+      "partialIDs": [
+        "e-16r2r07x7szuc"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "延迟退房的附加金额是服务费用；一般财务负债包括税等，未完整给出服务收费。"
+    },
+    {
+      "id": "h020",
+      "acceptableIDs": [
+        "e-2xrff7tyomueh"
+      ],
+      "partialIDs": [
+        "e-2yquwkmb6ugps"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "电池可供灯使用的储存电能直接匹配电量解释；物体电子不平衡形成的净电荷与储能相关但不是同一个完整定义。"
+    },
+    {
+      "id": "h021",
+      "acceptableIDs": [
+        "z-3g9jup4gwto0m",
+        "e-3tcenblfy24jq",
+        "e-1260s943yd2x0"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "锁闩中的弹性机械部件是弹簧；弹性这种性质、泉水、春季与跳跃均不符。"
+    },
+    {
+      "id": "h022",
+      "acceptableIDs": [
+        "z-21h0v4231kdv5",
+        "e-2lpyjdbdc7m9g",
+        "e-1yo6xd8wc6xor",
+        "e-im85szmq3lhp"
+      ],
+      "partialIDs": [
+        "z-2ds0wwxmr3n6t"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "徒步者装水的地点是地下水自然涌出的泉源；泉水只指流出的水，未完整给出源头或地点。"
+    },
+    {
+      "id": "h023",
+      "acceptableIDs": [
+        "e-3g39u664zsw7w",
+        "e-2lhin5qvyzfkf"
+      ],
+      "partialIDs": [
+        "e-b6vhmzt1g51h"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "会议讨论的是需处理的议题问题；任何被思考的情境或事件过宽，未限定讨论或争议。"
+    },
+    {
+      "id": "h024",
+      "acceptableIDs": [
+        "e-ap7mb8ezlwdp",
+        "e-2nxeuq8dvu68p"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "秋季杂志的一期对应某次出版的版本或定期出版系列中的一份。"
+    },
+    {
+      "id": "h025",
+      "acceptableIDs": [],
+      "partialIDs": [
+        "e-1mi3zslxvk9ud"
+      ],
+      "mustAbstain": false,
+      "missingSource": true,
+      "note": "原句由 put off 和 until 明确表达延期；安排时间事件未包含推迟，其余 put 释义不含延期核心，故缺完整源。"
+    },
+    {
+      "id": "h026",
+      "acceptableIDs": [],
+      "partialIDs": [
+        "e-2dgkhjecfjj9t"
+      ],
+      "mustAbstain": false,
+      "missingSource": true,
+      "note": "原句明确拒绝工作邀约；轻蔑地拒绝附加了不受原句支持的态度，拒绝入会或不信某说法也不等同拒绝邀约，故缺完整源。"
+    },
+    {
+      "id": "h027",
+      "acceptableIDs": [
+        "e-9z47wvnost4q",
+        "e-2v1na0vvmunwk",
+        "z-2upkrc1k24iuy",
+        "e-36mwkc6qet2sb",
+        "e-c6ow63t1nthw"
+      ],
+      "partialIDs": [
+        "e-2shf6ls2sw9vl",
+        "e-3f4u3ebufthd7",
+        "e-vxpnopncxdgp"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "货车停止正常机械运转，匹配机器故障或停止运转；使其失效是使役用法，break down 字面或比喻转述也未直接释明故障。"
+    },
+    {
+      "id": "h028",
+      "acceptableIDs": [
+        "e-2pi4cp1yruqy7"
+      ],
+      "partialIDs": [
+        "e-6qr13uqnsx5a"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "儿子声音举止像祖父，完整匹配与亲属相似；把别人作为榜样模仿不保证自然家族相像。"
+    },
+    {
+      "id": "h029",
+      "acceptableIDs": [
+        "e-obwn7ypafhqs"
+      ],
+      "partialIDs": [
+        "z-350y455fynx69",
+        "e-33cgasjd736am"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "签约前查公司安全记录是为确认质量或状况的调查；中文混入考虑义，科学研究解释又过度限定方法。"
+    },
+    {
+      "id": "h030",
+      "acceptableIDs": [
+        "e-2eprh0k47pyx"
+      ],
+      "partialIDs": [
+        "e-32df4l4phqcm0",
+        "e-xvwczn4yacfa"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "感染后健康恢复对应健康好转；一般克服或成功处理问题未完整给出疾病康复。"
+    },
+    {
+      "id": "h031",
+      "acceptableIDs": [],
+      "partialIDs": [
+        "e-x4zzb3m4uxpl"
+      ],
+      "mustAbstain": false,
+      "missingSource": true,
+      "note": "原句明确是偶遇久未见的同学；come together 仅泛指相聚，缺少偶然相遇，其余为碰撞或基础 run 各义，故缺完整源。"
+    },
+    {
+      "id": "h032",
+      "acceptableIDs": [
+        "e-i7jrtduoc846"
+      ],
+      "partialIDs": [
+        "e-1f5psbq5oh2b0",
+        "e-2unqk7gd60wi"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "受到噪声干扰仍继续面试，匹配继续原活动；continue or extend 过宽，保持原状态也不专指继续做事。"
+    },
+    {
+      "id": "h033",
+      "acceptableIDs": [
+        "e-3bf5aef9ua8gy",
+        "e-o8o14xs6ba7v",
+        "e-yt2kfvuiye3f"
+      ],
+      "partialIDs": [
+        "e-1073g8o49cjic"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "合作想出避水路线是构想方案或找出问题解决办法；work out in detail 仍以目标词组转述，未明确说明构想解决方案。"
+    },
+    {
+      "id": "h034",
+      "acceptableIDs": [
+        "e-16r98hqzkj7s8"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "名字在会议中被提及，直接匹配 be mentioned；出现、升起和想起均不能替代此被提到义。"
+    },
+    {
+      "id": "h035",
+      "acceptableIDs": [
+        "e-1qoytopo50yk0",
+        "e-39632dfaj6480",
+        "e-18t88lyajaf99"
+      ],
+      "partialIDs": [
+        "p-3gy7dpi6r0nm4",
+        "e-ah1tawqejwpv",
+        "e-24t6p9l3m7pu4",
+        "e-1x2sxmivwbfhi"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "创办修理店匹配新设企业、创立及开始一项事业；泛指计划组织、组装成整体或搭建实体结构不足以完整说明企业成立。"
+    },
+    {
+      "id": "h036",
+      "acceptableIDs": [],
+      "partialIDs": [
+        "e-1co4so5julxmo"
+      ],
+      "mustAbstain": false,
+      "missingSource": true,
+      "note": "原句是居住期间通过接触非正式学会西语；偶然知道或意识到某事没有语言技能逐渐习得的核心，故缺完整源。"
+    },
+    {
+      "id": "h037",
+      "acceptableIDs": [
+        "e-2kgtkciv3t2rl"
+      ],
+      "partialIDs": [
+        "e-27acytqlj52rg"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "贷款未获导致交易未能完成，fall through 的完全失败或垮掉解释匹配；基础 fall 的败北失败毁灭混合范围过宽。"
+    },
+    {
+      "id": "h038",
+      "acceptableIDs": [
+        "p-vjkjjr3kc54e",
+        "e-2s6y5buhfusfd",
+        "e-3tpv4bo33lt9e"
+      ],
+      "partialIDs": [
+        "e-x5iwdqvfwvrh"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "取消已计划的比赛匹配取消活动或把日程中的事项撤销；停办或延期并列不能单独确定取消。"
+    },
+    {
+      "id": "h039",
+      "acceptableIDs": [
+        "e-1hglk8e9ee6ec",
+        "e-109d1rdz6tyna"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "在会议上提出电梯问题供讨论或提及它，均对应引入该话题。"
+    },
+    {
+      "id": "h040",
+      "acceptableIDs": [
+        "e-3873pchajox94",
+        "e-16dgyct6d0byv",
+        "e-38fkyw20wpcne"
+      ],
+      "partialIDs": [
+        "z-1q7viec47hhpe"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "争论后接受修漏要求，匹配放弃原坚持、顺从他人意见或不情愿同意；投降屈服束手就擒混入被捕情境。"
+    },
+    {
+      "id": "h041",
+      "acceptableIDs": [
+        "e-11i0smmnxij73"
+      ],
+      "partialIDs": [
+        "z-qopl1clwbomq"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "预算批准前暂不行动，直接匹配 wait before acting；使别人等待为使役义，未完整表达自己暂缓行动。"
+    },
+    {
+      "id": "h042",
+      "acceptableIDs": [
+        "e-26xdlevjvaw5e"
+      ],
+      "partialIDs": [
+        "e-3shcseu7lk7",
+        "e-29nimj7yesvvc"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "借口与真实睡过头原因相反，匹配编造虚假内容；在脑中构思或创作未完整说明不真实。"
+    },
+    {
+      "id": "h043",
+      "acceptableIDs": [],
+      "partialIDs": [
+        "e-1mkeipjzi50wq"
+      ],
+      "mustAbstain": false,
+      "missingSource": true,
+      "note": "原句核心是笑话缓解社交活动开场的拘谨；候选只说与陌生人开始交谈，没有缓和尴尬或让人放松的语义，故仅部分支持且缺完整源。"
+    },
+    {
+      "id": "h044",
+      "acceptableIDs": [
+        "p-2gqbl3o71glwp",
+        "e-3hske9bxb8hhb"
+      ],
+      "partialIDs": [
+        "e-1m52xgk24odxi"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "意外泄露惊喜计划完整匹配泄露机密；一般透露信息未限定秘密。"
+    },
+    {
+      "id": "h045",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": true,
+      "note": "原句明确是承诺前因紧张害怕而退缩；候选没有 cold feet 习语义，基础 get 的变成等不包含胆怯核心，故缺源。"
+    },
+    {
+      "id": "h046",
+      "acceptableIDs": [
+        "e-29uhmgcfapbtw"
+      ],
+      "partialIDs": [
+        "e-ckh2wm371jyg",
+        "e-2e8c9215uc0hr"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "警告吸引并固定了我的注意，匹配 attract and fix；迅速感知或变得知晓只给出感知结果，没有吸引注意的因果角色。"
+    },
+    {
+      "id": "h047",
+      "acceptableIDs": [
+        "p-21ta3gj0mam8l",
+        "e-u9ydd6qidovz"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "同事故意不理睬，匹配拒绝承认或理会认识的人；人体肩膀等实物义不符。"
+    },
+    {
+      "id": "h048",
+      "acceptableIDs": [
+        "z-2ogiwmxqsz7ut"
+      ],
+      "partialIDs": [
+        "e-1lfj211kj3qql",
+        "e-3ifgp1uyk3obq"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "本句整个 under the weather 表达身体不适；sick or gloomy 混入情绪低落，ill or prone to illness 混入易患病倾向。"
+    },
+    {
+      "id": "h049",
+      "acceptableIDs": [
+        "z-1icfrqpmgxhm"
+      ],
+      "partialIDs": [
+        "p-19ta7xk0cj068",
+        "e-5j4piiqpdiv1"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "申请被繁杂行政手续拖延，中文繁文缛节准确覆盖；任何无必要而耗时的程序过宽，未完整给出行政官僚性质。"
+    },
+    {
+      "id": "h050",
+      "acceptableIDs": [
+        "z-qoim7lh8nn3t",
+        "z-3lnow3vh7i17g"
+      ],
+      "partialIDs": [
+        "e-3rqbsnr3p9rwu"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "加班收入用于支付生活开支，量入为出或糊口均覆盖维持收支及生活；泛指满足条件需求未给出收入与必要支出的关系。"
+    },
+    {
+      "id": "h051",
+      "acceptableIDs": [
+        "e-30jjfe1e7jo2m"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "选择沙发时把门宽纳入考虑，源释义完整说明决策时考虑相关事实。"
+    },
+    {
+      "id": "h052",
+      "acceptableIDs": [
+        "e-2otcw1elhn2xw"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "毕业后不再联络及后来恢复消息，匹配人与人之间的沟通互动。"
+    },
+    {
+      "id": "h053",
+      "acceptableIDs": [],
+      "partialIDs": [
+        "z-1ee3qapyitgb9",
+        "e-1h94nhdfq3iiq",
+        "e-1as7aa24qav56",
+        "e-18ptxpdu22pyh"
+      ],
+      "mustAbstain": false,
+      "missingSource": true,
+      "note": "原句明确是付出过高车费；候选仅有付款或承担费用，均缺少价格过高核心，故缺完整源。"
+    },
+    {
+      "id": "h054",
+      "acceptableIDs": [
+        "e-2ffjzti9l5kt9"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "核实过的名单含最新资料，完整匹配反映最新信息或变化；时尚及截至目前均属其他意思。"
+    },
+    {
+      "id": "h055",
+      "acceptableIDs": [
+        "z-1jq9tb9rd847n",
+        "e-1lm9nzrrutfuw"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "颁奖礼在场地举行，中文举行与 take place 的发生义完整匹配；执行某事并非事件本身发生。"
+    },
+    {
+      "id": "h056",
+      "acceptableIDs": [
+        "e-1gshr3uf4klqx"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "卖方在降价压力下守住立场，匹配可被争取或保卫的抽象阵地；定义明确容许 as if in battle 的比喻义。"
+    },
+    {
+      "id": "h057",
+      "acceptableIDs": [
+        "z-1hxqd5si0tent",
+        "e-iwi53dqrrt5e",
+        "e-34w2zgm7yjx5i",
+        "e-2bfmaco9lt8ue"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "受损并用纸包裹的是实物书卷，匹配装订页册与书本；账目、作品分部和卡牌组合等不符。"
+    },
+    {
+      "id": "h058",
+      "acceptableIDs": [
+        "e-syhty144mwth",
+        "e-3ltvsoyc2ngy"
+      ],
+      "partialIDs": [
+        "z-3fzs15v1btiq3"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "提前预订大厅，匹配为未来时间安排保留；中文条目把登记预订控告并列，未分开预约义。"
+    },
+    {
+      "id": "h059",
+      "acceptableIDs": [
+        "z-15y3sluec354l",
+        "e-20hrd0znsg41d",
+        "e-rxeq8nxdtugn"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "违规堵塞出口收到的是金钱处罚，名词罚款各条目完整匹配。"
+    },
+    {
+      "id": "h060",
+      "acceptableIDs": [
+        "e-1w3kduzlh009n",
+        "e-nax8vgerz3vu"
+      ],
+      "partialIDs": [
+        "e-28ojq9g41kdw6"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "官员对商铺处以金钱处罚，匹配使违规者付款或施加罚款；在警务记录中记载罚款偏重登记动作，未充分等同处罚本身。"
+    }
+  ]
+}

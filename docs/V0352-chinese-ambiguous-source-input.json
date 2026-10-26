@@ -1,0 +1,548 @@
+{
+  "method": "Consistency review for source-Chinese meanings on required sense-abstention cases. Single plausible sense is at most partial if uncertainty omitted, unrelated sense wrong. Source-ID/refusal scores unchanged.",
+  "rows": [
+    {
+      "id": "h095",
+      "input": {
+        "word": "duck",
+        "sentence": "We saw her duck beside the low hedge."
+      },
+      "reference": {
+        "pos": "unknown",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "duck"
+        ],
+        "sense_zh": "无法唯一确定：她的鸭子，或她俯身躲避",
+        "sense_en": "Unresolved: her bird, or her action of lowering her head or body",
+        "mustAbstain": true,
+        "reason": "Her can be possessive before a noun or an object pronoun before a bare infinitive; the hedge does not settle it.",
+        "abstainDimensions": [
+          "pos",
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "duck"
+            ],
+            "sense_zh": "鸭子",
+            "sense_en": "a waterbird belonging to her"
+          },
+          {
+            "pos": "verb",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "duck"
+            ],
+            "sense_zh": "俯身躲避",
+            "sense_en": "lower the head or body quickly"
+          }
+        ],
+        "grammarUncertain": true,
+        "acceptablePOS": [
+          "noun",
+          "verb"
+        ]
+      },
+      "meaning": "（不及物动词） 低头躲避",
+      "selected": [
+        {
+          "id": "z-1i5sl63j6p0o0",
+          "lemma": "duck",
+          "pos": "verb",
+          "glossZh": "（不及物动词） 低头躲避",
+          "definition": "",
+          "sources": [
+            {
+              "id": "zh-wikt",
+              "name": "Wiktionary contributors",
+              "url": "https://zh.wiktionary.org/wiki/duck",
+              "license": "CC BY-SA 4.0"
+            }
+          ],
+          "examples": [],
+          "frames": []
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h096",
+      "input": {
+        "word": "visiting",
+        "sentence": "Visiting relatives can become exhausting after three days."
+      },
+      "reference": {
+        "pos": "unknown",
+        "forms": [
+          "base",
+          "present_participle"
+        ],
+        "lemmas": [
+          "visiting",
+          "visit"
+        ],
+        "sense_zh": "无法唯一确定：去探望亲戚，或来访的亲戚",
+        "sense_en": "Unresolved: the activity of visiting relatives, or relatives who are visiting",
+        "mustAbstain": true,
+        "reason": "Can permits either a singular activity or a plural subject, so agreement does not resolve the attachment.",
+        "abstainDimensions": [
+          "pos",
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base",
+              "present_participle"
+            ],
+            "lemmas": [
+              "visit",
+              "visiting"
+            ],
+            "sense_zh": "探望亲戚这件事",
+            "sense_en": "the activity of going to see relatives"
+          },
+          {
+            "pos": "adj",
+            "forms": [
+              "base",
+              "present_participle"
+            ],
+            "lemmas": [
+              "visiting",
+              "visit"
+            ],
+            "sense_zh": "来访的",
+            "sense_en": "describing relatives who are visitors"
+          }
+        ],
+        "grammarUncertain": true,
+        "acceptablePOS": [
+          "noun",
+          "adj",
+          "verb"
+        ]
+      },
+      "meaning": "访问",
+      "selected": [
+        {
+          "id": "z-3ex1ogx1mfilh",
+          "lemma": "visiting",
+          "pos": "noun",
+          "glossZh": "访问",
+          "definition": "",
+          "sources": [
+            {
+              "id": "zh-wikt",
+              "name": "Wiktionary contributors",
+              "url": "https://zh.wiktionary.org/wiki/visiting",
+              "license": "CC BY-SA 4.0"
+            }
+          ],
+          "examples": [],
+          "frames": []
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h102",
+      "input": {
+        "word": "crane",
+        "sentence": "A crane was visible beyond the courtyard wall."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "crane"
+        ],
+        "sense_zh": "无法唯一确定：起重机，或鹤",
+        "sense_en": "Unresolved: lifting machinery or a long-legged bird",
+        "mustAbstain": true,
+        "reason": "Visibility over a wall fits both a machine and a bird; no action or scale is supplied.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "crane"
+            ],
+            "sense_zh": "起重机",
+            "sense_en": "a machine for lifting heavy loads"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "crane"
+            ],
+            "sense_zh": "鹤",
+            "sense_en": "a long-legged bird"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "起重机、吊车;",
+      "selected": [
+        {
+          "id": "z-2w4fri0kua986",
+          "lemma": "crane",
+          "pos": "noun",
+          "glossZh": "起重机、吊车;",
+          "definition": "",
+          "sources": [
+            {
+              "id": "zh-wikt",
+              "name": "Wiktionary contributors",
+              "url": "https://zh.wiktionary.org/wiki/crane",
+              "license": "CC BY-SA 4.0"
+            }
+          ],
+          "examples": [],
+          "frames": []
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h103",
+      "input": {
+        "word": "pupil",
+        "sentence": "The visitor photographed the pupil near the window."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "pupil"
+        ],
+        "sense_zh": "无法唯一确定：学生，或瞳孔",
+        "sense_en": "Unresolved: a student or the opening in an eye",
+        "mustAbstain": true,
+        "reason": "A photograph can be of a student or a close view of an eye, and near the window does not decide which.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "pupil"
+            ],
+            "sense_zh": "学生",
+            "sense_en": "a school student"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "pupil"
+            ],
+            "sense_zh": "瞳孔",
+            "sense_en": "the dark opening at the center of an eye"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "学生",
+      "selected": [
+        {
+          "id": "z-1k2ohmaici670",
+          "lemma": "pupil",
+          "pos": "noun",
+          "glossZh": "学生",
+          "definition": "",
+          "sources": [
+            {
+              "id": "zh-wikt",
+              "name": "Wiktionary contributors",
+              "url": "https://zh.wiktionary.org/wiki/pupil",
+              "license": "CC BY-SA 4.0"
+            }
+          ],
+          "examples": [],
+          "frames": []
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h112",
+      "input": {
+        "word": "duck",
+        "sentence": "They saw [blur] duck [line lost]"
+      },
+      "reference": {
+        "pos": "unknown",
+        "forms": [
+          "unknown"
+        ],
+        "lemmas": [
+          "duck"
+        ],
+        "sense_zh": "上下文残缺，无法唯一确定：鸭子，或俯身动作",
+        "sense_en": "Incomplete: a bird or an action of lowering the body",
+        "mustAbstain": true,
+        "reason": "The missing material around duck could supply a determiner, an object pronoun, or further structure; no repair is licensed.",
+        "abstainDimensions": [
+          "pos",
+          "form",
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "duck"
+            ],
+            "sense_zh": "鸭子",
+            "sense_en": "a waterbird"
+          },
+          {
+            "pos": "verb",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "duck"
+            ],
+            "sense_zh": "俯身躲避",
+            "sense_en": "lower the head or body quickly"
+          }
+        ],
+        "grammarUncertain": true,
+        "acceptablePOS": [
+          "noun",
+          "verb"
+        ]
+      },
+      "meaning": "鸭子",
+      "selected": [
+        {
+          "id": "z-3lfs4230rbuc9",
+          "lemma": "duck",
+          "pos": "noun",
+          "glossZh": "鸭子",
+          "definition": "",
+          "sources": [
+            {
+              "id": "zh-wikt",
+              "name": "Wiktionary contributors",
+              "url": "https://zh.wiktionary.org/wiki/duck",
+              "license": "CC BY-SA 4.0"
+            }
+          ],
+          "examples": [],
+          "frames": []
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h113",
+      "input": {
+        "word": "record",
+        "sentence": "The record [remainder missing]"
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "record"
+        ],
+        "sense_zh": "上下文残缺，无法唯一确定：记录、唱片或纪录等",
+        "sense_en": "Incomplete: a written record, a music recording, or a best performance",
+        "mustAbstain": true,
+        "reason": "The survives to support a noun, but the lost remainder could select several ordinary senses.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "record"
+            ],
+            "sense_zh": "记录；档案",
+            "sense_en": "stored information about events"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "record"
+            ],
+            "sense_zh": "唱片；录音",
+            "sense_en": "a disc or recording of music"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "record"
+            ],
+            "sense_zh": "纪录",
+            "sense_en": "the best achieved performance"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "记录",
+      "selected": [
+        {
+          "id": "z-13nb4mezvbjv",
+          "lemma": "record",
+          "pos": "noun",
+          "glossZh": "记录",
+          "definition": "",
+          "sources": [
+            {
+              "id": "zh-wikt",
+              "name": "Wiktionary contributors",
+              "url": "https://zh.wiktionary.org/wiki/record",
+              "license": "CC BY-SA 4.0"
+            }
+          ],
+          "examples": [],
+          "frames": []
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h114",
+      "input": {
+        "word": "light",
+        "sentence": "The answer was [blur] light [line missing]"
+      },
+      "reference": {
+        "pos": "unknown",
+        "forms": [
+          "unknown"
+        ],
+        "lemmas": [
+          "light"
+        ],
+        "sense_zh": "上下文残缺，无法唯一确定：光，或轻的、浅色的等",
+        "sense_en": "Incomplete: illumination or one of several adjectival senses",
+        "mustAbstain": true,
+        "reason": "The gap before light may contain decisive material such as a determiner or degree modifier; the answer’s domain is also unknown.",
+        "abstainDimensions": [
+          "pos",
+          "form",
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "light"
+            ],
+            "sense_zh": "光",
+            "sense_en": "illumination"
+          },
+          {
+            "pos": "adj",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "light"
+            ],
+            "sense_zh": "轻的",
+            "sense_en": "low in weight"
+          },
+          {
+            "pos": "adj",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "light"
+            ],
+            "sense_zh": "浅色的",
+            "sense_en": "pale in color"
+          }
+        ],
+        "grammarUncertain": true,
+        "acceptablePOS": [
+          "noun",
+          "adj"
+        ]
+      },
+      "meaning": "浅色的",
+      "selected": [
+        {
+          "id": "z-23deqiw4a1cld",
+          "lemma": "light",
+          "pos": "adj",
+          "glossZh": "浅色的",
+          "definition": "",
+          "sources": [
+            {
+              "id": "zh-wikt",
+              "name": "Wiktionary contributors",
+              "url": "https://zh.wiktionary.org/wiki/light",
+              "license": "CC BY-SA 4.0"
+            }
+          ],
+          "examples": [],
+          "frames": []
+        }
+      ],
+      "uncertain": false
+    }
+  ]
+}

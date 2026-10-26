@@ -1,0 +1,393 @@
+{
+  "method": "Development reference comparison, not Qwen self-scoring or human certification.",
+  "rows": [
+    {
+      "id": "h101",
+      "input": {
+        "word": "seal",
+        "sentence": "They examined the seal before the visitors arrived."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "seal"
+        ],
+        "sense_zh": "无法唯一确定：海豹、封口物，或印章印记",
+        "sense_en": "Unresolved: the animal, a closure, or an official mark",
+        "mustAbstain": true,
+        "reason": "Examine and visitors provide no reliable domain cue; several common noun senses remain possible.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "seal"
+            ],
+            "sense_zh": "海豹",
+            "sense_en": "a marine mammal"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "seal"
+            ],
+            "sense_zh": "密封物；封条",
+            "sense_en": "a closure preventing access or leakage"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "seal"
+            ],
+            "sense_zh": "印章；印记",
+            "sense_en": "an official stamped impression or device"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "一种生活在水边的哺乳动物。",
+      "selected": [
+        {
+          "id": "e-2u6w68lnh6q59",
+          "lemma": "seal",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "A mammal that lives in watch."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h104",
+      "input": {
+        "word": "can",
+        "sentence": "Those workers can fish."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "can"
+        ],
+        "sense_zh": "无法唯一确定：能够或获准捕鱼，或把鱼装罐",
+        "sense_en": "Unresolved: a modal about fishing, or preserving fish in cans",
+        "mustAbstain": true,
+        "reason": "Fish can be a bare verb after modal can or a noun object after lexical can; no context chooses a parse.",
+        "abstainDimensions": [
+          "sense",
+          "grammatical_role"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "verb",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "can"
+            ],
+            "sense_zh": "能够；可以",
+            "sense_en": "a modal expressing ability or permission to fish"
+          },
+          {
+            "pos": "verb",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "can"
+            ],
+            "sense_zh": "把鱼装罐保存",
+            "sense_en": "preserve fish in cans"
+          }
+        ],
+        "grammarUncertain": true,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "那些工人能够捕鱼。",
+      "selected": [
+        {
+          "id": "e-3jbvq2a6e2z3u",
+          "lemma": "can",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "If someone can do something, they are able to do it."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h107",
+      "input": {
+        "word": "read",
+        "sentence": "By noon, we had read it twice.",
+        "previous": "The new notice went up at nine this morning."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past_participle"
+        ],
+        "lemmas": [
+          "read"
+        ],
+        "sense_zh": "阅读了；已经读过",
+        "sense_en": "read written material before a past reference time",
+        "mustAbstain": false,
+        "reason": "Had explicitly selects a past participle; the previous sentence supplies the written referent.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "看并理解",
+      "selected": [
+        {
+          "id": "e-1vz1epun889x6",
+          "lemma": "read",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "Someone is reading when they are looking at a book or other writing and understanding what it says."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h108",
+      "input": {
+        "word": "can",
+        "sentence": "Every autumn, the workers can fresh peaches for the village shop."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "can"
+        ],
+        "sense_zh": "把……装罐保存",
+        "sense_en": "preserve food in cans",
+        "mustAbstain": false,
+        "reason": "Fresh peaches is a noun object and there is no bare verb after can, so can is lexical rather than modal.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "能够",
+      "selected": [
+        {
+          "id": "e-3jbvq2a6e2z3u",
+          "lemma": "can",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "If someone can do something, they are able to do it."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h109",
+      "input": {
+        "word": "charge",
+        "sentence": "The driver checked the charge [scan ends]"
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "charge"
+        ],
+        "sense_zh": "上下文残缺，无法唯一确定：电量、费用或指控等",
+        "sense_en": "Incomplete: charge could refer to electrical energy, a fee, an accusation, or another common noun sense",
+        "mustAbstain": true,
+        "reason": "The lost continuation may contain the decisive complement; checked alone does not identify the intended charge.",
+        "abstainDimensions": [
+          "sense"
+        ],
+        "acceptableSenses": [
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "charge"
+            ],
+            "sense_zh": "电量",
+            "sense_en": "stored electrical energy"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "charge"
+            ],
+            "sense_zh": "费用",
+            "sense_en": "a price or fee"
+          },
+          {
+            "pos": "noun",
+            "forms": [
+              "base"
+            ],
+            "lemmas": [
+              "charge"
+            ],
+            "sense_zh": "指控",
+            "sense_en": "a formal accusation"
+          }
+        ],
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "充电",
+      "selected": [
+        {
+          "id": "e-1jnal70sdnd42",
+          "lemma": "charge",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "When you charge (up) a battery, or when you charge (up) something that has a battery, you put electrical energy into it to be stored."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h117",
+      "input": {
+        "word": "bank",
+        "sentence": "He sat on the bank [bottom edge cut]",
+        "previous": "The river had flooded the footpath overnight."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "bank"
+        ],
+        "sense_zh": "河岸",
+        "sense_en": "land at the edge of a river",
+        "mustAbstain": false,
+        "reason": "The previous sentence establishes a flooded river and footpath; the missing ending does not erase that local sense cue.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "河岸",
+      "selected": [
+        {
+          "id": "e-1m5f9w0v249sb",
+          "lemma": "bank",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "sloping land (especially the slope beside a body of water)"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h118",
+      "input": {
+        "word": "charged",
+        "sentence": "The technician has charged the tablet to 80 per[scan ends]"
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past_participle"
+        ],
+        "lemmas": [
+          "charge"
+        ],
+        "sense_zh": "给……充电",
+        "sense_en": "supply a battery-powered device with electrical energy",
+        "mustAbstain": false,
+        "reason": "Has fixes participial form, and tablet plus a numerical charging level fixes electrical charging without completing the cut word.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "给平板电脑充电",
+      "selected": [
+        {
+          "id": "e-1jnal70sdnd42",
+          "lemma": "charge",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "When you charge (up) a battery, or when you charge (up) something that has a battery, you put electrical energy into it to be stored."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h119",
+      "input": {
+        "word": "ran",
+        "sentence": "The repair shop ran out of spare f[edge cut]"
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "run",
+          "run out"
+        ],
+        "sense_zh": "用尽；耗尽库存",
+        "sense_en": "exhaust a supply",
+        "mustAbstain": false,
+        "reason": "The intact ran out of structure selects depletion; identifying the truncated spare item is unnecessary.",
+        "contextualExpression": "run out of",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "用尽了",
+      "selected": [
+        {
+          "id": "e-4gmj9spwwk7y",
+          "lemma": "run out",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "exhaust the supply of"
+        }
+      ],
+      "uncertain": false
+    }
+  ]
+}

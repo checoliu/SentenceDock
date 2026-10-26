@@ -146,3 +146,7 @@ python3 scripts/build_dictionary.py /path/to/raw-wiktextract-data.jsonl.gz
 ### V0.3.5.1 质量与安全修复
 
 本地Qwen实验增加独立词头/词形校验、歧义弃答及可逐项撤销的OCR差异预览。保留原词库、学习数据、OCR拼接与声线。正常学习默认AI关闭；[逐项质量及资源验收](docs/V0351-VALIDATION.md)包含原始输出、剩余错误和隔离截图。
+
+### V0.3.5.2 语境义项与准入
+
+独立本地AI实验页增加真实词典候选选择、通用中文义与当前句义分层、可选相邻上下文、缺损弃答和失败保留候选。原始学习数据、音标、声线及OCR拼接不改。正常学习AI仍默认关闭，模型结果仅供核对。[质量准入与真实性能](docs/V0352-VALIDATION.md)。

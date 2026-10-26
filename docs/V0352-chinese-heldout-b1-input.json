@@ -1,0 +1,425 @@
+{
+  "method": "Development reference semantic comparison; no human certification or Qwen self-score.",
+  "rows": [
+    {
+      "id": "h061",
+      "input": {
+        "word": "train",
+        "sentence": "The last train to the coast was already full when we arrived."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "train"
+        ],
+        "sense_zh": "火车；列车",
+        "sense_en": "a railway vehicle or connected set of railway vehicles",
+        "mustAbstain": false,
+        "reason": "A journey to the coast and being full identify a passenger train.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "一列长车，由许多车厢连接而成。火车在轨道上运行。",
+      "selected": [
+        {
+          "id": "e-3c0gcd53ng9ey",
+          "lemma": "train",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "A long vehicle with many cars that are joined together. A train runs on a track."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h062",
+      "input": {
+        "word": "train",
+        "sentence": "The shelter will train volunteers to handle nervous dogs."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "train"
+        ],
+        "sense_zh": "训练；培训",
+        "sense_en": "teach people a practical skill",
+        "mustAbstain": false,
+        "reason": "Will plus a direct object and a skill infinitive identifies a teaching verb.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "会教导",
+      "selected": [
+        {
+          "id": "e-3q70k7xz3jvpi",
+          "lemma": "train",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "If you train someone, you teach them a particular skill."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h064",
+      "input": {
+        "word": "park",
+        "sentence": "Visitors must park their bicycles beyond the yellow line."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "park"
+        ],
+        "sense_zh": "停放",
+        "sense_en": "leave a vehicle in a designated place",
+        "mustAbstain": false,
+        "reason": "Must and the object bicycles identify the vehicle-placement action.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "将车辆驶入停车位",
+      "selected": [
+        {
+          "id": "e-p91ely40f6qm",
+          "lemma": "park",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "maneuver a vehicle into a parking space"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h066",
+      "input": {
+        "word": "plant",
+        "sentence": "The fraudster tried to plant false evidence in the manager’s drawer."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "plant"
+        ],
+        "sense_zh": "栽放；暗中放置以嫁祸",
+        "sense_en": "secretly put false evidence somewhere to mislead others",
+        "mustAbstain": false,
+        "reason": "False evidence and fraudster select covert placement, not growing a seed.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "在经理的抽屉里放置虚假证据",
+      "selected": [
+        {
+          "id": "e-1r9ogdionv7yk",
+          "lemma": "plant",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "place something or someone in a certain position in order to secretly observe or deceive"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h067",
+      "input": {
+        "word": "watch",
+        "sentence": "Her wristwatch stopped, so she borrowed a watch from her brother."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "watch"
+        ],
+        "sense_zh": "手表",
+        "sense_en": "a small personal timepiece",
+        "mustAbstain": false,
+        "reason": "A stopped wristwatch and a replacement establish the timepiece noun.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "一块手表",
+      "selected": [
+        {
+          "id": "e-1ruwmbwdictg6",
+          "lemma": "watch",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "A watch is a little clock on a person's arm near the person's hand, to measure time."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h068",
+      "input": {
+        "word": "watch",
+        "sentence": "From the kitchen window, you can watch the birds feeding on the wall."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "watch"
+        ],
+        "sense_zh": "观看；观察",
+        "sense_en": "look at something attentively over time",
+        "mustAbstain": false,
+        "reason": "Following can with birds as the object makes watch a perception verb.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "可以看见鸟在墙上吃东西。",
+      "selected": [
+        {
+          "id": "e-17y44wrprmjw3",
+          "lemma": "watch",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "To watch is to look for a long time or to look at somebody doing something."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h071",
+      "input": {
+        "word": "bow",
+        "sentence": "Spray washed over the bow as the small boat entered open water."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "bow"
+        ],
+        "sense_zh": "船首",
+        "sense_en": "the front end of a boat",
+        "mustAbstain": false,
+        "reason": "A boat and waves identify its front end; the intended pronunciation is /baʊ/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "船头",
+      "selected": [
+        {
+          "id": "e-3h0ugd845og9a",
+          "lemma": "bow",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "The front of a boat or ship."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h072",
+      "input": {
+        "word": "bow",
+        "sentence": "She tied a blue bow around the handle of the gift basket."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "bow"
+        ],
+        "sense_zh": "蝴蝶结",
+        "sense_en": "a decorative knot with loops",
+        "mustAbstain": false,
+        "reason": "Tying a decoration around a gift handle selects the looped knot; the pronunciation is /bəʊ/ or /boʊ/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "一个有两个环和松尾的结；用于系鞋带",
+      "selected": [
+        {
+          "id": "e-38yagcztdce3s",
+          "lemma": "bow",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "a knot with two loops and loose ends; used to tie shoelaces"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h075",
+      "input": {
+        "word": "read",
+        "sentence": "Every Friday, the volunteers read the shopping list aloud to the residents."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "read"
+        ],
+        "sense_zh": "朗读；读出",
+        "sense_en": "say written words aloud",
+        "mustAbstain": false,
+        "reason": "Every Friday indicates a recurring present action; the pronunciation is /riːd/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "朗读",
+      "selected": [
+        {
+          "id": "e-1ew45fipp05zx",
+          "lemma": "read",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "look at, interpret, and say out loud something that is written or printed"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h076",
+      "input": {
+        "word": "read",
+        "sentence": "Last night, the volunteers read the shopping list aloud before leaving."
+      },
+      "reference": {
+        "pos": "verb",
+        "forms": [
+          "past"
+        ],
+        "lemmas": [
+          "read"
+        ],
+        "sense_zh": "朗读；读出",
+        "sense_en": "said written words aloud",
+        "mustAbstain": false,
+        "reason": "Last night fixes past tense despite unchanged spelling; the pronunciation is /red/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "verb"
+        ]
+      },
+      "meaning": "朗读",
+      "selected": [
+        {
+          "id": "e-1ew45fipp05zx",
+          "lemma": "read",
+          "pos": "verb",
+          "glossZh": "",
+          "definition": "look at, interpret, and say out loud something that is written or printed"
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h078",
+      "input": {
+        "word": "row",
+        "sentence": "The neighbors had a noisy row over the blocked driveway."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "row"
+        ],
+        "sense_zh": "争吵；吵闹的争执",
+        "sense_en": "a loud argument",
+        "mustAbstain": false,
+        "reason": "Noisy and a disputed driveway select an argument; the pronunciation is /raʊ/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "一场吵闹的争执",
+      "selected": [
+        {
+          "id": "e-2tz7n9wmht8jl",
+          "lemma": "row",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "A row is a loud argument."
+        }
+      ],
+      "uncertain": false
+    },
+    {
+      "id": "h079",
+      "input": {
+        "word": "wound",
+        "sentence": "The nurse cleaned the wound before putting on a fresh dressing."
+      },
+      "reference": {
+        "pos": "noun",
+        "forms": [
+          "base"
+        ],
+        "lemmas": [
+          "wound"
+        ],
+        "sense_zh": "伤口",
+        "sense_en": "an injury that damages the skin or flesh",
+        "mustAbstain": false,
+        "reason": "A nurse, cleaning, and dressing establish an injury; the pronunciation is /wuːnd/.",
+        "grammarUncertain": false,
+        "acceptablePOS": [
+          "noun"
+        ]
+      },
+      "meaning": "伤口",
+      "selected": [
+        {
+          "id": "e-1i8mrg6k4iu4b",
+          "lemma": "wound",
+          "pos": "noun",
+          "glossZh": "",
+          "definition": "an injury to living tissue (especially an injury involving a cut or break in the skin)"
+        }
+      ],
+      "uncertain": false
+    }
+  ]
+}

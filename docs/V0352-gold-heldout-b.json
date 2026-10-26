@@ -1,0 +1,740 @@
+{
+  "method": "Codex 开发助手盲语义审核（非独立真人认证）。唯一语义输入为 docs/V0352-candidate-audit.json 中 heldout h061–h120；逐行阅读参考 sense_zh/sense_en、原句及提供的前后文，并核对每个完整候选的源 ID、lemma、POS、zh/en。按实际显示文字和施受角色判断：完整核心语义进入 acceptableIDs；过宽、混义、不支持的附加条件或角色不匹配仅进入 partialIDs（不计正确）；其余候选不列入。mustAbstain 严格沿用冻结参考；为真时不列任何确定 ID。missingSource 仅表示可确定目标语义缺少完整来源，不替代语义拒答。未读取模型结果、pilot、prompt 或生产代码，未调用外部模型或网络；无关键词自动评分，脚本仅将逐条判断映射为真实源 ID 并作结构验证。",
+  "rows": [
+    {
+      "id": "h061",
+      "acceptableIDs": [
+        "e-3c0gcd53ng9ey",
+        "e-vds9l1ssebmo"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "列车两项完整释义均可；其余为列队、事件链、裙摆、齿轮或训练等义。"
+    },
+    {
+      "id": "h062",
+      "acceptableIDs": [
+        "e-3q70k7xz3jvpi",
+        "e-3kw2gkuq7pkz2",
+        "e-1xbymu5zcsuu2",
+        "e-1i2s1i9n87456"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "培训志愿者掌握技能；教技能、训练培养及为角色教育的使役义可用，受训、自控、运动操练等另义不取。"
+    },
+    {
+      "id": "h063",
+      "acceptableIDs": [
+        "z-3rlgvqk15zgg",
+        "e-kx4ielctyke9",
+        "e-uko1u2g0u2se"
+      ],
+      "partialIDs": [
+        "e-39u54albacelw"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "公园、户外游憩区和城市开放休闲地覆盖核心；自然状态公共保护地未明确休闲用途，仅部分吻合。"
+    },
+    {
+      "id": "h064",
+      "acceptableIDs": [
+        "e-330fk41snit2v",
+        "e-p91ely40f6qm"
+      ],
+      "partialIDs": [
+        "e-2gn1kdis806k3"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "两项停放车辆义完整；place temporarily 过宽，缺少车辆及停放核心。"
+    },
+    {
+      "id": "h065",
+      "acceptableIDs": [
+        "z-1szkkx8zv2tec",
+        "e-1h2g1s37qc68r",
+        "e-8y1nauasfkw6"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "厂房、factory、工业劳动建筑均为水泥工厂；植物、机台及其他动词不符。"
+    },
+    {
+      "id": "h066",
+      "acceptableIDs": [
+        "e-1r9ogdionv7yk"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "暗中安放以欺骗的动词完整覆盖假证据栽放；固定、种植、奠基等非本义。"
+    },
+    {
+      "id": "h067",
+      "acceptableIDs": [
+        "z-1nf0uq4o7idui",
+        "e-1ruwmbwdictg6",
+        "e-3ry6w443d1298"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "表、腕上计时器与小型便携计时器均指替代手表；值班和监视等不符。"
+    },
+    {
+      "id": "h068",
+      "acceptableIDs": [
+        "z-39edsntzksrd8",
+        "e-17y44wrprmjw3",
+        "e-2hbcdaqfxc832",
+        "e-fp3ngjpn2dz5"
+      ],
+      "partialIDs": [
+        "z-16xdbi5t1j7wj",
+        "z-3vymxt965dsh5",
+        "e-3sey2luafbj47",
+        "e-3b0bu1nvft84q",
+        "e-1zfyjea64rz5r"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "注意看、长时间看、专注看和不介入观察可用；注意/看、眼或心跟随、see or watch、观察或测定均过宽或混义。"
+    },
+    {
+      "id": "h069",
+      "acceptableIDs": [
+        "z-24oz39hsa71fl",
+        "e-1w8vwofq06ua2",
+        "e-3k0rbu09put6g"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "风及移动空气两项完整；呼吸、趋势、缠绕等均非本句。"
+    },
+    {
+      "id": "h070",
+      "acceptableIDs": [
+        "z-1040dxv2v461r",
+        "e-10bzscf8qm8u1"
+      ],
+      "partialIDs": [
+        "e-3ktc44osgicpm",
+        "e-37bacw4y4d2pn"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "缠绕及 coil around 完整；wrap and make tight 与 loosely 冲突，泛指螺旋运动也不足以完整表达绕卷。"
+    },
+    {
+      "id": "h071",
+      "acceptableIDs": [
+        "e-3h0ugd845og9a",
+        "e-2xpxpxkqfxjeh"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "船或船舶前部完整对应船首；弓、结、乐器弓、鞠躬等不符。"
+    },
+    {
+      "id": "h072",
+      "acceptableIDs": [
+        "e-bt4u8jqaic4s",
+        "e-38yagcztdce3s"
+      ],
+      "partialIDs": [
+        "e-1zwbtyrotwai7"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "双环结两项覆盖蝴蝶结；decorative interlacing of ribbons 缺少环结结构，过宽。"
+    },
+    {
+      "id": "h073",
+      "acceptableIDs": [
+        "z-1iy12pc12btji",
+        "e-267a3jfz2sf0m",
+        "e-vionbbrjvr8w"
+      ],
+      "partialIDs": [
+        "e-3kufio3ea06r4",
+        "e-3unknp4i1r71a"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "接近、相似及程度相近可描述估值；仅范围/接触近及空间时间近不足以锁定数值接近。"
+    },
+    {
+      "id": "h074",
+      "acceptableIDs": [
+        "z-3n4jl4v08emmt",
+        "e-1adt5ku5e8pg4",
+        "e-2cy7d8qwgs6hi",
+        "e-2p84d2fq3pl45"
+      ],
+      "partialIDs": [
+        "e-35v5fhtuvr517",
+        "e-7wu59zoivnon"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "关、由开变关、使通道关闭和阻止进入覆盖入口关闭；become closed 未表达使役，fill or stop up 混合泛化。"
+    },
+    {
+      "id": "h075",
+      "acceptableIDs": [
+        "z-1a68ut0pulrrd",
+        "e-1ew45fipp05zx"
+      ],
+      "partialIDs": [
+        "z-30akwaswxwta8",
+        "z-3gdf8uvw2uxmv",
+        "z-27kc5xu5duldk",
+        "e-1vz1epun889x6",
+        "e-2s5agkgp8s5wm"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "朗读及明确 say out loud 完整；看、阅读、理解内容和解释印刷文字均缺少读出声音的核心。"
+    },
+    {
+      "id": "h076",
+      "acceptableIDs": [
+        "z-1a68ut0pulrrd",
+        "e-1ew45fipp05zx"
+      ],
+      "partialIDs": [
+        "z-30akwaswxwta8",
+        "z-3gdf8uvw2uxmv",
+        "z-27kc5xu5duldk",
+        "e-1vz1epun889x6",
+        "e-2s5agkgp8s5wm"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "过去时朗读与现在时共享同一语义来源；只有朗读/说出文字完整，普通理解文字候选仅部分。"
+    },
+    {
+      "id": "h077",
+      "acceptableIDs": [
+        "z-nc9ntdhc71we",
+        "z-31fm6pawlso7b",
+        "z-1c2dheg1yw8th",
+        "e-k7q432soqooa",
+        "e-2qg5c2wfsx8kg"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "列、排、行及离散对象排成一线均可；连续条带、符号数组、砌筑层及争吵等另义不取。"
+    },
+    {
+      "id": "h078",
+      "acceptableIDs": [
+        "e-2tz7n9wmht8jl",
+        "e-1didin0v5c2uf"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "loud argument 和 angry dispute 均覆盖吵闹争执；行列、划船等不符。"
+    },
+    {
+      "id": "h079",
+      "acceptableIDs": [
+        "e-3s6wx2p6bh3zd",
+        "e-1i8mrg6k4iu4b"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "皮肤伤痕及活组织损伤完整覆盖护理的伤口；战争伤亡、感情伤害和 wind 词形来源不符。"
+    },
+    {
+      "id": "h080",
+      "acceptableIDs": [
+        "z-1040dxv2v461r",
+        "e-3ktc44osgicpm",
+        "e-10bzscf8qm8u1"
+      ],
+      "partialIDs": [
+        "e-37bacw4y4d2pn"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "缠绕、wrap around、coil around 均对应围巾绕花瓶；泛指弯曲/螺旋运动过宽。"
+    },
+    {
+      "id": "h081",
+      "acceptableIDs": [
+        "e-17lovxflt6yfy",
+        "e-335fstrpb77i5"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "缺水少植物的荒地与干旱少植被地均为沙漠；应得待遇和抛弃不符。"
+    },
+    {
+      "id": "h082",
+      "acceptableIDs": [
+        "e-2q7hx8u78w651",
+        "e-2pb6gwnqnhjkf"
+      ],
+      "partialIDs": [
+        "e-9ul47tuz8lc0"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "abandon/forsake 与抛弃依靠自己的人完整；leave behind 过宽，未表达弃置依赖者。"
+    },
+    {
+      "id": "h083",
+      "acceptableIDs": [
+        "z-1hja976ao8cxz",
+        "e-ubbloawvy8id"
+      ],
+      "partialIDs": [
+        "e-3gsrddup0af99",
+        "e-2la15zt4x646s",
+        "e-38icn0tu1mf16",
+        "e-6g0rkntm632p"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "无聊及没有有趣事情的体验者状态完整；厌世/因反复接触而厌倦有额外原因，使别人无聊的根动词角色反转，不算完整。"
+    },
+    {
+      "id": "h084",
+      "acceptableIDs": [
+        "e-1pk2pnpaldt43",
+        "e-1y323hakw0tws",
+        "e-38icn0tu1mf16",
+        "e-6g0rkntm632p"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "乏味、令人精神疲惫及使人无聊都保持手册为原因的角色；钻孔等另义不取。"
+    },
+    {
+      "id": "h085",
+      "acceptableIDs": [
+        "e-128tm76r512o0",
+        "e-3sdxua79niiyv",
+        "e-n42s8x6wm90j"
+      ],
+      "partialIDs": [
+        "e-4p2mc5m4735h",
+        "e-1do3i8dkn62wd"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "无精力需休息、精力耗尽及 become tired 保持疲劳体验者；exhaust or get tired 混合施受且附条件，deplete 过宽。"
+    },
+    {
+      "id": "h086",
+      "acceptableIDs": [
+        "e-fm9i8s4wnzk9"
+      ],
+      "partialIDs": [
+        "e-4p2mc5m4735h",
+        "e-1do3i8dkn62wd"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "producing exhaustion 完整描述搬箱活动致疲劳；exhaust or get tired 混合使役/体验者，deplete 缺少疲劳核心。"
+    },
+    {
+      "id": "h087",
+      "acceptableIDs": [
+        "e-2we6qbxptomdk",
+        "e-t6k0duuflj3q"
+      ],
+      "partialIDs": [
+        "e-39zbittjkkxjv",
+        "e-98jpx1fzxtrj"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "担忧与忧虑状态完整；concerns a person 的致担忧角色与父母状态相反，be on the mind of 又不限定担忧。"
+    },
+    {
+      "id": "h088",
+      "acceptableIDs": [
+        "e-2doqvfvukwmo5"
+      ],
+      "partialIDs": [
+        "e-11geyupnqmtqn",
+        "e-166wbaqry937u",
+        "e-1ujxpo8xd9r51"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "involved/affected/claim/share 精确指相关部门；interested or involved 混合兴趣与参与，is about/be relevant to 仅给一般关系，未直接显示部门受涉及的状态。"
+    },
+    {
+      "id": "h089",
+      "acceptableIDs": [
+        "z-2vk0uikxviu5q",
+        "z-2x33e22vvbifh",
+        "e-2rt6fa0296fnl",
+        "e-223ktnh45qc7p",
+        "e-9z47wvnost4q",
+        "e-2v1na0vvmunwk"
+      ],
+      "partialIDs": [
+        "z-12h716pvdsp4r",
+        "z-1uy7gbqvt70ui",
+        "z-3g7uqxn9t9ury",
+        "e-2shf6ls2sw9vl",
+        "e-6bvfue8ob7vy",
+        "e-3f4u3ebufthd7"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "坏了、因损坏而不正常、out of working order 及机器停止工作保持扫描仪状态；烂/破坏过泛，render/cause failure 是使役，literal or metaphorical breakdown 混义；碎裂、破产等另义不取。"
+    },
+    {
+      "id": "h090",
+      "acceptableIDs": [
+        "e-3kbxbinw0rrqj",
+        "e-jvvs8d2fza8q"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "流体成流移动和液体流动义覆盖 running water；机器运行、奔跑及其他 run 义均不符。"
+    },
+    {
+      "id": "h091",
+      "acceptableIDs": [
+        "e-27h87uhy12ks5",
+        "e-1dxppuu56sng5",
+        "e-bjioo4ubgdm2"
+      ],
+      "partialIDs": [
+        "e-2wbjcxzwwnz9d",
+        "e-2fg26i1z2n2xp"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "找不到及 be absent 对应页缺失；nonexistent 过强，be without 的缺少者角色与缺失页不一致。"
+    },
+    {
+      "id": "h092",
+      "acceptableIDs": [
+        "e-1pa9smw5fgtg7",
+        "e-1qyz9t27ue03c",
+        "e-3c4j2843m90kv"
+      ],
+      "partialIDs": [
+        "e-qcpqw1ik3fhj",
+        "e-2bf5b0jaoep71"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "显示成功可能及未来向好完整；encouraging/confidence 和 give grounds for expectations 未限定成功前景。"
+    },
+    {
+      "id": "h093",
+      "acceptableIDs": [
+        "e-30ly4yc1gfb2f",
+        "e-qzi2723pfs9t"
+      ],
+      "partialIDs": [
+        "e-e4ew6me3kx1e"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "唤起深情及引起同情完整覆盖救援叙述感人；emotional or cognitive impact 混入认知影响。"
+    },
+    {
+      "id": "h094",
+      "acceptableIDs": [
+        "e-9q1y5nm3c8u3",
+        "e-wxuszrr25uff"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "寡言不谈感受与克制内敛完整；预订、留作将来及名词 reserve 不能代替本句人格形容词。"
+    },
+    {
+      "id": "h095",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：her 可属格接鸭子，也可宾格接俯身动作；两种候选均已核对，不能指定确定 ID。"
+    },
+    {
+      "id": "h096",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：可为探亲活动或来访亲戚；活动、访问、停留等全部候选已核对，句子不排除任一解析。"
+    },
+    {
+      "id": "h097",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：驾驶飞机和正在飞行的飞机均成立；驾驶与空中移动来源齐备，仍不能给确定 ID。"
+    },
+    {
+      "id": "h098",
+      "acceptableIDs": [
+        "z-3gdf8uvw2uxmv",
+        "e-1vz1epun889x6",
+        "e-2s5agkgp8s5wm"
+      ],
+      "partialIDs": [
+        "z-30akwaswxwta8",
+        "z-27kc5xu5duldk",
+        "z-1a68ut0pulrrd",
+        "e-1ew45fipp05zx",
+        "e-3ewhtvlicno6u"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "词义可确定为理解书面通知，时态/读音不确定不触发语义拒答；看/理解语言过宽，朗读额外添加了未给出的声音条件。"
+    },
+    {
+      "id": "h099",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：银行与河岸候选均有完整来源；等待/旁边不能决定哪一种。"
+    },
+    {
+      "id": "h100",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：棚中的蝙蝠和存放的球棒均可；全部动物/器具/其他候选已核对，不给确定 ID。"
+    },
+    {
+      "id": "h101",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：海豹、封口和印章等完整来源同时存在；examine 不足以分义，损坏的 simple 释义也不能消除其他来源。"
+    },
+    {
+      "id": "h102",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：鹤与起重机各有明确来源；墙外可见不提供足够尺度或行为线索。"
+    },
+    {
+      "id": "h103",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：学生和瞳孔均有完整来源，拍摄及窗边不足以唯一分义。"
+    },
+    {
+      "id": "h104",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：can 可为能力/许可情态，也可为把鱼装罐；所有候选已核对，fish 的词类解析未定。"
+    },
+    {
+      "id": "h105",
+      "acceptableIDs": [
+        "z-1i5sl63j6p0o0",
+        "e-bgkrhy5me3il",
+        "e-115p1f7df5e3o"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "前后枝条接近和险些击中明确俯身避让；低头躲避与快速下移身体三项均完整。"
+    },
+    {
+      "id": "h106",
+      "acceptableIDs": [
+        "e-164p03xqfe7bx",
+        "e-30o11l5g6iid0"
+      ],
+      "partialIDs": [
+        "e-1qr3poqzchbq3",
+        "e-2rra7j21y1js0",
+        "e-19v46sm6s6rus",
+        "e-rb8j0xbc5wzf"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "pay a brief visit/stay as a guest 保持工程师作为临时访客；meet/see 过宽，temporary stay 为名词，official/professional visit 附加未证实用途。"
+    },
+    {
+      "id": "h107",
+      "acceptableIDs": [
+        "z-3gdf8uvw2uxmv",
+        "e-1vz1epun889x6",
+        "e-2s5agkgp8s5wm"
+      ],
+      "partialIDs": [
+        "z-30akwaswxwta8",
+        "z-27kc5xu5duldk",
+        "z-1a68ut0pulrrd",
+        "e-1ew45fipp05zx",
+        "e-3ewhtvlicno6u"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "通知与 had 锁定已读书面材料；普通阅读完整，看/理解过宽，朗读条件未被语境支持。"
+    },
+    {
+      "id": "h108",
+      "acceptableIDs": [
+        "e-354lt07ehc5yf",
+        "e-qotp4egqqwhj"
+      ],
+      "partialIDs": [],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "put in a can/jar to keep 与 preserve in can/tin 完整覆盖罐藏桃子；情态义及容器名词不符。"
+    },
+    {
+      "id": "h109",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：扫描丢失补语，电量/费用/指控等均有完整候选；不以 driver 猜测确定义项。"
+    },
+    {
+      "id": "h110",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：宾语及结果短语缺失，放置/设定/确定等来源同时可行；不补写缺失对象。"
+    },
+    {
+      "id": "h111",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：残片既支持鱼，也支持低音及低音乐器来源；没有足够领域线索决定词义或读音。"
+    },
+    {
+      "id": "h112",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：duck 前后缺文，鸭子与俯身动作来源均完整；不擅自还原限定词或代词。"
+    },
+    {
+      "id": "h113",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：the 仅确定名词，记录/录音唱片/最好纪录等候选完整且并存。"
+    },
+    {
+      "id": "h114",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：缺文可容纳光或不同形容词义；全部 light/词形候选已核对，不能从 surviving answer 选义。"
+    },
+    {
+      "id": "h115",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：缺失宾语使脱下/移除与休假等解析未定；移除来源存在，但不可把 departing take off 唯一指定为当前义。"
+    },
+    {
+      "id": "h116",
+      "acceptableIDs": [],
+      "partialIDs": [],
+      "mustAbstain": true,
+      "missingSource": false,
+      "note": "参考要求拒答：制作与赚得等完整来源存在，丢失续文还可能改变短语；不补出 out 或对象。"
+    },
+    {
+      "id": "h117",
+      "acceptableIDs": [
+        "z-3ffat4uggn9w8",
+        "e-46opp8j6q7r5",
+        "e-1m5f9w0v249sb"
+      ],
+      "partialIDs": [
+        "z-3pcnije41mnxq"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "前句河流泛滥锁定河岸；岸/河边与水域斜岸三项完整，通用斜坡/垄埂过宽。"
+    },
+    {
+      "id": "h118",
+      "acceptableIDs": [
+        "e-1jnal70sdnd42",
+        "e-1kc8378ktd19t"
+      ],
+      "partialIDs": [
+        "z-2xklf12up8xr1",
+        "e-29ujg0ec0yohy"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "存入电能和电池反向电流充电完整；充电的 未显示技术员使役动作，provide device with necessary 过宽；净电荷不等同电池储能。"
+    },
+    {
+      "id": "h119",
+      "acceptableIDs": [
+        "e-4gmj9spwwk7y"
+      ],
+      "partialIDs": [
+        "e-1w5xp0iul38aw",
+        "e-2i9xaysa7m2jf",
+        "e-3e6582it7ngj"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "exhaust the supply of 完整匹配商店耗尽库存；simple past of run 仅词形，become used up/prove insufficient 把供给而非商店作主语。"
+    },
+    {
+      "id": "h120",
+      "acceptableIDs": [
+        "z-fphpgrikq68c",
+        "z-83kycgkfgdt6",
+        "e-1xpduvgomsatb",
+        "e-28nzy2me32yaf"
+      ],
+      "partialIDs": [
+        "z-28eucajia7dpk",
+        "e-1eh13xh5xhgfv",
+        "e-2fttv1lor8w5r"
+      ],
+      "mustAbstain": false,
+      "missingSource": false,
+      "note": "重量轻/轻便轻型/不重及低物理重量覆盖袋子轻；轻负担兼愉快、少费力及便于移动/载量少均不完整或混义。"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "method": "由不同于被测 Qwen 的开发助手按主集同一口径执行中文译文审核，非 Qwen 自评，非独立真人认证。本轮唯一读取的审核输入为 docs/V0352-chinese-supplement-input.json 的 7 条记录；逐条比较原句、固定参考、所选英文义项及当前 meaning，不按关键词命中判分。full 表示简明完整表达语境核心义；partial 表示核心尚在但整句化、混入主语宾语、附加多余义或语法、语义范围不准或译文不完整；wrong 表示核心错义或施受反转。允许已经选中的恰当短语义以简明短语呈现；源 ID 正确性另由冻结 gold 评判，不由本审核重判或修改。未调用被测模型、外部模型或网络。",
+  "rows": [
+    {
+      "id": "extra09",
+      "classification": "full",
+      "note": "“词汇”是 vocabulary 的简明准确中文，在 your vocabulary 的句中可自然指个人掌握的词汇；未把阅读、提高或其他句子成分混入。"
+    },
+    {
+      "id": "extra14",
+      "classification": "partial",
+      "note": "核心“去”正确，但 meaning 译了整句，加入“我们”“乘公交车”“上学”；不是当前 go 的简明词义，应概括为去/前往。"
+    },
+    {
+      "id": "extra15",
+      "classification": "partial",
+      "note": "“回家”与原句和选中 return home 义相符，但加入“她”“下班后”，扩成整句；这些主语及时间信息不属于当前词/已选短语的简明释义。"
+    },
+    {
+      "id": "extra16",
+      "classification": "full",
+      "note": "“返回家”虽不如“回家”自然，但准确而简明地表达已选 go home/return home 短语及参考允许的回家义；没有夹带我们、现在或无据完成状态。"
+    },
+    {
+      "id": "extra20",
+      "classification": "full",
+      "note": "“会”保留 would 的条件结果义，括号说明有能力时这一假设条件，与 if I could 及所选 conditional 释义一致；仍是简明情态词义，未误成过去习惯或必然将来。"
+    },
+    {
+      "id": "extra25",
+      "classification": "partial",
+      "note": "“尝试寻找或发现”保留寻找核心，但“尝试确定存在的”是悬空不完整译语，还混入确认存在这一较泛分支。丢失钥匙的语境需要查找位置，并非确认钥匙是否存在。"
+    },
+    {
+      "id": "extra26",
+      "classification": "partial",
+      "note": "“保存”正确表达保存信息的核心，但输出“请保存你的工作”整句，加入请求语气、你的及工作宾语；应简明释为保存/存储。"
+    }
+  ]
+}

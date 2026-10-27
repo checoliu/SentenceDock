@@ -1,0 +1,82 @@
+{
+  "version": "V0.3.9.2-icon-polish",
+  "status": "three-unapproved-candidates",
+  "integrated": false,
+  "baseline": "6a4dbe74e92acf5232a3709679686bcaf15fe3e0",
+  "round": "round-4",
+  "sizes": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "opticalSmallSizes": [
+    16,
+    32
+  ],
+  "concepts": [
+    {
+      "id": "a-soft-monogram",
+      "stem": "sd-a-soft-monogram",
+      "name": "Soft Monogram",
+      "label": "A",
+      "old": "a-soft-monogram",
+      "title": "更紧密的双字母，安静而有辨识度。",
+      "idea": "重画S的肩部与收笔，D的圆弧与之呼应；以共用基线和负空间建立关系。",
+      "strength": "最干净；小尺寸识别最直接；适合长期、多语言品牌。",
+      "risk": "产品语义较含蓄，辨识度需要长期品牌使用积累。",
+      "changes": [
+        "等比描边改为自制闭合轮廓",
+        "字形靠近、字面放大，顶部与底部光学校正",
+        "小尺寸加宽字间负空间"
+      ],
+      "bg": "#193e32",
+      "fg": "#fffefa"
+    },
+    {
+      "id": "b-sentence-bookmark",
+      "stem": "sd-b-sentence-bookmark",
+      "name": "Sentence / Bookmark",
+      "label": "B",
+      "old": "b-bookmark",
+      "title": "收藏不是附加符号，而是D的一部分。",
+      "idea": "书签由D的下部笔画自然延伸；完整的D字腔仍然闭合，保留SD的第一眼读法。",
+      "strength": "三版中产品含义最鲜明；摘录、保存、回顾的联系自然。",
+      "risk": "16px时书签缺口很轻，主要依靠SD识别；语义在32px以上更清楚。",
+      "changes": [
+        "移除分离的书签尾",
+        "D下部与书签一体成形，保留完整D字腔",
+        "平衡S、D与尾部的视觉重量"
+      ],
+      "bg": "#fffefa",
+      "fg": "#193e32"
+    },
+    {
+      "id": "c-dock-card",
+      "stem": "sd-c-dock-card",
+      "name": "Dock / Card",
+      "label": "C",
+      "old": "c-docked-card",
+      "title": "知识停靠在这里，去掉框里的框。",
+      "idea": "删除白色内卡片，让字母直接成为主体；只保留开放托座表达停靠关系。",
+      "strength": "工具感明确；开放轮廓轻于旧版套框；小图标仍有独立剪影。",
+      "risk": "托座是额外视觉层，16px比A稍密；需避免以后重新增加内框。",
+      "changes": [
+        "彻底删除内部白色卡片",
+        "字母放大并上提，托座改为低矮开放结构",
+        "移除浅绿装饰色，统一为两色"
+      ],
+      "bg": "#193e32",
+      "fg": "#fffefa"
+    }
+  ],
+  "originalHashes": {
+    "a-soft-monogram": "6dc93d7ca4eb441afbeafdddb477bfd7d62548dfeeb22563e86a798f258cde23",
+    "b-bookmark": "2134205476dd777e09b58363e6da04e6f57a6d34bc3089ee342695c979075f8b",
+    "c-docked-card": "b1c22cdfc0db607938b741149a238f9eadee7ec9528412d4aeafb129ffde2824"
+  },
+  "typography": "Icon masters are original filled geometry, no fonts. Lockups use local system fonts, editable web assets, not outlined print wordmarks."
+}

@@ -1,0 +1,1 @@
+document.querySelector('[data-theme-toggle]').addEventListener('click',e=>{const dark=document.body.dataset.review!=='ink';document.body.dataset.review=dark?'ink':'paper';e.currentTarget.setAttribute('aria-pressed',String(dark));e.currentTarget.textContent=dark?'切换浅色审阅背景':'切换深色审阅背景';});

@@ -237,3 +237,33 @@
 @media(max-width:700px){
  .product-v038.word-open .toast,body:has(.experience-dock .mini-learning-card:not(.closing)) .product-v038 .toast{top:64px;bottom:auto}
 }
+
+/* V0392: one calm capture workspace; the video is the functional surface. */
+.product-v038 .capture-card{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.product-v038 .capture-title{align-items:baseline;flex-wrap:wrap;gap:10px 18px;min-height:32px}
+.product-v038 .capture-title h2{font-size:20px;font-weight:550;letter-spacing:-.02em}
+.product-v038 .capture-title .status-pill{background:transparent;border:0;padding:0;color:#446347;font-size:12px}
+.product-v038 .capture-help,.product-v038 .capture-source-check{font-size:13px;line-height:1.75;color:#536a59;margin:10px 0}
+.product-v038 .capture-actions{gap:10px 14px;margin:18px 0}
+.product-v038 .capture-preview.show-preview{aspect-ratio:16/9;max-height:440px;background:#17352e;border-radius:12px;margin-top:16px}
+.product-v038 .capture-preview.show-preview video{width:100%;height:100%;object-fit:contain}
+.product-v038 .capture-tracking{font-size:13px;line-height:1.7;color:#456247;margin:12px 0;min-height:1.7em}
+.product-v038 .capture-details,.product-v038 .crop-advanced{margin:14px 0;color:#526a55}
+.product-v038 .capture-details summary,.product-v038 .crop-advanced summary{min-height:32px;cursor:pointer;line-height:1.8}
+.product-v038 .capture-status{font-size:13px;color:#50674f;line-height:1.75}
+.product-v038 .article-card .sentences{max-width:70ch}
+.product-v038 .article-meta{font-size:12px;color:#536b53}
+.product-v038 .meaning-group{margin:10px 0}
+.product-v038 .word-panel .panel-label{font-size:13px;color:#526b50}
+.product-v038 .accent-pair{gap:12px}
+.product-v038 .accent-play{column-gap:8px;padding-inline:6px}
+.product-v038 .accent-tools{margin-top:8px}
+.product-v038 .dplus-history .temporary-history-label{font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+ .product-v038 .capture-layout{padding-top:0}
+ .product-v038 .capture-title h2{font-size:18px}
+ .product-v038 .capture-preview.show-preview{border-radius:9px}
+ .product-v038 .capture-actions .text-button{min-height:36px}
+ .product-v038 .accent-pair{gap:6px}
+}
+@media(pointer:coarse){.product-v038 .panel-header .icon-button{width:44px;height:44px;min-height:44px}}

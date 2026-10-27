@@ -11,6 +11,7 @@ import type {SubtitleObservation} from "../sentence-history";
 import {setSpeechCaptureLoad} from "../speech/player";
 import {CropOverlay} from "./CropOverlay";
 import {loadCropPreference,saveCropPreference} from "../crop-geometry";
+import {captureStatus} from "../capture-status";
 import { HelpTip } from "./Hint";
 import type { SubtitleSnapshot } from "./SubtitleSentence";
 interface Props {
@@ -49,6 +50,7 @@ export function CaptureStudio({
     "共享字幕 · " + new Date().toLocaleString("zh-CN"),
   );
   const manuallyConfigured=useRef(false);
+  const [visible,setVisible]=useState(()=>!document.hidden);
   const [preview, setPreview] = useState(false);
   useEffect(() => {
     let active = true;
@@ -69,7 +71,7 @@ export function CaptureStudio({
     const stop = () => {
       void controller.stop();
     };
-    const returned=()=>{if(!document.hidden)void controller.checkEnvironment();};
+    const returned=()=>{setVisible(!document.hidden);if(!document.hidden)void controller.checkEnvironment();};
     document.addEventListener('visibilitychange',returned);
     window.addEventListener('pageshow',returned);
     window.addEventListener("pagehide", stop);
@@ -118,15 +120,9 @@ export function CaptureStudio({
       {renderFloating?.({state,subtitle:{text:state.text,frozen,sourceTitle:sourceTitle.trim()||"共享字幕"},onFreeze:()=>session.current?.freeze(),onResume:()=>session.current?.resume()})}
       <section className="capture-card">
         <div className="capture-title">
-          <h2>共享英文字幕画面</h2>
+          <h2>{active?"正在共享字幕画面":"选择英文字幕画面"}</h2>
           <span className="status-pill">
-            {state.ocrStatus==='failed'?'识别待重试':state.ocrStatus==='recovering'?'恢复中':state.ocrStatus==='paused'&&!frozen?'画面暂停':state.phase === "idle"
-              ? "未共享"
-              : state.phase === "starting"
-                ? "准备中"
-                : frozen
-                  ? "已冻结"
-                  : "实时识别"}
+            {captureStatus(state,visible)}
           </span>
         </div>
         <p className="capture-help">
@@ -183,7 +179,8 @@ export function CaptureStudio({
             打开自制字幕测试页 ↗
           </a>
         </div>
-        {active&&surface!=="browser"&&<p className="capture-help">窗口或屏幕预览可能递归，请将本页移出识别区域，必要时隐藏预览。</p>}
+        {active&&state.source&&<p className="capture-source-check">{state.source.kind==='browser'?'标签页':state.source.kind==='window'?'窗口':state.source.kind==='monitor'?'屏幕':'共享画面'}{state.source.width>0?` · ${state.source.width} × ${state.source.height}`:''} · 请核对预览中的字幕。浏览器不保证提供网页名称。</p>}
+        {active&&(surface==="window"||surface==="monitor")&&<p className="capture-help">窗口或屏幕预览可能递归，请将本页移出识别区域，必要时隐藏预览。</p>}
         {state.error && (
           <p className="inline-error" role="alert">
             {state.error}
@@ -222,7 +219,7 @@ export function CaptureStudio({
           <button type="button" className="button secondary" disabled={!active} onClick={()=>session.current?.setAutoLocate(!state.autoLocate)}>{state.autoLocate?'关闭自动定位':'自动寻找字幕'}</button>
           <button type="button" className="text-button" onClick={()=>manualRegion({...DEFAULT_CROP})}>重置区域</button>
         </div>
-        {state.trackingNotice&&<p role="status">{state.trackingNotice}</p>}
+        {state.trackingNotice&&!/暂时不可读|当前画面不可见/.test(state.trackingNotice)&&<p className="capture-tracking" role="status">{state.trackingNotice}</p>}
         <details className="crop-advanced"><summary>精确调整区域</summary><fieldset className="crop-controls">
           <legend>调整字幕区域 · 相对共享画面的百分比</legend>
           {(

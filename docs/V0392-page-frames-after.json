@@ -1,0 +1,481 @@
+{
+  "method": "Actual local ocr-test viewport screenshot pixels supplied via Canvas video track to unmodified capture/real Tesseract/UI. No strings injected into OCR/history. Not getDisplayMedia permission verification.",
+  "samples": [
+    {
+      "size": {
+        "width": 1440,
+        "height": 1000
+      },
+      "states": [
+        {
+          "phase": "live",
+          "text": "She went to the hospital.",
+          "error": "",
+          "notice": "字幕未变化；冻结后可点击单词。",
+          "accepted": 1,
+          "autoLocate": true,
+          "trackingNotice": "字幕区域已锁定；手动拖动可停止跟踪。",
+          "ocrStatus": "ready",
+          "source": {
+            "kind": "unknown",
+            "width": 1440,
+            "height": 1000
+          },
+          "modelStage": "initializing api",
+          "observation": {
+            "raw": "She went to the hospital.\n",
+            "text": "She went to the hospital.",
+            "confidence": 96,
+            "time": 1793091668105,
+            "sequence": 6
+          },
+          "ocrMs": 0,
+          "region": {
+            "x": 29.178217821782177,
+            "y": 66.975,
+            "width": 41.707213578500706,
+            "height": 10.216666666666683
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "at": 272.7199999988079,
+          "action": "init",
+          "ms": 104.69500002264977,
+          "text": "",
+          "timing": {
+            "initMs": 95.84000000357628,
+            "stages": {
+              "loading tesseract core": {
+                "startMs": 6.575000017881393,
+                "endMs": 17.400000005960464
+              },
+              "initializing tesseract": {
+                "startMs": 17.435000002384186,
+                "endMs": 32.70500001311302
+              },
+              "loading language traineddata": {
+                "startMs": 32.860000014305115,
+                "endMs": 80.6700000166893
+              },
+              "initializing api": {
+                "startMs": 80.90000000596046,
+                "endMs": 95.4500000178814
+              }
+            }
+          }
+        },
+        {
+          "at": 390.9399999976158,
+          "action": "locate",
+          "ms": 116.51000002026558,
+          "text": "She went to the hospital.\n\nYRTHMAFM: She went to the hospital.\n\n",
+          "timing": {
+            "encodeMs": 8.094999998807907,
+            "inferenceMs": 107.85500001907349,
+            "transferMs": 0.6599999964237213
+          }
+        },
+        {
+          "at": 513.6950000226498,
+          "action": "locate",
+          "ms": 77.73999997973442,
+          "text": "SentenceDock + Original learning scene\n",
+          "timing": {
+            "encodeMs": 4.205000013113022,
+            "inferenceMs": 73.4549999833107,
+            "transferMs": 0.6200000047683716
+          }
+        },
+        {
+          "at": 593.8050000071526,
+          "action": "recognize",
+          "ms": 32.485000014305115,
+          "text": "She went to the hospital.\n",
+          "timing": {
+            "encodeMs": 2.2150000035762787,
+            "inferenceMs": 30.21000000834465,
+            "transferMs": 0.18000000715255737
+          }
+        },
+        {
+          "at": 899.0750000178814,
+          "action": "locate",
+          "ms": 83.99500000476837,
+          "text": "She went to the hospital.\n\nYRTHMAFM: She went to the hospital.\n\n",
+          "timing": {
+            "encodeMs": 8.215000003576279,
+            "inferenceMs": 75.58500000834465,
+            "transferMs": 1.6199999749660492
+          }
+        },
+        {
+          "at": 989.2800000011921,
+          "action": "locate",
+          "ms": 72.24500000476837,
+          "text": "SentenceDock + Original learning scene\n",
+          "timing": {
+            "encodeMs": 3.1649999916553497,
+            "inferenceMs": 69,
+            "transferMs": 0.6500000059604645
+          }
+        },
+        {
+          "at": 4902.265000015497,
+          "action": "recognize",
+          "ms": 46.935000002384186,
+          "text": "She went to the hospital.\n",
+          "timing": {
+            "encodeMs": 4.590000003576279,
+            "inferenceMs": 42.189999997615814,
+            "transferMs": 0.5
+          }
+        },
+        {
+          "at": 6894.335000008345,
+          "action": "locate",
+          "ms": 71.46500000357628,
+          "text": "She went to the hospital.\n\nYRTHMAFM: She went to the hospital.\n\n",
+          "timing": {
+            "encodeMs": 5.075000017881393,
+            "inferenceMs": 66.29499998688698,
+            "transferMs": 0.9699999988079071
+          }
+        },
+        {
+          "at": 6968.564999997616,
+          "action": "recognize",
+          "ms": 29.305000007152557,
+          "text": "She went to the hospital.\n",
+          "timing": {
+            "encodeMs": 2.0350000262260437,
+            "inferenceMs": 27.224999994039536,
+            "transferMs": 0.20499998331069946
+          }
+        }
+      ]
+    },
+    {
+      "size": {
+        "width": 390,
+        "height": 1000
+      },
+      "states": [
+        {
+          "phase": "live",
+          "text": "She went to the hospital.",
+          "error": "",
+          "notice": "字幕未变化；冻结后可点击单词。",
+          "accepted": 1,
+          "autoLocate": true,
+          "trackingNotice": "字幕区域已锁定；手动拖动可停止跟踪。",
+          "ocrStatus": "ready",
+          "source": {
+            "kind": "unknown",
+            "width": 390,
+            "height": 1000
+          },
+          "modelStage": "initializing api",
+          "observation": {
+            "raw": "She went to the hospital.\n",
+            "text": "She went to the hospital.",
+            "confidence": 95,
+            "time": 1793091676969,
+            "sequence": 7
+          },
+          "ocrMs": 0,
+          "region": {
+            "x": 29.307692307692303,
+            "y": 27.399999999999995,
+            "width": 42.153846153846146,
+            "height": 7.1250000000000036
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "at": 264.09999999403954,
+          "action": "init",
+          "ms": 100.875,
+          "text": "",
+          "timing": {
+            "initMs": 94.98000001907349,
+            "stages": {
+              "loading tesseract core": {
+                "startMs": 6.820000022649765,
+                "endMs": 16.440000027418137
+              },
+              "initializing tesseract": {
+                "startMs": 16.49500000476837,
+                "endMs": 29.445000022649765
+              },
+              "loading language traineddata": {
+                "startMs": 29.655000001192093,
+                "endMs": 79.41000002622604
+              },
+              "initializing api": {
+                "startMs": 79.63000002503395,
+                "endMs": 94.76500001549721
+              }
+            }
+          }
+        },
+        {
+          "at": 374.7199999988079,
+          "action": "locate",
+          "ms": 227.59999999403954,
+          "text": "Wi Canvas Mf OCR\n\nLHFHEFH: She went to the hospital.\n\nMRIETER, Canvas MIBRMS RB TRIESIBR\n#55, FEE Chrome BAUAIZIN,\n\nBRRERXKRYEHNNEFEE, EASEHAERN\nHX Worker/ BIRR HERE, FELINE, FL\nf&. SILRBRIE.\n",
+          "timing": {
+            "encodeMs": 5.16499999165535,
+            "inferenceMs": 222.32499998807907,
+            "transferMs": 0.19999998807907104
+          }
+        },
+        {
+          "at": 609.5999999940395,
+          "action": "locate",
+          "ms": 100.06999999284744,
+          "text": "ME EH, RTRENNE.\n\nSorrsnaosk + Cran csraing oe\n\nShe went to the hospital.\n\nYRIFMAFH: She went to the hospital.\n",
+          "timing": {
+            "encodeMs": 2.7350000143051147,
+            "inferenceMs": 97.25999999046326,
+            "transferMs": 0.2199999988079071
+          }
+        },
+        {
+          "at": 712.419999986887,
+          "action": "recognize",
+          "ms": 19.305000007152557,
+          "text": "She went to the hospital.\n",
+          "timing": {
+            "encodeMs": 1.550000011920929,
+            "inferenceMs": 17.689999997615814,
+            "transferMs": 0.0350000262260437
+          }
+        },
+        {
+          "at": 869.2649999856949,
+          "action": "locate",
+          "ms": 195.47999998927116,
+          "text": "Wi Canvas Mf OCR\n\nLHFHEFH: She went to the hospital.\n\nMRIETER, Canvas MIBRMS RB TRIESIBR\n#55, FEE Chrome BAUAIZIN,\n\nBRRERXKRYEHNNEFEE, EASEHAERN\nHX Worker/ BIRR HERE, FELINE, FL\nf&. SILRBRIE.\n",
+          "timing": {
+            "encodeMs": 4.105000019073486,
+            "inferenceMs": 191.2699999809265,
+            "transferMs": 0.39499998092651367
+          }
+        },
+        {
+          "at": 1071.214999973774,
+          "action": "locate",
+          "ms": 92.84000000357628,
+          "text": "ME EH, RTRENNE.\n\nSorrsnaosk + Cran csraing oe\n\nShe went to the hospital.\n\nYRIFMAFH: She went to the hospital.\n",
+          "timing": {
+            "encodeMs": 2.830000013113022,
+            "inferenceMs": 89.93999999761581,
+            "transferMs": 0.21000000834465027
+          }
+        },
+        {
+          "at": 5382.734999984503,
+          "action": "recognize",
+          "ms": 38.939999997615814,
+          "text": "She went to the hospital.\n",
+          "timing": {
+            "encodeMs": 3.790000021457672,
+            "inferenceMs": 34.894999980926514,
+            "transferMs": 0.18000000715255737
+          }
+        },
+        {
+          "at": 7381.3499999940395,
+          "action": "locate",
+          "ms": 207.41499999165535,
+          "text": "Wi Canvas Mf OCR\n\nLHFHEFH: She went to the hospital.\n\nMRIETER, Canvas MIBRMS RB TRIESIBR\n#55, FEE Chrome BAUAIZIN,\n\nBRRERXKRYEHNNEFEE, EASEHAERN\nHX Worker/ BIRR HERE, FELINE, FL\nf&. SILRBRIE.\n",
+          "timing": {
+            "encodeMs": 7.08500000834465,
+            "inferenceMs": 200.1550000011921,
+            "transferMs": 0.5950000286102295
+          }
+        },
+        {
+          "at": 7595.584999978542,
+          "action": "locate",
+          "ms": 96.98000001907349,
+          "text": "ME EH, RTRENNE.\n\nSorrsnaosk + Cran csraing oe\n\nShe went to the hospital.\n\nYRIFMAFH: She went to the hospital.\n",
+          "timing": {
+            "encodeMs": 2.625,
+            "inferenceMs": 94.29499998688698,
+            "transferMs": 0.20499998331069946
+          }
+        },
+        {
+          "at": 7695.069999992847,
+          "action": "recognize",
+          "ms": 19.189999997615814,
+          "text": "She went to the hospital.\n",
+          "timing": {
+            "encodeMs": 1.729999989271164,
+            "inferenceMs": 17.41499999165535,
+            "transferMs": 0.034999996423721313
+          }
+        }
+      ]
+    },
+    {
+      "size": {
+        "width": 1440,
+        "height": 1600
+      },
+      "states": [
+        {
+          "phase": "live",
+          "text": "She went to the hospital.",
+          "error": "",
+          "notice": "字幕未变化；冻结后可点击单词。",
+          "accepted": 1,
+          "autoLocate": true,
+          "trackingNotice": "字幕区域已锁定；手动拖动可停止跟踪。",
+          "ocrStatus": "ready",
+          "source": {
+            "kind": "unknown",
+            "width": 1440,
+            "height": 1600
+          },
+          "modelStage": "initializing api",
+          "observation": {
+            "raw": "She went to the hospital.\n",
+            "text": "She went to the hospital.",
+            "confidence": 96,
+            "time": 1793091687458,
+            "sequence": 6
+          },
+          "ocrMs": 0,
+          "region": {
+            "x": 29.171644042232277,
+            "y": 40.7525,
+            "width": 41.746907993966815,
+            "height": 8.664166666666667
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "at": 269.9350000023842,
+          "action": "init",
+          "ms": 101.87000000476837,
+          "text": "",
+          "timing": {
+            "initMs": 94.88499999046326,
+            "stages": {
+              "loading tesseract core": {
+                "startMs": 7.824999988079071,
+                "endMs": 18.62000000476837
+              },
+              "initializing tesseract": {
+                "startMs": 18.679999977350235,
+                "endMs": 32.34499999880791
+              },
+              "loading language traineddata": {
+                "startMs": 32.54499998688698,
+                "endMs": 79.66999998688698
+              },
+              "initializing api": {
+                "startMs": 79.90999999642372,
+                "endMs": 94.66999998688698
+              }
+            }
+          }
+        },
+        {
+          "at": 383.2000000178814,
+          "action": "locate",
+          "ms": 228.40999999642372,
+          "text": "She went to the hospital.\n\nEE ED (EEE) EEE)\n\nSFI Sho wont to the Popa\nRETER, Canvas DAMMLARTHETSMRFIE, THR Chrome RIARBHE,\n\nBEREISHFUETIATRR, ESTUARIES ore RURARRREES, FEEIRN, FLA. FLURNAE.\n",
+          "timing": {
+            "encodeMs": 4.344999998807907,
+            "inferenceMs": 223.95999997854233,
+            "transferMs": 0.4449999928474426
+          }
+        },
+        {
+          "at": 618.5949999988079,
+          "action": "locate",
+          "ms": 64.56499999761581,
+          "text": "SentenceDock - Original learning scene\n\nShe went to the hospital.\n",
+          "timing": {
+            "encodeMs": 3.3799999952316284,
+            "inferenceMs": 61.10999998450279,
+            "transferMs": 0.49000000953674316
+          }
+        },
+        {
+          "at": 687.5750000178814,
+          "action": "recognize",
+          "ms": 34.04999998211861,
+          "text": "She went to the hospital.\n",
+          "timing": {
+            "encodeMs": 2.594999998807907,
+            "inferenceMs": 31.389999985694885,
+            "transferMs": 0.2549999952316284
+          }
+        },
+        {
+          "at": 880.0349999964237,
+          "action": "locate",
+          "ms": 197.65999999642372,
+          "text": "She went to the hospital.\n\nEE ED (EEE) EEE)\n\nSFI Sho wont to the Popa\nRETER, Canvas DAMMLARTHETSMRFIE, THR Chrome RIARBHE,\n\nBEREISHFUETIATRR, ESTUARIES ore RURARRREES, FEEIRN, FLA. FLURNAE.\n",
+          "timing": {
+            "encodeMs": 5,
+            "inferenceMs": 192.55999997258186,
+            "transferMs": 0.6949999928474426
+          }
+        },
+        {
+          "at": 1085.0699999928474,
+          "action": "locate",
+          "ms": 60.35000002384186,
+          "text": "SentenceDock - Original learning scene\n\nShe went to the hospital.\n",
+          "timing": {
+            "encodeMs": 2.9249999821186066,
+            "inferenceMs": 57.34000000357628,
+            "transferMs": 0.5300000011920929
+          }
+        },
+        {
+          "at": 4895.8550000190735,
+          "action": "recognize",
+          "ms": 48.81999999284744,
+          "text": "She went to the hospital.\n",
+          "timing": {
+            "encodeMs": 5.439999997615814,
+            "inferenceMs": 43.21500000357628,
+            "transferMs": 0.6200000047683716
+          }
+        },
+        {
+          "at": 6887.405000001192,
+          "action": "locate",
+          "ms": 194.05000001192093,
+          "text": "She went to the hospital.\n\nEE ED (EEE) EEE)\n\nSFI Sho wont to the Popa\nRETER, Canvas DAMMLARTHETSMRFIE, THR Chrome RIARBHE,\n\nBEREISHFUETIATRR, ESTUARIES ore RURARRREES, FEEIRN, FLA. FLURNAE.\n",
+          "timing": {
+            "encodeMs": 6.41499999165535,
+            "inferenceMs": 187.49500000476837,
+            "transferMs": 0.7249999940395355
+          }
+        },
+        {
+          "at": 7086.995000004768,
+          "action": "recognize",
+          "ms": 32.51500001549721,
+          "text": "She went to the hospital.\n",
+          "timing": {
+            "encodeMs": 2.7549999952316284,
+            "inferenceMs": 29.700000017881393,
+            "transferMs": 0.25
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,8 @@ import {accentIPA,DETAIL_SOURCES,lexicalPOS,type WordDetails} from '../word-deta
 import {voiceForAccent} from '../speech/preferences';
 import {playSpeech,stopSpeech,setSpeechPreferences,useSpeech,useAudioReady} from '../speech/player';
 import {useLongSpeechWait} from '../speech/use-wait';
+import {SpeechNotice} from './SpeechNotice';
+import {speechAction,openSpeechSettings} from '../speech-action';
 import {Icon} from './Icon';
 export function AccentPronunciation({word,details,loading=false,error=false,preferredPOS,unconfirmed=false}:{word:string;details:WordDetails|null;loading?:boolean;error?:boolean;preferredPOS?:string;unconfirmed?:boolean}){
  const state=useSpeech(),us=voiceForAccent(state.preferences,'us'),gb=voiceForAccent(state.preferences,'gb');
@@ -14,11 +16,12 @@ export function AccentPronunciation({word,details,loading=false,error=false,pref
  const readings=([...accentIPA(details,word,'us'),...accentIPA(details,word,'gb'),...unscoped]);
  return <section className="accent-pronunciation" aria-label="美音与英音"><div className="accent-pair">{(['us','gb'] as const).map(accent=>{
   const label=accent==='us'?'美音':'英音',voice=accent==='us'?us:gb,ready=accent==='us'?readyUS:readyGB;
+  const action=speechAction(state,ready,active&&state.activeVoice===voice);
   const ipa=accentIPA(details,word,accent).filter(p=>!preferredPOS||p.pos===preferredPOS)[0];const waiting=active&&state.activeVoice===voice&&state.phase==='generating';
-  return <button key={accent} className="accent-play" type="button" aria-label={`播放 ${word} 的${label}`} aria-busy={waiting} title={ready?'播放':'先准备音频，完成后再次点击播放'} data-pronunciation-state={unconfirmed?"unconfirmed":preferredPOS?"pos-filtered":"dictionary-entry"} data-audio-ready={ready} disabled={state.phase==='downloading'} onClick={()=>{if(!ready&&state.preferences.engine==='kokoro')void playSpeech(word,voice,{prepareOnly:true});else void playSpeech(word,voice);}}><span>{label}</span><Icon name="volume" size={16}/>{ipa?<span className="ipa-reading">{ipa.ipa}</span>:<span className="ipa-missing">{loading?'正在读取音标…':error?'音标加载失败':unscoped.length?'未标注此地区':'暂无音标'}</span>}{waiting&&<span className="speech-spinner" aria-label="准备发音"/>}</button>;
+  return <button key={accent} className="accent-play" type="button" aria-label={`${action.action==='play'?'播放':action.action==='prepare'?'准备':action.label} ${word} 的${label}`} aria-busy={waiting} title={action.hint} data-pronunciation-state={unconfirmed?"unconfirmed":preferredPOS?"pos-filtered":"dictionary-entry"} data-audio-ready={ready} disabled={action.action==='busy'} onClick={()=>{if(action.action==='settings'){openSpeechSettings();return;}if(action.action==='prepare')void playSpeech(word,voice,{prepareOnly:true});else void playSpeech(word,voice);}}><span>{label}{action.action==='prepare'?' · 准备':action.action==='settings'?' · 设置':action.action==='busy'?' · 准备中':active&&state.activeVoice===voice&&state.phase==='playing'?' · 播放中':''}</span><Icon name="volume" size={16}/>{ipa?<span className="ipa-reading">{ipa.ipa}</span>:<span className="ipa-missing">{loading?'正在读取音标…':error?'音标加载失败':unscoped.length?'未标注此地区':'暂无音标'}</span>}{waiting&&<span className="speech-spinner" aria-label="准备发音"/>}</button>;
  })}</div><div className="accent-tools"><label><span className="sr-only">语速</span><select aria-label="单词发音语速" value={state.preferences.speed} onChange={e=>setSpeechPreferences({speed:e.target.value as 'normal'|'slow'})}><option value="normal">正常</option><option value="slow">慢速</option></select></label>{active&&state.phase!=='idle'&&<button type="button" className="text-button" onClick={stopSpeech}>停止发音</button>}</div>
  {ambiguousIPA&&<small className="knowledge-note">{unconfirmed?"当前语境读音未确定。":"词典收录多个读音。"}请展开核对词性与用法。</small>}
  {readings.length>0&&<details className="ipa-details"><summary>音标与异读来源</summary>{ambiguousIPA&&<p className="knowledge-note">上方为词典记录，单词试听不用于判定当前句的读音；请结合词性与用法核对。</p>}{(['us','gb'] as const).map(accent=><div key={accent}>{accent==='us'?'美音':'英音'}{accentIPA(details,word,accent).map((p,i)=><small key={i}>{lexicalPOS(p.pos)} {p.ipa} · {DETAIL_SOURCES[p.source as keyof typeof DETAIL_SOURCES]?.name??'词典'}</small>)}</div>)}{unscoped.map((p,i)=><small key={i}>词典未标地区（不据此区分英美） <span>{p.ipa}</span> {(p.tags??[]).join(' / ')}</small>)}</details>}
- {longWait&&<small role="status">仍在准备 <button type="button" className="text-button" onClick={stopSpeech}>取消</button></small>}{active&&state.message&&<p role="status" className="speech-notice">{state.message}</p>}
+ {longWait&&<small role="status">仍在准备 <button type="button" className="text-button" onClick={stopSpeech}>取消</button></small>}{active&&state.message&&<SpeechNotice message={state.message}/>}
  </section>;
 }

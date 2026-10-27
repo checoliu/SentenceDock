@@ -1,5 +1,5 @@
 import {OcrFailure} from "./ocr-errors";
-import {SubtitleLocator,type TextLine} from "./crop-geometry";
+import {SubtitleLocator,isSubtitleLine,subtitleContrast,type TextLine} from "./crop-geometry";
 export interface CropRegion {
   x: number;
   y: number;
@@ -19,14 +19,17 @@ export interface CaptureDependencies {
   request(): Promise<MediaStream>;
   attach(stream: MediaStream): Promise<void>;
   detach(): void;
-  createOcr(signal: AbortSignal): Promise<OcrEngine>;
-  frame(region: CropRegion): { image: HTMLCanvasElement; black: boolean; signature?: string };
+  createOcr(signal: AbortSignal,onStage?:(stage:string)=>void): Promise<OcrEngine>;
+  frame(region: CropRegion): { image: HTMLCanvasElement; black: boolean; signature?: string;pixels?:Uint8ClampedArray };
   isSelf(stream: MediaStream): boolean;
+  watchFrames?(region:()=>CropRegion,changed:()=>void):()=>void;
 }
 export interface CaptureState {
   phase: "idle" | "starting" | "live" | "frozen";
   ocrStatus?: "initializing" | "ready" | "recognizing" | "paused" | "failed" | "recovering" | "stopped";
   text: string;
+  source?:{kind:string;width:number;height:number};
+  modelStage?:string;
   error: string;
   notice: string;
   accepted: number;
@@ -132,6 +135,15 @@ export class CaptureSession {
   private locator=new SubtitleLocator();
   private locationSignature="";
   private observationSequence=0;
+  private stopWatching:(()=>void)|null=null;
+  private lastTickAt=-Infinity;
+  private pendingFrame=false;
+  private watch(){
+    this.stopWatching?.();const token=this.generation;
+    this.stopWatching=this.deps.watchFrames?.(()=>this.region,()=>{
+      if(token!==this.generation||this.state.phase!=='live'||this.muted||this.state.ocrStatus==='failed')return;this.pendingFrame=true;if(!this.running)this.schedule(Math.max(0,500-(Date.now()-this.lastTickAt)));
+    })??null;
+  }
   private recovering=false;
   private recoveries=0;
   private muted=false;
@@ -156,9 +168,9 @@ export class CaptureSession {
     this.update({ocrStatus:'recovering',error:'',notice:'正在重建本地 OCR；共享画面保持连接。'});
     try{
       await old?.terminate();if(token!==this.generation)return;
-      this.abort=new AbortController();const worker=await this.deps.createOcr(this.abort.signal);
+      this.abort=new AbortController();const worker=await this.deps.createOcr(this.abort.signal,stage=>{if(token===this.generation)this.update({modelStage:stage});});
       if(token!==this.generation){await worker.terminate();return;}
-      this.worker=worker;this.failures=0;this.update({ocrStatus:this.state.phase==='frozen'||this.muted?'paused':'ready',error:'',notice:'OCR 已恢复。'});
+      this.worker=worker;this.watch();this.failures=0;this.update({ocrStatus:this.state.phase==='frozen'||this.muted?'paused':'ready',error:'',notice:'OCR 已恢复。'});
       if(!this.muted)this.schedule(0);
     }catch(error){if(token===this.generation)this.update({ocrStatus:'failed',error:captureError(error),notice:'画面仍在共享，可重试识别或停止共享。'});}
     finally{if(token===this.generation){this.recovering=false;if(this.worker&&!this.muted)this.schedule(0);}}
@@ -182,7 +194,7 @@ export class CaptureSession {
     this.cached=null;this.timings=[];this.lastLocateAt=-Infinity;this.locator=new SubtitleLocator();this.locationSignature="";
     this.failures = 0;this.recoveries=0;this.recovering=false;this.muted=false;
     this.update({
-      phase: "starting",ocrStatus:"initializing",
+      phase: "starting",ocrStatus:"initializing",source:undefined,modelStage:undefined,
       text: "",
       error: "",
       notice: "请选择有权共享的英文字幕画面。",
@@ -205,15 +217,17 @@ export class CaptureSession {
         .forEach((t) => {t.addEventListener("ended", this.ended);t.addEventListener("mute",this.mute);t.addEventListener("unmute",this.unmute);});
       await this.deps.attach(stream);
       if (token !== this.generation) return;
+      const settings=stream.getVideoTracks()[0]?.getSettings?.();
+      this.update({source:{kind:settings?.displaySurface??'unknown',width:settings?.width??0,height:settings?.height??0}});
       this.muted=stream.getVideoTracks().some(t=>t.muted);
       this.update({ notice: "正在初始化本地英文 OCR，首次可能需要数秒…" });
       this.abort = new AbortController();
-      const worker = await this.deps.createOcr(this.abort.signal);
+      const worker = await this.deps.createOcr(this.abort.signal,stage=>{if(token===this.generation)this.update({modelStage:stage});});
       if (token !== this.generation) {
         await worker.terminate();
         return;
       }
-      this.worker = worker;
+      this.worker = worker;this.watch();
       this.update({
         phase: "live",ocrStatus:this.muted?"paused":"ready",
         notice: "约每 2 秒读取字幕；识别耗时较长时自动等待。",
@@ -269,7 +283,7 @@ export class CaptureSession {
     const token = this.generation,
       revision = this.revision;
     this.running = true;this.update({ocrStatus:"recognizing"});
-    const started = Date.now(),clock=performance.now();
+    const started = Date.now(),clock=performance.now();this.lastTickAt=started;this.pendingFrame=false;
     const timing:CaptureTiming={at:started,cropMs:0,locateMs:0,ocrMs:0,totalMs:0,reused:false,discarded:false};
     let confirmSoon=false;
     const current=()=>token===this.generation&&revision===this.revision&&this.state.phase==="live";
@@ -279,20 +293,27 @@ export class CaptureSession {
         throw new Error("检测到自身网页，请停止并重新选择共享源。");
       if(this.autoLocate){
         // Probe outside the old ROI too: an unchanged first line can gain a second line.
-        const search={x:5,y:40,width:90,height:55};
-        const cropStart=performance.now(),scan=this.deps.frame(search);timing.cropMs+=performance.now()-cropStart;
-        try{
-          const unchanged=!!scan.signature&&scan.signature===this.locationSignature;
-          if(!scan.black&&(!this.locator.status().locked||!unchanged||started-this.lastLocateAt>=6000)){
+        // The shared surface includes browser/page chrome and letterboxing, not
+        // just a full-bleed video. Compare a second bounded band unless a
+        // candidate matches the existing lock.
+        const bands=[{x:5,y:40,width:90,height:55},{x:5,y:10,width:90,height:45}];
+        let candidates:TextLine[]=[];
+        for(const [index,search] of bands.entries()){
+          const cropStart=performance.now(),scan=this.deps.frame(search);timing.cropMs+=performance.now()-cropStart;
+          try{
+            const unchanged=!!scan.signature&&scan.signature===this.locationSignature;
+            if(index===0&&this.locator.status().locked&&unchanged&&started-this.lastLocateAt<6000)break;
+            if(scan.black)continue;
             const locateStart=performance.now(),located=await this.worker.recognize(scan.image,true);timing.locateMs+=performance.now()-locateStart;
             if(!current())return;
-            this.locationSignature=scan.signature??'';this.lastLocateAt=started;
-            const lines=(located.lines??[]).map(line=>({...line,x:search.x+line.x*search.width/100,y:search.y+line.y*search.height/100,width:line.width*search.width/100,height:line.height*search.height/100}));
-            const region=this.locator.update(lines);
-            if(region){this.region=region;this.update({region,trackingNotice:this.locator.status().locked?"字幕区域已锁定；手动拖动可停止跟踪。":"字幕位置待确认，可手动调整。"});}
-            else this.update({trackingNotice:"未找到稳定字幕位置，保留当前区域，可手动拖动。"});
-          }
-        }finally{scan.image.width=0;scan.image.height=0;}
+            if(index===0){this.locationSignature=scan.signature??'';this.lastLocateAt=started;}
+            candidates.push(...(located.lines??[]).map(line=>({...line,visualScore:scan.pixels?subtitleContrast(scan.pixels,scan.image.width,scan.image.height,line):undefined,x:search.x+line.x*search.width/100,y:search.y+line.y*search.height/100,width:line.width*search.width/100,height:line.height*search.height/100})).filter(isSubtitleLine));
+            if(this.locator.status().locked&&candidates.some(line=>line.y+line.height/2>=this.region.y&&line.y+line.height/2<=this.region.y+this.region.height))break;
+          }finally{scan.image.width=0;scan.image.height=0;}
+        }
+        if(candidates.length){const region=this.locator.update(candidates)??this.locator.provisional();
+          if(region){this.region=region;this.update({region,trackingNotice:this.locator.status().locked?'字幕区域已锁定；手动拖动可停止跟踪。':'发现字幕候选，正在确认；可手动调整。'});}
+        }else if(started-this.lastLocateAt<500){this.locator.update([]);this.update({trackingNotice:'未找到可靠字幕；请核对预览或手动框选。'});}
       }
       const cropStart=performance.now(),sampledAt=Date.now();
       const frame = this.deps.frame(this.region);timing.cropMs+=performance.now()-cropStart;
@@ -362,7 +383,7 @@ export class CaptureSession {
       if(token===this.generation){this.timings.push(timing);this.timings=this.timings.slice(-120);}
       if (token === this.generation) {this.running = false;if(this.state.ocrStatus==="recognizing")this.update({ocrStatus:this.muted?"paused":"ready"});}
       if (token === this.generation && this.state.phase === "live")
-        this.schedule(Math.max(0, (confirmSoon?500:this.autoLocate&&this.locator.status().candidate&&!this.locator.status().locked?1200:2000) - (Date.now() - started)));
+        this.schedule(Math.max(0, (this.pendingFrame||confirmSoon?500:this.autoLocate&&this.locator.status().candidate&&!this.locator.status().locked?1200:2000) - (Date.now() - started)));
     }
   }
   private async stopWithError(error:string){
@@ -373,6 +394,7 @@ export class CaptureSession {
     ++this.generation;
     ++this.revision;
     this.clearTimer();
+    this.stopWatching?.();this.stopWatching=null;
     this.abort?.abort();
     this.abort = null;
     this.running = false;this.recovering=false;this.cached=null;

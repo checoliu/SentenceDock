@@ -23,7 +23,9 @@ export function WordPanel({selection,existing,busy,onSave,onClose,subtitle,inlin
   if(window.innerWidth<=1100&&opener.current?.isConnected){
    const reduced=typeof window.matchMedia==='function'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    const sentence=opener.current.closest('.sentence-row')?.querySelector<HTMLElement>('p');
-   const room=(panel.current.getBoundingClientRect().top)-(window.innerWidth<=700?72:24)-12;
+   const toast=document.querySelector<HTMLElement>('.product-v038 .toast')?.getBoundingClientRect();
+   const safeTop=Math.max(window.innerWidth<=700?72:24,toast?toast.bottom+12:0);
+   const room=panel.current.getBoundingClientRect().top-safeTop-12;
    const anchor=sentence&&sentence.getBoundingClientRect().height<=room?sentence:opener.current;
    anchor.scrollIntoView?.({block:'nearest',behavior:reduced||keyboard?'instant':'smooth'});
   }

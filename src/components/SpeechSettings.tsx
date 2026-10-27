@@ -53,7 +53,7 @@ export function SpeechSettings() {
     return () => speechSynthesis.removeEventListener("voiceschanged", refresh);
   }, []);
   return (
-    <article className="data-card speech-settings" aria-label="声音设置">
+    <article id="speech-settings" tabIndex={-1} className="data-card speech-settings" aria-label="声音设置">
       <div className="speech-heading">
         <h2>自然英语发音</h2>
         <span className="status-pill">

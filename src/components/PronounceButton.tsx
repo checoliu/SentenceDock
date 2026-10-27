@@ -7,6 +7,8 @@ import {
   useAudioReady,
 } from "../speech/player";
 import {useLongSpeechWait} from "../speech/use-wait";
+import {SpeechNotice} from "./SpeechNotice";
+import {speechAction,openSpeechSettings} from "../speech-action";
 import { Icon } from "./Icon";
 export function PronounceButton({
   word,
@@ -24,6 +26,7 @@ export function PronounceButton({
   const state = useSpeech();
   const ready=useAudioReady(word);
   const active = state.activeText === word;
+  const action=speechAction(state,ready,active);
   const waiting=active&&state.phase==="generating";
   const longWait=useLongSpeechWait(waiting);
   useEffect(() => () => stopSpeech(), [word]);
@@ -66,19 +69,15 @@ export function PronounceButton({
           type="button"
           className="text-button"
           aria-busy={waiting}
-          title={!ready&&state.preferences.engine==="kokoro"?"音频尚未准备，点击先准备，完成后再次点播":"播放"}
+          title={action.hint}
           data-audio-ready={ready}
-          disabled={state.phase === "downloading"}
-          onClick={() => {if(!ready&&state.preferences.engine==="kokoro")void playSpeech(word,undefined,{prepareOnly:true});else void playSpeech(word);}}
-          aria-label={"播放 " + word + " 的本地英语发音"}
+          disabled={action.action==="busy"}
+          onClick={() => {if(action.action==="settings"){openSpeechSettings();return;}if(action.action==="prepare")void playSpeech(word,undefined,{prepareOnly:true});else void playSpeech(word);}}
+          aria-label={(action.action==="play"?"播放 ":action.action==="prepare"?"准备 ":action.label+"：") + word + " 的本地英语发音"}
         >
           <Icon name="volume" size={17} />
           {waiting&&<span className="speech-spinner" aria-hidden="true"/>}
-          {!quietPreparation&&!ready&&state.preferences.engine==="kokoro"?"准备朗读":label ? label : compact
-              ? "朗读原句"
-              : active && state.phase === "playing"
-                ? "重新播放"
-                : "自然发音"}
+          {action.action==='play'?(active&&state.phase==='playing'?'重新播放':label??(compact?'朗读原句':'自然发音')):action.label}
         </button>
         {active && state.phase !== "idle" && (
           <button type="button" className="text-button" onClick={stopSpeech}>
@@ -89,9 +88,7 @@ export function PronounceButton({
 
       {longWait&&<small role="status">{quietPreparation?"还需要一点时间":"正在本机准备，尚未播放。"}</small>}
       {active && state.message && (
-        <p className="speech-notice" role="status">
-          {state.message}
-        </p>
+        <SpeechNotice message={state.message}/>
       )}
     </div>
   );

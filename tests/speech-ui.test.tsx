@@ -82,7 +82,7 @@ it("enumerates only actual local English voices and auditions selected content o
   expect(player.playSpeech).toHaveBeenCalledWith("let's", "bf_emma");
 });
 it("word and source-sentence buttons preserve exact text and expose only compact controls", () => {
-  state();
+  state({preferences:{...DEFAULT_SPEECH,consent:true},cached:true});
   const sentence = "I realized that learning English could be interesting.";
   render(
     <>
@@ -92,11 +92,11 @@ it("word and source-sentence buttons preserve exact text and expose only compact
   );
   expect(screen.getAllByLabelText("发音口音")).toHaveLength(1);
   fireEvent.click(
-    screen.getByRole("button", { name: "播放 understood 的本地英语发音" }),
+    screen.getByRole("button", { name: "准备 understood 的本地英语发音" }),
   );
   expect(player.playSpeech).toHaveBeenLastCalledWith("understood",undefined,{prepareOnly:true});
   fireEvent.click(
-    screen.getByRole("button", { name: `播放 ${sentence} 的本地英语发音` }),
+    screen.getByRole("button", { name: `准备 ${sentence} 的本地英语发音` }),
   );
   expect(player.playSpeech).toHaveBeenLastCalledWith(sentence,undefined,{prepareOnly:true});
 });
@@ -126,3 +126,5 @@ it("does not mislabel an unavailable or Australian system voice as American", ()
   expect(document.querySelector(".speech-engine-badge")).toBeNull();
   expect(screen.queryByText("美音 · 系统语音")).toBeNull();
 });
+
+it("disabled local AI routes to settings without starting audio or a download",()=>{state();const open=vi.fn();window.addEventListener("sentence-dock:open-speech-settings",open);render(<PronounceButton word="learning"/>);fireEvent.click(screen.getByRole("button",{name:"启用本地发音：learning 的本地英语发音"}));expect(open).toHaveBeenCalledOnce();expect(player.playSpeech).not.toHaveBeenCalled();expect(player.enableKokoro).not.toHaveBeenCalled();window.removeEventListener("sentence-dock:open-speech-settings",open);});

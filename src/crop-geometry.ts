@@ -15,15 +15,28 @@ export function moveCrop(r:CropRegion,handle:string,dx:number,dy:number):CropReg
  if(handle.includes('s'))bottom=clamp(bottom+dy,y+3,100);
  return {x,y,width:right-x,height:bottom-y};
 }
-export interface TextLine extends CropRegion {text:string;confidence:number}
+export interface TextLine extends CropRegion {text:string;confidence:number;visualScore?:number}
+// Optical evidence only, invariant under polarity inversion; no spelling guesses.
+export function subtitleContrast(pixels:Uint8ClampedArray,width:number,height:number,box:CropRegion){
+ const values:number[]=[];const x0=Math.max(0,Math.floor(box.x*width/100)),y0=Math.max(0,Math.floor(box.y*height/100));
+ const x1=Math.min(width,Math.ceil((box.x+box.width)*width/100)),y1=Math.min(height,Math.ceil((box.y+box.height)*height/100));
+ const step=Math.max(1,Math.floor(Math.sqrt((x1-x0)*(y1-y0)/2000)));
+ for(let y=y0;y<y1;y+=step)for(let x=x0;x<x1;x+=step){const i=(y*width+x)*4;values.push((pixels[i]+pixels[i+1]+pixels[i+2])/3);}
+ values.sort((a,b)=>a-b);return values.length?values[Math.floor((values.length-1)*.95)]-values[Math.floor((values.length-1)*.05)]:0;
+}
 const distance=(a:CropRegion,b:CropRegion)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y)+Math.abs(a.width-b.width);
+export const isSubtitleLine=(()=>{
+  const controls=/\b(?:SentenceDock|local OCR|test page|next sentence|start sharing|stop sharing|drag subtitle|adjust subtitle|toggle subtitles|run.*test|click.*button)\b|^(?:play|pause|settings|subscribe|sign in|logo|play settings subscribe)$/i;
+ return (l:TextLine)=>l.confidence>=65&&l.y>=18&&l.width>=15&&l.height>=1&&l.height<=14&&l.x+l.width/2>=28&&l.x+l.width/2<=72&&(l.text.match(/[A-Za-z]{2,}/g)??[]).length>=2&&!controls.test(l.text);
+
+})();
 export class SubtitleLocator{
  private candidate:CropRegion|null=null;private count=0;private lock:CropRegion|null=null;private misses=0;
+ provisional(){return this.candidate?{...this.candidate}:null;}
  status(){return {locked:!!this.lock&&this.misses===0&&this.count>=2,retained:!!this.lock,candidate:!!this.candidate};}
  update(lines:TextLine[]):CropRegion|null{
-  const controls=/\b(?:SentenceDock|local OCR|test page|next sentence|start sharing|stop sharing|drag subtitle|adjust subtitle|toggle subtitles|run.*test|click.*button)\b|^(?:play|pause|settings|subscribe|sign in|logo|play settings subscribe)$/i;
-  const good=lines.filter(l=>l.confidence>=65&&l.y>=45&&l.width>=15&&l.height>=1&&l.height<=14&&l.x+l.width/2>=28&&l.x+l.width/2<=72&&(l.text.match(/[A-Za-z]{2,}/g)??[]).length>=2&&!controls.test(l.text));
-  good.sort((a,b)=>(b.confidence+b.y*.25)-(a.confidence+a.y*.25));
+  const good=lines.filter(isSubtitleLine);
+  good.sort((a,b)=>(b.confidence+(b.visualScore??0)*.3+b.y*.05)-(a.confidence+(a.visualScore??0)*.3+a.y*.05));
   let line=good[0];if(!line){this.misses++;this.count=0;this.candidate=null;return this.lock;}
   this.misses=0;
   // Treat adjacent aligned lines as one subtitle block; never cut off a first line.

@@ -1,0 +1,305 @@
+{
+  "method": "Actual local ocr-test viewport screenshot pixels supplied via Canvas video track to unmodified capture/real Tesseract/UI. No strings injected into OCR/history. Not getDisplayMedia permission verification.",
+  "samples": [
+    {
+      "size": {
+        "width": 1440,
+        "height": 1000
+      },
+      "states": [
+        {
+          "phase": "live",
+          "text": "She went to the hospital.",
+          "error": "",
+          "notice": "字幕未变化；冻结后可点击单词。",
+          "accepted": 2,
+          "autoLocate": true,
+          "trackingNotice": "字幕区域已锁定；手动拖动可停止跟踪。",
+          "ocrStatus": "ready",
+          "observation": {
+            "raw": "She went to the hospital.\n",
+            "text": "She went to the hospital.",
+            "confidence": 96,
+            "time": 1793090025085,
+            "sequence": 5
+          },
+          "ocrMs": 46.94999998807907,
+          "region": {
+            "x": 29.178217821782177,
+            "y": 66.97500000000001,
+            "width": 41.707213578500706,
+            "height": 10.216666666666669
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "at": 267.11999997496605,
+          "action": "init",
+          "ms": 118.75500002503395,
+          "text": "",
+          "timing": {
+            "initMs": 108.58500000834465,
+            "stages": {
+              "loading tesseract core": {
+                "startMs": 6.665000021457672,
+                "endMs": 33.22000002861023
+              },
+              "initializing tesseract": {
+                "startMs": 33.26500001549721,
+                "endMs": 47.37000000476837
+              },
+              "loading language traineddata": {
+                "startMs": 47.57500001788139,
+                "endMs": 94.44500002264977
+              },
+              "initializing api": {
+                "startMs": 94.66000002622604,
+                "endMs": 108.33000001311302
+              }
+            }
+          }
+        },
+        {
+          "at": 398.3799999952316,
+          "action": "locate",
+          "ms": 113.5799999833107,
+          "text": "She went to the hospital.\n\nYRTHMAFM: She went to the hospital.\n\n",
+          "timing": {
+            "encodeMs": 8.144999980926514,
+            "inferenceMs": 105.21000000834465,
+            "transferMs": 0.6800000071525574
+          }
+        },
+        {
+          "at": 516.1949999928474,
+          "action": "recognize",
+          "ms": 60.03499999642372,
+          "text": "H\nShe went to the hospital.\nYHIHHEFHE: She went to the hospital.\n",
+          "timing": {
+            "encodeMs": 3.439999997615814,
+            "inferenceMs": 56.525000005960464,
+            "transferMs": 0.3699999749660492
+          }
+        },
+        {
+          "at": 903.2249999940395,
+          "action": "locate",
+          "ms": 80.53999999165535,
+          "text": "She went to the hospital.\n\nYRTHMAFM: She went to the hospital.\n\n",
+          "timing": {
+            "encodeMs": 8.580000013113022,
+            "inferenceMs": 71.76499998569489,
+            "transferMs": 1.4199999868869781
+          }
+        },
+        {
+          "at": 986.0199999809265,
+          "action": "recognize",
+          "ms": 30.275000005960464,
+          "text": "She went to the hospital.\n",
+          "timing": {
+            "encodeMs": 2.2899999916553497,
+            "inferenceMs": 27.919999986886978,
+            "transferMs": 0.1850000023841858
+          }
+        },
+        {
+          "at": 5415.734999984503,
+          "action": "recognize",
+          "ms": 46.45500001311302,
+          "text": "She went to the hospital.\n",
+          "timing": {
+            "encodeMs": 4.340000003576279,
+            "inferenceMs": 41.979999989271164,
+            "transferMs": 0.4150000214576721
+          }
+        }
+      ]
+    },
+    {
+      "size": {
+        "width": 390,
+        "height": 1000
+      },
+      "states": [
+        {
+          "phase": "live",
+          "text": "",
+          "error": "",
+          "notice": "未识别到可靠英文字幕，请调整区域或冻结后手动填写。",
+          "accepted": 0,
+          "autoLocate": true,
+          "trackingNotice": "字幕暂时不可读，正在重新寻找区域。",
+          "ocrStatus": "ready",
+          "ocrMs": 205.63499999046326
+        }
+      ],
+      "jobs": [
+        {
+          "at": 263.705000013113,
+          "action": "init",
+          "ms": 102.82499998807907,
+          "text": "",
+          "timing": {
+            "initMs": 97.09500002861023,
+            "stages": {
+              "loading tesseract core": {
+                "startMs": 6.855000019073486,
+                "endMs": 16.855000019073486
+              },
+              "initializing tesseract": {
+                "startMs": 16.890000015497208,
+                "endMs": 30.035000026226044
+              },
+              "loading language traineddata": {
+                "startMs": 30.26000002026558,
+                "endMs": 81.14000001549721
+              },
+              "initializing api": {
+                "startMs": 81.35000002384186,
+                "endMs": 96.86500000953674
+              }
+            }
+          }
+        },
+        {
+          "at": 375.05500000715256,
+          "action": "locate",
+          "ms": 229.49000000953674,
+          "text": "Wi Canvas Mf OCR\n\nLHFHEFH: She went to the hospital.\n\nMRIETER, Canvas MIBRMS RB TRIESIBR\n#55, FEE Chrome BAUAIZIN,\n\nBRRERXKRYEHNNEFEE, EASEHAERN\nHX Worker/ BIRR HERE, FELINE, FL\nf&. SILRBRIE.\n",
+          "timing": {
+            "encodeMs": 4.405000001192093,
+            "inferenceMs": 224.97499999403954,
+            "transferMs": 0.23499998450279236
+          }
+        },
+        {
+          "at": 607.330000013113,
+          "action": "recognize",
+          "ms": 11.98999997973442,
+          "text": "",
+          "timing": {
+            "encodeMs": 2.455000013113022,
+            "inferenceMs": 9.4549999833107,
+            "transferMs": 0.29499998688697815
+          }
+        },
+        {
+          "at": 2377.314999997616,
+          "action": "locate",
+          "ms": 209.36000001430511,
+          "text": "Wi Canvas Mf OCR\n\nLHFHEFH: She went to the hospital.\n\nMRIETER, Canvas MIBRMS RB TRIESIBR\n#55, FEE Chrome BAUAIZIN,\n\nBRRERXKRYEHNNEFEE, EASEHAERN\nHX Worker/ BIRR HERE, FELINE, FL\nf&. SILRBRIE.\n",
+          "timing": {
+            "encodeMs": 7.155000001192093,
+            "inferenceMs": 201.97500002384186,
+            "transferMs": 0.6599999964237213
+          }
+        },
+        {
+          "at": 4379,
+          "action": "locate",
+          "ms": 204.93000000715256,
+          "text": "Wi Canvas Mf OCR\n\nLHFHEFH: She went to the hospital.\n\nMRIETER, Canvas MIBRMS RB TRIESIBR\n#55, FEE Chrome BAUAIZIN,\n\nBRRERXKRYEHNNEFEE, EASEHAERN\nHX Worker/ BIRR HERE, FELINE, FL\nf&. SILRBRIE.\n",
+          "timing": {
+            "encodeMs": 7.884999990463257,
+            "inferenceMs": 196.79000002145767,
+            "transferMs": 0.6100000143051147
+          }
+        }
+      ]
+    },
+    {
+      "size": {
+        "width": 1440,
+        "height": 1600
+      },
+      "states": [
+        {
+          "phase": "live",
+          "text": "",
+          "error": "",
+          "notice": "未识别到可靠英文字幕，请调整区域或冻结后手动填写。",
+          "accepted": 0,
+          "autoLocate": true,
+          "trackingNotice": "字幕暂时不可读，正在重新寻找区域。",
+          "ocrStatus": "ready",
+          "ocrMs": 207.90000000596046
+        }
+      ],
+      "jobs": [
+        {
+          "at": 268.57499998807907,
+          "action": "init",
+          "ms": 112.87000000476837,
+          "text": "",
+          "timing": {
+            "initMs": 105.7999999821186,
+            "stages": {
+              "loading tesseract core": {
+                "startMs": 7.639999985694885,
+                "endMs": 20.844999998807907
+              },
+              "initializing tesseract": {
+                "startMs": 20.87000000476837,
+                "endMs": 34.73999997973442
+              },
+              "loading language traineddata": {
+                "startMs": 34.939999997615814,
+                "endMs": 89.38999998569489
+              },
+              "initializing api": {
+                "startMs": 89.62999999523163,
+                "endMs": 105.52500000596046
+              }
+            }
+          }
+        },
+        {
+          "at": 391.81999999284744,
+          "action": "locate",
+          "ms": 228.7699999809265,
+          "text": "She went to the hospital.\n\nEE ED (EEE) EEE)\n\nSFI Sho wont to the Popa\nRETER, Canvas DAMMLARTHETSMRFIE, THR Chrome RIARBHE,\n\nBEREISHFUETIATRR, ESTUARIES ore RURARRREES, FEEIRN, FLA. FLURNAE.\n",
+          "timing": {
+            "encodeMs": 5.610000014305115,
+            "inferenceMs": 223.04499998688698,
+            "transferMs": 0.44999998807907104
+          }
+        },
+        {
+          "at": 626.4349999725819,
+          "action": "recognize",
+          "ms": 20.075000017881393,
+          "text": "",
+          "timing": {
+            "encodeMs": 4.340000003576279,
+            "inferenceMs": 15.650000005960464,
+            "transferMs": 0.6050000190734863
+          }
+        },
+        {
+          "at": 2398.9599999785423,
+          "action": "locate",
+          "ms": 206.46000000834465,
+          "text": "She went to the hospital.\n\nEE ED (EEE) EEE)\n\nSFI Sho wont to the Popa\nRETER, Canvas DAMMLARTHETSMRFIE, THR Chrome RIARBHE,\n\nBEREISHFUETIATRR, ESTUARIES ore RURARRREES, FEEIRN, FLA. FLURNAE.\n",
+          "timing": {
+            "encodeMs": 7.814999997615814,
+            "inferenceMs": 198.4500000178814,
+            "transferMs": 1.1500000059604645
+          }
+        },
+        {
+          "at": 4400.434999972582,
+          "action": "locate",
+          "ms": 206.37000000476837,
+          "text": "She went to the hospital.\n\nEE ED (EEE) EEE)\n\nSFI Sho wont to the Popa\nRETER, Canvas DAMMLARTHETSMRFIE, THR Chrome RIARBHE,\n\nBEREISHFUETIATRR, ESTUARIES ore RURARRREES, FEEIRN, FLA. FLURNAE.\n",
+          "timing": {
+            "encodeMs": 8.7950000166893,
+            "inferenceMs": 197.36499997973442,
+            "transferMs": 1.4550000131130219
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 // Local model files must already exist; all remote model routes are fulfilled from loopback.
-const tag=process.env.SENTENCEDOCK_REPORT_TAG??'V039';if(!['V039','V0391'].includes(tag))throw Error('Unsupported report tag');const slug=tag.toLowerCase();
+const tag=process.env.SENTENCEDOCK_REPORT_TAG??'V039';if(!['V039','V0391','V0392'].includes(tag))throw Error('Unsupported report tag');const slug=tag.toLowerCase();
 import {writeFile,stat} from 'node:fs/promises';import {execFileSync} from 'node:child_process';import assert from 'node:assert/strict';
 const {chromium}=await import(process.env.SENTENCEDOCK_PLAYWRIGHT||'playwright'),base='http://127.0.0.1:4181';
 for(const file of ['config.json','tokenizer.json','tokenizer_config.json','onnx/model_quantized.onnx'])await stat('.test-tools/models/'+file);

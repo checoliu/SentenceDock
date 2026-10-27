@@ -1,5 +1,5 @@
 // Explicitly isolated, local-only benchmark. No desktop/microphone/system audio capture.
-const tag=process.env.SENTENCEDOCK_REPORT_TAG??'V039';if(!['V039','V0391'].includes(tag))throw Error('Unsupported report tag');const slug=tag.toLowerCase();
+const tag=process.env.SENTENCEDOCK_REPORT_TAG??'V039';if(!['V039','V0391','V0392'].includes(tag))throw Error('Unsupported report tag');const slug=tag.toLowerCase();
 import {writeFile,mkdir,access} from 'node:fs/promises';import {execFileSync} from 'node:child_process';
 const {chromium}=await import(process.env.SENTENCEDOCK_PLAYWRIGHT||'playwright');
 const stage=process.argv[2];if(!['before','after'].includes(stage))throw Error('before|after required');

@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 const paths: Record<string, string> = {
-  screen: "M3 4h18v13H3z M8 21h8 M12 17v4",
+  screen: "M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M8 21h8 M12 17v4",
   volume: "M4 9h4l5-4v14l-5-4H4z M16 8a6 6 0 0 1 0 8 M19 5a10 10 0 0 1 0 14",
-  book: "M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4z M20 4h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h3z",
+  book: "M4 4h5a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4z M20 4h-5a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h4z",
   layers: "m12 3 9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5",
   repeat:
     "M20 7H7a4 4 0 0 0-4 4 M16 3l4 4-4 4 M4 17h13a4 4 0 0 0 4-4 M8 13l-4 4 4 4",

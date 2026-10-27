@@ -168,6 +168,17 @@ export default function App() {
   }
   const queue = dueWords(words, now);
   const mastered = words.filter((w) => w.status === "mastered").length;
+  const speechSettingsPending=useRef(false);
+  useEffect(()=>{
+    const open=()=>{rememberReadingPosition();speechSettingsPending.current=true;setSelection(null);setView('settings');};
+    window.addEventListener('sentence-dock:open-speech-settings',open);return()=>window.removeEventListener('sentence-dock:open-speech-settings',open);
+  },[view,readingPositionKey]);
+  useEffect(()=>{
+    if(view!=='settings'||!speechSettingsPending.current)return;
+    let timer:ReturnType<typeof setTimeout>,tries=0;
+    const focus=()=>{const section=document.getElementById('speech-settings');if(section){speechSettingsPending.current=false;section.scrollIntoView({block:'start',behavior:'instant'});section.focus({preventScroll:true});}else if(++tries<40)timer=setTimeout(focus,50);};
+    timer=setTimeout(focus,0);return()=>clearTimeout(timer);
+  },[view]);
   const nav: { id: View; name: string; icon: string; count?: number }[] = [
     { id: "reader", name: "阅读空间", icon: "book" },
     { id: "capture", name: "字幕学习", icon: "screen" },
@@ -226,7 +237,7 @@ export default function App() {
             <span>数据与设置</span>
           </button>
           <div className="sidebar-version">
-            <i /> 本地优先 <span>V0.3.9.1</span>
+            <i /> 本地优先 <span>V0.3.9.2</span>
           </div>
         </div>
       </aside>

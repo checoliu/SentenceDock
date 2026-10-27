@@ -16,7 +16,7 @@ scope.onmessage=async(event)=>{
         corePath:new URL('/ocr/core/',scope.location.origin).href,
         langPath:new URL('/ocr/',scope.location.origin).href,
         workerBlobURL:false,cacheMethod:'none',gzip:true,
-        logger:message=>{if(!engine&&['loading tesseract core','initializing tesseract','loading language traineddata','initializing api'].includes(message.status)){const now=performance.now()-initAt;stages[message.status]??={startMs:now,endMs:now};stages[message.status].endMs=now;}},
+        logger:message=>{if(!engine&&['loading tesseract core','initializing tesseract','loading language traineddata','initializing api'].includes(message.status)){const now=performance.now()-initAt;stages[message.status]??={startMs:now,endMs:now};stages[message.status].endMs=now;if(message.progress===0)scope.postMessage({id,progress:message.status});}},
         errorHandler:()=>{if(!engine)fail(new Error('resource'));else scope.postMessage({fatal:true});},
       }),failed]);
       (engine as unknown as {worker:Worker}).worker.addEventListener('error',()=>scope.postMessage({fatal:true}));

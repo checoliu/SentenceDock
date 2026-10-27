@@ -53,6 +53,23 @@ export function browserCapture(
       video.removeAttribute("src");
       video.load();
     },
+    watchFrames(region,changed){
+      if(!video.requestVideoFrameCallback)return ()=>{};
+      const probe=document.createElement('canvas');probe.width=96;probe.height=32;
+      const ctx=probe.getContext('2d',{willReadFrequently:true});let stopped=false,id=0,last='',at=-Infinity;
+      const frame=(now:number)=>{
+        if(stopped)return;
+        if(ctx&&video.readyState>=2&&now-at>=200){
+          at=now;
+          try{const r=cropPixels(region(),video.videoWidth,video.videoHeight);ctx.drawImage(video,r.x,r.y,r.width,r.height,0,0,96,32);const signature=frameSignature(ctx.getImageData(0,0,96,32).data,96,32);if(last&&last!==signature)changed();last=signature;}catch{/* Full sampling reports the actual source error. */}
+        }
+        id=video.requestVideoFrameCallback(frame);
+      };
+      id=video.requestVideoFrameCallback(frame);
+      // This thumbnail only wakes work sooner; the full-pixel 2s fallback remains,
+      // so punctuation missed by the thumbnail is never permanently discarded.
+      return()=>{stopped=true;video.cancelVideoFrameCallback(id);probe.width=0;probe.height=0;};
+    },
     createOcr: createLocalOcr,
     isSelf(stream) {
       return stream
@@ -89,7 +106,7 @@ export function browserCapture(
         if (pixels[i] + pixels[i + 1] + pixels[i + 2] > 60) lit++;
       const black=lit / (pixels.length / 16) < 0.001;
       if(!black&&normalizeOcrPolarity(pixels))ctx.putImageData(imageData,0,0);
-      return { image: canvas, black, signature:frameSignature(pixels,canvas.width,canvas.height) };
+      return { image: canvas, black, pixels, signature:frameSignature(pixels,canvas.width,canvas.height) };
     },
   };
 }

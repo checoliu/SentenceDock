@@ -67,5 +67,15 @@ describe('word card positioning and focus',()=>{
  it('hands keyboard focus from the unmounted mini-card trigger to the full panel',()=>{
   const t=setup(true);t.open();fireEvent.click(screen.getByRole('button',{name:'收起学习面板'}));const trigger=screen.getByRole('button',{name:'展开完整学习'});trigger.focus();vi.spyOn(trigger,'matches').mockReturnValue(true);fireEvent.click(trigger);expect(trigger.isConnected).toBe(false);expect(document.activeElement).toBe(screen.getByRole('complementary',{name:'单词学习面板'}));
  });
+ it('keeps the clicked word as the scroll anchor when a visible toast reduces the available reading space',()=>{
+  vi.stubGlobal('innerWidth',720);vi.stubGlobal('matchMedia',vi.fn(()=>({matches:true})));
+  const scroll=vi.fn();Object.defineProperty(Element.prototype,'scrollIntoView',{configurable:true,writable:true,value:scroll});
+  const props={busy:false,onSave:vi.fn(async()=>true),onClose:vi.fn()};
+  const content=(value:typeof selection|null)=><div className="product-v038"><div className="toast">材料已保存</div><div className="sentence-row"><p><button>阅读原词</button></p></div><WordPanel {...props} selection={value}/></div>;
+  const view=render(content(null)),trigger=screen.getByRole('button',{name:'阅读原词'}),sentence=view.container.querySelector('p')!,panel=view.container.querySelector('.word-panel')!,toast=view.container.querySelector('.toast')!;
+  vi.spyOn(panel,'getBoundingClientRect').mockReturnValue(new DOMRect(220,300,484,300));vi.spyOn(sentence,'getBoundingClientRect').mockReturnValue(new DOMRect(268,40,416,210));vi.spyOn(toast,'getBoundingClientRect').mockReturnValue(new DOMRect(300,60,150,40));
+  trigger.focus();vi.spyOn(trigger,'matches').mockReturnValue(false);view.rerender(content(selection));
+  expect(scroll.mock.contexts.at(-1)).toBe(trigger);expect(scroll).toHaveBeenLastCalledWith({block:'nearest',behavior:'instant'});
+ });
  it('does not scroll the desktop page when focusing a card',()=>{const t=setup();vi.stubGlobal('innerWidth',1440);t.open();expect(t.scroll).not.toHaveBeenCalled();});
 });

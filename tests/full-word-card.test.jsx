@@ -44,9 +44,11 @@ function prefs() {
   player.useSpeech.mockReturnValue({
     preferences: {
       ...DEFAULT_SPEECH,
+      consent:true,
       usVoice: "am_michael",
       gbVoice: "bf_emma",
     },
+    cached:true,
     phase: "idle",
     activeText: "",
     message: "",

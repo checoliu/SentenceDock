@@ -2,7 +2,7 @@ import type {TextLine} from './crop-geometry';
 import type {OcrEngine} from './capture';
 import {OcrFailure,type OcrErrorCode} from './ocr-errors';
 
-export async function createLocalOcr(signal:AbortSignal):Promise<OcrEngine> {
+export async function createLocalOcr(signal:AbortSignal,onStage?:(stage:string)=>void):Promise<OcrEngine> {
   if(signal.aborted)throw new OcrFailure('stopped','OCR 已停止。');
   let host:Worker;
   try{host=new Worker(new URL('./ocr-host.ts',import.meta.url),{type:'module'});}
@@ -35,6 +35,7 @@ export async function createLocalOcr(signal:AbortSignal):Promise<OcrEngine> {
     });
   }
   host.onmessage=({data})=>{
+    if(data.progress){if(jobs.has(data.id))onStage?.(data.progress);return;}
     if(data.fatal){dispose(new OcrFailure('worker','OCR Worker 已失效，请重试识别。'));return;}
     const job=jobs.get(data.id);if(!job)return;
     if(job.timer!==null)clearTimeout(job.timer);clearTimeout(job.deadline);jobs.delete(data.id);

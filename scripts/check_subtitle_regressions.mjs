@@ -1,5 +1,5 @@
 import {writeFile,mkdir,mkdtemp,rm} from 'node:fs/promises';import assert from 'node:assert/strict';
-const tag=process.env.SENTENCEDOCK_REPORT_TAG??'V039';if(!['V039','V0391'].includes(tag))throw Error('Unsupported report tag');const slug=tag.toLowerCase();
+const tag=process.env.SENTENCEDOCK_REPORT_TAG??'V039';if(!['V039','V0391','V0392'].includes(tag))throw Error('Unsupported report tag');const slug=tag.toLowerCase();
 const {chromium}=await import(process.env.SENTENCEDOCK_PLAYWRIGHT||'playwright'),base='http://127.0.0.1:4181';
 await mkdir(`.test-tools/${slug}`,{recursive:true});const b=await chromium.launch({channel:'chrome',headless:true}),c=await b.newContext({viewport:{width:1440,height:1000},acceptDownloads:true}),r={browser:await b.version(),checks:{},errors:[],diagnostics:[],external:[],layouts:[],pip:{opened:0,closed:0}};
 async function isolate(ctx){await ctx.route('**/*',route=>{if(new URL(route.request().url()).origin===base)return route.continue();r.external.push(route.request().url());return route.abort();});ctx.on('page',p=>{p.on('pageerror',e=>r.errors.push(e.message));p.on('console',m=>{if(m.type()==='error')(/^Estimating resolution as \d+$/.test(m.text())?r.diagnostics:r.errors).push(m.text());});});}

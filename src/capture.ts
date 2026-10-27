@@ -18,7 +18,7 @@ export interface CaptureDependencies {
   attach(stream: MediaStream): Promise<void>;
   detach(): void;
   createOcr(signal: AbortSignal): Promise<OcrEngine>;
-  frame(region: CropRegion): { image: HTMLCanvasElement; black: boolean };
+  frame(region: CropRegion): { image: HTMLCanvasElement; black: boolean; signature?: string };
   isSelf(stream: MediaStream): boolean;
 }
 export interface CaptureState {
@@ -69,15 +69,16 @@ export function cleanSubtitle(raw: string, confidence: number): string | null {
     .replace(/[\u0000-\u001f]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+  const shortInitial=/^[A-Z]{1,3}$/.test(text)&&confidence>=90;
   const letters = text.match(/[a-z]/gi) ?? [];
   const words = text.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) ?? [];
   if (
     !Number.isFinite(confidence) ||
     confidence < 55 ||
-    text.length < 3 ||
+    text.length < 3 && !shortInitial ||
     text.length > 600 ||
     letters.length / text.length < 0.55 ||
-    !words.some((w) => w.length >= 2) ||
+    !words.some((w) => w.length >= 2) && !shortInitial ||
     /(.)\1{5}/i.test(text)
   )
     return null;
@@ -101,6 +102,7 @@ export function captureError(error: unknown): string {
     ? error.message
     : "共享或识别失败，请停止后重试。";
 }
+export interface CaptureTiming {at:number;cropMs:number;locateMs:number;ocrMs:number;totalMs:number;reused:boolean;discarded:boolean}
 export class CaptureSession {
   state: CaptureState = {
     phase: "idle",
@@ -119,9 +121,13 @@ export class CaptureSession {
   private failures = 0;
   private region = { ...DEFAULT_CROP };
   private lastKey = "";
+  private cached:{signature:string;region:string;at:number;result:{text:string;confidence:number}}|null=null;
+  private lastLocateAt=-Infinity;
+  private timings:CaptureTiming[]=[];
+  profile(){return this.timings.map(sample=>({...sample}));}
   private autoLocate=false;
   private locator=new SubtitleLocator();
-  private ticks=0;
+  private locationSignature="";
   private observationSequence=0;
   private ended = () => {
     void this.stop();
@@ -142,13 +148,14 @@ export class CaptureSession {
     if (this.state.phase !== "idle") return;
     const token = ++this.generation;
     this.lastKey = "";
+    this.cached=null;this.timings=[];this.lastLocateAt=-Infinity;this.locator=new SubtitleLocator();this.locationSignature="";
     this.failures = 0;
     this.update({
       phase: "starting",
       text: "",
       error: "",
       notice: "请选择有权共享的英文字幕画面。",
-      accepted: 0,
+      accepted: 0,observation:undefined,ocrMs:undefined,
     });
     try {
       // Must be called synchronously from the user's click, before any await.
@@ -182,16 +189,16 @@ export class CaptureSession {
       this.schedule(0);
     } catch (error) {
       if (token !== this.generation) return;
-      await this.stop();
-      this.update({ error: captureError(error) });
+      await this.stopWithError(captureError(error));
     }
   }
-  setAutoLocate(enabled:boolean){this.autoLocate=enabled;this.locator=new SubtitleLocator();this.ticks=0;this.update({autoLocate:enabled,trackingNotice:enabled?"正在寻找字幕…":"手动区域已固定。"});if(!this.running)this.schedule(0);}
+  setAutoLocate(enabled:boolean){this.revision++;this.cached=null;this.lastLocateAt=-Infinity;this.autoLocate=enabled;this.locator=new SubtitleLocator();this.locationSignature="";this.update({autoLocate:enabled,trackingNotice:enabled?"正在寻找字幕…":"手动区域已固定。"});if(!this.running)this.schedule(0);}
   setRegion(region: CropRegion) {
-    this.autoLocate=false;
+    this.autoLocate=false;this.cached=null;
     this.update({region:{...region},autoLocate:false,trackingNotice:"手动区域已固定。"});
     this.region = { ...region };
     this.revision++;
+    this.cached=null;
     this.lastKey = "";
     if(!this.running)this.schedule(0);
   }
@@ -211,6 +218,7 @@ export class CaptureSession {
   resume() {
     if (this.state.phase !== "frozen") return;
     this.revision++;
+    this.cached=null;
     this.lastKey = "";
     this.update({ phase: "live", notice: "已恢复识别。" });
     if (!this.running) this.schedule(0);
@@ -228,18 +236,24 @@ export class CaptureSession {
     const token = this.generation,
       revision = this.revision;
     this.running = true;
-    const started = Date.now();
+    const started = Date.now(),clock=performance.now();
+    const timing:CaptureTiming={at:started,cropMs:0,locateMs:0,ocrMs:0,totalMs:0,reused:false,discarded:false};
+    let confirmSoon=false;
+    const current=()=>token===this.generation&&revision===this.revision&&this.state.phase==="live";
     let image: HTMLCanvasElement | undefined;
     try {
       if (this.stream && this.deps.isSelf(this.stream))
         throw new Error("检测到自身网页，请停止并重新选择共享源。");
       if(this.autoLocate){
-        const locked=this.locator.status().locked;this.ticks++;
-        const search=locked?{x:5,y:Math.max(40,this.region.y-12),width:90,height:Math.min(100,this.region.y+this.region.height+12)-Math.max(40,this.region.y-12)}:{x:5,y:this.ticks%4===0?40:55,width:90,height:this.ticks%4===0?55:40};const scan=this.deps.frame(search);
+        // Probe outside the old ROI too: an unchanged first line can gain a second line.
+        const search={x:5,y:40,width:90,height:55};
+        const cropStart=performance.now(),scan=this.deps.frame(search);timing.cropMs+=performance.now()-cropStart;
         try{
-          if(!scan.black){
-            const located=await this.worker.recognize(scan.image,true);
-            if(token!==this.generation||revision!==this.revision||this.state.phase!=="live")return;
+          const unchanged=!!scan.signature&&scan.signature===this.locationSignature;
+          if(!scan.black&&(!this.locator.status().locked||!unchanged||started-this.lastLocateAt>=6000)){
+            const locateStart=performance.now(),located=await this.worker.recognize(scan.image,true);timing.locateMs+=performance.now()-locateStart;
+            if(!current())return;
+            this.locationSignature=scan.signature??'';this.lastLocateAt=started;
             const lines=(located.lines??[]).map(line=>({...line,x:search.x+line.x*search.width/100,y:search.y+line.y*search.height/100,width:line.width*search.width/100,height:line.height*search.height/100}));
             const region=this.locator.update(lines);
             if(region){this.region=region;this.update({region,trackingNotice:this.locator.status().locked?"字幕区域已锁定；手动拖动可停止跟踪。":"字幕位置待确认，可手动调整。"});}
@@ -247,9 +261,11 @@ export class CaptureSession {
           }
         }finally{scan.image.width=0;scan.image.height=0;}
       }
-      const frame = this.deps.frame(this.region);
+      const cropStart=performance.now(),sampledAt=Date.now();
+      const frame = this.deps.frame(this.region);timing.cropMs+=performance.now()-cropStart;
       image = frame.image;
       if (frame.black) {
+        this.cached=null;this.locationSignature='';
         if(this.autoLocate){this.locator.update([]);this.update({trackingNotice:"当前画面不可见，未确认锁定；保留原区域。"});}
         this.update({
           notice:
@@ -257,33 +273,36 @@ export class CaptureSession {
         });
         return;
       }
-      const result = await this.worker.recognize(image);
+      const regionKey=JSON.stringify(this.region),cached=this.cached;
+      let result:{text:string;confidence:number};
+      if(frame.signature&&cached&&frame.signature===cached.signature&&regionKey===cached.region&&sampledAt-cached.at<4000){result=cached.result;timing.reused=true;}
+      else{const ocrStart=performance.now();result=await this.worker.recognize(image);timing.ocrMs=performance.now()-ocrStart;
+       if(current())this.cached=frame.signature?{signature:frame.signature,region:regionKey,at:sampledAt,result}:null;
+      }
       if (
         token !== this.generation ||
         revision !== this.revision ||
         this.state.phase !== "live"
       )
         return;
-      this.update({ocrMs:Date.now()-started});
+      this.update({ocrMs:timing.locateMs+timing.ocrMs});
       this.failures = 0;
       if (/SENTENCEDOCK[_ -]CAPTURE[_ -]GUARD|SENTENCEDOCK[\s·-]+LOCAL[\s·-]+LEARNING/i.test(result.text)) {
-        await this.stop();
-        this.update({
-          error:
-            "检测到自身网页递归画面，请改选视频标签页，或将 SentenceDock 移出共享区域。",
-        });
+        await this.stopWithError("检测到自身网页递归画面，请改选视频标签页，或将 SentenceDock 移出共享区域。");
         return;
       }
       const text = cleanSubtitle(result.text, result.confidence);
       if (!text) {
+        if(this.autoLocate){this.locator.update([]);this.lastLocateAt=-Infinity;this.update({trackingNotice:"字幕暂时不可读，正在重新寻找区域。"});}
         this.update({
           notice: "未识别到可靠英文字幕，请调整区域或冻结后手动填写。",
         });
         return;
       }
-      this.update({observation:{raw:result.text.slice(0,600),text,confidence:result.confidence,time:Date.now(),sequence:++this.observationSequence}});
+      this.update({observation:{raw:result.text.slice(0,600),text,confidence:result.confidence,time:sampledAt,sequence:++this.observationSequence}});
       const key = text.toLowerCase().replace(/[^a-z0-9]/g, "");
       if (key !== this.lastKey) {
+        confirmSoon=!!frame.signature&&timing.ocrMs<400;
         this.lastKey = key;
         this.update({
           text,
@@ -294,11 +313,7 @@ export class CaptureSession {
     } catch (error) {
       if (token !== this.generation || revision !== this.revision) return;
       if (++this.failures >= 3 || /自身/.test(captureError(error))) {
-        await this.stop();
-        this.update({
-          error:
-            "连续识别失败或检测到自身画面，已释放共享资源。请调整来源后重试。",
-        });
+        await this.stopWithError("连续识别失败或检测到自身画面，已释放共享资源。请调整来源后重试。");
       } else
         this.update({ notice: "本次识别失败，将稍后重试。请检查字幕区域。" });
     } finally {
@@ -307,10 +322,16 @@ export class CaptureSession {
         image.width = 0;
         image.height = 0;
       }
+      timing.totalMs=performance.now()-clock;timing.discarded=!current();
+      if(token===this.generation){this.timings.push(timing);this.timings=this.timings.slice(-120);}
       if (token === this.generation) this.running = false;
       if (token === this.generation && this.state.phase === "live")
-        this.schedule(Math.max(0, (this.autoLocate&&this.locator.status().candidate&&!this.locator.status().locked?1200:2000) - (Date.now() - started)));
+        this.schedule(Math.max(0, (confirmSoon?500:this.autoLocate&&this.locator.status().candidate&&!this.locator.status().locked?1200:2000) - (Date.now() - started)));
     }
+  }
+  private async stopWithError(error:string){
+    const stopped=this.generation+1;await this.stop();
+    if(this.generation===stopped&&this.state.phase==='idle')this.update({error});
   }
   async stop() {
     ++this.generation;
@@ -318,7 +339,7 @@ export class CaptureSession {
     this.clearTimer();
     this.abort?.abort();
     this.abort = null;
-    this.running = false;
+    this.running = false;this.cached=null;
     this.stream
       ?.getVideoTracks()
       .forEach((t) => t.removeEventListener("ended", this.ended));

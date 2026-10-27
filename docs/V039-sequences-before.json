@@ -1,0 +1,6352 @@
+{
+  "method": "Authored synthetic sequences; exact text/ordering/quality reference, not a real video recognition accuracy benchmark.",
+  "count": 112,
+  "passed": 58,
+  "cases": [
+    {
+      "id": "repeat-0",
+      "kind": "static-repeat",
+      "frames": [
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 9000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 9500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Children are running beside the river."
+      ],
+      "finish": 10000,
+      "actual": [
+        "Children are running beside the river."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "overlap-0",
+      "kind": "rolling-overlap",
+      "frames": [
+        {
+          "raw": "Children are running beside",
+          "text": "Children are running beside",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside",
+          "text": "Children are running beside",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "running beside the river.",
+          "text": "running beside the river.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "running beside the river.",
+          "text": "running beside the river.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Children are running beside the river."
+      ],
+      "finish": 4000,
+      "actual": [
+        "Children are running beside the river."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "multi-0",
+      "kind": "multi-sentence",
+      "frames": [
+        {
+          "raw": "Children are running beside the river.We can continue.Thank you!",
+          "text": "Children are running beside the river.We can continue.Thank you!",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.We can continue.Thank you!",
+          "text": "Children are running beside the river.We can continue.Thank you!",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Children are running beside the river.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "finish": 2000,
+      "actual": [
+        "Children are running beside the river.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "occlusion-0",
+      "kind": "occlusion",
+      "frames": [
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "beside the river.",
+          "text": "beside the river.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "beside the river.",
+          "text": "beside the river.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Children are running beside the river."
+      ],
+      "finish": 6000,
+      "actual": [
+        "Children are running beside the river."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "prefix-0",
+      "kind": "prefix-occlusion",
+      "frames": [
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running",
+          "text": "Children are running",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running",
+          "text": "Children are running",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Children are running beside the river."
+      ],
+      "finish": 6000,
+      "actual": [
+        "Children are running beside the river."
+      ],
+      "pendingActual": [
+        "Children are running"
+      ],
+      "passed": false
+    },
+    {
+      "id": "punct-0",
+      "kind": "late-punctuation",
+      "frames": [
+        {
+          "raw": "Children are running beside the river",
+          "text": "Children are running beside the river",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river",
+          "text": "Children are running beside the river",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Children are running beside the river."
+      ],
+      "finish": 4000,
+      "actual": [],
+      "pendingActual": [
+        "Children are running beside the river"
+      ],
+      "passed": false
+    },
+    {
+      "id": "noise-0",
+      "kind": "noise",
+      "frames": [
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Children are running beside the river."
+      ],
+      "finish": 8000,
+      "actual": [
+        "Children are running beside the river."
+      ],
+      "pendingActual": [
+        "x q z v"
+      ],
+      "passed": false
+    },
+    {
+      "id": "alternating-0",
+      "kind": "alternating",
+      "frames": [
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Children are running beside the river.",
+        "We can continue."
+      ],
+      "finish": 8000,
+      "actual": [
+        "Children are running beside the river.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "far-0",
+      "kind": "distant-repeat",
+      "frames": [
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 26000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 26500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Children are running beside the river.",
+        "We can continue.",
+        "Children are running beside the river."
+      ],
+      "finish": 28000,
+      "actual": [
+        "Children are running beside the river.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "order-0",
+      "kind": "out-of-order",
+      "frames": [
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A stale wrong subtitle.",
+          "text": "A stale wrong subtitle.",
+          "time": 2000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Children are running beside the river.",
+        "We can continue."
+      ],
+      "finish": 7000,
+      "actual": [
+        "Children are running beside the river.",
+        "We can continue.",
+        "A stale wrong subtitle."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "repeat-1",
+      "kind": "static-repeat",
+      "frames": [
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 9000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 9500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Small discoveries make learning enjoyable."
+      ],
+      "finish": 10000,
+      "actual": [
+        "Small discoveries make learning enjoyable."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "overlap-1",
+      "kind": "rolling-overlap",
+      "frames": [
+        {
+          "raw": "Small discoveries make",
+          "text": "Small discoveries make",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make",
+          "text": "Small discoveries make",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "discoveries make learning enjoyable.",
+          "text": "discoveries make learning enjoyable.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "discoveries make learning enjoyable.",
+          "text": "discoveries make learning enjoyable.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Small discoveries make learning enjoyable."
+      ],
+      "finish": 4000,
+      "actual": [
+        "Small discoveries make learning enjoyable."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "multi-1",
+      "kind": "multi-sentence",
+      "frames": [
+        {
+          "raw": "Small discoveries make learning enjoyable.We can continue.Thank you!",
+          "text": "Small discoveries make learning enjoyable.We can continue.Thank you!",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.We can continue.Thank you!",
+          "text": "Small discoveries make learning enjoyable.We can continue.Thank you!",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Small discoveries make learning enjoyable.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "finish": 2000,
+      "actual": [
+        "Small discoveries make learning enjoyable.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "occlusion-1",
+      "kind": "occlusion",
+      "frames": [
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "make learning enjoyable.",
+          "text": "make learning enjoyable.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "make learning enjoyable.",
+          "text": "make learning enjoyable.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Small discoveries make learning enjoyable."
+      ],
+      "finish": 6000,
+      "actual": [
+        "Small discoveries make learning enjoyable."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "prefix-1",
+      "kind": "prefix-occlusion",
+      "frames": [
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries",
+          "text": "Small discoveries",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries",
+          "text": "Small discoveries",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Small discoveries make learning enjoyable."
+      ],
+      "finish": 6000,
+      "actual": [
+        "Small discoveries make learning enjoyable."
+      ],
+      "pendingActual": [
+        "Small discoveries"
+      ],
+      "passed": false
+    },
+    {
+      "id": "punct-1",
+      "kind": "late-punctuation",
+      "frames": [
+        {
+          "raw": "Small discoveries make learning enjoyable",
+          "text": "Small discoveries make learning enjoyable",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable",
+          "text": "Small discoveries make learning enjoyable",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Small discoveries make learning enjoyable."
+      ],
+      "finish": 4000,
+      "actual": [],
+      "pendingActual": [
+        "Small discoveries make learning enjoyable"
+      ],
+      "passed": false
+    },
+    {
+      "id": "noise-1",
+      "kind": "noise",
+      "frames": [
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Small discoveries make learning enjoyable."
+      ],
+      "finish": 8000,
+      "actual": [
+        "Small discoveries make learning enjoyable."
+      ],
+      "pendingActual": [
+        "x q z v"
+      ],
+      "passed": false
+    },
+    {
+      "id": "alternating-1",
+      "kind": "alternating",
+      "frames": [
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Small discoveries make learning enjoyable.",
+        "We can continue."
+      ],
+      "finish": 8000,
+      "actual": [
+        "Small discoveries make learning enjoyable.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "far-1",
+      "kind": "distant-repeat",
+      "frames": [
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 26000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 26500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Small discoveries make learning enjoyable.",
+        "We can continue.",
+        "Small discoveries make learning enjoyable."
+      ],
+      "finish": 28000,
+      "actual": [
+        "Small discoveries make learning enjoyable.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "order-1",
+      "kind": "out-of-order",
+      "frames": [
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Small discoveries make learning enjoyable.",
+          "text": "Small discoveries make learning enjoyable.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A stale wrong subtitle.",
+          "text": "A stale wrong subtitle.",
+          "time": 2000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Small discoveries make learning enjoyable.",
+        "We can continue."
+      ],
+      "finish": 7000,
+      "actual": [
+        "Small discoveries make learning enjoyable.",
+        "We can continue.",
+        "A stale wrong subtitle."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "repeat-2",
+      "kind": "static-repeat",
+      "frames": [
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 9000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 9500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "We preserve these documents for future generations."
+      ],
+      "finish": 10000,
+      "actual": [
+        "We preserve these documents for future generations."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "overlap-2",
+      "kind": "rolling-overlap",
+      "frames": [
+        {
+          "raw": "We preserve these documents",
+          "text": "We preserve these documents",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents",
+          "text": "We preserve these documents",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "these documents for future generations.",
+          "text": "these documents for future generations.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "these documents for future generations.",
+          "text": "these documents for future generations.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "We preserve these documents for future generations."
+      ],
+      "finish": 4000,
+      "actual": [
+        "We preserve these documents for future generations."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "multi-2",
+      "kind": "multi-sentence",
+      "frames": [
+        {
+          "raw": "We preserve these documents for future generations.We can continue.Thank you!",
+          "text": "We preserve these documents for future generations.We can continue.Thank you!",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.We can continue.Thank you!",
+          "text": "We preserve these documents for future generations.We can continue.Thank you!",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "We preserve these documents for future generations.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "finish": 2000,
+      "actual": [
+        "We preserve these documents for future generations.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "occlusion-2",
+      "kind": "occlusion",
+      "frames": [
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "for future generations.",
+          "text": "for future generations.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "for future generations.",
+          "text": "for future generations.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "We preserve these documents for future generations."
+      ],
+      "finish": 6000,
+      "actual": [
+        "We preserve these documents for future generations."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "prefix-2",
+      "kind": "prefix-occlusion",
+      "frames": [
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these",
+          "text": "We preserve these",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these",
+          "text": "We preserve these",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "We preserve these documents for future generations."
+      ],
+      "finish": 6000,
+      "actual": [
+        "We preserve these documents for future generations."
+      ],
+      "pendingActual": [
+        "We preserve these"
+      ],
+      "passed": false
+    },
+    {
+      "id": "punct-2",
+      "kind": "late-punctuation",
+      "frames": [
+        {
+          "raw": "We preserve these documents for future generations",
+          "text": "We preserve these documents for future generations",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations",
+          "text": "We preserve these documents for future generations",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "We preserve these documents for future generations."
+      ],
+      "finish": 4000,
+      "actual": [],
+      "pendingActual": [
+        "We preserve these documents for future generations"
+      ],
+      "passed": false
+    },
+    {
+      "id": "noise-2",
+      "kind": "noise",
+      "frames": [
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "We preserve these documents for future generations."
+      ],
+      "finish": 8000,
+      "actual": [
+        "We preserve these documents for future generations."
+      ],
+      "pendingActual": [
+        "x q z v"
+      ],
+      "passed": false
+    },
+    {
+      "id": "alternating-2",
+      "kind": "alternating",
+      "frames": [
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "We preserve these documents for future generations.",
+        "We can continue."
+      ],
+      "finish": 8000,
+      "actual": [
+        "We preserve these documents for future generations.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "far-2",
+      "kind": "distant-repeat",
+      "frames": [
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 26000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 26500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "We preserve these documents for future generations.",
+        "We can continue.",
+        "We preserve these documents for future generations."
+      ],
+      "finish": 28000,
+      "actual": [
+        "We preserve these documents for future generations.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "order-2",
+      "kind": "out-of-order",
+      "frames": [
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We preserve these documents for future generations.",
+          "text": "We preserve these documents for future generations.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A stale wrong subtitle.",
+          "text": "A stale wrong subtitle.",
+          "time": 2000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "We preserve these documents for future generations.",
+        "We can continue."
+      ],
+      "finish": 7000,
+      "actual": [
+        "We preserve these documents for future generations.",
+        "We can continue.",
+        "A stale wrong subtitle."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "repeat-3",
+      "kind": "static-repeat",
+      "frames": [
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 9000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 9500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The train will arrive before sunset."
+      ],
+      "finish": 10000,
+      "actual": [
+        "The train will arrive before sunset."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "overlap-3",
+      "kind": "rolling-overlap",
+      "frames": [
+        {
+          "raw": "The train will arrive",
+          "text": "The train will arrive",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive",
+          "text": "The train will arrive",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "will arrive before sunset.",
+          "text": "will arrive before sunset.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "will arrive before sunset.",
+          "text": "will arrive before sunset.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The train will arrive before sunset."
+      ],
+      "finish": 4000,
+      "actual": [
+        "The train will arrive before sunset."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "multi-3",
+      "kind": "multi-sentence",
+      "frames": [
+        {
+          "raw": "The train will arrive before sunset.We can continue.Thank you!",
+          "text": "The train will arrive before sunset.We can continue.Thank you!",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.We can continue.Thank you!",
+          "text": "The train will arrive before sunset.We can continue.Thank you!",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The train will arrive before sunset.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "finish": 2000,
+      "actual": [
+        "The train will arrive before sunset.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "occlusion-3",
+      "kind": "occlusion",
+      "frames": [
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "arrive before sunset.",
+          "text": "arrive before sunset.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "arrive before sunset.",
+          "text": "arrive before sunset.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The train will arrive before sunset."
+      ],
+      "finish": 6000,
+      "actual": [
+        "The train will arrive before sunset."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "prefix-3",
+      "kind": "prefix-occlusion",
+      "frames": [
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will",
+          "text": "The train will",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will",
+          "text": "The train will",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The train will arrive before sunset."
+      ],
+      "finish": 6000,
+      "actual": [
+        "The train will arrive before sunset."
+      ],
+      "pendingActual": [
+        "The train will"
+      ],
+      "passed": false
+    },
+    {
+      "id": "punct-3",
+      "kind": "late-punctuation",
+      "frames": [
+        {
+          "raw": "The train will arrive before sunset",
+          "text": "The train will arrive before sunset",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset",
+          "text": "The train will arrive before sunset",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The train will arrive before sunset."
+      ],
+      "finish": 4000,
+      "actual": [],
+      "pendingActual": [
+        "The train will arrive before sunset"
+      ],
+      "passed": false
+    },
+    {
+      "id": "noise-3",
+      "kind": "noise",
+      "frames": [
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The train will arrive before sunset."
+      ],
+      "finish": 8000,
+      "actual": [
+        "The train will arrive before sunset."
+      ],
+      "pendingActual": [
+        "x q z v"
+      ],
+      "passed": false
+    },
+    {
+      "id": "alternating-3",
+      "kind": "alternating",
+      "frames": [
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The train will arrive before sunset.",
+        "We can continue."
+      ],
+      "finish": 8000,
+      "actual": [
+        "The train will arrive before sunset.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "far-3",
+      "kind": "distant-repeat",
+      "frames": [
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 26000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 26500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The train will arrive before sunset.",
+        "We can continue.",
+        "The train will arrive before sunset."
+      ],
+      "finish": 28000,
+      "actual": [
+        "The train will arrive before sunset.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "order-3",
+      "kind": "out-of-order",
+      "frames": [
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The train will arrive before sunset.",
+          "text": "The train will arrive before sunset.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A stale wrong subtitle.",
+          "text": "A stale wrong subtitle.",
+          "time": 2000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The train will arrive before sunset.",
+        "We can continue."
+      ],
+      "finish": 7000,
+      "actual": [
+        "The train will arrive before sunset.",
+        "We can continue.",
+        "A stale wrong subtitle."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "repeat-4",
+      "kind": "static-repeat",
+      "frames": [
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 9000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 9500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Our friends are waiting near the station."
+      ],
+      "finish": 10000,
+      "actual": [
+        "Our friends are waiting near the station."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "overlap-4",
+      "kind": "rolling-overlap",
+      "frames": [
+        {
+          "raw": "Our friends are waiting",
+          "text": "Our friends are waiting",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting",
+          "text": "Our friends are waiting",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "are waiting near the station.",
+          "text": "are waiting near the station.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "are waiting near the station.",
+          "text": "are waiting near the station.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Our friends are waiting near the station."
+      ],
+      "finish": 4000,
+      "actual": [
+        "Our friends are waiting near the station."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "multi-4",
+      "kind": "multi-sentence",
+      "frames": [
+        {
+          "raw": "Our friends are waiting near the station.We can continue.Thank you!",
+          "text": "Our friends are waiting near the station.We can continue.Thank you!",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.We can continue.Thank you!",
+          "text": "Our friends are waiting near the station.We can continue.Thank you!",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Our friends are waiting near the station.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "finish": 2000,
+      "actual": [
+        "Our friends are waiting near the station.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "occlusion-4",
+      "kind": "occlusion",
+      "frames": [
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "near the station.",
+          "text": "near the station.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "near the station.",
+          "text": "near the station.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Our friends are waiting near the station."
+      ],
+      "finish": 6000,
+      "actual": [
+        "Our friends are waiting near the station."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "prefix-4",
+      "kind": "prefix-occlusion",
+      "frames": [
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are",
+          "text": "Our friends are",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are",
+          "text": "Our friends are",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Our friends are waiting near the station."
+      ],
+      "finish": 6000,
+      "actual": [
+        "Our friends are waiting near the station."
+      ],
+      "pendingActual": [
+        "Our friends are"
+      ],
+      "passed": false
+    },
+    {
+      "id": "punct-4",
+      "kind": "late-punctuation",
+      "frames": [
+        {
+          "raw": "Our friends are waiting near the station",
+          "text": "Our friends are waiting near the station",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station",
+          "text": "Our friends are waiting near the station",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Our friends are waiting near the station."
+      ],
+      "finish": 4000,
+      "actual": [],
+      "pendingActual": [
+        "Our friends are waiting near the station"
+      ],
+      "passed": false
+    },
+    {
+      "id": "noise-4",
+      "kind": "noise",
+      "frames": [
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Our friends are waiting near the station."
+      ],
+      "finish": 8000,
+      "actual": [
+        "Our friends are waiting near the station."
+      ],
+      "pendingActual": [
+        "x q z v"
+      ],
+      "passed": false
+    },
+    {
+      "id": "alternating-4",
+      "kind": "alternating",
+      "frames": [
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Our friends are waiting near the station.",
+        "We can continue."
+      ],
+      "finish": 8000,
+      "actual": [
+        "Our friends are waiting near the station.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "far-4",
+      "kind": "distant-repeat",
+      "frames": [
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 26000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 26500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Our friends are waiting near the station.",
+        "We can continue.",
+        "Our friends are waiting near the station."
+      ],
+      "finish": 28000,
+      "actual": [
+        "Our friends are waiting near the station.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "order-4",
+      "kind": "out-of-order",
+      "frames": [
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Our friends are waiting near the station.",
+          "text": "Our friends are waiting near the station.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A stale wrong subtitle.",
+          "text": "A stale wrong subtitle.",
+          "time": 2000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Our friends are waiting near the station.",
+        "We can continue."
+      ],
+      "finish": 7000,
+      "actual": [
+        "Our friends are waiting near the station.",
+        "We can continue.",
+        "A stale wrong subtitle."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "repeat-5",
+      "kind": "static-repeat",
+      "frames": [
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 9000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 9500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "I realized that learning English could be interesting."
+      ],
+      "finish": 10000,
+      "actual": [
+        "I realized that learning English could be interesting."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "overlap-5",
+      "kind": "rolling-overlap",
+      "frames": [
+        {
+          "raw": "I realized that learning English",
+          "text": "I realized that learning English",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English",
+          "text": "I realized that learning English",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "learning English could be interesting.",
+          "text": "learning English could be interesting.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "learning English could be interesting.",
+          "text": "learning English could be interesting.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "I realized that learning English could be interesting."
+      ],
+      "finish": 4000,
+      "actual": [
+        "I realized that learning English could be interesting."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "multi-5",
+      "kind": "multi-sentence",
+      "frames": [
+        {
+          "raw": "I realized that learning English could be interesting.We can continue.Thank you!",
+          "text": "I realized that learning English could be interesting.We can continue.Thank you!",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.We can continue.Thank you!",
+          "text": "I realized that learning English could be interesting.We can continue.Thank you!",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "I realized that learning English could be interesting.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "finish": 2000,
+      "actual": [
+        "I realized that learning English could be interesting.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "occlusion-5",
+      "kind": "occlusion",
+      "frames": [
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "could be interesting.",
+          "text": "could be interesting.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "could be interesting.",
+          "text": "could be interesting.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "I realized that learning English could be interesting."
+      ],
+      "finish": 6000,
+      "actual": [
+        "I realized that learning English could be interesting."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "prefix-5",
+      "kind": "prefix-occlusion",
+      "frames": [
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning",
+          "text": "I realized that learning",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning",
+          "text": "I realized that learning",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "I realized that learning English could be interesting."
+      ],
+      "finish": 6000,
+      "actual": [
+        "I realized that learning English could be interesting."
+      ],
+      "pendingActual": [
+        "I realized that learning"
+      ],
+      "passed": false
+    },
+    {
+      "id": "punct-5",
+      "kind": "late-punctuation",
+      "frames": [
+        {
+          "raw": "I realized that learning English could be interesting",
+          "text": "I realized that learning English could be interesting",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting",
+          "text": "I realized that learning English could be interesting",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "I realized that learning English could be interesting."
+      ],
+      "finish": 4000,
+      "actual": [],
+      "pendingActual": [
+        "I realized that learning English could be interesting"
+      ],
+      "passed": false
+    },
+    {
+      "id": "noise-5",
+      "kind": "noise",
+      "frames": [
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "I realized that learning English could be interesting."
+      ],
+      "finish": 8000,
+      "actual": [
+        "I realized that learning English could be interesting."
+      ],
+      "pendingActual": [
+        "x q z v"
+      ],
+      "passed": false
+    },
+    {
+      "id": "alternating-5",
+      "kind": "alternating",
+      "frames": [
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "I realized that learning English could be interesting.",
+        "We can continue."
+      ],
+      "finish": 8000,
+      "actual": [
+        "I realized that learning English could be interesting.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "far-5",
+      "kind": "distant-repeat",
+      "frames": [
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 26000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 26500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "I realized that learning English could be interesting.",
+        "We can continue.",
+        "I realized that learning English could be interesting."
+      ],
+      "finish": 28000,
+      "actual": [
+        "I realized that learning English could be interesting.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "order-5",
+      "kind": "out-of-order",
+      "frames": [
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I realized that learning English could be interesting.",
+          "text": "I realized that learning English could be interesting.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A stale wrong subtitle.",
+          "text": "A stale wrong subtitle.",
+          "time": 2000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "I realized that learning English could be interesting.",
+        "We can continue."
+      ],
+      "finish": 7000,
+      "actual": [
+        "I realized that learning English could be interesting.",
+        "We can continue.",
+        "A stale wrong subtitle."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "repeat-6",
+      "kind": "static-repeat",
+      "frames": [
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 9000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 9500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "A quiet morning brings a chance to read."
+      ],
+      "finish": 10000,
+      "actual": [
+        "A quiet morning brings a chance to read."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "overlap-6",
+      "kind": "rolling-overlap",
+      "frames": [
+        {
+          "raw": "A quiet morning brings a",
+          "text": "A quiet morning brings a",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a",
+          "text": "A quiet morning brings a",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "brings a chance to read.",
+          "text": "brings a chance to read.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "brings a chance to read.",
+          "text": "brings a chance to read.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "A quiet morning brings a chance to read."
+      ],
+      "finish": 4000,
+      "actual": [
+        "A quiet morning brings a chance to read."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "multi-6",
+      "kind": "multi-sentence",
+      "frames": [
+        {
+          "raw": "A quiet morning brings a chance to read.We can continue.Thank you!",
+          "text": "A quiet morning brings a chance to read.We can continue.Thank you!",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.We can continue.Thank you!",
+          "text": "A quiet morning brings a chance to read.We can continue.Thank you!",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "A quiet morning brings a chance to read.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "finish": 2000,
+      "actual": [
+        "A quiet morning brings a chance to read.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "occlusion-6",
+      "kind": "occlusion",
+      "frames": [
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "chance to read.",
+          "text": "chance to read.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "chance to read.",
+          "text": "chance to read.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "A quiet morning brings a chance to read."
+      ],
+      "finish": 6000,
+      "actual": [
+        "A quiet morning brings a chance to read."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "prefix-6",
+      "kind": "prefix-occlusion",
+      "frames": [
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings",
+          "text": "A quiet morning brings",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings",
+          "text": "A quiet morning brings",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "A quiet morning brings a chance to read."
+      ],
+      "finish": 6000,
+      "actual": [
+        "A quiet morning brings a chance to read."
+      ],
+      "pendingActual": [
+        "A quiet morning brings"
+      ],
+      "passed": false
+    },
+    {
+      "id": "punct-6",
+      "kind": "late-punctuation",
+      "frames": [
+        {
+          "raw": "A quiet morning brings a chance to read",
+          "text": "A quiet morning brings a chance to read",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read",
+          "text": "A quiet morning brings a chance to read",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "A quiet morning brings a chance to read."
+      ],
+      "finish": 4000,
+      "actual": [],
+      "pendingActual": [
+        "A quiet morning brings a chance to read"
+      ],
+      "passed": false
+    },
+    {
+      "id": "noise-6",
+      "kind": "noise",
+      "frames": [
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "A quiet morning brings a chance to read."
+      ],
+      "finish": 8000,
+      "actual": [
+        "A quiet morning brings a chance to read."
+      ],
+      "pendingActual": [
+        "x q z v"
+      ],
+      "passed": false
+    },
+    {
+      "id": "alternating-6",
+      "kind": "alternating",
+      "frames": [
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "A quiet morning brings a chance to read.",
+        "We can continue."
+      ],
+      "finish": 8000,
+      "actual": [
+        "A quiet morning brings a chance to read.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "far-6",
+      "kind": "distant-repeat",
+      "frames": [
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 26000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 26500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "A quiet morning brings a chance to read.",
+        "We can continue.",
+        "A quiet morning brings a chance to read."
+      ],
+      "finish": 28000,
+      "actual": [
+        "A quiet morning brings a chance to read.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "order-6",
+      "kind": "out-of-order",
+      "frames": [
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A quiet morning brings a chance to read.",
+          "text": "A quiet morning brings a chance to read.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A stale wrong subtitle.",
+          "text": "A stale wrong subtitle.",
+          "time": 2000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "A quiet morning brings a chance to read.",
+        "We can continue."
+      ],
+      "finish": 7000,
+      "actual": [
+        "A quiet morning brings a chance to read.",
+        "We can continue.",
+        "A stale wrong subtitle."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "repeat-7",
+      "kind": "static-repeat",
+      "frames": [
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 9000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 9500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "They carried the books into the classroom."
+      ],
+      "finish": 10000,
+      "actual": [
+        "They carried the books into the classroom."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "overlap-7",
+      "kind": "rolling-overlap",
+      "frames": [
+        {
+          "raw": "They carried the books",
+          "text": "They carried the books",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books",
+          "text": "They carried the books",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "the books into the classroom.",
+          "text": "the books into the classroom.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "the books into the classroom.",
+          "text": "the books into the classroom.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "They carried the books into the classroom."
+      ],
+      "finish": 4000,
+      "actual": [
+        "They carried the books into the classroom."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "multi-7",
+      "kind": "multi-sentence",
+      "frames": [
+        {
+          "raw": "They carried the books into the classroom.We can continue.Thank you!",
+          "text": "They carried the books into the classroom.We can continue.Thank you!",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.We can continue.Thank you!",
+          "text": "They carried the books into the classroom.We can continue.Thank you!",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "They carried the books into the classroom.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "finish": 2000,
+      "actual": [
+        "They carried the books into the classroom.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "occlusion-7",
+      "kind": "occlusion",
+      "frames": [
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "into the classroom.",
+          "text": "into the classroom.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "into the classroom.",
+          "text": "into the classroom.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "They carried the books into the classroom."
+      ],
+      "finish": 6000,
+      "actual": [
+        "They carried the books into the classroom."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "prefix-7",
+      "kind": "prefix-occlusion",
+      "frames": [
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the",
+          "text": "They carried the",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the",
+          "text": "They carried the",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "They carried the books into the classroom."
+      ],
+      "finish": 6000,
+      "actual": [
+        "They carried the books into the classroom."
+      ],
+      "pendingActual": [
+        "They carried the"
+      ],
+      "passed": false
+    },
+    {
+      "id": "punct-7",
+      "kind": "late-punctuation",
+      "frames": [
+        {
+          "raw": "They carried the books into the classroom",
+          "text": "They carried the books into the classroom",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom",
+          "text": "They carried the books into the classroom",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "They carried the books into the classroom."
+      ],
+      "finish": 4000,
+      "actual": [],
+      "pendingActual": [
+        "They carried the books into the classroom"
+      ],
+      "passed": false
+    },
+    {
+      "id": "noise-7",
+      "kind": "noise",
+      "frames": [
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "They carried the books into the classroom."
+      ],
+      "finish": 8000,
+      "actual": [
+        "They carried the books into the classroom."
+      ],
+      "pendingActual": [
+        "x q z v"
+      ],
+      "passed": false
+    },
+    {
+      "id": "alternating-7",
+      "kind": "alternating",
+      "frames": [
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "They carried the books into the classroom.",
+        "We can continue."
+      ],
+      "finish": 8000,
+      "actual": [
+        "They carried the books into the classroom.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "far-7",
+      "kind": "distant-repeat",
+      "frames": [
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 26000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 26500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "They carried the books into the classroom.",
+        "We can continue.",
+        "They carried the books into the classroom."
+      ],
+      "finish": 28000,
+      "actual": [
+        "They carried the books into the classroom.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "order-7",
+      "kind": "out-of-order",
+      "frames": [
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "They carried the books into the classroom.",
+          "text": "They carried the books into the classroom.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A stale wrong subtitle.",
+          "text": "A stale wrong subtitle.",
+          "time": 2000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "They carried the books into the classroom.",
+        "We can continue."
+      ],
+      "finish": 7000,
+      "actual": [
+        "They carried the books into the classroom.",
+        "We can continue.",
+        "A stale wrong subtitle."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "repeat-8",
+      "kind": "static-repeat",
+      "frames": [
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 9000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 9500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The garden looks beautiful after the rain."
+      ],
+      "finish": 10000,
+      "actual": [
+        "The garden looks beautiful after the rain."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "overlap-8",
+      "kind": "rolling-overlap",
+      "frames": [
+        {
+          "raw": "The garden looks beautiful",
+          "text": "The garden looks beautiful",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful",
+          "text": "The garden looks beautiful",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "looks beautiful after the rain.",
+          "text": "looks beautiful after the rain.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "looks beautiful after the rain.",
+          "text": "looks beautiful after the rain.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The garden looks beautiful after the rain."
+      ],
+      "finish": 4000,
+      "actual": [
+        "The garden looks beautiful after the rain."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "multi-8",
+      "kind": "multi-sentence",
+      "frames": [
+        {
+          "raw": "The garden looks beautiful after the rain.We can continue.Thank you!",
+          "text": "The garden looks beautiful after the rain.We can continue.Thank you!",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.We can continue.Thank you!",
+          "text": "The garden looks beautiful after the rain.We can continue.Thank you!",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The garden looks beautiful after the rain.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "finish": 2000,
+      "actual": [
+        "The garden looks beautiful after the rain.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "occlusion-8",
+      "kind": "occlusion",
+      "frames": [
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "after the rain.",
+          "text": "after the rain.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "after the rain.",
+          "text": "after the rain.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The garden looks beautiful after the rain."
+      ],
+      "finish": 6000,
+      "actual": [
+        "The garden looks beautiful after the rain."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "prefix-8",
+      "kind": "prefix-occlusion",
+      "frames": [
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks",
+          "text": "The garden looks",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks",
+          "text": "The garden looks",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The garden looks beautiful after the rain."
+      ],
+      "finish": 6000,
+      "actual": [
+        "The garden looks beautiful after the rain."
+      ],
+      "pendingActual": [
+        "The garden looks"
+      ],
+      "passed": false
+    },
+    {
+      "id": "punct-8",
+      "kind": "late-punctuation",
+      "frames": [
+        {
+          "raw": "The garden looks beautiful after the rain",
+          "text": "The garden looks beautiful after the rain",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain",
+          "text": "The garden looks beautiful after the rain",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The garden looks beautiful after the rain."
+      ],
+      "finish": 4000,
+      "actual": [],
+      "pendingActual": [
+        "The garden looks beautiful after the rain"
+      ],
+      "passed": false
+    },
+    {
+      "id": "noise-8",
+      "kind": "noise",
+      "frames": [
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The garden looks beautiful after the rain."
+      ],
+      "finish": 8000,
+      "actual": [
+        "The garden looks beautiful after the rain."
+      ],
+      "pendingActual": [
+        "x q z v"
+      ],
+      "passed": false
+    },
+    {
+      "id": "alternating-8",
+      "kind": "alternating",
+      "frames": [
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The garden looks beautiful after the rain.",
+        "We can continue."
+      ],
+      "finish": 8000,
+      "actual": [
+        "The garden looks beautiful after the rain.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "far-8",
+      "kind": "distant-repeat",
+      "frames": [
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 26000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 26500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The garden looks beautiful after the rain.",
+        "We can continue.",
+        "The garden looks beautiful after the rain."
+      ],
+      "finish": 28000,
+      "actual": [
+        "The garden looks beautiful after the rain.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "order-8",
+      "kind": "out-of-order",
+      "frames": [
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "The garden looks beautiful after the rain.",
+          "text": "The garden looks beautiful after the rain.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A stale wrong subtitle.",
+          "text": "A stale wrong subtitle.",
+          "time": 2000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "The garden looks beautiful after the rain.",
+        "We can continue."
+      ],
+      "finish": 7000,
+      "actual": [
+        "The garden looks beautiful after the rain.",
+        "We can continue.",
+        "A stale wrong subtitle."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "repeat-9",
+      "kind": "static-repeat",
+      "frames": [
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 9000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 9500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Everyone deserves an opportunity to learn."
+      ],
+      "finish": 10000,
+      "actual": [
+        "Everyone deserves an opportunity to learn."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "overlap-9",
+      "kind": "rolling-overlap",
+      "frames": [
+        {
+          "raw": "Everyone deserves an opportunity",
+          "text": "Everyone deserves an opportunity",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity",
+          "text": "Everyone deserves an opportunity",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "an opportunity to learn.",
+          "text": "an opportunity to learn.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "an opportunity to learn.",
+          "text": "an opportunity to learn.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Everyone deserves an opportunity to learn."
+      ],
+      "finish": 4000,
+      "actual": [
+        "Everyone deserves an opportunity to learn."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "multi-9",
+      "kind": "multi-sentence",
+      "frames": [
+        {
+          "raw": "Everyone deserves an opportunity to learn.We can continue.Thank you!",
+          "text": "Everyone deserves an opportunity to learn.We can continue.Thank you!",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.We can continue.Thank you!",
+          "text": "Everyone deserves an opportunity to learn.We can continue.Thank you!",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Everyone deserves an opportunity to learn.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "finish": 2000,
+      "actual": [
+        "Everyone deserves an opportunity to learn.",
+        "We can continue.",
+        "Thank you!"
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "occlusion-9",
+      "kind": "occlusion",
+      "frames": [
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "opportunity to learn.",
+          "text": "opportunity to learn.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "opportunity to learn.",
+          "text": "opportunity to learn.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Everyone deserves an opportunity to learn."
+      ],
+      "finish": 6000,
+      "actual": [
+        "Everyone deserves an opportunity to learn."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "prefix-9",
+      "kind": "prefix-occlusion",
+      "frames": [
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an",
+          "text": "Everyone deserves an",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an",
+          "text": "Everyone deserves an",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Everyone deserves an opportunity to learn."
+      ],
+      "finish": 6000,
+      "actual": [
+        "Everyone deserves an opportunity to learn."
+      ],
+      "pendingActual": [
+        "Everyone deserves an"
+      ],
+      "passed": false
+    },
+    {
+      "id": "punct-9",
+      "kind": "late-punctuation",
+      "frames": [
+        {
+          "raw": "Everyone deserves an opportunity to learn",
+          "text": "Everyone deserves an opportunity to learn",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn",
+          "text": "Everyone deserves an opportunity to learn",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Everyone deserves an opportunity to learn."
+      ],
+      "finish": 4000,
+      "actual": [],
+      "pendingActual": [
+        "Everyone deserves an opportunity to learn"
+      ],
+      "passed": false
+    },
+    {
+      "id": "noise-9",
+      "kind": "noise",
+      "frames": [
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "---",
+          "text": "---",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "LJ",
+          "text": "LJ",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "x q z v",
+          "text": "x q z v",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Everyone deserves an opportunity to learn."
+      ],
+      "finish": 8000,
+      "actual": [
+        "Everyone deserves an opportunity to learn."
+      ],
+      "pendingActual": [
+        "x q z v"
+      ],
+      "passed": false
+    },
+    {
+      "id": "alternating-9",
+      "kind": "alternating",
+      "frames": [
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 7500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Everyone deserves an opportunity to learn.",
+        "We can continue."
+      ],
+      "finish": 8000,
+      "actual": [
+        "Everyone deserves an opportunity to learn.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "far-9",
+      "kind": "distant-repeat",
+      "frames": [
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 26000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 26500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Everyone deserves an opportunity to learn.",
+        "We can continue.",
+        "Everyone deserves an opportunity to learn."
+      ],
+      "finish": 28000,
+      "actual": [
+        "Everyone deserves an opportunity to learn.",
+        "We can continue."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "order-9",
+      "kind": "out-of-order",
+      "frames": [
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Everyone deserves an opportunity to learn.",
+          "text": "Everyone deserves an opportunity to learn.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We can continue.",
+          "text": "We can continue.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A stale wrong subtitle.",
+          "text": "A stale wrong subtitle.",
+          "time": 2000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Everyone deserves an opportunity to learn.",
+        "We can continue."
+      ],
+      "finish": 7000,
+      "actual": [
+        "Everyone deserves an opportunity to learn.",
+        "We can continue.",
+        "A stale wrong subtitle."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "three-screen",
+      "kind": "historical",
+      "frames": [
+        {
+          "raw": "I never thought we would",
+          "text": "I never thought we would",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I never thought we would",
+          "text": "I never thought we would",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "meet again.I really wanted to tell you",
+          "text": "meet again.I really wanted to tell you",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "meet again.I really wanted to tell you",
+          "text": "meet again.I really wanted to tell you",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "the truth.",
+          "text": "the truth.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "the truth.",
+          "text": "the truth.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "I never thought we would meet again.",
+        "I really wanted to tell you the truth."
+      ],
+      "finish": 6000,
+      "actual": [
+        "I never thought we would meet again.",
+        "I really wanted to tell you the truth."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "river-tail",
+      "kind": "historical",
+      "frames": [
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Children are running beside the river.",
+          "text": "Children are running beside the river.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "g beside the river.",
+          "text": "g beside the river.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "g beside the river.",
+          "text": "g beside the river.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Children are running beside the river."
+      ],
+      "finish": 4000,
+      "actual": [
+        "Children are running beside the river.",
+        "g beside the river."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "no-guess",
+      "kind": "uncertain",
+      "frames": [
+        {
+          "raw": "A long quiet evening",
+          "text": "A long quiet evening",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "A long quiet evening",
+          "text": "A long quiet evening",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "people are waiting outside.",
+          "text": "people are waiting outside.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "people are waiting outside.",
+          "text": "people are waiting outside.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "people are waiting outside."
+      ],
+      "finish": 4000,
+      "pending": [
+        "A long quiet evening"
+      ],
+      "actual": [
+        "A long quiet evening people are waiting outside."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "speaker-change",
+      "kind": "speaker",
+      "frames": [
+        {
+          "raw": "I thought we could",
+          "text": "I thought we could",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture",
+          "speaker": "A"
+        },
+        {
+          "raw": "I thought we could",
+          "text": "I thought we could",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture",
+          "speaker": "A"
+        },
+        {
+          "raw": "leave now",
+          "text": "leave now",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture",
+          "speaker": "B"
+        },
+        {
+          "raw": "leave now",
+          "text": "leave now",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture",
+          "speaker": "B"
+        }
+      ],
+      "expected": [],
+      "finish": 4000,
+      "pending": [
+        "I thought we could",
+        "leave now"
+      ],
+      "actual": [],
+      "pendingActual": [
+        "I thought we could",
+        "leave now"
+      ],
+      "passed": true
+    },
+    {
+      "id": "abbreviations",
+      "kind": "boundaries",
+      "frames": [
+        {
+          "raw": "Dr. Smith met Mr. Lee in the U.S. They paid 3.14 dollars.Thanks!",
+          "text": "Dr. Smith met Mr. Lee in the U.S. They paid 3.14 dollars.Thanks!",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Dr. Smith met Mr. Lee in the U.S. They paid 3.14 dollars.Thanks!",
+          "text": "Dr. Smith met Mr. Lee in the U.S. They paid 3.14 dollars.Thanks!",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "Dr. Smith met Mr. Lee in the U.S.",
+        "They paid 3.14 dollars.",
+        "Thanks!"
+      ],
+      "finish": 2000,
+      "actual": [
+        "Dr. Smith met Mr. Lee in the U.S.",
+        "They paid 3.14 dollars.",
+        "Thanks!"
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "negation",
+      "kind": "meaning",
+      "frames": [
+        {
+          "raw": "We should leave now.",
+          "text": "We should leave now.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We should leave now.",
+          "text": "We should leave now.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We should not leave now.",
+          "text": "We should not leave now.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We should not leave now.",
+          "text": "We should not leave now.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "We should leave now.",
+        "We should not leave now."
+      ],
+      "finish": 4000,
+      "actual": [
+        "We should leave now.",
+        "We should not leave now."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "numbers",
+      "kind": "meaning",
+      "frames": [
+        {
+          "raw": "We paid 14 dollars.",
+          "text": "We paid 14 dollars.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We paid 14 dollars.",
+          "text": "We paid 14 dollars.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We paid 15 dollars.",
+          "text": "We paid 15 dollars.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We paid 15 dollars.",
+          "text": "We paid 15 dollars.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "We paid 14 dollars.",
+        "We paid 15 dollars."
+      ],
+      "finish": 4000,
+      "actual": [
+        "We paid 14 dollars.",
+        "We paid 15 dollars."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "hyphen-wrap",
+      "kind": "word-split",
+      "frames": [
+        {
+          "raw": "We enjoy learn-",
+          "text": "We enjoy learn-",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We enjoy learn-",
+          "text": "We enjoy learn-",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "ing English.",
+          "text": "ing English.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "ing English.",
+          "text": "ing English.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "We enjoy learning English."
+      ],
+      "finish": 4000,
+      "actual": [
+        "We enjoy learn- ing English."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "space-evidence",
+      "kind": "word-split",
+      "frames": [
+        {
+          "raw": "We enjoy learn ing English.",
+          "text": "We enjoy learn ing English.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We enjoy learn ing English.",
+          "text": "We enjoy learn ing English.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We enjoy learning English.",
+          "text": "We enjoy learning English.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "We enjoy learning English.",
+          "text": "We enjoy learning English.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "We enjoy learning English."
+      ],
+      "finish": 4000,
+      "actual": [
+        "We enjoy learn ing English.",
+        "We enjoy learning English."
+      ],
+      "pendingActual": [],
+      "passed": false
+    },
+    {
+      "id": "legitimate",
+      "kind": "legitimate",
+      "frames": [
+        {
+          "raw": "NASA works with the U.S. team.",
+          "text": "NASA works with the U.S. team.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "NASA works with the U.S. team.",
+          "text": "NASA works with the U.S. team.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I am ready.",
+          "text": "I am ready.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "I am ready.",
+          "text": "I am ready.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Room 42 is open.",
+          "text": "Room 42 is open.",
+          "time": 5000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "Room 42 is open.",
+          "text": "Room 42 is open.",
+          "time": 5500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "NASA works with the U.S. team.",
+        "I am ready.",
+        "Room 42 is open."
+      ],
+      "finish": 6000,
+      "actual": [
+        "NASA works with the U.S. team.",
+        "I am ready.",
+        "Room 42 is open."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "cue",
+      "kind": "cue",
+      "frames": [
+        {
+          "raw": "12\n00:00:01,000 --> 00:00:03,000\nWe meet again.",
+          "text": "12\n00:00:01,000 --> 00:00:03,000\nWe meet again.",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        },
+        {
+          "raw": "12\n00:00:01,000 --> 00:00:03,000\nWe meet again.",
+          "text": "12\n00:00:01,000 --> 00:00:03,000\nWe meet again.",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture"
+        }
+      ],
+      "expected": [
+        "We meet again."
+      ],
+      "finish": 2000,
+      "actual": [
+        "We meet again."
+      ],
+      "pendingActual": [],
+      "passed": true
+    },
+    {
+      "id": "scene",
+      "kind": "scene",
+      "frames": [
+        {
+          "raw": "I thought we could",
+          "text": "I thought we could",
+          "time": 1000,
+          "confidence": 96,
+          "source": "Original V039 fixture",
+          "scene": "A",
+          "sceneChange": false
+        },
+        {
+          "raw": "I thought we could",
+          "text": "I thought we could",
+          "time": 1500,
+          "confidence": 96,
+          "source": "Original V039 fixture",
+          "scene": "A",
+          "sceneChange": false
+        },
+        {
+          "raw": "the sky looks clear.",
+          "text": "the sky looks clear.",
+          "time": 3000,
+          "confidence": 96,
+          "source": "Original V039 fixture",
+          "scene": "B",
+          "sceneChange": true
+        },
+        {
+          "raw": "the sky looks clear.",
+          "text": "the sky looks clear.",
+          "time": 3500,
+          "confidence": 96,
+          "source": "Original V039 fixture",
+          "scene": "B",
+          "sceneChange": false
+        }
+      ],
+      "expected": [
+        "the sky looks clear."
+      ],
+      "finish": 4000,
+      "pending": [
+        "I thought we could"
+      ],
+      "actual": [
+        "the sky looks clear."
+      ],
+      "pendingActual": [
+        "I thought we could"
+      ],
+      "passed": true
+    }
+  ]
+}

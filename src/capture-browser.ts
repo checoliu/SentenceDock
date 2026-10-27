@@ -89,7 +89,15 @@ export function browserCapture(
         if (pixels[i] + pixels[i + 1] + pixels[i + 2] > 60) lit++;
       const black=lit / (pixels.length / 16) < 0.001;
       if(!black&&normalizeOcrPolarity(pixels))ctx.putImageData(imageData,0,0);
-      return { image: canvas, black };
+      return { image: canvas, black, signature:frameSignature(pixels,canvas.width,canvas.height) };
     },
   };
+}
+
+// Hash every RGB pixel: sparse sampling can miss a short word or punctuation change.
+// This is a bounded visual change detector, not a cryptographic identity guarantee.
+export function frameSignature(pixels:Uint8ClampedArray,width:number,height:number){
+ let hash=2166136261,check=5381;
+ for(let i=0;i<pixels.length;i+=4){const color=pixels[i]|pixels[i+1]<<8|pixels[i+2]<<16;hash=Math.imul(hash^color,16777619);check=Math.imul(check,33)^color;}
+ return width+'x'+height+':'+(hash>>>0)+':'+(check>>>0);
 }

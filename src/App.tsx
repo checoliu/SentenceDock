@@ -19,6 +19,7 @@ import { Library } from "./components/Library";
 import { Review } from "./components/Review";
 import { DataSettings } from "./components/DataSettings";
 import { Icon } from "./components/Icon";
+import {BrandIcon} from "./components/BrandIcon";
 import {LearningDock} from './components/LearningDock';
 import {FloatingLearning} from "./components/FloatingLearning";
 import { CaptureStudio } from "./components/CaptureStudio";
@@ -205,7 +206,7 @@ export default function App() {
             navigate("reader");
           }}
         >
-          <span className="brand-logo">”</span>
+          <BrandIcon className="brand-logo"/>
           <span>
             <strong>拾句英语</strong>
             <small>SentenceDock</small>
@@ -237,7 +238,7 @@ export default function App() {
             <span>数据与设置</span>
           </button>
           <div className="sidebar-version">
-            <i /> 本地优先 <span>V0.3.9.2</span>
+            <i /> 本地优先 <span>V0.3.10</span>
           </div>
         </div>
       </aside>
@@ -351,7 +352,7 @@ export default function App() {
           )}
         </main>
       </div>
-      {!loading&&view==="reader"&&!selection&&<aside className="reading-companion" aria-label="单词学习提示"><span className="companion-symbol"><Icon name="book" size={24}/></span><h2>单词学习</h2><p>点选正文中的单词，<br/>在这里查看释义、发音与笔记。</p><span className="companion-meta">离线词典 · 双口音朗读</span></aside>}
+      {!loading&&view==="reader"&&!selection&&<aside className="reading-companion" aria-label="单词学习提示"><span className="companion-symbol"><BrandIcon size={48}/></span><h2>单词学习</h2><p>点选正文中的单词，<br/>在这里查看释义、发音与笔记。</p><span className="companion-meta">离线词典 · 双口音朗读</span></aside>}
       {!loading && view!=="capture" && selection && (
         <WordPanel
           selection={selection}

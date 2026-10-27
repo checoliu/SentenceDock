@@ -1,0 +1,73 @@
+{
+  "source": "sd-approved-source.png",
+  "sourceSHA256": "662022dab69344bf021934a46c3fd0523bef00c9ddd8c461082ebc98c3d1988a",
+  "width": 1254,
+  "height": 1254,
+  "alphaNoiseFloor": 8,
+  "removedLowAlphaPixels": 91660,
+  "retainedPixelsExact": 1259507,
+  "method": "Only RGBA pixels with alpha <=8 become all-zero; all other decoded source pixels unchanged. No crop, redraw, recolor or generative processing. Lanczos3 downsample uses normal alpha-aware sharp resampling.",
+  "tool": "Existing sharp 0.35.5; no new dependency",
+  "exports": [
+    {
+      "path": "public/brand/sd-icon-16.png",
+      "size": 16,
+      "sha256": "5058e1a048fd3786e9c3bdda6f3d6fc0a18fb79295a3a54ecf0ebefc418e9e02",
+      "bytes": 990
+    },
+    {
+      "path": "public/brand/sd-icon-32.png",
+      "size": 32,
+      "sha256": "9b83f88449ccf393bfe000c784a09ae33f49cf88b31210935942d1a502d7fa0c",
+      "bytes": 2712
+    },
+    {
+      "path": "public/brand/sd-icon-48.png",
+      "size": 48,
+      "sha256": "71576d12f89f60146fed9a5f50e7a4ae05275eabdbc25cb45e305b5393de364e",
+      "bytes": 4973
+    },
+    {
+      "path": "public/brand/sd-icon-64.png",
+      "size": 64,
+      "sha256": "7f2cb5e8da25aa1dad71c0e54edb017f3d1df6ae8be078ccef3bafe1a94f279c",
+      "bytes": 7622
+    },
+    {
+      "path": "public/brand/sd-icon-128.png",
+      "size": 128,
+      "sha256": "881dfe64a771697f563aa4213c86cceb774b8599de0e1b3e25539e718c8608f4",
+      "bytes": 23655
+    },
+    {
+      "path": "public/brand/sd-icon-180.png",
+      "size": 180,
+      "sha256": "2736581b9f606b11267a3e128495479d79bb95e5d71cc89b50c13ede091379fd",
+      "bytes": 42405
+    },
+    {
+      "path": "public/brand/sd-icon-192.png",
+      "size": 192,
+      "sha256": "1854f181e16b11e7affcaa458533309a2e2a14f009e2c7d3586fd86526a3a5c3",
+      "bytes": 47571
+    },
+    {
+      "path": "public/brand/sd-icon-256.png",
+      "size": 256,
+      "sha256": "65109238c5081a6ccd65624278001e730e8b73f3dc3a4711bf6148832d0b89d4",
+      "bytes": 80060
+    },
+    {
+      "path": "public/brand/sd-icon-512.png",
+      "size": 512,
+      "sha256": "c7249b9e02ae8b28373bfac09043546008879966834a4195a6caff1988b63f45",
+      "bytes": 302944
+    },
+    {
+      "path": "public/brand/sd-icon-1024.png",
+      "size": 1024,
+      "sha256": "4a94a4ef85922c400c749860029c8ba7815840c709d457c316e985ea81a17140",
+      "bytes": 1275385
+    }
+  ]
+}

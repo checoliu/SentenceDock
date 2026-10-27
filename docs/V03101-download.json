@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "failedDownloadKeepsDictionaryAndDoesNotRetry": true,
+    "retryThenPauseDoesNotResumeOnNextWord": true,
+    "offlineNoModelIsTruthful": true
+  },
+  "requests": [
+    {
+      "mode": "fail",
+      "file": "config.json"
+    },
+    {
+      "mode": "paced",
+      "file": "config.json"
+    },
+    {
+      "mode": "paced",
+      "file": "tokenizer.json"
+    },
+    {
+      "mode": "paced",
+      "file": "tokenizer_config.json"
+    },
+    {
+      "mode": "paced",
+      "file": "onnx/model_quantized.onnx"
+    }
+  ],
+  "errors": []
+}

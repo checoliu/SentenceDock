@@ -1,0 +1,21 @@
+import {DisclosureSummary} from './DisclosureSummary';
+import {DictionarySources} from './WordKnowledge';
+import {DETAIL_SOURCES,lexicalPOS} from '../word-details';
+import type {LearningSourcesContext} from '../learning-sources';
+export function SourcesSettings({context}:{context:LearningSourcesContext|null}){
+ return <article id="learning-sources" tabIndex={-1} className="data-card learning-sources" aria-label="资料与来源">
+  <h2>资料与来源</h2>
+  <p>中文、英文释义和音标使用本机词库，手动笔记独立保存。商业词典仅提供官方查询入口。</p>
+  {context&&<section aria-label="当前词条来源"><h3>{context.selection.word}</h3><dl><dt>来源标题</dt><dd>{context.selection.sourceTitle||'未填写'}</dd><dt>来源句子</dt><dd>{context.selection.sentence||'未填写'}</dd>{context.savedSentence!==undefined&&(context.savedSentence!==context.selection.sentence||context.savedTitle!==context.selection.sourceTitle)&&<><dt>收藏关联</dt><dd>{context.savedTitle}<blockquote>{context.savedSentence}</blockquote></dd></>}<dt>中文词典记录</dt><dd>{context.citation}</dd></dl>
+   {Boolean(context.unscopedIPA?.length)&&<p>原词库未标地区：{context.unscopedIPA!.join(" / ")}（不据此区分英美）</p>}
+   {context.details?.entries.map((entry,i)=><details key={i}><DisclosureSummary>{entry.word} · {lexicalPOS(entry.pos)} · {DETAIL_SOURCES[entry.source].name}</DisclosureSummary>
+    {entry.pronunciations.map((p,j)=><p key={j}>{p.accent==='us'?'美音':p.accent==='gb'?'英音':'未标地区'} {p.ipa} · {DETAIL_SOURCES[p.source as keyof typeof DETAIL_SOURCES]?.name??DETAIL_SOURCES[entry.source].name} {(p.tags??[]).join(' / ')}</p>)}
+    {entry.senses.map(s=><div key={s.id}><p>{s.definition}</p>{s.examples.map((example,j)=><div key={j}><blockquote>{example.text}</blockquote>{example.translation&&<p lang="zh">{example.translation}</p>}</div>)}</div>)}
+    <details><DisclosureSummary>原始词条记录</DisclosureSummary><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{JSON.stringify(entry,null,2)}</pre></details>
+   </details>)}
+  </section>}
+  <DictionarySources word={context?.selection.word??''}/>
+  <p><a href="/dictionary/manifest.json" target="_blank" rel="noreferrer">中文索引版本</a> · <a href="/word-details/manifest.json" target="_blank" rel="noreferrer">扩展索引版本</a></p>
+  <p>界面图标：Hugeicons Free Stroke Rounded · MIT · <a href="/licenses/hugeicons-react-MIT.txt" target="_blank" rel="noreferrer">React 许可</a> · <a href="/licenses/hugeicons-core-free-icons-MIT.txt" target="_blank" rel="noreferrer">图标许可</a></p>
+ </article>;
+}

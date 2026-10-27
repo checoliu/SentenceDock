@@ -1,3 +1,5 @@
+import {Icon} from './Icon';
+import {DisclosureSummary} from './DisclosureSummary';
 import {cleanLearningDetails,validLearningText} from '../word-presentation';
 import { PronounceButton } from "./PronounceButton";
 import { normalizeWord } from "../domain";
@@ -16,8 +18,9 @@ function rows(details: WordDetails) {
   );
 }
 export function EnglishDefinitions({
-  details,
+  details, showProvenance=true,
 }: {
+  showProvenance?:boolean;
   details: WordDetails | null;
 }) {
   if (!details) return null;
@@ -36,9 +39,7 @@ export function EnglishDefinitions({
     <li key={sense.id}>
       <span className="pos-badge">{lexicalPOS(entry.pos, sense.tags)}</span>
       <p>{sense.definition}</p>
-      <small>
-        {entry.word} · {source(entry)}
-      </small>
+      {showProvenance&&<small>{entry.word} · {source(entry)}</small>}
     </li>
   );
   return (
@@ -47,7 +48,7 @@ export function EnglishDefinitions({
       <ol className="english-definitions">{first.map(render)}</ol>
       {rest.length > 0 && (
         <details>
-          <summary>更多英文义项（{rest.length}）</summary>
+          <DisclosureSummary>更多英文义项（{rest.length}）</DisclosureSummary>
           <ol className="english-definitions">{rest.map(render)}</ol>
         </details>
       )}
@@ -57,8 +58,9 @@ export function EnglishDefinitions({
 export function ContextExplanation({
   details,
   sentence,
-  note,
+  note, showProvenance=true,
 }: {
+  showProvenance?:boolean;
   details: WordDetails | null;
   sentence: string;
   note?: string;
@@ -76,7 +78,7 @@ export function ContextExplanation({
         <div key={sense.id}>
           <span className="pos-badge">{lexicalPOS(entry.pos, sense.tags)}</span>{" "}
           {sense.definition}
-          <small>{source(entry)}</small>
+          {showProvenance&&<small>{source(entry)}</small>}
         </div>
       ))}
       {note && <p>{note}</p>}
@@ -94,8 +96,10 @@ export function sourceTranslation(
     ?.translation;
 }
 export function DictionaryExamples({
-  details,
+  details, showProvenance=true, excludeText="",
 }: {
+  showProvenance?:boolean;
+  excludeText?:string;
   details: WordDetails | null;
 }) {
   if (!details) return null;
@@ -104,7 +108,7 @@ export function DictionaryExamples({
       sense.examples.map((example) => ({ entry, sense, example })),
     )
     .filter(
-      (x, i, a) => a.findIndex((v) => v.example.text === x.example.text) === i,
+      (x, i, a) => a.findIndex((v) => v.example.text === x.example.text) === i && x.example.text.trim()!==excludeText.trim(),
     );
   if (!all.length) return null;
   const render = ({ entry, sense, example }: (typeof all)[number]) => (
@@ -112,10 +116,7 @@ export function DictionaryExamples({
       <blockquote>{example.text}</blockquote>
       <PronounceButton word={example.text} compact controls={false} quietPreparation label="朗读例句" />
       {example.translation && <p lang="zh">{example.translation}</p>}
-      <small>
-        词典例句 · {source(entry)} · {entry.word}
-        <span className="example-sense">{sense.definition}</span>
-      </small>
+      {showProvenance&&<small>词典例句 · {source(entry)} · {entry.word}<span className="example-sense">{sense.definition}</span></small>}
     </li>
   );
   return (
@@ -124,14 +125,14 @@ export function DictionaryExamples({
       <ol className="dictionary-examples">{all.slice(0, 3).map(render)}</ol>
       {all.length > 3 && (
         <details>
-          <summary>更多词典例句（{all.length - 3}）</summary>
+          <DisclosureSummary>更多词典例句（{all.length - 3}）</DisclosureSummary>
           <ol className="dictionary-examples">{all.slice(3).map(render)}</ol>
         </details>
       )}
     </section>
   );
 }
-export function ExtendedLearning({ details,onPhrase }: { details: WordDetails | null;onPhrase?:(word:string)=>void }) {
+export function ExtendedLearning({ details,onPhrase,showProvenance=true }: { details: WordDetails | null;onPhrase?:(word:string)=>void;showProvenance?:boolean }) {
   if (!details) return null;
   details=cleanLearningDetails(details);
   const all = rows(details);
@@ -178,7 +179,7 @@ export function ExtendedLearning({ details,onPhrase }: { details: WordDetails | 
   };
   return (
     <details className="knowledge-section extended-learning">
-      <summary>拓展学习</summary>
+      <DisclosureSummary>拓展学习</DisclosureSummary>
       {phrases.length > 0 && (
         <section>
           <h4>词典词组与搭配</h4>
@@ -187,7 +188,7 @@ export function ExtendedLearning({ details,onPhrase }: { details: WordDetails | 
               <li key={p.word}>
                 <strong>{p.word}</strong>{onPhrase&&<button type="button" className="text-button" onClick={()=>onPhrase(p.word)}>收藏短语</button>}
                 <p>{p.definition}</p>
-                <small>{DETAIL_SOURCES[p.source].name}</small>
+                {showProvenance&&<small>{DETAIL_SOURCES[p.source].name}</small>}
               </li>
             ))}
           </ul>
@@ -195,7 +196,7 @@ export function ExtendedLearning({ details,onPhrase }: { details: WordDetails | 
       )}
       {relations.length > 0 && (
         <details>
-          <summary>近义词与反义词</summary>
+          <DisclosureSummary>近义词与反义词</DisclosureSummary>
           <p className="knowledge-note">
             按词典义项分别列出；近义词不表示可以在所有句子中互换。
           </p>
@@ -214,9 +215,7 @@ export function ExtendedLearning({ details,onPhrase }: { details: WordDetails | 
                   {sense.antonyms.join(" · ")}
                 </p>
               )}
-              <small>
-                {entry.word} · {source(entry)}
-              </small>
+              {showProvenance&&<small>{entry.word} · {source(entry)}</small>}
             </div>
           ))}
         </details>
@@ -244,24 +243,22 @@ export function ExtendedLearning({ details,onPhrase }: { details: WordDetails | 
       )}
       {(derived.length > 0 || roots.length > 0) && (
         <details>
-          <summary>派生词与词族</summary>
+          <DisclosureSummary>派生词与词族</DisclosureSummary>
           {roots.length > 0 && (
-            <p>词源关系：{roots.join(" · ")}（Wiktionary）</p>
+            <p>词源关系：{roots.join(" · ")}{showProvenance?"（Wiktionary）":""}</p>
           )}
           {derived.map(({ entry, sense }) => (
             <div className="relation-sense" key={sense.id}>
               <p>{sense.definition}</p>
               <p>{sense.derived.join(" · ")}</p>
-              <small>
-                {entry.word} · {source(entry)}
-              </small>
+              {showProvenance&&<small>{entry.word} · {source(entry)}</small>}
             </div>
           ))}
         </details>
       )}
       {frames.length > 0 && (
         <details>
-          <summary>语法与常见用法</summary>
+          <DisclosureSummary>语法与常见用法</DisclosureSummary>
           <p className="knowledge-note">
             词典句型中的 ---- 代表动词位置，不是学习例句。
           </p>
@@ -273,7 +270,7 @@ export function ExtendedLearning({ details,onPhrase }: { details: WordDetails | 
                   <li key={f}>{f}</li>
                 ))}
               </ul>
-              <small>{source(entry)}</small>
+              {showProvenance&&<small>{source(entry)}</small>}
             </div>
           ))}
         </details>
@@ -285,7 +282,7 @@ export function DictionarySources({ word }: { word: string }) {
   const encoded = encodeURIComponent(word);
   return (
     <details className="knowledge-section dictionary-sources">
-      <summary>词典出处与版权</summary>
+      <DisclosureSummary>词典出处与版权</DisclosureSummary>
       <p>
         中文：维基词典贡献者 · CC BY-SA 4.0。英文：Simple / English
         Wiktionary（CC BY-SA 4.0）、Open English Wordnet / Princeton WordNet（CC
@@ -298,7 +295,7 @@ export function DictionarySources({ word }: { word: string }) {
         中文词库许可与来源
       </a>
       <a href="/dictionary/reliable-zh-v0353.json" target="_blank" rel="noreferrer">原文中文补充、版本与逐条归属（CC BY-SA 4.0）</a>
-      <div className="dictionary-links">
+      {word.trim()&&<div className="dictionary-links">
         <a
           href={`https://zh.wiktionary.org/wiki/${encoded}`}
           target="_blank"
@@ -318,16 +315,16 @@ export function DictionarySources({ word }: { word: string }) {
           target="_blank"
           rel="noreferrer"
         >
-          牛津官方查询 ↗
+          牛津官方查询 <Icon name="arrow" size={13}/>
         </a>
         <a
           href={`https://dictionary.cambridge.org/dictionary/english/${encoded}`}
           target="_blank"
           rel="noreferrer"
         >
-          剑桥官方查询 ↗
+          剑桥官方查询 <Icon name="arrow" size={13}/>
         </a>
-      </div>
+      </div>}
       <p>IPA 地区与来源随各词条保存；相同音标不表示共用声线。外部查询仅在点击后联网；不读取商业词典正文或音频。</p>
     </details>
   );

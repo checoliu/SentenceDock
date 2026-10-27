@@ -1,3 +1,5 @@
+import {Icon} from './Icon';
+import {DisclosureSummary} from './DisclosureSummary';
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   CaptureSession,
@@ -176,7 +178,7 @@ export function CaptureStudio({
             target="_blank"
             rel="noreferrer"
           >
-            打开自制字幕测试页 ↗
+            打开自制字幕测试页 <Icon name="arrow" size={13}/>
           </a>
         </div>
         {active&&state.source&&<p className="capture-source-check">{state.source.kind==='browser'?'标签页':state.source.kind==='window'?'窗口':state.source.kind==='monitor'?'屏幕':'共享画面'}{state.source.width>0?` · ${state.source.width} × ${state.source.height}`:''} · 请核对预览中的字幕。浏览器不保证提供网页名称。</p>}
@@ -220,7 +222,7 @@ export function CaptureStudio({
           <button type="button" className="text-button" onClick={()=>manualRegion({...DEFAULT_CROP})}>重置区域</button>
         </div>
         {state.trackingNotice&&!/暂时不可读|当前画面不可见/.test(state.trackingNotice)&&<p className="capture-tracking" role="status">{state.trackingNotice}</p>}
-        <details className="crop-advanced"><summary>精确调整区域</summary><fieldset className="crop-controls">
+        <details className="crop-advanced"><DisclosureSummary>精确调整区域</DisclosureSummary><fieldset className="crop-controls">
           <legend>调整字幕区域 · 相对共享画面的百分比</legend>
           {(
             [
@@ -252,7 +254,7 @@ export function CaptureStudio({
             重置为底部字幕区
           </button>
         </fieldset></details>
-        <details className="capture-details"><summary>来源与识别详情</summary>
+        <details className="capture-details"><DisclosureSummary>来源与识别详情</DisclosureSummary>
         <label className="field-label" htmlFor="capture-title">
           本次来源名称
         </label>
@@ -263,9 +265,9 @@ export function CaptureStudio({
           onChange={(e) => setSourceTitle(e.target.value)}
           onBlur={()=>{const saved=loadCropPreference(sourceTitle);if(saved)manualRegion(saved);}}
         />
-        <details><summary>当前识别原文</summary><p className="capture-caption">{state.text || "尚无识别片段。"}</p></details>
+        <details><DisclosureSummary>当前识别原文</DisclosureSummary><p className="capture-caption">{state.text || "尚无识别片段。"}</p></details>
         <details>
-          <summary>黑屏、权限和自身画面说明</summary>
+          <DisclosureSummary>黑屏、权限和自身画面说明</DisclosureSummary>
           <p>
             黑屏可能来自受保护内容、窗口最小化或区域错误，不能据此判断
             DRM；不会尝试解除保护。Chrome

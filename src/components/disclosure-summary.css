@@ -1,0 +1,7 @@
+.disclosure-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.disclosure-summary::-webkit-details-marker{display:none}
+.disclosure-summary::marker{content:''}
+.disclosure-label{min-width:0}
+.disclosure-chevron{flex:none;color:inherit}
+details[open]>.disclosure-summary>.disclosure-chevron{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.disclosure-chevron{transition:none}}

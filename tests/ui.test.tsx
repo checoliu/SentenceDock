@@ -85,8 +85,8 @@ describe("real learning interactions", () => {
       target: { value: "好奇心" },
     });
     // The source document transaction must finish before the globally disabled save action is available.
-    await waitFor(()=>expect((screen.getByRole('button',{name:'收藏到我的词库'}) as HTMLButtonElement).disabled).toBe(false));
-    fireEvent.click(screen.getByRole("button", { name: "收藏到我的词库" }));
+    await waitFor(()=>expect((screen.getByRole('button',{name:'收藏到词库'}) as HTMLButtonElement).disabled).toBe(false));
+    fireEvent.click(screen.getByRole("button", { name: "收藏到词库" }));
     await waitFor(async () =>
       expect((await learningStore.getWords())[0]?.meaning).toBe("好奇心"),
     );

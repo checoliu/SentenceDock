@@ -1,3 +1,4 @@
+import {OPEN_LEARNING_SOURCES,type LearningSourcesContext} from './learning-sources';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   DataLimitError,
@@ -30,6 +31,8 @@ import {SentenceHistory,type HistoryActions} from "./components/SentenceHistory"
 import {SentenceBook} from "./components/SentenceBook";
 type View = "sentences" | "capture" | "reader" | "library" | "review" | "settings";
 export default function App() {
+  const [sourceContext,setSourceContext]=useState<LearningSourcesContext|null>(null);
+  const sourcesPending=useRef(false);
   const [view, setView] = useState<View>("reader");
   const [captureVisited,setCaptureVisited]=useState(false);
   const [readingTab,setReadingTab]=useState<"articles"|"subtitles"|"sentences">("articles");
@@ -180,6 +183,15 @@ export default function App() {
     const focus=()=>{const section=document.getElementById('speech-settings');if(section){speechSettingsPending.current=false;section.scrollIntoView({block:'start',behavior:'instant'});section.focus({preventScroll:true});}else if(++tries<40)timer=setTimeout(focus,50);};
     timer=setTimeout(focus,0);return()=>clearTimeout(timer);
   },[view]);
+  useEffect(()=>{
+    const open=(event:Event)=>{rememberReadingPosition();setSourceContext((event as CustomEvent<LearningSourcesContext>).detail);sourcesPending.current=true;setSelection(null);setView('settings');};
+    window.addEventListener(OPEN_LEARNING_SOURCES,open);return()=>window.removeEventListener(OPEN_LEARNING_SOURCES,open);
+  },[view,readingPositionKey]);
+  useEffect(()=>{
+    if(view!=='settings'||!sourcesPending.current)return;
+    const timer=setTimeout(()=>{const section=document.getElementById('learning-sources');if(section){sourcesPending.current=false;section.scrollIntoView({block:'start',behavior:'instant'});section.focus({preventScroll:true});}},0);
+    return()=>clearTimeout(timer);
+  },[view,sourceContext]);
   const nav: { id: View; name: string; icon: string; count?: number }[] = [
     { id: "reader", name: "阅读空间", icon: "book" },
     { id: "capture", name: "字幕学习", icon: "screen" },
@@ -238,7 +250,7 @@ export default function App() {
             <span>数据与设置</span>
           </button>
           <div className="sidebar-version">
-            <i /> 本地优先 <span>V0.3.10</span>
+            <i /> 本地优先 <span>V0.3.10.1</span>
           </div>
         </div>
       </aside>
@@ -336,6 +348,7 @@ export default function App() {
               )}
               {view === "settings" && (
                 <DataSettings
+                  sourceContext={sourceContext}
                   words={words}
                   documents={documents}
                   busy={busy}

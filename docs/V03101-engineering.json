@@ -1,0 +1,31 @@
+{
+  "baseline": "99a04dbe50ec8281340abc20435f4736215fe32a",
+  "branch": "ui-hints-wip",
+  "test": {
+    "command": "npm test",
+    "passed": 638,
+    "failed": 0,
+    "files": 87,
+    "summary": [
+      "",
+      " Test Files  87 passed (87)",
+      "      Tests  638 passed (638)",
+      "   Start at  01:23:05",
+      "   Duration  11.77s (transform 2.49s, setup 0ms, import 47.76s, tests 30.12s, environment 16.85s)"
+    ]
+  },
+  "build": {
+    "command": "npm run build",
+    "typecheck": "tsc --noEmit and tsconfig.speech.json passed",
+    "summary": "✓ built in 2.80s"
+  },
+  "bundle": {
+    "beforeBytes": 2950885,
+    "afterBytes": 2980394,
+    "deltaBytes": 29509,
+    "beforeGzip": 1181623,
+    "afterGzip": 1189775,
+    "deltaGzip": 8152
+  },
+  "diffCheck": true
+}

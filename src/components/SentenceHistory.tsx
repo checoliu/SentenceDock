@@ -1,3 +1,4 @@
+import {DisclosureSummary} from './DisclosureSummary';
 import {Fragment,useState,useEffect,useRef} from 'react';
 import type {HistorySentence} from '../sentence-history';
 import {groupHistory,type HistoryGroup} from '../history-groups';
@@ -32,7 +33,7 @@ export function SentenceHistory(props:HistoryActions){
     {selected&&<div className="sentence-tools"><PronounceButton word={row.text} compact label="朗读" controls={false}/>
      {editing===row.id&&<label>校正英文（换行可人工拆句）<textarea aria-label="校正历史句子" value={draft} maxLength={600} onChange={e=>setDraft(e.target.value)}/><button type="button" className="text-button" disabled={!draft.trim()} onClick={()=>{props.onEdit(row.id,draft);setEditing(null);}}>保存校正</button></label>}
      <div className="pip-actions"><button type="button" className="text-button" aria-label="开始点词学习" onClick={e=>e.currentTarget.closest('[data-sentence-id]')?.querySelector<HTMLButtonElement>('.word-token')?.focus()}>点词</button><button className="text-button" onClick={()=>void props.onSave(row).then(ok=>setMessage(ok?'句子已收藏到我的句子':'收藏失败，请检查本地存储。'))}>收藏句子</button><button className="text-button" onClick={()=>{setDraft(row.text);setEditing(row.id);}}>校正</button><button className="text-button" onClick={()=>copy(row.text)}>复制</button></div>
-     <details className="sentence-detail"><summary aria-label="整理与识别详情">更多</summary><div className="pip-actions"><button className="text-button" onClick={()=>props.onDelete(row.id)}>移除临时句子</button>{props.onSplit&&<button className="text-button" onClick={()=>setMessage(props.onSplit!(row.id)?'已拆句':'无法拆句：请检查换行、标点及60条暂存上限')}>按换行或标点拆句</button>}{previous&&props.onMerge&&<button className="text-button" onClick={()=>setMessage(props.onMerge!([previous.id,row.id])?'已合并句子':'不同来源/说话者或长度超限，未合并')}>与上句合句</button>}{previous&&props.onGroup&&<button className="text-button" onClick={()=>props.onGroup!([previous.id,row.id],previous.groupId??'g-'+previous.id)}>与上句合段</button>}{props.onGroup&&<button className="text-button" onClick={()=>props.onGroup!([row.id])}>单独成段</button>}</div>
+     <details className="sentence-detail"><DisclosureSummary aria-label="整理与识别详情">更多</DisclosureSummary><div className="pip-actions"><button className="text-button" onClick={()=>props.onDelete(row.id)}>移除临时句子</button>{props.onSplit&&<button className="text-button" onClick={()=>setMessage(props.onSplit!(row.id)?'已拆句':'无法拆句：请检查换行、标点及60条暂存上限')}>按换行或标点拆句</button>}{previous&&props.onMerge&&<button className="text-button" onClick={()=>setMessage(props.onMerge!([previous.id,row.id])?'已合并句子':'不同来源/说话者或长度超限，未合并')}>与上句合句</button>}{previous&&props.onGroup&&<button className="text-button" onClick={()=>props.onGroup!([previous.id,row.id],previous.groupId??'g-'+previous.id)}>与上句合段</button>}{props.onGroup&&<button className="text-button" onClick={()=>props.onGroup!([row.id])}>单独成段</button>}</div>
       <p>{new Date(row.capturedAt).toLocaleTimeString('zh-CN')} · {Math.round(row.confidence)}% · {row.source}</p><p>{row.mergeReason??'原始识别'}</p><pre>{row.original}</pre>{row.fragments?.map(fragment=><small key={fragment.id}>{new Date(fragment.firstSeen).toLocaleTimeString('zh-CN')}–{new Date(fragment.lastSeen).toLocaleTimeString('zh-CN')} · {fragment.raw}</small>)}
      </details>
     </div>}</div>;})}
@@ -43,10 +44,10 @@ export function SentenceHistory(props:HistoryActions){
   <div className="pip-actions history-organize"><button className="text-button" onClick={()=>props.onPick(null)}>学习当前字幕</button>{props.onBoundary&&<button className="text-button" onClick={props.onBoundary}>开始新片段</button>}{props.onUndo&&<button className="text-button" onClick={()=>setMessage(props.onUndo!()?'已撤销修改':'没有可撤销的修改')}>撤销修改</button>}<button className="text-button" disabled={!props.rows.length} onClick={()=>setConfirmClear(true)}>清空本次历史</button></div>
   {confirmClear&&<div role="alert"><p>仅清除临时识别历史，已收藏句子保留。</p><button className="text-button" onClick={()=>{props.onClear();setConfirmClear(false);}}>确认清空本次历史</button><button className="text-button" onClick={()=>setConfirmClear(false)}>取消</button></div>}
   {!groups.length&&<p>等待完整句子；未完成字幕会继续拼接。</p>}
-  {props.draftText&&<details className="pending-fragment"><summary>正在拼接未完成片段</summary><p>{props.draftText}</p></details>}
+  {props.draftText&&<details className="pending-fragment"><DisclosureSummary>正在拼接未完成片段</DisclosureSummary><p>{props.draftText}</p></details>}
   <div className={'dplus-text '+(mode==='continuous'?'continuous-text':'segmented-text')}>{renderGroups(groups)}</div>
-  {pending.length>0&&<details className="pending-records"><summary>待确认片段 · {pending.reduce((n,g)=>n+g.sentences.length,0)}</summary><div className={'dplus-pending '+(mode==='continuous'?'continuous-text':'segmented-text')}>{renderGroups(pending)}</div></details>}
-  <details className="history-privacy"><summary>历史保留与权限</summary><p>本次内存最多60条 / 30分钟，刷新清除；只有主动收藏才保存到句子本。不保存或上传画面，不建立完整影视字幕库。</p></details>
+  {pending.length>0&&<details className="pending-records"><DisclosureSummary>待确认片段 · {pending.reduce((n,g)=>n+g.sentences.length,0)}</DisclosureSummary><div className={'dplus-pending '+(mode==='continuous'?'continuous-text':'segmented-text')}>{renderGroups(pending)}</div></details>}
+  <details className="history-privacy"><DisclosureSummary>历史保留与权限</DisclosureSummary><p>本次内存最多60条 / 30分钟，刷新清除；只有主动收藏才保存到句子本。不保存或上传画面，不建立完整影视字幕库。</p></details>
   {message&&<p role="status">{message}</p>}
  </section>;
 }

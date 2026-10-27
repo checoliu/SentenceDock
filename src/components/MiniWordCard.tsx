@@ -1,3 +1,4 @@
+import {DisclosureSummary} from './DisclosureSummary';
 import {useEffect,useState} from 'react';
 import {dictionaryMeaning,lookupWord,type DictionaryResult} from '../dictionary';
 import {normalizeWord,type WordCard} from '../domain';
@@ -28,8 +29,8 @@ export function MiniWordCard({selection,existing,busy,onSave,onReturn,onClose,lo
   <header className="mini-word-heading"><h2>{selection.word}</h2>{onClose&&<button type="button" className="text-button" aria-label="关闭悬浮窗词卡" onClick={onClose}>收起词卡</button>}</header>
   <AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError} unconfirmed/>
   {(groups.length>0||existing?.meaning)&&<h3>中文释义</h3>}
-  {!existing&&groups.reduce((n,g)=>n+g.senses.length,0)>1&&<p role="status">词典候选，未确定当前句义；请在主页面选用。</p>}
-  {existing?.meaning?<><p className="mini-meaning">{storedPreview}</p>{longStored&&<details className="stored-meaning"><summary>展开已存释义</summary><p>{stored}</p></details>}</>:error?<p role="alert">{error}</p>:!result?<p role="status">正在查词…</p>:groups.length?groups.map((group,i)=><div className="mini-meaning" key={i}><span className="pos-badge">{group.label}</span>{normalizeWord(group.word)!==normalizeWord(selection.word)&&<strong>{group.word}</strong>}<p>{group.senses.slice(0,2).map(s=>s.gloss).join('；')}</p></div>):<p>未收录可靠中文释义，可返回主页面手动填写。</p>}
+  {!existing&&groups.reduce((n,g)=>n+g.senses.length,0)>1&&<p role="status">词典候选，当前句义尚未确定。</p>}
+  {existing?.meaning?<><p className="mini-meaning">{storedPreview}</p>{longStored&&<details className="stored-meaning"><DisclosureSummary>展开已存释义</DisclosureSummary><p>{stored}</p></details>}</>:error?<p role="alert">{error}</p>:!result?<p role="status">正在查词…</p>:groups.length?groups.map((group,i)=><div className="mini-meaning" key={i}><span className="pos-badge">{group.label}</span>{normalizeWord(group.word)!==normalizeWord(selection.word)&&<strong>{group.word}</strong>}<p>{group.senses.slice(0,2).map(s=>s.gloss).join('；')}</p></div>):<p>未收录可靠中文释义，可返回主页面手动填写。</p>}
   <div className="pip-actions"><button type="button" className="button primary" disabled={busy||!!existing||!result} onClick={()=>void collect()}>{existing?'已收藏':'收藏单词'}</button><button type="button" className="text-button" onClick={onReturn}>在主页面编辑</button></div>
   {feedback&&<p role="status">{feedback}</p>}
  </section>;

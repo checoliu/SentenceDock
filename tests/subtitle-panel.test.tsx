@@ -103,7 +103,7 @@ it("saves a frozen corrected subtitle through the existing dictionary card witho
       (screen.getByLabelText(/中文释义/) as HTMLTextAreaElement).value,
     ).toContain("医院"),
   );
-  fireEvent.click(screen.getByRole("button", { name: "收藏到我的词库" }));
+  fireEvent.click(screen.getByRole("button", { name: "收藏到词库" }));
   await waitFor(async () =>
     expect((await store.getWords())[0]?.sentence).toBe(
       "The hospital is nearby.",

@@ -618,3 +618,18 @@ it('does not claim playing or infer when resume resolves with a suspended output
  try{expect(frames).toHaveLength(0);}finally{if(frames.length)complete(0);await play;}
  const {renderHook}=await import('@testing-library/react');const h=renderHook(()=>player.useSpeech());expect(h.result.current.phase).toBe('idle');expect(h.result.current.message).toContain('音频输出');h.unmount();
 });
+it('completing a model download never stops or relabels newer foreground playback',async()=>{
+ let finish!:()=>void;model.downloadModel.mockImplementationOnce(()=>new Promise<void>(r=>{finish=r;}));
+ const player=await import('../src/speech/player');const loading=player.enableKokoro({background:true});await settle();
+ const play=player.playSpeech('new foreground','bf_emma');await settle();complete(0);await play;
+ const {renderHook}=await import('@testing-library/react');const hook=renderHook(()=>player.useSpeech());expect(hook.result.current.phase).toBe('playing');const revision=player.speechRevision();
+ finish();await loading;expect(player.speechRevision()).toBe(revision);expect(hook.result.current.phase).toBe('playing');expect(hook.result.current.activeText).toBe('new foreground');expect(hook.result.current.preferences.gbVoice).toBe('bf_emma');hook.unmount();
+});
+it('merges simultaneous model requests and never grants background speech consent',async()=>{
+ const player=await import('../src/speech/player');player.setSpeechPreferences({consent:false});model.downloadModel.mockClear();await player.enableKokoro({background:true});expect(model.downloadModel).not.toHaveBeenCalled();
+ let finish!:()=>void;model.downloadModel.mockImplementationOnce(()=>new Promise<void>(r=>{finish=r;}));const first=player.enableKokoro(),second=player.enableKokoro();await settle();expect(model.downloadModel).toHaveBeenCalledOnce();finish();await Promise.all([first,second]);
+});
+it('an old explicit download cannot re-enable an engine the user disabled during download',async()=>{
+ let finish!:()=>void;model.downloadModel.mockImplementationOnce(()=>new Promise<void>(r=>{finish=r;}));const player=await import('../src/speech/player');const loading=player.enableKokoro();player.setSpeechPreferences({engine:'system',consent:false});finish();await loading;
+ const {renderHook}=await import('@testing-library/react');const hook=renderHook(()=>player.useSpeech());expect(hook.result.current.preferences.engine).toBe('system');expect(hook.result.current.preferences.consent).toBe(false);expect(hook.result.current.cached).toBe(true);hook.unmount();
+});

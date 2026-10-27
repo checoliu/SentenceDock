@@ -1,3 +1,6 @@
+import {SourcesSettings} from './SourcesSettings';
+import type {LearningSourcesContext} from '../learning-sources';
+import {DisclosureSummary} from './DisclosureSummary';
 import { useRef, useState } from "react";
 import {
   MAX_BACKUP_BYTES,
@@ -17,8 +20,9 @@ export function DataSettings({
   documents,
   busy,
   onImport,
-  onExportError,
+  onExportError, sourceContext=null,
 }: {
+  sourceContext?:LearningSourcesContext|null;
   words: WordCard[];
   documents: LearningDocument[];
   busy: boolean;
@@ -67,7 +71,8 @@ export function DataSettings({
       </div>
       <SpeechSettings />
       <LocalAISettings/>
-      <details className="capture-card"><summary>缺词记录（{missing.length}/100）</summary><p>仅记录主动打开词卡后缺少可靠中文的词和次数，不保存句子，不上传。</p><ul>{missing.map(row=><li key={row.word}>{row.word} · {row.count} 次</li>)}</ul><button className="text-button" onClick={()=>{clearMissingWords();setMissing([]);}}>清理缺词记录</button></details>
+      <SourcesSettings context={sourceContext}/>
+      <details className="capture-card"><DisclosureSummary>缺词记录（{missing.length}/100）</DisclosureSummary><p>仅记录主动打开词卡后缺少可靠中文的词和次数，不保存句子，不上传。</p><ul>{missing.map(row=><li key={row.word}>{row.word} · {row.count} 次</li>)}</ul><button className="text-button" onClick={()=>{clearMissingWords();setMissing([]);}}>清理缺词记录</button></details>
       <div className="data-grid">
         <article className="data-card">
           <div className="data-icon">

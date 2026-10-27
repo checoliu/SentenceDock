@@ -1,0 +1,82 @@
+/* V0.3.10.1 — the supplied 440/362px reference is scoped to the inspector.
+   The original navigation, reader, global tokens and locked brand remain unchanged. */
+.product-v038 .word-panel:not([hidden]):has(.full-word-card){width:440px;height:min(738px,calc(100dvh - 48px));border-radius:21px;border-color:#e0e7dd;background:#fcfcf9;box-shadow:0 18px 42px #1d463612}
+.product-v038.word-open[data-view=reader]:has(.word-panel:not([hidden])) .workspace{padding-right:488px!important}
+.product-v038 .word-panel:has(.full-word-card) .panel-header{min-height:64px;height:64px;padding:0 24px;background:#f8faf5;border-bottom:1px solid #e0e7dd;gap:12px}
+.product-v038 .word-panel .panel-label{font-size:17px;font-weight:650;color:#213f34;gap:10px}
+.product-v038 .word-panel .panel-label svg{width:18px;height:18px}
+.product-v038 .word-panel .panel-header .icon-button{width:32px;height:36px;min-height:36px;color:#1d4636}
+.product-v038 .full-word-card .word-card-scroll{padding:26px 28px 0;scrollbar-gutter:auto;scrollbar-width:thin}
+.product-v038 .full-word-card .word-topline{margin:0;min-height:18px}
+.product-v038 .full-word-card .collection-state{font-size:12px;color:#6c7f6e;gap:7px}
+.product-v038 .full-word-card .collection-state::before{width:7px;height:7px;background:#7f9e70}
+.product-v038 .full-word-card h2{font:600 52px/1.14 Georgia,'Times New Roman',serif;letter-spacing:-.025em;margin:14px 0 10px;color:#1d4636;text-wrap:wrap;overflow-wrap:anywhere}
+.product-v038 .full-word-card .word-form-note{font-size:13px;line-height:1.5;margin:0 0 23px;color:#6c7f6e}
+.product-v038 .full-word-card h2+.accent-pronunciation{margin-top:23px}
+.product-v038 .full-word-card .accent-pronunciation{padding:0;margin:0}
+.product-v038 .full-word-card .accent-pair{gap:10px}
+.product-v038 .full-word-card .accent-play{grid-template-columns:minmax(0,1fr) 20px;min-height:74px;border-radius:12px;padding:12px 13px;gap:7px;background:#f1f5ee;border:0;color:#213f34}
+.product-v038 .full-word-card .accent-play>span:first-child{font-size:14px;font-weight:650;color:#213f34}
+.product-v038 .full-word-card .accent-play>.ipa-reading{font:400 15px/1.5 Georgia,'Times New Roman',serif;color:#1d4636}
+.product-v038 .full-word-card .accent-play>.ipa-missing{font-family:inherit;font-size:12px;font-weight:400;line-height:1.5;color:#6c7f6e}
+.product-v038 .full-word-card .accent-play>svg{width:19px;height:19px;color:#1d4636}
+.product-v038 .full-word-card .local-speech-preparation{min-height:32px;margin:14px 0 25px;font-size:12px;line-height:1.6;color:#4b7850}
+.product-v038 .full-word-card .preparation-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:18px}
+.product-v038 .full-word-card .preparation-line>span:first-child{margin-right:auto}
+.product-v038 .full-word-card .preparation-line .text-button{padding:0 3px;min-height:24px;font-size:12px}
+.product-v038 .full-word-card .local-speech-preparation progress{appearance:none;display:block;width:100%;height:4px;margin-top:6px;border:0;border-radius:4px;overflow:hidden;background:#dce9d4;color:#7a9f6d}
+.product-v038 .full-word-card progress::-webkit-progress-bar{background:#dce9d4}
+.product-v038 .full-word-card progress::-webkit-progress-value{background:#7a9f6d}
+.product-v038 .full-word-card .preparation-consent p{font-size:12px;line-height:1.65;margin:0 0 3px;color:#566b5f}
+.product-v038 .full-word-card .preparation-consent .text-button{font-size:12px;min-height:32px;padding:3px 6px 3px 0;margin-right:12px}
+.product-v038 .full-word-card .chinese-definitions{margin:0 0 24px;padding:0}
+.product-v038 .full-word-card .chinese-definitions h3{font-size:13px;font-weight:650;color:#617c60;line-height:1.5;margin:0 0 14px}
+.product-v038 .full-word-card .meaning-group{grid-template-columns:26px minmax(0,1fr);gap:10px;margin:0 0 10px;font-size:24px;line-height:1.55;font-weight:600;color:#213f34}
+.product-v038 .full-word-card .meaning-group .pos-badge{font-size:14px;line-height:1.8;font-weight:400;color:#6c7f6e;margin-top:6px;white-space:normal}
+.product-v038 .full-word-card .meaning-content ol{list-style:none;margin:0;padding:0}
+.product-v038 .full-word-card .meaning-content ol>li{display:inline;margin:0;padding:0}
+.product-v038 .full-word-card .meaning-content ol>li+li::before{content:' · ';color:#b0bfab;font-weight:400}
+.product-v038 .full-word-card .meaning-content details{font-size:14px;line-height:1.6;font-weight:400;margin-top:8px}
+.product-v038 .full-word-card .saved-chinese{margin:0 0 14px}
+.product-v038 .full-word-card .saved-chinese p{font-size:21px;font-weight:550;line-height:1.6;color:#213f34}
+.product-v038 .full-word-card .saved-chinese strong{font-size:12px;color:#617c60}
+.product-v038 .full-word-card .primary-example{border-top:1px solid #e0e7dd;margin:22px 0 0;padding:16px 0 22px}
+.product-v038 .full-word-card .primary-example>summary{font-size:13px;font-weight:650;color:#617c60;min-height:28px}
+.product-v038 .full-word-card .primary-example blockquote{font:400 20px/1.55 Georgia,'Times New Roman',serif;color:#1d4636;margin:12px 0 8px;overflow-wrap:anywhere}
+.product-v038 .full-word-card .primary-example mark{color:inherit;background:#e9efdf;border-radius:3px;padding:0}
+.product-v038 .full-word-card .primary-example p[lang=zh]{font-size:14px;line-height:1.65;color:#6c7f6e;margin:8px 0 0}
+.product-v038 .full-word-card .more-learning{border-top:1px solid #e0e7dd;margin:0;padding:12px 0 0}
+.product-v038 .full-word-card .more-learning>summary{font-size:13px;min-height:34px;color:#6c7f6e;font-weight:400}
+.product-v038 .full-word-card .more-learning-content{padding:12px 0 22px;font-size:14px;line-height:1.65}
+.product-v038 .full-word-card .more-learning-content>.knowledge-section{margin:18px 0}
+.product-v038 .full-word-card .more-learning-content .knowledge-section h3{font-size:13px;margin:0 0 10px}
+.product-v038 .full-word-card .word-speed{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+.product-v038 .full-word-card .word-speed select{width:auto;font-size:13px;padding:5px 20px 5px 8px}
+.product-v038 .full-word-card .source-adoption{display:flex;align-items:flex-start;gap:8px;margin-top:16px;font-size:13px}
+.product-v038 .full-word-card .source-adoption input{width:auto;margin-top:5px}
+.product-v038 .full-word-card .sources-entry{display:inline-flex;align-items:center;gap:8px;font-size:13px;margin-top:18px}
+.product-v038 .full-word-card .word-card-footer{padding:14px 18px 18px;background:#f8faf5;border-top:1px solid #e0e7dd;flex:none}
+.product-v038 .full-word-card .word-card-footer>.button{height:51px;min-height:51px;border-radius:12px;font-size:16px;font-weight:600;background:#245341;color:white;box-shadow:0 3px 8px #1d46361f}
+.product-v038 .full-word-card .word-save-error{font-size:13px;margin:0 0 8px}
+.learning-sources{overflow-wrap:anywhere}
+.learning-sources dl{font-size:14px;line-height:1.7}
+.learning-sources dt{font-size:12px;color:#566b5f;margin-top:12px}
+.learning-sources dd{margin:4px 0 12px}
+.learning-sources details{margin:12px 0}
+@media(max-width:1100px){
+ .product-v038.word-open[data-view=reader]:has(.word-panel:not([hidden])) .workspace{padding-right:0!important}
+ .product-v038 .word-panel:not([hidden]):has(.full-word-card){inset:auto 14px 16px!important;width:min(440px,calc(100% - 28px));max-width:none;height:min(66dvh,738px)}
+ html:has(.product-v038 .word-panel:not([hidden],.surface-exit)){scroll-padding-bottom:calc(min(66dvh,738px) + 32px)}
+ .product-v038:has(.word-panel:not([hidden],.surface-exit)) .workspace{padding-bottom:calc(min(66dvh,738px) + 32px)}
+}
+@media(max-width:700px){
+ .product-v038 .word-panel:not([hidden]):has(.full-word-card){bottom:calc(80px + env(safe-area-inset-bottom))!important}
+ html:has(.product-v038 .word-panel:not([hidden],.surface-exit)){scroll-padding-bottom:calc(min(66dvh,738px) + 100px)}
+ .product-v038:has(.word-panel:not([hidden],.surface-exit)) .workspace{padding-bottom:calc(min(66dvh,738px) + 100px)}
+ .product-v038 .full-word-card .word-card-scroll{padding:25px 24px 0}
+ .product-v038 .full-word-card h2{font-size:46px}
+ .product-v038 .full-word-card .meaning-group{font-size:22px}
+ .product-v038 .full-word-card .primary-example blockquote{font-size:18px}
+ .product-v038 .full-word-card .accent-play{padding:10px;min-height:70px}
+}
+@media(max-width:350px){.product-v038 .full-word-card .word-card-scroll{padding-inline:18px}.product-v038 .full-word-card .accent-play{padding-inline:8px}.product-v038 .full-word-card .accent-pair{gap:8px}}

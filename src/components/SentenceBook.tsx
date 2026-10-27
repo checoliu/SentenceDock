@@ -1,3 +1,4 @@
+import {DisclosureSummary} from './DisclosureSummary';
 import {useRef,useState} from 'react';
 import {validateSentences,type SavedSentence} from '../sentence-store';
 import {SubtitleSentence} from './SubtitleSentence';
@@ -17,7 +18,7 @@ export function SentenceBook({rows,onSave,onDelete,onSelect,onImport}:{rows:Save
   {row.words.length>0&&<p>关联生词：{row.words.join(' · ')}</p>}
   <div className="pip-actions"><button className="text-button" onClick={()=>setDraft({...row})}>编辑句子</button><button className="text-button" onClick={()=>setRemove(row.id)}>删除收藏句子</button></div>
   {remove===row.id&&<div role="alert">删除此句不会删除关联生词。<button className="text-button" onClick={()=>void onDelete(row.id).then(ok=>{if(ok)setRemove(null);})}>确认删除句子</button><button className="text-button" onClick={()=>setRemove(null)}>取消</button></div>}
-  <details><summary>原始英文</summary><p>{row.original}</p></details>
+  <details><DisclosureSummary>原始英文</DisclosureSummary><p>{row.original}</p></details>
  </article>)}
  {draft&&<form className="capture-card" onSubmit={e=>{e.preventDefault();void onSave({...draft,updatedAt:Date.now()}).then(ok=>{if(ok)setDraft(null);});}}><h2>编辑收藏句子</h2><label>正确英文<textarea aria-label="正确英文" maxLength={600} required value={draft.text} onChange={e=>setDraft({...draft,text:e.target.value})}/></label><label>中文翻译（手动填写）<textarea aria-label="句子中文翻译" maxLength={2000} value={draft.translation} onChange={e=>setDraft({...draft,translation:e.target.value})}/></label><label>来源<input maxLength={200} value={draft.source} onChange={e=>setDraft({...draft,source:e.target.value})}/></label><label>掌握状态<select aria-label="句子掌握状态" value={draft.status} onChange={e=>setDraft({...draft,status:e.target.value as SavedSentence['status']})}><option value="new">待学习</option><option value="learning">学习中</option><option value="mastered">已掌握</option></select></label><div className="pip-actions"><button className="button primary">保存句子</button><button type="button" className="text-button" onClick={()=>setDraft(null)}>取消编辑</button></div></form>}
  {message&&<p role="status">{message}</p>}

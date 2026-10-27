@@ -63,6 +63,8 @@ type State = {
   activeVoice?: VoiceId;
   diagnostic: SpeechDiagnostic | null;
   readyRevision?:number;
+  modelPreparing?:boolean;
+  modelError?:string;
 };
 function readPreferences() {
   try {
@@ -95,7 +97,9 @@ function patch(update: Partial<State>) {
 export function useSpeech() {
   return useSyncExternalStore(subscribe, () => state);
 }
+let consentRevision=0;
 export function setSpeechPreferences(update: Partial<SpeechPreferences>) {
+  if(update.engine!==undefined||update.consent!==undefined)consentRevision++;
   stopSpeech();
   const raw = { ...state.preferences, ...update };
   if (update.voice) {
@@ -119,37 +123,36 @@ export function setSpeechPreferences(update: Partial<SpeechPreferences>) {
   }
 }
 export async function refreshModelCache() {
-  try {
-    patch({ cached: await modelCached() });
-  } catch {
-    patch({ cached: false });
-  }
+  try { const cached=await modelCached();patch({cached});return cached; }
+  catch {patch({cached:false});return false;}
 }
 let download: AbortController | undefined;
-export async function enableKokoro() {
+let backgroundDownload=false;
+export async function enableKokoro(options:{background?:boolean}={}) {
   if (download) return;
-  stopSpeech();
-  download = new AbortController();
-  patch({ phase: "downloading", message: "", progress: 0 });
+  // Background permission never selects an engine or grants speech consent.
+  const background=Boolean(options.background);
+  if(background&&(!state.preferences.consent||state.preferences.engine!=="kokoro"))return;
+  if(!background)stopSpeech();
+  const consentAtStart=consentRevision;
+  const controller=new AbortController();download=controller;backgroundDownload=background;
+  patch({modelPreparing:true,modelError:"",progress:0,...(!background?{phase:"downloading" as const,message:""}:{})});
   try {
-    await downloadModel(true, (p) => patch({ progress: p }), download.signal);
-    setSpeechPreferences({ consent: true, engine: "kokoro" });
-    void wakeSpeechOutput().catch(()=>{});
-    patch({
-      cached: true,
-      message: "模型已校验并缓存。可在空闲时准备选中词，仅点击后播放。",
-    });
-  } catch (e) {
-    patch({
-      message: download.signal.aborted
-        ? "已取消下载；完整缓存片段会保留，下次可继续。"
-        : e instanceof Error
-          ? e.message
-          : "模型下载失败，可使用系统语音。",
-    });
+    await downloadModel(true,p=>patch({progress:p}),controller.signal);
+    if(controller.signal.aborted)throw new DOMException("Cancelled","AbortError");
+    // Completing an older model job must not stop a newer word's playback.
+    if(!background&&consentRevision===consentAtStart){
+      const preferences=parseSpeechPreferences(JSON.stringify({...state.preferences,consent:true,engine:"kokoro"}));
+      patch({preferences});
+      try{localStorage.setItem(SPEECH_KEY,JSON.stringify(preferences));}catch{patch({modelError:"声音偏好暂未保存。"});}
+    }
+    patch({cached:true});
+  } catch(e) {
+    const message=controller.signal.aborted?"已暂停下载，完整缓存文件会保留。":e instanceof Error?e.message:"模型下载失败，请重试。";
+    patch({modelError:message,...(!background?{message}: {})});
   } finally {
-    download = undefined;
-    patch({ phase: "idle" });
+    download=undefined;backgroundDownload=false;
+    patch({modelPreparing:false,...(state.phase==="downloading"?{phase:"idle" as const}:{})});
   }
 }
 export function cancelModelDownload() {
@@ -337,7 +340,7 @@ export function stopSpeech() {
   gain?.disconnect();
   gain = undefined;
   if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
-  patch({ phase: download ? "downloading" : "idle", activeText: "" });
+  patch({ phase: download && !backgroundDownload ? "downloading" : "idle", activeText: "" });
 }
 function systemPlay(
   text: string,
@@ -574,6 +577,7 @@ export async function playSpeech(text: string, override?: VoiceId, options:{prep
 }
 if (typeof window !== "undefined")
   window.addEventListener("pagehide", () => {
+    cancelModelDownload();
     stopSpeech();
     releaseWorker();
     audioCache.clear();bufferCache.clear();

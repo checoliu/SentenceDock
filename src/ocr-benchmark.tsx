@@ -31,3 +31,5 @@ createRoot(document.getElementById('root')!).render(<><App/><SpeechProbe/></>);
 import "./brand.css";
 
 import "./pip.css";
+
+import './word-card.css';

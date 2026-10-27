@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import {DisclosureSummary} from './DisclosureSummary';
 import { useEffect, useState } from "react";
 import {
   cancelModelDownload,
@@ -126,7 +127,7 @@ export function SpeechSettings() {
             />
             我了解下载大小、来源及本地缓存限制
           </label>
-          {state.phase === "downloading" ? (
+          {(state.modelPreparing || state.phase === "downloading") ? (
             <>
               <p role="status">下载并校验模型 {state.progress}%</p>
               <button
@@ -150,7 +151,7 @@ export function SpeechSettings() {
         </div>
       )}
       <details className="speech-cache-settings">
-        <summary>发音缓存与空闲准备</summary>
+        <DisclosureSummary>发音缓存与空闲准备</DisclosureSummary>
         <p>音频仅保存在本机独立缓存，不进入学习备份；关闭后清除持久音频。缓存可被浏览器回收。</p>
         <label>本地音频上限 <select aria-label="本地音频上限" value={prefs.cacheMB} onChange={event=>{setSpeechPreferences({cacheMB:Number(event.target.value)});}}>
           <option value={0}>关闭</option><option value={16}>16 MB</option><option value={64}>64 MB</option><option value={128}>128 MB</option>
@@ -231,7 +232,7 @@ export function SpeechSettings() {
             <button
               type="button"
               className="text-button"
-              disabled={!state.cached || state.phase === "downloading"}
+              disabled={!state.cached || (state.modelPreparing || state.phase === "downloading")}
               aria-label={`试听 ${v.name}`}
               onClick={() => void playSpeech(text, v.id)}
             >
@@ -291,7 +292,7 @@ export function SpeechSettings() {
           type="button"
           className="button secondary"
           onClick={() => void playSpeech(text)}
-          disabled={state.phase === "downloading"}
+          disabled={(state.modelPreparing || state.phase === "downloading")}
         >
           播放所选内容
         </button>
@@ -324,7 +325,7 @@ export function SpeechSettings() {
       )}
       {import.meta.env.DEV && state.diagnostic && (
         <details className="speech-diagnostics">
-          <summary>上次播放诊断（开发环境）</summary>
+          <DisclosureSummary>上次播放诊断（开发环境）</DisclosureSummary>
           <dl>
             <dt>实际引擎</dt>
             <dd>{state.diagnostic.engine}</dd>

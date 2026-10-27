@@ -65,8 +65,9 @@ it("automatically displays a sourced dictionary result and saves it without chan
       (screen.getByLabelText(/中文释义/) as HTMLTextAreaElement).value,
     ).toContain("医院"),
   );
-  expect(screen.getByText("/ˈhɒs.pɪ.tl̩/")).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "收藏到我的词库" }));
+  expect(screen.queryByText("/ˈhɒs.pɪ.tl̩/")).toBeNull(); // Unscoped IPA is in Settings, never passed off as US/GB.
+  expect(result.entries[0].phonetics).toEqual(["/ˈhɒs.pɪ.tl̩/"]);
+  fireEvent.click(screen.getByRole("button", { name: "收藏到词库" }));
   await waitFor(async () =>
     expect((await store.getWords())[0]?.sentence).toBe(
       "The hospital is nearby.",
@@ -156,7 +157,7 @@ it("keeps old manual notes and source until the user explicitly adopts the new c
   expect((screen.getByLabelText(/中文释义/) as HTMLTextAreaElement).value).toBe(
     "我的手动笔记",
   );
-  fireEvent.click(screen.getByRole("button", { name: "保存词卡修改" }));
+  fireEvent.click(screen.getByRole("button", { name: "保存修改" }));
   await waitFor(async () =>
     expect((await store.getWords())[0].meaningOrigin).toBe("manual"),
   );
@@ -168,7 +169,7 @@ it("keeps old manual notes and source until the user explicitly adopts the new c
   fireEvent.click(
     screen.getByRole("checkbox", { name: /将收藏来源更新为当前句子/ }),
   );
-  fireEvent.click(screen.getByRole("button", { name: "保存词卡修改" }));
+  fireEvent.click(screen.getByRole("button", { name: "保存修改" }));
   await waitFor(async () =>
     expect((await store.getWords())[0].sentence).toBe(selection.sentence),
   );
@@ -191,28 +192,28 @@ it('preserves an unsaved manual draft when collapsing and expanding the panel',a
  expect((screen.getByLabelText(/中文释义/) as HTMLTextAreaElement).value).toBe('尚未保存的手动笔记');
  expect((screen.getByLabelText(/词形 \/ 原形/) as HTMLInputElement).value).toBe('my-draft');
 });
-it('labels polysemy as candidates and visibly saves an explicitly chosen sourced sense to this sentence',async()=>{
+it('keeps polysemy candidates and saves an explicitly edited meaning without restoring sense-use controls',async()=>{
  const store=new LearningStore('choice-'+crypto.randomUUID());const source='https://zh.wiktionary.org/w/index.php?title=fixture&oldid=1';
  const data={...result,query:'fixture',entries:[{word:'fixture',pos:'adj',sourceUrl:source,phonetics:[],senses:[{gloss:'细微的',tags:[],topics:[]}]},{word:'fixture',pos:'noun',phonetics:[],senses:[{gloss:'时间单位',tags:[],topics:[]}]}]};const snapshot=JSON.stringify(data);
  const chosen={...selection,word:'fixture',sentence:'A fixture distinction.'};
  const view=render(<WordEditor selection={chosen} busy={false} lookup={async()=>data} detailsLookup={async()=>({query:'fixture',entries:[],lemmas:[]})} onSave={async w=>{await store.saveWord(w);return true;}}/>);
- await screen.findByText(/不自动确定当前句义/);fireEvent.click(screen.getByRole('button',{name:'填入释义：细微的'}));expect(screen.getByLabelText('本次选择的句义').textContent).toContain('细微的');
- fireEvent.click(screen.getByRole('button',{name:'收藏到我的词库'}));await waitFor(async()=>expect((await store.getWords())[0]?.meaning).toBe('adj. 细微的'));
- const saved=(await store.getWords())[0];expect(saved.sentence).toBe(chosen.sentence);expect(saved.dictionarySource).toContain(source);expect(JSON.stringify(data)).toBe(snapshot);
+ await screen.findByText('细微的');expect(screen.queryByRole('button',{name:/填入释义/})).toBeNull();fireEvent.change(screen.getByLabelText(/中文释义/),{target:{value:'adj. 细微的'}});
+ fireEvent.click(screen.getByRole('button',{name:'收藏到词库'}));await waitFor(async()=>expect((await store.getWords())[0]?.meaning).toBe('adj. 细微的'));
+ const saved=(await store.getWords())[0];expect(saved.sentence).toBe(chosen.sentence);expect(saved.dictionarySource).toBeUndefined();expect(saved.meaningOrigin).toBe('manual');expect(JSON.stringify(data)).toBe(snapshot);
  view.unmount();render(<WordEditor selection={chosen} existing={saved} busy={false} lookup={async()=>data} detailsLookup={async()=>({query:'fixture',entries:[],lemmas:[]})} onSave={async()=>true}/>);expect((screen.getByLabelText(/中文释义/)as HTMLTextAreaElement).value).toBe('adj. 细微的');
- const backup=parseBackup(JSON.stringify(createBackup([saved],[])));expect(backup.words[0].dictionarySource).toContain(source);expect(backup.words[0].meaning).toBe('adj. 细微的');
+ const backup=parseBackup(JSON.stringify(createBackup([saved],[])));expect(backup.words[0].meaningOrigin).toBe('manual');expect(backup.words[0].meaning).toBe('adj. 细微的');
 });
-it('preserves the selected POS when two legal candidates have the same Chinese gloss',async()=>{
+it('preserves a manually edited POS when two legal candidates have the same Chinese gloss',async()=>{
  let saved:WordCard|undefined;const data={...result,entries:['noun','verb'].map(pos=>({word:'hospital',pos,phonetics:[],senses:[{gloss:'共同义',tags:[],topics:[]}]}))};
  render(<WordEditor selection={selection} busy={false} lookup={async()=>data} detailsLookup={async()=>({query:'hospital',entries:[],lemmas:[]})} onSave={async w=>{saved=w;return true;}}/>);
- const buttons=await screen.findAllByRole('button',{name:'填入释义：共同义'});fireEvent.click(buttons[1]);expect(buttons[0].getAttribute('aria-pressed')).toBe('false');expect(buttons[1].getAttribute('aria-pressed')).toBe('true');fireEvent.click(screen.getByRole('button',{name:'收藏到我的词库'}));await waitFor(()=>expect(saved?.meaning).toBe('v. 共同义'));
+ await screen.findAllByText('共同义');expect(screen.getByText('n.')).toBeTruthy();expect(screen.getByText('v.')).toBeTruthy();fireEvent.change(screen.getByLabelText(/中文释义/),{target:{value:'v. 共同义'}});fireEvent.click(screen.getByRole('button',{name:'收藏到词库'}));await waitFor(()=>expect(saved?.meaning).toBe('v. 共同义'));
 });
 it('keeps every available source when saving the general candidate list without a unique choice',async()=>{
  let saved:WordCard|undefined;const data={...result,entries:[{...result.entries[0],sourceUrl:'https://zh.wiktionary.org/a'},{...result.entries[0],sourceUrl:'https://en.wiktionary.org/b',senses:[{gloss:'另一义',tags:[],topics:[]}]}]};
- render(<WordEditor selection={selection} busy={false} lookup={async()=>data} detailsLookup={async()=>({query:'hospital',entries:[],lemmas:[]})} onSave={async w=>{saved=w;return true;}}/>);await screen.findByText(/不自动确定当前句义/);fireEvent.click(screen.getByRole('button',{name:'收藏到我的词库'}));await waitFor(()=>expect(saved?.dictionarySource).toContain('https://en.wiktionary.org/b'));expect(saved?.dictionarySource).toContain('https://zh.wiktionary.org/a');
+ render(<WordEditor selection={selection} busy={false} lookup={async()=>data} detailsLookup={async()=>({query:'hospital',entries:[],lemmas:[]})} onSave={async w=>{saved=w;return true;}}/>);await screen.findByText('另一义');fireEvent.click(screen.getByRole('button',{name:'收藏到词库'}));await waitFor(()=>expect(saved?.dictionarySource).toContain('https://en.wiktionary.org/b'));expect(saved?.dictionarySource).toContain('https://zh.wiktionary.org/a');
 });
 it('does not turn a rough grammar hint into a determined pronunciation',async()=>{
  const data={...result,query:'span',entries:[{word:'span',pos:'noun',phonetics:[],senses:[{gloss:'时间单位',tags:[],topics:[]}]},{word:'span',pos:'adj',phonetics:[],senses:[{gloss:'细微的',tags:[],topics:[]}]}]};const entries=['noun','adj'].map((pos,i)=>({word:'span',pos,source:'simple' as const,pronunciations:[{ipa:i?'/adj/':'/noun/',accent:'us' as const,source:'simple',tags:[]}],forms:[],related:[],senses:[]}));
  render(<WordEditor selection={{...selection,word:'span',sentence:'A span ago.'}} busy={false} lookup={async()=>data} detailsLookup={async()=>({query:'span',entries,lemmas:[]})} onSave={async()=>true}/>);
- await screen.findByText('时间单位');expect(screen.getByRole('button',{name:/span 的美音/}).getAttribute('data-pronunciation-state')).toBe('unconfirmed');expect(screen.getByRole('button',{name:/span 的美音/}).textContent).toContain('/noun/');fireEvent.click(screen.getByRole('button',{name:'填入释义：时间单位'}));expect(screen.getByRole('button',{name:/span 的美音/}).textContent).toContain('/noun/');
+ await screen.findByText('时间单位');expect(screen.getByRole('button',{name:/span 的美音/}).getAttribute('data-pronunciation-state')).toBe('unconfirmed');expect(screen.getByRole('button',{name:/span 的美音/}).textContent).toContain('/noun/');fireEvent.change(screen.getByLabelText(/中文释义/),{target:{value:'n. 时间单位'}});expect(screen.getByRole('button',{name:/span 的美音/}).textContent).toContain('/noun/');
 });

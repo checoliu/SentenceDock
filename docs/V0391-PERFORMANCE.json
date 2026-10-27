@@ -1,0 +1,1091 @@
+{
+  "method": "Own isolated headless Chrome 156, self-authored Canvas 1280x720; real Tesseract and existing Kokoro files; not physical video permission or acoustic measurement. Percentiles nearest-rank. Background tab visibility remains visible in headless; CDP lifecycle separately labeled.",
+  "before": {
+    "visibleRows": [
+      "We preserve the forest.",
+      "Children are running beside the river.",
+      "Small discoveries make learning enjoyable.",
+      "| never thought we would meet again.",
+      "really wanted to tell you the truth.",
+      "We meet again.",
+      "A second scene begins."
+    ],
+    "referenceUniqueComplete": 7,
+    "exactRecoveredUnique": 5,
+    "sampleRateHz": 0.6705623143979308,
+    "cropOcrCalls": 17,
+    "locateCalls": 22,
+    "actualOcrCallsPerSecond": 0.9326369484688191,
+    "cropOcrCallsPerSecond": 0.41746235195573195,
+    "cropOcrMs": {
+      "n": 17,
+      "p50": 25.66499999165535,
+      "p95": 44.439999997615814,
+      "max": 44.439999997615814
+    },
+    "locateMs": {
+      "n": 22,
+      "p50": 48.15500000119209,
+      "p95": 69.3449999988079,
+      "max": 82.65000000596046
+    },
+    "initMs": {
+      "n": 1,
+      "p50": 109.89500001072884,
+      "p95": 109.89500001072884,
+      "max": 109.89500001072884
+    },
+    "captureStages": {
+      "cropMs": {
+        "n": 29,
+        "p50": 16.764999985694885,
+        "p95": 20.229999989271164,
+        "max": 21.8299999833107
+      },
+      "locateMs": {
+        "n": 29,
+        "p50": 50.310000002384186,
+        "p95": 87.62999999523163,
+        "max": 1023.8249999880791
+      },
+      "ocrMs": {
+        "n": 29,
+        "p50": 18.560000002384186,
+        "p95": 41.62999999523163,
+        "max": 1052.8849999904633
+      },
+      "totalMs": {
+        "n": 29,
+        "p50": 80.08000001311302,
+        "p95": 1061.2000000178814,
+        "max": 1158.2750000059605
+      }
+    },
+    "pixelReuse": 12,
+    "frameCount": 29,
+    "textStages": {
+      "normalizeMs": {
+        "n": 27,
+        "p50": 0.004999995231628418,
+        "p95": 0.030000001192092896,
+        "max": 0.10000002384185791
+      },
+      "dedupeMs": {
+        "n": 27,
+        "p50": 0,
+        "p95": 0.06000000238418579,
+        "max": 0.12999999523162842
+      },
+      "assemblyMs": {
+        "n": 27,
+        "p50": 0.034999996423721313,
+        "p95": 0.16499999165534973,
+        "max": 0.6349999904632568
+      },
+      "totalMs": {
+        "n": 27,
+        "p50": 0.04999998211860657,
+        "p95": 0.21000000834465027,
+        "max": 0.6450000107288361
+      },
+      "stableWaitMs": {
+        "n": 9,
+        "p50": 497,
+        "p95": 2133,
+        "max": 2133
+      }
+    },
+    "dispatchToRaf": {
+      "stats": {
+        "n": 7,
+        "p50": 0.5850000083446503,
+        "p95": 1.6649999916553497,
+        "max": 1.6649999916553497
+      },
+      "samples": [
+        {
+          "text": "We preserve the forest.",
+          "ms": 1.3799999952316284,
+          "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+        },
+        {
+          "text": "Children are running beside the river.",
+          "ms": 0.4749999940395355,
+          "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+        },
+        {
+          "text": "Small discoveries make learning enjoyable.",
+          "ms": 0.4300000071525574,
+          "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+        },
+        {
+          "text": "| never thought we would meet again.",
+          "ms": 0.7450000047683716,
+          "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+        },
+        {
+          "text": "really wanted to tell you the truth.",
+          "ms": 1.6649999916553497,
+          "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+        },
+        {
+          "text": "We meet again.",
+          "ms": 0.33500000834465027,
+          "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+        },
+        {
+          "text": "A second scene begins.",
+          "ms": 0.5850000083446503,
+          "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+        }
+      ]
+    },
+    "sourceToVisible": {
+      "denominator": 5,
+      "stats": {
+        "n": 5,
+        "p50": 1258.9600000083447,
+        "p95": 2587.2549999952316,
+        "max": 2587.2549999952316
+      },
+      "samples": [
+        {
+          "text": "We preserve the forest.",
+          "ms": 2587.2549999952316
+        },
+        {
+          "text": "Children are running beside the river.",
+          "ms": 1196.9650000035763
+        },
+        {
+          "text": "Small discoveries make learning enjoyable.",
+          "ms": 1258.9600000083447
+        },
+        {
+          "text": "We meet again.",
+          "ms": 2525.050000011921
+        },
+        {
+          "text": "A second scene begins.",
+          "ms": 829.5550000071526
+        }
+      ],
+      "excludes": "Two cross-screen sentences have OCR I/pipe errors; fragment g is not a valid reference; first display only."
+    },
+    "longTasksMs": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "max": null
+    },
+    "rssMiB": {
+      "n": 43,
+      "p50": 1091.734375,
+      "p95": 1182.359375,
+      "max": 1204.234375
+    },
+    "cpuPercent": {
+      "n": 43,
+      "p50": 3.4,
+      "p95": 25,
+      "max": 37.9
+    },
+    "applicationErrors": [],
+    "runtimeDiagnosticCount": 21,
+    "blocked": [],
+    "workerStages": {
+      "encodeMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "inferenceMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "transferMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    }
+  },
+  "after": {
+    "visibleRows": [
+      "We preserve the forest.",
+      "Children are running beside the river.",
+      "Small discoveries make learning enjoyable.",
+      "| never thought we would meet again.",
+      "really wanted to tell you the truth.",
+      "We meet again.",
+      "A second scene begins."
+    ],
+    "referenceUniqueComplete": 7,
+    "exactRecoveredUnique": 5,
+    "sampleRateHz": 0.6582349898913913,
+    "cropOcrCalls": 16,
+    "locateCalls": 21,
+    "actualOcrCallsPerSecond": 0.8682980735868779,
+    "cropOcrCallsPerSecond": 0.3764545557000773,
+    "cropOcrMs": {
+      "n": 16,
+      "p50": 26.62000000476837,
+      "p95": 44.04499998688698,
+      "max": 44.04499998688698
+    },
+    "locateMs": {
+      "n": 21,
+      "p50": 57.145000010728836,
+      "p95": 77.80499997735023,
+      "max": 106.64999997615814
+    },
+    "initMs": {
+      "n": 1,
+      "p50": 101.31000000238419,
+      "p95": 101.31000000238419,
+      "max": 101.31000000238419
+    },
+    "captureStages": {
+      "cropMs": {
+        "n": 29,
+        "p50": 19.98999997973442,
+        "p95": 22.389999985694885,
+        "max": 27.65999999642372
+      },
+      "locateMs": {
+        "n": 29,
+        "p50": 55.94999998807907,
+        "p95": 79.50500002503395,
+        "max": 107.51499998569489
+      },
+      "ocrMs": {
+        "n": 29,
+        "p50": 16.71500000357628,
+        "p95": 43.87000000476837,
+        "max": 44.28499999642372
+      },
+      "totalMs": {
+        "n": 29,
+        "p50": 94.97499999403954,
+        "p95": 145.89500001072884,
+        "max": 162.125
+      }
+    },
+    "pixelReuse": 13,
+    "frameCount": 29,
+    "textStages": {
+      "normalizeMs": {
+        "n": 28,
+        "p50": 0.004999995231628418,
+        "p95": 0.02000001072883606,
+        "max": 0.08500000834465027
+      },
+      "dedupeMs": {
+        "n": 28,
+        "p50": 0,
+        "p95": 0.08000001311302185,
+        "max": 0.12000000476837158
+      },
+      "assemblyMs": {
+        "n": 28,
+        "p50": 0.03999999165534973,
+        "p95": 0.17500001192092896,
+        "max": 0.5
+      },
+      "totalMs": {
+        "n": 28,
+        "p50": 0.06000000238418579,
+        "p95": 0.1899999976158142,
+        "max": 0.5099999904632568
+      },
+      "stableWaitMs": {
+        "n": 9,
+        "p50": 501,
+        "p95": 507,
+        "max": 507
+      }
+    },
+    "dispatchToRaf": {
+      "stats": {
+        "n": 7,
+        "p50": 0.675000011920929,
+        "p95": 1.0900000035762787,
+        "max": 1.0900000035762787
+      },
+      "samples": [
+        {
+          "text": "We preserve the forest.",
+          "ms": 1.0900000035762787,
+          "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+        },
+        {
+          "text": "Children are running beside the river.",
+          "ms": 0.48500001430511475,
+          "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+        },
+        {
+          "text": "Small discoveries make learning enjoyable.",
+          "ms": 0.675000011920929,
+          "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+        },
+        {
+          "text": "| never thought we would meet again.",
+          "ms": 0.7549999952316284,
+          "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+        },
+        {
+          "text": "really wanted to tell you the truth.",
+          "ms": 0.8299999833106995,
+          "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+        },
+        {
+          "text": "We meet again.",
+          "ms": 0.30000001192092896,
+          "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+        },
+        {
+          "text": "A second scene begins.",
+          "ms": 0.5999999940395355,
+          "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+        }
+      ]
+    },
+    "sourceToVisible": {
+      "denominator": 5,
+      "stats": {
+        "n": 5,
+        "p50": 2007.594999998808,
+        "p95": 2483.895000010729,
+        "max": 2483.895000010729
+      },
+      "samples": [
+        {
+          "text": "We preserve the forest.",
+          "ms": 916.955000013113
+        },
+        {
+          "text": "Children are running beside the river.",
+          "ms": 2434.395000010729
+        },
+        {
+          "text": "Small discoveries make learning enjoyable.",
+          "ms": 2483.895000010729
+        },
+        {
+          "text": "We meet again.",
+          "ms": 1731.8499999940395
+        },
+        {
+          "text": "A second scene begins.",
+          "ms": 2007.594999998808
+        }
+      ],
+      "excludes": "Two cross-screen sentences have OCR I/pipe errors; fragment g is not a valid reference; first display only."
+    },
+    "longTasksMs": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "max": null
+    },
+    "rssMiB": {
+      "n": 43,
+      "p50": 1376.203125,
+      "p95": 1416.46875,
+      "max": 1426.75
+    },
+    "cpuPercent": {
+      "n": 43,
+      "p50": 6.9,
+      "p95": 38.2,
+      "max": 56.300000000000004
+    },
+    "applicationErrors": [],
+    "runtimeDiagnosticCount": 20,
+    "blocked": [],
+    "workerStages": {
+      "encodeMs": {
+        "n": 37,
+        "p50": 6.540000021457672,
+        "p95": 9.629999995231628,
+        "max": 9.705000013113022
+      },
+      "inferenceMs": {
+        "n": 37,
+        "p50": 44.320000022649765,
+        "p95": 68.5300000011921,
+        "max": 96.91499999165535
+      },
+      "transferMs": {
+        "n": 37,
+        "p50": 1.3649999797344208,
+        "p95": 2.0049999952316284,
+        "max": 2.2699999809265137
+      }
+    }
+  },
+  "concurrent": {
+    "stages": {
+      "kokoro-only": {
+        "rssMiB": {
+          "n": 21,
+          "p50": 2264.46875,
+          "p95": 2325.4375,
+          "max": 2327.4375
+        },
+        "cpuPercent": {
+          "n": 21,
+          "p50": 174.79999999999998,
+          "p95": 216.70000000000002,
+          "max": 407.2
+        },
+        "speech": {
+          "new": {
+            "clickToStartMs": {
+              "n": 8,
+              "p50": 2439.0550000071526,
+              "p95": 3831.0399999916553,
+              "max": 3831.0399999916553
+            },
+            "matchingInferenceJobs": 8
+          },
+          "memory": {
+            "clickToStartMs": {
+              "n": 8,
+              "p50": 0.4099999964237213,
+              "p95": 0.550000011920929,
+              "max": 0.550000011920929
+            },
+            "matchingInferenceJobs": 0
+          }
+        },
+        "ocrMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        },
+        "cropOcrCalls": 0,
+        "cropOcrCallsPerSecond": 0.0
+      },
+      "ocr-only": {
+        "rssMiB": {
+          "n": 22,
+          "p50": 1460.390625,
+          "p95": 1506.296875,
+          "max": 1506.296875
+        },
+        "cpuPercent": {
+          "n": 22,
+          "p50": 6.3999999999999995,
+          "p95": 38.9,
+          "max": 123
+        },
+        "speech": {
+          "new": {
+            "clickToStartMs": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "max": null
+            },
+            "matchingInferenceJobs": 0
+          },
+          "memory": {
+            "clickToStartMs": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "max": null
+            },
+            "matchingInferenceJobs": 0
+          }
+        },
+        "ocrMs": {
+          "n": 9,
+          "p50": 33.26000002026558,
+          "p95": 39.55500000715256,
+          "max": 39.55500000715256
+        },
+        "cropOcrCalls": 9,
+        "cropOcrCallsPerSecond": 0.40901654244682784
+      },
+      "ocr-kokoro": {
+        "rssMiB": {
+          "n": 21,
+          "p50": 2280.921875,
+          "p95": 2518.921875,
+          "max": 2526.84375
+        },
+        "cpuPercent": {
+          "n": 21,
+          "p50": 177.29999999999998,
+          "p95": 268,
+          "max": 350.1
+        },
+        "speech": {
+          "new": {
+            "clickToStartMs": {
+              "n": 8,
+              "p50": 2363.2950000166893,
+              "p95": 3886.030000001192,
+              "max": 3886.030000001192
+            },
+            "matchingInferenceJobs": 8
+          },
+          "memory": {
+            "clickToStartMs": {
+              "n": 8,
+              "p50": 0.33000001311302185,
+              "p95": 0.4300000071525574,
+              "max": 0.4300000071525574
+            },
+            "matchingInferenceJobs": 0
+          }
+        },
+        "ocrMs": {
+          "n": 8,
+          "p50": 34.974999994039536,
+          "p95": 35.14000001549721,
+          "max": 35.14000001549721
+        },
+        "cropOcrCalls": 8,
+        "cropOcrCallsPerSecond": 0.3859886133359066
+      },
+      "long-run": {
+        "rssMiB": {
+          "n": 179,
+          "p50": 2239.75,
+          "p95": 2384.4375,
+          "max": 2402.515625
+        },
+        "cpuPercent": {
+          "n": 179,
+          "p50": 5.9,
+          "p95": 175.1,
+          "max": 209.5
+        },
+        "speech": {
+          "new": {
+            "clickToStartMs": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "max": null
+            },
+            "matchingInferenceJobs": 0
+          },
+          "memory": {
+            "clickToStartMs": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "max": null
+            },
+            "matchingInferenceJobs": 0
+          }
+        },
+        "ocrMs": {
+          "n": 73,
+          "p50": 34.29499998688698,
+          "p95": 36.735000014305115,
+          "max": 37.474999994039536
+        },
+        "cropOcrCalls": 73,
+        "cropOcrCallsPerSecond": 0.4050762153673709
+      }
+    },
+    "speechSamples": 32,
+    "localModelRoutes": 8,
+    "blocked": [],
+    "errors": [],
+    "durationMs": 180000,
+    "finalRows": 60,
+    "maxCaptureProfile": 120,
+    "maxTrace": 60,
+    "maxTextProfile": 120,
+    "finalHeapMiB": 19.79172706604004,
+    "acoustic": {
+      "verified": false,
+      "samples": 0,
+      "reason": "No microphone or system audio; only AudioBufferSource.start scheduling."
+    }
+  },
+  "lifecycle": {
+    "starts": 20,
+    "clickToReadyMs": {
+      "n": 20,
+      "p50": 415,
+      "p95": 418,
+      "max": 419
+    },
+    "initApiMs": {
+      "n": 20,
+      "p50": 104.75499999523163,
+      "p95": 107.09000000357628,
+      "max": 108.11000001430511
+    },
+    "hotResumeClickToObservationMs": {
+      "n": 5,
+      "p50": 98,
+      "p95": 130,
+      "max": 130
+    },
+    "scenarios": [
+      {
+        "name": "internal init/inference rapid navigation",
+        "pass": true,
+        "workerInitializations": 1
+      },
+      {
+        "name": "browser tab switches",
+        "pass": true,
+        "visibility": "visible",
+        "limitation": "Headless keeps both documents visible; not a proof of headed macOS background throttling"
+      },
+      {
+        "name": "CDP frozen/active 2.5 seconds",
+        "pass": true,
+        "method": "lifecycle simulation, not physical tab switch"
+      },
+      {
+        "name": "dead Worker recovery",
+        "pass": true,
+        "tracks": [
+          "live"
+        ]
+      },
+      {
+        "name": "model 503",
+        "ms": 424,
+        "error": "本地 OCR 资源加载失败，请检查 Worker、WASM 与英文模型后重试识别。",
+        "streamKept": true
+      },
+      {
+        "name": "manual retry on same authorized stream",
+        "pass": true
+      },
+      {
+        "name": "cancel initialization then restart without stale rejection",
+        "pass": true
+      },
+      {
+        "name": "permission cancelled, reload and explicit regrant",
+        "pass": true
+      }
+    ]
+  },
+  "sequenceQuality": {
+    "expectedComplete": 178,
+    "restoredComplete": 178,
+    "missingComplete": 0,
+    "exactDuplicate": 0,
+    "spacingVariantDuplicate": 0,
+    "correctCompleteInputAlteredByAddedWords": 0,
+    "unwantedFragment": 0,
+    "staleResult": 0,
+    "wrongMerge": 0,
+    "wordBoundaryError": 0,
+    "otherUnexpected": 0,
+    "groups": 112,
+    "groupsPassed": 112
+  },
+  "controlledPair": {
+    "before": {
+      "visibleRows": [
+        "We preserve the forest.",
+        "Children are running beside the river.",
+        "Small discoveries make learning enjoyable.",
+        "| never thought we would meet again.",
+        "really wanted to tell you the truth.",
+        "We meet again.",
+        "A second scene begins."
+      ],
+      "referenceUniqueComplete": 7,
+      "exactRecoveredUnique": 5,
+      "sampleRateHz": 0.6579256544010527,
+      "cropOcrCalls": 16,
+      "locateCalls": 21,
+      "actualOcrCallsPerSecond": 0.8680274521893796,
+      "cropOcrCallsPerSecond": 0.3762505038230774,
+      "cropOcrMs": {
+        "n": 16,
+        "p50": 24.80000001192093,
+        "p95": 50.275000005960464,
+        "max": 50.275000005960464
+      },
+      "locateMs": {
+        "n": 21,
+        "p50": 52.935000002384186,
+        "p95": 68.31000000238419,
+        "max": 83.12000000476837
+      },
+      "initMs": {
+        "n": 1,
+        "p50": 96.3250000178814,
+        "p95": 96.3250000178814,
+        "max": 96.3250000178814
+      },
+      "captureStages": {
+        "cropMs": {
+          "n": 29,
+          "p50": 19.530000001192093,
+          "p95": 22.65999999642372,
+          "max": 27.84000000357628
+        },
+        "locateMs": {
+          "n": 29,
+          "p50": 52.2950000166893,
+          "p95": 86.80500000715256,
+          "max": 1074.9650000035763
+        },
+        "ocrMs": {
+          "n": 29,
+          "p50": 14.870000004768372,
+          "p95": 44.15999999642372,
+          "max": 624.0399999916553
+        },
+        "totalMs": {
+          "n": 29,
+          "p50": 87.48000001907349,
+          "p95": 145.8149999976158,
+          "max": 1719.7549999952316
+        }
+      },
+      "pixelReuse": 13,
+      "frameCount": 29,
+      "textStages": {
+        "normalizeMs": {
+          "n": 28,
+          "p50": 0.004999995231628418,
+          "p95": 0.02000001072883606,
+          "max": 0.07499998807907104
+        },
+        "dedupeMs": {
+          "n": 28,
+          "p50": 0,
+          "p95": 0.08500000834465027,
+          "max": 0.1250000298023224
+        },
+        "assemblyMs": {
+          "n": 28,
+          "p50": 0.030000001192092896,
+          "p95": 0.15500003099441528,
+          "max": 0.5999999940395355
+        },
+        "totalMs": {
+          "n": 28,
+          "p50": 0.050000011920928955,
+          "p95": 0.1899999976158142,
+          "max": 0.6099999845027924
+        },
+        "stableWaitMs": {
+          "n": 9,
+          "p50": 499,
+          "p95": 1495,
+          "max": 1495
+        }
+      },
+      "dispatchToRaf": {
+        "stats": {
+          "n": 7,
+          "p50": 0.6650000214576721,
+          "p95": 1.405000001192093,
+          "max": 1.405000001192093
+        },
+        "samples": [
+          {
+            "text": "We preserve the forest.",
+            "ms": 1.405000001192093,
+            "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+          },
+          {
+            "text": "Children are running beside the river.",
+            "ms": 0.5,
+            "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+          },
+          {
+            "text": "Small discoveries make learning enjoyable.",
+            "ms": 0.6650000214576721,
+            "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+          },
+          {
+            "text": "| never thought we would meet again.",
+            "ms": 0.7549999952316284,
+            "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+          },
+          {
+            "text": "really wanted to tell you the truth.",
+            "ms": 0.7849999964237213,
+            "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+          },
+          {
+            "text": "We meet again.",
+            "ms": 0.2849999964237213,
+            "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+          },
+          {
+            "text": "A second scene begins.",
+            "ms": 0.5850000083446503,
+            "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+          }
+        ]
+      },
+      "sourceToVisible": {
+        "denominator": 5,
+        "stats": {
+          "n": 5,
+          "p50": 2461.5099999904633,
+          "p95": 2525.770000010729,
+          "max": 2525.770000010729
+        },
+        "samples": [
+          {
+            "text": "We preserve the forest.",
+            "ms": 2525.770000010729
+          },
+          {
+            "text": "Children are running beside the river.",
+            "ms": 2461.5099999904633
+          },
+          {
+            "text": "Small discoveries make learning enjoyable.",
+            "ms": 2487.814999997616
+          },
+          {
+            "text": "We meet again.",
+            "ms": 1766.3049999773502
+          },
+          {
+            "text": "A second scene begins.",
+            "ms": 2050.175000011921
+          }
+        ],
+        "excludes": "Two cross-screen sentences have OCR I/pipe errors; fragment g is not a valid reference; first display only."
+      },
+      "longTasksMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "rssMiB": {
+        "n": 43,
+        "p50": 1320.34375,
+        "p95": 1371.328125,
+        "max": 1378.59375
+      },
+      "cpuPercent": {
+        "n": 43,
+        "p50": 7.300000000000001,
+        "p95": 45.4,
+        "max": 54.6
+      },
+      "applicationErrors": [],
+      "runtimeDiagnosticCount": 20,
+      "blocked": []
+    },
+    "after": {
+      "visibleRows": [
+        "We preserve the forest.",
+        "Children are running beside the river.",
+        "Small discoveries make learning enjoyable.",
+        "| never thought we would meet again.",
+        "really wanted to tell you the truth.",
+        "We meet again.",
+        "A second scene begins."
+      ],
+      "referenceUniqueComplete": 7,
+      "exactRecoveredUnique": 5,
+      "sampleRateHz": 0.6578638221888069,
+      "cropOcrCalls": 16,
+      "locateCalls": 21,
+      "actualOcrCallsPerSecond": 0.8676649190644994,
+      "cropOcrCallsPerSecond": 0.37603054402088804,
+      "cropOcrMs": {
+        "n": 16,
+        "p50": 27.205000013113022,
+        "p95": 42.57500001788139,
+        "max": 42.57500001788139
+      },
+      "locateMs": {
+        "n": 21,
+        "p50": 59.724999994039536,
+        "p95": 74.26999998092651,
+        "max": 90.08500000834465
+      },
+      "initMs": {
+        "n": 1,
+        "p50": 95.625,
+        "p95": 95.625,
+        "max": 95.625
+      },
+      "captureStages": {
+        "cropMs": {
+          "n": 29,
+          "p50": 19.71500000357628,
+          "p95": 24.51000002026558,
+          "max": 25.889999985694885
+        },
+        "locateMs": {
+          "n": 29,
+          "p50": 56.189999997615814,
+          "p95": 75.5949999988079,
+          "max": 90.77000001072884
+        },
+        "ocrMs": {
+          "n": 29,
+          "p50": 16.55000001192093,
+          "p95": 42.53000000119209,
+          "max": 42.78999999165535
+        },
+        "totalMs": {
+          "n": 29,
+          "p50": 88.0949999988079,
+          "p95": 139.13499999046326,
+          "max": 141.29000002145767
+        }
+      },
+      "pixelReuse": 13,
+      "frameCount": 29,
+      "textStages": {
+        "normalizeMs": {
+          "n": 28,
+          "p50": 0.005000025033950806,
+          "p95": 0.02000001072883606,
+          "max": 0.08000001311302185
+        },
+        "dedupeMs": {
+          "n": 28,
+          "p50": 0,
+          "p95": 0.0650000274181366,
+          "max": 0.12000000476837158
+        },
+        "assemblyMs": {
+          "n": 28,
+          "p50": 0.034999996423721313,
+          "p95": 0.17000001668930054,
+          "max": 0.4650000035762787
+        },
+        "totalMs": {
+          "n": 28,
+          "p50": 0.054999977350234985,
+          "p95": 0.1899999976158142,
+          "max": 0.4699999988079071
+        },
+        "stableWaitMs": {
+          "n": 9,
+          "p50": 493,
+          "p95": 502,
+          "max": 502
+        }
+      },
+      "dispatchToRaf": {
+        "stats": {
+          "n": 7,
+          "p50": 0.6349999904632568,
+          "p95": 1.0349999964237213,
+          "max": 1.0349999964237213
+        },
+        "samples": [
+          {
+            "text": "We preserve the forest.",
+            "ms": 1.0349999964237213,
+            "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+          },
+          {
+            "text": "Children are running beside the river.",
+            "ms": 0.44999998807907104,
+            "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+          },
+          {
+            "text": "Small discoveries make learning enjoyable.",
+            "ms": 0.6349999904632568,
+            "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+          },
+          {
+            "text": "| never thought we would meet again.",
+            "ms": 0.7599999904632568,
+            "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+          },
+          {
+            "text": "really wanted to tell you the truth.",
+            "ms": 0.7800000011920929,
+            "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+          },
+          {
+            "text": "We meet again.",
+            "ms": 0.29500001668930054,
+            "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+          },
+          {
+            "text": "A second scene begins.",
+            "ms": 0.5499999821186066,
+            "method": "last observation dispatch to new-row rAF; includes assembly, React scheduling and paint opportunity, not isolated render CPU"
+          }
+        ]
+      },
+      "sourceToVisible": {
+        "denominator": 5,
+        "stats": {
+          "n": 5,
+          "p50": 2045.5850000083447,
+          "p95": 2510.330000013113,
+          "max": 2510.330000013113
+        },
+        "samples": [
+          {
+            "text": "We preserve the forest.",
+            "ms": 915.7650000154972
+          },
+          {
+            "text": "Children are running beside the river.",
+            "ms": 2456.8700000047684
+          },
+          {
+            "text": "Small discoveries make learning enjoyable.",
+            "ms": 2510.330000013113
+          },
+          {
+            "text": "We meet again.",
+            "ms": 1768.469999998808
+          },
+          {
+            "text": "A second scene begins.",
+            "ms": 2045.5850000083447
+          }
+        ],
+        "excludes": "Two cross-screen sentences have OCR I/pipe errors; fragment g is not a valid reference; first display only."
+      },
+      "longTasksMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "rssMiB": {
+        "n": 43,
+        "p50": 1375.71875,
+        "p95": 1421.859375,
+        "max": 1431.125
+      },
+      "cpuPercent": {
+        "n": 43,
+        "p50": 6,
+        "p95": 42.199999999999996,
+        "max": 61
+      },
+      "applicationErrors": [],
+      "runtimeDiagnosticCount": 20,
+      "blocked": []
+    }
+  },
+  "unchangedProtectedSources": {
+    "src/sentence-history.ts": "228f647106a99c536109fb4c0382b2f4806154b56141388979cf48980b4289de",
+    "src/subtitle-text.ts": "419e02bee24cc3b3fe37006eb04fcfa78d11235c76ea68a70ac1c3af10469f3a"
+  }
+}

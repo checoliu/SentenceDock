@@ -1,41 +1,39 @@
-import { createWorker, PSM } from "tesseract.js";
-// Owned host worker: terminating it also disposes its nested Tesseract worker,
-// including while createWorker is still loading WASM/language data.
-const scope = self as unknown as {
-  postMessage(message: unknown): void;
-  onmessage: ((event: MessageEvent) => void) | null;
-  location: Location;
-};
-let engine: Awaited<ReturnType<typeof createWorker>> | null = null;
-scope.onmessage = async (event) => {
-  const { id, action, image } = event.data;
-  try {
-    if (action === "init") {
-      engine = await createWorker("eng", 1, {
-        workerPath: new URL("/ocr/worker.min.js", scope.location.origin).href,
-        corePath: new URL("/ocr/core/", scope.location.origin).href,
-        langPath: new URL("/ocr/", scope.location.origin).href,
-        workerBlobURL: false,
-        cacheMethod: "none",
-        gzip: true,
-        errorHandler: () => {},
-      });
-      await engine.setParameters({
-        tessedit_pageseg_mode: PSM.SINGLE_BLOCK,
-        preserve_interword_spaces: "1",
-      });
-      scope.postMessage({ id, ready: true });
-    } else if ((action === "recognize"||action==="locate") && engine) {
-      await engine.setParameters({tessedit_pageseg_mode:action==="locate"?PSM.AUTO:PSM.SINGLE_BLOCK});
-      const { data } = await engine.recognize(new Uint8Array(image),{}, {text:true,blocks:action==="locate"});
-      const bitmap=action==="locate"?await createImageBitmap(new Blob([image],{type:'image/png'})):null;
-      const lines=bitmap?(data.blocks??[]).flatMap(block=>block.paragraphs.flatMap(paragraph=>paragraph.lines.map(line=>({text:line.text,confidence:line.confidence,x:line.bbox.x0/bitmap.width*100,y:line.bbox.y0/bitmap.height*100,width:(line.bbox.x1-line.bbox.x0)/bitmap.width*100,height:(line.bbox.y1-line.bbox.y0)/bitmap.height*100})))):undefined;
-      bitmap?.close();scope.postMessage({ id, text: data.text, confidence: data.confidence,lines });
+import {createWorker,PSM} from 'tesseract.js';
+// Owned host; terminating it also releases its nested Tesseract worker.
+const scope=self as unknown as {postMessage(message:unknown):void;onmessage:((event:MessageEvent)=>void)|null;location:Location};
+let engine:Awaited<ReturnType<typeof createWorker>>|null=null;
+scope.onmessage=async(event)=>{
+  const {id,action,image,width,height,raw}=event.data;
+  try{
+    if(action==='init'){
+      const initAt=performance.now(),stages:Record<string,{startMs:number;endMs:number}>={};
+      let fail!:(reason:Error)=>void;
+      const failed=new Promise<never>((_,reject)=>{fail=reject;});
+      // Tesseract rejects loadLanguage/initialize jobs but its initializer swallows
+      // that chain's catch. Explicitly propagate the error instead of hanging 45s.
+      engine=await Promise.race([createWorker('eng',1,{
+        workerPath:new URL('/ocr/worker.min.js',scope.location.origin).href,
+        corePath:new URL('/ocr/core/',scope.location.origin).href,
+        langPath:new URL('/ocr/',scope.location.origin).href,
+        workerBlobURL:false,cacheMethod:'none',gzip:true,
+        logger:message=>{if(!engine&&['loading tesseract core','initializing tesseract','loading language traineddata','initializing api'].includes(message.status)){const now=performance.now()-initAt;stages[message.status]??={startMs:now,endMs:now};stages[message.status].endMs=now;}},
+        errorHandler:()=>{if(!engine)fail(new Error('resource'));else scope.postMessage({fatal:true});},
+      }),failed]);
+      (engine as unknown as {worker:Worker}).worker.addEventListener('error',()=>scope.postMessage({fatal:true}));
+      await engine.setParameters({tessedit_pageseg_mode:PSM.SINGLE_BLOCK,preserve_interword_spaces:'1'});
+      scope.postMessage({id,ready:true,timing:{initMs:performance.now()-initAt,stages}});
+    }else if((action==='recognize'||action==='locate')&&engine){
+      const encodeAt=performance.now();let encoded=image;
+      if(raw){
+        const canvas=new OffscreenCanvas(width,height),ctx=canvas.getContext('2d');if(!ctx)throw Error('image');
+        ctx.putImageData(new ImageData(new Uint8ClampedArray(image),width,height),0,0);
+        encoded=await (await canvas.convertToBlob({type:'image/png'})).arrayBuffer();canvas.width=0;canvas.height=0;
+      }
+      const encodeMs=performance.now()-encodeAt,inferenceAt=performance.now();
+      await engine.setParameters({tessedit_pageseg_mode:action==='locate'?PSM.AUTO:PSM.SINGLE_BLOCK});
+      const {data}=await engine.recognize(new Uint8Array(encoded),{},{text:true,blocks:action==='locate'});
+      const lines=action==='locate'?(data.blocks??[]).flatMap(block=>block.paragraphs.flatMap(paragraph=>paragraph.lines.map(line=>({text:line.text,confidence:line.confidence,x:line.bbox.x0/width*100,y:line.bbox.y0/height*100,width:(line.bbox.x1-line.bbox.x0)/width*100,height:(line.bbox.y1-line.bbox.y0)/height*100})))):undefined;
+      scope.postMessage({id,text:data.text,confidence:data.confidence,lines,timing:{encodeMs,inferenceMs:performance.now()-inferenceAt}});
     }
-  } catch {
-    scope.postMessage({
-      id,
-      error: "本地 OCR 识别失败，请检查本机资源或停止后重试。",
-    });
-  }
+  }catch{scope.postMessage({id,code:action==='init'?'resource':'worker',error:'本地 OCR 任务失败。'});}
 };

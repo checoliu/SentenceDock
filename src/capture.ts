@@ -1,3 +1,4 @@
+import {OcrFailure} from "./ocr-errors";
 import {SubtitleLocator,type TextLine} from "./crop-geometry";
 export interface CropRegion {
   x: number;
@@ -12,6 +13,7 @@ export interface OcrEngine {
     locate?: boolean,
   ): Promise<{ text: string; confidence: number; lines?:TextLine[] }>;
   terminate(): Promise<unknown>;
+  available?(): boolean;
 }
 export interface CaptureDependencies {
   request(): Promise<MediaStream>;
@@ -23,6 +25,7 @@ export interface CaptureDependencies {
 }
 export interface CaptureState {
   phase: "idle" | "starting" | "live" | "frozen";
+  ocrStatus?: "initializing" | "ready" | "recognizing" | "paused" | "failed" | "recovering" | "stopped";
   text: string;
   error: string;
   notice: string;
@@ -129,9 +132,37 @@ export class CaptureSession {
   private locator=new SubtitleLocator();
   private locationSignature="";
   private observationSequence=0;
+  private recovering=false;
+  private recoveries=0;
+  private muted=false;
   private ended = () => {
-    void this.stop();
+    void this.stop().then(()=>{if(this.state.phase==='idle')this.update({notice:'共享已结束，请重新点击开始共享并授权。'});});
   };
+  private mute = () => {this.muted=true;this.revision++;this.clearTimer();if(this.state.ocrStatus==='failed')return;this.update({ocrStatus:'paused',notice:'共享源暂时不可用，等待画面恢复；也可停止共享。'});};
+  private unmute = () => {this.muted=false;if(this.state.phase==='live'&&this.state.ocrStatus!=='failed'&&this.worker){this.cached=null;this.update({ocrStatus:'ready',notice:'共享画面已恢复。'});if(!this.running)this.schedule(0);}};
+  async checkEnvironment(){
+    if(!this.stream)return;
+    if(this.stream.getVideoTracks().some(t=>t.readyState==='ended')){this.ended();return;}
+    if(this.state.phase==='live'&&!this.running&&!this.recovering){
+      if(this.worker?.available?.()===false&&this.recoveries<1){this.recoveries++;await this.retryOcr();}
+      else if(this.worker&&!this.muted)this.schedule(0);
+    }
+  }
+  async retryOcr(){
+    if(this.recovering||!this.stream||this.stream.getVideoTracks().some(t=>t.readyState==='ended'))return;
+    this.recovering=true;const token=++this.generation;
+    this.revision++;this.clearTimer();this.abort?.abort();const old=this.worker;this.worker=null;
+    this.running=false;this.cached=null;this.lastLocateAt=-Infinity;this.locationSignature='';
+    this.update({ocrStatus:'recovering',error:'',notice:'正在重建本地 OCR；共享画面保持连接。'});
+    try{
+      await old?.terminate();if(token!==this.generation)return;
+      this.abort=new AbortController();const worker=await this.deps.createOcr(this.abort.signal);
+      if(token!==this.generation){await worker.terminate();return;}
+      this.worker=worker;this.failures=0;this.update({ocrStatus:this.state.phase==='frozen'||this.muted?'paused':'ready',error:'',notice:'OCR 已恢复。'});
+      if(!this.muted)this.schedule(0);
+    }catch(error){if(token===this.generation)this.update({ocrStatus:'failed',error:captureError(error),notice:'画面仍在共享，可重试识别或停止共享。'});}
+    finally{if(token===this.generation){this.recovering=false;if(this.worker&&!this.muted)this.schedule(0);}}
+  }
   constructor(
     private deps: CaptureDependencies,
     private notify: (state: CaptureState) => void,
@@ -149,9 +180,9 @@ export class CaptureSession {
     const token = ++this.generation;
     this.lastKey = "";
     this.cached=null;this.timings=[];this.lastLocateAt=-Infinity;this.locator=new SubtitleLocator();this.locationSignature="";
-    this.failures = 0;
+    this.failures = 0;this.recoveries=0;this.recovering=false;this.muted=false;
     this.update({
-      phase: "starting",
+      phase: "starting",ocrStatus:"initializing",
       text: "",
       error: "",
       notice: "请选择有权共享的英文字幕画面。",
@@ -171,9 +202,10 @@ export class CaptureSession {
         );
       stream
         .getVideoTracks()
-        .forEach((t) => t.addEventListener("ended", this.ended));
+        .forEach((t) => {t.addEventListener("ended", this.ended);t.addEventListener("mute",this.mute);t.addEventListener("unmute",this.unmute);});
       await this.deps.attach(stream);
       if (token !== this.generation) return;
+      this.muted=stream.getVideoTracks().some(t=>t.muted);
       this.update({ notice: "正在初始化本地英文 OCR，首次可能需要数秒…" });
       this.abort = new AbortController();
       const worker = await this.deps.createOcr(this.abort.signal);
@@ -183,13 +215,14 @@ export class CaptureSession {
       }
       this.worker = worker;
       this.update({
-        phase: "live",
+        phase: "live",ocrStatus:this.muted?"paused":"ready",
         notice: "约每 2 秒读取字幕；识别耗时较长时自动等待。",
       });
       this.schedule(0);
     } catch (error) {
       if (token !== this.generation) return;
-      await this.stopWithError(captureError(error));
+      if(this.stream&&error instanceof OcrFailure&&error.code!=='stopped')this.update({phase:'live',ocrStatus:'failed',error:captureError(error),notice:'画面仍在共享，可重试识别或停止共享。'});
+      else await this.stopWithError(captureError(error));
     }
   }
   setAutoLocate(enabled:boolean){this.revision++;this.cached=null;this.lastLocateAt=-Infinity;this.autoLocate=enabled;this.locator=new SubtitleLocator();this.locationSignature="";this.update({autoLocate:enabled,trackingNotice:enabled?"正在寻找字幕…":"手动区域已固定。"});if(!this.running)this.schedule(0);}
@@ -207,7 +240,7 @@ export class CaptureSession {
     this.revision++;
     this.clearTimer();
     this.update({
-      phase: "frozen",
+      phase: "frozen",ocrStatus:"paused",
       notice: "已冻结识别；共享仍在进行，可前往阅读空间校正和点词。",
     });
   }
@@ -220,12 +253,12 @@ export class CaptureSession {
     this.revision++;
     this.cached=null;
     this.lastKey = "";
-    this.update({ phase: "live", notice: "已恢复识别。" });
+    this.update({ phase: "live",ocrStatus:this.worker?(this.muted?"paused":"ready"):"failed", notice: "已恢复识别。" });
     if (!this.running) this.schedule(0);
   }
   private schedule(delay: number) {
     this.clearTimer();
-    if (this.state.phase === "live")
+    if (this.state.phase === "live"&&!this.muted&&this.state.ocrStatus!=="failed"&&!this.recovering)
       this.timer = setTimeout(() => {
         this.timer = null;
         void this.tick();
@@ -235,7 +268,7 @@ export class CaptureSession {
     if (this.running || this.state.phase !== "live" || !this.worker) return;
     const token = this.generation,
       revision = this.revision;
-    this.running = true;
+    this.running = true;this.update({ocrStatus:"recognizing"});
     const started = Date.now(),clock=performance.now();
     const timing:CaptureTiming={at:started,cropMs:0,locateMs:0,ocrMs:0,totalMs:0,reused:false,discarded:false};
     let confirmSoon=false;
@@ -312,7 +345,10 @@ export class CaptureSession {
       } else this.update({ notice: "字幕未变化；冻结后可点击单词。" });
     } catch (error) {
       if (token !== this.generation || revision !== this.revision) return;
-      if (++this.failures >= 3 || /自身/.test(captureError(error))) {
+      if(error instanceof OcrFailure&&error.code!=='image'&&error.code!=='stopped'){
+        if(this.recoveries++<1){await this.retryOcr();}
+        else{this.abort?.abort();await this.worker?.terminate();if(token!==this.generation)return;this.worker=null;this.update({ocrStatus:'failed',error:captureError(error),notice:'自动恢复未成功，可重试识别或停止共享。'});}
+      }else if (++this.failures >= 3 || /自身/.test(captureError(error))) {
         await this.stopWithError("连续识别失败或检测到自身画面，已释放共享资源。请调整来源后重试。");
       } else
         this.update({ notice: "本次识别失败，将稍后重试。请检查字幕区域。" });
@@ -324,7 +360,7 @@ export class CaptureSession {
       }
       timing.totalMs=performance.now()-clock;timing.discarded=!current();
       if(token===this.generation){this.timings.push(timing);this.timings=this.timings.slice(-120);}
-      if (token === this.generation) this.running = false;
+      if (token === this.generation) {this.running = false;if(this.state.ocrStatus==="recognizing")this.update({ocrStatus:this.muted?"paused":"ready"});}
       if (token === this.generation && this.state.phase === "live")
         this.schedule(Math.max(0, (confirmSoon?500:this.autoLocate&&this.locator.status().candidate&&!this.locator.status().locked?1200:2000) - (Date.now() - started)));
     }
@@ -339,17 +375,17 @@ export class CaptureSession {
     this.clearTimer();
     this.abort?.abort();
     this.abort = null;
-    this.running = false;this.cached=null;
+    this.running = false;this.recovering=false;this.cached=null;
     this.stream
       ?.getVideoTracks()
-      .forEach((t) => t.removeEventListener("ended", this.ended));
+      .forEach((t) => {t.removeEventListener("ended", this.ended);t.removeEventListener("mute",this.mute);t.removeEventListener("unmute",this.unmute);});
     this.stream?.getTracks().forEach((t) => t.stop());
     this.stream = null;
     this.deps.detach();
     const worker = this.worker;
     this.worker = null;
     this.update({
-      phase: "idle",
+      phase: "idle",ocrStatus:"stopped",
       notice: "已停止共享，画面资源已释放；当前字幕仅留在本次页面内存中。",
     });
     if (worker) {

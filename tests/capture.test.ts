@@ -12,7 +12,7 @@ function fixture() {
   const track = {
     stop: vi.fn(),
     addEventListener: (_: string, fn: () => void) => {
-      ended = fn;
+      if (_ === "ended") ended = fn;
     },
     removeEventListener: vi.fn(),
   };

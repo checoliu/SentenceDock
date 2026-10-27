@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "scenario": "internal navigation",
+      "live": true,
+      "inits": 1
+    },
+    {
+      "scenario": "browser sibling active",
+      "visibility": "visible"
+    },
+    {
+      "scenario": "return",
+      "errors": [],
+      "jobs": 5
+    },
+    {
+      "scenario": "model resource 503",
+      "ms": 45164,
+      "error": "本地 OCR 初始化失败或已停止。请检查 Worker、WASM 和英文模型是否完整。首次初始化最长等待 45 秒。",
+      "tracks": [
+        [
+          "ended"
+        ],
+        [
+          "ended"
+        ]
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "/ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "status": 200,
+      "type": "text/javascript"
+    },
+    {
+      "path": "/ocr/eng.traineddata.gz",
+      "status": 200,
+      "type": "application/gzip"
+    },
+    {
+      "path": "/ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "status": 200,
+      "type": "text/javascript"
+    },
+    {
+      "path": "/ocr/eng.traineddata.gz",
+      "status": 503
+    }
+  ]
+}

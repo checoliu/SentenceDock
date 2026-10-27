@@ -69,15 +69,21 @@ export function CaptureStudio({
     const stop = () => {
       void controller.stop();
     };
+    const returned=()=>{if(!document.hidden)void controller.checkEnvironment();};
+    document.addEventListener('visibilitychange',returned);
+    window.addEventListener('pageshow',returned);
     window.addEventListener("pagehide", stop);
     return () => {
       active = false;
       window.removeEventListener("pagehide", stop);
+      document.removeEventListener('visibilitychange',returned);
+      window.removeEventListener('pageshow',returned);
       void controller.stop();
       session.current = null;
     };
   }, [createDependencies]);
-  useEffect(()=>{setSpeechCaptureLoad(state.phase==="live",state.ocrMs??0);return()=>setSpeechCaptureLoad(false);},[state.phase,state.ocrMs]);
+  const ocrActive=state.phase==="live"&&state.ocrStatus!=="failed"&&state.ocrStatus!=="paused"&&state.ocrStatus!=="recovering";
+  useEffect(()=>{setSpeechCaptureLoad(ocrActive,state.ocrMs??0);return()=>setSpeechCaptureLoad(false);},[ocrActive,state.ocrMs]);
   const previousPhase=useRef(state.phase);
   useEffect(()=>{if(previousPhase.current!=="idle"&&state.phase==="idle")onEnd?.();if(previousPhase.current!=="frozen"&&state.phase==="frozen")onFreeze?.();previousPhase.current=state.phase;},[state.phase,onEnd,onFreeze]);
   const observed=useRef(0);
@@ -114,7 +120,7 @@ export function CaptureStudio({
         <div className="capture-title">
           <h2>共享英文字幕画面</h2>
           <span className="status-pill">
-            {state.phase === "idle"
+            {state.ocrStatus==='failed'?'识别待重试':state.ocrStatus==='recovering'?'恢复中':state.ocrStatus==='paused'&&!frozen?'画面暂停':state.phase === "idle"
               ? "未共享"
               : state.phase === "starting"
                 ? "准备中"
@@ -140,7 +146,7 @@ export function CaptureStudio({
             </button>
           ) : (
             <>
-              {state.phase === "live" && (
+              {state.phase === "live" && state.ocrStatus!=="failed" && state.ocrStatus!=="recovering" && (
                 <button
                   className="button primary"
                   onClick={() => session.current?.freeze()}
@@ -156,6 +162,7 @@ export function CaptureStudio({
                   恢复实时识别
                 </button>
               )}
+              {state.ocrStatus==='failed'&&<button type="button" className="button primary" onClick={()=>void session.current?.retryOcr()}>重试本地识别</button>}
               <button
                 className="button secondary"
                 onClick={() => void session.current?.stop()}

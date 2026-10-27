@@ -1,0 +1,114 @@
+{
+  "results": [
+    {
+      "scenario": "internal navigation",
+      "live": true,
+      "inits": 1
+    },
+    {
+      "scenario": "browser sibling active",
+      "visibility": "visible"
+    },
+    {
+      "scenario": "return",
+      "errors": [],
+      "jobs": 5
+    },
+    {
+      "scenario": "model resource 503",
+      "ms": 214,
+      "error": "本地 OCR 资源加载失败，请检查 Worker、WASM 与英文模型后重试识别。",
+      "tracks": [
+        [
+          "ended"
+        ],
+        [
+          "live"
+        ]
+      ]
+    },
+    {
+      "scenario": "OCR-only retry",
+      "tracks": [
+        [
+          "ended"
+        ],
+        [
+          "live"
+        ]
+      ],
+      "inits": 3
+    },
+    {
+      "scenario": "runtime crash",
+      "errors": [],
+      "state": [
+        {
+          "phase": "live",
+          "text": "We preserve the forest.",
+          "error": "",
+          "notice": "字幕未变化；冻结后可点击单词。",
+          "accepted": 1,
+          "autoLocate": true,
+          "trackingNotice": "字幕区域已锁定；手动拖动可停止跟踪。",
+          "ocrStatus": "ready",
+          "observation": {
+            "raw": "We preserve the forest.\n",
+            "text": "We preserve the forest.",
+            "confidence": 96,
+            "time": 1793075881270,
+            "sequence": 7
+          },
+          "ocrMs": 0,
+          "region": {
+            "x": 30.799999999999997,
+            "y": 77.6,
+            "width": 38.175,
+            "height": 11.200000000000003
+          }
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "/ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "status": 200,
+      "type": "text/javascript"
+    },
+    {
+      "path": "/ocr/eng.traineddata.gz",
+      "status": 200,
+      "type": "application/gzip"
+    },
+    {
+      "path": "/ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "status": 200,
+      "type": "text/javascript"
+    },
+    {
+      "path": "/ocr/eng.traineddata.gz",
+      "status": 503
+    },
+    {
+      "path": "/ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "status": 200,
+      "type": "text/javascript"
+    },
+    {
+      "path": "/ocr/eng.traineddata.gz",
+      "status": 200,
+      "type": "application/gzip"
+    },
+    {
+      "path": "/ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "status": 200,
+      "type": "text/javascript"
+    },
+    {
+      "path": "/ocr/eng.traineddata.gz",
+      "status": 200,
+      "type": "application/gzip"
+    }
+  ]
+}

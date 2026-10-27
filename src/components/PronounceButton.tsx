@@ -1,6 +1,5 @@
-import { useEffect } from "react";
+import {useOwnedPlayback} from '../speech/use-owned-playback';
 import {
-  playSpeech,
   setSpeechPreferences,
   stopSpeech,
   useSpeech,
@@ -29,7 +28,7 @@ export function PronounceButton({
   const action=speechAction(state,ready,active);
   const waiting=active&&state.phase==="generating";
   const longWait=useLongSpeechWait(waiting);
-  useEffect(() => () => stopSpeech(), [word]);
+  const playSpeech=useOwnedPlayback(word);
   return (
     <div className="pronunciation">
       {controls && (

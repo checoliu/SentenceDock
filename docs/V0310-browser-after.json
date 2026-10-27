@@ -1,0 +1,2032 @@
+{
+  "stage": "after",
+  "pipEnabled": true,
+  "fixtureRevision": "working-tree",
+  "revision": "c5d90ed9b65998eecd7cb986eb2984633c16832f",
+  "browser": "156.0.8078.48",
+  "initClickWallMs": 1793110061297,
+  "data": {
+    "pipFrames": [
+      {
+        "at": 955.4750000238419,
+        "text": "已冻结 · 点击单词We preserve the forest.共享字幕 · 2026/10/27 22:07:41"
+      },
+      {
+        "at": 5962.535000026226,
+        "text": "已冻结 · 点击单词Children are running beside the river.共享字幕 · 2026/10/27 22:07:41"
+      },
+      {
+        "at": 14908.805000007153,
+        "text": "已冻结 · 点击单词Small discoveries make learning enjoyable.共享字幕 · 2026/10/27 22:07:41"
+      },
+      {
+        "at": 26479.945000052452,
+        "text": "已冻结 · 点击单词| never thought we would meet again.共享字幕 · 2026/10/27 22:07:41"
+      },
+      {
+        "at": 30863.005000054836,
+        "text": "已冻结 · 点击单词really wanted to tell you the truth.共享字幕 · 2026/10/27 22:07:41"
+      },
+      {
+        "at": 37763.34500002861,
+        "text": "已冻结 · 点击单词We meet again.共享字幕 · 2026/10/27 22:07:41"
+      },
+      {
+        "at": 39879.24000000954,
+        "text": "已冻结 · 点击单词A second scene begins.共享字幕 · 2026/10/27 22:07:41"
+      },
+      {
+        "at": 43562.6400000453,
+        "text": "已冻结 · 点击单词A second scene begins.共享字幕 · 2026/10/27 22:07:41"
+      }
+    ],
+    "scenes": [
+      {
+        "text": "We preserve the forest.",
+        "at": 45
+      },
+      {
+        "text": "Children are running beside the river.",
+        "at": 5105.375
+      },
+      {
+        "text": "g beside the river.",
+        "at": 9612.445000052452
+      },
+      {
+        "text": "Small discoveries make learning enjoyable.",
+        "at": 14116.75
+      },
+      {
+        "text": "I never thought we would",
+        "at": 21120.275000035763
+      },
+      {
+        "text": "meet again.I really wanted to tell you",
+        "at": 25626.30000001192
+      },
+      {
+        "text": "the truth.",
+        "at": 30130.165000021458
+      },
+      {
+        "text": "---",
+        "at": 34634.935000002384
+      },
+      {
+        "text": "We meet again.",
+        "at": 36839.34000003338
+      },
+      {
+        "text": "A second scene begins.",
+        "at": 39068.455000042915
+      },
+      {
+        "text": "We meet again.",
+        "at": 41273.60000002384
+      }
+    ],
+    "jobs": [
+      {
+        "at": 250.74500000476837,
+        "action": "init",
+        "ms": 92.9650000333786,
+        "text": "",
+        "timing": {
+          "initMs": 88.89499998092651,
+          "stages": {
+            "loading tesseract core": {
+              "startMs": 5.879999995231628,
+              "endMs": 15.360000014305115
+            },
+            "initializing tesseract": {
+              "startMs": 15.394999980926514,
+              "endMs": 27.75499999523163
+            },
+            "loading language traineddata": {
+              "startMs": 27.935000002384186,
+              "endMs": 73.54000002145767
+            },
+            "initializing api": {
+              "startMs": 73.80000001192093,
+              "endMs": 88.65499997138977
+            }
+          }
+        }
+      },
+      {
+        "at": 356.4450000524521,
+        "action": "locate",
+        "ms": 82.13499999046326,
+        "text": "We preserve the forest.\n",
+        "timing": {
+          "encodeMs": 5.430000007152557,
+          "inferenceMs": 76.60999995470047,
+          "transferMs": 0.625
+        }
+      },
+      {
+        "at": 443.5600000023842,
+        "action": "locate",
+        "ms": 20.200000047683716,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.5550000071525574,
+          "inferenceMs": 16.5450000166893,
+          "transferMs": 0.5949999690055847
+        }
+      },
+      {
+        "at": 465.7450000047684,
+        "action": "recognize",
+        "ms": 61.34500002861023,
+        "text": "We preserve the forest.\n",
+        "timing": {
+          "encodeMs": 2.084999978542328,
+          "inferenceMs": 27.1700000166893,
+          "transferMs": 0.11500000953674316
+        }
+      },
+      {
+        "at": 866.2600000500679,
+        "action": "locate",
+        "ms": 61.33499997854233,
+        "text": "We preserve the forest.\n",
+        "timing": {
+          "encodeMs": 8.699999988079071,
+          "inferenceMs": 52.439999997615814,
+          "transferMs": 1.9850000143051147
+        }
+      },
+      {
+        "at": 932.6400000452995,
+        "action": "locate",
+        "ms": 19.625,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.1299999952316284,
+          "inferenceMs": 16.415000021457672,
+          "transferMs": 0.5799999833106995
+        }
+      },
+      {
+        "at": 4869.205000042915,
+        "action": "recognize",
+        "ms": 42.169999957084656,
+        "text": "We preserve the forest.\n",
+        "timing": {
+          "encodeMs": 4.445000052452087,
+          "inferenceMs": 37.59999996423721,
+          "transferMs": 0.30000001192092896
+        }
+      },
+      {
+        "at": 5368.130000054836,
+        "action": "locate",
+        "ms": 71.375,
+        "text": "Children are running beside the river.\n",
+        "timing": {
+          "encodeMs": 9.9200000166893,
+          "inferenceMs": 61.264999985694885,
+          "transferMs": 1.7649999856948853
+        }
+      },
+      {
+        "at": 5442.085000038147,
+        "action": "recognize",
+        "ms": 39.189999997615814,
+        "text": "Children are running beside the river.\n",
+        "timing": {
+          "encodeMs": 2.725000023841858,
+          "inferenceMs": 36.40499997138977,
+          "transferMs": 0.1850000023841858
+        }
+      },
+      {
+        "at": 5867.800000011921,
+        "action": "locate",
+        "ms": 69.15500003099442,
+        "text": "Children are running beside the river.\n",
+        "timing": {
+          "encodeMs": 7.129999995231628,
+          "inferenceMs": 61.875,
+          "transferMs": 1.8650000095367432
+        }
+      },
+      {
+        "at": 5941.745000004768,
+        "action": "locate",
+        "ms": 18.240000009536743,
+        "text": "",
+        "timing": {
+          "encodeMs": 2.9800000190734863,
+          "inferenceMs": 15.214999973773956,
+          "transferMs": 0.5849999785423279
+        }
+      },
+      {
+        "at": 9871.689999997616,
+        "action": "locate",
+        "ms": 53.55000001192093,
+        "text": "g beside the river.\n",
+        "timing": {
+          "encodeMs": 8.349999964237213,
+          "inferenceMs": 44.60000002384186,
+          "transferMs": 2.189999997615814
+        }
+      },
+      {
+        "at": 9929.365000009537,
+        "action": "recognize",
+        "ms": 24.375,
+        "text": "g beside the river.\n",
+        "timing": {
+          "encodeMs": 2.240000009536743,
+          "inferenceMs": 22.089999973773956,
+          "transferMs": 0.1899999976158142
+        }
+      },
+      {
+        "at": 10372.130000054836,
+        "action": "locate",
+        "ms": 55.05499994754791,
+        "text": "g beside the river.\n",
+        "timing": {
+          "encodeMs": 7.864999949932098,
+          "inferenceMs": 46.97000002861023,
+          "transferMs": 1.8700000047683716
+        }
+      },
+      {
+        "at": 10432.200000047684,
+        "action": "locate",
+        "ms": 20.264999985694885,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.600000023841858,
+          "inferenceMs": 16.589999973773956,
+          "transferMs": 0.5950000286102295
+        }
+      },
+      {
+        "at": 10456.0150000453,
+        "action": "recognize",
+        "ms": 20.514999985694885,
+        "text": "g beside the river.\n",
+        "timing": {
+          "encodeMs": 2.024999976158142,
+          "inferenceMs": 18.405000030994415,
+          "transferMs": 0.125
+        }
+      },
+      {
+        "at": 14271.280000030994,
+        "action": "locate",
+        "ms": 74.93500000238419,
+        "text": "Small discoveries make learning enjoyable.\n",
+        "timing": {
+          "encodeMs": 9.09500002861023,
+          "inferenceMs": 65.48499995470047,
+          "transferMs": 1.6349999904632568
+        }
+      },
+      {
+        "at": 14348.540000021458,
+        "action": "recognize",
+        "ms": 42.83499997854233,
+        "text": "Small discoveries make learning enjoyable.\n",
+        "timing": {
+          "encodeMs": 2.7300000190734863,
+          "inferenceMs": 40.05500000715256,
+          "transferMs": 0.21500003337860107
+        }
+      },
+      {
+        "at": 14774.230000019073,
+        "action": "locate",
+        "ms": 67.29000002145767,
+        "text": "Small discoveries make learning enjoyable.\n",
+        "timing": {
+          "encodeMs": 5.324999988079071,
+          "inferenceMs": 61.735000014305115,
+          "transferMs": 1.1050000190734863
+        }
+      },
+      {
+        "at": 14845.840000033379,
+        "action": "locate",
+        "ms": 18.0450000166893,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.3950000405311584,
+          "inferenceMs": 14.60999995470047,
+          "transferMs": 0.5200000405311584
+        }
+      },
+      {
+        "at": 14866.0150000453,
+        "action": "recognize",
+        "ms": 41.81999999284744,
+        "text": "Small discoveries make learning enjoyable.\n",
+        "timing": {
+          "encodeMs": 2.1800000071525574,
+          "inferenceMs": 39.58499997854233,
+          "transferMs": 0.17500001192092896
+        }
+      },
+      {
+        "at": 20777.820000052452,
+        "action": "locate",
+        "ms": 74.48499995470047,
+        "text": "Small discoveries make learning enjoyable.\n",
+        "timing": {
+          "encodeMs": 9.139999985694885,
+          "inferenceMs": 65.18999999761581,
+          "transferMs": 1.5699999928474426
+        }
+      },
+      {
+        "at": 20854.865000009537,
+        "action": "recognize",
+        "ms": 42.2150000333786,
+        "text": "Small discoveries make learning enjoyable.\n",
+        "timing": {
+          "encodeMs": 2.490000009536743,
+          "inferenceMs": 39.63499999046326,
+          "transferMs": 0.20499998331069946
+        }
+      },
+      {
+        "at": 21469.200000047684,
+        "action": "locate",
+        "ms": 57.70999997854233,
+        "text": "| never thought we would\n",
+        "timing": {
+          "encodeMs": 6.995000004768372,
+          "inferenceMs": 50.55500000715256,
+          "transferMs": 1.3549999594688416
+        }
+      },
+      {
+        "at": 21529.375,
+        "action": "recognize",
+        "ms": 29.189999997615814,
+        "text": "| never thought we would\n",
+        "timing": {
+          "encodeMs": 2.709999978542328,
+          "inferenceMs": 26.42500001192093,
+          "transferMs": 0.1899999976158142
+        }
+      },
+      {
+        "at": 21975.255000054836,
+        "action": "locate",
+        "ms": 62.089999973773956,
+        "text": "| never thought we would\n",
+        "timing": {
+          "encodeMs": 10.444999992847443,
+          "inferenceMs": 51.5100000500679,
+          "transferMs": 1.925000011920929
+        }
+      },
+      {
+        "at": 22042.230000019073,
+        "action": "locate",
+        "ms": 19.225000023841858,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.299999952316284,
+          "inferenceMs": 15.880000054836273,
+          "transferMs": 0.574999988079071
+        }
+      },
+      {
+        "at": 22063.14500004053,
+        "action": "recognize",
+        "ms": 26.144999980926514,
+        "text": "| never thought we would\n",
+        "timing": {
+          "encodeMs": 1.9950000047683716,
+          "inferenceMs": 24.100000023841858,
+          "transferMs": 0.11500000953674316
+        }
+      },
+      {
+        "at": 25873.350000023842,
+        "action": "locate",
+        "ms": 69.0450000166893,
+        "text": "meet again.| really wanted to tell you\n",
+        "timing": {
+          "encodeMs": 8.995000004768372,
+          "inferenceMs": 59.66500002145767,
+          "transferMs": 2.0450000166893005
+        }
+      },
+      {
+        "at": 25944.570000052452,
+        "action": "recognize",
+        "ms": 37.63499999046326,
+        "text": "meet again. really wanted to tell you\n",
+        "timing": {
+          "encodeMs": 2.689999997615814,
+          "inferenceMs": 34.889999985694885,
+          "transferMs": 0.16499996185302734
+        }
+      },
+      {
+        "at": 26377.05000001192,
+        "action": "locate",
+        "ms": 72.72500002384186,
+        "text": "meet again.| really wanted to tell you\n",
+        "timing": {
+          "encodeMs": 8.134999990463257,
+          "inferenceMs": 64.27499997615814,
+          "transferMs": 1.9900000095367432
+        }
+      },
+      {
+        "at": 26454.610000014305,
+        "action": "locate",
+        "ms": 18.0450000166893,
+        "text": "",
+        "timing": {
+          "encodeMs": 2.834999978542328,
+          "inferenceMs": 15.150000035762787,
+          "transferMs": 0.550000011920929
+        }
+      },
+      {
+        "at": 30270.085000038147,
+        "action": "locate",
+        "ms": 57.7950000166893,
+        "text": "the truth.\n",
+        "timing": {
+          "encodeMs": 9.225000023841858,
+          "inferenceMs": 48.39999997615814,
+          "transferMs": 1.8199999928474426
+        }
+      },
+      {
+        "at": 30332.730000019073,
+        "action": "locate",
+        "ms": 19.759999990463257,
+        "text": "",
+        "timing": {
+          "encodeMs": 2.959999978542328,
+          "inferenceMs": 16.74500000476837,
+          "transferMs": 0.5849999785423279
+        }
+      },
+      {
+        "at": 30354.460000038147,
+        "action": "recognize",
+        "ms": 16.089999973773956,
+        "text": "the truth.\n",
+        "timing": {
+          "encodeMs": 2.9100000262260437,
+          "inferenceMs": 13.144999980926514,
+          "transferMs": 0.2250000238418579
+        }
+      },
+      {
+        "at": 30773.49500000477,
+        "action": "locate",
+        "ms": 56.3400000333786,
+        "text": "the truth.\n",
+        "timing": {
+          "encodeMs": 7.554999947547913,
+          "inferenceMs": 47,
+          "transferMs": 2.3799999952316284
+        }
+      },
+      {
+        "at": 30834.755000054836,
+        "action": "locate",
+        "ms": 19.619999945163727,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.240000009536743,
+          "inferenceMs": 16.32499998807907,
+          "transferMs": 0.5699999928474426
+        }
+      },
+      {
+        "at": 32774.51000005007,
+        "action": "locate",
+        "ms": 56.0799999833107,
+        "text": "the truth.\n",
+        "timing": {
+          "encodeMs": 8.180000007152557,
+          "inferenceMs": 47.7399999499321,
+          "transferMs": 2.0450000166893005
+        }
+      },
+      {
+        "at": 32835.5150000453,
+        "action": "locate",
+        "ms": 20.014999985694885,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.300000011920929,
+          "inferenceMs": 16.665000021457672,
+          "transferMs": 0.6100000143051147
+        }
+      },
+      {
+        "at": 34658.25,
+        "action": "locate",
+        "ms": 41.105000019073486,
+        "text": "",
+        "timing": {
+          "encodeMs": 7.435000002384186,
+          "inferenceMs": 33.5,
+          "transferMs": 2.150000035762787
+        }
+      },
+      {
+        "at": 34704.375,
+        "action": "locate",
+        "ms": 21.5450000166893,
+        "text": "",
+        "timing": {
+          "encodeMs": 4.024999976158142,
+          "inferenceMs": 17.47000002861023,
+          "transferMs": 0.6299999952316284
+        }
+      },
+      {
+        "at": 34727.46500003338,
+        "action": "recognize",
+        "ms": 7.509999990463257,
+        "text": "",
+        "timing": {
+          "encodeMs": 1.7950000166893005,
+          "inferenceMs": 5.6700000166893005,
+          "transferMs": 0.13999998569488525
+        }
+      },
+      {
+        "at": 36661.564999997616,
+        "action": "locate",
+        "ms": 44.700000047683716,
+        "text": "",
+        "timing": {
+          "encodeMs": 9.965000033378601,
+          "inferenceMs": 34.5349999666214,
+          "transferMs": 1.8550000190734863
+        }
+      },
+      {
+        "at": 36711.46500003338,
+        "action": "locate",
+        "ms": 21.485000014305115,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.8199999928474426,
+          "inferenceMs": 17.60499995946884,
+          "transferMs": 0.6550000309944153
+        }
+      },
+      {
+        "at": 37162.064999997616,
+        "action": "locate",
+        "ms": 48.855000019073486,
+        "text": "We meet again.\n",
+        "timing": {
+          "encodeMs": 7.2950000166893005,
+          "inferenceMs": 41.189999997615814,
+          "transferMs": 1.5949999690055847
+        }
+      },
+      {
+        "at": 37215.689999997616,
+        "action": "locate",
+        "ms": 19.195000052452087,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.1200000047683716,
+          "inferenceMs": 16.02999997138977,
+          "transferMs": 0.574999988079071
+        }
+      },
+      {
+        "at": 37236.575000047684,
+        "action": "recognize",
+        "ms": 20.819999992847443,
+        "text": "We meet again.\n",
+        "timing": {
+          "encodeMs": 2.050000011920929,
+          "inferenceMs": 18.735000014305115,
+          "transferMs": 0.1300000548362732
+        }
+      },
+      {
+        "at": 37664.67500001192,
+        "action": "locate",
+        "ms": 53.69499999284744,
+        "text": "We meet again.\n",
+        "timing": {
+          "encodeMs": 9.165000021457672,
+          "inferenceMs": 44.394999980926514,
+          "transferMs": 1.8350000381469727
+        }
+      },
+      {
+        "at": 37723.24000000954,
+        "action": "locate",
+        "ms": 20.035000026226044,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.4300000071525574,
+          "inferenceMs": 16.555000007152557,
+          "transferMs": 0.5949999690055847
+        }
+      },
+      {
+        "at": 37744.36500000954,
+        "action": "recognize",
+        "ms": 18.34500002861023,
+        "text": "We meet again.\n",
+        "timing": {
+          "encodeMs": 1.9249999523162842,
+          "inferenceMs": 16.39500004053116,
+          "transferMs": 0.09999996423721313
+        }
+      },
+      {
+        "at": 39270.77500003576,
+        "action": "locate",
+        "ms": 58.57499998807907,
+        "text": "A second scene begins.\n",
+        "timing": {
+          "encodeMs": 8.275000035762787,
+          "inferenceMs": 50.125,
+          "transferMs": 1.5499999523162842
+        }
+      },
+      {
+        "at": 39331.14500004053,
+        "action": "recognize",
+        "ms": 26.865000009536743,
+        "text": "A second scene begins.\n",
+        "timing": {
+          "encodeMs": 2.2850000262260437,
+          "inferenceMs": 24.5349999666214,
+          "transferMs": 0.12000000476837158
+        }
+      },
+      {
+        "at": 39774.73000001907,
+        "action": "locate",
+        "ms": 62.50999999046326,
+        "text": "A second scene begins.\n",
+        "timing": {
+          "encodeMs": 7.939999997615814,
+          "inferenceMs": 54.435000002384186,
+          "transferMs": 1.8850000500679016
+        }
+      },
+      {
+        "at": 39842.30000001192,
+        "action": "locate",
+        "ms": 20.860000014305115,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.310000002384186,
+          "inferenceMs": 17.5,
+          "transferMs": 0.6299999952316284
+        }
+      },
+      {
+        "at": 41673.22500002384,
+        "action": "locate",
+        "ms": 52.84500002861023,
+        "text": "We meet again.\n",
+        "timing": {
+          "encodeMs": 8.620000004768372,
+          "inferenceMs": 44.07499998807907,
+          "transferMs": 1.6850000023841858
+        }
+      },
+      {
+        "at": 41727.88500005007,
+        "action": "recognize",
+        "ms": 20.794999957084656,
+        "text": "We meet again.\n",
+        "timing": {
+          "encodeMs": 1.9850000143051147,
+          "inferenceMs": 18.769999980926514,
+          "transferMs": 0.125
+        }
+      },
+      {
+        "at": 42164.80500000715,
+        "action": "locate",
+        "ms": 33.69499999284744,
+        "text": "We meet again.\n",
+        "timing": {
+          "encodeMs": 3.7200000286102295,
+          "inferenceMs": 29.87999999523163,
+          "transferMs": 0.7199999690055847
+        }
+      },
+      {
+        "at": 42202.7650000453,
+        "action": "locate",
+        "ms": 19.25499999523163,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.4550000429153442,
+          "inferenceMs": 15.724999964237213,
+          "transferMs": 0.5300000309944153
+        }
+      },
+      {
+        "at": 42223.19500005245,
+        "action": "recognize",
+        "ms": 18.2399999499321,
+        "text": "We meet again.\n",
+        "timing": {
+          "encodeMs": 1.9649999737739563,
+          "inferenceMs": 16.22000002861023,
+          "transferMs": 0.09999996423721313
+        }
+      }
+    ],
+    "samples": [
+      {
+        "at": 955.4650000333786,
+        "text": "We preserve the forest."
+      },
+      {
+        "at": 5962.530000030994,
+        "text": "Children are running beside the river."
+      },
+      {
+        "at": 14908.805000007153,
+        "text": "Small discoveries make learning enjoyable."
+      },
+      {
+        "at": 26479.945000052452,
+        "text": "| never thought we would meet again."
+      },
+      {
+        "at": 30863,
+        "text": "really wanted to tell you the truth."
+      },
+      {
+        "at": 37763.34000003338,
+        "text": "We meet again."
+      },
+      {
+        "at": 39879.23000001907,
+        "text": "A second scene begins."
+      }
+    ],
+    "longTasks": [
+      57
+    ],
+    "errors": [],
+    "assembly": [
+      {
+        "at": 528.0400000214577,
+        "ms": 0.2900000214576721,
+        "time": 1793110061636,
+        "raw": "We preserve the forest.\n"
+      },
+      {
+        "at": 953.9850000143051,
+        "ms": 0.4449999928474426,
+        "time": 1793110062125,
+        "raw": "We preserve the forest.\n"
+      },
+      {
+        "at": 2869.875,
+        "ms": 0.050000011920928955,
+        "time": 1793110064038,
+        "raw": "We preserve the forest.\n"
+      },
+      {
+        "at": 4911.810000002384,
+        "ms": 0.025000035762786865,
+        "time": 1793110066038,
+        "raw": "We preserve the forest.\n"
+      },
+      {
+        "at": 5481.825000047684,
+        "ms": 0.07999998331069946,
+        "time": 1793110066613,
+        "raw": "Children are running beside the river.\n"
+      },
+      {
+        "at": 5961.97000002861,
+        "ms": 0.17000001668930054,
+        "time": 1793110067133,
+        "raw": "Children are running beside the river.\n"
+      },
+      {
+        "at": 7874.300000011921,
+        "ms": 0.06999999284744263,
+        "time": 1793110069041,
+        "raw": "Children are running beside the river.\n"
+      },
+      {
+        "at": 9954.050000011921,
+        "ms": 0.17000001668930054,
+        "time": 1793110071098,
+        "raw": "g beside the river.\n"
+      },
+      {
+        "at": 10476.92000001669,
+        "ms": 0.15500003099441528,
+        "time": 1793110071625,
+        "raw": "g beside the river.\n"
+      },
+      {
+        "at": 10870.09500002861,
+        "ms": 0.050000011920928955,
+        "time": 1793110072040,
+        "raw": "g beside the river.\n"
+      },
+      {
+        "at": 12876.675000011921,
+        "ms": 0.050000011920928955,
+        "time": 1793110074046,
+        "raw": "g beside the river.\n"
+      },
+      {
+        "at": 14391.810000002384,
+        "ms": 0.050000011920928955,
+        "time": 1793110075519,
+        "raw": "Small discoveries make learning enjoyable.\n"
+      },
+      {
+        "at": 14908.285000026226,
+        "ms": 0.14499998092651367,
+        "time": 1793110076036,
+        "raw": "Small discoveries make learning enjoyable.\n"
+      },
+      {
+        "at": 16781.525000035763,
+        "ms": 0.034999966621398926,
+        "time": 1793110077949,
+        "raw": "Small discoveries make learning enjoyable.\n"
+      },
+      {
+        "at": 18779.185000002384,
+        "ms": 0.0350000262260437,
+        "time": 1793110079948,
+        "raw": "Small discoveries make learning enjoyable.\n"
+      },
+      {
+        "at": 20897.505000054836,
+        "ms": 0.02499997615814209,
+        "time": 1793110082025,
+        "raw": "Small discoveries make learning enjoyable.\n"
+      },
+      {
+        "at": 21558.990000009537,
+        "ms": 0.15500003099441528,
+        "time": 1793110082700,
+        "raw": "| never thought we would\n"
+      },
+      {
+        "at": 22089.610000014305,
+        "ms": 0.12999999523162842,
+        "time": 1793110083234,
+        "raw": "| never thought we would\n"
+      },
+      {
+        "at": 22477.42000001669,
+        "ms": 0.04000002145767212,
+        "time": 1793110083646,
+        "raw": "| never thought we would\n"
+      },
+      {
+        "at": 24473.96500003338,
+        "ms": 0.034999966621398926,
+        "time": 1793110085644,
+        "raw": "| never thought we would\n"
+      },
+      {
+        "at": 25982.505000054836,
+        "ms": 0.019999980926513672,
+        "time": 1793110087115,
+        "raw": "meet again. really wanted to tell you\n"
+      },
+      {
+        "at": 26474.585000038147,
+        "ms": 0.22499996423721313,
+        "time": 1793110087645,
+        "raw": "meet again. really wanted to tell you\n"
+      },
+      {
+        "at": 28377.92500001192,
+        "ms": 0.030000030994415283,
+        "time": 1793110089547,
+        "raw": "meet again. really wanted to tell you\n"
+      },
+      {
+        "at": 30370.875,
+        "ms": 0.020000040531158447,
+        "time": 1793110091525,
+        "raw": "the truth.\n"
+      },
+      {
+        "at": 30856.630000054836,
+        "ms": 0.0899999737739563,
+        "time": 1793110092027,
+        "raw": "the truth.\n"
+      },
+      {
+        "at": 32857.75,
+        "ms": 0.01500004529953003,
+        "time": 1793110094028,
+        "raw": "the truth.\n"
+      },
+      {
+        "at": 37257.74500000477,
+        "ms": 0.010000050067901611,
+        "time": 1793110098408,
+        "raw": "We meet again.\n"
+      },
+      {
+        "at": 37762.97000002861,
+        "ms": 0.050000011920928955,
+        "time": 1793110098916,
+        "raw": "We meet again.\n"
+      },
+      {
+        "at": 38161.46500003338,
+        "ms": 0.019999980926513672,
+        "time": 1793110099332,
+        "raw": "We meet again.\n"
+      },
+      {
+        "at": 39358.23000001907,
+        "ms": 0.014999985694885254,
+        "time": 1793110100502,
+        "raw": "A second scene begins.\n"
+      },
+      {
+        "at": 39865.17500001192,
+        "ms": 0.05500000715255737,
+        "time": 1793110101036,
+        "raw": "A second scene begins.\n"
+      },
+      {
+        "at": 41748.950000047684,
+        "ms": 0.014999985694885254,
+        "time": 1793110102899,
+        "raw": "We meet again.\n"
+      },
+      {
+        "at": 42241.87000000477,
+        "ms": 0.04500001668930054,
+        "time": 1793110103395,
+        "raw": "We meet again.\n"
+      },
+      {
+        "at": 42680.755000054836,
+        "ms": 0.029999971389770508,
+        "time": 1793110103850,
+        "raw": "We meet again.\n"
+      }
+    ],
+    "captureProfiles": [
+      [
+        {
+          "at": 1793110061516,
+          "cropMs": 16.910000026226044,
+          "locateMs": 103.64499998092651,
+          "ocrMs": 61.49000000953674,
+          "totalMs": 183.36000001430511,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110062018,
+          "cropMs": 23.844999969005585,
+          "locateMs": 83.63499999046326,
+          "ocrMs": 0,
+          "totalMs": 108.31499999761581,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110064019,
+          "cropMs": 21.189999997615814,
+          "locateMs": 0,
+          "ocrMs": 0,
+          "totalMs": 21.790000021457672,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110066019,
+          "cropMs": 21.540000021457672,
+          "locateMs": 0,
+          "ocrMs": 42.54000002145767,
+          "totalMs": 64.56499999761581,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110066521,
+          "cropMs": 19.644999980926514,
+          "locateMs": 73.22000002861023,
+          "ocrMs": 39.42500001192093,
+          "totalMs": 133.09500002861023,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110067021,
+          "cropMs": 22.615000069141388,
+          "locateMs": 89.96499997377396,
+          "ocrMs": 0,
+          "totalMs": 113.19999998807907,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110069022,
+          "cropMs": 23.290000021457672,
+          "locateMs": 0,
+          "ocrMs": 0,
+          "totalMs": 23.740000009536743,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110071024,
+          "cropMs": 21.27000004053116,
+          "locateMs": 56.325000047683716,
+          "ocrMs": 24.594999969005585,
+          "totalMs": 102.74000000953674,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110071525,
+          "cropMs": 24.47499990463257,
+          "locateMs": 77.8400000333786,
+          "ocrMs": 20.665000021457672,
+          "totalMs": 123.6599999666214,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110072026,
+          "cropMs": 15.480000019073486,
+          "locateMs": 0,
+          "ocrMs": 0,
+          "totalMs": 15.77999997138977,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110074027,
+          "cropMs": 20.320000052452087,
+          "locateMs": 0,
+          "ocrMs": 0,
+          "totalMs": 20.819999992847443,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110075428,
+          "cropMs": 16.064999997615814,
+          "locateMs": 76.68500000238419,
+          "ocrMs": 43.07000005245209,
+          "totalMs": 136.30000001192093,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110075929,
+          "cropMs": 21.480000019073486,
+          "locateMs": 87.00500005483627,
+          "ocrMs": 42.00999999046326,
+          "totalMs": 151.05999994277954,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110077931,
+          "cropMs": 22.37000000476837,
+          "locateMs": 0,
+          "ocrMs": 0,
+          "totalMs": 22.884999990463257,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110079932,
+          "cropMs": 18.189999997615814,
+          "locateMs": 0,
+          "ocrMs": 0,
+          "totalMs": 18.554999947547913,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110081933,
+          "cropMs": 17.55000001192093,
+          "locateMs": 76.10499995946884,
+          "ocrMs": 42.435000002384186,
+          "totalMs": 136.66000002622604,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110082627,
+          "cropMs": 15.284999966621399,
+          "locateMs": 59.10000002384186,
+          "ocrMs": 29.405000030994415,
+          "totalMs": 104.41999995708466,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110083129,
+          "cropMs": 22.355000019073486,
+          "locateMs": 83.88999998569489,
+          "ocrMs": 26.269999980926514,
+          "totalMs": 133.21999996900558,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110083630,
+          "cropMs": 18.549999952316284,
+          "locateMs": 0,
+          "ocrMs": 0,
+          "totalMs": 18.894999980926514,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110085631,
+          "cropMs": 14.074999988079071,
+          "locateMs": 0,
+          "ocrMs": 0,
+          "totalMs": 14.324999988079071,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110087029,
+          "cropMs": 16.65499997138977,
+          "locateMs": 71.15500003099442,
+          "ocrMs": 37.81999999284744,
+          "totalMs": 126.12999999523163,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110087530,
+          "cropMs": 23.2849999666214,
+          "locateMs": 93.41500002145767,
+          "ocrMs": 0,
+          "totalMs": 117.30000001192093,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110089531,
+          "cropMs": 18.2950000166893,
+          "locateMs": 0,
+          "ocrMs": 0,
+          "totalMs": 18.75,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110091428,
+          "cropMs": 18.14500004053116,
+          "locateMs": 80.02499997615814,
+          "ocrMs": 16.334999978542328,
+          "totalMs": 115.08499997854233,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110091929,
+          "cropMs": 19.9200000166893,
+          "locateMs": 79.33500003814697,
+          "ocrMs": 0,
+          "totalMs": 99.81499999761581,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110093930,
+          "cropMs": 20.524999976158142,
+          "locateMs": 78.82499998807907,
+          "ocrMs": 0,
+          "totalMs": 99.9200000166893,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110095816,
+          "cropMs": 18.235000014305115,
+          "locateMs": 65.5,
+          "ocrMs": 7.659999966621399,
+          "totalMs": 91.71000003814697,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110097816,
+          "cropMs": 21.435000002384186,
+          "locateMs": 68.7950000166893,
+          "ocrMs": 0,
+          "totalMs": 90.51499998569489,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110098317,
+          "cropMs": 21.069999933242798,
+          "locateMs": 70.27999997138977,
+          "ocrMs": 20.960000038146973,
+          "totalMs": 112.84500002861023,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110098819,
+          "cropMs": 21.59500002861023,
+          "locateMs": 76.21000003814697,
+          "ocrMs": 18.4549999833107,
+          "totalMs": 116.79999995231628,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110099320,
+          "cropMs": 13.050000011920929,
+          "locateMs": 0,
+          "ocrMs": 0,
+          "totalMs": 13.240000009536743,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110100427,
+          "cropMs": 16.12999999523163,
+          "locateMs": 60.169999957084656,
+          "ocrMs": 27,
+          "totalMs": 103.82499998807907,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110100928,
+          "cropMs": 22.564999997615814,
+          "locateMs": 85.94999998807907,
+          "ocrMs": 0,
+          "totalMs": 109.23500001430511,
+          "reused": true,
+          "discarded": false
+        },
+        {
+          "at": 1793110102829,
+          "cropMs": 16.799999952316284,
+          "locateMs": 54.56999999284744,
+          "ocrMs": 20.939999997615814,
+          "totalMs": 92.79000002145767,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110103331,
+          "cropMs": 10.490000009536743,
+          "locateMs": 54.25,
+          "ocrMs": 18.360000014305115,
+          "totalMs": 83.63499999046326,
+          "reused": false,
+          "discarded": false
+        },
+        {
+          "at": 1793110103833,
+          "cropMs": 19.475000023841858,
+          "locateMs": 0,
+          "ocrMs": 0,
+          "totalMs": 19.844999969005585,
+          "reused": true,
+          "discarded": false
+        }
+      ]
+    ],
+    "textProfiles": [
+      {
+        "samples": [
+          {
+            "time": 1793110061636,
+            "normalizeMs": 0.09999996423721313,
+            "dedupeMs": 0,
+            "assemblyMs": 0.08500003814697266,
+            "totalMs": 0.1850000023841858
+          },
+          {
+            "time": 1793110062125,
+            "normalizeMs": 0.004999995231628418,
+            "dedupeMs": 0,
+            "assemblyMs": 0.4350000023841858,
+            "totalMs": 0.4399999976158142,
+            "stableWaitMs": 489
+          },
+          {
+            "time": 1793110064038,
+            "normalizeMs": 0.01500004529953003,
+            "dedupeMs": 0,
+            "assemblyMs": 0.02499997615814209,
+            "totalMs": 0.04000002145767212
+          },
+          {
+            "time": 1793110066038,
+            "normalizeMs": 0,
+            "dedupeMs": 0,
+            "assemblyMs": 0.025000035762786865,
+            "totalMs": 0.025000035762786865
+          },
+          {
+            "time": 1793110066613,
+            "normalizeMs": 0.009999990463256836,
+            "dedupeMs": 0,
+            "assemblyMs": 0.06499999761581421,
+            "totalMs": 0.07499998807907104
+          },
+          {
+            "time": 1793110067133,
+            "normalizeMs": 0.004999995231628418,
+            "dedupeMs": 0.12000006437301636,
+            "assemblyMs": 0.039999961853027344,
+            "totalMs": 0.16500002145767212,
+            "stableWaitMs": 520
+          },
+          {
+            "time": 1793110069041,
+            "normalizeMs": 0.020000040531158447,
+            "dedupeMs": 0,
+            "assemblyMs": 0.04499995708465576,
+            "totalMs": 0.06499999761581421
+          },
+          {
+            "time": 1793110071098,
+            "normalizeMs": 0,
+            "dedupeMs": 0,
+            "assemblyMs": 0.15500003099441528,
+            "totalMs": 0.15500003099441528
+          },
+          {
+            "time": 1793110071625,
+            "normalizeMs": 0.014999985694885254,
+            "dedupeMs": 0.02499997615814209,
+            "assemblyMs": 0.1050000786781311,
+            "totalMs": 0.14500004053115845,
+            "stableWaitMs": 527
+          },
+          {
+            "time": 1793110072040,
+            "normalizeMs": 0.014999985694885254,
+            "dedupeMs": 0,
+            "assemblyMs": 0.030000030994415283,
+            "totalMs": 0.04500001668930054
+          },
+          {
+            "time": 1793110074046,
+            "normalizeMs": 0.009999990463256836,
+            "dedupeMs": 0,
+            "assemblyMs": 0.0350000262260437,
+            "totalMs": 0.04500001668930054
+          },
+          {
+            "time": 1793110075519,
+            "normalizeMs": 0.004999995231628418,
+            "dedupeMs": 0,
+            "assemblyMs": 0.04500001668930054,
+            "totalMs": 0.050000011920928955
+          },
+          {
+            "time": 1793110076036,
+            "normalizeMs": 0.004999995231628418,
+            "dedupeMs": 0.06000000238418579,
+            "assemblyMs": 0.07999998331069946,
+            "totalMs": 0.14499998092651367,
+            "stableWaitMs": 517
+          },
+          {
+            "time": 1793110077949,
+            "normalizeMs": 0.004999995231628418,
+            "dedupeMs": 0,
+            "assemblyMs": 0.014999985694885254,
+            "totalMs": 0.019999980926513672
+          },
+          {
+            "time": 1793110079948,
+            "normalizeMs": 0.010000050067901611,
+            "dedupeMs": 0,
+            "assemblyMs": 0.02499997615814209,
+            "totalMs": 0.0350000262260437
+          },
+          {
+            "time": 1793110082025,
+            "normalizeMs": 0.004999995231628418,
+            "dedupeMs": 0,
+            "assemblyMs": 0.014999985694885254,
+            "totalMs": 0.019999980926513672
+          },
+          {
+            "time": 1793110082700,
+            "normalizeMs": 0.004999995231628418,
+            "dedupeMs": 0,
+            "assemblyMs": 0.15000003576278687,
+            "totalMs": 0.15500003099441528
+          },
+          {
+            "time": 1793110083234,
+            "normalizeMs": 0,
+            "dedupeMs": 0.0350000262260437,
+            "assemblyMs": 0.09499996900558472,
+            "totalMs": 0.12999999523162842,
+            "stableWaitMs": 534
+          },
+          {
+            "time": 1793110083646,
+            "normalizeMs": 0.004999995231628418,
+            "dedupeMs": 0,
+            "assemblyMs": 0.030000030994415283,
+            "totalMs": 0.0350000262260437
+          },
+          {
+            "time": 1793110085644,
+            "normalizeMs": 0.004999995231628418,
+            "dedupeMs": 0,
+            "assemblyMs": 0.02499997615814209,
+            "totalMs": 0.029999971389770508
+          },
+          {
+            "time": 1793110087115,
+            "normalizeMs": 0.009999990463256836,
+            "dedupeMs": 0,
+            "assemblyMs": 0.009999990463256836,
+            "totalMs": 0.019999980926513672
+          },
+          {
+            "time": 1793110087645,
+            "normalizeMs": 0.004999995231628418,
+            "dedupeMs": 0.06999999284744263,
+            "assemblyMs": 0.1499999761581421,
+            "totalMs": 0.22499996423721313,
+            "stableWaitMs": 530
+          },
+          {
+            "time": 1793110089547,
+            "normalizeMs": 0.004999995231628418,
+            "dedupeMs": 0,
+            "assemblyMs": 0.025000035762786865,
+            "totalMs": 0.030000030994415283
+          },
+          {
+            "time": 1793110091525,
+            "normalizeMs": 0.005000054836273193,
+            "dedupeMs": 0,
+            "assemblyMs": 0.009999990463256836,
+            "totalMs": 0.01500004529953003
+          },
+          {
+            "time": 1793110092027,
+            "normalizeMs": 0.004999995231628418,
+            "dedupeMs": 0.039999961853027344,
+            "assemblyMs": 0.04500001668930054,
+            "totalMs": 0.0899999737739563,
+            "stableWaitMs": 502
+          },
+          {
+            "time": 1793110094028,
+            "normalizeMs": 0.005000054836273193,
+            "dedupeMs": 0,
+            "assemblyMs": 0.009999990463256836,
+            "totalMs": 0.01500004529953003
+          },
+          {
+            "time": 1793110098408,
+            "normalizeMs": 0,
+            "dedupeMs": 0,
+            "assemblyMs": 0.010000050067901611,
+            "totalMs": 0.010000050067901611
+          },
+          {
+            "time": 1793110098916,
+            "normalizeMs": 0,
+            "dedupeMs": 0.030000030994415283,
+            "assemblyMs": 0.019999980926513672,
+            "totalMs": 0.050000011920928955,
+            "stableWaitMs": 508
+          },
+          {
+            "time": 1793110099332,
+            "normalizeMs": 0.004999995231628418,
+            "dedupeMs": 0,
+            "assemblyMs": 0.009999990463256836,
+            "totalMs": 0.014999985694885254
+          },
+          {
+            "time": 1793110100502,
+            "normalizeMs": 0,
+            "dedupeMs": 0,
+            "assemblyMs": 0.014999985694885254,
+            "totalMs": 0.014999985694885254
+          },
+          {
+            "time": 1793110101036,
+            "normalizeMs": 0.009999990463256836,
+            "dedupeMs": 0.019999980926513672,
+            "assemblyMs": 0.025000035762786865,
+            "totalMs": 0.05500000715255737,
+            "stableWaitMs": 534
+          },
+          {
+            "time": 1793110102899,
+            "normalizeMs": 0.004999995231628418,
+            "dedupeMs": 0,
+            "assemblyMs": 0.004999995231628418,
+            "totalMs": 0.009999990463256836
+          },
+          {
+            "time": 1793110103395,
+            "normalizeMs": 0.004999995231628418,
+            "dedupeMs": 0,
+            "assemblyMs": 0.04000002145767212,
+            "totalMs": 0.04500001668930054,
+            "stableWaitMs": 496
+          },
+          {
+            "time": 1793110103850,
+            "normalizeMs": 0.004999995231628418,
+            "dedupeMs": 0,
+            "assemblyMs": 0.02499997615814209,
+            "totalMs": 0.029999971389770508
+          }
+        ],
+        "trace": [
+          {
+            "time": 1793110061636,
+            "raw": "We preserve the forest.\n",
+            "decision": "新候选"
+          },
+          {
+            "time": 1793110062125,
+            "raw": "We preserve the forest.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110064038,
+            "raw": "We preserve the forest.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110066038,
+            "raw": "We preserve the forest.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110066613,
+            "raw": "Children are running beside the river.\n",
+            "decision": "新候选"
+          },
+          {
+            "time": 1793110067133,
+            "raw": "Children are running beside the river.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110069041,
+            "raw": "Children are running beside the river.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110071098,
+            "raw": "g beside the river.\n",
+            "decision": "新候选"
+          },
+          {
+            "time": 1793110071625,
+            "raw": "g beside the river.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110072040,
+            "raw": "g beside the river.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110074046,
+            "raw": "g beside the river.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110075519,
+            "raw": "Small discoveries make learning enjoyable.\n",
+            "decision": "新候选"
+          },
+          {
+            "time": 1793110076036,
+            "raw": "Small discoveries make learning enjoyable.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110077949,
+            "raw": "Small discoveries make learning enjoyable.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110079948,
+            "raw": "Small discoveries make learning enjoyable.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110082025,
+            "raw": "Small discoveries make learning enjoyable.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110082700,
+            "raw": "| never thought we would\n",
+            "decision": "新候选"
+          },
+          {
+            "time": 1793110083234,
+            "raw": "| never thought we would\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110083646,
+            "raw": "| never thought we would\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110085644,
+            "raw": "| never thought we would\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110087115,
+            "raw": "meet again. really wanted to tell you\n",
+            "decision": "新候选"
+          },
+          {
+            "time": 1793110087645,
+            "raw": "meet again. really wanted to tell you\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110089547,
+            "raw": "meet again. really wanted to tell you\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110091525,
+            "raw": "the truth.\n",
+            "decision": "新候选"
+          },
+          {
+            "time": 1793110092027,
+            "raw": "the truth.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110094028,
+            "raw": "the truth.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110098408,
+            "raw": "We meet again.\n",
+            "decision": "新候选"
+          },
+          {
+            "time": 1793110098916,
+            "raw": "We meet again.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110099332,
+            "raw": "We meet again.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110100502,
+            "raw": "A second scene begins.\n",
+            "decision": "新候选"
+          },
+          {
+            "time": 1793110101036,
+            "raw": "A second scene begins.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110102899,
+            "raw": "We meet again.\n",
+            "decision": "新候选"
+          },
+          {
+            "time": 1793110103395,
+            "raw": "We meet again.\n",
+            "decision": "稳定/重复观察"
+          },
+          {
+            "time": 1793110103850,
+            "raw": "We meet again.\n",
+            "decision": "稳定/重复观察"
+          }
+        ]
+      }
+    ]
+  },
+  "rows": [
+    "We preserve the forest.",
+    "Children are running beside the river.",
+    "Small discoveries make learning enjoyable.",
+    "| never thought we would meet again.",
+    "really wanted to tell you the truth.",
+    "We meet again.",
+    "A second scene begins."
+  ],
+  "tracks": [
+    [
+      "ended"
+    ]
+  ],
+  "resources": [
+    {
+      "at": 1793110062185,
+      "rssMiB": 1294.28125,
+      "cpuPercent": 78.30000000000001
+    },
+    {
+      "at": 1793110063196,
+      "rssMiB": 1316.296875,
+      "cpuPercent": 22.200000000000003
+    },
+    {
+      "at": 1793110064211,
+      "rssMiB": 1338.453125,
+      "cpuPercent": 10.2
+    },
+    {
+      "at": 1793110065203,
+      "rssMiB": 1347.421875,
+      "cpuPercent": 4.2
+    },
+    {
+      "at": 1793110066196,
+      "rssMiB": 1369.859375,
+      "cpuPercent": 17.4
+    },
+    {
+      "at": 1793110067189,
+      "rssMiB": 1428.53125,
+      "cpuPercent": 29.799999999999997
+    },
+    {
+      "at": 1793110068211,
+      "rssMiB": 1437.25,
+      "cpuPercent": 6.5
+    },
+    {
+      "at": 1793110069212,
+      "rssMiB": 1458.203125,
+      "cpuPercent": 11.399999999999999
+    },
+    {
+      "at": 1793110070212,
+      "rssMiB": 1467.171875,
+      "cpuPercent": 4.4
+    },
+    {
+      "at": 1793110071194,
+      "rssMiB": 1461.828125,
+      "cpuPercent": 32.6
+    },
+    {
+      "at": 1793110072205,
+      "rssMiB": 1492.515625,
+      "cpuPercent": 22.1
+    },
+    {
+      "at": 1793110073216,
+      "rssMiB": 1505.765625,
+      "cpuPercent": 5.4
+    },
+    {
+      "at": 1793110074220,
+      "rssMiB": 1522.09375,
+      "cpuPercent": 10.5
+    },
+    {
+      "at": 1793110075220,
+      "rssMiB": 1535.4375,
+      "cpuPercent": 5.7
+    },
+    {
+      "at": 1793110076203,
+      "rssMiB": 1556.78125,
+      "cpuPercent": 58.400000000000006
+    },
+    {
+      "at": 1793110077216,
+      "rssMiB": 1567.28125,
+      "cpuPercent": 6.1
+    },
+    {
+      "at": 1793110078221,
+      "rssMiB": 1580.375,
+      "cpuPercent": 9.2
+    },
+    {
+      "at": 1793110079228,
+      "rssMiB": 1593.78125,
+      "cpuPercent": 4.6
+    },
+    {
+      "at": 1793110080215,
+      "rssMiB": 1591.28125,
+      "cpuPercent": 10.299999999999999
+    },
+    {
+      "at": 1793110081220,
+      "rssMiB": 1597.875,
+      "cpuPercent": 2.7
+    },
+    {
+      "at": 1793110082212,
+      "rssMiB": 1621.0625,
+      "cpuPercent": 38.900000000000006
+    },
+    {
+      "at": 1793110083208,
+      "rssMiB": 1595.21875,
+      "cpuPercent": 14
+    },
+    {
+      "at": 1793110084207,
+      "rssMiB": 1619.390625,
+      "cpuPercent": 9.1
+    },
+    {
+      "at": 1793110085229,
+      "rssMiB": 1632.671875,
+      "cpuPercent": 4.5
+    },
+    {
+      "at": 1793110086231,
+      "rssMiB": 1648.375,
+      "cpuPercent": 4.8
+    },
+    {
+      "at": 1793110087211,
+      "rssMiB": 1663.953125,
+      "cpuPercent": 50.3
+    },
+    {
+      "at": 1793110088230,
+      "rssMiB": 1680.65625,
+      "cpuPercent": 10.3
+    },
+    {
+      "at": 1793110089235,
+      "rssMiB": 1692.609375,
+      "cpuPercent": 3.8
+    },
+    {
+      "at": 1793110090236,
+      "rssMiB": 1704.921875,
+      "cpuPercent": 4.1
+    },
+    {
+      "at": 1793110091233,
+      "rssMiB": 1719.578125,
+      "cpuPercent": 17.4
+    },
+    {
+      "at": 1793110092234,
+      "rssMiB": 1714.75,
+      "cpuPercent": 34.6
+    },
+    {
+      "at": 1793110093239,
+      "rssMiB": 1728.078125,
+      "cpuPercent": 4.1
+    },
+    {
+      "at": 1793110094238,
+      "rssMiB": 1740.921875,
+      "cpuPercent": 23.900000000000002
+    },
+    {
+      "at": 1793110095236,
+      "rssMiB": 1754.234375,
+      "cpuPercent": 4
+    },
+    {
+      "at": 1793110096239,
+      "rssMiB": 1767.859375,
+      "cpuPercent": 13.7
+    },
+    {
+      "at": 1793110097242,
+      "rssMiB": 1776.8125,
+      "cpuPercent": 3.7
+    },
+    {
+      "at": 1793110098246,
+      "rssMiB": 1788.453125,
+      "cpuPercent": 12.700000000000001
+    },
+    {
+      "at": 1793110099250,
+      "rssMiB": 1785.046875,
+      "cpuPercent": 17.6
+    },
+    {
+      "at": 1793110100239,
+      "rssMiB": 1775.890625,
+      "cpuPercent": 3.5999999999999996
+    },
+    {
+      "at": 1793110101242,
+      "rssMiB": 1788.0625,
+      "cpuPercent": 25.9
+    },
+    {
+      "at": 1793110102250,
+      "rssMiB": 1787.21875,
+      "cpuPercent": 4
+    },
+    {
+      "at": 1793110103245,
+      "rssMiB": 1792.5,
+      "cpuPercent": 12.799999999999999
+    },
+    {
+      "at": 1793110104246,
+      "rssMiB": 1800.546875,
+      "cpuPercent": 6.800000000000001
+    }
+  ],
+  "errors": [],
+  "runtimeDiagnostics": [
+    "Estimating resolution as 505",
+    "Estimating resolution as 505",
+    "Estimating resolution as 505",
+    "Estimating resolution as 505",
+    "Estimating resolution as 511",
+    "Estimating resolution as 511",
+    "Estimating resolution as 400",
+    "Estimating resolution as 400",
+    "Estimating resolution as 400",
+    "Estimating resolution as 505",
+    "Estimating resolution as 505",
+    "Estimating resolution as 505",
+    "Estimating resolution as 505",
+    "Estimating resolution as 508",
+    "Estimating resolution as 508",
+    "Estimating resolution as 508",
+    "Estimating resolution as 503",
+    "Estimating resolution as 503",
+    "Estimating resolution as 400",
+    "Estimating resolution as 400",
+    "Estimating resolution as 503",
+    "Estimating resolution as 503"
+  ],
+  "blocked": [],
+  "requests": [
+    "http://127.0.0.1:4181/ocr-benchmark.html",
+    "http://127.0.0.1:4181/assets/ocrBenchmark-_YR_eywL.js",
+    "http://127.0.0.1:4181/assets/modulepreload-polyfill-B5Qt9EMX.js",
+    "http://127.0.0.1:4181/assets/styles-45BHtW_U.js",
+    "http://127.0.0.1:4181/assets/chinese-BfGbN10R.js",
+    "http://127.0.0.1:4181/assets/word-details-kq_BQncQ.js",
+    "http://127.0.0.1:4181/assets/capture-browser-XJcX9wDP.js",
+    "http://127.0.0.1:4181/assets/dictionary-C_LjgzBf.js",
+    "http://127.0.0.1:4181/assets/subtitle-reading-CnucnS3Z.js",
+    "http://127.0.0.1:4181/assets/preferences-BhC-YDGD.js",
+    "http://127.0.0.1:4181/assets/SpeechSettings-q76rz-Vy.js",
+    "http://127.0.0.1:4181/assets/pip-BmszaTX0.js",
+    "http://127.0.0.1:4181/assets/styles-DKxlmHKO.css",
+    "http://127.0.0.1:4181/assets/subtitle-reading-CAxz6Gsn.css",
+    "http://127.0.0.1:4181/assets/pip-BwgucVLE.css",
+    "http://127.0.0.1:4181/brand/sd-icon-128.png",
+    "http://127.0.0.1:4181/assets/ocr-host-ACjyntop.js",
+    "http://127.0.0.1:4181/ocr/worker.min.js",
+    "http://127.0.0.1:4181/ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js",
+    "http://127.0.0.1:4181/ocr/eng.traineddata.gz",
+    "http://127.0.0.1:4181/brand/sd-icon-128.png"
+  ],
+  "method": "Owned Canvas captureStream(5) through real browserCapture, CaptureSession, Tesseract, App, history and React. No getDisplayMedia system permission or private video. UI time is first mutation+rAF, not physical display."
+}

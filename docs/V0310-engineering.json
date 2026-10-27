@@ -1,0 +1,49 @@
+{
+  "baseline": "a30d3e0d61050463e306571bd49806c559f4ff11",
+  "brandCommit": "c5d90ed9b65998eecd7cb986eb2984633c16832f",
+  "tests": {
+    "passed": 614,
+    "failed": 0,
+    "files": 82,
+    "originalRetained": 593
+  },
+  "sequences": {
+    "passed": 112,
+    "total": 112,
+    "exactCompleteReferences": 178
+  },
+  "typecheck": "passed (application + speech worker)",
+  "build": "passed",
+  "formalIconBytesUnchangedSinceBrandCommit": true,
+  "protectedFilesUnchanged": [
+    "AGENTS.md",
+    "src/styles.css",
+    "src/product.css",
+    "src/experience.css",
+    "src/subtitle-reading.css",
+    "src/capture.ts",
+    "src/capture-browser.ts",
+    "src/ocr-host.ts",
+    "src/dictionary.ts",
+    "src/word-details.ts",
+    "src/sentence-history.ts",
+    "src/speech/preferences.ts",
+    "src/speech/model.ts",
+    "src/speech/runtime.ts",
+    "src/speech/kokoro.worker.ts",
+    "public/dictionary",
+    "docs/DICTIONARY.md"
+  ],
+  "node": "v22.23.2",
+  "hardware": {
+    "cpu": "Apple M4",
+    "memoryBytes": 17179869184
+  },
+  "isolation": "Owned temporary headless Chrome contexts; native PiP page targets; no personal profile or desktop input",
+  "limitations": [
+    "No physical macOS always-on-top/fullscreen/Spaces/installed app UI verification",
+    "Headless sibling tab remained visible; true background throttling not proven",
+    "No acoustic loopback or human listening proof",
+    "Real image OCR remains 5 of 7 exact sentences"
+  ]
+}

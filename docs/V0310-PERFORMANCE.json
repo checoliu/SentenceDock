@@ -1,0 +1,380 @@
+{
+  "method": "Nearest-rank p50/p95. Real local Canvas(5fps) -> browser crop -> Tesseract -> existing assembly -> React MutationObserver+rAF. Main latency uses only 5 exact recoveries; two wrong sentences remain excluded and reported. PiP DOM timing is not native paint or physical display. Process-tree ps/RSS is not exclusive memory. Tests sequential, not exclusive-device lab conditions.",
+  "before": {
+    "visibleRows": [
+      "We preserve the forest.",
+      "Children are running beside the river.",
+      "Small discoveries make learning enjoyable.",
+      "| never thought we would meet again.",
+      "really wanted to tell you the truth.",
+      "We meet again.",
+      "A second scene begins."
+    ],
+    "referenceUniqueComplete": 7,
+    "exactRecoveredUnique": 5,
+    "durationSeconds": 41.588,
+    "captureSamples": 36,
+    "sampleRateHz": 0.866,
+    "cropCalls": 17,
+    "locateCalls": 40,
+    "ocrThroughputHz": 1.371,
+    "modelInitMs": {
+      "n": 1,
+      "p50": 94.84,
+      "p95": 94.84,
+      "max": 94.84
+    },
+    "cropMs": {
+      "n": 36,
+      "p50": 19.515,
+      "p95": 23.64,
+      "max": 23.65
+    },
+    "cropOcrMs": {
+      "n": 17,
+      "p50": 26.11,
+      "p95": 42.55,
+      "max": 42.55
+    },
+    "locateMs": {
+      "n": 40,
+      "p50": 46.14,
+      "p95": 74.755,
+      "max": 119.085
+    },
+    "stableWaitMs": {
+      "n": 10,
+      "p50": 523,
+      "p95": 535,
+      "max": 535
+    },
+    "assemblyMs": {
+      "n": 34,
+      "p50": 0.03,
+      "p95": 0.15,
+      "max": 0.46
+    },
+    "dedupeMs": {
+      "n": 34,
+      "p50": 0,
+      "p95": 0.06,
+      "max": 0.115
+    },
+    "exactMainUiMs": {
+      "n": 5,
+      "p50": 870.515,
+      "p95": 929.39,
+      "max": 929.39
+    },
+    "exactMainUiSamples": [
+      {
+        "text": "We preserve the forest.",
+        "ms": 878.285000026226
+      },
+      {
+        "text": "Children are running beside the river.",
+        "ms": 806.4199999570847
+      },
+      {
+        "text": "Small discoveries make learning enjoyable.",
+        "ms": 837.2400000095367
+      },
+      {
+        "text": "We meet again.",
+        "ms": 929.3899999856949
+      },
+      {
+        "text": "A second scene begins.",
+        "ms": 870.5149999856949
+      }
+    ],
+    "exactPipDomMs": {
+      "n": 5,
+      "p50": 837.245,
+      "p95": 929.395,
+      "max": 929.395
+    },
+    "cpuPercent": {
+      "n": 43,
+      "p50": 8.6,
+      "p95": 50.8,
+      "max": 109
+    },
+    "rssMiB": {
+      "n": 43,
+      "p50": 1616.016,
+      "p95": 1793.266,
+      "max": 1805.875
+    },
+    "longTasksMs": {
+      "n": 0
+    },
+    "errors": [],
+    "blocked": []
+  },
+  "after": {
+    "visibleRows": [
+      "We preserve the forest.",
+      "Children are running beside the river.",
+      "Small discoveries make learning enjoyable.",
+      "| never thought we would meet again.",
+      "really wanted to tell you the truth.",
+      "We meet again.",
+      "A second scene begins."
+    ],
+    "referenceUniqueComplete": 7,
+    "exactRecoveredUnique": 5,
+    "durationSeconds": 41.991,
+    "captureSamples": 36,
+    "sampleRateHz": 0.857,
+    "cropCalls": 18,
+    "locateCalls": 40,
+    "ocrThroughputHz": 1.381,
+    "modelInitMs": {
+      "n": 1,
+      "p50": 92.965,
+      "p95": 92.965,
+      "max": 92.965
+    },
+    "cropMs": {
+      "n": 36,
+      "p50": 19.645,
+      "p95": 23.845,
+      "max": 24.475
+    },
+    "cropOcrMs": {
+      "n": 18,
+      "p50": 26.145,
+      "p95": 61.345,
+      "max": 61.345
+    },
+    "locateMs": {
+      "n": 40,
+      "p50": 48.855,
+      "p95": 74.485,
+      "max": 82.135
+    },
+    "stableWaitMs": {
+      "n": 10,
+      "p50": 517,
+      "p95": 534,
+      "max": 534
+    },
+    "assemblyMs": {
+      "n": 34,
+      "p50": 0.025,
+      "p95": 0.155,
+      "max": 0.435
+    },
+    "dedupeMs": {
+      "n": 34,
+      "p50": 0,
+      "p95": 0.07,
+      "max": 0.12
+    },
+    "exactMainUiMs": {
+      "n": 5,
+      "p50": 857.155,
+      "p95": 924.0,
+      "max": 924.0
+    },
+    "exactMainUiSamples": [
+      {
+        "text": "We preserve the forest.",
+        "ms": 910.4650000333786
+      },
+      {
+        "text": "Children are running beside the river.",
+        "ms": 857.1550000309944
+      },
+      {
+        "text": "Small discoveries make learning enjoyable.",
+        "ms": 792.0550000071526
+      },
+      {
+        "text": "We meet again.",
+        "ms": 924.0
+      },
+      {
+        "text": "A second scene begins.",
+        "ms": 810.7749999761581
+      }
+    ],
+    "exactPipDomMs": {
+      "n": 5,
+      "p50": 857.16,
+      "p95": 924.005,
+      "max": 924.005
+    },
+    "cpuPercent": {
+      "n": 43,
+      "p50": 10.3,
+      "p95": 50.3,
+      "max": 78.3
+    },
+    "rssMiB": {
+      "n": 43,
+      "p50": 1619.391,
+      "p95": 1788.453,
+      "max": 1800.547
+    },
+    "longTasksMs": {
+      "n": 1,
+      "p50": 57,
+      "p95": 57,
+      "max": 57
+    },
+    "errors": [],
+    "blocked": []
+  },
+  "load": {
+    "failure": null,
+    "speech": {
+      "kokoro-only-new": {
+        "clickToAudioBufferStartMs": {
+          "n": 8,
+          "p50": 2502.695,
+          "p95": 3831.225,
+          "max": 3831.225
+        },
+        "newInferences": 8,
+        "voices": [
+          "am_michael",
+          "bf_emma"
+        ]
+      },
+      "kokoro-only-memory": {
+        "clickToAudioBufferStartMs": {
+          "n": 8,
+          "p50": 0.43,
+          "p95": 0.585,
+          "max": 0.585
+        },
+        "newInferences": 0,
+        "voices": [
+          "am_michael",
+          "bf_emma"
+        ]
+      },
+      "ocr-kokoro-new": {
+        "clickToAudioBufferStartMs": {
+          "n": 8,
+          "p50": 2305.91,
+          "p95": 3849.495,
+          "max": 3849.495
+        },
+        "newInferences": 8,
+        "voices": [
+          "am_michael",
+          "bf_emma"
+        ]
+      },
+      "ocr-kokoro-memory": {
+        "clickToAudioBufferStartMs": {
+          "n": 8,
+          "p50": 0.535,
+          "p95": 0.625,
+          "max": 0.625
+        },
+        "newInferences": 0,
+        "voices": [
+          "am_michael",
+          "bf_emma"
+        ]
+      }
+    },
+    "resources": {
+      "kokoro-only": {
+        "cpuPercent": {
+          "n": 21,
+          "p50": 173.2,
+          "p95": 224.4,
+          "max": 407.1
+        },
+        "rssMiB": {
+          "n": 21,
+          "p50": 1851.094,
+          "p95": 1910.797,
+          "max": 1927.5
+        }
+      },
+      "ocr-only": {
+        "cpuPercent": {
+          "n": 22,
+          "p50": 7.7,
+          "p95": 35.2,
+          "max": 106.5
+        },
+        "rssMiB": {
+          "n": 22,
+          "p50": 1487.844,
+          "p95": 1636.469,
+          "max": 1641.516
+        }
+      },
+      "model-setup": {
+        "cpuPercent": {
+          "n": 1,
+          "p50": 5.3,
+          "p95": 5.3,
+          "max": 5.3
+        },
+        "rssMiB": {
+          "n": 1,
+          "p50": 1661.828,
+          "p95": 1661.828,
+          "max": 1661.828
+        }
+      },
+      "ocr-kokoro": {
+        "cpuPercent": {
+          "n": 21,
+          "p50": 184.5,
+          "p95": 290.9,
+          "max": 352.2
+        },
+        "rssMiB": {
+          "n": 21,
+          "p50": 2091.844,
+          "p95": 2158.453,
+          "max": 2166.766
+        }
+      },
+      "long-run": {
+        "cpuPercent": {
+          "n": 180,
+          "p50": 11.1,
+          "p95": 175.9,
+          "max": 199.5
+        },
+        "rssMiB": {
+          "n": 180,
+          "p50": 2107.406,
+          "p95": 2239.312,
+          "max": 2253.938
+        }
+      }
+    },
+    "documentPip": {
+      "opened": true,
+      "pageUrl": "about:blank",
+      "stillOpen": true
+    },
+    "blocked": [],
+    "errors": [],
+    "longRun": {
+      "durationMs": 180000,
+      "rows": 60,
+      "heapMiB": 16.93863582611084,
+      "ocrProfile": [
+        120
+      ],
+      "historyTrace": [
+        60
+      ],
+      "textProfile": [
+        120
+      ]
+    }
+  }
+}

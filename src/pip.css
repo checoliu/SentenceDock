@@ -1,0 +1,32 @@
+/* Cross-document layout: one scroll owner, all controls remain available at small sizes. */
+.pip-document{--pip-paper:#f8f8f2;--pip-ink:#233e34;--pip-green:#193c34;--pip-muted:#4b6456;--pip-line:#dbe3d6;--pip-soft:#edf2e3;--pip-focus:#8fae79;background:var(--pip-paper)!important;color:var(--pip-ink);overflow:hidden;color-scheme:light}
+.pip-document .pip-compact{height:100dvh;min-height:0;padding:10px 12px!important;gap:8px;background:var(--pip-paper);font:13px/1.5 system-ui,sans-serif}
+.pip-document .pip-compact>header{gap:4px;flex-wrap:wrap;align-items:center;flex:none;margin-bottom:0}
+.pip-document .pip-compact>header strong{font-size:13px;white-space:nowrap;margin-right:auto}
+.pip-document .pip-compact button,.pip-document .pip-compact select{min-height:36px;max-width:100%;font:inherit;touch-action:manipulation}
+.pip-document .pip-compact>header button{min-height:36px;padding:4px 6px;font-size:12px}
+.pip-meta{display:flex;align-items:center;gap:6px;color:var(--pip-muted);font-size:12px;flex:none}
+.pip-meta .pip-state{background:var(--pip-green)}
+.pip-quality{margin-left:auto;color:var(--pip-green)}.pip-quality.review{color:var(--pip-muted)}
+.pip-document .pip-learning-body{flex:1;min-width:0;min-height:0;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;padding-right:2px}
+.pip-document .pip-compact .mini-sentence{min-width:0;margin:0}
+.pip-document .pip-compact .mini-sentence p{display:block;-webkit-line-clamp:unset;font:500 17px/1.65 Georgia,serif!important;margin:0 0 8px;overflow:visible;overflow-wrap:anywhere}
+.pip-document .pip-compact .mini-sentence .word-token{min-height:0;font:inherit;padding:0 1px;border-radius:4px}
+.pip-document .pip-compact .mini-sentence .word-token:hover,.pip-document .pip-compact .mini-sentence .word-token:focus-visible{background:var(--pip-soft);color:var(--pip-green)}
+.pip-document .pip-compact .mini-learning-actions{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px;border-top:1px solid var(--pip-line);padding-top:6px;min-width:0}
+.pip-document .mini-learning-actions>label{flex-basis:100%;min-width:0}.pip-document .mini-learning-actions>label select{width:100%}
+.pip-document .pronunciation{min-width:0;max-width:100%}.pip-document .speech-card-controls,.pip-document .speech-actions{display:flex;flex-wrap:wrap;gap:4px}
+.pip-document .pip-compact .mini-word-card{display:block!important;padding:12px 0 4px;margin-top:8px;border-top:1px solid var(--pip-line)}
+.mini-word-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pip-document .mini-word-heading h2{font-size:24px;margin:0;overflow-wrap:anywhere}
+.pip-document .accent-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pip-document .accent-play{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:6px;min-width:0;background:#fffefa;border:1px solid var(--pip-line);border-radius:10px}
+.pip-document .accent-play .ipa-reading{overflow-wrap:anywhere}.pip-document .accent-tools,.pip-document .pip-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pip-document .mini-word-card h3{font-size:13px;margin:8px 0 4px}.pip-document .mini-word-card p{font-size:13px;line-height:1.6;margin:4px 0;overflow-wrap:anywhere}
+.pip-document .mini-meaning{margin-top:6px}.pip-document .ipa-details{margin:6px 0;font-size:12px}.pip-document .ipa-details small{display:block;overflow-wrap:anywhere}
+.pip-document .pip-feedback{font-size:12px;color:var(--pip-muted);margin:6px 0}
+.pip-document .pip-compact .capture-guard{font-size:8px;line-height:10px;color:var(--pip-muted);flex:none}
+.pip-document button:focus-visible,.pip-document select:focus-visible,.pip-document summary:focus-visible{outline:2px solid var(--pip-focus);outline-offset:2px}
+.pip-document button:disabled{cursor:default;opacity:.65}.pip-document .inline-error{overflow-wrap:anywhere}
+.pip-document .button.primary{background:var(--pip-green);color:var(--pip-paper)}
+@media(max-width:260px){.pip-document .pip-compact{padding:6px 8px!important;gap:4px}.pip-document .accent-pair{grid-template-columns:1fr}.pip-document .pip-compact>header .brand-icon{display:none}.pip-document .pip-compact>header strong{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.pip-document *, .pip-document *::before,.pip-document *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

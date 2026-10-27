@@ -29,3 +29,5 @@ function SpeechProbe(){const state=useSpeech();useEffect(()=>{speechSnapshot=sta
 createRoot(document.getElementById('root')!).render(<><App/><SpeechProbe/></>);
 
 import "./brand.css";
+
+import "./pip.css";

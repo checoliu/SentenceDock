@@ -12,7 +12,7 @@
 
 ## 接入与验收
 
-正式导航、空词卡提示、favicon、Apple Touch和manifest已接入。品牌基础色是#163E42/#D28D70/#F2E9DD。暖陶色作少量高亮，文字采用有对比度的深陶派生色；正文布局及业务不改。
+正式导航、空词卡提示、favicon、Apple Touch和manifest已接入。用户最终决定：#163E42/#D28D70/#F2E9DD仅用于锁定图标。网页保持V0.3.9.2的墨绿＋米白主题与原Token，不扩展为全站配色。品牌CSS仅处理PNG尺寸、透明容器及对齐。manifest的页面启动背景与theme-color遵循既有网页主题；图标文件自身颜色不变。
 
 真实隔离Chrome截图：`docs/screenshots/v0310/brand-sizes-light.png`、`brand-sizes-dark.png`、`brand-reader-{1440,1100,768,390,320}.png`。深浅底与原件对照经过视觉检查，无可见黑边或容器切角；16px以SD剪影为主，不宣称皮革细节可辨。浏览器资源返回200、manifest路径、像素保真测试通过。无头环境未验证macOS Finder/Dock、原生浏览器标签栏或已安装Web App系统界面；不能用网页情境图冒充系统验收。
 

@@ -2,7 +2,7 @@
 import {afterEach,expect,it,vi} from 'vitest';
 import {act,cleanup,fireEvent,render,screen} from '@testing-library/react';
 import {DEFAULT_SPEECH} from '../src/speech/preferences';
-vi.mock('../src/speech/player',()=>({useSpeech:()=>({preferences:{...DEFAULT_SPEECH,consent:true},phase:'idle'}),useAudioReady:()=>true,playSpeech:vi.fn(),stopSpeech:vi.fn(),warmSpeechModel:vi.fn(),prepareSpeech:vi.fn(),wakeSpeechOutput:vi.fn()}));
+vi.mock('../src/speech/player',()=>({useSpeech:()=>({preferences:{...DEFAULT_SPEECH,consent:true},phase:'idle'}),useAudioReady:()=>true,speechRevision:()=>0,playSpeech:vi.fn(),stopSpeech:vi.fn(),warmSpeechModel:vi.fn(),prepareSpeech:vi.fn(),wakeSpeechOutput:vi.fn()}));
 import {SpeechLab} from '../src/speech-lab';
 afterEach(()=>{cleanup();vi.useRealTimers();vi.unstubAllGlobals();});
 it('keeps the timeout label snapshot after releasing a silent microphone without crashing React',async()=>{

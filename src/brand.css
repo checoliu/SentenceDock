@@ -1,21 +1,4 @@
-/* Locked brand palette. Layout, reading geometry and existing motion remain intact. */
-:root{--brand-teal:#163E42;--brand-terracotta:#D28D70;--brand-ivory:#F2E9DD;--brand-accent-ink:#8b4d35;--brand-ink:#19383b}
-body{background:var(--brand-ivory)}
+/* Approved PNG integration only. The V0.3.9.2 webpage palette stays unchanged. */
 .brand-icon{display:block;object-fit:contain;flex:none;border-radius:0;background:transparent}
-.product-v038{--ink:var(--brand-ink);--ink-secondary:#526768;--surface:var(--brand-ivory);--edge:#dcd5c9;--accent-soft:#e8dbce;--green:var(--brand-teal);background:var(--brand-ivory)}
-.product-v038 .sidebar{background:var(--brand-teal)}
 .product-v038 .brand-logo{background:transparent;border-radius:0}
-.product-v038 .nav-item{color:#e4e8df}
-.product-v038 .nav-item.active{color:var(--brand-teal);background:var(--brand-ivory)}
-.product-v038 .button.primary,.product-v038 .learning-orb{background:var(--brand-teal);color:var(--brand-ivory)}
-.product-v038 .reading-tabs{background:#e6ded0;border-color:#ded5c8}
-.product-v038 .reading-tabs button[aria-selected=true]{background:#fffcf6;color:var(--brand-teal)}
-.product-v038 .word-token.selected{background:#ead2c1;color:var(--brand-teal);outline-color:var(--brand-terracotta)}
-.product-v038 .toast{background:#fff8ee;border-color:#d8b49e;color:var(--brand-teal)}
-.product-v038 .toast svg{color:var(--brand-accent-ink)}
 .product-v038 .reading-companion .companion-symbol{display:block;width:48px;height:48px}
-.product-v038 .capture-preview.show-preview{background:var(--brand-teal)}
-.product-v038 button:focus-visible,.product-v038 a:focus-visible{outline-color:var(--brand-accent-ink)}
-@media(max-width:700px){.product-v038 .sidebar{background:var(--brand-ivory)}.product-v038 .brand{background:#f2e9ddf5;color:var(--brand-teal);border-bottom-color:#dcd5c9}.product-v038 .nav-item{color:#536769}.product-v038 .nav-item.active{background:#dce7e4;color:var(--brand-teal)}}
-
-.learning-orb{background:var(--brand-teal);color:var(--brand-ivory);border-color:var(--brand-teal)}

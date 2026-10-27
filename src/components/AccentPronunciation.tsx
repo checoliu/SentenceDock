@@ -1,7 +1,7 @@
-import {useEffect} from 'react';
+import {useOwnedPlayback} from '../speech/use-owned-playback';
 import {accentIPA,DETAIL_SOURCES,lexicalPOS,type WordDetails} from '../word-details';
 import {voiceForAccent} from '../speech/preferences';
-import {playSpeech,stopSpeech,setSpeechPreferences,useSpeech,useAudioReady} from '../speech/player';
+import {stopSpeech,setSpeechPreferences,useSpeech,useAudioReady} from '../speech/player';
 import {useLongSpeechWait} from '../speech/use-wait';
 import {SpeechNotice} from './SpeechNotice';
 import {speechAction,openSpeechSettings} from '../speech-action';
@@ -10,7 +10,7 @@ export function AccentPronunciation({word,details,loading=false,error=false,pref
  const state=useSpeech(),us=voiceForAccent(state.preferences,'us'),gb=voiceForAccent(state.preferences,'gb');
  const readyUS=useAudioReady(word,us),readyGB=useAudioReady(word,gb),active=state.activeText===word;
  const longWait=useLongSpeechWait(active&&state.phase==='generating');
- useEffect(()=>()=>stopSpeech(),[word]);
+ const playSpeech=useOwnedPlayback(word);
  const unscoped=(details?.entries??[]).filter(e=>e.word.toLowerCase()===word.toLowerCase()).flatMap(e=>e.pronunciations.filter(p=>p.accent==='unknown'));
  const ambiguousIPA=new Set(unscoped.map(p=>p.ipa.replace(/[\/\s]/g,''))).size>1||(['us','gb'] as const).some(accent=>new Set(accentIPA(details,word,accent).map(p=>p.ipa)).size>1);
  const readings=([...accentIPA(details,word,'us'),...accentIPA(details,word,'gb'),...unscoped]);

@@ -319,6 +319,8 @@ function generate(
     worker!.postMessage({ id, text, voice, speed,...(action?{action}:{}) });
   });
 }
+// Read-only request identity for UI lifecycle cleanup; model/cache policy unchanged.
+export function speechRevision(){return generation;}
 export function stopSpeech() {
   generation++;
   queue.cancel();

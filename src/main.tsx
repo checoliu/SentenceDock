@@ -12,3 +12,5 @@ createRoot(document.getElementById("root")!).render(
 );
 
 import "./brand.css";
+
+import "./pip.css";

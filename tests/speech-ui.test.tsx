@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { DEFAULT_SPEECH } from "../src/speech/preferences";
 const player = vi.hoisted(() => ({
-  playSpeech: vi.fn(),
+  speechRevision:()=>0,playSpeech: vi.fn(),
   prepareSpeech: vi.fn(async()=>{}),
   warmSpeechModel:vi.fn(async()=>{}),
   useAudioReady:vi.fn(()=>false),

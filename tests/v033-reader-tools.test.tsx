@@ -3,7 +3,7 @@ import {afterEach,expect,it,vi} from 'vitest';
 import {cleanup,fireEvent,render,screen} from '@testing-library/react';
 import {Reader} from '../src/components/Reader';
 import {DEFAULT_SPEECH} from '../src/speech/preferences';
-const player=vi.hoisted(()=>({playSpeech:vi.fn(),stopSpeech:vi.fn(),prepareSpeech:vi.fn(async()=>{}),warmSpeechModel:vi.fn(),setSpeechPreferences:vi.fn(),useAudioReady:()=>false,useSpeech:()=>({preferences:{...DEFAULT_SPEECH,consent:true},cached:true,phase:'idle',activeText:'',message:''})}));
+const player=vi.hoisted(()=>({speechRevision:()=>0,playSpeech:vi.fn(),stopSpeech:vi.fn(),prepareSpeech:vi.fn(async()=>{}),warmSpeechModel:vi.fn(),setSpeechPreferences:vi.fn(),useAudioReady:()=>false,useSpeech:()=>({preferences:{...DEFAULT_SPEECH,consent:true},cached:true,phase:'idle',activeText:'',message:''})}));
 vi.mock('../src/speech/player',()=>player);
 afterEach(()=>{cleanup();vi.clearAllMocks();});
 it('keeps full sentence reading and collection available without duplicating the article source in a word card',()=>{

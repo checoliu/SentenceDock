@@ -300,7 +300,7 @@ export default function App() {
                   }
                 />
               )}
-              {captureVisited&&<div hidden={view!=="capture"} className="capture-host"><CaptureStudio onFreeze={()=>{historyModel.current.flush("freeze");refreshHistory();}} onSubtitle={handleSubtitle} onObservation={observe} onEnd={endHistory} onReadExcerpts={()=>{setReadingTab("subtitles");navigate("reader");}} renderFloating={props=><FloatingLearning {...props} onReturnToMain={()=>{setReadingTab("subtitles");setView("reader");}} subtitle={studySubtitle} historyActions={historyActions} selection={selection} words={words} busy={busy} onSelect={setSelection} onSave={word=>action(()=>learningStore.saveWord(word),"词卡已保存到我的词库")}/>}/></div>}
+              {captureVisited&&<div hidden={view!=="capture"} className="capture-host"><CaptureStudio onFreeze={()=>{historyModel.current.flush("freeze");refreshHistory();}} onSubtitle={handleSubtitle} onObservation={observe} onEnd={endHistory} onReadExcerpts={()=>{setReadingTab("subtitles");navigate("reader");}} renderFloating={props=><FloatingLearning {...props} onCloseWord={()=>setSelection(null)} onReturnToMain={()=>{setReadingTab("subtitles");setView("reader");}} subtitle={studySubtitle} historyActions={historyActions} selection={selection} words={words} busy={busy} onSelect={setSelection} onSave={word=>action(()=>learningStore.saveWord(word),"词卡已保存到我的词库")}/>}/></div>}
               {view === "library" && (
                 <Library
                   words={words}

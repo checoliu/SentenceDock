@@ -6,7 +6,7 @@ import {CaptureStudio} from '../src/components/CaptureStudio';
 import {FloatingLearning} from '../src/components/FloatingLearning';
 const frames:HTMLIFrameElement[]=[];
 afterEach(()=>{cleanup();vi.restoreAllMocks();frames.splice(0).forEach(frame=>frame.remove());});
-function fakeWindow(){const frame=document.createElement('iframe');document.body.append(frame);frames.push(frame);const child=frame.contentWindow!;vi.spyOn(child,'close').mockImplementation(()=>child.dispatchEvent(new Event('pagehide')));vi.spyOn(child,'focus').mockImplementation(()=>{});vi.spyOn(child,'resizeTo').mockImplementation(()=>{});Object.defineProperty(child,'events',{value:child});return child as Window & {events:EventTarget};}
+function fakeWindow(){const frame=document.createElement('iframe');document.body.append(frame);frames.push(frame);const child=frame.contentWindow!;Object.defineProperties(child,{innerWidth:{value:360,configurable:true},innerHeight:{value:300,configurable:true},outerWidth:{value:360,configurable:true},outerHeight:{value:334,configurable:true}});vi.spyOn(child,'close').mockImplementation(()=>child.dispatchEvent(new Event('pagehide')));vi.spyOn(child,'focus').mockImplementation(()=>{});vi.spyOn(child,'resizeTo').mockImplementation(()=>{});Object.defineProperty(child,'events',{value:child});return child as Window & {events:EventTarget};}
 it('reports unsupported API and denial without replacing the inline panel',async()=>{
  const session=new PictureInPictureSession(window,()=>{});await expect(session.open()).rejects.toThrow(/不支持/);
  const denied=new PictureInPictureSession(window,()=>{},{requestWindow:async()=>{throw new DOMException('denied','NotAllowedError');}});
@@ -76,7 +76,7 @@ it('returns the mini-card to the actual main reader editor instead of only closi
 });
 
 it('requests compact native dimensions and resizes the same child instead of reopening',async()=>{
- const pip=fakeWindow(),resize=vi.spyOn(pip,'resizeTo').mockImplementation(()=>{}),requestWindow=vi.fn(async()=>pip);const session=new PictureInPictureSession(window,()=>{},{requestWindow});await session.open();expect(requestWindow).toHaveBeenCalledWith({width:248,height:110});expect(session.resize(true)?.requested).toEqual({width:336,height:300});session.resize(false);expect(resize.mock.calls).toEqual([[248,110],[336,300],[248,110]]);expect(requestWindow).toHaveBeenCalledOnce();session.dispose();
+ const pip=fakeWindow(),resize=vi.spyOn(pip,'resizeTo').mockImplementation(()=>{}),requestWindow=vi.fn(async()=>pip);const session=new PictureInPictureSession(window,()=>{},{requestWindow});await session.open();expect(requestWindow).toHaveBeenCalledWith({width:360,height:300});expect(session.resize(true)?.requested).toEqual({width:504,height:434});session.resize(false);expect(resize.mock.calls).toEqual([[504,468],[360,334]]);expect(requestWindow).toHaveBeenCalledOnce();session.dispose();
 });
 it('cleans every child and retains only the owner listener over thirty repeated native sessions',async()=>{
  const change=vi.fn(),children:Window[]=[];const session=new PictureInPictureSession(window,change,{requestWindow:async()=>{const child=fakeWindow();children.push(child);return child;}});for(let i=0;i<30;i++){await session.open();session.close();}expect(children.every(child=>vi.mocked(child.close).mock.calls.length===1)).toBe(true);expect(session.status().open).toBe(false);session.dispose();expect(children.every(child=>vi.mocked(child.close).mock.calls.length===1)).toBe(true);

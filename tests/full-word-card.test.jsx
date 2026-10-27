@@ -13,7 +13,7 @@ import { gunzipSync } from "node:zlib";
 import { createWordDetails } from "../src/word-details";
 import { DEFAULT_SPEECH } from "../src/speech/preferences";
 const player = vi.hoisted(() => ({
-  playSpeech: vi.fn(),
+  speechRevision:()=>0,playSpeech: vi.fn(),
   prepareSpeech: vi.fn(async()=>{}),
   warmSpeechModel:vi.fn(async()=>{}),
   useAudioReady:vi.fn(()=>false),

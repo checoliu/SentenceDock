@@ -1,3 +1,4 @@
+import {spellingCandidates} from './dictionary-spelling';
 import { normalizeDictionaryContent } from "./chinese";
 import { normalizeWord } from "./domain";
 import type { DictionaryEntry, DictionarySense } from "./dictionary";
@@ -167,15 +168,10 @@ export function createWordDetails(load: (name: string) => Promise<unknown>) {
       const lemmas = candidates.filter((_, i) => valid[i]);
       const restored = loaded.filter((_, i) => valid[i]).flat();
       const rows = [...direct, ...restored];
-      const exact = direct.filter((e) => e.word === query);
       return {
         query,
         lemmas,
-        entries: exact.length
-          ? rows.filter(
-              (e) => normalizeWord(e.word) !== key || e.word === query,
-            )
-          : rows,
+        entries: spellingCandidates(rows,query),
       };
     },
   };

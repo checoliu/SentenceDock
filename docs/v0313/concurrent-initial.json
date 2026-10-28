@@ -1,0 +1,1537 @@
+{
+  "browser": "156.0.8078.48",
+  "method": "Original local Canvas, real Tesseract and existing Kokoro ONNX model from task-local mirror; no desktop capture, no private data. Sequential phases are a resource smoke test, not causal sustained-load benchmark; RSS includes shared-process double counting. No acoustic latency measurement.",
+  "resources": [
+    {
+      "phase": "OCR only",
+      "at": 1793213218674,
+      "cpu": 58.9,
+      "rssMiB": 1260.78125,
+      "processes": 7
+    },
+    {
+      "phase": "OCR only",
+      "at": 1793213219673,
+      "cpu": 20.4,
+      "rssMiB": 1313.078125,
+      "processes": 7
+    },
+    {
+      "phase": "OCR only",
+      "at": 1793213220678,
+      "cpu": 12.6,
+      "rssMiB": 1372.875,
+      "processes": 7
+    },
+    {
+      "phase": "OCR only",
+      "at": 1793213221681,
+      "cpu": 21.5,
+      "rssMiB": 1421.734375,
+      "processes": 7
+    },
+    {
+      "phase": "OCR only",
+      "at": 1793213222684,
+      "cpu": 17.7,
+      "rssMiB": 1430.375,
+      "processes": 7
+    },
+    {
+      "phase": "OCR only",
+      "at": 1793213223681,
+      "cpu": 18.3,
+      "rssMiB": 1415.828125,
+      "processes": 7
+    },
+    {
+      "phase": "OCR only",
+      "at": 1793213224687,
+      "cpu": 7.7,
+      "rssMiB": 1451.234375,
+      "processes": 7
+    },
+    {
+      "phase": "OCR only",
+      "at": 1793213225684,
+      "cpu": 19.599999999999998,
+      "rssMiB": 1451.53125,
+      "processes": 7
+    },
+    {
+      "phase": "OCR + dictionary",
+      "at": 1793213226692,
+      "cpu": 16.4,
+      "rssMiB": 1523.234375,
+      "processes": 7
+    },
+    {
+      "phase": "OCR + dictionary",
+      "at": 1793213227673,
+      "cpu": 59.4,
+      "rssMiB": 1725.578125,
+      "processes": 7
+    },
+    {
+      "phase": "OCR + dictionary",
+      "at": 1793213228696,
+      "cpu": 23.1,
+      "rssMiB": 1878.1875,
+      "processes": 7
+    },
+    {
+      "phase": "OCR + dictionary",
+      "at": 1793213229695,
+      "cpu": 30.8,
+      "rssMiB": 1858.328125,
+      "processes": 7
+    },
+    {
+      "phase": "OCR + dictionary",
+      "at": 1793213230699,
+      "cpu": 29.7,
+      "rssMiB": 1895.359375,
+      "processes": 7
+    },
+    {
+      "phase": "OCR + dictionary",
+      "at": 1793213231702,
+      "cpu": 34.8,
+      "rssMiB": 1906.609375,
+      "processes": 7
+    },
+    {
+      "phase": "OCR + dictionary",
+      "at": 1793213232685,
+      "cpu": 30.900000000000002,
+      "rssMiB": 2110.6875,
+      "processes": 7
+    },
+    {
+      "phase": "OCR + dictionary",
+      "at": 1793213233706,
+      "cpu": 46.1,
+      "rssMiB": 2218.03125,
+      "processes": 7
+    },
+    {
+      "phase": "OCR + dictionary",
+      "at": 1793213234705,
+      "cpu": 31.9,
+      "rssMiB": 2323.9375,
+      "processes": 7
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213235699,
+      "cpu": 216.5,
+      "rssMiB": 2405.3125,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213236690,
+      "cpu": 400.80000000000007,
+      "rssMiB": 2370.90625,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213237691,
+      "cpu": 179.4,
+      "rssMiB": 2379,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213238692,
+      "cpu": 168.9,
+      "rssMiB": 2321.40625,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213239690,
+      "cpu": 80.5,
+      "rssMiB": 2162.203125,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213240691,
+      "cpu": 203,
+      "rssMiB": 2193.84375,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213241694,
+      "cpu": 169.5,
+      "rssMiB": 2199.515625,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213242697,
+      "cpu": 151.5,
+      "rssMiB": 2218.703125,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213243696,
+      "cpu": 177.5,
+      "rssMiB": 2239.328125,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213244699,
+      "cpu": 169.9,
+      "rssMiB": 2257.09375,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213245711,
+      "cpu": 167.3,
+      "rssMiB": 2260.265625,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213246703,
+      "cpu": 141.9,
+      "rssMiB": 2289.390625,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213247707,
+      "cpu": 187,
+      "rssMiB": 2322.9375,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213248708,
+      "cpu": 243.2,
+      "rssMiB": 2215,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213249712,
+      "cpu": 155.60000000000002,
+      "rssMiB": 2232.625,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213250710,
+      "cpu": 150.2,
+      "rssMiB": 2254.609375,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213251713,
+      "cpu": 190.7,
+      "rssMiB": 2275.203125,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213252714,
+      "cpu": 186.9,
+      "rssMiB": 2291.5,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213253719,
+      "cpu": 81.8,
+      "rssMiB": 2316.578125,
+      "processes": 8
+    },
+    {
+      "phase": "OCR + dictionary + Kokoro",
+      "at": 1793213254719,
+      "cpu": 196.4,
+      "rssMiB": 2325.625,
+      "processes": 8
+    }
+  ],
+  "phases": [
+    {
+      "name": "OCR only",
+      "wallMs": 7867,
+      "ocrJobs": [
+        {
+          "at": 491.56999999284744,
+          "action": "recognize",
+          "ms": 29.22999995946884,
+          "text": "We preserve the forest.\n",
+          "timing": {
+            "encodeMs": 2.0200000405311584,
+            "inferenceMs": 27.139999985694885,
+            "transferMs": 0.1499999761581421
+          }
+        },
+        {
+          "at": 1456.8849999904633,
+          "action": "recognize",
+          "ms": 44.99000000953674,
+          "text": "Small discoveries make learning enjoyable.\n",
+          "timing": {
+            "encodeMs": 2.850000023841858,
+            "inferenceMs": 42.094999969005585,
+            "transferMs": 0.17500001192092896
+          }
+        },
+        {
+          "at": 1982.6499999761581,
+          "action": "recognize",
+          "ms": 40.339999973773956,
+          "text": "Children are running beside the river.\n",
+          "timing": {
+            "encodeMs": 2.2800000309944153,
+            "inferenceMs": 37.99500000476837,
+            "transferMs": 0.16500002145767212
+          }
+        },
+        {
+          "at": 2958.199999988079,
+          "action": "recognize",
+          "ms": 28.99500000476837,
+          "text": "We preserve the forest.\n",
+          "timing": {
+            "encodeMs": 2.125,
+            "inferenceMs": 26.814999997615814,
+            "transferMs": 0.1850000023841858
+          }
+        },
+        {
+          "at": 3492.039999961853,
+          "action": "recognize",
+          "ms": 44.06999999284744,
+          "text": "Small discoveries make learning enjoyable.\n",
+          "timing": {
+            "encodeMs": 2.7799999713897705,
+            "inferenceMs": 41.25499999523163,
+            "transferMs": 0.1899999976158142
+          }
+        },
+        {
+          "at": 3995.25,
+          "action": "recognize",
+          "ms": 38.75499999523163,
+          "text": "Children are running beside the river.\n",
+          "timing": {
+            "encodeMs": 2.225000023841858,
+            "inferenceMs": 36.49499994516373,
+            "transferMs": 0.20000004768371582
+          }
+        },
+        {
+          "at": 4461.099999964237,
+          "action": "recognize",
+          "ms": 28.77000004053116,
+          "text": "We preserve the forest.\n",
+          "timing": {
+            "encodeMs": 2.2049999833106995,
+            "inferenceMs": 26.49500000476837,
+            "transferMs": 0.2149999737739563
+          }
+        },
+        {
+          "at": 4985.889999985695,
+          "action": "recognize",
+          "ms": 25.814999997615814,
+          "text": "We preserve the forest.\n",
+          "timing": {
+            "encodeMs": 2.1200000047683716,
+            "inferenceMs": 23.655000030994415,
+            "transferMs": 0.11000001430511475
+          }
+        },
+        {
+          "at": 5479.899999976158,
+          "action": "recognize",
+          "ms": 42.855000019073486,
+          "text": "Small discoveries make learning enjoyable.\n",
+          "timing": {
+            "encodeMs": 2.625,
+            "inferenceMs": 40.185000002384186,
+            "transferMs": 0.17500001192092896
+          }
+        },
+        {
+          "at": 5997.875,
+          "action": "recognize",
+          "ms": 37.219999969005585,
+          "text": "Children are running beside the river.\n",
+          "timing": {
+            "encodeMs": 2.084999978542328,
+            "inferenceMs": 35.10000002384186,
+            "transferMs": 0.125
+          }
+        },
+        {
+          "at": 6967.3599999547005,
+          "action": "recognize",
+          "ms": 28.115000009536743,
+          "text": "We preserve the forest.\n",
+          "timing": {
+            "encodeMs": 2.1649999618530273,
+            "inferenceMs": 25.915000021457672,
+            "transferMs": 0.17500001192092896
+          }
+        },
+        {
+          "at": 7515.424999952316,
+          "action": "recognize",
+          "ms": 42.285000026226044,
+          "text": "Small discoveries make learning enjoyable.\n",
+          "timing": {
+            "encodeMs": 2.439999997615814,
+            "inferenceMs": 39.80500000715256,
+            "transferMs": 0.19499999284744263
+          }
+        },
+        {
+          "at": 7997.935000002384,
+          "action": "recognize",
+          "ms": 37.75999999046326,
+          "text": "Children are running beside the river.\n",
+          "timing": {
+            "encodeMs": 2.2299999594688416,
+            "inferenceMs": 35.48499995470047,
+            "transferMs": 0.19999998807907104
+          }
+        }
+      ],
+      "queries": [],
+      "tts": []
+    },
+    {
+      "name": "OCR + dictionary",
+      "wallMs": 8656,
+      "ocrJobs": [
+        {
+          "at": 8974.334999978542,
+          "action": "recognize",
+          "ms": 28.5450000166893,
+          "text": "We preserve the forest.\n",
+          "timing": {
+            "encodeMs": 2.375,
+            "inferenceMs": 26.134999990463257,
+            "transferMs": 0.19999998807907104
+          }
+        },
+        {
+          "at": 9514.875,
+          "action": "recognize",
+          "ms": 42.644999980926514,
+          "text": "Small discoveries make learning enjoyable.\n",
+          "timing": {
+            "encodeMs": 2.199999988079071,
+            "inferenceMs": 40.40000003576279,
+            "transferMs": 0.17000001668930054
+          }
+        },
+        {
+          "at": 9987.464999973774,
+          "action": "recognize",
+          "ms": 37.75999999046326,
+          "text": "Children are running beside the river.\n",
+          "timing": {
+            "encodeMs": 2.2050000429153442,
+            "inferenceMs": 35.50499999523163,
+            "transferMs": 0.17500001192092896
+          }
+        },
+        {
+          "at": 10979.139999985695,
+          "action": "recognize",
+          "ms": 28.57499998807907,
+          "text": "We preserve the forest.\n",
+          "timing": {
+            "encodeMs": 2.5550000071525574,
+            "inferenceMs": 25.985000014305115,
+            "transferMs": 0.21000003814697266
+          }
+        },
+        {
+          "at": 11501.864999949932,
+          "action": "recognize",
+          "ms": 42,
+          "text": "Small discoveries make learning enjoyable.\n",
+          "timing": {
+            "encodeMs": 2.3799999952316284,
+            "inferenceMs": 39.5799999833107,
+            "transferMs": 0.16999995708465576
+          }
+        },
+        {
+          "at": 12018.909999966621,
+          "action": "recognize",
+          "ms": 38.66500002145767,
+          "text": "Children are running beside the river.\n",
+          "timing": {
+            "encodeMs": 2.2950000166893005,
+            "inferenceMs": 36.314999997615814,
+            "transferMs": 0.17500001192092896
+          }
+        },
+        {
+          "at": 12501.509999990463,
+          "action": "recognize",
+          "ms": 38.85499995946884,
+          "text": "Children are running beside the river.\n",
+          "timing": {
+            "encodeMs": 2.5300000309944153,
+            "inferenceMs": 36.269999980926514,
+            "transferMs": 0.1950000524520874
+          }
+        },
+        {
+          "at": 12987.409999966621,
+          "action": "recognize",
+          "ms": 28.610000014305115,
+          "text": "We preserve the forest.\n",
+          "timing": {
+            "encodeMs": 2.4299999475479126,
+            "inferenceMs": 26.14500004053116,
+            "transferMs": 0.23000001907348633
+          }
+        },
+        {
+          "at": 13506.189999997616,
+          "action": "recognize",
+          "ms": 42.72499996423721,
+          "text": "Small discoveries make learning enjoyable.\n",
+          "timing": {
+            "encodeMs": 2.3600000143051147,
+            "inferenceMs": 40.32499998807907,
+            "transferMs": 0.17000001668930054
+          }
+        },
+        {
+          "at": 14561.620000004768,
+          "action": "recognize",
+          "ms": 38.639999985694885,
+          "text": "Children are running beside the river.\n",
+          "timing": {
+            "encodeMs": 2.6549999713897705,
+            "inferenceMs": 35.935000002384186,
+            "transferMs": 0.22499996423721313
+          }
+        },
+        {
+          "at": 15039.909999966621,
+          "action": "recognize",
+          "ms": 28.69999998807907,
+          "text": "We preserve the forest.\n",
+          "timing": {
+            "encodeMs": 2.435000002384186,
+            "inferenceMs": 26.225000023841858,
+            "transferMs": 0.19499999284744263
+          }
+        },
+        {
+          "at": 15583.95499998331,
+          "action": "recognize",
+          "ms": 26.805000007152557,
+          "text": "We preserve the forest.\n",
+          "timing": {
+            "encodeMs": 3.150000035762787,
+            "inferenceMs": 23.584999978542328,
+            "transferMs": 0.10000002384185791
+          }
+        },
+        {
+          "at": 16059.254999995232,
+          "action": "recognize",
+          "ms": 43.36500000953674,
+          "text": "Small discoveries make learning enjoyable.\n",
+          "timing": {
+            "encodeMs": 2.790000021457672,
+            "inferenceMs": 40.5349999666214,
+            "transferMs": 0.17500001192092896
+          }
+        },
+        {
+          "at": 16584.554999947548,
+          "action": "recognize",
+          "ms": 36.76500004529953,
+          "text": "Children are running beside the river.\n",
+          "timing": {
+            "encodeMs": 2.1100000143051147,
+            "inferenceMs": 34.61999994516373,
+            "transferMs": 0.125
+          }
+        }
+      ],
+      "queries": [
+        {
+          "word": "English",
+          "ms": 76.50999999046326
+        },
+        {
+          "word": "preserve",
+          "ms": 74.93999999761581
+        },
+        {
+          "word": "minute",
+          "ms": 78.87000000476837
+        },
+        {
+          "word": "record",
+          "ms": 60.57499998807907
+        },
+        {
+          "word": "advance",
+          "ms": 123.57499998807907
+        },
+        {
+          "word": "learn",
+          "ms": 39.60999995470047
+        },
+        {
+          "word": "learning",
+          "ms": 2.2350000143051147
+        },
+        {
+          "word": "opportunity",
+          "ms": 49.105000019073486
+        },
+        {
+          "word": "significant",
+          "ms": 107.62999999523163
+        },
+        {
+          "word": "environment",
+          "ms": 47.8299999833107
+        },
+        {
+          "word": "institution",
+          "ms": 41.9099999666214
+        },
+        {
+          "word": "development",
+          "ms": 70.87000000476837
+        }
+      ],
+      "tts": []
+    },
+    {
+      "name": "OCR + dictionary + Kokoro",
+      "wallMs": 20224,
+      "ocrJobs": [
+        {
+          "at": 17927.65499997139,
+          "action": "recognize",
+          "ms": 34.70999997854233,
+          "text": "We preserve the forest.\n",
+          "timing": {
+            "encodeMs": 2.759999990463257,
+            "inferenceMs": 31.835000038146973,
+            "transferMs": 0.15000003576278687
+          }
+        },
+        {
+          "at": 18452.414999961853,
+          "action": "recognize",
+          "ms": 35.235000014305115,
+          "text": "We preserve the forest.\n",
+          "timing": {
+            "encodeMs": 2.3950000405311584,
+            "inferenceMs": 32.73499995470047,
+            "transferMs": 0.13499999046325684
+          }
+        },
+        {
+          "at": 22133.40499997139,
+          "action": "recognize",
+          "ms": 47.04000002145767,
+          "text": "Small discoveries make learning enjoyable.\n",
+          "timing": {
+            "encodeMs": 2.675000011920929,
+            "inferenceMs": 44.2849999666214,
+            "transferMs": 0.19999998807907104
+          }
+        },
+        {
+          "at": 25729.839999973774,
+          "action": "recognize",
+          "ms": 44.905000030994415,
+          "text": "Children are running beside the river.\n",
+          "timing": {
+            "encodeMs": 2.5800000429153442,
+            "inferenceMs": 42.269999980926514,
+            "transferMs": 0.20999997854232788
+          }
+        },
+        {
+          "at": 28916.474999964237,
+          "action": "recognize",
+          "ms": 30.610000014305115,
+          "text": "We preserve the forest.\n",
+          "timing": {
+            "encodeMs": 2.2549999952316284,
+            "inferenceMs": 28.294999957084656,
+            "transferMs": 0.1899999976158142
+          }
+        },
+        {
+          "at": 29442.27999997139,
+          "action": "recognize",
+          "ms": 28.125,
+          "text": "We preserve the forest.\n",
+          "timing": {
+            "encodeMs": 1.9950000047683716,
+            "inferenceMs": 26.085000038146973,
+            "transferMs": 0.09500002861022949
+          }
+        },
+        {
+          "at": 32957.82999998331,
+          "action": "recognize",
+          "ms": 47.09999996423721,
+          "text": "Small discoveries make learning enjoyable.\n",
+          "timing": {
+            "encodeMs": 2.9649999737739563,
+            "inferenceMs": 43.97500002384186,
+            "transferMs": 0.19999998807907104
+          }
+        },
+        {
+          "at": 33454.90999996662,
+          "action": "recognize",
+          "ms": 42.110000014305115,
+          "text": "Children are running beside the river.\n",
+          "timing": {
+            "encodeMs": 2.534999966621399,
+            "inferenceMs": 39.4650000333786,
+            "transferMs": 0.17500001192092896
+          }
+        },
+        {
+          "at": 33934.27499997616,
+          "action": "recognize",
+          "ms": 29.84500002861023,
+          "text": "We preserve the forest.\n",
+          "timing": {
+            "encodeMs": 2.2049999833106995,
+            "inferenceMs": 27.5799999833107,
+            "transferMs": 0.18000000715255737
+          }
+        },
+        {
+          "at": 34482.439999997616,
+          "action": "recognize",
+          "ms": 31.889999985694885,
+          "text": "scoveries make learning en\n",
+          "timing": {
+            "encodeMs": 1.824999988079071,
+            "inferenceMs": 29.99500000476837,
+            "transferMs": 0.09499996900558472
+          }
+        },
+        {
+          "at": 34955.70499998331,
+          "action": "recognize",
+          "ms": 47.02999997138977,
+          "text": "Small discoveries make learning enjoyable.\n",
+          "timing": {
+            "encodeMs": 2.7850000262260437,
+            "inferenceMs": 44.185000002384186,
+            "transferMs": 0.19499999284744263
+          }
+        },
+        {
+          "at": 35463.03499996662,
+          "action": "recognize",
+          "ms": 41.894999980926514,
+          "text": "Children are running beside the river.\n",
+          "timing": {
+            "encodeMs": 2.7399999499320984,
+            "inferenceMs": 39.105000019073486,
+            "transferMs": 0.16500002145767212
+          }
+        },
+        {
+          "at": 35967.25499999523,
+          "action": "recognize",
+          "ms": 29.125,
+          "text": "We preserve the forest.\n",
+          "timing": {
+            "encodeMs": 2.6200000047683716,
+            "inferenceMs": 26.459999978542328,
+            "transferMs": 0.13499999046325684
+          }
+        },
+        {
+          "at": 36458.62000000477,
+          "action": "recognize",
+          "ms": 31.209999978542328,
+          "text": "scoveries make learning en\n",
+          "timing": {
+            "encodeMs": 2.2549999952316284,
+            "inferenceMs": 28.905000030994415,
+            "transferMs": 0.09999996423721313
+          }
+        },
+        {
+          "at": 36966.64999997616,
+          "action": "recognize",
+          "ms": 46.95999997854233,
+          "text": "Small discoveries make learning enjoyable.\n",
+          "timing": {
+            "encodeMs": 2.75,
+            "inferenceMs": 44.15000003576279,
+            "transferMs": 0.20499998331069946
+          }
+        },
+        {
+          "at": 37471.51999998093,
+          "action": "recognize",
+          "ms": 41.39999997615814,
+          "text": "Children are running beside the river.\n",
+          "timing": {
+            "encodeMs": 2.3700000047683716,
+            "inferenceMs": 38.985000014305115,
+            "transferMs": 0.13999998569488525
+          }
+        }
+      ],
+      "queries": [
+        {
+          "word": "English",
+          "ms": 1.5299999713897705
+        },
+        {
+          "word": "preserve",
+          "ms": 2.25
+        },
+        {
+          "word": "minute",
+          "ms": 2.6200000047683716
+        },
+        {
+          "word": "record",
+          "ms": 2.784999966621399
+        },
+        {
+          "word": "advance",
+          "ms": 1.7350000143051147
+        },
+        {
+          "word": "learn",
+          "ms": 0.4750000238418579
+        },
+        {
+          "word": "learning",
+          "ms": 0.6299999952316284
+        },
+        {
+          "word": "opportunity",
+          "ms": 0.49000000953674316
+        },
+        {
+          "word": "significant",
+          "ms": 0.48500001430511475
+        },
+        {
+          "word": "environment",
+          "ms": 0.7549999952316284
+        },
+        {
+          "word": "institution",
+          "ms": 1.9549999833106995
+        },
+        {
+          "word": "development",
+          "ms": 0.5300000309944153
+        }
+      ],
+      "tts": [
+        {
+          "ms": 3523.585000038147,
+          "state": {
+            "preferences": {
+              "engine": "kokoro",
+              "voice": "af_heart",
+              "usVoice": "af_heart",
+              "gbVoice": "bf_emma",
+              "accent": "us",
+              "speed": "normal",
+              "systemVoice": "",
+              "consent": true,
+              "cacheMB": 64,
+              "preload": true,
+              "trimSilence": true
+            },
+            "phase": "idle",
+            "message": "",
+            "cached": true,
+            "progress": 100,
+            "metrics": null,
+            "activeText": "A quiet forest protects our future.",
+            "diagnostic": null,
+            "modelPreparing": false,
+            "modelError": "",
+            "activeVoice": "af_heart",
+            "readyRevision": 1
+          }
+        },
+        {
+          "ms": 3064.7450000047684,
+          "state": {
+            "preferences": {
+              "engine": "kokoro",
+              "voice": "af_heart",
+              "usVoice": "af_heart",
+              "gbVoice": "bf_emma",
+              "accent": "us",
+              "speed": "normal",
+              "systemVoice": "",
+              "consent": true,
+              "cacheMB": 64,
+              "preload": true,
+              "trimSilence": true
+            },
+            "phase": "idle",
+            "message": "",
+            "cached": true,
+            "progress": 100,
+            "metrics": null,
+            "activeText": "We preserve these historical documents.",
+            "diagnostic": null,
+            "modelPreparing": false,
+            "modelError": "",
+            "activeVoice": "bf_emma",
+            "readyRevision": 2
+          }
+        },
+        {
+          "ms": 2410.6050000190735,
+          "state": {
+            "preferences": {
+              "engine": "kokoro",
+              "voice": "af_heart",
+              "usVoice": "af_heart",
+              "gbVoice": "bf_emma",
+              "accent": "us",
+              "speed": "normal",
+              "systemVoice": "",
+              "consent": true,
+              "cacheMB": 64,
+              "preload": true,
+              "trimSilence": true
+            },
+            "phase": "idle",
+            "message": "",
+            "cached": true,
+            "progress": 100,
+            "metrics": null,
+            "activeText": "Learning English can be interesting.",
+            "diagnostic": null,
+            "modelPreparing": false,
+            "modelError": "",
+            "activeVoice": "af_heart",
+            "readyRevision": 3
+          }
+        },
+        {
+          "ms": 3300.104999959469,
+          "state": {
+            "preferences": {
+              "engine": "kokoro",
+              "voice": "af_heart",
+              "usVoice": "af_heart",
+              "gbVoice": "bf_emma",
+              "accent": "us",
+              "speed": "normal",
+              "systemVoice": "",
+              "consent": true,
+              "cacheMB": 64,
+              "preload": true,
+              "trimSilence": true
+            },
+            "phase": "idle",
+            "message": "",
+            "cached": true,
+            "progress": 100,
+            "metrics": null,
+            "activeText": "Small discoveries create new opportunities.",
+            "diagnostic": null,
+            "modelPreparing": false,
+            "modelError": "",
+            "activeVoice": "bf_emma",
+            "readyRevision": 4
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "blocked": [],
+  "modelSetupMs": 359,
+  "cache": {
+    "memory": {
+      "entries": 6,
+      "bytes": 1360800,
+      "limit": 20971520
+    },
+    "nativeBuffers": {
+      "entries": 6,
+      "bytes": 1360800,
+      "limit": 8388608
+    },
+    "disk": {
+      "entries": 6,
+      "bytes": 1360800,
+      "limit": 67108864
+    },
+    "preparation": {
+      "requested": 3,
+      "hits": 0,
+      "generated": 2,
+      "discarded": 0,
+      "backgroundMs": 2666.4699999690056
+    }
+  },
+  "heap": {
+    "used": 171042168,
+    "total": 174443812
+  },
+  "profiles": [
+    [
+      {
+        "at": 1793213218136,
+        "cropMs": 16.77000004053116,
+        "locateMs": 105.5799999833107,
+        "ocrMs": 29.405000030994415,
+        "totalMs": 152.95999997854233,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213218637,
+        "cropMs": 23.39000004529953,
+        "locateMs": 80.05000001192093,
+        "ocrMs": 0,
+        "totalMs": 104.23500001430511,
+        "reused": true,
+        "discarded": false
+      },
+      {
+        "at": 1793213219138,
+        "cropMs": 16.584999978542328,
+        "locateMs": 69.77999997138977,
+        "ocrMs": 45.189999997615814,
+        "totalMs": 132.24500000476837,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213219641,
+        "cropMs": 21.00499999523163,
+        "locateMs": 88.3299999833107,
+        "ocrMs": 40.530000030994415,
+        "totalMs": 150.58999997377396,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213220143,
+        "cropMs": 21.775000035762787,
+        "locateMs": 0,
+        "ocrMs": 0,
+        "totalMs": 22.105000019073486,
+        "reused": true,
+        "discarded": false
+      },
+      {
+        "at": 1793213220645,
+        "cropMs": 20.02999997138977,
+        "locateMs": 60.99500000476837,
+        "ocrMs": 29.209999978542328,
+        "totalMs": 110.81999999284744,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213221147,
+        "cropMs": 19.469999969005585,
+        "locateMs": 92.64999997615814,
+        "ocrMs": 44.269999980926514,
+        "totalMs": 156.9549999833107,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213221649,
+        "cropMs": 24.540000021457672,
+        "locateMs": 89.31499999761581,
+        "ocrMs": 38.97000002861023,
+        "totalMs": 153.4549999833107,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213222150,
+        "cropMs": 17.695000052452087,
+        "locateMs": 60.435000002384186,
+        "ocrMs": 29,
+        "totalMs": 107.72000002861023,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213222651,
+        "cropMs": 22.830000042915344,
+        "locateMs": 79.33500003814697,
+        "ocrMs": 25.939999997615814,
+        "totalMs": 128.76499998569489,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213223154,
+        "cropMs": 18.805000007152557,
+        "locateMs": 74.7950000166893,
+        "ocrMs": 43.0450000166893,
+        "totalMs": 137.0900000333786,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213223656,
+        "cropMs": 21.37999999523163,
+        "locateMs": 87.89999997615814,
+        "ocrMs": 37.35499995946884,
+        "totalMs": 147.25,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213224159,
+        "cropMs": 18.464999973773956,
+        "locateMs": 0,
+        "ocrMs": 0,
+        "totalMs": 18.710000038146973,
+        "reused": true,
+        "discarded": false
+      },
+      {
+        "at": 1793213224661,
+        "cropMs": 16.310000002384186,
+        "locateMs": 57.669999957084656,
+        "ocrMs": 28.310000002384186,
+        "totalMs": 102.8299999833107,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213225164,
+        "cropMs": 22.6700000166893,
+        "locateMs": 96.13999998569489,
+        "ocrMs": 42.49500000476837,
+        "totalMs": 161.86000001430511,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213225665,
+        "cropMs": 17.655000030994415,
+        "locateMs": 82.2399999499321,
+        "ocrMs": 37.97500002384186,
+        "totalMs": 138.43000000715256,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213226167,
+        "cropMs": 7.185000061988831,
+        "locateMs": 0,
+        "ocrMs": 0,
+        "totalMs": 7.340000033378601,
+        "reused": true,
+        "discarded": false
+      },
+      {
+        "at": 1793213226669,
+        "cropMs": 16.27000004053116,
+        "locateMs": 56.875,
+        "ocrMs": 28.75499999523163,
+        "totalMs": 102.43000000715256,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213227172,
+        "cropMs": 20.52000004053116,
+        "locateMs": 89.65000003576279,
+        "ocrMs": 42.8299999833107,
+        "totalMs": 153.5,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213227675,
+        "cropMs": 11.100000023841858,
+        "locateMs": 69.29000002145767,
+        "ocrMs": 37.94999998807907,
+        "totalMs": 118.90499997138977,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213228177,
+        "cropMs": 19.289999961853027,
+        "locateMs": 0,
+        "ocrMs": 0,
+        "totalMs": 19.5,
+        "reused": true,
+        "discarded": false
+      },
+      {
+        "at": 1793213228679,
+        "cropMs": 13.994999945163727,
+        "locateMs": 53.28999996185303,
+        "ocrMs": 28.7950000166893,
+        "totalMs": 96.5799999833107,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213229181,
+        "cropMs": 11.530000030994415,
+        "locateMs": 76.61000001430511,
+        "ocrMs": 42.185000002384186,
+        "totalMs": 130.80500000715256,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213229684,
+        "cropMs": 14.825000047683716,
+        "locateMs": 87.68999999761581,
+        "ocrMs": 38.860000014305115,
+        "totalMs": 141.91000002622604,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213230185,
+        "cropMs": 17.189999997615814,
+        "locateMs": 66.52499997615814,
+        "ocrMs": 39.075000047683716,
+        "totalMs": 123.30000001192093,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213230687,
+        "cropMs": 13.819999992847443,
+        "locateMs": 54.094999969005585,
+        "ocrMs": 28.855000019073486,
+        "totalMs": 97.40500003099442,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213231189,
+        "cropMs": 11.114999949932098,
+        "locateMs": 73.69000005722046,
+        "ocrMs": 42.9099999666214,
+        "totalMs": 128.16499996185303,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213231692,
+        "cropMs": 15.730000019073486,
+        "locateMs": 85.91000002622604,
+        "ocrMs": 0,
+        "totalMs": 102.11000001430511,
+        "reused": true,
+        "discarded": false
+      },
+      {
+        "at": 1793213232241,
+        "cropMs": 17.110000014305115,
+        "locateMs": 70.66499996185303,
+        "ocrMs": 38.875,
+        "totalMs": 127.15000003576279,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213232743,
+        "cropMs": 11.355000019073486,
+        "locateMs": 52.75499999523163,
+        "ocrMs": 28.915000021457672,
+        "totalMs": 93.53000003099442,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213233244,
+        "cropMs": 20.930000007152557,
+        "locateMs": 86.55000001192093,
+        "ocrMs": 26.92500001192093,
+        "totalMs": 135,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213233745,
+        "cropMs": 13.01500004529953,
+        "locateMs": 69.09500002861023,
+        "ocrMs": 43.560000002384186,
+        "totalMs": 126.12000000476837,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213234247,
+        "cropMs": 17.910000026226044,
+        "locateMs": 86.8299999833107,
+        "ocrMs": 36.905000030994415,
+        "totalMs": 142.16999995708466,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213234747,
+        "cropMs": 11.269999980926514,
+        "locateMs": 0,
+        "ocrMs": 0,
+        "totalMs": 11.425000011920929,
+        "reused": true,
+        "discarded": false
+      },
+      {
+        "at": 1793213235634,
+        "cropMs": 7.300000011920929,
+        "locateMs": 53.44499999284744,
+        "ocrMs": 34.89000004529953,
+        "totalMs": 96.31000000238419,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213236136,
+        "cropMs": 10.749999940395355,
+        "locateMs": 72.4200000166893,
+        "ocrMs": 35.394999980926514,
+        "totalMs": 119.37999999523163,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213236637,
+        "cropMs": 6.639999985694885,
+        "locateMs": 0,
+        "ocrMs": 0,
+        "totalMs": 6.790000021457672,
+        "reused": true,
+        "discarded": false
+      },
+      {
+        "at": 1793213238638,
+        "cropMs": 6.935000061988831,
+        "locateMs": 0,
+        "ocrMs": 0,
+        "totalMs": 7.185000002384186,
+        "reused": true,
+        "discarded": false
+      },
+      {
+        "at": 1793213239834,
+        "cropMs": 7.225000023841858,
+        "locateMs": 59.71000003814697,
+        "ocrMs": 47.25999999046326,
+        "totalMs": 114.64499998092651,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213240336,
+        "cropMs": 10.980000078678131,
+        "locateMs": 79.24000000953674,
+        "ocrMs": 0,
+        "totalMs": 90.72499996423721,
+        "reused": true,
+        "discarded": false
+      },
+      {
+        "at": 1793213242339,
+        "cropMs": 7.219999969005585,
+        "locateMs": 0,
+        "ocrMs": 0,
+        "totalMs": 7.340000033378601,
+        "reused": true,
+        "discarded": false
+      },
+      {
+        "at": 1793213243435,
+        "cropMs": 7.429999947547913,
+        "locateMs": 54.80000001192093,
+        "ocrMs": 45.12999999523163,
+        "totalMs": 107.90499997138977,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213243937,
+        "cropMs": 7.285000026226044,
+        "locateMs": 0,
+        "ocrMs": 0,
+        "totalMs": 7.405000030994415,
+        "reused": true,
+        "discarded": false
+      },
+      {
+        "at": 1793213245938,
+        "cropMs": 19.75,
+        "locateMs": 0,
+        "ocrMs": 0,
+        "totalMs": 20.049999952316284,
+        "reused": true,
+        "discarded": false
+      },
+      {
+        "at": 1793213246633,
+        "cropMs": 7.310000061988831,
+        "locateMs": 43.81999999284744,
+        "ocrMs": 30.82499998807907,
+        "totalMs": 82.52499997615814,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213247136,
+        "cropMs": 10.544999957084656,
+        "locateMs": 63.530000030994415,
+        "ocrMs": 28.235000014305115,
+        "totalMs": 103.0349999666214,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213247638,
+        "cropMs": 7.2049999833106995,
+        "locateMs": 0,
+        "ocrMs": 0,
+        "totalMs": 7.3450000286102295,
+        "reused": true,
+        "discarded": false
+      },
+      {
+        "at": 1793213249639,
+        "cropMs": 9.5450000166893,
+        "locateMs": 0,
+        "ocrMs": 0,
+        "totalMs": 9.674999952316284,
+        "reused": true,
+        "discarded": false
+      },
+      {
+        "at": 1793213250636,
+        "cropMs": 8.385000050067902,
+        "locateMs": 81.43000000715256,
+        "ocrMs": 47.31999999284744,
+        "totalMs": 137.625,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213251138,
+        "cropMs": 10.990000009536743,
+        "locateMs": 73.37000000476837,
+        "ocrMs": 42.30500000715256,
+        "totalMs": 127.375,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213251640,
+        "cropMs": 7.550000011920929,
+        "locateMs": 54.13499999046326,
+        "ocrMs": 30.040000021457672,
+        "totalMs": 92.41499996185303,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213252143,
+        "cropMs": 22.650000035762787,
+        "locateMs": 84.40000003576279,
+        "ocrMs": 32.00499999523163,
+        "totalMs": 139.8499999642372,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213252644,
+        "cropMs": 7.6549999713897705,
+        "locateMs": 71.08999997377396,
+        "ocrMs": 47.25500005483627,
+        "totalMs": 126.59499996900558,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213253146,
+        "cropMs": 10.959999978542328,
+        "locateMs": 73.58000004291534,
+        "ocrMs": 42.07000005245209,
+        "totalMs": 127.41000002622604,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213253649,
+        "cropMs": 21.024999976158142,
+        "locateMs": 64.58500003814697,
+        "ocrMs": 29.285000026226044,
+        "totalMs": 115.52500003576279,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213254149,
+        "cropMs": 10.925000011920929,
+        "locateMs": 65.58499997854233,
+        "ocrMs": 31.32499998807907,
+        "totalMs": 108.59500002861023,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213254651,
+        "cropMs": 8.014999985694885,
+        "locateMs": 75.37999999523163,
+        "ocrMs": 47.205000042915344,
+        "totalMs": 131.13999998569489,
+        "reused": false,
+        "discarded": false
+      },
+      {
+        "at": 1793213255153,
+        "cropMs": 11.340000033378601,
+        "locateMs": 74.56000000238419,
+        "ocrMs": 41.560000002384186,
+        "totalMs": 128.55500000715256,
+        "reused": false,
+        "discarded": false
+      }
+    ]
+  ],
+  "pass": true
+}

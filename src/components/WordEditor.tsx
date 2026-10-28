@@ -31,9 +31,10 @@ import {
   ExtendedLearning,
   sourceTranslation,
 } from "./WordKnowledge";
-import {dictionaryCitation,buildWordPresentation,hasExtendedLearning,validLearningText,inflectionLabels,suggestedLemma} from '../word-presentation';
+import {dictionaryCitation,buildWordPresentation,senseQualifiers,hasExtendedLearning,validLearningText,inflectionLabels,suggestedLemma} from '../word-presentation';
 import {recordMissingWord} from "../missing-words";
 import { HelpTip } from "./Hint";
+const DICTIONARY_PHRASE_SOURCE='离线词典 · 拓展词组';
 interface Props {
   selection: Selection;
   existing?: WordCard;
@@ -183,13 +184,15 @@ export function WordEditor({
   const verifiedLemma=suggestedLemma(model);
   useEffect(()=>{if(result&&details&&!manualLemma.current&&!existing)setLemma(verifiedLemma??normalizeWord(selection.word));},[verifiedLemma,result,details,existing,selection.word]);
   const groups=model.groups,learningDetails=model.details;
-  const primaryExample=selection.sentence.trim()?{text:selection.sentence,translation:sourceTranslation(learningDetails,selection.sentence)}:learningDetails?.entries.flatMap(e=>e.senses.flatMap(s=>s.examples))[0];
+  const knownGroups=groups.filter(g=>g.pos!=='unknown'),primaryGroups=(knownGroups.length?knownGroups:groups).slice(0,2),secondaryGroups=groups.filter(g=>!primaryGroups.includes(g));
+  const dictionaryHeadword=selection.sourceTitle===DICTIONARY_PHRASE_SOURCE&&selection.sentence.trim()===selection.word.trim();
+  const primaryExample=selection.sentence.trim()&&!dictionaryHeadword?{text:selection.sentence,translation:sourceTranslation(learningDetails,selection.sentence)}:learningDetails?.entries.flatMap(e=>e.senses.flatMap(s=>s.examples)).find(example=>!dictionaryHeadword||example.text.trim()!==selection.word.trim());
   const hasExamples=learningDetails?.entries.some(e=>e.senses.some(s=>s.examples.some(example=>example.text.trim()!==primaryExample?.text.trim())));
   const hasEnglish=learningDetails?.entries.some(e=>e.senses.length);
   const rootWords=[...new Set([...(model.inflections.map(f=>f.root)),...(details?.lemmas??[]),...(lemma&&normalizeWord(lemma)!==normalizeWord(selection.word)?[lemma]:[])])].filter(w=>validLearningText(w)&&normalizeWord(w)!==normalizeWord(selection.word));
   const forms=inflectionLabels(model.inflections);
   const formNote=forms.length?forms.map(f=>(verifiedLemma?'原形 ':'词形参考 ')+f.root+' · '+f.label).join('；'):rootWords.join(' / ');
-  function renderMeaningGroup(group:typeof groups[number]){return <article className="meaning-group" key={group.pos+'|'+group.label}><span className="pos-badge" title={group.pos}>{group.label}</span><div className="meaning-content"><ol>{group.senses.slice(0,3).map((sense,j)=><li key={j}>{sense.gloss}</li>)}</ol>{group.senses.length>3&&<details><DisclosureSummary>其余 {group.senses.length-3} 条释义</DisclosureSummary><ol>{group.senses.slice(3).map((sense,j)=><li key={j}>{sense.gloss}</li>)}</ol></details>}</div></article>;}
+  function renderMeaningGroup(group:typeof groups[number]){return <article className="meaning-group" key={group.pos+'|'+group.label}><span className="pos-badge" title={group.pos}>{group.label}</span><div className="meaning-content"><ol>{group.senses.slice(0,3).map((sense,j)=><li key={j}>{senseQualifiers(sense)&&<small className="sense-qualifier">{senseQualifiers(sense)} · </small>}{sense.gloss}</li>)}</ol>{group.senses.length>3&&<details><DisclosureSummary>其余 {group.senses.length-3} 条释义</DisclosureSummary><ol>{group.senses.slice(3).map((sense,j)=><li key={j}>{senseQualifiers(sense)&&<small className="sense-qualifier">{senseQualifiers(sense)} · </small>}{sense.gloss}</li>)}</ol></details>}</div></article>;}
   const automatic=result?dictionaryMeaning(result,details,selection.sentence):'';
   const savedMeaning=existing?.meaning&&existing.meaningOrigin==='dictionary'&&existing.meaning!==automatic?existing.meaning:'';
   return (
@@ -207,8 +210,8 @@ export function WordEditor({
           <h3>中文释义</h3>
           {model.manual.trim()&&<div className="saved-chinese"><strong>我的释义</strong><p>{model.manual}</p></div>}
           {savedMeaning&&<div className="saved-chinese" aria-label="已保存的学习释义"><strong>已保存释义</strong><p>{savedMeaning}</p></div>}
-          {groups.slice(0,2).map(renderMeaningGroup)}
-          {groups.length>2&&<details className="other-meanings"><DisclosureSummary>其他词性 · {groups.slice(2).map(g=>g.label).join(' / ')}</DisclosureSummary>{groups.slice(2).map(renderMeaningGroup)}</details>}
+          {primaryGroups.map(renderMeaningGroup)}
+          {secondaryGroups.length>0&&<details className="other-meanings"><DisclosureSummary>其他词性与待核对补充 · {secondaryGroups.map(g=>g.label).join(' / ')}</DisclosureSummary>{secondaryGroups.map(renderMeaningGroup)}</details>}
         </section>}
         {primaryExample&&<details className="primary-example" open><DisclosureSummary>例句</DisclosureSummary>
           <blockquote>{tokenize(primaryExample.text).map((token,i)=>token.word&&normalizeWord(token.text)===normalizeWord(selection.word)?<mark key={i}>{token.text}</mark>:token.text)}</blockquote>
@@ -218,15 +221,19 @@ export function WordEditor({
           <div className="more-learning-content">
           <label className="word-speed">单词语速<select aria-label="单词发音语速" value={speech.preferences.speed} onChange={e=>setSpeechPreferences({speed:e.target.value as 'normal'|'slow'})}><option value="normal">正常</option><option value="slow">慢速</option></select></label>
           {selection.sentence.trim()&&<PronounceButton word={selection.sentence} compact quietPreparation/>}
+          {result?.unavailableSources?.length?<p role="status" className="knowledge-note">部分中文词典暂不可用，以下保留可用来源。</p>:null}
           {detailsError&&<p role="status" className="knowledge-note">扩展资料暂时不可用，已有词库与手动编辑仍可使用。</p>}
           {model.context&&<ContextExplanation details={learningDetails} sentence={selection.sentence} showProvenance={false}/>}
           {(rootWords.length>0||Boolean(result?.expansions.length))&&<details className="knowledge-section supplementary"><DisclosureSummary>原形与拓展</DisclosureSummary>
             {rootWords.length>0&&<p className="word-lemma">词典原形候选：<strong>{rootWords.join(' / ')}</strong></p>}
             {result?.expansions.length? <p>缩写展开：{result.expansions.join(' / ')}{result.expansions.length>1?'（存在歧义）':''}</p>:null}
           </details>}
-          {hasExtendedLearning(learningDetails)&&<ExtendedLearning details={learningDetails} inline showProvenance={false} onPhrase={async phrase=>{
-              const now=Date.now(),found=await lookup(phrase,selection.sentence).catch(()=>null);
-              await onSave({id:normalizeWord(phrase),original:phrase,lemma:normalizeWord(phrase),meaning:found?dictionaryMeaning(found):'',meaningOrigin:'dictionary',dictionarySource:'Wiktionary contributors; CC BY-SA 4.0',sentence:selection.sentence,sourceTitle:selection.sourceTitle,status:'new',createdAt:now,updatedAt:now,dueAt:now,reviews:0});
+          {(hasExtendedLearning(learningDetails)||Boolean(result?.phrases?.length))&&<ExtendedLearning details={learningDetails} chinesePhrases={result?.phrases} inline showProvenance={false} onPhrase={async phrase=>{
+              const normalize=(text:string)=>text.replace(/[’‘]/g,"'").replace(/\s+/g,' ').toLowerCase();
+              const escaped=normalize(phrase).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+              const sourceSentence=new RegExp("(^|[^a-z'-])"+escaped+"($|[^a-z'-])").test(normalize(selection.sentence))?selection.sentence:'';
+              const now=Date.now(),found=await lookup(phrase,sourceSentence).catch(()=>null);
+              await onSave({id:normalizeWord(phrase),original:phrase,lemma:normalizeWord(phrase),meaning:found?dictionaryMeaning(found,null,sourceSentence):'',meaningOrigin:'dictionary',dictionarySource:found?dictionaryCitation(found,null,sourceSentence):'',sentence:sourceSentence||phrase,sourceTitle:sourceSentence?selection.sourceTitle:DICTIONARY_PHRASE_SOURCE,status:'new',createdAt:now,updatedAt:now,dueAt:now,reviews:0});
             }}/>}
           {hasEnglish&&<details className="knowledge-section"><DisclosureSummary>英文释义</DisclosureSummary><EnglishDefinitions details={learningDetails} showProvenance={false} heading={false}/></details>}
           {hasExamples&&<details className="knowledge-section"><DisclosureSummary>更多词典例句</DisclosureSummary><DictionaryExamples details={learningDetails} showProvenance={false} excludeText={primaryExample?.text} heading={false}/></details>}

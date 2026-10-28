@@ -31,7 +31,7 @@
 .product-v038 .full-word-card .preparation-consent .text-button{font-size:12px;min-height:32px;padding:3px 6px 3px 0;margin-right:12px}
 .product-v038 .full-word-card .chinese-definitions{margin:0 0 24px;padding:0}
 .product-v038 .full-word-card .chinese-definitions h3{font-size:13px;font-weight:500;color:#617c60;line-height:1.5;margin:0 0 14px}
-.product-v038 .full-word-card .meaning-group{grid-template-columns:26px minmax(0,1fr);gap:10px;margin:0 0 10px;font-size:17px;line-height:1.75;font-weight:400;color:#213f34}
+.product-v038 .full-word-card .meaning-group{grid-template-columns:26px minmax(0,1fr);gap:10px;margin:0 0 10px;font-size:16px;line-height:1.75;font-weight:400;color:#213f34}
 .product-v038 .full-word-card .meaning-group .pos-badge{font-size:14px;line-height:1.8;font-weight:400;color:#6c7f6e;margin-top:6px;white-space:normal}
 .product-v038 .full-word-card .meaning-content ol{list-style:none;margin:0;padding:0}
 .product-v038 .full-word-card .meaning-content ol>li{display:block;margin:0 0 6px;padding:0}
@@ -75,7 +75,7 @@
  .product-v038:has(.word-panel:not([hidden],.surface-exit)) .workspace{padding-bottom:calc(min(66dvh,738px) + 100px)}
  .product-v038 .full-word-card .word-card-scroll{padding:25px 24px 0}
  .product-v038 .full-word-card h2{font-size:46px}
- .product-v038 .full-word-card .meaning-group{font-size:17px}
+ .product-v038 .full-word-card .meaning-group{font-size:16px}
  .product-v038 .full-word-card .primary-example blockquote{font-size:18px}
  .product-v038 .full-word-card .accent-play{padding:10px;min-height:70px}
 }
@@ -116,7 +116,7 @@
  .product-v038 .word-panel.reading-preview:not([hidden]){bottom:calc(80px + env(safe-area-inset-bottom))!important}
  html:has(.reading-preview:not([hidden],.surface-exit)){scroll-padding-bottom:calc(min(40dvh,340px) + 100px)}
  .product-v038:has(.reading-preview:not([hidden],.surface-exit)) .workspace{padding-bottom:calc(min(40dvh,340px) + 100px)}
- .product-v038 .full-word-card .dense-definitions .meaning-group{font-size:17px}
+ .product-v038 .full-word-card .dense-definitions .meaning-group{font-size:16px}
 }
 
 .product-v038 .reading-mini-card .mini-meaning p{min-width:0;overflow-wrap:anywhere}
@@ -157,3 +157,7 @@
 .product-v038 .full-word-card .preparation-consent .text-button{margin-right:0}
 .product-v038 .full-word-card .preparation-details{margin:0}
 .product-v038 .full-word-card .preparation-details[open]{flex-basis:100%}
+
+/* Dictionary Chinese uses one readable size; labels and English typography stay separate. */
+.product-v038 .reading-mini-card .mini-meaning p,.product-v038 .saved-chinese p,.product-v038 .collection-card .meaning,.product-v038 .review-answer>p,.product-v038 .connection-phrases>li>p{font-size:16px;font-weight:400;line-height:1.65}
+.word-preview>p{font-size:16px;font-weight:400;line-height:1.6}

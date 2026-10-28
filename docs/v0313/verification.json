@@ -1,0 +1,24 @@
+{
+  "baseline": "8f899cd2e8d79bac86c86b954c198f2ee7bef8a0",
+  "checkedAt": "2026-10-28T23:18:18.368044+00:00",
+  "testFiles": 98,
+  "testsPassed": 727,
+  "testsFailed": 0,
+  "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.speech.json: exit 0",
+  "build": "npm run build: exit 0",
+  "pythonSyntax": "six V0313 data scripts: passed",
+  "browserEvidence": [
+    "../V0313-browser.json",
+    "required-cases.json",
+    "phrase-save.json",
+    "dev-server.json",
+    "performance.json",
+    "concurrent.json"
+  ],
+  "independentHumanSemanticCertification": false,
+  "physicalAudioLatencyMeasured": false,
+  "originalDictionaryAssetsModified": false,
+  "privateBrowserAccessed": false,
+  "pushOrDeploy": false,
+  "stagedWhitespaceCheck": "passed after trimming only trailing whitespace in three new license notices"
+}

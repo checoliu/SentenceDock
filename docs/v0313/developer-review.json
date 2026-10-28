@@ -1,0 +1,1957 @@
+{
+  "reviewer": "开发助手，非独立真人；没有调用 Qwen/Ollama。",
+  "method": "固定系统抽样：词频表前25个token + NGSL每39词一个 + 原顺序补足100。使用浏览器真实查询输出，对照同条公开英文定义/中文候选做定性开发复核，不把关键词匹配或中文存在率当语义准确率。未针对结果写入测试句答案。",
+  "input": "developer-review-input.json",
+  "counts": {
+    "source_linked_provisional": 86,
+    "needs_priority_or_usage_review": 9,
+    "POS_uncertain": 2,
+    "no_chinese": 3
+  },
+  "notice": "source_linked_provisional 不是完全正确/独立人工认证。2个格式不支持的缩约残片也保留在100的分母。其余缺义含合法 anymore。cat 等次级网络用语/未知POS候选默认收纳，不作通用主义推荐。",
+  "rows": [
+    {
+      "index": 0,
+      "word": "you",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "pron",
+          "glosses": [
+            "第二人称单数或复数代词：你，你们。",
+            "代称任何人"
+          ]
+        },
+        {
+          "pos": "det",
+          "glosses": [
+            "你，你们",
+            "用于指代人的修饰语前，加强语气。"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "word": "i",
+      "status": "needs_priority_or_usage_review",
+      "note": "日常频表中的 i 多代表 I；当前还把碘/数字义放在代词前，排序需复核，不能假称常用义已完全解决。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "碘",
+            "数目1"
+          ]
+        },
+        {
+          "pos": "pron",
+          "glosses": [
+            "我",
+            "俺"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "word": "the",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "article",
+          "glosses": [
+            "用于名词词组或单个名词前",
+            "定冠词，用来限定这个冠词后的名词是讲话者明确指出的某个特定的事物"
+          ]
+        },
+        {
+          "pos": "adv",
+          "glosses": [
+            "越……越……；愈……愈……",
+            "越……越……, 愈……愈……"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "word": "to",
+      "status": "POS_uncertain",
+      "note": "有真实中文，但来源缺足够 POS 信息，仍显示待核对。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "name",
+          "glosses": [
+            "姓氏"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "word": "a",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "article",
+          "glosses": [
+            "不定冠词，用于可数单数名词前，表示一个，又同one"
+          ]
+        },
+        {
+          "pos": "noun",
+          "glosses": [
+            "英语字母中第一个字母，小写为a",
+            "（古典语言学）A原本是希伯来语和腓尼基语的第一个字母，经由希腊文和拉丁文演变而来，相等于希腊文的alpha，在英文中原来表示 后低开口元音(low-back-wide vowel sound)，但现在则代表数个元音"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "word": "'s",
+      "status": "no_chinese",
+      "note": "未收录当前查询的可靠中文；保留失败。",
+      "formatSupported": false,
+      "firstKnownPOSCandidates": []
+    },
+    {
+      "index": 6,
+      "word": "it",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "pron",
+          "glosses": [
+            "它"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "word": "and",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "conj",
+          "glosses": [
+            "和"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "word": "that",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "det",
+          "glosses": [
+            "那, 那个",
+            "那；那个"
+          ]
+        },
+        {
+          "pos": "pron",
+          "glosses": [
+            "那个、那",
+            "那, 彼, 那个"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "word": "'t",
+      "status": "no_chinese",
+      "note": "未收录当前查询的可靠中文；保留失败。",
+      "formatSupported": false,
+      "firstKnownPOSCandidates": []
+    },
+    {
+      "index": 10,
+      "word": "of",
+      "status": "needs_priority_or_usage_review",
+      "note": "从/远离等合法但非多数初学场景的首义在前；所属等基本义的顺序与完整性仍待独立审核。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "prep",
+          "glosses": [
+            "此后，从（特定时间，先前的情况等）。",
+            "从，远离（位置、人群、距离等）。"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "word": "is",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "(用于第三人称单数现在式) 是",
+            "是"
+          ]
+        },
+        {
+          "pos": "noun",
+          "glosses": [
+            "Islands的缩写（也作Is.）"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "word": "in",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "prep",
+          "glosses": [
+            "（表示位置）在…里面、在、于、在…部位上",
+            "（表示时间）在…时期、在…之后、在过程中"
+          ]
+        },
+        {
+          "pos": "adv",
+          "glosses": [
+            "进入、入内",
+            "在家、在里面"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "word": "what",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "pron",
+          "glosses": [
+            "（疑问代词）什么，甚么，何（物）",
+            "（英式、口语）疑问代词，等同于\"Don't you agree?\"。不是吗？你不觉得吗？"
+          ]
+        },
+        {
+          "pos": "det",
+          "glosses": [
+            "哪种，哪个，哪样",
+            "（用于感叹句）多么（好），真是"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "word": "we",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "pron",
+          "glosses": [
+            "我们",
+            "我们"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "word": "me",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "pron",
+          "glosses": [
+            "（I 的宾语）我",
+            "（作反身代词）我（自己）"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "word": "this",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "pron",
+          "glosses": [
+            "这个、这"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "word": "he",
+      "status": "needs_priority_or_usage_review",
+      "note": "人称代词、名词男性指称和 He 元素同形候选需更好的大小写/语用分层；不是唯一确定的当前句义。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "他（用于男子，或不清楚性别的人物（但现今通常用he/she））",
+            "氦"
+          ]
+        },
+        {
+          "pos": "pron",
+          "glosses": [
+            "他（用于男子，或不清楚性别的人物（但现今通常用he/she））",
+            "他, 伊, 怹"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "word": "for",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "prep",
+          "glosses": [
+            "为了, 给, 为"
+          ]
+        },
+        {
+          "pos": "conj",
+          "glosses": [
+            "因为, 为着, 为着"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "word": "my",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "det",
+          "glosses": [
+            "我的"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "word": "on",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "prep",
+          "glosses": [
+            "……上",
+            "……上"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "word": "have",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "［及物］有，拥有，持有",
+            "［及物］（表示关系）有"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "word": "your",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "det",
+          "glosses": [
+            "你的, 您的",
+            "你们的"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "word": "do",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "（助动词） （用于实义动词前构成否定句和疑问句）",
+            "（助动词） （句中无其他助动词时，用以加强语气）"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "做，干",
+            "进展，进行"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "word": "was",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "是（be的第一人称、第三人称单数过去式）",
+            "是"
+          ]
+        },
+        {
+          "pos": "name",
+          "glosses": [
+            "姓氏"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "word": "there",
+      "status": "needs_priority_or_usage_review",
+      "note": "代词/副词的中文与源 POS 对应仍需复核，不能将“那里/有”笼统判成唯一含义。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "pron",
+          "glosses": [
+            "那里"
+          ]
+        },
+        {
+          "pos": "adv",
+          "glosses": [
+            "有"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "word": "new",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "adj",
+          "glosses": [
+            "新的，添加的",
+            "新的；新式的；最近的"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "新建，添加"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "word": "too",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "adv",
+          "glosses": [
+            "也",
+            "太, 过于"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "word": "week",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "周",
+            "七天"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "word": "bring",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "带来，拿来；将某物携带或运往某人/某地",
+            "提供或贡献"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "说服；引诱；吸引",
+            "作为交换而产生；售出某个价格；卖得"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "word": "example",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "例子,标本",
+            "事例；例；例子；例证"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "word": "line",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "线",
+            "系"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "延伸；排；排成排",
+            "延伸, 排, 排成排"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "word": "care",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "关心",
+            "援助；注意"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "关心",
+            "关心；在意；顾虑"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "word": "bit",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "一点；少量",
+            "断片；碎片"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "咬",
+            "刺；刺痛；烧伤"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "word": "eye",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "眼睛",
+            "眼；眼睛"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "注视；盯住看；看",
+            "盯住看, 看, 注视"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "word": "situation",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "情况、状况、形势、局面",
+            "地理位置、环境特点"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "word": "join",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "加入；加盟；参加",
+            "加入；参加"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "参加, 加入",
+            "加盟, 加入"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "word": "improve",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "提高",
+            "改善"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "改善, 提高"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "word": "standard",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "adj",
+          "glosses": [
+            "标准的",
+            "权威的"
+          ]
+        },
+        {
+          "pos": "noun",
+          "glosses": [
+            "标准",
+            "度量衡标准"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "word": "ground",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "地",
+            "地面"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "使固定；扣牢；系牢",
+            "使搁浅"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "word": "manage",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "管理",
+            "做到；完成；获得；赢得"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "管理"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "word": "notice",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "发现；发觉；察觉；找到；探测；觉察",
+            "注意；注意到；理会"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "注意",
+            "理会, 注意"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "word": "yesterday",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "昨天",
+            "过去"
+          ]
+        },
+        {
+          "pos": "adv",
+          "glosses": [
+            "昨天",
+            "尽快"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "word": "holiday",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "休假；休息日；假日；假期",
+            "假日；公休日；节日"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "休假；度假",
+            "度假, 休假"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "word": "card",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "长方形的纸条或塑料条；卡；板",
+            "卡；卡片；纸牌"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "word": "attend",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "出席；参加",
+            "注意；照看；留心；留神"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "出席"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "word": "positive",
+      "status": "needs_priority_or_usage_review",
+      "note": "医学/技术义阳性排在前；常见积极/肯定/正面义的完整性和具体排序仍需审核。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "adj",
+          "glosses": [
+            "阳性的",
+            "实证的；实证主义的"
+          ]
+        },
+        {
+          "pos": "noun",
+          "glosses": [
+            "正片"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "word": "oil",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "油",
+            "油；油性物；油状物"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "涂油",
+            "擦油"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "word": "mine",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "pron",
+          "glosses": [
+            "我的东西",
+            "作表语。"
+          ]
+        },
+        {
+          "pos": "noun",
+          "glosses": [
+            "矿山",
+            "财富或资源的来源"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "word": "yeah",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "particle",
+          "glosses": [
+            "是啊, 对啊, 啊, 嗯"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "word": "exchange",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "交换；兑换；更换；调换",
+            "交换；交易；掉换；更换；调换"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "交换, 交流"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "word": "conduct",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "处理；对付；管理",
+            "为人；作出表现；表现"
+          ]
+        },
+        {
+          "pos": "noun",
+          "glosses": [
+            "为人；举动；举止；品行；行为",
+            "为人, 举动, 品行, 行为, 举止"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "word": "ship",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "轮船",
+            "船，舰"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "出货",
+            "发布"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "word": "warn",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "警告；警戒",
+            "警告, 警戒"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "警告, 提醒, 警戒"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "word": "struggle",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "努力；奋斗；战斗；斗争",
+            "奋斗；战；战斗；斗争"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "奋斗"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "word": "transport",
+      "status": "needs_priority_or_usage_review",
+      "note": "传送器先于运输，来源领域义合法但默认优先级不理想。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "传送器",
+            "运输"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "传送；搬运；输送；运输；运送",
+            "传送；带；携；携带；运；运送"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "word": "ticket",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "票",
+            "券；机票；票；车票"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "罚款",
+            "发告票, 开罚单"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "word": "earth",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "泥土",
+            "土地"
+          ]
+        },
+        {
+          "pos": "name",
+          "glosses": [
+            "地球"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "word": "host",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "主人",
+            "主人；主持；司仪"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "作东；做东；做东道主；做主人；招待；款待",
+            "作东, 做东, 做东道主, 做主人, 款待"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "word": "invest",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "买进；投资",
+            "使有天赋；授予；给予；赋予"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "word": "historical",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "adj",
+          "glosses": [
+            "历史的；历史研究的；史学的",
+            "历史的；历史上的"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 61,
+      "word": "occasion",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "典礼；庆典；社交场合；聚会；集会",
+            "时刻；时节；某种事件发生的时刻"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 62,
+      "word": "studio",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "（艺术家的）工作室 (gōngzuòshì)，画室／画室 (huàshì)，雕塑室",
+            "（摄影家的）摄影室／摄影室，照相馆／照相馆 (zhàoxiàngguǎn)"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 63,
+      "word": "division",
+      "status": "needs_priority_or_usage_review",
+      "note": "师（军事编制）靠前，除法/划分等学习场景需要更充分的排序依据。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "师",
+            "分切；分开；分离；分隔；划分"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 64,
+      "word": "predict",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "预报；预知；预示；预言",
+            "预报, 预言, 预知, 预示"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "预言"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 65,
+      "word": "lovely",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "adj",
+          "glosses": [
+            "可爱的"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 66,
+      "word": "native",
+      "status": "needs_priority_or_usage_review",
+      "note": "“土人的”等措辞有时代/语用风险，缺少清晰限定；应继续人工审校，不能当现代中性解释认证。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "adj",
+          "glosses": [
+            "土人的；本国的",
+            "土人的, 本国的"
+          ]
+        },
+        {
+          "pos": "noun",
+          "glosses": [
+            "当地人, 本地人",
+            "土着, 土着人, 原住民"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 67,
+      "word": "cat",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "猫",
+            "任何类似的猫科动物（例如：狮子，老虎等）"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "呕吐"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 68,
+      "word": "impression",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "印痕，压痕",
+            "印象"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "将钥匙胚插入锁中，印上锁的形状，以方便拷贝钥匙"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 69,
+      "word": "scientific",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "adj",
+          "glosses": [
+            "科学的，和科学有关的。",
+            "具有科学方法的性质的，或与科学方法相一致的。"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 70,
+      "word": "phrase",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "短语, 词组 /片语, 词组",
+            "乐句"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "表达"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 71,
+      "word": "metal",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "金属",
+            "金属；金属元素"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 72,
+      "word": "unusual",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "adj",
+          "glosses": [
+            "不平常的；与众不同的；异常的；独特的",
+            "不平常的, 异常的, 与众不同的, 独特的"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 73,
+      "word": "encounter",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "遇见；偶遇",
+            "遭遇战"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "遇到；遇见",
+            "偶然看见；偶然遇见；相遇；碰到；见；见到；遇见"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 74,
+      "word": "plot",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "计谋",
+            "情节"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "密谋",
+            "图解；用图解法表示"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 75,
+      "word": "gentleman",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "先生；绅士；阁下",
+            "先生, 绅士, 阁下"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 76,
+      "word": "dispute",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "争执；争端；争议；争论",
+            "争端, 争议, 争执, 争论"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "反对；反驳；向...挑战；挑战；表示异议；质疑",
+            "不同意；争吵；争论；吵架；拌嘴；纠纷"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 77,
+      "word": "crack",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "缝隙；裂缝",
+            "缝隙；裂缝"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "使发出爆裂声；发出噼啪声；发出爆裂声",
+            "使发出爆裂声；使有啪啪声；发出噼啪声；发出爆裂声；啪啪作响"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 78,
+      "word": "anymore",
+      "status": "no_chinese",
+      "note": "未收录当前查询的可靠中文；保留失败。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": []
+    },
+    {
+      "index": 79,
+      "word": "initially",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "adv",
+          "glosses": [
+            "起初, 最初"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 80,
+      "word": "loose",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "adj",
+          "glosses": [
+            "松的",
+            "宽大的"
+          ]
+        },
+        {
+          "pos": "adv",
+          "glosses": [
+            "不受约束地；松地；松弛地；松散地；自由地",
+            "不受约束地, 松地, 松弛地, 松散地, 自由地"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 81,
+      "word": "depth",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "深",
+            "深度"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 82,
+      "word": "blind",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "adj",
+          "glosses": [
+            "瞎的，失明的",
+            "盲目的，无法察觉的，视而不见的"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "致盲"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 83,
+      "word": "approval",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "允许；准许；同意；批准；支持；核准；正式批准；认可；许可；赞同；赞成",
+            "嘉许；称许；赞成；赞许"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 84,
+      "word": "virus",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "病毒",
+            "毒害；毒素；病毒"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 85,
+      "word": "compound",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "化合物",
+            "围地"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "复合",
+            "以复利计算"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 86,
+      "word": "visible",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "adj",
+          "glosses": [
+            "可看见的",
+            "可看见；显然的；看得见的"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 87,
+      "word": "announcement",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "公告；声明；宣言；布告",
+            "公告；布告"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 88,
+      "word": "remote",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "adj",
+          "glosses": [
+            "远, 遥远",
+            "偏僻的"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 89,
+      "word": "evolve",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "演化",
+            "衍化"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 90,
+      "word": "indication",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "标志",
+            "指示"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 91,
+      "word": "greet",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "问候",
+            "使受到；映入眼帘"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "迎接, 打招呼, 欢迎"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 92,
+      "word": "golden",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "adj",
+          "glosses": [
+            "金的；金光闪闪的；金色的；金黄色的",
+            "金的, 金光闪闪的, 金色的, 金黄色的"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 93,
+      "word": "liquid",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "液体",
+            "液态"
+          ]
+        },
+        {
+          "pos": "adj",
+          "glosses": [
+            "流动的；液体的",
+            "充满水的"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 94,
+      "word": "snap",
+      "status": "needs_priority_or_usage_review",
+      "note": "吼叫/咆哮排在突然折断等之前；词典顺序不能等同日常频率。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "吼叫；咆哮",
+            "突然折断"
+          ]
+        },
+        {
+          "pos": "noun",
+          "glosses": [
+            "寒冷的时候",
+            "打响指"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 95,
+      "word": "wipe",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "揩；揩净；擦；擦干",
+            "揩, 揩净, 擦干, 擦"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "擦, 擦拭, 抹"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 96,
+      "word": "thirst",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "noun",
+          "glosses": [
+            "口渴；渴",
+            "口渴, 渴"
+          ]
+        },
+        {
+          "pos": "verb",
+          "glosses": [
+            "口渴；感到口渴",
+            "口渴, 感到口渴"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 97,
+      "word": "be",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "verb",
+          "glosses": [
+            "是",
+            "有、存在"
+          ]
+        },
+        {
+          "pos": "noun",
+          "glosses": [
+            "邵；铍",
+            "邵, 铍"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 98,
+      "word": "they",
+      "status": "source_linked_provisional",
+      "note": "开发助手初筛：可见至少一个直观合理、可追溯的候选；未逐条证明所有义项、POS、常用义完整性。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": [
+        {
+          "pos": "pron",
+          "glosses": [
+            "他/她/它们（第三人称复数代词）。",
+            "作单数中性代词，用于性别不明或无需区分性别之情形，或指代非二元性别认同者。"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 99,
+      "word": "not",
+      "status": "POS_uncertain",
+      "note": "有真实中文，但源 POS 缺失，不自动推断。",
+      "formatSupported": true,
+      "firstKnownPOSCandidates": []
+    }
+  ]
+}

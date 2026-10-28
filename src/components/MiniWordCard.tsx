@@ -1,11 +1,11 @@
 import {Icon} from './Icon';
 import {DisclosureSummary} from './DisclosureSummary';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import {dictionaryMeaning,lookupWord,type DictionaryResult} from '../dictionary';
 import {normalizeWord,type WordCard} from '../domain';
 import {lookupWordDetails,type WordDetails} from '../word-details';
 import {AccentPronunciation} from './AccentPronunciation';
-import {dictionaryCitation,buildWordPresentation,inflectionLabels,suggestedLemma} from '../word-presentation';
+import {dictionaryCitation,buildWordPresentation,senseQualifiers,inflectionLabels,suggestedLemma} from '../word-presentation';
 import {useSpeechPreparation} from '../speech/use-preparation';
 import type {Selection} from './Reader';
 export function MiniWordCard({selection,existing,busy,onSave,onReturn,onClose,lookup=lookupWord,detailsLookup=lookupWordDetails,variant="floating",compact=false,allowReturn=true}:{selection:Selection;existing?:WordCard;busy:boolean;onSave:(card:WordCard)=>Promise<boolean>;onReturn:(keyboard?:boolean)=>void;variant?:"floating"|"reading";compact?:boolean;allowReturn?:boolean;onClose?:()=>void;lookup?:typeof lookupWord;detailsLookup?:typeof lookupWordDetails}){
@@ -31,9 +31,11 @@ export function MiniWordCard({selection,existing,busy,onSave,onReturn,onClose,lo
  }
  const stored=existing?.meaning??'',longStored=stored.length>120||stored.split('\n').length>3;
  const storedPreview=compact?stored.split('\n')[0].slice(0,80):longStored?stored.split('\n').slice(0,3).join('\n').slice(0,120)+'…':stored;
- const model=buildWordPresentation(result,details,selection.sentence),groups=model.groups;
+ const model=useMemo(()=>buildWordPresentation(result,details,selection.sentence),[result,details,selection.sentence]),groups=model.groups;
+ const showStored=!!stored&&(existing?.meaningOrigin!=='dictionary'||!groups.length);
  const forms=inflectionLabels(model.inflections);
- const shownGroups=compact?groups.slice(0,3).map(group=>({...group,senses:group.senses.slice(0,groups.length>1?1:3)})):reading?groups.slice(0,2):groups;
+ const knownGroups=groups.filter(g=>g.pos!=='unknown'),mainGroups=knownGroups.length?knownGroups:groups;
+ const shownGroups=compact?mainGroups.slice(0,3).map(group=>({...group,senses:group.senses.slice(0,mainGroups.length>1?1:3)})):reading?mainGroups.slice(0,2):mainGroups;
  return <section className={"mini-word-card"+(reading?" reading-mini-card":"")} aria-label={reading?"阅读简义词卡":"悬浮窗词卡"}>
   <header className="mini-word-heading"><h2>{selection.word}</h2>{compact&&<button type="button" className="icon-button mini-collect" aria-label={saving?'正在收藏…':existing?'已收藏':'收藏单词'} disabled={busy||saving||!!existing||!result} aria-busy={saving} onClick={()=>void collect()}><Icon name={existing?'check':'star'} size={18}/></button>}{onClose&&<button type="button" className="text-button" aria-label="关闭悬浮窗词卡" onClick={onClose}>收起词卡</button>}</header>
   {forms.length>0&&<p className="mini-lemma">{suggestedLemma(model)?"原形 ":"词形参考 "}{forms.map(f=>f.root+" · "+f.label).join("；")}</p>}
@@ -41,7 +43,9 @@ export function MiniWordCard({selection,existing,busy,onSave,onReturn,onClose,lo
   {!reading&&!compact&&(groups.length>0||existing?.meaning)&&<h3>中文释义</h3>}
   <div className="mini-meaning-body">
   {!existing&&!reading&&!compact&&groups.reduce((n,g)=>n+g.senses.length,0)>1&&<p role="status">{compact?'词典候选':'词典候选，当前句义尚未确定。'}</p>}
-  {existing?.meaning?<><p className="mini-meaning">{storedPreview}</p>{longStored&&!compact&&<details className="stored-meaning"><DisclosureSummary>展开已存释义</DisclosureSummary><p>{stored}</p></details>}</>:error?<p role="alert">{error}</p>:!result?<p role="status">正在查词…</p>:groups.length?shownGroups.map((group,i)=><div className="mini-meaning" key={i}><span className="pos-badge">{group.label}</span>{normalizeWord(group.word)!==normalizeWord(selection.word)&&<strong>{group.word}</strong>}{compact?group.senses.map((sense,j)=><p key={j}>{j===0&&<span className="candidate-label">候选 · </span>}{sense.gloss}</p>):<p>{group.senses.slice(0,reading?1:2).map(s=>s.gloss).join('；')}</p>}</div>):<p>{reading?'未收录可靠中文释义，可展开后补充。':compact&&!allowReturn?'暂无可靠中文释义':'未收录可靠中文释义，可返回主页面手动填写。'}</p>}
+  {showStored?<><p className="mini-meaning">{storedPreview}</p>{(longStored||compact&&storedPreview!==stored)&&<details className="stored-meaning"><DisclosureSummary>展开已存释义</DisclosureSummary><p>{stored}</p></details>}</>:error?<p role="alert">{error}</p>:!result?<p role="status">正在查词…</p>:groups.length?shownGroups.map((group,i)=><div className="mini-meaning" key={i}><span className="pos-badge">{group.label}</span>{normalizeWord(group.word)!==normalizeWord(selection.word)&&<strong>{group.word}</strong>}{compact?group.senses.map((sense,j)=><p key={j}>{j===0&&<span className="candidate-label">候选 · </span>}{senseQualifiers(sense)&&<small>{senseQualifiers(sense)} · </small>}{sense.gloss}</p>):<p>{group.senses.slice(0,reading?1:2).map(s=>(senseQualifiers(s)?'〔'+senseQualifiers(s)+'〕':'')+s.gloss).join('；')}</p>}</div>):<p>{reading?'未收录可靠中文释义，可展开后补充。':compact&&!allowReturn?'暂无可靠中文释义':'未收录可靠中文释义，可返回主页面手动填写。'}</p>}
+  {!showStored&&!reading&&knownGroups.length>0&&groups.some(g=>g.pos==='unknown')&&<details className="stored-meaning"><DisclosureSummary>词性待核对的补充</DisclosureSummary>{groups.filter(g=>g.pos==='unknown').flatMap(g=>g.senses).map((s,i)=><p key={i}>{senseQualifiers(s)&&<small>{senseQualifiers(s)} · </small>}{s.gloss}</p>)}</details>}
+  {!showStored&&stored&&<details className="stored-meaning"><DisclosureSummary>已存释义</DisclosureSummary><p>{stored}</p></details>}
   {compact&&<details className="mini-audio"><DisclosureSummary>发音</DisclosureSummary><AccentPronunciation word={selection.word} details={details} compact stayInWindow={!allowReturn} loading={!details&&!detailsError} error={detailsError} unconfirmed/></details>}
   </div>
   {(!compact||allowReturn)&&<div className="pip-actions">{!compact&&<button type="button" className="button primary" disabled={busy||saving||!!existing||!result} aria-busy={saving} onClick={()=>void collect()}>{saving?'正在收藏…':existing?'已收藏':'收藏单词'}</button>}{allowReturn&&<button type="button" className="text-button" disabled={saving} onClick={event=>{if(!savingToken.current)onReturn(event.detail===0);}}>{reading?'展开完整词卡':'在主页面编辑'}</button>}</div>}

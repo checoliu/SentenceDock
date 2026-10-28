@@ -1,8 +1,9 @@
 import {useId,useRef,useState} from 'react';
 import {Icon} from './Icon';
 import {DisclosureSummary} from './DisclosureSummary';
-import {cleanLearningDetails,validLearningText} from '../word-presentation';
+import {cleanLearningDetails,validLearningText,buildWordPresentation} from '../word-presentation';
 import { PronounceButton } from "./PronounceButton";
+import type {DictionaryEntry} from '../dictionary';
 import { normalizeWord } from "../domain";
 import {
   contextEvidence,
@@ -135,7 +136,7 @@ export function DictionaryExamples({
     </section>
   );
 }
-function ConnectionTabs({phrases,derived,onPhrase,showProvenance}:{phrases:NonNullable<LexicalEntry['phrases']>;derived:ReturnType<typeof rows>;onPhrase?:(word:string)=>void;showProvenance:boolean}){
+function ConnectionTabs({phrases,derived,onPhrase,showProvenance}:{phrases:{word:string;definition:string;source?:'simple'|'ewn';sourceLabel?:string}[];derived:ReturnType<typeof rows>;onPhrase?:(word:string)=>void;showProvenance:boolean}){
  const available=[...(phrases.length?[{id:'phrases',label:'词组搭配'}]:[]),...(derived.length?[{id:'derived',label:'派生词'}]:[])];
  const [chosen,setChosen]=useState('phrases'),id=useId(),buttons=useRef<(HTMLButtonElement|null)[]>([]);
  const active=available.some(t=>t.id===chosen)?chosen:available[0]?.id;
@@ -144,12 +145,12 @@ function ConnectionTabs({phrases,derived,onPhrase,showProvenance}:{phrases:NonNu
   const next=event.key==='ArrowRight'?(i+1)%available.length:event.key==='ArrowLeft'?(i+available.length-1)%available.length:event.key==='Home'?0:event.key==='End'?available.length-1:-1;
   if(next>=0){event.preventDefault();setChosen(available[next].id);buttons.current[next]?.focus();}
  }}>{tab.label}</button>)}</div>}<div role={available.length>1?"tabpanel":"region"} id={id+'-panel'} aria-labelledby={id+'-'+active} tabIndex={0} className="connection-content">
- {active==='phrases'?<ul className="connection-phrases">{phrases.map(p=><li key={p.word}><div><strong>{p.word}</strong>{onPhrase&&<button type="button" className="text-button" onClick={()=>onPhrase(p.word)}>收藏短语</button>}</div><p>{p.definition}</p>{showProvenance&&<small>{DETAIL_SOURCES[p.source].name}</small>}</li>)}</ul>:<div>{derived.map(({entry,sense})=><div className="relation-sense" key={sense.id}><p>{sense.definition}</p><p className="derived-words">{sense.derived.join(' · ')}</p>{showProvenance&&<small>{entry.word} · {source(entry)}</small>}</div>)}</div>}
+ {active==='phrases'?<ul className="connection-phrases">{phrases.map(p=><li key={p.word}><div><strong>{p.word}</strong>{onPhrase&&<button type="button" className="text-button" onClick={()=>onPhrase(p.word)}>收藏短语</button>}</div><p>{p.definition}</p>{showProvenance&&<small>{p.source?DETAIL_SOURCES[p.source].name:p.sourceLabel}</small>}</li>)}</ul>:<div>{derived.map(({entry,sense})=><div className="relation-sense" key={sense.id}><p>{sense.definition}</p><p className="derived-words">{sense.derived.join(' · ')}</p>{showProvenance&&<small>{entry.word} · {source(entry)}</small>}</div>)}</div>}
  </div></section>;
 }
-export function ExtendedLearning({ details,onPhrase,showProvenance=true,inline=false }: { details: WordDetails | null;onPhrase?:(word:string)=>void;showProvenance?:boolean;inline?:boolean }) {
-  if (!details) return null;
-  details=cleanLearningDetails(details);
+export function ExtendedLearning({ details,onPhrase,showProvenance=true,inline=false,chinesePhrases=[] }: { details: WordDetails | null;chinesePhrases?:DictionaryEntry[];onPhrase?:(word:string)=>void;showProvenance?:boolean;inline?:boolean }) {
+  if (!details&&!chinesePhrases.length) return null;
+  details=cleanLearningDetails(details??{query:chinesePhrases[0]?.word??'',entries:[],lemmas:[]});
   const all = rows(details);
   const relations = all.filter(
     ({ sense }) => sense.synonyms.length || sense.antonyms.length,
@@ -167,9 +168,11 @@ export function ExtendedLearning({ details,onPhrase,showProvenance=true,inline=f
   const derived = all.filter(({ sense }) => sense.derived.length);
   const roots = [...new Set(details.entries.flatMap((e) => e.related))];
   const frames = all.filter(({ sense }) => sense.frames.length);
-  const phrases = details.entries
-    .flatMap((e) => e.phrases ?? [])
-    .filter((x, i, a) => a.findIndex((v) => v.word === x.word) === i);
+  const phraseKey=(word:string)=>word.split(' ').some(w=>/^[A-Z]{2,}$/.test(w))?word:normalizeWord(word);
+  const groupedChinese=new Map<string,DictionaryEntry[]>();for(const e of chinesePhrases){const key=phraseKey(e.word),list=groupedChinese.get(key)??[];list.push(e);groupedChinese.set(key,list);}
+  const chineseRows=[...groupedChinese.values()].map(entries=>{const word=entries[0].word,model=buildWordPresentation({query:word,entries,lemmas:[],expansions:[],contextMatched:false,contextNote:''},null,'');return {word,definition:model.groups.map(g=>(model.groups.length>1?g.label+' ':'')+g.senses.map(s=>s.gloss).join('；')).join('\n'),sourceLabel:[...new Set(entries.map(e=>e.source??'离线词典'))].join(' / ')};});
+  const phrases = [...chineseRows,...details.entries.flatMap((e) => e.phrases ?? [])]
+    .filter((x, i, a) => a.findIndex((v) => phraseKey(v.word) === phraseKey(x.word)) === i);
   if (
     !relations.length &&
     !forms.length &&

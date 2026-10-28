@@ -1,6 +1,8 @@
-import {reliableChinese} from './reliable-dictionary';
+import {spellingCandidates} from './dictionary-spelling';
+import {loadLocalDictionaryAsset} from './dictionary-assets';
+import {verifiedChineseEntries} from './reliable-dictionary';
 import {buildWordPresentation} from './word-presentation';
-import { normalizeDictionaryContent } from "./chinese";
+import { normalizeDictionaryContent,dictionaryChinese } from "./chinese";
 import { normalizeWord, tokenize } from "./domain";
 import { lookupWordDetails, lemmaPartsOfSpeech, type WordDetails } from "./word-details";
 export interface DictionarySense {
@@ -9,10 +11,19 @@ export interface DictionarySense {
   topics: string[];
   contextPreferred?: boolean;
   sourceSense?:string;
+  sourceSynset?:string;
+  sourceRecord?:string;
+  sourceOrder?:number;
+  taggedCount?:number;
+  rankingBasis?:string;
+  reviewStatus?:string;
+  isPhrase?:boolean;
 }
 export interface DictionaryEntry {
   source?: string;
   sourceUrl?: string;
+  license?: string;
+  sourcePosOriginal?:string;
   word: string;
   pos: string;
   phonetics: string[];
@@ -25,6 +36,9 @@ export interface DictionaryResult {
   expansions: string[];
   contextMatched: boolean;
   contextNote: string;
+  unavailableSources?:string[];
+  inflections?:{root:string;pos:string;tags:string[]}[];
+  phrases?:DictionaryEntry[];
 }
 type AssetLoader = (name: string) => Promise<unknown>;
 const contractions: Record<string, string[]> = {
@@ -109,7 +123,7 @@ for (const [root, forms] of Object.entries(irregularGroups))
   for (const form of forms.split(" "))
     irregular.set(form, [...(irregular.get(form) ?? []), root]);
 function expansionsFor(word: string) {
-  if (contractions[word]) return contractions[word];
+  if (Object.hasOwn(contractions,word)) return contractions[word];
   const m = word.match(
     /^(i|you|he|she|it|we|they|that|there|who|what)(['’](?:s|d|ll))$/,
   );
@@ -120,6 +134,10 @@ function expansionsFor(word: string) {
     : m[2] === "'d"
       ? [subject + " had", subject + " would"]
       : [subject + " will"];
+}
+function exampleInGloss(word:string,pos:string,gloss:string){
+ const prefix=gloss.slice(0,gloss.search(/\p{Script=Han}/u));
+ return !word.includes(' ')&&!pos.includes('phrase')&&/^[A-Z]/.test(prefix)&&/[?!]\s*$/.test(prefix)&&(prefix.match(/[A-Za-z]+/g)??[]).length>=4;
 }
 function entriesFrom(value: unknown, word: string): DictionaryEntry[] {
   if (!value || typeof value !== "object" || Array.isArray(value))
@@ -145,7 +163,7 @@ function entriesFrom(value: unknown, word: string): DictionaryEntry[] {
       )
     )
       throw new Error("本地词条字段损坏。");
-    return normalizeDictionaryContent({ ...row, senses: row.senses.filter((sense: DictionarySense) => usableChinese(sense.gloss)) } as DictionaryEntry);
+    return normalizeDictionaryContent({ ...row, senses: row.senses.filter((sense: DictionarySense) => usableChinese(sense.gloss)&&!exampleInGloss(row.word,row.pos,sense.gloss)) } as DictionaryEntry);
   }).filter(row => row.senses.length > 0);
 }
 const contextDomains = [
@@ -223,6 +241,9 @@ export function usableChinese(gloss: string) {
 export function createDictionary(loadAsset: AssetLoader, options: {
   supplement?: AssetLoader;
   reviewed?: AssetLoader;
+  enrichment?: AssetLoader;
+  reliable?: AssetLoader;
+  cacheEntries?:number;
   lemmas?: (word: string) => Promise<string[]>;
   partsOfSpeech?: (word: string, lemma: string) => Promise<string[]>;
 } = {}) {
@@ -231,29 +252,47 @@ export function createDictionary(loadAsset: AssetLoader, options: {
     let pending = assets.get(name);
     if (!pending) {
       pending = loader(name).catch((error) => {
-        assets.delete(name);
+        if(assets.get(name)===pending)assets.delete(name);
         throw error;
       });
       assets.set(name, pending);
+      if(assets.size>16)assets.delete(assets.keys().next().value!);
     }
-    return pending;
+    assets.delete(name);assets.set(name,pending);return pending;
   }
-  async function entries(word: string) {
-    const key = normalizeWord(word);
-    const bucket = /^[a-z]/.test(key) ? key[0] : "_";
-    const [base, supplement, reviewed] = await Promise.all([
-      asset(bucket + ".json"),
-      options.supplement ? asset("v03-" + bucket + ".json", options.supplement) : {},
-      options.reviewed ? asset("v0311-" + bucket + ".json", options.reviewed) : {},
-    ]);
-    const primary = entriesFrom(base, key);
-    const supplemental = entriesFrom(supplement, key);
-    const quality = entriesFrom(reviewed, key);
-    // Preserve primary senses; source-distinct additions do not overwrite them.
-    return [...primary, ...supplemental, ...quality].filter((entry, i, all) => all.findIndex(row => JSON.stringify(row) === JSON.stringify(entry)) === i);
+  type SourceAudit={foreignGlosses:{gloss:string;language:string}[];conflictingPOS:boolean;evidenceRevision?:string};
+  type Extra={unavailable?:boolean;sourceAudit?:Record<string,SourceAudit>;entries:Record<string,unknown>;forms:Record<string,{root:string;pos:string;evidence:string;tags?:string[]}[]>;phrases:Record<string,string[]>};
+  async function extra(word:string,warnings:Set<string>):Promise<Extra>{
+    if(!options.enrichment)return {entries:{},forms:{},phrases:{}};
+    try{const value=await asset('v0313-'+word[0]+'.json.gz',options.enrichment) as Extra;if(!value||typeof value!=='object'||[value.entries,value.forms,value.phrases].some(v=>!v||typeof v!=='object'||Array.isArray(v)))throw Error('补充词典格式损坏');
+      const forms=Object.hasOwn(value.forms,word)?value.forms[word]:[],phrases=Object.hasOwn(value.phrases,word)?value.phrases[word]:[];
+      if(!Array.isArray(forms)||!forms.every(f=>f&&typeof f.root==='string'&&/^[a-z][a-z.' -]{0,99}$/.test(f.root)&&typeof f.pos==='string'&&(!f.tags||Array.isArray(f.tags)&&f.tags.every(t=>typeof t==='string')))||!Array.isArray(phrases)||!phrases.every(p=>typeof p==='string'&&/^[a-z][a-z.' -]{0,99}$/.test(p)))throw Error('补充词形/短语格式损坏');
+      if(value.sourceAudit&&(typeof value.sourceAudit!=='object'||Array.isArray(value.sourceAudit)))throw Error('补充审校索引损坏');
+      const audit=value.sourceAudit&&Object.hasOwn(value.sourceAudit,word)?value.sourceAudit[word]:undefined;if(audit&&(!Array.isArray(audit.foreignGlosses)||!audit.foreignGlosses.every(f=>f&&typeof f.gloss==='string')||typeof audit.conflictingPOS!=='boolean'))throw Error('补充审校字段损坏');
+      return value;}
+    catch{warnings.add('sense-linked');return {entries:{},forms:{},phrases:{},unavailable:true};}
   }
-  return {
-    async lookup(query: string, sentence = ""): Promise<DictionaryResult> {
+  async function entries(word:string,warnings:Set<string>){
+    const key=normalizeWord(word),bucket=/^[a-z]/.test(key)?key[0]:'_';
+    const sources:[string,Promise<DictionaryEntry[]>][]=[['primary',asset(bucket+'.json').then(v=>entriesFrom(v,key))]];
+    if(options.supplement)sources.push(['supplement',asset('v03-'+bucket+'.json',options.supplement).then(v=>entriesFrom(v,key))]);
+    if(options.reviewed)sources.push(['reviewed',asset('v0311-'+bucket+'.json',options.reviewed).then(v=>entriesFrom(v,key))]);
+    if(options.enrichment)sources.push(['sense-linked',extra(key,warnings).then(v=>{if(v.unavailable)throw Error('补充词典不可用');return entriesFrom(v.entries,key);})]);
+    if(options.reliable)sources.push(['reliable',asset('reliable-zh-v0353.json',async name=>{
+      const value=await options.reliable!(name) as {sources?:unknown[];entries?:{word?:unknown}[]};
+      if(!value||!Array.isArray(value.sources)||!Array.isArray(value.entries))throw Error('可靠补源格式损坏');
+      const rows=verifiedChineseEntries(value,value.entries.flatMap(e=>e&&typeof e.word==='string'?[e.word]:[]));
+      if(value.entries.length&&!rows.length)throw Error('补源没有可验证归属');
+      return rows;
+    }).then(value=>(value as DictionaryEntry[]).filter(e=>normalizeWord(e.word)===key))]);
+    const result=await Promise.allSettled(sources.map(s=>s[1]));const auditData=await extra(key,warnings),audit=Object.hasOwn(auditData.sourceAudit??{},key)?auditData.sourceAudit![key]:undefined;let available=0;const rows:DictionaryEntry[]=[];
+    result.forEach((r,i)=>{if(r.status==='fulfilled'){available++;rows.push(...r.value.map(e=>{if(i!==0||!audit)return e;return {...e,...(audit.conflictingPOS?{pos:'unknown',sourcePosOriginal:e.pos}:{}),senses:e.senses.filter(s=>!audit.foreignGlosses.some(f=>dictionaryChinese(f.gloss)===s.gloss))};}).filter(e=>e.senses.length));}else warnings.add(sources[i][0]);});
+    if(!available)throw Error('本地中文词典均不可用，请检查本地资源；已有学习记录仍可使用。');
+    return rows.filter((entry,i,all)=>all.findIndex(row=>JSON.stringify(row)===JSON.stringify(entry))===i);
+  }
+  const cache=new Map<string,Promise<DictionaryResult>>();
+  async function queryUncached(query:string,sentence:string):Promise<DictionaryResult>{
+      const warnings=new Set<string>();const getEntries=(word:string)=>entries(word,warnings);
       const word = normalizeWord(query);
       if (!/^[a-z][a-z.' -]{0,99}$/.test(word))
         return {
@@ -265,14 +304,16 @@ export function createDictionary(loadAsset: AssetLoader, options: {
           contextNote: "未收录该词。",
         };
       const [direct, index] = await Promise.all([
-        entries(word),
-        asset("inflections.json"),
+        getEntries(word),
+        asset("inflections.json").catch(()=>{warnings.add("inflections");return {}; }),
       ]);
       if (!index || typeof index !== "object" || Array.isArray(index))
         throw new Error("本地词形索引损坏。");
       const formIndex = index as Record<string, string[]>;
+      const additional=await extra(word,warnings);
+      const declaredForms=Object.hasOwn(additional.forms,word)?additional.forms[word]:[];
       const lexicalRoots = options.lemmas ? await options.lemmas(word).catch(() => []) : [];
-      const roots = new Set<string>([...(irregular.get(word) ?? []), ...lexicalRoots]
+      const roots = new Set<string>([...(irregular.get(word) ?? []), ...lexicalRoots,...declaredForms.map(f=>f.root)]
         .filter(root => normalizeWord(root) !== word));
       if (["news", "physics", "mathematics", "economics", "politics", "measles", "diabetes"].includes(word)) roots.clear();
       const visit = async (form: string, depth = 0): Promise<void> => {
@@ -283,7 +324,7 @@ export function createDictionary(loadAsset: AssetLoader, options: {
             "news", "physics", "mathematics", "economics", "politics", "measles", "diabetes",
           ]).has(form)
         ) return;
-        const own = depth === 0 ? direct : await entries(form);
+        const own = depth === 0 ? direct : await getEntries(form);
         if (
           own.some((e) => e.senses.some((s) => !s.tags.includes("form-of"))) &&
           !(
@@ -309,8 +350,8 @@ export function createDictionary(loadAsset: AssetLoader, options: {
       const restored = (
         await Promise.all(
           [...roots].map(async (root) => {
-            const allowed = options.partsOfSpeech ? await options.partsOfSpeech(word, root).catch(() => []) : [];
-            const rows = await entries(root);
+            const allowed = [...new Set([...(options.partsOfSpeech?await options.partsOfSpeech(word,root).catch(()=>{warnings.add("lexical-pos");return [];}):[]),...declaredForms.filter(f=>f.root===root).map(f=>f.pos)])];
+            const rows = await getEntries(root);
             return { root, rows: allowed.length ? rows.filter(row => allowed.includes(row.pos)) : rows };
           }),
         )
@@ -336,12 +377,12 @@ export function createDictionary(loadAsset: AssetLoader, options: {
       const expandedEntries = (
         await Promise.all(
           expandedWords.map(async (part) => {
-            const rows = await entries(part);
+            const rows = await getEntries(part);
             if (rows.length) return rows;
             return (
               await Promise.all(
                 (irregular.get(normalizeWord(part)) ?? []).map((root) =>
-                  entries(root),
+                  getEntries(root),
                 ),
               )
             ).flat();
@@ -354,21 +395,16 @@ export function createDictionary(loadAsset: AssetLoader, options: {
         ...expandedEntries,
       ].filter(
         (row, i, all) =>
-          all.findIndex(
-            (r) =>
-              r.word === row.word &&
-              r.pos === row.pos &&
-              JSON.stringify(r.senses) === JSON.stringify(row.senses),
-          ) === i,
+          all.findIndex(r=>JSON.stringify(r)===JSON.stringify(row)) === i,
       );
       // Respect spelling where a capitalization distinction exists (US vs us), while allowing sentence-initial capitals.
-      const exact = combined.filter((e) => e.word === query);
-      const filtered = exact.length
-        ? combined.filter(
-            (e) => normalizeWord(e.word) !== word || e.word === query,
-          )
-        : combined;
+      const filtered=spellingCandidates(combined,query);
       const ranked = rankContext(filtered, sentence);
+      const phraseWords=(Object.hasOwn(additional.phrases,word)?additional.phrases[word]:[]).slice(0,12);
+      const phraseResults=await Promise.allSettled(phraseWords.map(async phrase=>{
+        const data=await extra(phrase,warnings);return entriesFrom(data.entries,phrase);
+      }));
+      const phrases=phraseResults.flatMap(result=>{if(result.status==='fulfilled')return result.value;warnings.add('phrase-supplement');return [];});
       return {
         query,
         entries: ranked.entries,
@@ -384,34 +420,34 @@ export function createDictionary(loadAsset: AssetLoader, options: {
           ]),
         ],
         expansions,
+        ...(warnings.size?{unavailableSources:[...warnings]}:{}),
+        ...(declaredForms.length?{inflections:declaredForms.map(f=>({root:f.root,pos:f.pos,tags:f.tags?.length?f.tags:['inflection']}))}:{}),
+        ...(phrases.length?{phrases}:{}),
         contextMatched: ranked.matched,
         contextNote: ranked.matched
           ? "依据原句中的领域词将相关义项靠前，仅供参考；其他义项仍保留。"
           : "上下文不足以可靠区分具体词义，以下列出词典候选，请结合原句核对。",
       };
-    },
-  };
+  }
+  return {async lookup(query:string,sentence=''):Promise<DictionaryResult>{
+    const key=JSON.stringify([query,sentence]);let pending=cache.get(key);
+    if(!pending){pending=queryUncached(query,sentence);if(sentence.length<=3000){cache.set(key,pending);if(cache.size>(options.cacheEntries??128))cache.delete(cache.keys().next().value!);}
+      pending.catch(()=>{if(cache.get(key)===pending)cache.delete(key);});}
+    else{cache.delete(key);cache.set(key,pending);}
+    const result=await pending;if(result.unavailableSources?.length)cache.delete(key);
+    return structuredClone(result);
+  }};
 }
-const loadDictionaryAsset: AssetLoader = async (name) => {
-  const response = await fetch("/dictionary/" + name, {
-    credentials: "omit",
-    referrerPolicy: "no-referrer",
-  });
-  if (!response.ok)
-    throw new Error("本地词典资源无法读取，请确认本地服务器仍在运行。");
-  return response.json() as Promise<unknown>;
-};
+const loadDictionaryAsset=loadLocalDictionaryAsset;
 const localDictionary = createDictionary(loadDictionaryAsset, {
   supplement: loadDictionaryAsset,
   reviewed: loadDictionaryAsset,
+  enrichment: loadDictionaryAsset,
+  reliable: loadDictionaryAsset,
   lemmas: async word => (await lookupWordDetails(word)).lemmas,
   partsOfSpeech: async (word, root) => lemmaPartsOfSpeech(await lookupWordDetails(word), word, root),
 });
-export const lookupWord = async (word: string, sentence = "") => {
-  const result=await localDictionary.lookup(word,sentence);
-  const extra=await reliableChinese([word,...result.lemmas]);
-  return {...result,entries:[...result.entries,...extra]};
-};
+export const lookupWord = (word:string,sentence='') => localDictionary.lookup(word,sentence);
 export const POS_LABELS: Record<string, string> = {
   noun: "名词",
   verb: "动词",
@@ -423,6 +459,9 @@ export const POS_LABELS: Record<string, string> = {
   det: "限定词",
   intj: "感叹词",
   abbrev: "缩写",
+  particle: "小品词",
+  prefix: "前缀",
+  suffix: "后缀",
   contraction: "缩约形式",
   name: "专有名词",
   num: "数词",
@@ -439,8 +478,12 @@ export function primaryChineseEntries(result:DictionaryResult):DictionaryEntry[]
  const direct=usable.filter(e=>normalizeWord(e.word)===normalizeWord(result.query));
  return direct.length?direct:usable;
 }
-export function dictionaryMeaning(result: DictionaryResult, details:WordDetails|null=null, sentence=""): string {
-  const lines:string[]=[];
-  for(const group of buildWordPresentation(result,details,sentence).groups)for(const sense of group.senses){const line=`${POS_LABELS[group.pos]??group.pos}：${sense.gloss}`;if([...lines,line].join("\n").length<=2000)lines.push(line);}
-  return lines.join("\n");
+export function dictionaryMeaning(result:DictionaryResult,details:WordDetails|null=null,sentence=""):string{
+ const lines:string[]=[];const note='…（完整义项见词典）';
+ for(const group of buildWordPresentation(result,details,sentence).groups)for(const sense of group.senses){
+  const line=`${POS_LABELS[group.pos]??group.pos}：${sense.gloss}`;
+  if([...lines,line].join('\n').length<=2000)lines.push(line);
+  else if(!lines.length)lines.push(line.slice(0,2000-note.length)+note);
+ }
+ return lines.join('\n');
 }

@@ -1,0 +1,56 @@
+{
+  "queried": 254901,
+  "wordsWithSomeUnknownPOS": 54483,
+  "wordsWithOnlyUnknownPOS": 31210,
+  "wordsWithKnownPOSCandidate": 161643,
+  "explicitSynsetConflicts": 0,
+  "remainingListTokens": 732,
+  "rawListQueryFormat": {
+    "frequency3000": {
+      "raw": 3000,
+      "supportedByCurrentFormat": 2985,
+      "stillMissing": 81
+    },
+    "frequency10000": {
+      "raw": 10000,
+      "supportedByCurrentFormat": 9923,
+      "stillMissing": 724
+    },
+    "ngsl": {
+      "raw": 2809,
+      "supportedByCurrentFormat": 2809,
+      "stillMissing": 6
+    },
+    "nawl": {
+      "raw": 957,
+      "supportedByCurrentFormat": 957,
+      "stillMissing": 6
+    },
+    "legacy-priority": {
+      "raw": 26,
+      "supportedByCurrentFormat": 26,
+      "stillMissing": 0
+    },
+    "legacy-common": {
+      "raw": 140,
+      "supportedByCurrentFormat": 140,
+      "stillMissing": 0
+    },
+    "legacy-cet4_sample": {
+      "raw": 113,
+      "supportedByCurrentFormat": 113,
+      "stillMissing": 0
+    },
+    "legacy-cet6_sample": {
+      "raw": 116,
+      "supportedByCurrentFormat": 116,
+      "stillMissing": 0
+    }
+  },
+  "notMeasured": [
+    "independent human POS correctness",
+    "independent human major-sense correctness",
+    "exhaustive common-sense completeness",
+    "all-corpus semantic merge errors"
+  ]
+}

@@ -7,7 +7,7 @@ export function dictionaryChinese(text: string): string {
   // Preserve quoted code verbatim. English, IPA, headwords, source identifiers and user notes are not conversion targets.
   const converted = text
     .split(/(`{1,3}[\s\S]*?`{1,3})/g)
-    .map((part) => (part.startsWith("`") ? part : mainland(part)))
+    .map((part) => (part.startsWith("`") ? part : mainland(part).replace(/([\p{Script=Han}]+)\s*\/\s*\1(?=[，,;；、\s]|$)/gu,"$1")))
     .join("");
   const variants = converted.split(/\s*\/\s*/);
   return variants.length === 2 && variants[0] === variants[1] ? variants[0] : converted;

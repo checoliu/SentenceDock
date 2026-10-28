@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {PictureInPictureSession,documentPipAPI,type DocumentPipAPI} from '../pip';
 import {normalizeWord,type WordCard} from '../domain';
@@ -19,7 +19,8 @@ export function FloatingLearning(props:FloatingProps){
  const sizeRequest=useRef<{width:number;height:number;expanded:boolean}|null>(null);
  const latestApi=useRef(props.api);latestApi.current=props.api;
  useEffect(()=>{const value=new PictureInPictureSession(window,next=>{setChild(next);setLifecycle(next?'独立悬浮窗已打开。':'独立悬浮窗已关闭；网页内学习面板仍可使用。');},{requestWindow:options=>{const api=latestApi.current??documentPipAPI(window);if(!api)return Promise.reject(new Error('此浏览器不支持独立悬浮窗，网页内学习面板仍可使用。'));return api.requestWindow(options);}});session.current=value;return()=>{value.dispose();session.current=null;};},[]);
- useEffect(()=>{
+ // Install keyboard ownership before the portal can receive its first user event.
+ useLayoutEffect(()=>{
   if(!child)return;
   child.document.querySelector<HTMLButtonElement>('[data-pip-close]')?.focus({preventScroll:true});
   const key=(event:KeyboardEvent)=>{

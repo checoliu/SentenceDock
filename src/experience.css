@@ -267,3 +267,21 @@
  .product-v038 .accent-pair{gap:6px}
 }
 @media(pointer:coarse){.product-v038 .panel-header .icon-button{width:44px;height:44px;min-height:44px}}
+
+/* Keep short-lived feedback in the unused end of the mobile brand bar. */
+@media(max-width:700px){
+ .product-v038 .toast,.product-v038.word-open .toast,body:has(.experience-dock .mini-learning-card:not(.closing)) .product-v038 .toast{top:calc(6px + env(safe-area-inset-top));bottom:auto;left:auto;right:10px;transform:none;max-width:calc(100vw - 230px);padding:4px 6px;gap:4px;font-size:11px;line-height:1.25}
+}
+/* Empty collections and download consent need hierarchy, not nested cards. */
+.product-v038[data-view=library] .large-empty,.product-v038[data-view=review] .large-empty{background:transparent;border:0}
+.product-v038 .speech-settings .speech-download{background:transparent;padding:4px 0;margin:12px 0 16px}
+/* Saved words retain a subtle surface rather than a decorative underline. */
+.product-v038 .word-token.saved:not(.selected){background:#eef3e9;box-shadow:none;border-radius:4px}
+
+/* At short tablet-sized viewports reserve the space beside the inspector for feedback. */
+@media(min-width:701px) and (max-width:1100px) and (max-height:600px){
+ .product-v038.word-open .toast,body:has(.experience-dock .mini-learning-card:not(.closing)) .product-v038 .toast{top:auto;bottom:8px;left:auto;right:8px;transform:none;max-width:calc((100vw - 204px - 340px)/2 - 8px);width:max-content;padding:6px 8px;gap:4px;font-size:12px;line-height:1.3}
+ .product-v038 .toast svg{display:none}
+}
+
+@media(max-width:350px){.product-v038 .toast svg{display:none}}

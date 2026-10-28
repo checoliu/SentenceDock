@@ -30,3 +30,11 @@ it('cannot download while offline and cannot autoplay while preparing',async()=>
 it('respects disabled idle preparation even with earlier automatic-download permission',async()=>{
  localStorage.setItem(PREPARATION_PERMISSION_KEY,'allow');state.preferences={...DEFAULT_SPEECH,consent:true,preload:false};render(<LocalSpeechPreparation word="word"/>);await waitFor(()=>expect(player.refreshModelCache).toHaveBeenCalled());expect(player.enableKokoro).not.toHaveBeenCalled();
 });
+it('keeps download facts visible before consent and puts cache limits behind a disclosure',async()=>{
+ render(<LocalSpeechPreparation word="word"/>);
+ const summary=await screen.findByText(/92\.4 MB/);
+ expect(summary.textContent).toMatch(/28 MB/);expect(summary.textContent).toMatch(/Hugging Face/);expect(summary.textContent).toMatch(/联网/);expect(summary.textContent).toMatch(/文字不上传/);
+ const disclosure=screen.getByText('离线与缓存说明').closest('details')!;expect(disclosure.open).toBe(false);
+ fireEvent.click(screen.getByText('离线与缓存说明'));expect(disclosure.open).toBe(true);expect(screen.getByText(/清理缓存后可能需要重新下载/)).toBeTruthy();
+ expect(player.enableKokoro).not.toHaveBeenCalled();expect(screen.getByRole('button',{name:'允许下载并自动准备'})).toBeTruthy();expect(screen.getByRole('button',{name:'暂不启用'})).toBeTruthy();
+});

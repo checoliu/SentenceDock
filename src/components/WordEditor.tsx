@@ -198,7 +198,6 @@ export function WordEditor({
   const hasExamples=learningDetails?.entries.some(e=>e.senses.some(s=>s.examples.some(example=>example.text.trim()!==primaryExample?.text.trim())));
   const hasEnglish=learningDetails?.entries.some(e=>e.senses.length);
   const rootWords=[...new Set([...(model.inflections.map(f=>f.root)),...(details?.lemmas??[]),...(lemma&&normalizeWord(lemma)!==normalizeWord(selection.word)?[lemma]:[])])].filter(w=>validLearningText(w)&&normalizeWord(w)!==normalizeWord(selection.word));
-  const hasExtensions=hasExtendedLearning(learningDetails)||rootWords.length>0||Boolean(result?.expansions.length);
   const forms=inflectionLabels(model.inflections);
   const formNote=forms.length?forms.map(f=>f.root+' · '+f.label).join('；'):rootWords.join(' / ');
   const automatic=result?dictionaryMeaning(result,details,selection.sentence):'';
@@ -214,7 +213,7 @@ export function WordEditor({
         {loading&&<p role="status" className="lookup-state">正在读取本机词典…</p>}
         {error&&<div role="alert"><p>{error}</p><button type="button" className="text-button" onClick={()=>setAttempt(n=>n+1)}>重试词典</button></div>}
         {!loading&&!error&&model.missingChinese&&<p className="missing-meaning">未收录可靠中文释义，请手动填写。</p>}
-        {(groups.length>0||model.manual.trim()||savedMeaning)&&<section className="knowledge-section chinese-definitions" aria-label="离线词典结果">
+        {(groups.length>0||model.manual.trim()||savedMeaning)&&<section className={"knowledge-section chinese-definitions"+(groups.some(g=>g.senses.some(s=>s.gloss.length>28))||groups.reduce((n,g)=>n+g.senses.length,0)>5?" dense-definitions":"")} aria-label="离线词典结果">
           <h3>中文释义</h3>
           {model.manual.trim()&&<div className="saved-chinese"><strong>我的释义</strong><p>{model.manual}</p></div>}
           {savedMeaning&&<div className="saved-chinese" aria-label="已保存的学习释义"><strong>已保存释义</strong><p>{savedMeaning}</p></div>}
@@ -230,15 +229,16 @@ export function WordEditor({
           {selection.sentence.trim()&&<PronounceButton word={selection.sentence} compact quietPreparation/>}
           {detailsError&&<p role="status" className="knowledge-note">扩展资料暂时不可用，已有词库与手动编辑仍可使用。</p>}
           {model.context&&<ContextExplanation details={learningDetails} sentence={selection.sentence} showProvenance={false}/>}
-          {hasEnglish&&<EnglishDefinitions details={learningDetails} showProvenance={false}/>}
-          {hasExamples&&<DictionaryExamples details={learningDetails} showProvenance={false} excludeText={primaryExample?.text}/>}
-          {hasExtensions&&<details className="knowledge-section supplementary"><DisclosureSummary>原形与拓展</DisclosureSummary>
+          {(rootWords.length>0||Boolean(result?.expansions.length))&&<details className="knowledge-section supplementary"><DisclosureSummary>原形与拓展</DisclosureSummary>
             {rootWords.length>0&&<p className="word-lemma">词典原形候选：<strong>{rootWords.join(' / ')}</strong></p>}
             {result?.expansions.length? <p>缩写展开：{result.expansions.join(' / ')}{result.expansions.length>1?'（存在歧义）':''}</p>:null}
-            {hasExtendedLearning(learningDetails)&&<ExtendedLearning details={learningDetails} showProvenance={false} onPhrase={async phrase=>{
+          </details>}
+          {hasExtendedLearning(learningDetails)&&<ExtendedLearning details={learningDetails} inline showProvenance={false} onPhrase={async phrase=>{
               const now=Date.now(),found=await lookup(phrase,selection.sentence).catch(()=>null);
               await onSave({id:normalizeWord(phrase),original:phrase,lemma:normalizeWord(phrase),meaning:found?dictionaryMeaning(found):'',meaningOrigin:'dictionary',dictionarySource:'Wiktionary contributors; CC BY-SA 4.0',sentence:selection.sentence,sourceTitle:selection.sourceTitle,status:'new',createdAt:now,updatedAt:now,dueAt:now,reviews:0});
-            }}/>}</details>}
+            }}/>}
+          {hasEnglish&&<details className="knowledge-section"><DisclosureSummary>英文释义</DisclosureSummary><EnglishDefinitions details={learningDetails} showProvenance={false} heading={false}/></details>}
+          {hasExamples&&<details className="knowledge-section"><DisclosureSummary>更多词典例句</DisclosureSummary><DictionaryExamples details={learningDetails} showProvenance={false} excludeText={primaryExample?.text} heading={false}/></details>}
           <details className="knowledge-section manual-notes"><DisclosureSummary>{groups.length||model.manual?'编辑释义与学习状态':'添加中文释义'}</DisclosureSummary>
             <label className="field-label" htmlFor="lemma">词形 / 原形 <span>可手动修正</span></label>
             <input id="lemma" required value={lemma} maxLength={100} onChange={e=>{manualLemma.current=true;setLemma(e.target.value);}}/>

@@ -1,3 +1,4 @@
+import {useId,useRef,useState} from 'react';
 import {Icon} from './Icon';
 import {DisclosureSummary} from './DisclosureSummary';
 import {cleanLearningDetails,validLearningText} from '../word-presentation';
@@ -18,8 +19,9 @@ function rows(details: WordDetails) {
   );
 }
 export function EnglishDefinitions({
-  details, showProvenance=true,
+  details, showProvenance=true, heading=true,
 }: {
+  heading?:boolean;
   showProvenance?:boolean;
   details: WordDetails | null;
 }) {
@@ -44,7 +46,7 @@ export function EnglishDefinitions({
   );
   return (
     <section className="knowledge-section" aria-label="英文释义">
-      <h3>英文释义</h3>
+      {heading&&<h3>英文释义</h3>}
       <ol className="english-definitions">{first.map(render)}</ol>
       {rest.length > 0 && (
         <details>
@@ -96,8 +98,9 @@ export function sourceTranslation(
     ?.translation;
 }
 export function DictionaryExamples({
-  details, showProvenance=true, excludeText="",
+  details, showProvenance=true, excludeText="", heading=true,
 }: {
+  heading?:boolean;
   showProvenance?:boolean;
   excludeText?:string;
   details: WordDetails | null;
@@ -121,7 +124,7 @@ export function DictionaryExamples({
   );
   return (
     <section className="knowledge-section" aria-label="词典例句">
-      <h3>词典例句</h3>
+      {heading&&<h3>词典例句</h3>}
       <ol className="dictionary-examples">{all.slice(0, 3).map(render)}</ol>
       {all.length > 3 && (
         <details>
@@ -132,7 +135,19 @@ export function DictionaryExamples({
     </section>
   );
 }
-export function ExtendedLearning({ details,onPhrase,showProvenance=true }: { details: WordDetails | null;onPhrase?:(word:string)=>void;showProvenance?:boolean }) {
+function ConnectionTabs({phrases,derived,onPhrase,showProvenance}:{phrases:NonNullable<LexicalEntry['phrases']>;derived:ReturnType<typeof rows>;onPhrase?:(word:string)=>void;showProvenance:boolean}){
+ const available=[...(phrases.length?[{id:'phrases',label:'词组搭配'}]:[]),...(derived.length?[{id:'derived',label:'派生词'}]:[])];
+ const [chosen,setChosen]=useState('phrases'),id=useId(),buttons=useRef<(HTMLButtonElement|null)[]>([]);
+ const active=available.some(t=>t.id===chosen)?chosen:available[0]?.id;
+ if(!available.length)return null;
+ return <section className="learning-connections" aria-label="词组与派生关联">{available.length===1?<h4 id={id+'-'+active} className="single-connection-label">{available[0].label}</h4>:<div role="tablist" aria-label="拓展资料分类" className="connection-tabs">{available.map((tab,i)=><button type="button" role="tab" id={id+'-'+tab.id} aria-controls={id+'-panel'} aria-selected={tab.id===active} tabIndex={tab.id===active?0:-1} key={tab.id} ref={node=>{buttons.current[i]=node;}} onClick={()=>setChosen(tab.id)} onKeyDown={event=>{
+  const next=event.key==='ArrowRight'?(i+1)%available.length:event.key==='ArrowLeft'?(i+available.length-1)%available.length:event.key==='Home'?0:event.key==='End'?available.length-1:-1;
+  if(next>=0){event.preventDefault();setChosen(available[next].id);buttons.current[next]?.focus();}
+ }}>{tab.label}</button>)}</div>}<div role={available.length>1?"tabpanel":"region"} id={id+'-panel'} aria-labelledby={id+'-'+active} tabIndex={0} className="connection-content">
+ {active==='phrases'?<ul className="connection-phrases">{phrases.map(p=><li key={p.word}><div><strong>{p.word}</strong>{onPhrase&&<button type="button" className="text-button" onClick={()=>onPhrase(p.word)}>收藏短语</button>}</div><p>{p.definition}</p>{showProvenance&&<small>{DETAIL_SOURCES[p.source].name}</small>}</li>)}</ul>:<div>{derived.map(({entry,sense})=><div className="relation-sense" key={sense.id}><p>{sense.definition}</p><p className="derived-words">{sense.derived.join(' · ')}</p>{showProvenance&&<small>{entry.word} · {source(entry)}</small>}</div>)}</div>}
+ </div></section>;
+}
+export function ExtendedLearning({ details,onPhrase,showProvenance=true,inline=false }: { details: WordDetails | null;onPhrase?:(word:string)=>void;showProvenance?:boolean;inline?:boolean }) {
   if (!details) return null;
   details=cleanLearningDetails(details);
   const all = rows(details);
@@ -177,23 +192,11 @@ export function ExtendedLearning({ details,onPhrase,showProvenance=true }: { det
     positive: "原级",
     Singular: "单数",
   };
+  const Container=inline?"section":"details";
   return (
-    <details className="knowledge-section extended-learning">
-      <DisclosureSummary>拓展学习</DisclosureSummary>
-      {phrases.length > 0 && (
-        <section>
-          <h4>词典词组与搭配</h4>
-          <ul>
-            {phrases.map((p) => (
-              <li key={p.word}>
-                <strong>{p.word}</strong>{onPhrase&&<button type="button" className="text-button" onClick={()=>onPhrase(p.word)}>收藏短语</button>}
-                <p>{p.definition}</p>
-                {showProvenance&&<small>{DETAIL_SOURCES[p.source].name}</small>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+    <Container className="knowledge-section extended-learning">
+      {inline?<h3>拓展学习</h3>:<DisclosureSummary>拓展学习</DisclosureSummary>}
+      <ConnectionTabs key={details.query} phrases={phrases} derived={derived} onPhrase={onPhrase} showProvenance={showProvenance}/>
       {relations.length > 0 && (
         <details>
           <DisclosureSummary>近义词与反义词</DisclosureSummary>
@@ -241,21 +244,7 @@ export function ExtendedLearning({ details,onPhrase,showProvenance=true }: { det
           </dl>
         </section>
       )}
-      {(derived.length > 0 || roots.length > 0) && (
-        <details>
-          <DisclosureSummary>派生词与词族</DisclosureSummary>
-          {roots.length > 0 && (
-            <p>词源关系：{roots.join(" · ")}{showProvenance?"（Wiktionary）":""}</p>
-          )}
-          {derived.map(({ entry, sense }) => (
-            <div className="relation-sense" key={sense.id}>
-              <p>{sense.definition}</p>
-              <p>{sense.derived.join(" · ")}</p>
-              {showProvenance&&<small>{entry.word} · {source(entry)}</small>}
-            </div>
-          ))}
-        </details>
-      )}
+      {roots.length>0&&<details><DisclosureSummary>词源关联</DisclosureSummary><p>{roots.join(' · ')}</p>{showProvenance&&<small>Wiktionary 词源链接；不作为词根拆解或构词解释。</small>}</details>}
       {frames.length > 0 && (
         <details>
           <DisclosureSummary>语法与常见用法</DisclosureSummary>
@@ -275,7 +264,7 @@ export function ExtendedLearning({ details,onPhrase,showProvenance=true }: { det
           ))}
         </details>
       )}
-    </details>
+    </Container>
   );
 }
 export function DictionarySources({ word }: { word: string }) {

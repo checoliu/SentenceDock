@@ -142,9 +142,9 @@ it("full card presents sourced sections while preserving manual meaning and the 
       })}
     />,
   );
-  await screen.findByRole("heading", { name: "英文释义" });
+  await screen.findByText("英文释义");
   expect(screen.getByText("例句").closest("details").open).toBe(true);
-  expect(screen.getByRole("heading", { name: "词典例句" })).toBeTruthy();
+  expect(screen.getByText("更多词典例句")).toBeTruthy();
   expect(screen.getByText("拓展学习").closest("details").open).toBe(false);
   expect(screen.getByLabelText(/中文释义/).value).toBe("我的保留筆記與學習");
   fireEvent.click(screen.getByRole("button", { name: "保存修改" }));

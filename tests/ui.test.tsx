@@ -81,6 +81,7 @@ describe("real learning interactions", () => {
     fireEvent.click(
       await screen.findByRole("button", { name: "学习单词 Curiosity" }),
     );
+    fireEvent.click(await screen.findByRole("button", {name:"展开完整词卡"}));
     fireEvent.change(screen.getByLabelText(/中文释义/), {
       target: { value: "好奇心" },
     });

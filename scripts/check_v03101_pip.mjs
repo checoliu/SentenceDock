@@ -1,6 +1,6 @@
 // Native Document PiP page targets inside our own headless Chrome only.
 import{writeFile}from'node:fs/promises';import assert from'node:assert/strict';
-const{chromium}=await import(process.env.SENTENCEDOCK_PLAYWRIGHT||'playwright'),base='http://127.0.0.1:4186',out='docs/screenshots/v03101';
+const{chromium}=await import(process.env.SENTENCEDOCK_PLAYWRIGHT||'playwright'),base='http://127.0.0.1:4186',out=process.env.SENTENCEDOCK_SCREENSHOT_DIR??'docs/screenshots/v03101';
 const b=await chromium.launch({channel:'chrome',headless:true,args:['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost']}),r={browser:await b.version(),checks:{},layouts:[],pipLayouts:[],errors:[],external:[]};
 async function isolated(){const c=await b.newContext({viewport:null});c.on('page',p=>p.on('pageerror',e=>r.errors.push(e.message)));c.on('request',req=>{if(new URL(req.url()).origin!==base)r.external.push(req.url());});return c;}
 const c=await isolated();let p,pip;
@@ -25,5 +25,5 @@ try{
  for(const width of[320,390,768,1100,1440]){await p.setViewportSize({width,height:1000});for(const page of['阅读空间','字幕学习','我的词库','每日复习','数据与设置']){await p.getByRole('button',{name:page,exact:true}).click();const s=await p.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth}));assert.ok(s.scrollWidth<=s.width,page+' overflow '+width);r.layouts.push({page,...s});if(page==='阅读空间'||page==='字幕学习')await p.screenshot({path:`${out}/final-${page==='阅读空间'?'reader':'capture'}-${width}.png`,fullPage:true});}}
  const unsupported=await isolated();await unsupported.addInitScript(()=>Object.defineProperty(window,'documentPictureInPicture',{value:undefined,configurable:true}));const up=await unsupported.newPage();await up.goto(base);await up.getByRole('button',{name:'字幕学习',exact:true}).click();await up.getByRole('button',{name:'开启独立悬浮窗',exact:true}).click();await up.getByText(/此浏览器不支持独立悬浮窗，网页内学习面板仍可使用/).waitFor();assert.equal(await up.getByRole('button',{name:'展开迷你学习卡'}).count(),1);await unsupported.close();r.checks.unsupportedInlineFallback=true;
  assert.deepEqual(r.errors,[]);assert.deepEqual(r.external,[]);
-}catch(e){r.failure=e.stack;if(p&&!p.isClosed())await p.screenshot({path:out+'/pip-failure-main.png',fullPage:true});if(pip&&!pip.isClosed())await pip.screenshot({path:out+'/pip-failure-child.png'});throw e;}finally{await writeFile('docs/V03101-pip-browser.json',JSON.stringify(r,null,2)+'\n');await b.close();}
+}catch(e){r.failure=e.stack;if(p&&!p.isClosed())await p.screenshot({path:out+'/pip-failure-main.png',fullPage:true});if(pip&&!pip.isClosed())await pip.screenshot({path:out+'/pip-failure-child.png'});throw e;}finally{await writeFile(process.env.SENTENCEDOCK_PIP_REPORT??'docs/V03101-pip-browser.json',JSON.stringify(r,null,2)+'\n');await b.close();}
 console.log('Native headless Document PiP page: word/sentence saves, live sync, keyboard, 6 sizes, failure/retry, 25 main layouts.');

@@ -109,7 +109,7 @@ export function Reader({
             <Icon name="plus" size={16} />
             新建材料
           </button>
-          <span className="reader-help"><HelpTip label="点词学习说明">悬浮或聚焦单词查看简要释义；点击打开完整词卡。</HelpTip></span>
+          <span className="reader-help"><HelpTip label="点词学习说明">悬浮或聚焦单词查看简要释义；点击查看简要释义，可继续展开完整词卡。</HelpTip></span>
         </div>
         {editing ? (
           <div className="editor-card">

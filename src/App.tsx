@@ -78,7 +78,7 @@ export default function App() {
   const capturingPrep=view==="capture"&&!selection;
   const stableKeywords=capturingPrep?tokenize(draftFragment||latestComplete?.text||"").filter(t=>t.word&&t.text.length>=5).sort((a,b)=>b.text.length-a.text.length).slice(0,2).map(t=>t.text):[];
   useSpeechPreparation(stableKeywords,capturingPrep?latestComplete?.text:undefined);
-  async function sentenceAction(operation:()=>Promise<void>){try{await operation();setSentences(await sentenceStore.all());setToast("句子本已保存到本机");return true;}catch(error){setError(error instanceof Error?error.message:"句子本保存失败，请保留当前内容。");return false;}}
+  async function sentenceAction(operation:()=>Promise<void>){try{await operation();setSentences(await sentenceStore.all());setToast("句子已保存");return true;}catch(error){setError(error instanceof Error?error.message:"句子本保存失败，请保留当前内容。");return false;}}
   function collectSentence(row:HistorySentence):Promise<boolean>{
     const key=row.source+"|"+row.text;
     const pending=collectingSentences.current.get(key);if(pending)return pending;
@@ -162,7 +162,7 @@ export default function App() {
     return action(async () => {
       await learningStore.saveDocument(doc);
       setCurrent(doc);
-    }, "阅读材料已保存在本机");
+    }, "阅读已保存");
   }
   async function review(w: WordCard, status: Mastery) {
     await action(
@@ -312,7 +312,7 @@ export default function App() {
                   }
                 />
               )}
-              {captureVisited&&<div hidden={view!=="capture"} className="capture-host"><CaptureStudio onFreeze={()=>{historyModel.current.flush("freeze");refreshHistory();}} onSubtitle={handleSubtitle} onObservation={observe} onEnd={endHistory} onReadExcerpts={()=>{setReadingTab("subtitles");navigate("reader");}} renderFloating={props=><FloatingLearning {...props} onCloseWord={()=>setSelection(null)} onReturnToMain={()=>{setReadingTab("subtitles");setView("reader");}} subtitle={studySubtitle} historyActions={historyActions} selection={selection} words={words} busy={busy} onSelect={setSelection} onSave={word=>action(()=>learningStore.saveWord(word),"词卡已保存到我的词库")}/>}/></div>}
+              {captureVisited&&<div hidden={view!=="capture"} className="capture-host"><CaptureStudio onFreeze={()=>{historyModel.current.flush("freeze");refreshHistory();}} onSubtitle={handleSubtitle} onObservation={observe} onEnd={endHistory} onReadExcerpts={()=>{setReadingTab("subtitles");navigate("reader");}} renderFloating={props=><FloatingLearning {...props} onCloseWord={()=>setSelection(null)} onReturnToMain={()=>{setReadingTab("subtitles");setView("reader");}} subtitle={studySubtitle} historyActions={historyActions} selection={selection} words={words} busy={busy} onSelect={setSelection} onSave={word=>action(()=>learningStore.saveWord(word),"词卡已保存")}/>}/></div>}
               {view === "library" && (
                 <Library
                   words={words}
@@ -370,6 +370,7 @@ export default function App() {
         <WordPanel
           selection={selection}
           inlineContext={view==="reader"}
+          previewFirst={view==="reader"&&readingTab==="articles"}
           subtitle={undefined}
           onSubtitleSelect={setSelection}
           existing={words.find(
@@ -377,8 +378,8 @@ export default function App() {
           )}
           busy={busy}
           onSave={(w) => {
-            if(w.id!==normalizeWord(selection?.word??"")&&words.some(old=>old.id===w.id)){setToast("该短语已收藏，保留原有笔记");return Promise.resolve(true);}
-            return action(() => learningStore.saveWord(w), "词卡已保存到我的词库");
+            if(w.id!==normalizeWord(selection?.word??"")&&words.some(old=>old.id===w.id)){setToast("短语已收藏，笔记保留");return Promise.resolve(true);}
+            return action(() => learningStore.saveWord(w), "词卡已保存");
           }}
           onClose={() => setSelection(null)}
         />

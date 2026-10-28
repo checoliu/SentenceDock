@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import{afterEach,expect,it,vi}from'vitest';
+import{useState}from'react';
 import{cleanup,fireEvent,render,screen,waitFor,within}from'@testing-library/react';
 import{PictureInPictureSession}from'../src/pip';import{FloatingLearning}from'../src/components/FloatingLearning';
 const frames:HTMLIFrameElement[]=[];afterEach(()=>{cleanup();frames.splice(0).forEach(f=>f.remove());vi.restoreAllMocks();});
@@ -21,3 +22,36 @@ it('shows a paused capture as paused instead of claiming live recognition',async
 it('sizes the requested content area instead of shrinking it by the native window frame',async()=>{const w=child();Object.defineProperties(w,{innerWidth:{value:300},outerWidth:{value:320},innerHeight:{value:200},outerHeight:{value:230}});const s=new PictureInPictureSession(window,()=>{},{requestWindow:async()=>w});await s.open();expect(s.resize(true)?.requested).toEqual({width:428,height:292});expect(w.resizeTo).toHaveBeenLastCalledWith(448,322);s.dispose();});
 
 it('preserves the native outer aspect ratio under Chrome area constraints without unactivated retries',async()=>{const w=child();let width=300,height=200,outerWidth=320,outerHeight=230;Object.defineProperties(w,{innerWidth:{get:()=>width},innerHeight:{get:()=>height},outerWidth:{get:()=>outerWidth},outerHeight:{get:()=>outerHeight}});vi.mocked(w.resizeTo).mockImplementation((x,y)=>{const scale=Math.min(1,Math.sqrt(320*230/(x*y)));outerWidth=Math.round(x*scale);outerHeight=Math.round(y*scale);width=outerWidth-20;height=outerHeight-30;});const s=new PictureInPictureSession(window,()=>{},{requestWindow:async()=>w});await s.open();s.resize(true);expect(w.resizeTo).toHaveBeenCalledOnce();expect(w.innerWidth).toBeGreaterThanOrEqual(299);expect(w.innerHeight).toBeGreaterThanOrEqual(199);s.dispose();});
+
+it('handles Escape as soon as the portal becomes interactive, before a later passive-effect turn',async()=>{
+ const w=child(),closeWord=vi.fn();
+ let resolve!:(value:Window)=>void;
+ const observed=new Promise<void>(done=>{
+  const observer=new MutationObserver(()=>{
+   if(!w.document.querySelector('.pip-root'))return;
+   observer.disconnect();
+   w.document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+   done();
+  });
+  observer.observe(w.document.body,{childList:true,subtree:true});
+ });
+ render(<FloatingLearning {...props} onCloseWord={closeWord} selection={{word:'love',sentence:props.subtitle.text,sourceTitle:'Test'}} api={{requestWindow:()=>new Promise<Window>(r=>resolve=r)}}/>);
+ fireEvent.click(screen.getByRole('button',{name:'开启独立悬浮窗'}));resolve(w);await observed;
+ expect(closeWord).toHaveBeenCalledOnce();expect(w.close).not.toHaveBeenCalled();
+});
+
+it('repeated PiP sessions keep Escape ownership, restore focus, and detach document listeners',async()=>{
+ for(let i=0;i<20;i++){
+  const w=child(),remove=vi.spyOn(w.document,'removeEventListener');
+  function Harness(){const [selection,setSelection]=useState({word:'love',sentence:props.subtitle.text,sourceTitle:'Test'} as typeof props.selection|{word:string;sentence:string;sourceTitle:string});return <FloatingLearning {...props} selection={selection} onCloseWord={()=>setSelection(null)} api={{requestWindow:async()=>w}}/>;}
+  const view=render(<Harness/>),trigger=screen.getByRole('button',{name:'开启独立悬浮窗'});trigger.focus();fireEvent.click(trigger);
+  await waitFor(()=>expect(w.document.querySelector('[data-pip-close]')).toBeTruthy());
+  fireEvent.keyDown(w.document.body,{key:'Escape',isComposing:true});expect(w.close).not.toHaveBeenCalled();
+  fireEvent.keyDown(w.document.body,{key:'Escape'});expect(w.close).not.toHaveBeenCalled();
+  expect(w.document.activeElement?.textContent).toBe('love');
+  fireEvent.keyDown(w.document.body,{key:'Escape'});expect(w.close).toHaveBeenCalledOnce();
+  await waitFor(()=>expect(document.activeElement).toBe(trigger));
+  expect(remove.mock.calls.some(([event])=>event==='keydown')).toBe(true);
+  view.unmount();w.frameElement?.remove();
+ }
+});

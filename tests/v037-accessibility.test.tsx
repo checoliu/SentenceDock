@@ -79,3 +79,13 @@ describe('word card positioning and focus',()=>{
  });
  it('does not scroll the desktop page when focusing a card',()=>{const t=setup();vi.stubGlobal('innerWidth',1440);t.open();expect(t.scroll).not.toHaveBeenCalled();});
 });
+it('does not push the selected word down to avoid a toast at the bottom of a short viewport',()=>{
+ vi.stubGlobal('innerWidth',720);vi.stubGlobal('innerHeight',456);vi.stubGlobal('matchMedia',vi.fn(()=>({matches:true})));
+ const scroll=vi.fn();Object.defineProperty(Element.prototype,'scrollIntoView',{configurable:true,writable:true,value:scroll});
+ const props={busy:false,onSave:vi.fn(async()=>true),onClose:vi.fn()};
+ const selection={word:'useful',sentence:word.sentence,sourceTitle:word.sourceTitle};
+ const content=(selected:typeof selection|null)=><div className="product-v038"><div className="toast">保存成功</div><button>阅读原词</button><WordPanel {...props} selection={selected}/></div>;
+ const view=render(content(null)),trigger=screen.getByRole('button',{name:'阅读原词'}),panel=view.container.querySelector('.word-panel')!,toast=view.container.querySelector('.toast')!;
+ vi.spyOn(trigger,'getBoundingClientRect').mockReturnValue(new DOMRect(260,80,70,20));vi.spyOn(panel,'getBoundingClientRect').mockReturnValue(new DOMRect(220,200,340,250));vi.spyOn(toast,'getBoundingClientRect').mockReturnValue(new DOMRect(600,410,110,35));
+ trigger.focus();vi.spyOn(trigger,'matches').mockReturnValue(false);view.rerender(content(selection));expect(scroll).not.toHaveBeenCalled();
+});

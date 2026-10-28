@@ -1,3 +1,4 @@
+import {useState} from 'react';
 import {useOwnedPlayback} from '../speech/use-owned-playback';
 import {
   setSpeechPreferences,
@@ -15,13 +16,16 @@ export function PronounceButton({
   label,
   controls = true,
   quietPreparation=false,
+  stayInWindow=false,
 }: {
   word: string;
   compact?: boolean;
   label?: string;
   controls?: boolean;
   quietPreparation?:boolean;
+  stayInWindow?:boolean;
 }) {
+  const [localNotice,setLocalNotice]=useState('');
   const state = useSpeech();
   const ready=useAudioReady(word);
   const active = state.activeText === word;
@@ -71,12 +75,12 @@ export function PronounceButton({
           title={action.hint}
           data-audio-ready={ready}
           disabled={action.action==="busy"}
-          onClick={() => {if(action.action==="settings"){openSpeechSettings();return;}if(action.action==="prepare")void playSpeech(word,undefined,{prepareOnly:true});else void playSpeech(word);}}
+          onClick={() => {if(action.action==="settings"){if(stayInWindow)setLocalNotice("本地发音未启用");else openSpeechSettings();return;}setLocalNotice("");if(action.action==="prepare")void playSpeech(word,undefined,{prepareOnly:true});else void playSpeech(word);}}
           aria-label={(action.action==="play"?"播放 ":action.action==="prepare"?"准备 ":action.label+"：") + word + " 的本地英语发音"}
         >
           <Icon name="volume" size={17} />
           {waiting&&<span className="speech-spinner" aria-hidden="true"/>}
-          {action.action==='play'?(active&&state.phase==='playing'?'重新播放':label??(compact?'朗读原句':'自然发音')):action.label}
+          {action.action==='play'?(active&&state.phase==='playing'?'重新播放':label??(compact?'朗读原句':'自然发音')):stayInWindow&&action.action==="settings"?"发音未启用":action.label}
         </button>
         {active && state.phase !== "idle" && (
           <button type="button" className="text-button" onClick={stopSpeech}>
@@ -85,9 +89,10 @@ export function PronounceButton({
         )}
       </div>
 
+      {localNotice&&action.action==="settings"&&<small role="status">{localNotice}</small>}
       {longWait&&<small role="status">{quietPreparation?"还需要一点时间":"正在本机准备，尚未播放。"}</small>}
       {active && state.message && (
-        <SpeechNotice message={state.message}/>
+        <SpeechNotice message={state.message} allowSettings={!stayInWindow}/>
       )}
     </div>
   );

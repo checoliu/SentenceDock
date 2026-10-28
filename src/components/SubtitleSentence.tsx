@@ -9,15 +9,17 @@ export interface SubtitleSnapshot {
 export function SubtitleSentence({
   subtitle,
   onSelect,
+  allowLiveSelection=false,
 }: {
   subtitle: SubtitleSnapshot;
   onSelect?: (selection: Selection) => void;
+  allowLiveSelection?:boolean;
 }) {
   return (
     <section className="subtitle-sentence" aria-label="当前字幕学习句子">
       <div className="dictionary-heading">
         <strong>
-          {subtitle.frozen ? "已冻结 · 点击单词" : "实时字幕 · 冻结后学习"}
+          {subtitle.frozen ? "已冻结 · 点击单词" : allowLiveSelection ? "实时字幕 · 点击查词" : "实时字幕 · 冻结后学习"}
         </strong>
       </div>
       {subtitle.text ? (
@@ -31,7 +33,7 @@ export function SubtitleSentence({
                   className="word-token"
                   type="button"
                   key={j}
-                  disabled={!subtitle.frozen}
+                  disabled={!subtitle.frozen&&!allowLiveSelection}
                   aria-label={"学习字幕单词 " + token.text}
                   onClick={() =>
                     onSelect?.({

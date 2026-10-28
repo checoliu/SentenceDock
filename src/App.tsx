@@ -73,7 +73,8 @@ export default function App() {
   useEffect(()=>{const timer=setInterval(refreshHistory,2000);return()=>clearInterval(timer);},[refreshHistory]);
   const selectedHistory=history.find(row=>row.id===historyId);
   const latestComplete=history.find(row=>row.quality!=="fragment");
-  const currentSentence=selectedHistory??latestComplete;
+  // History deduplication must not pin the live window to an older sentence.
+  const currentSentence=selectedHistory;
   const studySubtitle=currentSentence?{text:currentSentence.text,frozen:true,sourceTitle:currentSentence.source}:subtitle;
   const capturingPrep=view==="capture"&&!selection;
   const stableKeywords=capturingPrep?tokenize(draftFragment||latestComplete?.text||"").filter(t=>t.word&&t.text.length>=5).sort((a,b)=>b.text.length-a.text.length).slice(0,2).map(t=>t.text):[];
@@ -250,7 +251,7 @@ export default function App() {
             <span>数据与设置</span>
           </button>
           <div className="sidebar-version">
-            <i /> 本地优先 <span>V0.3.11</span>
+            <i /> 本地优先 <span>V0.3.12</span>
           </div>
         </div>
       </aside>
@@ -312,7 +313,7 @@ export default function App() {
                   }
                 />
               )}
-              {captureVisited&&<div hidden={view!=="capture"} className="capture-host"><CaptureStudio onFreeze={()=>{historyModel.current.flush("freeze");refreshHistory();}} onSubtitle={handleSubtitle} onObservation={observe} onEnd={endHistory} onReadExcerpts={()=>{setReadingTab("subtitles");navigate("reader");}} renderFloating={props=><FloatingLearning {...props} onCloseWord={()=>setSelection(null)} onReturnToMain={()=>{setReadingTab("subtitles");setView("reader");}} subtitle={studySubtitle} historyActions={historyActions} selection={selection} words={words} busy={busy} onSelect={setSelection} onSave={word=>action(()=>learningStore.saveWord(word),"词卡已保存")}/>}/></div>}
+              {captureVisited&&<div hidden={view!=="capture"} className="capture-host"><CaptureStudio onFreeze={()=>{historyModel.current.flush("freeze");refreshHistory();}} onSubtitle={handleSubtitle} onObservation={observe} onEnd={endHistory} onReadExcerpts={()=>{setReadingTab("subtitles");navigate("reader");}} renderFloating={props=><FloatingLearning {...props} inlineVisible={view==="capture"} onCloseWord={()=>setSelection(null)} onReturnToMain={()=>{setReadingTab("subtitles");setView("reader");}} subtitle={studySubtitle} historyActions={historyActions} selection={selection} words={words} busy={busy} onSelect={setSelection} onSave={word=>action(()=>learningStore.saveWord(word),"词卡已保存")}/>}/></div>}
               {view === "library" && (
                 <Library
                   words={words}

@@ -70,9 +70,9 @@ it('collects the current structured row with its original fragment provenance',a
  fireEvent.click(screen.getByRole('button',{name:'开启独立悬浮窗'}));await waitFor(()=>expect(pip.document.body.textContent).toContain('again'));fireEvent.click(within(pip.document.body).getByRole('button',{name:'展开独立悬浮窗'}));
  fireEvent.click(within(pip.document.body).getByRole('button',{name:'收藏当前句子'}));expect(save).toHaveBeenCalledWith(row);
 });
-it('returns the mini-card to the actual main reader editor instead of only closing the child',async()=>{
- vi.spyOn(window,'focus').mockImplementation(()=>{});const pip=fakeWindow(),returnToMain=vi.fn();render(<FloatingLearning state={{phase:'frozen',text:'We love English.',error:'',notice:'',accepted:1}} subtitle={{text:'We love English.',frozen:true,sourceTitle:'Test'}} selection={{word:'love',sentence:'We love English.',sourceTitle:'Test'}} words={[]} busy={false} onSelect={vi.fn()} onSave={vi.fn(async()=>true)} onFreeze={vi.fn()} onResume={vi.fn()} onReturnToMain={returnToMain} api={{requestWindow:async()=>pip}}/>);
- fireEvent.click(screen.getByRole('button',{name:'开启独立悬浮窗'}));await waitFor(()=>expect(pip.document.body.textContent).toContain('在主页面编辑'));fireEvent.click(within(pip.document.body).getByRole('button',{name:'展开独立悬浮窗'}));fireEvent.click(within(pip.document.body).getByRole('button',{name:'在主页面编辑'}));expect(returnToMain).toHaveBeenCalledOnce();expect(pip.close).toHaveBeenCalledOnce();
+it('keeps compact lookup in the owned document without a main-page action',async()=>{
+ const pip=fakeWindow(),returnToMain=vi.fn();render(<FloatingLearning state={{phase:'frozen',text:'We love English.',error:'',notice:'',accepted:1}} subtitle={{text:'We love English.',frozen:true,sourceTitle:'Test'}} selection={{word:'love',sentence:'We love English.',sourceTitle:'Test'}} words={[]} busy={false} onSelect={vi.fn()} onSave={vi.fn(async()=>true)} onFreeze={vi.fn()} onResume={vi.fn()} onReturnToMain={returnToMain} api={{requestWindow:async()=>pip}}/>);
+ fireEvent.click(screen.getByRole('button',{name:'开启独立悬浮窗'}));await waitFor(()=>expect(pip.document.querySelector('.pip-root')).toBeTruthy());const q=within(pip.document.body);fireEvent.click(q.getByRole('button',{name:'展开独立悬浮窗'}));expect(q.getByRole('heading',{name:'love'})).toBeTruthy();expect(q.queryByRole('button',{name:'在主页面编辑'})).toBeNull();expect(returnToMain).not.toHaveBeenCalled();expect(pip.close).not.toHaveBeenCalled();
 });
 
 it('requests compact native dimensions and resizes the same child instead of reopening',async()=>{

@@ -47,10 +47,11 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  const escaped=key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  const perfect=new RegExp('\\b(?:have|has|had)\\s+'+escaped+'\\b','i').test(sentence)&&inflections.some(f=>f.pos==='verb'&&f.tags.includes('participle'));
  const progressive=new RegExp('\\b(?:am|is|are|was|were)\\s+'+escaped+'\\b','i').test(sentence)&&inflections.some(f=>f.pos==='verb'&&f.tags.includes('present'))&&!groups.some(g=>g.pos==='adj');
- const candidatePos=perfect||progressive?'verb':new RegExp('\\b(?:a|an|the)\\s+'+escaped+'\\s+[a-z]+','i').test(sentence)&&groups.some(g=>g.pos==='adj')?'adj':new RegExp('\\b'+escaped+'\\s+that\\b','i').test(sentence)&&evidence.kind==='grammar'?'verb':grammaticalCandidate(query,sentence,groups);
+ const repeatedQuery=(sentence.match(new RegExp('\\b'+escaped+'\\b','gi'))??[]).length>1;
+ const candidatePos=repeatedQuery?undefined:perfect||progressive?'verb':new RegExp('\\b(?:a|an|the)\\s+'+escaped+'\\s+[a-z]+','i').test(sentence)&&groups.some(g=>g.pos==='adj')?'adj':new RegExp('\\b'+escaped+'\\s+that\\b','i').test(sentence)&&evidence.kind==='grammar'?'verb':grammaticalCandidate(query,sentence,groups);
 
  rankMeanings(groups,cleaned,candidatePos);
- return {query,headword:query.trim(),groups,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
+ return {query,headword:query.trim(),groups,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
 }
 export function hasExtendedLearning(details:WordDetails|null){return !!details?.entries.some(e=>e.forms.length||e.related.length||e.phrases?.length||e.senses.some(s=>s.synonyms.length||s.antonyms.length||s.derived.length||s.frames.length));}
 
@@ -61,4 +62,15 @@ export function inflectionLabels(forms:ReturnType<typeof buildWordPresentation>[
 export function dictionaryCitation(result:DictionaryResult,details:WordDetails|null,sentence:string){
   const sources=[...new Set(buildWordPresentation(result,details,sentence).groups.flatMap(g=>g.senses.map(s=>s.sourceId)))].join("; ");
   return sources.length<=470?sources+"; CC BY-SA 4.0":"Wiktionary contributors; CC BY-SA 4.0; /dictionary/NOTICE.md; /dictionary/reliable-zh-v0353.json";
+}
+
+// Only source-verified inflections may suggest a stored lemma. A direct lexical
+// noun/adjective can coexist with a verb form; do not silently rewrite it.
+export function suggestedLemma(model:ReturnType<typeof buildWordPresentation>){
+ if(model.repeatedQuery)return undefined;
+ const references=[...new Set(model.groups.map(g=>g.mappedFrom).filter((root):root is string=>!!root))];
+ if(!model.inflections.length&&model.groups.length&&model.groups.every(g=>g.mappedFrom)&&references.length===1)return references[0];
+ const forms=model.inflections.filter(f=>!model.candidatePos||f.pos===model.candidatePos);
+ if(!model.candidatePos&&model.groups.some(g=>!g.mappedFrom&&!forms.some(f=>f.pos===g.pos)))return undefined;
+ const roots=[...new Set(forms.map(f=>f.root))];return roots.length===1?roots[0]:undefined;
 }

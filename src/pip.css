@@ -53,3 +53,18 @@
 .pip-document .mini-word-card .mini-meaning{margin:0;line-height:1.5}
 .pip-document .mini-word-card .candidate-label{font-size:11px;color:var(--pip-muted)}
 .pip-document .mini-word-card>.pip-actions{position:sticky;bottom:0;z-index:2;min-height:36px;margin:2px 0 0;padding:0;background:var(--pip-paper)}
+/* Word lookup stays in the native document; keep the current sentence available. */
+.pip-document .pip-learning-body.has-word{display:flex;flex-direction:column;overflow:hidden}
+.pip-document .has-word .mini-learning-actions,.pip-document .has-word>.pip-quality{display:none!important}
+.pip-document .has-word .mini-sentence{flex:none;max-height:30px;overflow:auto}
+.pip-document .has-word .mini-sentence .subtitle-sentence{margin:0;padding:0}
+.pip-document .has-word .mini-sentence p{white-space:nowrap;overflow:auto;margin:0!important}
+.pip-document .has-word .mini-word-card{display:flex!important;flex-direction:column;flex:1;min-height:0;margin:0;border:0;padding:0}
+.pip-document .has-word .mini-word-heading{flex:none;flex-wrap:nowrap;gap:4px;min-height:36px}
+.pip-document .has-word .mini-word-heading h2{font-size:20px;font-weight:400;line-height:1.3;flex:1}
+.pip-document .has-word .mini-lemma{font-size:12px;line-height:18px;margin:0;flex:none;color:var(--pip-muted)}
+.pip-document .has-word .mini-meaning-body{flex:1;min-height:24px;max-height:none;overflow:auto}
+.pip-document .has-word div.mini-meaning{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 6px;font-size:15px;line-height:1.6}
+.pip-document .has-word div.mini-meaning p{grid-column:2;font-size:15px;line-height:1.6;margin:0}
+.pip-document .has-word .mini-audio{margin:4px 0;font-size:12px}.pip-document .mini-audio summary{min-height:28px}
+.pip-document .has-word .mini-collect{min-width:36px;padding:4px}

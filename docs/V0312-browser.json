@@ -1,0 +1,612 @@
+{
+  "browser": "156.0.8078.48",
+  "mode": "headless isolated native Chrome; real document PiP, real Tesseract over expressly enabled B canvas fixture; OS visibility and system picker NOT verified",
+  "checks": {
+    "bFrontBeforeWord": {
+      "focused": true,
+      "visibility": "visible"
+    },
+    "actualDictionaryRunning": "running\n收起词卡\n\n原形 run · 现在分词\n\nv.\n\n候选 · 奔跑\n\nvt./vi.\n\n候选 · 流\n\nn.\n\n候选 · 跑\n\n发音",
+    "noOwnerFocusOnWord": true,
+    "fastSwitch": true,
+    "pipKeyboardFocus": "关闭悬浮窗词卡",
+    "escapeDelivery": [
+      {
+        "url": "http://127.0.0.1:4186/cross-tab-test.html",
+        "focus": true,
+        "active": "返回独立字幕窗",
+        "keys": []
+      },
+      {
+        "url": "http://127.0.0.1:4186/ocr-test.html",
+        "focus": true,
+        "active": null,
+        "keys": []
+      },
+      {
+        "url": "about:blank",
+        "focus": true,
+        "active": "学习字幕单词 Children",
+        "keys": [
+          {
+            "key": "Escape",
+            "prevented": false
+          }
+        ]
+      }
+    ],
+    "escapeClosesMeaningOnly": true,
+    "wordAndSentenceSaved": true,
+    "freezeResume": true,
+    "ownerRoutePreservesSession": true,
+    "nativeCycles": 30,
+    "singleWorkerInit": 1,
+    "stoppedTracks": true,
+    "restart": true,
+    "ocrWorkerReplacement": true,
+    "longSubtitleScroll": true,
+    "savedWordSurvivesReload": true,
+    "ownerPagehideClosesChild": true,
+    "zoom200": {
+      "width": 720,
+      "dpr": 2,
+      "overflow": false
+    },
+    "unsupportedInlineFallback": true
+  },
+  "sizes": [
+    {
+      "mode": "initial",
+      "inner": [
+        240,
+        52
+      ],
+      "outer": [
+        240,
+        86
+      ],
+      "overflow": false
+    },
+    {
+      "mode": "expanded",
+      "inner": [
+        320,
+        220
+      ],
+      "outer": [
+        320,
+        254
+      ],
+      "overflow": false
+    },
+    {
+      "mode": "collapsed",
+      "inner": [
+        240,
+        66
+      ],
+      "outer": [
+        240,
+        100
+      ],
+      "overflow": false
+    }
+  ],
+  "timings": [
+    {
+      "name": "source B next click to running in actual PiP (includes OCR/stability)",
+      "ms": 813
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "meaningFont": "17px",
+      "weight": "400"
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "meaningFont": "17px",
+      "weight": "400"
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "meaningFont": "16px",
+      "weight": "400"
+    },
+    {
+      "width": 1100,
+      "scrollWidth": 1100,
+      "meaningFont": "16px",
+      "weight": "400"
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "meaningFont": "16px",
+      "weight": "400"
+    }
+  ],
+  "external": [],
+  "errors": [],
+  "events": {
+    "events": [
+      {
+        "name": "fixture-stream",
+        "at": 280.1100000143051,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 1159.824999988079,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 7059.40499997139,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 7143.044999957085,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 7207.634999990463,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 7279.800000011921,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 7342.254999995232,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 7407.7699999809265,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 7473.214999973774,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 7541.610000014305,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 7607.125,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 7678.714999973774,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 7741.974999964237,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 7811.810000002384,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 7876.719999969006,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 7944.514999985695,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 8009.509999990463,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 8078.604999959469,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 8143.300000011921,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 8211.354999959469,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 8276.899999976158,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 8346.129999995232,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 8409.925000011921,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 8473.680000007153,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 8537.384999990463,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 8612.620000004768,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 8676.865000009537,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 8747.754999995232,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 8810.164999961853,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 8879.185000002384,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 8943.324999988079,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 9009.95499998331,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 9074.464999973774,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 9144.430000007153,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 9207.65499997139,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 9280.5,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 9343.240000009537,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 9412.974999964237,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 9476.469999969006,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 9546.794999957085,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 9609.550000011921,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 9679.474999964237,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 9743.490000009537,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 9806.644999980927,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 9870.594999969006,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 9944.569999992847,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 10009.814999997616,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 10078.944999992847,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 10143.125,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 10204.129999995232,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 10267.444999992847,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 10333.349999964237,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 10396.214999973774,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 10455.300000011921,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 10519.214999973774,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 10593.110000014305,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 10657.724999964237,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 10728.709999978542,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 10793.860000014305,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 10862.180000007153,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 10926.485000014305,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 10994.879999995232,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 11059.949999988079,
+        "visibility": "visible"
+      },
+      {
+        "name": "fixture-stream",
+        "at": 11124.449999988079,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 12126.699999988079,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 13174.194999992847,
+        "visibility": "visible"
+      }
+    ],
+    "jobs": [
+      {
+        "action": "init",
+        "ms": 109.17499995231628,
+        "text": ""
+      },
+      {
+        "action": "locate",
+        "ms": 92.4650000333786,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 112.60499995946884,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 32.47499996423721,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 46.59500002861023,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 107.39999997615814,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "locate",
+        "ms": 71.30000001192093,
+        "text": "Children are running beside the river.\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 45.314999997615814,
+        "text": "Children are running beside the river.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 80.43999999761581,
+        "text": "Children are running beside the river.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 118.08499997854233,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "locate",
+        "ms": 73.26500004529953,
+        "text": "Small discoveries make learning enjoyable.\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 46.19000005722046,
+        "text": "Small discoveries make learning enjoyable.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 60.15499997138977,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 34.94499999284744,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 45.719999969005585,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 116.89999997615814,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 31.535000026226044,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "init",
+        "ms": 107.99500000476837,
+        "text": ""
+      },
+      {
+        "action": "locate",
+        "ms": 87.99500000476837,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 111.57499998807907,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 32.1700000166893,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "init",
+        "ms": 103.23499995470047,
+        "text": ""
+      },
+      {
+        "action": "locate",
+        "ms": 91.94999998807907,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 111.81999999284744,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 35.47499996423721,
+        "text": "Iren are running beside the 1\n"
+      },
+      {
+        "action": "locate",
+        "ms": 102.34499996900558,
+        "text": "We preserve these historical documents\nfor future generations.\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 71.9650000333786,
+        "text": "We preserve these historical documents\nfor future generations.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 98.94999998807907,
+        "text": "We preserve these historical documents\nfor future generations.\n"
+      }
+    ]
+  },
+  "pass": true
+}

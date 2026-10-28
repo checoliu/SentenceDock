@@ -21,7 +21,6 @@ import { PronounceButton } from "./PronounceButton";
 import { Icon } from "./Icon";
 import {
   lookupWordDetails,
-  declaredLemmas,
   type WordDetails,
 } from "../word-details";
 import { AccentPronunciation } from "./AccentPronunciation";
@@ -32,7 +31,7 @@ import {
   ExtendedLearning,
   sourceTranslation,
 } from "./WordKnowledge";
-import {dictionaryCitation,buildWordPresentation,hasExtendedLearning,validLearningText,inflectionLabels} from '../word-presentation';
+import {dictionaryCitation,buildWordPresentation,hasExtendedLearning,validLearningText,inflectionLabels,suggestedLemma} from '../word-presentation';
 import {recordMissingWord} from "../missing-words";
 import { HelpTip } from "./Hint";
 interface Props {
@@ -82,16 +81,7 @@ export function WordEditor({
       .then((value) => {
         if (active) {
           setDetails(value);
-          if (!manualLemma.current) {
-            const declared = declaredLemmas(
-              value.entries.filter(
-                (entry) =>
-                  normalizeWord(entry.word) === normalizeWord(selection.word),
-              ),
-            );
-            const candidates = [...new Set([...declared, ...value.lemmas].map(normalizeWord))];
-            if (candidates.length === 1) setLemma(candidates[0]);
-          }
+
         }
       })
       .catch(() => {
@@ -132,10 +122,7 @@ export function WordEditor({
         if(buildWordPresentation(usable,null,selection.sentence).missingChinese)recordMissingWord(selection.word);
         setResult(usable);
         setLoading(false);
-        if (!manualLemma.current) {
-          if (value.expansions.length === 1) setLemma(value.expansions[0]);
-          else if (value.lemmas.length === 1) setLemma(value.lemmas[0]);
-        }
+
       })
       .catch(() => {
         if (active) {
@@ -193,13 +180,15 @@ export function WordEditor({
     finally{savingRef.current=false;setSaving(false);}
   }
   const model=buildWordPresentation(result,details,selection.sentence,existing?.meaningOrigin!=="dictionary"?existing?.meaning:undefined);
+  const verifiedLemma=suggestedLemma(model);
+  useEffect(()=>{if(result&&details&&!manualLemma.current&&!existing)setLemma(verifiedLemma??normalizeWord(selection.word));},[verifiedLemma,result,details,existing,selection.word]);
   const groups=model.groups,learningDetails=model.details;
   const primaryExample=selection.sentence.trim()?{text:selection.sentence,translation:sourceTranslation(learningDetails,selection.sentence)}:learningDetails?.entries.flatMap(e=>e.senses.flatMap(s=>s.examples))[0];
   const hasExamples=learningDetails?.entries.some(e=>e.senses.some(s=>s.examples.some(example=>example.text.trim()!==primaryExample?.text.trim())));
   const hasEnglish=learningDetails?.entries.some(e=>e.senses.length);
   const rootWords=[...new Set([...(model.inflections.map(f=>f.root)),...(details?.lemmas??[]),...(lemma&&normalizeWord(lemma)!==normalizeWord(selection.word)?[lemma]:[])])].filter(w=>validLearningText(w)&&normalizeWord(w)!==normalizeWord(selection.word));
   const forms=inflectionLabels(model.inflections);
-  const formNote=forms.length?forms.map(f=>f.root+' · '+f.label).join('；'):rootWords.join(' / ');
+  const formNote=forms.length?forms.map(f=>(verifiedLemma?'原形 ':'词形参考 ')+f.root+' · '+f.label).join('；'):rootWords.join(' / ');
   function renderMeaningGroup(group:typeof groups[number]){return <article className="meaning-group" key={group.pos+'|'+group.label}><span className="pos-badge" title={group.pos}>{group.label}</span><div className="meaning-content"><ol>{group.senses.slice(0,3).map((sense,j)=><li key={j}>{sense.gloss}</li>)}</ol>{group.senses.length>3&&<details><DisclosureSummary>其余 {group.senses.length-3} 条释义</DisclosureSummary><ol>{group.senses.slice(3).map((sense,j)=><li key={j}>{sense.gloss}</li>)}</ol></details>}</div></article>;}
   const automatic=result?dictionaryMeaning(result,details,selection.sentence):'';
   const savedMeaning=existing?.meaning&&existing.meaningOrigin==='dictionary'&&existing.meaning!==automatic?existing.meaning:'';

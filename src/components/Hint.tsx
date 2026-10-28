@@ -125,7 +125,7 @@ export function Hint({
         }
       }}
       onKeyDown={(event) => {
-        if (event.key === "Escape") {
+        if (event.key === "Escape" && phase !== "idle") {
           close();
           event.stopPropagation();
         }

@@ -1,0 +1,72 @@
+{
+  "reviewer": "Codex development review, model-assisted; not independent human certification",
+  "method": "Codex development review of actual before/after glosses and source forms; not independent human verification. Structural POS coverage is not proof of semantic accuracy. Summarization does not infer correctness from keyword overlap.",
+  "denominator": "130 real dictionary selections, 10 intentional nonexistent tokens, 10 manual notes; not a full common/CET vocabulary list",
+  "phases": {
+    "before": {
+      "dictionaryDenominator": 130,
+      "hasChinese": 105,
+      "referenceMeaningAvailable": 101,
+      "referencePosAvailable": 99,
+      "primaryCategories": {
+        "basic": 89,
+        "secondary-first": 12,
+        "unusable": 2,
+        "missing": 25,
+        "form-reference": 1,
+        "form-supported": 1
+      },
+      "rankingErrors": 12,
+      "missingWords": [
+        "right",
+        "cities",
+        "take place",
+        "make up",
+        "get over",
+        "in fact",
+        "at least",
+        "as well",
+        "Paris",
+        "Mary",
+        "mitochondrion",
+        "quasar",
+        "phoneme",
+        "synecdoche",
+        "zeugma",
+        "never",
+        "often",
+        "sometimes",
+        "already",
+        "almost",
+        "really",
+        "without",
+        "although",
+        "unless",
+        "while"
+      ],
+      "safeMissing": 10,
+      "manualUnchanged": 10
+    },
+    "after": {
+      "dictionaryDenominator": 130,
+      "hasChinese": 127,
+      "referenceMeaningAvailable": 127,
+      "referencePosAvailable": 127,
+      "primaryCategories": {
+        "basic": 121,
+        "secondary-first": 3,
+        "weak-translation": 1,
+        "form-supported": 2,
+        "missing": 3
+      },
+      "rankingErrors": 3,
+      "missingWords": [
+        "get over",
+        "as well",
+        "zeugma"
+      ],
+      "safeMissing": 10,
+      "manualUnchanged": 10
+    }
+  }
+}

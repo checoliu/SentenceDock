@@ -22,7 +22,7 @@ export class PictureInPictureSession {
  private pending:Promise<Window>|undefined;
  private revision=0;
  private disposed=false;
- private compactSize:{width:number;height:number;outerWidth:number;outerHeight:number}|undefined;
+
  private opener:HTMLElement|null=null;
  private exit='未打开';
  status(){return {reason:this.exit,open:!!this.child&&!this.child.closed,pending:!!this.pending};}
@@ -47,14 +47,14 @@ export class PictureInPictureSession {
   const revision=this.revision;
   // requestWindow must run before any await, directly in the click activation.
   let request:Promise<Window>;
-  try{request=this.api.requestWindow({width:360,height:300});}
+  try{request=this.api.requestWindow({width:240,height:52});}
   catch(error){return Promise.reject(this.error(error));}
   const pending=request.then(child=>{
    if(this.disposed||revision!==this.revision){if(child!==this.child&&!child.closed)child.close();throw new Error('悬浮窗请求已关闭。');}
    if(child.closed){this.exit='浏览器返回的窗口已关闭';throw new Error('浏览器返回的独立窗口已关闭；可继续使用网页内学习面板。');}
    try{copyStyles(this.owner.document,child.document);}
    catch{child.close();throw new Error('悬浮窗样式初始化失败，网页内学习面板仍可使用。');}
-   this.exit='已打开';this.child=child;this.compactSize={width:child.innerWidth,height:child.innerHeight,outerWidth:child.outerWidth,outerHeight:child.outerHeight};
+   this.exit='已打开';this.child=child;
    this.childHide=()=>{if(this.child!==child)return;this.exit='独立窗口文档pagehide';this.detach();this.changed(null);this.restoreFocus(child);};
    child.addEventListener('pagehide',this.childHide,{once:true});this.changed(child);
    return child;
@@ -62,13 +62,12 @@ export class PictureInPictureSession {
   this.pending=pending;return pending;
  }
  resize(expanded:boolean){
-  // Native PiP limits scale oversized requests. Keep the outer aspect ratio so
-  // expanding on a constrained screen cannot turn into a narrower portrait window.
+  // Content targets, not a promise of a frameless/round native window. Chrome
+  // owns the minimum and titlebar. Resize once in the user's click activation.
   const child=this.child;if(!child)return null;
   const frameWidth=Math.max(0,child.outerWidth-child.innerWidth),frameHeight=Math.max(0,child.outerHeight-child.innerHeight);
-  const compact=this.compactSize!;
-  const outer=expanded?{width:Math.round(child.outerWidth*1.4),height:Math.round(child.outerHeight*1.4)}:{width:compact.outerWidth,height:compact.outerHeight};
-  const requested=expanded?{width:outer.width-frameWidth,height:outer.height-frameHeight}:{width:compact.width,height:compact.height};
+  const requested=expanded?{width:320,height:220}:{width:240,height:52};
+  const outer={width:requested.width+frameWidth,height:requested.height+frameHeight};
   let constrained=false;
   try{child.resizeTo(outer.width,outer.height);}catch{constrained=true;}
   // Completion is asynchronous; the view observes resize rather than retrying without a gesture.

@@ -1,0 +1,960 @@
+{
+  "browser": "156.0.8078.48",
+  "mode": "isolated headless native Chrome; visible macOS titlebar and always-on-top not verified",
+  "layouts": [
+    {
+      "width": 320,
+      "height": 1000,
+      "scrollWidth": 320,
+      "headword": "400",
+      "meaning": "400",
+      "orb": {
+        "width": 48,
+        "height": 48,
+        "radius": "50%",
+        "left": 244,
+        "top": 856
+      }
+    },
+    {
+      "width": 390,
+      "height": 1000,
+      "scrollWidth": 390,
+      "headword": "400",
+      "meaning": "400",
+      "orb": {
+        "width": 48,
+        "height": 48,
+        "radius": "50%",
+        "left": 314,
+        "top": 856
+      }
+    },
+    {
+      "width": 768,
+      "height": 1000,
+      "scrollWidth": 768,
+      "headword": "400",
+      "meaning": "400",
+      "orb": {
+        "width": 52,
+        "height": 52,
+        "radius": "50%",
+        "left": 692,
+        "top": 924
+      }
+    },
+    {
+      "width": 1100,
+      "height": 1000,
+      "scrollWidth": 1100,
+      "headword": "400",
+      "meaning": "400",
+      "orb": {
+        "width": 52,
+        "height": 52,
+        "radius": "50%",
+        "left": 1024,
+        "top": 924
+      }
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440,
+      "headword": "400",
+      "meaning": "400",
+      "orb": {
+        "width": 52,
+        "height": 52,
+        "radius": "50%",
+        "left": 1364,
+        "top": 924
+      }
+    }
+  ],
+  "checks": {
+    "savedMeaningPersists": true,
+    "manualMeaningUnchangedAfterReload": true,
+    "wordAndSentenceSave": true,
+    "escapeWordFirst": true,
+    "collapsedEscapePreservesSharedCard": true,
+    "freezeResume": true,
+    "sync": true,
+    "longSubtitleScroll": true,
+    "ownedTabSwitchSync": true,
+    "closeFocus": true,
+    "nativeCycles": 30,
+    "workerRecovery": true,
+    "stopTracks": true,
+    "stoppedStatus": true,
+    "unsupportedFallback": true,
+    "emptySubtitle": true
+  },
+  "dimensions": [
+    {
+      "mode": "initial",
+      "inner": [
+        240,
+        52
+      ],
+      "outer": [
+        240,
+        86
+      ],
+      "overflow": false,
+      "bodyHidden": true
+    },
+    {
+      "mode": "expanded",
+      "inner": [
+        320,
+        220
+      ],
+      "outer": [
+        320,
+        254
+      ],
+      "overflow": false,
+      "bodyHidden": false
+    },
+    {
+      "mode": "collapsed-again",
+      "inner": [
+        240,
+        66
+      ],
+      "outer": [
+        240,
+        100
+      ],
+      "overflow": false,
+      "bodyHidden": true
+    }
+  ],
+  "timings": [
+    {
+      "action": "click dispatch to expanded native size observed",
+      "ms": 50
+    },
+    {
+      "action": "synthetic draw dispatch to visible PiP subtitle observed",
+      "ms": 1305
+    },
+    {
+      "action": "click dispatch to collapsed native size observed",
+      "ms": 46
+    },
+    {
+      "action": "two-line synthetic draw dispatch to visible PiP subtitle observed",
+      "ms": 1316
+    },
+    {
+      "action": "owned background-tab synthetic draw to visible PiP subtitle observed",
+      "ms": 1305
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 0,
+      "ms": 27
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 0,
+      "ms": 31
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 1,
+      "ms": 28
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 1,
+      "ms": 29
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 2,
+      "ms": 28
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 2,
+      "ms": 29
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 3,
+      "ms": 35
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 3,
+      "ms": 30
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 4,
+      "ms": 28
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 4,
+      "ms": 29
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 5,
+      "ms": 18
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 5,
+      "ms": 30
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 6,
+      "ms": 18
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 6,
+      "ms": 33
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 7,
+      "ms": 26
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 7,
+      "ms": 29
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 8,
+      "ms": 21
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 8,
+      "ms": 30
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 9,
+      "ms": 27
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 9,
+      "ms": 30
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 10,
+      "ms": 27
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 10,
+      "ms": 30
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 11,
+      "ms": 21
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 11,
+      "ms": 31
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 12,
+      "ms": 21
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 12,
+      "ms": 30
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 13,
+      "ms": 21
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 13,
+      "ms": 31
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 14,
+      "ms": 18
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 14,
+      "ms": 28
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 15,
+      "ms": 28
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 15,
+      "ms": 29
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 16,
+      "ms": 30
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 16,
+      "ms": 29
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 17,
+      "ms": 22
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 17,
+      "ms": 31
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 18,
+      "ms": 26
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 18,
+      "ms": 29
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 19,
+      "ms": 15
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 19,
+      "ms": 29
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 20,
+      "ms": 29
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 20,
+      "ms": 29
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 21,
+      "ms": 38
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 21,
+      "ms": 37
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 22,
+      "ms": 28
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 22,
+      "ms": 30
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 23,
+      "ms": 47
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 23,
+      "ms": 30
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 24,
+      "ms": 29
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 24,
+      "ms": 29
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 25,
+      "ms": 31
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 25,
+      "ms": 30
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 26,
+      "ms": 36
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 26,
+      "ms": 22
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 27,
+      "ms": 28
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 27,
+      "ms": 29
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 28,
+      "ms": 23
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 28,
+      "ms": 30
+    },
+    {
+      "action": "cycle-expand native size observed",
+      "sample": 29,
+      "ms": 28
+    },
+    {
+      "action": "cycle-collapse native size observed",
+      "sample": 29,
+      "ms": 29
+    }
+  ],
+  "resources": [
+    {
+      "label": "before capture",
+      "wallMs": 4027,
+      "chromeCpuCorePercent": 6.6502110752421135,
+      "chromeRssMB": 1075.890625,
+      "mainPageJsHeapMB": 5.0669403076171875,
+      "processCount": 7,
+      "note": "sum of this Chrome process family; excludes OS and other apps; RSS double-counts shared pages"
+    },
+    {
+      "label": "OCR running, compact PiP expanded",
+      "wallMs": 4009,
+      "chromeCpuCorePercent": 9.814168121726116,
+      "chromeRssMB": 1427.609375,
+      "mainPageJsHeapMB": 7.855052947998047,
+      "processCount": 7,
+      "note": "sum of this Chrome process family; excludes OS and other apps; RSS double-counts shared pages"
+    },
+    {
+      "label": "OCR running, PiP collapsed",
+      "wallMs": 4024,
+      "chromeCpuCorePercent": 9.613344930417485,
+      "chromeRssMB": 1593.34375,
+      "mainPageJsHeapMB": 32.56096649169922,
+      "processCount": 7,
+      "note": "sum of this Chrome process family; excludes OS and other apps; RSS double-counts shared pages"
+    },
+    {
+      "label": "after 30 native PiP cycles",
+      "wallMs": 4021,
+      "chromeCpuCorePercent": 15.916662521760745,
+      "chromeRssMB": 1835.359375,
+      "mainPageJsHeapMB": 21.58224868774414,
+      "processCount": 7,
+      "note": "sum of this Chrome process family; excludes OS and other apps; RSS double-counts shared pages"
+    },
+    {
+      "label": "15 seconds after repeated cycles",
+      "wallMs": 15023,
+      "chromeCpuCorePercent": 11.465446315649341,
+      "chromeRssMB": 1881.359375,
+      "mainPageJsHeapMB": 21.016578674316406,
+      "processCount": 7,
+      "note": "sum of this Chrome process family; excludes OS and other apps; RSS double-counts shared pages"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "ocr": {
+    "jobs": [
+      {
+        "at": 4248.629999995232,
+        "action": "init",
+        "ms": 91.97499996423721,
+        "text": "",
+        "timing": {
+          "initMs": 85.94999998807907,
+          "stages": {
+            "loading tesseract core": {
+              "startMs": 6.0799999833106995,
+              "endMs": 15.719999969005585
+            },
+            "initializing tesseract": {
+              "startMs": 15.769999980926514,
+              "endMs": 27.569999992847443
+            },
+            "loading language traineddata": {
+              "startMs": 27.73499995470047,
+              "endMs": 72.41999995708466
+            },
+            "initializing api": {
+              "startMs": 72.64999997615814,
+              "endMs": 85.70999997854233
+            }
+          }
+        }
+      },
+      {
+        "at": 4353.254999995232,
+        "action": "locate",
+        "ms": 80.23499995470047,
+        "text": "We preserve the forest.\n",
+        "timing": {
+          "encodeMs": 6.024999976158142,
+          "inferenceMs": 74.11000001430511,
+          "transferMs": 0.6599999666213989
+        }
+      },
+      {
+        "at": 4438.239999949932,
+        "action": "locate",
+        "ms": 19.665000021457672,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.199999988079071,
+          "inferenceMs": 16.405000030994415,
+          "transferMs": 0.5049999952316284
+        }
+      },
+      {
+        "at": 4459.40499997139,
+        "action": "recognize",
+        "ms": 22.62999999523163,
+        "text": "We love English.\n",
+        "timing": {
+          "encodeMs": 2.3199999928474426,
+          "inferenceMs": 20.240000009536743,
+          "transferMs": 0.12999999523162842
+        }
+      },
+      {
+        "at": 4860.989999949932,
+        "action": "locate",
+        "ms": 51.625,
+        "text": "We love English.\n",
+        "timing": {
+          "encodeMs": 8.649999976158142,
+          "inferenceMs": 42.79000002145767,
+          "transferMs": 1.3849999904632568
+        }
+      },
+      {
+        "at": 4917.5199999809265,
+        "action": "locate",
+        "ms": 19.0799999833107,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.100000023841858,
+          "inferenceMs": 15.925000011920929,
+          "transferMs": 0.5750000476837158
+        }
+      },
+      {
+        "at": 4937.849999964237,
+        "action": "recognize",
+        "ms": 19.5799999833107,
+        "text": "We love English.\n",
+        "timing": {
+          "encodeMs": 2.115000009536743,
+          "inferenceMs": 17.419999957084656,
+          "transferMs": 0.10500001907348633
+        }
+      },
+      {
+        "at": 9370.214999973774,
+        "action": "recognize",
+        "ms": 30.834999978542328,
+        "text": "We love English.\n",
+        "timing": {
+          "encodeMs": 3.759999990463257,
+          "inferenceMs": 26.92500001192093,
+          "transferMs": 0.21999996900558472
+        }
+      },
+      {
+        "at": 11370.389999985695,
+        "action": "locate",
+        "ms": 45.69499999284744,
+        "text": "We love English.\n",
+        "timing": {
+          "encodeMs": 7.300000011920929,
+          "inferenceMs": 38.22000002861023,
+          "transferMs": 1.1749999523162842
+        }
+      },
+      {
+        "at": 11900.319999992847,
+        "action": "recognize",
+        "ms": 21.615000009536743,
+        "text": "We love English.\n",
+        "timing": {
+          "encodeMs": 1.8050000071525574,
+          "inferenceMs": 19.740000009536743,
+          "transferMs": 0.11000001430511475
+        }
+      },
+      {
+        "at": 12411.519999980927,
+        "action": "locate",
+        "ms": 77.3299999833107,
+        "text": "Small discoveries make learning enjoyable.\n",
+        "timing": {
+          "encodeMs": 8.699999988079071,
+          "inferenceMs": 68.46000003814697,
+          "transferMs": 1.9150000214576721
+        }
+      },
+      {
+        "at": 12491.435000002384,
+        "action": "recognize",
+        "ms": 43.674999952316284,
+        "text": "Small discoveries make learning enjoyable.\n",
+        "timing": {
+          "encodeMs": 2.869999945163727,
+          "inferenceMs": 40.66500002145767,
+          "transferMs": 0.20999997854232788
+        }
+      },
+      {
+        "at": 12914.90499997139,
+        "action": "locate",
+        "ms": 78.9650000333786,
+        "text": "Small discoveries make learning enjoyable.\n",
+        "timing": {
+          "encodeMs": 9.360000014305115,
+          "inferenceMs": 69.43000000715256,
+          "transferMs": 1.9050000309944153
+        }
+      },
+      {
+        "at": 12998.639999985695,
+        "action": "locate",
+        "ms": 18.384999990463257,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.439999997615814,
+          "inferenceMs": 14.875,
+          "transferMs": 0.5649999976158142
+        }
+      },
+      {
+        "at": 13019.009999990463,
+        "action": "recognize",
+        "ms": 42.37999999523163,
+        "text": "Small discoveries make learning enjoyable.\n",
+        "timing": {
+          "encodeMs": 2.465000033378601,
+          "inferenceMs": 39.86500000953674,
+          "transferMs": 0.1899999976158142
+        }
+      },
+      {
+        "at": 17669.389999985695,
+        "action": "locate",
+        "ms": 122.95999997854233,
+        "text": "We preserve these historical documents for future\ngenerations, because small discoveries are valuable.\n",
+        "timing": {
+          "encodeMs": 10.680000007152557,
+          "inferenceMs": 112.05000001192093,
+          "transferMs": 1.5550000071525574
+        }
+      },
+      {
+        "at": 17795.444999992847,
+        "action": "recognize",
+        "ms": 88.4099999666214,
+        "text": "We preserve these historical documents for future\ngenerations, because small discoveries are valuable.\n",
+        "timing": {
+          "encodeMs": 3.449999988079071,
+          "inferenceMs": 84.8850000500679,
+          "transferMs": 0.25
+        }
+      },
+      {
+        "at": 18171.539999961853,
+        "action": "locate",
+        "ms": 120.44999998807907,
+        "text": "We preserve these historical documents for future\ngenerations, because small discoveries are valuable.\n",
+        "timing": {
+          "encodeMs": 9.490000009536743,
+          "inferenceMs": 110.8299999833107,
+          "transferMs": 1.574999988079071
+        }
+      },
+      {
+        "at": 18296.47999995947,
+        "action": "locate",
+        "ms": 17.910000026226044,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.0049999952316284,
+          "inferenceMs": 14.855000019073486,
+          "transferMs": 0.5600000023841858
+        }
+      },
+      {
+        "at": 19065.429999947548,
+        "action": "locate",
+        "ms": 56.24000000953674,
+        "text": "We return to the forest.\n",
+        "timing": {
+          "encodeMs": 7.685000002384186,
+          "inferenceMs": 48.389999985694885,
+          "transferMs": 1.2599999904632568
+        }
+      },
+      {
+        "at": 19124.70499998331,
+        "action": "recognize",
+        "ms": 29.694999992847443,
+        "text": "We return to the forest.\n",
+        "timing": {
+          "encodeMs": 3.0300000309944153,
+          "inferenceMs": 26.594999969005585,
+          "transferMs": 0.2850000262260437
+        }
+      },
+      {
+        "at": 19571.594999969006,
+        "action": "locate",
+        "ms": 55.79000002145767,
+        "text": "We return to the forest.\n",
+        "timing": {
+          "encodeMs": 7.245000004768372,
+          "inferenceMs": 48.43000000715256,
+          "transferMs": 1.3799999952316284
+        }
+      },
+      {
+        "at": 19632.02999997139,
+        "action": "locate",
+        "ms": 18.915000021457672,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.2899999618530273,
+          "inferenceMs": 15.5799999833107,
+          "transferMs": 0.5649999976158142
+        }
+      },
+      {
+        "at": 19652.429999947548,
+        "action": "recognize",
+        "ms": 24.380000054836273,
+        "text": "We return to the forest.\n",
+        "timing": {
+          "encodeMs": 1.7199999690055847,
+          "inferenceMs": 22.615000009536743,
+          "transferMs": 0.10999995470046997
+        }
+      },
+      {
+        "at": 24068.864999949932,
+        "action": "recognize",
+        "ms": 27.4650000333786,
+        "text": "We return to the forest.\n",
+        "timing": {
+          "encodeMs": 1.9550000429153442,
+          "inferenceMs": 25.424999952316284,
+          "transferMs": 0.0899999737739563
+        }
+      },
+      {
+        "at": 26079.144999980927,
+        "action": "locate",
+        "ms": 60.07499998807907,
+        "text": "We return to the forest.\n",
+        "timing": {
+          "encodeMs": 9.240000009536743,
+          "inferenceMs": 50.655000030994415,
+          "transferMs": 1.7099999785423279
+        }
+      },
+      {
+        "at": 28082.40999996662,
+        "action": "recognize",
+        "ms": 32.99000000953674,
+        "text": "We return to the forest.\n",
+        "timing": {
+          "encodeMs": 3.6100000143051147,
+          "inferenceMs": 29.22000002861023,
+          "transferMs": 0.21500003337860107
+        }
+      },
+      {
+        "at": 32084.95499998331,
+        "action": "locate",
+        "ms": 63.57499998807907,
+        "text": "We return to the forest.\n",
+        "timing": {
+          "encodeMs": 12.774999976158142,
+          "inferenceMs": 50.62999999523163,
+          "transferMs": 2.0149999856948853
+        }
+      },
+      {
+        "at": 32150.169999957085,
+        "action": "recognize",
+        "ms": 26.67500001192093,
+        "text": "We return to the forest.\n",
+        "timing": {
+          "encodeMs": 2.2199999690055847,
+          "inferenceMs": 24.400000035762787,
+          "transferMs": 0.08499997854232788
+        }
+      },
+      {
+        "at": 38087.75,
+        "action": "locate",
+        "ms": 58.35999995470047,
+        "text": "We return to the forest.\n",
+        "timing": {
+          "encodeMs": 8.844999969005585,
+          "inferenceMs": 49.339999973773956,
+          "transferMs": 1.5999999642372131
+        }
+      },
+      {
+        "at": 38147.67999994755,
+        "action": "recognize",
+        "ms": 26.39000004529953,
+        "text": "We return to the forest.\n",
+        "timing": {
+          "encodeMs": 2.149999976158142,
+          "inferenceMs": 24.194999992847443,
+          "transferMs": 0.09999996423721313
+        }
+      },
+      {
+        "at": 44094.89499998093,
+        "action": "locate",
+        "ms": 61.25499999523163,
+        "text": "We return to the forest.\n",
+        "timing": {
+          "encodeMs": 8.98499995470047,
+          "inferenceMs": 52.07000005245209,
+          "transferMs": 1.840000033378601
+        }
+      },
+      {
+        "at": 44157.74500000477,
+        "action": "recognize",
+        "ms": 26.77999997138977,
+        "text": "We return to the forest.\n",
+        "timing": {
+          "encodeMs": 2.1949999928474426,
+          "inferenceMs": 24.540000021457672,
+          "transferMs": 0.0899999737739563
+        }
+      },
+      {
+        "at": 44683.27499997616,
+        "action": "init",
+        "ms": 111.30500000715256,
+        "text": "",
+        "timing": {
+          "initMs": 101.84999996423721,
+          "stages": {
+            "loading tesseract core": {
+              "startMs": 10.65499997138977,
+              "endMs": 26.009999990463257
+            },
+            "initializing tesseract": {
+              "startMs": 26.0799999833107,
+              "endMs": 40.30000001192093
+            },
+            "loading language traineddata": {
+              "startMs": 40.50499999523163,
+              "endMs": 88.38499999046326
+            },
+            "initializing api": {
+              "startMs": 88.59999996423721,
+              "endMs": 101.64499998092651
+            }
+          }
+        }
+      }
+    ],
+    "scenes": [
+      {
+        "text": "We preserve the forest.",
+        "at": 41.99500000476837
+      },
+      {
+        "text": "We love English.",
+        "at": 4355.959999978542
+      },
+      {
+        "text": "Small discoveries make learning enjoyable.",
+        "at": 11903.6099999547
+      },
+      {
+        "text": "We preserve these historical documents for future\ngenerations, because small discoveries are valuable.",
+        "at": 17442.82999998331
+      },
+      {
+        "text": "We return to the forest.",
+        "at": 18836.5
+      },
+      {
+        "text": "Recovery after a worker failure.",
+        "at": 44452.339999973774
+      }
+    ],
+    "states": [
+      {
+        "phase": "live",
+        "text": "We return to the forest."
+      }
+    ],
+    "longTasks": [
+      76,
+      53,
+      52
+    ]
+  },
+  "zoom": {
+    "width": 720,
+    "height": 456,
+    "scrollWidth": 720,
+    "headword": "400",
+    "meaning": "400"
+  }
+}

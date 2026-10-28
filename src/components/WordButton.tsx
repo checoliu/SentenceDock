@@ -1,11 +1,14 @@
 import { useEffect, useState, type ButtonHTMLAttributes } from "react";
-import { lookupWord, primaryChineseEntries, POS_LABELS, type DictionaryResult } from "../dictionary";
+import { lookupWord, POS_LABELS, type DictionaryResult } from "../dictionary";
+import {buildWordPresentation} from "../word-presentation";
+import {lookupWordDetails,type WordDetails} from "../word-details";
 import { Hint } from "./Hint";
 interface PreviewProps {
   word: string;
   sentence: string;
   saved?: { meaning: string; lemma: string };
   lookup?: typeof lookupWord;
+  detailsLookup?: typeof lookupWordDetails;
 }
 function brief(text: string) {
   const compact = text.replace(/\s+/g, " ").trim();
@@ -16,9 +19,10 @@ function WordPreview({
   sentence,
   saved,
   lookup = lookupWord,
+  detailsLookup = lookupWordDetails,
 }: PreviewProps) {
   const [result, setResult] = useState<DictionaryResult | null>(null),
-    [error, setError] = useState(false);
+    [error, setError] = useState(false),[details,setDetails]=useState<WordDetails|null>(null);
   useEffect(() => {
     let active = true;
     lookup(word, sentence)
@@ -28,14 +32,15 @@ function WordPreview({
       .catch(() => {
         if (active) setError(true);
       });
+    detailsLookup(word).then(value=>{if(active)setDetails(value);}).catch(()=>{});
     return () => {
       active = false;
     };
-  }, [word, sentence, lookup]);
+  }, [word, sentence, lookup, detailsLookup]);
   const definitions =
-    (result?primaryChineseEntries(result):[]).flatMap((entry) =>
-      entry.senses.map(
-        (s) => `${POS_LABELS[entry.pos] ?? entry.pos} · ${s.gloss}`,
+    (result?buildWordPresentation(result,details,sentence).groups:[]).flatMap((group) =>
+      group.senses.map(
+        (s) => `${POS_LABELS[group.pos] ?? group.pos} · ${s.gloss}`,
       ),
     ) ?? [];
   const lemma =
@@ -71,6 +76,7 @@ export function WordButton({
   sentence,
   saved,
   lookup,
+  detailsLookup,
   children,
   ...props
 }: PreviewProps & ButtonHTMLAttributes<HTMLButtonElement>) {
@@ -85,6 +91,7 @@ export function WordButton({
           sentence={sentence}
           saved={saved}
           lookup={lookup}
+          detailsLookup={detailsLookup}
         />
       }
     >

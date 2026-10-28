@@ -11,7 +11,7 @@ it('keeps current lexical POS first and adds only source-verified root POS, neve
  const adjective=buildWordPresentation(result('interesting',[entry('interesting','adj','有趣的'),entry('interest','verb','使感兴趣')]),null,'It is interesting.');expect(adjective.groups.map(g=>g.pos)).toEqual(['adj']);
 });
 it('deduplicates punctuation and exact source aliases within POS while keeping core senses distinct',()=>{
- const data=result('realize',[{...entry('realize','verb','意识到'),senses:[sense(' 意識到。'),sense('意识到'),sense('察觉','awareness'),sense('发现','awareness'),sense('实现','reality')]}]);const v=buildWordPresentation(data,null,'I realize that it matters.');expect(v.groups[0].senses.map(s=>s.gloss)).toEqual(['察觉；发现','实现','意识到。']);
+ const data=result('realize',[{...entry('realize','verb','意识到'),senses:[sense(' 意識到。'),sense('意识到'),sense('察觉','awareness'),sense('发现','awareness'),sense('实现','reality')]}]);const v=buildWordPresentation(data,null,'I realize that it matters.');expect(v.groups[0].senses.map(s=>s.gloss)).toEqual(['意识到。','察觉；发现','实现']);
 });
 it('normalizes POS labels without inventing transitivity and does not merge multiple POS',()=>{
  expect(normalizePartOfSpeech('verb',[]).label).toBe('v.');expect(normalizePartOfSpeech('vt.',[]).label).toBe('vt.');expect(normalizePartOfSpeech('verb',['intransitive']).label).toBe('vi.');

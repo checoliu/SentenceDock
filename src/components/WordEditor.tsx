@@ -200,6 +200,7 @@ export function WordEditor({
   const rootWords=[...new Set([...(model.inflections.map(f=>f.root)),...(details?.lemmas??[]),...(lemma&&normalizeWord(lemma)!==normalizeWord(selection.word)?[lemma]:[])])].filter(w=>validLearningText(w)&&normalizeWord(w)!==normalizeWord(selection.word));
   const forms=inflectionLabels(model.inflections);
   const formNote=forms.length?forms.map(f=>f.root+' · '+f.label).join('；'):rootWords.join(' / ');
+  function renderMeaningGroup(group:typeof groups[number]){return <article className="meaning-group" key={group.pos+'|'+group.label}><span className="pos-badge" title={group.pos}>{group.label}</span><div className="meaning-content"><ol>{group.senses.slice(0,3).map((sense,j)=><li key={j}>{sense.gloss}</li>)}</ol>{group.senses.length>3&&<details><DisclosureSummary>其余 {group.senses.length-3} 条释义</DisclosureSummary><ol>{group.senses.slice(3).map((sense,j)=><li key={j}>{sense.gloss}</li>)}</ol></details>}</div></article>;}
   const automatic=result?dictionaryMeaning(result,details,selection.sentence):'';
   const savedMeaning=existing?.meaning&&existing.meaningOrigin==='dictionary'&&existing.meaning!==automatic?existing.meaning:'';
   return (
@@ -217,7 +218,8 @@ export function WordEditor({
           <h3>中文释义</h3>
           {model.manual.trim()&&<div className="saved-chinese"><strong>我的释义</strong><p>{model.manual}</p></div>}
           {savedMeaning&&<div className="saved-chinese" aria-label="已保存的学习释义"><strong>已保存释义</strong><p>{savedMeaning}</p></div>}
-          {groups.map((group,i)=><article className="meaning-group" key={i}><span className="pos-badge" title={group.pos}>{group.label}</span><div className="meaning-content"><ol>{group.senses.slice(0,3).map((sense,j)=><li key={j}>{sense.gloss}</li>)}</ol>{group.senses.length>3&&<details><DisclosureSummary>其余 {group.senses.length-3} 条释义</DisclosureSummary><ol>{group.senses.slice(3).map((sense,j)=><li key={j}>{sense.gloss}</li>)}</ol></details>}</div></article>)}
+          {groups.slice(0,2).map(renderMeaningGroup)}
+          {groups.length>2&&<details className="other-meanings"><DisclosureSummary>其他词性 · {groups.slice(2).map(g=>g.label).join(' / ')}</DisclosureSummary>{groups.slice(2).map(renderMeaningGroup)}</details>}
         </section>}
         {primaryExample&&<details className="primary-example" open><DisclosureSummary>例句</DisclosureSummary>
           <blockquote>{tokenize(primaryExample.text).map((token,i)=>token.word&&normalizeWord(token.text)===normalizeWord(selection.word)?<mark key={i}>{token.text}</mark>:token.text)}</blockquote>

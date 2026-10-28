@@ -129,7 +129,7 @@
 @starting-style{.experience-dock .mini-learning-card{opacity:0;transform:scale(.97)}}
 .experience-dock .mini-learning-actions{gap:6px 10px}
 .experience-dock .mini-learning-actions button{min-height:36px}
-.experience-dock .learning-orb{width:52px;height:52px;min-width:52px;border-radius:17px;background:#244f3b;border-color:#345e42;box-shadow:0 4px 12px #193b3214;transition:none}
+.experience-dock .learning-orb{width:52px;height:52px;min-width:52px;border-radius:50%;background:#244f3b;border-color:#345e42;box-shadow:0 4px 12px #193b3214;transition:none}
 .product-v038 .surface-exit{pointer-events:none!important;overflow:hidden}
 @media(hover:hover) and (pointer:fine){
  .product-v038 .button.primary:hover{background:#1c442f}
@@ -206,7 +206,7 @@
  html:has(.product-v038 .word-panel:not([hidden],.surface-exit)){scroll-padding-bottom:calc(min(66dvh,620px) + 92px);scroll-padding-top:72px}
  .product-v038:has(.word-panel:not([hidden],.surface-exit)) .workspace{padding-bottom:calc(min(66dvh,620px) + 92px)}
  .product-v038 .word-token{scroll-margin-top:72px}
- .experience-dock .learning-orb{width:48px;height:48px;min-width:48px;border-radius:15px}
+ .experience-dock .learning-orb{width:48px;height:48px;min-width:48px;border-radius:50%}
 }
 @media(pointer:coarse){.product-v038 input,.product-v038 textarea,.product-v038 select{font-size:16px}}
 @media(prefers-reduced-motion:reduce){

@@ -1,0 +1,357 @@
+{
+  "browser": "156.0.8078.48",
+  "mode": "isolated headless native Chrome; visible macOS titlebar and always-on-top not verified",
+  "layouts": [
+    {
+      "width": 320,
+      "height": 1000,
+      "scrollWidth": 320,
+      "headword": "400",
+      "meaning": "400",
+      "orb": {
+        "width": 48,
+        "height": 48,
+        "radius": "15px",
+        "left": 244,
+        "top": 856
+      }
+    },
+    {
+      "width": 390,
+      "height": 1000,
+      "scrollWidth": 390,
+      "headword": "400",
+      "meaning": "400",
+      "orb": {
+        "width": 48,
+        "height": 48,
+        "radius": "15px",
+        "left": 314,
+        "top": 856
+      }
+    },
+    {
+      "width": 768,
+      "height": 1000,
+      "scrollWidth": 768,
+      "headword": "400",
+      "meaning": "400",
+      "orb": {
+        "width": 52,
+        "height": 52,
+        "radius": "17px",
+        "left": 692,
+        "top": 924
+      }
+    },
+    {
+      "width": 1100,
+      "height": 1000,
+      "scrollWidth": 1100,
+      "headword": "400",
+      "meaning": "400",
+      "orb": {
+        "width": 52,
+        "height": 52,
+        "radius": "17px",
+        "left": 1024,
+        "top": 924
+      }
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440,
+      "headword": "400",
+      "meaning": "400",
+      "orb": {
+        "width": 52,
+        "height": 52,
+        "radius": "17px",
+        "left": 1364,
+        "top": 924
+      }
+    }
+  ],
+  "checks": {
+    "wordAndSentenceSave": true,
+    "escapeWordFirst": true,
+    "freezeResume": true,
+    "sync": true,
+    "closeFocus": true,
+    "stopTracks": true
+  },
+  "dimensions": [
+    {
+      "mode": "initial",
+      "inner": [
+        360,
+        300
+      ],
+      "outer": [
+        360,
+        334
+      ],
+      "overflow": false,
+      "bodyHidden": false
+    },
+    {
+      "mode": "expanded",
+      "inner": [
+        359,
+        299
+      ],
+      "outer": [
+        359,
+        333
+      ],
+      "overflow": false,
+      "bodyHidden": false
+    }
+  ],
+  "timings": [
+    {
+      "action": "expand DOM + native settle",
+      "ms": 182
+    }
+  ],
+  "resources": [
+    {
+      "label": "before capture",
+      "wallMs": 4020,
+      "chromeCpuCorePercent": 5.802487562189047,
+      "chromeRssMB": 1081.0625,
+      "processCount": 7,
+      "note": "sum of this Chrome process family; excludes OS and other apps; RSS double-counts shared pages"
+    },
+    {
+      "label": "OCR running, compact PiP expanded",
+      "wallMs": 4011,
+      "chromeCpuCorePercent": 9.97915731737721,
+      "chromeRssMB": 1425.46875,
+      "processCount": 7,
+      "note": "sum of this Chrome process family; excludes OS and other apps; RSS double-counts shared pages"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "ocr": {
+    "jobs": [
+      {
+        "at": 4249.625,
+        "action": "init",
+        "ms": 96.14499998092651,
+        "text": "",
+        "timing": {
+          "initMs": 89.51999998092651,
+          "stages": {
+            "loading tesseract core": {
+              "startMs": 5.924999952316284,
+              "endMs": 16.10499995946884
+            },
+            "initializing tesseract": {
+              "startMs": 16.15499997138977,
+              "endMs": 28.72999995946884
+            },
+            "loading language traineddata": {
+              "startMs": 28.884999990463257,
+              "endMs": 75.14499998092651
+            },
+            "initializing api": {
+              "startMs": 75.36999994516373,
+              "endMs": 89.2399999499321
+            }
+          }
+        }
+      },
+      {
+        "at": 4359.569999992847,
+        "action": "locate",
+        "ms": 83.78500002622604,
+        "text": "We preserve the forest.\n",
+        "timing": {
+          "encodeMs": 6.589999973773956,
+          "inferenceMs": 76.43000000715256,
+          "transferMs": 0.6349999904632568
+        }
+      },
+      {
+        "at": 4448.189999997616,
+        "action": "locate",
+        "ms": 20.805000007152557,
+        "text": "",
+        "timing": {
+          "encodeMs": 5.129999995231628,
+          "inferenceMs": 15.610000014305115,
+          "transferMs": 0.5249999761581421
+        }
+      },
+      {
+        "at": 4470.579999983311,
+        "action": "recognize",
+        "ms": 22.26500004529953,
+        "text": "We love English.\n",
+        "timing": {
+          "encodeMs": 2.060000002384186,
+          "inferenceMs": 20.149999976158142,
+          "transferMs": 0.12999999523162842
+        }
+      },
+      {
+        "at": 4868.405000030994,
+        "action": "locate",
+        "ms": 52.62999999523163,
+        "text": "We love English.\n",
+        "timing": {
+          "encodeMs": 8.25,
+          "inferenceMs": 44.235000014305115,
+          "transferMs": 1.7599999904632568
+        }
+      },
+      {
+        "at": 4926.150000035763,
+        "action": "locate",
+        "ms": 18.959999978542328,
+        "text": "",
+        "timing": {
+          "encodeMs": 2.7799999713897705,
+          "inferenceMs": 15.885000050067902,
+          "transferMs": 0.5799999833106995
+        }
+      },
+      {
+        "at": 4946.3949999809265,
+        "action": "recognize",
+        "ms": 19.22000002861023,
+        "text": "We love English.\n",
+        "timing": {
+          "encodeMs": 1.8449999690055847,
+          "inferenceMs": 17.330000042915344,
+          "transferMs": 0.09999996423721313
+        }
+      },
+      {
+        "at": 9375.225000023842,
+        "action": "recognize",
+        "ms": 32.00999999046326,
+        "text": "We love English.\n",
+        "timing": {
+          "encodeMs": 3.6950000524520874,
+          "inferenceMs": 28.185000002384186,
+          "transferMs": 0.27500003576278687
+        }
+      },
+      {
+        "at": 11374.230000019073,
+        "action": "locate",
+        "ms": 55.00999999046326,
+        "text": "We love English.\n",
+        "timing": {
+          "encodeMs": 9.0450000166893,
+          "inferenceMs": 45.80500000715256,
+          "transferMs": 1.8399999737739563
+        }
+      },
+      {
+        "at": 11830.310000002384,
+        "action": "recognize",
+        "ms": 24.12000000476837,
+        "text": "We love English.\n",
+        "timing": {
+          "encodeMs": 1.925000011920929,
+          "inferenceMs": 22.115000009536743,
+          "transferMs": 0.1300000548362732
+        }
+      },
+      {
+        "at": 12338.605000019073,
+        "action": "locate",
+        "ms": 76.89999997615814,
+        "text": "Small discoveries make learning enjoyable.\n",
+        "timing": {
+          "encodeMs": 8.105000019073486,
+          "inferenceMs": 68.65500003099442,
+          "transferMs": 1.8899999856948853
+        }
+      },
+      {
+        "at": 12420.525000035763,
+        "action": "locate",
+        "ms": 18.399999976158142,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.490000009536743,
+          "inferenceMs": 14.835000038146973,
+          "transferMs": 0.6349999904632568
+        }
+      },
+      {
+        "at": 12440.865000009537,
+        "action": "recognize",
+        "ms": 42.65499997138977,
+        "text": "Small discoveries make learning enjoyable.\n",
+        "timing": {
+          "encodeMs": 2.814999997615814,
+          "inferenceMs": 39.7950000166893,
+          "transferMs": 0.1899999976158142
+        }
+      },
+      {
+        "at": 12834.150000035763,
+        "action": "locate",
+        "ms": 69.27999997138977,
+        "text": "Small discoveries make learning enjoyable.\n",
+        "timing": {
+          "encodeMs": 6.169999957084656,
+          "inferenceMs": 62.985000014305115,
+          "transferMs": 1.1299999952316284
+        }
+      },
+      {
+        "at": 12908.394999980927,
+        "action": "locate",
+        "ms": 20.625,
+        "text": "",
+        "timing": {
+          "encodeMs": 3.3949999809265137,
+          "inferenceMs": 17.115000009536743,
+          "transferMs": 0.5999999642372131
+        }
+      },
+      {
+        "at": 12931.199999988079,
+        "action": "recognize",
+        "ms": 48.905000030994415,
+        "text": "Small discoveries make learning enjoyable.\n",
+        "timing": {
+          "encodeMs": 2.850000023841858,
+          "inferenceMs": 45.94499999284744,
+          "transferMs": 0.23000001907348633
+        }
+      }
+    ],
+    "scenes": [
+      {
+        "text": "We preserve the forest.",
+        "at": 41.60000002384186
+      },
+      {
+        "text": "We love English.",
+        "at": 4366.204999983311
+      },
+      {
+        "text": "Small discoveries make learning enjoyable.",
+        "at": 11833.495000004768
+      }
+    ],
+    "states": [
+      {
+        "phase": "live",
+        "text": "Small discoveries make learning enjoyable."
+      }
+    ],
+    "longTasks": [
+      79
+    ]
+  }
+}

@@ -7,7 +7,7 @@ import {AccentPronunciation} from './AccentPronunciation';
 import {dictionaryCitation,buildWordPresentation} from '../word-presentation';
 import {useSpeechPreparation} from '../speech/use-preparation';
 import type {Selection} from './Reader';
-export function MiniWordCard({selection,existing,busy,onSave,onReturn,onClose,lookup=lookupWord,detailsLookup=lookupWordDetails,variant="floating"}:{selection:Selection;existing?:WordCard;busy:boolean;onSave:(card:WordCard)=>Promise<boolean>;onReturn:(keyboard?:boolean)=>void;variant?:"floating"|"reading";onClose?:()=>void;lookup?:typeof lookupWord;detailsLookup?:typeof lookupWordDetails}){
+export function MiniWordCard({selection,existing,busy,onSave,onReturn,onClose,lookup=lookupWord,detailsLookup=lookupWordDetails,variant="floating",compact=false}:{selection:Selection;existing?:WordCard;busy:boolean;onSave:(card:WordCard)=>Promise<boolean>;onReturn:(keyboard?:boolean)=>void;variant?:"floating"|"reading";compact?:boolean;onClose?:()=>void;lookup?:typeof lookupWord;detailsLookup?:typeof lookupWordDetails}){
  const savingToken=useRef<symbol|null>(null),[saving,setSaving]=useState(false);
  const reading=variant==="reading";
  const [result,setResult]=useState<DictionaryResult|null>(null),[details,setDetails]=useState<WordDetails|null>(null),[error,setError]=useState(''),[detailsError,setDetailsError]=useState(false),[feedback,setFeedback]=useState('');
@@ -29,17 +29,17 @@ export function MiniWordCard({selection,existing,busy,onSave,onReturn,onClose,lo
   finally{if(savingToken.current===token){savingToken.current=null;setSaving(false);}}
  }
  const stored=existing?.meaning??'',longStored=stored.length>120||stored.split('\n').length>3;
- const storedPreview=longStored?stored.split('\n').slice(0,3).join('\n').slice(0,120)+'…':stored;
+ const storedPreview=compact?stored.split('\n')[0].slice(0,80):longStored?stored.split('\n').slice(0,3).join('\n').slice(0,120)+'…':stored;
  const groups=buildWordPresentation(result,details,selection.sentence).groups;
  return <section className={"mini-word-card"+(reading?" reading-mini-card":"")} aria-label={reading?"阅读简义词卡":"悬浮窗词卡"}>
   <header className="mini-word-heading"><h2>{selection.word}</h2>{onClose&&<button type="button" className="text-button" aria-label="关闭悬浮窗词卡" onClick={onClose}>收起词卡</button>}</header>
-  {!reading&&<AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError} unconfirmed/>}
-  {!reading&&(groups.length>0||existing?.meaning)&&<h3>中文释义</h3>}
+  {!reading&&<AccentPronunciation word={selection.word} details={details} compact={compact} loading={!details&&!detailsError} error={detailsError} unconfirmed/>}
+  {!reading&&!compact&&(groups.length>0||existing?.meaning)&&<h3>中文释义</h3>}
   <div className="mini-meaning-body">
-  {!existing&&!reading&&groups.reduce((n,g)=>n+g.senses.length,0)>1&&<p role="status">词典候选，当前句义尚未确定。</p>}
-  {existing?.meaning?<><p className="mini-meaning">{storedPreview}</p>{longStored&&<details className="stored-meaning"><DisclosureSummary>展开已存释义</DisclosureSummary><p>{stored}</p></details>}</>:error?<p role="alert">{error}</p>:!result?<p role="status">正在查词…</p>:groups.length?(reading?groups.slice(0,2):groups).map((group,i)=><div className="mini-meaning" key={i}><span className="pos-badge">{group.label}</span>{normalizeWord(group.word)!==normalizeWord(selection.word)&&<strong>{group.word}</strong>}<p>{group.senses.slice(0,reading?1:2).map(s=>s.gloss).join('；')}</p></div>):<p>{reading?'未收录可靠中文释义，可展开后补充。':'未收录可靠中文释义，可返回主页面手动填写。'}</p>}
+  {!existing&&!reading&&!compact&&groups.reduce((n,g)=>n+g.senses.length,0)>1&&<p role="status">{compact?'词典候选':'词典候选，当前句义尚未确定。'}</p>}
+  {existing?.meaning?<><p className="mini-meaning">{storedPreview}</p>{longStored&&!compact&&<details className="stored-meaning"><DisclosureSummary>展开已存释义</DisclosureSummary><p>{stored}</p></details>}</>:error?<p role="alert">{error}</p>:!result?<p role="status">正在查词…</p>:groups.length?(compact?groups.slice(0,1):reading?groups.slice(0,2):groups).map((group,i)=><div className="mini-meaning" key={i}><span className="pos-badge">{group.label}</span>{normalizeWord(group.word)!==normalizeWord(selection.word)&&<strong>{group.word}</strong>}<p>{compact&&<span className="candidate-label">候选 · </span>}{group.senses.slice(0,reading||compact?1:2).map(s=>s.gloss).join('；')}</p></div>):<p>{reading?'未收录可靠中文释义，可展开后补充。':'未收录可靠中文释义，可返回主页面手动填写。'}</p>}
   </div>
   <div className="pip-actions"><button type="button" className="button primary" disabled={busy||saving||!!existing||!result} aria-busy={saving} onClick={()=>void collect()}>{saving?'正在收藏…':existing?'已收藏':'收藏单词'}</button><button type="button" className="text-button" disabled={saving} onClick={event=>{if(!savingToken.current)onReturn(event.detail===0);}}>{reading?'展开完整词卡':'在主页面编辑'}</button></div>
-  {feedback&&<p className={reading&&feedback==='已收藏'?'sr-only':undefined} role={feedback.startsWith('保存失败')?'alert':'status'}>{feedback}</p>}
+  {feedback&&<p className={(reading&&feedback==='已收藏'||compact&&!feedback.startsWith('保存失败'))?'sr-only':undefined} role={feedback.startsWith('保存失败')?'alert':'status'}>{feedback}</p>}
  </section>;
 }

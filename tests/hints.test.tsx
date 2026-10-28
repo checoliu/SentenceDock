@@ -346,3 +346,7 @@ it('keeps tooltip portal and dismissal events in the owning document',()=>{
  expect(within(foreign.body).getByRole('tooltip').textContent).toBe('own document meaning');expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
  fireEvent.pointerDown(foreign.body);expect(within(foreign.body).queryByRole('tooltip')).toBeNull();view.unmount();frame.remove();
 });
+it('uses the same grammatical ranking as the full card instead of raw dictionary order',async()=>{
+ vi.useFakeTimers();const sense=(gloss:string)=>({gloss,tags:[],topics:[]});const data={query:'record',entries:[{word:'record',pos:'noun',phonetics:[],senses:[sense('记录')]},{word:'record',pos:'verb',phonetics:[],senses:[sense('录制')]}],lemmas:[],expansions:[],contextMatched:false,contextNote:''};
+ render(<WordButton word="record" sentence="We record music." lookup={async()=>data} detailsLookup={async()=>({query:'record',entries:[],lemmas:[]})}/>);fireEvent.focus(screen.getByRole('button'));await act(()=>vi.advanceTimersByTimeAsync(700));expect(screen.getByRole('tooltip').textContent).toMatch(/动词.*录制/);
+});

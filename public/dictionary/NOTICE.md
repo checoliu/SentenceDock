@@ -29,3 +29,11 @@ v03-*.json are independent derived shards, not changes to the original dump. Chi
 ### V0.3.3 reviewed lexical supplement
 
 Wiktionary contributors, CC BY-SA 4.0. Four literal current-form entries were added to v03-i/l only; base dump unchanged. Fixed revisions, content hashes, selected glosses and independently checked POS are preserved in v03-manifest.json / lexicalV033 and scripts/lexical-v033-supplement.json. No quotations/audio. Normalization is display-only. Application code license is unchanged.
+
+## V0.3.11 selected Mandarin quality supplement
+
+`v0311-*.json` derives only explicit Mandarin/Chinese translation fields from selected English Wiktionary headwords, via Kaikki's per-word JSONL. Wiktionary contributors, **CC BY-SA 4.0**, https://en.wiktionary.org/wiki/Wiktionary:Copyrights and https://creativecommons.org/licenses/by-sa/4.0/ . Entry histories/authors: `https://en.wiktionary.org/w/index.php?title=WORD&action=history` (URL-encode WORD). Data remains under CC BY-SA 4.0, including these selections/transformations; the application code license is unchanged.
+
+`v0311-manifest.json` records each original URL, raw SHA-256, selection date, byte count, extracted entry count, quarantined records and output hashes. `scripts/build_v0311_chinese.py` selects a bounded maintenance sample and source-declared base forms, retains POS/source sense/available usage qualifiers, excludes non-Mandarin dialects, quotations, examples, audio and etymology, and merges case-distinct headwords without overwriting. Sources with no Mandarin field remain missing. It does not generate translations or claim frequency rankings. OpenCC normalizes display copies only. Original base and v03 shards remain unchanged.
+
+Malformed translation arguments are isolated rather than displayed as definitions; `scripts/v0311-chinese-exclusions.json` additionally identifies a developer-reviewed uncertain translation by its exact source hash. These records remain auditable in the manifest; no replacement meaning is invented. The maintenance tool does not overwrite its output if source extraction fails. Runtime queries use local shards only; network fetch requires an explicit maintenance `--fetch` invocation, never a learning action.

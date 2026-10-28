@@ -218,18 +218,19 @@ function rankContext(
   };
 }
 export function usableChinese(gloss: string) {
-  return /[\u3400-\u9fff]/.test(gloss) && !/Template:|模板:|\{\{|\}\}/i.test(gloss);
+  return /[\u3400-\u9fff]/.test(gloss) && !/Template:|模板:|\{\{|\}\}|====|\n\s*\*|-[{]/i.test(gloss);
 }
 export function createDictionary(loadAsset: AssetLoader, options: {
   supplement?: AssetLoader;
+  reviewed?: AssetLoader;
   lemmas?: (word: string) => Promise<string[]>;
   partsOfSpeech?: (word: string, lemma: string) => Promise<string[]>;
 } = {}) {
   const assets = new Map<string, Promise<unknown>>();
-  function asset(name: string) {
+  function asset(name: string, loader: AssetLoader = loadAsset) {
     let pending = assets.get(name);
     if (!pending) {
-      pending = loadAsset(name).catch((error) => {
+      pending = loader(name).catch((error) => {
         assets.delete(name);
         throw error;
       });
@@ -240,17 +241,16 @@ export function createDictionary(loadAsset: AssetLoader, options: {
   async function entries(word: string) {
     const key = normalizeWord(word);
     const bucket = /^[a-z]/.test(key) ? key[0] : "_";
-    const primary = entriesFrom(await asset(bucket + ".json"), key);
-    if (!options.supplement) return primary;
-    const name = "v03-" + bucket + ".json";
-    let extra = assets.get(name);
-    if (!extra) {
-      extra = options.supplement(name).catch(error => { assets.delete(name); throw error; });
-      assets.set(name, extra);
-    }
-    const supplemental = entriesFrom(await extra, key);
-    // Keep existing Chinese definitions first; supplement only distinct sourced senses.
-    return [...primary, ...supplemental].filter((entry, i, all) => all.findIndex(row => JSON.stringify(row) === JSON.stringify(entry)) === i);
+    const [base, supplement, reviewed] = await Promise.all([
+      asset(bucket + ".json"),
+      options.supplement ? asset("v03-" + bucket + ".json", options.supplement) : {},
+      options.reviewed ? asset("v0311-" + bucket + ".json", options.reviewed) : {},
+    ]);
+    const primary = entriesFrom(base, key);
+    const supplemental = entriesFrom(supplement, key);
+    const quality = entriesFrom(reviewed, key);
+    // Preserve primary senses; source-distinct additions do not overwrite them.
+    return [...primary, ...supplemental, ...quality].filter((entry, i, all) => all.findIndex(row => JSON.stringify(row) === JSON.stringify(entry)) === i);
   }
   return {
     async lookup(query: string, sentence = ""): Promise<DictionaryResult> {
@@ -403,6 +403,7 @@ const loadDictionaryAsset: AssetLoader = async (name) => {
 };
 const localDictionary = createDictionary(loadDictionaryAsset, {
   supplement: loadDictionaryAsset,
+  reviewed: loadDictionaryAsset,
   lemmas: async word => (await lookupWordDetails(word)).lemmas,
   partsOfSpeech: async (word, root) => lemmaPartsOfSpeech(await lookupWordDetails(word), word, root),
 });
@@ -427,6 +428,9 @@ export const POS_LABELS: Record<string, string> = {
   num: "数词",
   article: "冠词",
   phrase: "短语",
+  prep_phrase: "介词短语",
+  adv_phrase: "副词短语",
+  adj_phrase: "形容词短语",
   unknown: "词性未标注",
 };
 // Preserve current lexical meanings; roots remain available separately as references.

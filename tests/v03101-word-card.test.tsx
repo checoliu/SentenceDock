@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import {afterEach,expect,it,vi} from 'vitest';
 import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
+import {AccentPronunciation} from '../src/components/AccentPronunciation';
 import {WordEditor} from '../src/components/WordEditor';
 import {DEFAULT_SPEECH} from '../src/speech/preferences';
 const player=vi.hoisted(()=>({speechRevision:()=>0,useSpeech:vi.fn(),useAudioReady:()=>true,prepareSpeech:vi.fn(),warmSpeechModel:vi.fn(),refreshModelCache:vi.fn(async()=>true),enableKokoro:vi.fn(),cancelModelDownload:vi.fn(),stopSpeech:vi.fn(),setSpeechPreferences:vi.fn(),playSpeech:vi.fn()}));
@@ -44,3 +45,5 @@ it('retains multiple real contraction expansions even without extra lexical data
  setup();render(<WordEditor selection={{word:"I'd",sentence:"I'd like to learn.",sourceTitle:'Reading'}} busy={false} onSave={vi.fn()} lookup={async()=>({query:"I'd",entries:[],lemmas:[],expansions:['I had','I would'],contextMatched:false,contextNote:''})} detailsLookup={async()=>({query:"I'd",entries:[],lemmas:[]})}/>);
  await screen.findByText('缩写展开：I had / I would（存在歧义）');expect(screen.getByText('原形与拓展')).toBeTruthy();expect(screen.getByLabelText(/词形 \/ 原形/).getAttribute('value')).toBe("i'd");
 });
+
+it('compact pronunciation hides the speed selector but retains an explicit stop action',()=>{setup();player.stopSpeech.mockClear();player.useSpeech.mockReturnValue({preferences:{...DEFAULT_SPEECH,consent:true},phase:'playing',activeText:'running',message:'',cached:true});render(<AccentPronunciation word="running" details={null} compact/>);expect(screen.queryByRole('combobox',{name:'单词发音语速'})).toBeNull();fireEvent.click(screen.getByRole('button',{name:'停止发音'}));expect(player.stopSpeech).toHaveBeenCalledOnce();});

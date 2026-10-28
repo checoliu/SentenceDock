@@ -30,3 +30,26 @@
 .pip-document .button.primary{background:var(--pip-green);color:var(--pip-paper)}
 @media(max-width:260px){.pip-document .pip-compact{padding:6px 8px!important;gap:4px}.pip-document .accent-pair{grid-template-columns:1fr}.pip-document .pip-compact>header .brand-icon{display:none}.pip-document .pip-compact>header strong{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.pip-document *, .pip-document *::before,.pip-document *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* V0.3.11: native chrome keeps its titlebar; only the in-page dock is round. */
+.pip-document .pip-compact.minimized{padding:6px 8px!important;gap:0;justify-content:center}
+.pip-document .pip-compact>header{flex-wrap:nowrap;gap:4px;margin:0;min-width:0}
+.pip-document .pip-compact>header button{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:36px;min-height:36px;padding:4px;border:0;background:transparent;border-radius:8px}
+.pip-document .pip-status{display:flex;align-items:center;gap:6px;min-width:0;flex:1;font-size:12px;color:var(--pip-muted);white-space:nowrap}
+.pip-document .pip-learning-body[hidden]{display:none!important}
+.pip-document .pip-compact.expanded{gap:6px}
+.pip-document .pip-compact .mini-sentence{padding:0;background:none;border:0}
+.pip-document .pip-compact .mini-sentence p{font-weight:400!important}
+.pip-document .pip-compact .mini-learning-actions{border:0;padding-top:0;gap:4px}
+.pip-document .pip-history{order:5;flex-basis:100%;font-size:12px}
+.pip-document .pip-history summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.pip-document .pip-history label,.pip-document .pip-history select{display:block;width:100%}
+.pip-document .pip-compact .accent-play{background:none;border:0;padding:4px 0}
+.pip-document .pip-compact .mini-word-card{border-top:1px solid var(--pip-line);margin-top:6px;padding-top:8px}
+.pip-document .pip-compact .mini-meaning-body{max-height:144px;overflow:auto;overscroll-behavior:contain}
+.pip-document .pip-compact .mini-meaning>p{font-weight:400}
+.pip-document .pip-compact .pip-actions .button{min-height:36px;padding:4px 10px}
+.pip-document .pip-compact .mini-word-card{padding:2px 0 0}
+.pip-document .mini-word-card .mini-word-heading{margin-bottom:0}
+.pip-document .mini-word-card .mini-meaning{margin:0;line-height:1.5}
+.pip-document .mini-word-card .candidate-label{font-size:11px;color:var(--pip-muted)}
+.pip-document .mini-word-card>.pip-actions{position:sticky;bottom:0;z-index:2;min-height:36px;margin:2px 0 0;padding:0;background:var(--pip-paper)}

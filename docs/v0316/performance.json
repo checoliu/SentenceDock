@@ -1,0 +1,102 @@
+{
+  "browser": "156.0.8078.48",
+  "platform": "arm64",
+  "measurement": "Local HTTP dictionary query+presentation in isolated Chrome. Not TTS/acoustic latency or independent human meaning certification.",
+  "errors": [],
+  "external": [],
+  "conditions": {
+    "cold": "one new context, disabled HTTP cache, one lookup; 10 contexts per version",
+    "hot": "same context and query cache after warm-up",
+    "rapid": "100 awaited lookups over same 20 words; no model calls"
+  },
+  "before": {
+    "cold": {
+      "n": 10,
+      "p50": 49.99500000476837,
+      "p95": 76.77000004053116,
+      "max": 76.77000004053116
+    },
+    "hot": {
+      "n": 50,
+      "p50": 0.5600000023841858,
+      "p95": 2.0699999928474426,
+      "max": 2.715000033378601
+    },
+    "longTasks": {
+      "count": 0,
+      "durations": [],
+      "max": 0
+    }
+  },
+  "after": {
+    "cold": {
+      "n": 10,
+      "p50": 52.54000002145767,
+      "p95": 78.08999997377396,
+      "max": 78.08999997377396
+    },
+    "hot": {
+      "n": 50,
+      "p50": 0.6850000023841858,
+      "p95": 1.9749999642372131,
+      "max": 2.459999978542328
+    },
+    "longTasks": {
+      "count": 0,
+      "durations": [],
+      "max": 0
+    },
+    "rapid": {
+      "n": 100,
+      "p50": 8.074999988079071,
+      "p95": 43.014999985694885,
+      "max": 54.34500002861023
+    },
+    "heap": {
+      "usedJSHeapSize": 33699545,
+      "totalJSHeapSize": 76092793
+    }
+  },
+  "uiClicks": {
+    "method": "Playwright click through first visible Chinese; includes automation round trip, excludes animation settle and is not pure human reaction latency",
+    "samples": [
+      {
+        "word": "learn",
+        "ms": 197.71720900000037,
+        "text": "v.\n\n学习"
+      },
+      {
+        "word": "English",
+        "ms": 99.3890420000007,
+        "text": "n.\n\n英语\n\nadj.\n\n英格兰的"
+      },
+      {
+        "word": "preserve",
+        "ms": 102.23624999999993,
+        "text": "v.\n\n保护，维护，保留\n\nn.\n\n（某人或群体活动、工作等的）专门领域"
+      },
+      {
+        "word": "Learning",
+        "ms": 100.38520900000003,
+        "text": "n.\n\n学习\n\nv.\n\n学习"
+      },
+      {
+        "word": "opportunity",
+        "ms": 112.37120800000048,
+        "text": "n.\n\n机会"
+      },
+      {
+        "word": "development",
+        "ms": 113.50920800000131,
+        "text": "n.\n\n发展。"
+      }
+    ],
+    "stats": {
+      "n": 6,
+      "p50": 102.23624999999993,
+      "p95": 197.71720900000037,
+      "max": 197.71720900000037
+    }
+  },
+  "pass": true
+}

@@ -1,0 +1,51 @@
+{
+  "browser": "156.0.8078.48",
+  "mode": "headless isolated native Chrome; real document PiP, real Tesseract over expressly enabled B canvas fixture; OS visibility and system picker NOT verified",
+  "checks": {},
+  "sizes": [],
+  "timings": [],
+  "layouts": [],
+  "external": [],
+  "errors": [],
+  "failure": "TypeError: Cannot read properties of undefined (reading 'getByRole')\n    at file:///Users/liuqinan/Documents/SentenceDock/scripts/check_v0316_browser.mjs:15:12\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)",
+  "failureEvidence": {
+    "jobs": [
+      {
+        "action": "init",
+        "ms": 108.73500001430511,
+        "text": ""
+      },
+      {
+        "action": "locate",
+        "ms": 93.72499996423721,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 112.27999997138977,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 32.464999973773956,
+        "text": "She went to the hospital.\n"
+      }
+    ],
+    "caption": "She went to the hospital.",
+    "video": [
+      {
+        "time": 0.586948,
+        "ready": 4,
+        "paused": false,
+        "width": 1280
+      }
+    ],
+    "events": [
+      {
+        "name": "fixture-stream",
+        "at": 276.75999999046326,
+        "visibility": "visible"
+      }
+    ]
+  }
+}

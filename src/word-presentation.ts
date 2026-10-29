@@ -1,3 +1,4 @@
+import{precisionMeanings,learnerQualifiers}from'./meaning-policy';
 import {semanticSenseGroups,contextualSenseEvidence} from './semantic-groups';
 import type {DictionaryEntry,DictionaryResult,DictionarySense} from './dictionary';
 import type {WordDetails} from './word-details';
@@ -69,14 +70,11 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  for(const group of groups)for(const sense of group.senses)if(contextualSenseEvidence(key,sentence,sense).length)sense.contextPreferred=true;
  rankMeanings(groups,cleaned,candidatePos);
  const semanticGroups=semanticSenseGroups(groups);
- return {query,headword:query.trim(),groups,semanticGroups,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
+ return {query,headword:query.trim(),groups,semanticGroups,precision:precisionMeanings(query,groups),inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
 }
 export function hasExtendedLearning(details:WordDetails|null){return !!details?.entries.some(e=>e.forms.length||e.related.length||e.phrases?.length||e.senses.some(s=>s.synonyms.length||s.antonyms.length||s.derived.length||s.frames.length));}
 
-export function senseQualifiers(sense:DictionarySense){
- const names:Record<string,string>={rare:'罕用',dated:'旧用',obsolete:'废用',archaic:'古语',historical:'历史',informal:'口语',slang:'俚语',figuratively:'比喻',literally:'字面义',regional:'地区用法',dialectal:'方言',nonstandard:'非标准用法',computing:'计算机',chemistry:'化学'};
- return [...new Set([...sense.tags,...sense.topics].map(t=>names[t]??dictionaryChinese(t)))].join(' · ');
-}
+export const senseQualifiers=learnerQualifiers;
 
 export function inflectionLabels(forms:ReturnType<typeof buildWordPresentation>['inflections']){
  const groups=new Map<string,string[]>();for(const form of forms){const t=form.tags;const label=t.includes('alt-of')||t.includes('alternative')?'拼写变体':t.includes('participle')?(t.includes('past')?'过去分词':t.includes('present')?'现在分词':'分词'):t.includes('past')?'过去式':t.includes('plural')?'复数':t.includes('third-person')?'第三人称单数':t.includes('comparative')?'比较级':t.includes('superlative')?'最高级':t.includes('inflection')?'词典词形':'';if(!label)continue;const labels=groups.get(form.root)??[];if(!labels.includes(label))labels.push(label);groups.set(form.root,labels);}return [...groups].map(([root,labels])=>({root,label:labels.join(' / ')}));

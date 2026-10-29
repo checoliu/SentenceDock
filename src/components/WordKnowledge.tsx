@@ -233,7 +233,7 @@ export function ExtendedLearning({ details,onPhrase,showProvenance=true,inline=f
             {forms.map((f, i) => (
               <div key={i}>
                 <dt>
-                  {f.tags.map((t) => tags[t] ?? t).join(" · ") || "词典词形"}
+                  {f.tags.map((t) => Object.hasOwn(tags,t)?tags[t]:undefined).filter(Boolean).join(" · ") || "词典词形"}
                 </dt>
                 <dd>
                   {f.word}

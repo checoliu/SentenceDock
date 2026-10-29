@@ -8,6 +8,7 @@ import { normalizeDictionaryContent,dictionaryChinese } from "./chinese";
 import { normalizeWord, tokenize } from "./domain";
 import { lookupWordDetails, lemmaPartsOfSpeech, type WordDetails } from "./word-details";
 export interface DictionarySense {
+  sourceTerms?:string[];
   gloss: string;
   tags: string[];
   topics: string[];
@@ -534,8 +535,9 @@ export function primaryChineseEntries(result:DictionaryResult):DictionaryEntry[]
 }
 export function dictionaryMeaning(result:DictionaryResult,details:WordDetails|null=null,sentence=""):string{
  const lines:string[]=[];const note='…（完整义项见词典）';
- for(const group of buildWordPresentation(result,details,sentence).groups)for(const sense of group.senses){
-  const line=`${POS_LABELS[group.pos]??group.pos}：${sense.gloss}`;
+ const layers=buildWordPresentation(result,details,sentence).precision;
+ for(const group of layers.core.length?layers.core:layers.common.length?layers.common:layers.special)for(const concept of group.concepts){
+  const line=`${POS_LABELS[group.pos]??group.pos}：${concept.tier==='special'&&concept.label?'〔'+concept.label+'〕':''}${concept.text}`;
   if([...lines,line].join('\n').length<=2000)lines.push(line);
   else if(!lines.length)lines.push(line.slice(0,2000-note.length)+note);
  }

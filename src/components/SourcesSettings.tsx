@@ -7,6 +7,10 @@ export function SourcesSettings({context}:{context:LearningSourcesContext|null})
   <h2>资料与来源</h2>
   <p>中文、英文释义和音标使用本机词库，手动笔记独立保存。商业词典仅提供官方查询入口。</p>
   {context&&<section aria-label="当前词条来源"><h3>{context.selection.word}</h3><dl><dt>来源标题</dt><dd>{context.selection.sourceTitle||'未填写'}</dd><dt>来源句子</dt><dd>{context.selection.sentence||'未填写'}</dd>{context.savedSentence!==undefined&&(context.savedSentence!==context.selection.sentence||context.savedTitle!==context.selection.sourceTitle)&&<><dt>收藏关联</dt><dd>{context.savedTitle}<blockquote>{context.savedSentence}</blockquote></dd></>}<dt>中文词典记录</dt><dd>{context.citation}</dd></dl>
+   {context.dictionaryReview&&<details className="source-meaning-records"><DisclosureSummary>中文源义与审核记录</DisclosureSummary><p>以下为查询来源资料，不等同已确认的常用释义。未核实部分不进入默认释义；原始标签仅供核对。</p>
+    {context.dictionaryReview.precision.review.length>0&&<section aria-label="待核对词义"><h4>待核对（不作为确认释义）</h4>{context.dictionaryReview.precision.review.map(c=><div key={c.id}><p>{c.text}</p><small>{c.reason}</small></div>)}</section>}
+    <details><DisclosureSummary>全部中文查询记录（含来源）</DisclosureSummary><pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{JSON.stringify(context.dictionaryReview.result.entries,null,2)}</pre></details>
+   </details>}
    {Boolean(context.unscopedIPA?.length)&&<p>原词库未标地区：{context.unscopedIPA!.join(" / ")}（不据此区分英美）</p>}
    {context.details?.pronunciations?.length?<details><DisclosureSummary>地区音标补充 · 当前词形</DisclosureSummary>{context.details.pronunciations.map((p,i)=><p key={i}>{p.accent==='us'?'美音':p.accent==='gb'?'英音':'未标地区'} {p.ipa} · {lexicalPOS(p.pos)} · {DETAIL_SOURCES[p.source as keyof typeof DETAIL_SOURCES]?.name??p.source} {p.tags.join(' / ')} {p.reading}<br/><a href={p.sourceUrl} target="_blank" rel="noreferrer">原始来源</a> · {p.license}{p.raw&&<> · 原始音素：{p.raw}</>}</p>)}</details>:null}
    {context.details?.entries.map((entry,i)=><details key={i}><DisclosureSummary>{entry.word} · {lexicalPOS(entry.pos)} · {DETAIL_SOURCES[entry.source].name}</DisclosureSummary>

@@ -13,10 +13,10 @@ const escaped=(word:string)=>word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 export function languageSense(entry:DictionaryEntry,sense:DictionarySense,details:WordDetails|null,entries:DictionaryEntry[]=[]){
  if(entry.pos!=='name')return false;
  const language=details?.entries.some(e=>normalizeWord(e.word)===normalizeWord(entry.word)&&e.senses.some(s=>/\bis (?:an? )?(?:[a-z-]+ )?language\b/i.test(s.definition)||s.synonyms.some(x=>/ language$/i.test(x))));
- const explicit=(s:DictionarySense)=>/^(?:the |an? )?.+ language$/i.test(s.sourceSense??'');
+ const explicit=(s:DictionarySense)=>/^(?:the |an? )?(?:[a-z-]+ ){0,6}language(?:$|[,.;]| (?:of|spoken|used|primarily|that)\b)/i.test(s.sourceSense??'');
  const key=chineseSenseKey(dictionaryChinese(sense.gloss));
  const equivalent=entries.some(e=>e.pos==='name'&&normalizeWord(e.word)===normalizeWord(entry.word)&&e.senses.some(s=>explicit(s)&&chineseSenseKey(dictionaryChinese(s.gloss))===key));
- return !!language&&(explicit(sense)||equivalent);
+ return explicit(sense)||!!language&&equivalent;
 }
 // This is evidence of an introductory *unqualified* learner definition, not a
 // usage-frequency score. Without it retain source order (no verb-first rule).

@@ -37,10 +37,12 @@ function WordPreview({
       active = false;
     };
   }, [word, sentence, lookup, detailsLookup]);
+  const presentation=result?buildWordPresentation(result,details,sentence):null;
+  const previewGroups=presentation?(presentation.precision.core.length?presentation.precision.core:presentation.precision.common.length?presentation.precision.common:presentation.precision.special):[];
   const definitions =
-    (result?buildWordPresentation(result,details,sentence).groups:[]).flatMap((group) =>
-      group.senses.map(
-        (s) => `${POS_LABELS[group.pos] ?? group.pos} · ${s.gloss}`,
+    previewGroups.flatMap((group) =>
+      group.concepts.map(
+        (s) => `${POS_LABELS[group.pos] ?? group.pos} · ${s.label?'〔'+s.label+'〕':''}${s.text}`,
       ),
     ) ?? [];
   const lemma =
@@ -55,7 +57,7 @@ function WordPreview({
         <p>{brief(saved.meaning) || "未填写释义"}</p>
       ) : result ? (
         <p>
-          {definitions.length ? brief(definitions[0]) : "未收录可靠中文释义"}
+          {definitions.length ? brief(definitions[0]) : presentation?.groups.length?"暂无已核实的常用释义":"未收录可靠中文释义"}
         </p>
       ) : (
         <p>{error ? "本地词典暂不可用" : "正在查词…"}</p>

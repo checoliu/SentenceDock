@@ -1,4 +1,3 @@
-import {semanticSenseGroups} from '../semantic-groups';
 import {LocalSpeechPreparation} from './LocalSpeechPreparation';
 import {openLearningSources} from '../learning-sources';
 import {setSpeechPreferences,useSpeech} from '../speech/player';
@@ -32,7 +31,7 @@ import {
   ExtendedLearning,
   sourceTranslation,
 } from "./WordKnowledge";
-import {dictionaryCitation,buildWordPresentation,senseQualifiers,hasExtendedLearning,validLearningText,inflectionLabels,suggestedLemma} from '../word-presentation';
+import {dictionaryCitation,buildWordPresentation,hasExtendedLearning,validLearningText,inflectionLabels,suggestedLemma} from '../word-presentation';
 import {recordMissingWord} from "../missing-words";
 import { HelpTip } from "./Hint";
 const DICTIONARY_PHRASE_SOURCE='离线词典 · 拓展词组';
@@ -109,20 +108,10 @@ export function WordEditor({
     lookup(selection.word, selection.sentence)
       .then((value) => {
         if (!active) return;
-        // Do not present visibly unexpanded source templates as reliable Chinese definitions.
-        const usable = {
-          ...value,
-          entries: value.entries
-            .map((entry) => ({
-              ...entry,
-              senses: entry.senses.filter(
-                (sense) => !/Template:|模板:|\{\{|\}\}/i.test(sense.gloss),
-              ),
-            }))
-            .filter((entry) => entry.senses.length),
-        };
-        if(buildWordPresentation(usable,null,selection.sentence).missingChinese)recordMissingWord(selection.word);
-        setResult(usable);
+        // Keep the complete query for the read-only source inspector. The
+        // shared presentation policy already excludes templates from learning.
+        if(buildWordPresentation(value,null,selection.sentence).missingChinese)recordMissingWord(selection.word);
+        setResult(value);
         setLoading(false);
 
       })
@@ -185,8 +174,7 @@ export function WordEditor({
   const verifiedLemma=suggestedLemma(model);
   useEffect(()=>{if(result&&details&&!manualLemma.current&&!existing)setLemma(verifiedLemma??normalizeWord(selection.word));},[verifiedLemma,result,details,existing,selection.word]);
   const groups=model.groups,learningDetails=model.details;
-  const knownGroups=groups.filter(g=>g.pos!=='unknown'),eligibleGroups=knownGroups.length?knownGroups:groups;
-  const primaryPOS=[...new Set(eligibleGroups.map(g=>g.pos))].slice(0,2),primaryGroups=eligibleGroups.filter(g=>primaryPOS.includes(g.pos)),secondaryGroups=groups.filter(g=>!primaryGroups.includes(g));
+  const {core:primaryGroups,common:commonGroups,special:specialGroups}=model.precision;
   const dictionaryHeadword=selection.sourceTitle===DICTIONARY_PHRASE_SOURCE&&selection.sentence.trim()===selection.word.trim();
   const primaryExample=selection.sentence.trim()&&!dictionaryHeadword?{text:selection.sentence,translation:sourceTranslation(learningDetails,selection.sentence)}:learningDetails?.entries.flatMap(e=>e.senses.flatMap(s=>s.examples)).find(example=>!dictionaryHeadword||example.text.trim()!==selection.word.trim());
   const embeddedExamples=[...new Map((result?.entries??[]).flatMap(e=>e.senses.filter(s=>s.sourceInlineExample).map(s=>[s.sourceInlineExample!,{text:s.sourceInlineExample!,source:e.sourceUrl} ] as const))).values()];
@@ -195,16 +183,13 @@ export function WordEditor({
   const rootWords=[...new Set([...(model.inflections.map(f=>f.root)),...(details?.lemmas??[]),...(lemma&&normalizeWord(lemma)!==normalizeWord(selection.word)?[lemma]:[])])].filter(w=>validLearningText(w)&&normalizeWord(w)!==normalizeWord(selection.word));
   const forms=inflectionLabels(model.inflections);
   const formNote=forms.length?forms.map(f=>(verifiedLemma?'原形 ':'词形参考 ')+f.root+' · '+f.label).join('；'):rootWords.join(' / ');
-  function renderMeaningGroup(group:typeof groups[number]){
-    const allConcepts=semanticSenseGroups([group]),linked=allConcepts.filter(c=>c.linked);
-    const concepts=linked.length>1?[...linked,...allConcepts.filter(c=>!c.linked)]:allConcepts;
-    const renderConcept=(concept:typeof concepts[number])=><li key={concept.id} data-semantic-group={concept.id} title={concept.definition}>
+  function renderMeaningGroup(group:typeof primaryGroups[number]){
+    return <article className="meaning-group" key={group.pos+'|'+group.label}><span className="pos-badge">{group.label}</span><div className="meaning-content"><ol>{group.concepts.map(concept=><li key={concept.id} data-semantic-group={concept.id}>
       {concept.senses.some(s=>s.contextPreferred)&&<small className="sense-context">语境候选 · </small>}
-      {(concept.senses.some(s=>s.sourceBilingualGloss)?concept.senses.filter(s=>s.sourceBilingualGloss).slice(0,2):concept.senses.slice(0,1)).map((sense,i)=><span key={i}>{i>0?'；':''}{senseQualifiers(sense)&&<small className="sense-qualifier">{senseQualifiers(sense)} · </small>}{sense.gloss}</span>)}
-      {concept.senses.length>1&&<details className="sense-aliases"><DisclosureSummary>其他表述</DisclosureSummary>{concept.senses.map((sense,i)=><p key={i}>{senseQualifiers(sense)&&<small>{senseQualifiers(sense)} · </small>}{sense.gloss}</p>)}</details>}
-    </li>;
-    return <article className="meaning-group" key={group.pos+'|'+group.label}><span className="pos-badge" title={group.pos}>{group.label}</span><div className="meaning-content"><ol>{concepts.slice(0,6).map(renderConcept)}</ol>{concepts.length>6&&<details><DisclosureSummary>其他义项 · {concepts.length-6} 组</DisclosureSummary><ol>{concepts.slice(6).map(renderConcept)}</ol></details>}</div></article>;
+      {concept.label&&<small className="sense-qualifier">{concept.label} · </small>}{concept.text}
+    </li>)}</ol></div></article>;
   }
+
   const automatic=result?dictionaryMeaning(result,details,selection.sentence):'';
   const savedMeaning=existing?.meaning&&existing.meaningOrigin==='dictionary'&&existing.meaning!==automatic?existing.meaning:'';
   return (
@@ -221,9 +206,11 @@ export function WordEditor({
         {(groups.length>0||model.manual.trim()||savedMeaning)&&<section className={"knowledge-section chinese-definitions"+(groups.some(g=>g.senses.some(s=>s.gloss.length>28))||groups.reduce((n,g)=>n+g.senses.length,0)>5?" dense-definitions":"")} aria-label="离线词典结果">
           <h3>中文释义</h3>
           {model.manual.trim()&&<div className="saved-chinese"><strong>我的释义</strong><p>{model.manual}</p></div>}
-          {savedMeaning&&<div className="saved-chinese" aria-label="已保存的学习释义"><strong>已保存释义</strong><p>{savedMeaning}</p></div>}
-          {primaryGroups.map(renderMeaningGroup)}
-          {secondaryGroups.length>0&&<details className="other-meanings"><DisclosureSummary>其他词性与待核对补充 · {secondaryGroups.map(g=>g.label).join(' / ')}</DisclosureSummary>{secondaryGroups.map(renderMeaningGroup)}</details>}
+          {savedMeaning&&<details className="saved-chinese" aria-label="已保存的学习释义"><DisclosureSummary>已保存释义</DisclosureSummary><p>{savedMeaning}</p></details>}
+          <div className="core-meanings">{primaryGroups.map(renderMeaningGroup)}</div>
+          {commonGroups.length>0&&<details className="other-meanings common-meanings" open={!primaryGroups.length}><DisclosureSummary>其他常见义与搭配</DisclosureSummary>{commonGroups.map(renderMeaningGroup)}</details>}
+          {specialGroups.length>0&&<details className="other-meanings special-meanings" open={!primaryGroups.length&&!commonGroups.length}><DisclosureSummary>少见及专门义</DisclosureSummary>{specialGroups.map(renderMeaningGroup)}</details>}
+          {!primaryGroups.length&&!commonGroups.length&&model.precision.review.length>0&&<p className="knowledge-note">词典资料尚待核对，可手动补充释义。</p>}
         </section>}
         {primaryExample&&<details className="primary-example" open><DisclosureSummary>例句</DisclosureSummary>
           <blockquote>{tokenize(primaryExample.text).map((token,i)=>token.word&&normalizeWord(token.text)===normalizeWord(selection.word)?<mark key={i}>{token.text}</mark>:token.text)}</blockquote>
@@ -260,7 +247,7 @@ export function WordEditor({
             <label className="field-label" htmlFor="mastery">掌握状态</label><select id="mastery" value={status} onChange={e=>setStatus(e.target.value as Mastery)}>{Object.entries(STATUS_LABELS).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select>
             {differentSource&&<label className="source-adoption"><input type="checkbox" checked={adoptSource} onChange={e=>setAdoptSource(e.target.checked)}/>将收藏来源更新为当前句子</label>}
           </details>
-          <button type="button" className="text-button sources-entry" onClick={()=>openLearningSources({selection,citation:dictionarySource,unscopedIPA:[...new Set(result?.entries.filter(e=>normalizeWord(e.word)===normalizeWord(selection.word)).flatMap(e=>e.phonetics)??[])],details:learningDetails,savedSentence:existing?.sentence,savedTitle:existing?.sourceTitle})}><Icon name="info" size={15}/>查看资料与来源</button>
+          <button type="button" className="text-button sources-entry" onClick={()=>openLearningSources({selection,citation:dictionarySource,dictionaryReview:result?{result,precision:model.precision}:undefined,unscopedIPA:[...new Set(result?.entries.filter(e=>normalizeWord(e.word)===normalizeWord(selection.word)).flatMap(e=>e.phonetics)??[])],details:learningDetails,savedSentence:existing?.sentence,savedTitle:existing?.sourceTitle})}><Icon name="info" size={15}/>查看资料与来源</button>
           </div>
         </details>
       </div>

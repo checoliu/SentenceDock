@@ -1,0 +1,54 @@
+{
+  "baseline": "619c789cd47c9cbdd58bc625cfc01b36051c23b3",
+  "branch": "ui-hints-wip",
+  "tests": {
+    "files": 111,
+    "passed": 815,
+    "failed": 0,
+    "log": "\n> sentence-dock@0.3.16 test\n> vitest run\n\n\n RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock\n\nNot implemented: Window's scrollTo() method\n\n Test Files  111 passed (111)\n      Tests  815 passed (815)\n   Start at  18:44:55\n   Duration  14.55s (transform 2.77s, setup 0ms, import 48.75s, tests 52.33s, environment 16.47s)\n\n"
+  },
+  "typecheck": {
+    "pass": true,
+    "log": "\n> sentence-dock@0.3.16 typecheck\n> tsc --noEmit && tsc --noEmit -p tsconfig.speech.json\n\n"
+  },
+  "build": {
+    "pass": true,
+    "tail": [
+      "dist/assets/subtitle-reading-D7hEw9rD.js                   99.53 kB │ gzip:    33.24 kB",
+      "dist/assets/chinese-D5Hl_IGM.js                           107.62 kB │ gzip:    54.41 kB",
+      "dist/assets/styles-Y_o9wFKy.js                            246.13 kB │ gzip:    78.28 kB",
+      "✓ built in 3.11s"
+    ]
+  },
+  "protectedPathChanges": [],
+  "browser": {
+    "after-browser": {
+      "pass": true,
+      "errors": [],
+      "external": [],
+      "modelRequests": null
+    },
+    "flow-browser": {
+      "pass": true,
+      "errors": [],
+      "external": [],
+      "modelRequests": []
+    },
+    "browser-regression": {
+      "pass": true,
+      "errors": [],
+      "external": [],
+      "modelRequests": null
+    }
+  },
+  "noAcousticMeasurement": true,
+  "noIndependentHumanLanguageCertification": true,
+  "performance": {
+    "artifact": "performance.json",
+    "pass": true
+  },
+  "quality": {
+    "artifact": "retention-and-quality.json",
+    "pass": true
+  }
+}

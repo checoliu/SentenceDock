@@ -34,3 +34,11 @@ Open English Wordnet 2025 core（Global Wordnet Association / English WordNet co
 The original source archives and Chinese dictionary are unchanged. The builder now retains EWN IPA without a variety label as `unknown`, keeps explicit Wiktionary `raw_tags`, and emits both US/GB when a source explicitly supplies both (for example General-American + Received-Pronunciation). It does not infer accent from spelling or audio filenames. A pronunciation-only love snapshot from https://kaikki.org/dictionary/English/meaning/l/lo/love.jsonl (SHA-256 aca3aedca1928610ebc227b9005bafbc28b885763ea8399d99a74965bd539f65, retrieved 2026-10-24, Wiktionary contributors / CC BY-SA 4.0) is retained separately in scripts/word-detail-ipa-supplement.json. Full regional data and updated shard hashes are in manifest.json. The reverse form index now uses an explicitly declared noun singular instead of treating a plural headword as canonical; entries and provenance are retained.
 
 Dictionary gloss/translation display is normalized to Mainland Simplified Chinese using opencc-js 1.4.2 (MIT software + Apache-2.0 conversion data); licenses are in /licenses/opencc-js/. This is an in-memory view transformation, not a rewrite of raw data or users' own notes. The original dictionary data's CC BY-SA / EWN / Princeton obligations remain in force.
+
+## V0.3.14 独立地区 IPA 补充
+
+新增 v0314-*.json.gz：English Wiktionary contributors / Kaikki（2026-10-01 dump，2026-10-25 extraction，CC BY-SA 4.0）及 CMU Pronouncing Dictionary（74790861f652b15e4ac49015a90074ad62a27690，Carnegie Mellon University，BSD-style）。CMU 原许可见 ../dictionary/licenses-v0314/CMU-LICENSE.txt；Wiktionary 继续适用本目录 CC-BY-SA-4.0.txt。逐文件 hash、原始 URL、地区标签、原音素及转换版本保留，见 ../dictionary/v0314-manifest.json。
+
+CMU 转换只用于美音；英式来自源端明确的 UK/RP 或英国具体地区标签，具体地区独立显示，不把无地区、澳洲、加拿大或爱尔兰记录复制成英美。只查询当前拼写，不把原形 IPA 套给变形词。完整异读保持来源/词性/词义标签，局部前缀不冒充完整词音标。音标与模型声线独立，TTS 路径未改。
+
+本轮另合并中文 Wiktionary 的两个英语子集（“英語”“英语”，2026-10-01 dump／2026-10-27 extraction，CC BY-SA 4.0，Wiktionary contributors）。只取英语记录的字面中文义项、来源限定和明确地区音标，不导入媒体、引文、例句或词源；两份原始 URL、SHA-256 与版本见 docs/v0314/chinese-english-sources.json 及 v0314-manifest.json。上游词性冲突降为未定词性，保留原字段。转换与衍生分片继续履行 CC BY-SA 的署名、修改说明与相同方式共享要求。

@@ -16,14 +16,18 @@ export function dictionaryChinese(text: string): string {
 // Do not run this on persisted WordCard/Document objects or on the document DOM.
 export function normalizeDictionaryContent<T>(value: T): T {
   if (Array.isArray(value)) return value.map(normalizeDictionaryContent) as T;
-  if (value && typeof value === "object")
+  if (value && typeof value === "object") {
+    // An explicitly verified zh-Hans source is already Mainland Chinese. Regional
+    // conversion can change real senses (e.g. journey 行程 -> computing 进程).
+    const literalSimplified = (value as Record<string, unknown>).sourceChineseVariant === 'zh-Hans';
     return Object.fromEntries(
       Object.entries(value).map(([key, item]) => [
         key,
         (key === "gloss" || key === "translation") && typeof item === "string"
-          ? dictionaryChinese(item)
+          ? literalSimplified && key === 'gloss' ? item : dictionaryChinese(item)
           : normalizeDictionaryContent(item),
       ]),
     ) as T;
+  }
   return value;
 }

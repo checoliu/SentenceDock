@@ -161,3 +161,8 @@
 /* Dictionary Chinese uses one readable size; labels and English typography stay separate. */
 .product-v038 .reading-mini-card .mini-meaning p,.product-v038 .saved-chinese p,.product-v038 .collection-card .meaning,.product-v038 .review-answer>p,.product-v038 .connection-phrases>li>p{font-size:16px;font-weight:400;line-height:1.65}
 .word-preview>p{font-size:16px;font-weight:400;line-height:1.6}
+
+/* Source concept groups remain plain Chinese text, with secondary evidence. */
+.product-v038 .full-word-card .sense-context{font-size:12px;font-weight:400;color:#617c60}
+.product-v038 .full-word-card .ipa-details{margin:0 0 16px;font-size:13px;line-height:1.65}
+.product-v038 .full-word-card .ipa-details small{display:block;overflow-wrap:anywhere;font-weight:400}

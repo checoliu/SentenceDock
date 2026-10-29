@@ -1,3 +1,4 @@
+import {declaredAccents,regionalAccentLabel,sourceIPAVariants,validateRegionalPronunciations,type RegionalPronunciation} from './ipa';
 import {spellingCandidates} from './dictionary-spelling';
 import { normalizeDictionaryContent } from "./chinese";
 import { normalizeWord } from "./domain";
@@ -35,11 +36,15 @@ export interface WordDetails {
   query: string;
   entries: LexicalEntry[];
   lemmas: string[];
+  pronunciations?:RegionalPronunciation[];
+  unavailableSources?:string[];
 }
 export const DETAIL_SOURCES = {
   simple: { name: "Simple Wiktionary", license: "CC BY-SA 4.0" },
   ewn: { name: "Open English Wordnet", license: "CC BY 4.0" },
   "en-wikt": { name: "English Wiktionary", license: "CC BY-SA 4.0" },
+  "zh-wikt": {name:"中文维基词典",license:"CC BY-SA 4.0"},
+  cmudict: {name:"CMU Pronouncing Dictionary · 转换 IPA",license:"CMU BSD-style"},
 };
 function validate(entries: unknown): LexicalEntry[] {
   if (!Array.isArray(entries)) throw Error("扩展词条格式错误。");
@@ -116,17 +121,19 @@ function validate(entries: unknown): LexicalEntry[] {
   }
   return normalizeDictionaryContent(entries as LexicalEntry[]);
 }
-export function createWordDetails(load: (name: string) => Promise<unknown>) {
+export function createWordDetails(load: (name: string) => Promise<unknown>,options:{pronunciations?:(name:string)=>Promise<unknown>;assetLimit?:number}={}) {
   const cache = new Map<string, Promise<unknown>>();
   function asset(name: string) {
     let value = cache.get(name);
     if (!value) {
-      value = load(name).catch((e) => {
+      value = (name.startsWith('v0314-')?options.pronunciations!(name):load(name)).catch((e) => {
         cache.delete(name);
         throw e;
       });
       cache.set(name, value);
+      if(cache.size>(options.assetLimit??32))cache.delete(cache.keys().next().value!);
     }
+    else{cache.delete(name);cache.set(name,value);}
     return value;
   }
   async function entries(word: string) {
@@ -139,8 +146,8 @@ export function createWordDetails(load: (name: string) => Promise<unknown>) {
       Object.hasOwn(shard, w) ? (shard as Record<string, unknown>)[w] : [],
     );
   }
-  return {
-    async lookup(query: string, roots: string[] = []): Promise<WordDetails> {
+  const core={
+    async lexical(query: string, roots: string[] = []): Promise<WordDetails> {
       const key = normalizeWord(query);
       if (!/^[a-z][a-z.' -]{0,99}$/.test(key))
         return { query, entries: [], lemmas: [] };
@@ -175,8 +182,16 @@ export function createWordDetails(load: (name: string) => Promise<unknown>) {
       };
     },
   };
+  return {async lookup(query:string,roots:string[]=[]):Promise<WordDetails>{
+   if(!options.pronunciations)return core.lexical(query,roots);
+   const key=normalizeWord(query);if(!/^[a-z][a-z.' -]{0,99}$/.test(key))return {query,entries:[],lemmas:[]};
+   const [lexical,regional]=await Promise.allSettled([core.lexical(query,roots),(async()=>{const shard=await asset('v0314-'+key[0]+'.json.gz');if(!shard||typeof shard!=='object'||Array.isArray(shard))throw Error('地区音标索引格式错误');const values=Object.hasOwn(shard,key)?(shard as Record<string,unknown>)[key]:[];if(!Array.isArray(values))throw Error('地区音标记录格式错误');
+    let invalid=false;const rows:RegionalPronunciation[]=[];for(const value of values){try{rows.push(...validateRegionalPronunciations([value],query));}catch{invalid=true;}}return {rows,invalid};})()]);
+   if(lexical.status==='rejected'&&regional.status==='rejected')throw Error('本地词典和地区音标均不可用，已保存记录不受影响。'+(lexical.reason instanceof Error?lexical.reason.message:''));
+   return {...(lexical.status==='fulfilled'?lexical.value:{query,entries:[],lemmas:[]}),pronunciations:regional.status==='fulfilled'?spellingCandidates(regional.value.rows,query):[],...((lexical.status==='rejected'||regional.status==='rejected'||regional.status==='fulfilled'&&regional.value.invalid)?{unavailableSources:[...(lexical.status==='rejected'?['lexical-details']:[]),...(regional.status==='rejected'||regional.status==='fulfilled'&&regional.value.invalid?['regional-ipa']:[])]}:{})};
+  }};
 }
-const local = createWordDetails(async (name) => {
+async function loadDetailsAsset(name:string){
   const response = await fetch("/word-details/" + name, {
     credentials: "omit",
     referrerPolicy: "no-referrer",
@@ -194,25 +209,19 @@ const local = createWordDetails(async (name) => {
     .stream()
     .pipeThrough(new DecompressionStream("gzip"));
   return new Response(stream).json();
-});
+}
+const local=createWordDetails(loadDetailsAsset,{pronunciations:loadDetailsAsset});
 export const lookupWordDetails = (word: string, lemmas: string[] = []) =>
   local.lookup(word, lemmas);
-export function accentIPA(
-  detail: Pick<WordDetails, "entries"> | null,
-  word: string,
-  accent: "us" | "gb",
-) {
-  const rows = (detail?.entries ?? [])
-    .filter((e) => normalizeWord(e.word) === normalizeWord(word))
-    .flatMap((e) =>
-      e.pronunciations
-        .filter((p) => p.accent === accent)
-        .map((p) => ({ ...p, pos: e.pos })),
-    );
-  return rows.filter(
-    (p, i, all) =>
-      all.findIndex((v) => v.ipa === p.ipa && v.pos === p.pos) === i,
-  );
+export function dictionaryPronunciations(detail:Pick<WordDetails,'entries'|'pronunciations'>|null,word:string):RegionalPronunciation[]{
+ const direct=spellingCandidates(detail?.entries??[],word).filter(e=>normalizeWord(e.word)===normalizeWord(word));
+ const supplement=spellingCandidates(detail?.pronunciations??[],word).filter(p=>normalizeWord(p.word)===normalizeWord(word)&&!(/^[A-Z]{2,}$/.test(word)&&p.source==='cmudict'));
+ const rows=[...supplement.filter(p=>p.source!=='cmudict'),...direct.flatMap(e=>e.pronunciations.flatMap(p=>{const ipas=sourceIPAVariants(p.ipa);const regions=p.accent==='unknown'?declaredAccents(p.tags??[]):[];return ipas.flatMap(ipa=>regions.length?regions.map(accent=>({...p,ipa,accent,word:e.word,pos:e.pos})):[{...p,ipa,word:e.word,pos:e.pos}]);})),...supplement.filter(p=>p.source==='cmudict')];
+ rows.sort((a,b)=>Number(a.source==='cmudict')-Number(b.source==='cmudict')||Number(!!regionalAccentLabel(a))-Number(!!regionalAccentLabel(b)));
+ return rows.filter((p,i,all)=>all.findIndex(v=>v.ipa===p.ipa&&v.pos===p.pos&&v.accent===p.accent&&(v.tags??[]).join()===(p.tags??[]).join())===i);
+}
+export function accentIPA(detail:Pick<WordDetails,'entries'|'pronunciations'>|null,word:string,accent:'us'|'gb'){
+ return dictionaryPronunciations(detail,word).filter(p=>p.accent===accent);
 }
 const POS: Record<string, string> = {
   unknown:"词性未标注",

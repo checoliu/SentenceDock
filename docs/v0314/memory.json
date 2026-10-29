@@ -1,0 +1,1911 @@
+{
+  "method": "Fresh isolated browser, 20 distinct queries, CDP Runtime heap. Explicit test GC is diagnostic only, not application behavior. No models.",
+  "before": {
+    "start": {
+      "usedSize": 5846784,
+      "totalSize": 11599872,
+      "embedderHeapUsedSize": 2179608,
+      "backingStorageSize": 594109
+    },
+    "afterQueries": {
+      "usedSize": 287025964,
+      "totalSize": 346832896,
+      "embedderHeapUsedSize": 11306344,
+      "backingStorageSize": 199252551
+    },
+    "liveAfterDiagnosticGC": {
+      "usedSize": 191975816,
+      "totalSize": 194297856,
+      "embedderHeapUsedSize": 1115832,
+      "backingStorageSize": 593987
+    },
+    "resources": [
+      {
+        "url": "dictionary/l.json",
+        "transferred": 359579,
+        "encoded": 359279,
+        "decoded": 359279,
+        "duration": 5.185000002384186
+      },
+      {
+        "url": "dictionary/v03-l.json",
+        "transferred": 10718,
+        "encoded": 10418,
+        "decoded": 10418,
+        "duration": 2.5699999928474426
+      },
+      {
+        "url": "dictionary/v0311-l.json",
+        "transferred": 10275,
+        "encoded": 9975,
+        "decoded": 9975,
+        "duration": 3.165000021457672
+      },
+      {
+        "url": "dictionary/v0313-l.json.gz",
+        "transferred": 657999,
+        "encoded": 657699,
+        "decoded": 6283375,
+        "duration": 9.225000023841858
+      },
+      {
+        "url": "dictionary/reliable-zh-v0353.json",
+        "transferred": 6160,
+        "encoded": 5860,
+        "decoded": 5860,
+        "duration": 3.850000023841858
+      },
+      {
+        "url": "dictionary/inflections.json",
+        "transferred": 864491,
+        "encoded": 864191,
+        "decoded": 864191,
+        "duration": 5.709999978542328
+      },
+      {
+        "url": "word-details/l.json.gz",
+        "transferred": 518746,
+        "encoded": 518446,
+        "decoded": 3452349,
+        "duration": 6.639999985694885
+      },
+      {
+        "url": "word-details/forms.json.gz",
+        "transferred": 181395,
+        "encoded": 181095,
+        "decoded": 932334,
+        "duration": 5.189999997615814
+      },
+      {
+        "url": "dictionary/p.json",
+        "transferred": 855384,
+        "encoded": 855084,
+        "decoded": 855084,
+        "duration": 4.040000021457672
+      },
+      {
+        "url": "dictionary/v03-p.json",
+        "transferred": 13851,
+        "encoded": 13551,
+        "decoded": 13551,
+        "duration": 5.889999985694885
+      },
+      {
+        "url": "dictionary/v0311-p.json",
+        "transferred": 8088,
+        "encoded": 7788,
+        "decoded": 7788,
+        "duration": 5.75
+      },
+      {
+        "url": "dictionary/v0313-p.json.gz",
+        "transferred": 1318419,
+        "encoded": 1318119,
+        "decoded": 12344282,
+        "duration": 16.02999997138977
+      },
+      {
+        "url": "word-details/p.json.gz",
+        "transferred": 1175467,
+        "encoded": 1175167,
+        "decoded": 8160581,
+        "duration": 10.055000007152557
+      },
+      {
+        "url": "dictionary/e.json",
+        "transferred": 807414,
+        "encoded": 807114,
+        "decoded": 807114,
+        "duration": 9.7049999833107
+      },
+      {
+        "url": "dictionary/v03-e.json",
+        "transferred": 13063,
+        "encoded": 12763,
+        "decoded": 12763,
+        "duration": 8.664999961853027
+      },
+      {
+        "url": "dictionary/v0311-e.json",
+        "transferred": 2866,
+        "encoded": 2566,
+        "decoded": 2566,
+        "duration": 9.2950000166893
+      },
+      {
+        "url": "dictionary/v0313-e.json.gz",
+        "transferred": 653897,
+        "encoded": 653597,
+        "decoded": 6069204,
+        "duration": 18.40499997138977
+      },
+      {
+        "url": "word-details/e.json.gz",
+        "transferred": 558296,
+        "encoded": 557996,
+        "decoded": 3855915,
+        "duration": 4.659999966621399
+      },
+      {
+        "url": "dictionary/r.json",
+        "transferred": 494987,
+        "encoded": 494687,
+        "decoded": 494687,
+        "duration": 2.775000035762787
+      },
+      {
+        "url": "dictionary/v03-r.json",
+        "transferred": 13279,
+        "encoded": 12979,
+        "decoded": 12979,
+        "duration": 2.350000023841858
+      },
+      {
+        "url": "dictionary/v0311-r.json",
+        "transferred": 9389,
+        "encoded": 9089,
+        "decoded": 9089,
+        "duration": 2.399999976158142
+      },
+      {
+        "url": "dictionary/v0313-r.json.gz",
+        "transferred": 782104,
+        "encoded": 781804,
+        "decoded": 7164492,
+        "duration": 9.860000014305115
+      },
+      {
+        "url": "word-details/r.json.gz",
+        "transferred": 770348,
+        "encoded": 770048,
+        "decoded": 5995258,
+        "duration": 8.960000038146973
+      },
+      {
+        "url": "dictionary/l.json",
+        "transferred": 359579,
+        "encoded": 359279,
+        "decoded": 359279,
+        "duration": 2.4300000071525574
+      },
+      {
+        "url": "dictionary/v03-l.json",
+        "transferred": 10718,
+        "encoded": 10418,
+        "decoded": 10418,
+        "duration": 1.8650000095367432
+      },
+      {
+        "url": "dictionary/v0311-l.json",
+        "transferred": 10275,
+        "encoded": 9975,
+        "decoded": 9975,
+        "duration": 1.8899999856948853
+      },
+      {
+        "url": "dictionary/v0313-l.json.gz",
+        "transferred": 657999,
+        "encoded": 657699,
+        "decoded": 6283375,
+        "duration": 8.090000033378601
+      },
+      {
+        "url": "dictionary/w.json",
+        "transferred": 363793,
+        "encoded": 363493,
+        "decoded": 363493,
+        "duration": 3.3799999952316284
+      },
+      {
+        "url": "dictionary/v03-w.json",
+        "transferred": 7786,
+        "encoded": 7486,
+        "decoded": 7486,
+        "duration": 3.4200000166893005
+      },
+      {
+        "url": "dictionary/v0311-w.json",
+        "transferred": 11409,
+        "encoded": 11109,
+        "decoded": 11109,
+        "duration": 1.7599999904632568
+      },
+      {
+        "url": "dictionary/v0313-w.json.gz",
+        "transferred": 447099,
+        "encoded": 446799,
+        "decoded": 4034968,
+        "duration": 4.9549999833106995
+      },
+      {
+        "url": "word-details/w.json.gz",
+        "transferred": 393132,
+        "encoded": 392832,
+        "decoded": 2644383,
+        "duration": 3.415000021457672
+      },
+      {
+        "url": "word-details/g.json.gz",
+        "transferred": 489672,
+        "encoded": 489372,
+        "decoded": 3341433,
+        "duration": 6.379999995231628
+      },
+      {
+        "url": "dictionary/g.json",
+        "transferred": 680039,
+        "encoded": 679739,
+        "decoded": 679739,
+        "duration": 2.800000011920929
+      },
+      {
+        "url": "dictionary/v03-g.json",
+        "transferred": 2851,
+        "encoded": 2551,
+        "decoded": 2551,
+        "duration": 1.8949999809265137
+      },
+      {
+        "url": "dictionary/v0311-g.json",
+        "transferred": 6120,
+        "encoded": 5820,
+        "decoded": 5820,
+        "duration": 1.8849999904632568
+      },
+      {
+        "url": "dictionary/v0313-g.json.gz",
+        "transferred": 782469,
+        "encoded": 782169,
+        "decoded": 8195575,
+        "duration": 10.439999997615814
+      },
+      {
+        "url": "dictionary/b.json",
+        "transferred": 656877,
+        "encoded": 656577,
+        "decoded": 656577,
+        "duration": 12.100000023841858
+      },
+      {
+        "url": "dictionary/v03-b.json",
+        "transferred": 4810,
+        "encoded": 4510,
+        "decoded": 4510,
+        "duration": 10.985000014305115
+      },
+      {
+        "url": "dictionary/v0311-b.json",
+        "transferred": 11600,
+        "encoded": 11300,
+        "decoded": 11300,
+        "duration": 13.394999980926514
+      },
+      {
+        "url": "dictionary/v0313-b.json.gz",
+        "transferred": 1061996,
+        "encoded": 1061696,
+        "decoded": 10089792,
+        "duration": 22.835000038146973
+      },
+      {
+        "url": "word-details/b.json.gz",
+        "transferred": 888156,
+        "encoded": 887856,
+        "decoded": 6166532,
+        "duration": 6.715000033378601
+      },
+      {
+        "url": "dictionary/m.json",
+        "transferred": 655768,
+        "encoded": 655468,
+        "decoded": 655468,
+        "duration": 3.439999997615814
+      },
+      {
+        "url": "dictionary/v03-m.json",
+        "transferred": 3082,
+        "encoded": 2782,
+        "decoded": 2782,
+        "duration": 1.8550000190734863
+      },
+      {
+        "url": "dictionary/v0311-m.json",
+        "transferred": 4769,
+        "encoded": 4469,
+        "decoded": 4469,
+        "duration": 2.490000009536743
+      },
+      {
+        "url": "dictionary/v0313-m.json.gz",
+        "transferred": 926790,
+        "encoded": 926490,
+        "decoded": 8767377,
+        "duration": 20.039999961853027
+      },
+      {
+        "url": "dictionary/inflections.json",
+        "transferred": 864491,
+        "encoded": 864191,
+        "decoded": 864191,
+        "duration": 3.0800000429153442
+      },
+      {
+        "url": "word-details/m.json.gz",
+        "transferred": 770019,
+        "encoded": 769719,
+        "decoded": 5382341,
+        "duration": 6.0299999713897705
+      },
+      {
+        "url": "dictionary/c.json",
+        "transferred": 1833476,
+        "encoded": 1833176,
+        "decoded": 1833176,
+        "duration": 4.550000011920929
+      },
+      {
+        "url": "dictionary/v03-c.json",
+        "transferred": 13937,
+        "encoded": 13637,
+        "decoded": 13637,
+        "duration": 2.0299999713897705
+      },
+      {
+        "url": "dictionary/v0311-c.json",
+        "transferred": 9023,
+        "encoded": 8723,
+        "decoded": 8723,
+        "duration": 2.3199999928474426
+      },
+      {
+        "url": "dictionary/v0313-c.json.gz",
+        "transferred": 1733064,
+        "encoded": 1732764,
+        "decoded": 16604665,
+        "duration": 22.889999985694885
+      },
+      {
+        "url": "word-details/c.json.gz",
+        "transferred": 1504477,
+        "encoded": 1504177,
+        "decoded": 10488003,
+        "duration": 12.519999980926514
+      },
+      {
+        "url": "dictionary/r.json",
+        "transferred": 494987,
+        "encoded": 494687,
+        "decoded": 494687,
+        "duration": 3.6200000047683716
+      },
+      {
+        "url": "dictionary/v03-r.json",
+        "transferred": 13279,
+        "encoded": 12979,
+        "decoded": 12979,
+        "duration": 2.049999952316284
+      },
+      {
+        "url": "dictionary/v0311-r.json",
+        "transferred": 9389,
+        "encoded": 9089,
+        "decoded": 9089,
+        "duration": 2.060000002384186
+      },
+      {
+        "url": "dictionary/v0313-r.json.gz",
+        "transferred": 782104,
+        "encoded": 781804,
+        "decoded": 7164492,
+        "duration": 9.739999949932098
+      },
+      {
+        "url": "dictionary/m.json",
+        "transferred": 655768,
+        "encoded": 655468,
+        "decoded": 655468,
+        "duration": 3.875
+      },
+      {
+        "url": "dictionary/v03-m.json",
+        "transferred": 3082,
+        "encoded": 2782,
+        "decoded": 2782,
+        "duration": 5.460000038146973
+      },
+      {
+        "url": "dictionary/v0311-m.json",
+        "transferred": 4769,
+        "encoded": 4469,
+        "decoded": 4469,
+        "duration": 5.959999978542328
+      },
+      {
+        "url": "dictionary/v0313-m.json.gz",
+        "transferred": 926790,
+        "encoded": 926490,
+        "decoded": 8767377,
+        "duration": 14.074999988079071
+      },
+      {
+        "url": "dictionary/a.json",
+        "transferred": 1144332,
+        "encoded": 1144032,
+        "decoded": 1144032,
+        "duration": 6.084999978542328
+      },
+      {
+        "url": "dictionary/v03-a.json",
+        "transferred": 13475,
+        "encoded": 13175,
+        "decoded": 13175,
+        "duration": 3.9200000166893005
+      },
+      {
+        "url": "dictionary/v0311-a.json",
+        "transferred": 6536,
+        "encoded": 6236,
+        "decoded": 6236,
+        "duration": 3.8550000190734863
+      },
+      {
+        "url": "dictionary/v0313-a.json.gz",
+        "transferred": 1478542,
+        "encoded": 1478242,
+        "decoded": 15481585,
+        "duration": 18.605000019073486
+      },
+      {
+        "url": "word-details/a.json.gz",
+        "transferred": 980064,
+        "encoded": 979764,
+        "decoded": 6775671,
+        "duration": 6.875
+      },
+      {
+        "url": "dictionary/l.json",
+        "transferred": 359579,
+        "encoded": 359279,
+        "decoded": 359279,
+        "duration": 4.155000030994415
+      },
+      {
+        "url": "dictionary/v03-l.json",
+        "transferred": 10718,
+        "encoded": 10418,
+        "decoded": 10418,
+        "duration": 3.9300000071525574
+      },
+      {
+        "url": "dictionary/v0311-l.json",
+        "transferred": 10275,
+        "encoded": 9975,
+        "decoded": 9975,
+        "duration": 3.7899999618530273
+      },
+      {
+        "url": "dictionary/v0313-l.json.gz",
+        "transferred": 657999,
+        "encoded": 657699,
+        "decoded": 6283375,
+        "duration": 10
+      },
+      {
+        "url": "dictionary/e.json",
+        "transferred": 807414,
+        "encoded": 807114,
+        "decoded": 807114,
+        "duration": 3.744999945163727
+      },
+      {
+        "url": "dictionary/v03-e.json",
+        "transferred": 13063,
+        "encoded": 12763,
+        "decoded": 12763,
+        "duration": 2.060000002384186
+      },
+      {
+        "url": "dictionary/v0311-e.json",
+        "transferred": 2866,
+        "encoded": 2566,
+        "decoded": 2566,
+        "duration": 2.0949999690055847
+      },
+      {
+        "url": "dictionary/v0313-e.json.gz",
+        "transferred": 653897,
+        "encoded": 653597,
+        "decoded": 6069204,
+        "duration": 12.634999990463257
+      },
+      {
+        "url": "dictionary/o.json",
+        "transferred": 271257,
+        "encoded": 270957,
+        "decoded": 270957,
+        "duration": 2.3799999952316284
+      },
+      {
+        "url": "dictionary/v03-o.json",
+        "transferred": 8215,
+        "encoded": 7915,
+        "decoded": 7915,
+        "duration": 1.6650000214576721
+      },
+      {
+        "url": "dictionary/v0311-o.json",
+        "transferred": 2871,
+        "encoded": 2571,
+        "decoded": 2571,
+        "duration": 1.8250000476837158
+      },
+      {
+        "url": "dictionary/v0313-o.json.gz",
+        "transferred": 411320,
+        "encoded": 411020,
+        "decoded": 3856126,
+        "duration": 6.185000002384186
+      },
+      {
+        "url": "word-details/o.json.gz",
+        "transferred": 365266,
+        "encoded": 364966,
+        "decoded": 2673344,
+        "duration": 3.259999990463257
+      },
+      {
+        "url": "dictionary/i.json",
+        "transferred": 804252,
+        "encoded": 803952,
+        "decoded": 803952,
+        "duration": 2.23499995470047
+      },
+      {
+        "url": "dictionary/v03-i.json",
+        "transferred": 7710,
+        "encoded": 7410,
+        "decoded": 7410,
+        "duration": 2.915000021457672
+      },
+      {
+        "url": "dictionary/v0311-i.json",
+        "transferred": 3956,
+        "encoded": 3656,
+        "decoded": 3656,
+        "duration": 2.9850000143051147
+      },
+      {
+        "url": "dictionary/v0313-i.json.gz",
+        "transferred": 593382,
+        "encoded": 593082,
+        "decoded": 5390280,
+        "duration": 10.615000009536743
+      },
+      {
+        "url": "word-details/i.json.gz",
+        "transferred": 511013,
+        "encoded": 510713,
+        "decoded": 3508591,
+        "duration": 4.650000035762787
+      },
+      {
+        "url": "dictionary/s.json",
+        "transferred": 1286603,
+        "encoded": 1286303,
+        "decoded": 1286303,
+        "duration": 2.560000002384186
+      },
+      {
+        "url": "dictionary/v03-s.json",
+        "transferred": 5420,
+        "encoded": 5120,
+        "decoded": 5120,
+        "duration": 1.8450000286102295
+      },
+      {
+        "url": "dictionary/v0311-s.json",
+        "transferred": 5573,
+        "encoded": 5273,
+        "decoded": 5273,
+        "duration": 1.7299999594688416
+      },
+      {
+        "url": "dictionary/v0313-s.json.gz",
+        "transferred": 1882031,
+        "encoded": 1881731,
+        "decoded": 17373858,
+        "duration": 19.700000047683716
+      },
+      {
+        "url": "word-details/s.json.gz",
+        "transferred": 1664186,
+        "encoded": 1663886,
+        "decoded": 11569212,
+        "duration": 13.540000021457672
+      },
+      {
+        "url": "dictionary/d.json",
+        "transferred": 1024269,
+        "encoded": 1023969,
+        "decoded": 1023969,
+        "duration": 2.685000002384186
+      },
+      {
+        "url": "dictionary/v03-d.json",
+        "transferred": 8101,
+        "encoded": 7801,
+        "decoded": 7801,
+        "duration": 1.89000004529953
+      },
+      {
+        "url": "dictionary/v0311-d.json",
+        "transferred": 1065,
+        "encoded": 765,
+        "decoded": 765,
+        "duration": 1.9350000023841858
+      },
+      {
+        "url": "dictionary/v0313-d.json.gz",
+        "transferred": 941167,
+        "encoded": 940867,
+        "decoded": 8751771,
+        "duration": 14.439999997615814
+      },
+      {
+        "url": "word-details/d.json.gz",
+        "transferred": 822509,
+        "encoded": 822209,
+        "decoded": 5972494,
+        "duration": 12.495000004768372
+      }
+    ],
+    "pass": true
+  },
+  "after": {
+    "start": {
+      "usedSize": 5079684,
+      "totalSize": 7667712,
+      "embedderHeapUsedSize": 1820224,
+      "backingStorageSize": 519560
+    },
+    "afterQueries": {
+      "usedSize": 572360928,
+      "totalSize": 636256256,
+      "embedderHeapUsedSize": 13860184,
+      "backingStorageSize": 436373042
+    },
+    "liveAfterDiagnosticGC": {
+      "usedSize": 339921580,
+      "totalSize": 362512384,
+      "embedderHeapUsedSize": 1148184,
+      "backingStorageSize": 520338
+    },
+    "resources": [
+      {
+        "url": "dictionary/l.json",
+        "transferred": 359579,
+        "encoded": 359279,
+        "decoded": 359279,
+        "duration": 2.300000011920929
+      },
+      {
+        "url": "dictionary/v03-l.json",
+        "transferred": 10718,
+        "encoded": 10418,
+        "decoded": 10418,
+        "duration": 4.814999997615814
+      },
+      {
+        "url": "dictionary/v0311-l.json",
+        "transferred": 10275,
+        "encoded": 9975,
+        "decoded": 9975,
+        "duration": 5.73499995470047
+      },
+      {
+        "url": "dictionary/v0313-l.json.gz",
+        "transferred": 657999,
+        "encoded": 657699,
+        "decoded": 6283375,
+        "duration": 12.344999969005585
+      },
+      {
+        "url": "dictionary/v0314-l.json.gz",
+        "transferred": 349179,
+        "encoded": 348879,
+        "decoded": 3048640,
+        "duration": 12.985000014305115
+      },
+      {
+        "url": "dictionary/reliable-zh-v0353.json",
+        "transferred": 6160,
+        "encoded": 5860,
+        "decoded": 5860,
+        "duration": 9.024999976158142
+      },
+      {
+        "url": "dictionary/inflections.json",
+        "transferred": 864491,
+        "encoded": 864191,
+        "decoded": 864191,
+        "duration": 9.644999980926514
+      },
+      {
+        "url": "word-details/l.json.gz",
+        "transferred": 518746,
+        "encoded": 518446,
+        "decoded": 3452349,
+        "duration": 9.629999995231628
+      },
+      {
+        "url": "word-details/forms.json.gz",
+        "transferred": 181395,
+        "encoded": 181095,
+        "decoded": 932334,
+        "duration": 8.464999973773956
+      },
+      {
+        "url": "word-details/v0314-l.json.gz",
+        "transferred": 279937,
+        "encoded": 279637,
+        "decoded": 3685858,
+        "duration": 27.4200000166893
+      },
+      {
+        "url": "dictionary/v0313-b.json.gz",
+        "transferred": 1061996,
+        "encoded": 1061696,
+        "decoded": 10089792,
+        "duration": 13.805000007152557
+      },
+      {
+        "url": "dictionary/v0314-b.json.gz",
+        "transferred": 655659,
+        "encoded": 655359,
+        "decoded": 5963866,
+        "duration": 9.365000009536743
+      },
+      {
+        "url": "dictionary/p.json",
+        "transferred": 855384,
+        "encoded": 855084,
+        "decoded": 855084,
+        "duration": 7.4549999833106995
+      },
+      {
+        "url": "dictionary/v03-p.json",
+        "transferred": 13851,
+        "encoded": 13551,
+        "decoded": 13551,
+        "duration": 5.594999969005585
+      },
+      {
+        "url": "dictionary/v0311-p.json",
+        "transferred": 8088,
+        "encoded": 7788,
+        "decoded": 7788,
+        "duration": 5.3450000286102295
+      },
+      {
+        "url": "dictionary/v0313-p.json.gz",
+        "transferred": 1318419,
+        "encoded": 1318119,
+        "decoded": 12344282,
+        "duration": 22.459999978542328
+      },
+      {
+        "url": "dictionary/v0314-p.json.gz",
+        "transferred": 701135,
+        "encoded": 700835,
+        "decoded": 6267779,
+        "duration": 18.415000021457672
+      },
+      {
+        "url": "word-details/p.json.gz",
+        "transferred": 1175467,
+        "encoded": 1175167,
+        "decoded": 8160581,
+        "duration": 10.469999969005585
+      },
+      {
+        "url": "word-details/v0314-p.json.gz",
+        "transferred": 538459,
+        "encoded": 538159,
+        "decoded": 6548186,
+        "duration": 14.85999995470047
+      },
+      {
+        "url": "dictionary/v0313-r.json.gz",
+        "transferred": 782104,
+        "encoded": 781804,
+        "decoded": 7164492,
+        "duration": 11.09500002861023
+      },
+      {
+        "url": "dictionary/v0314-r.json.gz",
+        "transferred": 480196,
+        "encoded": 479896,
+        "decoded": 4273248,
+        "duration": 15.2950000166893
+      },
+      {
+        "url": "dictionary/v0313-e.json.gz",
+        "transferred": 653897,
+        "encoded": 653597,
+        "decoded": 6069204,
+        "duration": 14.679999947547913
+      },
+      {
+        "url": "dictionary/v0314-e.json.gz",
+        "transferred": 490698,
+        "encoded": 490398,
+        "decoded": 4953071,
+        "duration": 32.855000019073486
+      },
+      {
+        "url": "dictionary/e.json",
+        "transferred": 807414,
+        "encoded": 807114,
+        "decoded": 807114,
+        "duration": 4.769999980926514
+      },
+      {
+        "url": "dictionary/v03-e.json",
+        "transferred": 13063,
+        "encoded": 12763,
+        "decoded": 12763,
+        "duration": 5
+      },
+      {
+        "url": "dictionary/v0311-e.json",
+        "transferred": 2866,
+        "encoded": 2566,
+        "decoded": 2566,
+        "duration": 5.2200000286102295
+      },
+      {
+        "url": "word-details/e.json.gz",
+        "transferred": 558296,
+        "encoded": 557996,
+        "decoded": 3855915,
+        "duration": 7.384999990463257
+      },
+      {
+        "url": "word-details/v0314-e.json.gz",
+        "transferred": 264862,
+        "encoded": 264562,
+        "decoded": 3299917,
+        "duration": 5.465000033378601
+      },
+      {
+        "url": "dictionary/v0313-a.json.gz",
+        "transferred": 1478542,
+        "encoded": 1478242,
+        "decoded": 15481585,
+        "duration": 26.814999997615814
+      },
+      {
+        "url": "dictionary/v0314-a.json.gz",
+        "transferred": 723468,
+        "encoded": 723168,
+        "decoded": 6735329,
+        "duration": 6.469999969005585
+      },
+      {
+        "url": "dictionary/r.json",
+        "transferred": 494987,
+        "encoded": 494687,
+        "decoded": 494687,
+        "duration": 2.384999990463257
+      },
+      {
+        "url": "dictionary/v03-r.json",
+        "transferred": 13279,
+        "encoded": 12979,
+        "decoded": 12979,
+        "duration": 1.949999988079071
+      },
+      {
+        "url": "dictionary/v0311-r.json",
+        "transferred": 9389,
+        "encoded": 9089,
+        "decoded": 9089,
+        "duration": 2.4449999928474426
+      },
+      {
+        "url": "word-details/r.json.gz",
+        "transferred": 770348,
+        "encoded": 770048,
+        "decoded": 5995258,
+        "duration": 6.925000011920929
+      },
+      {
+        "url": "word-details/v0314-r.json.gz",
+        "transferred": 368182,
+        "encoded": 367882,
+        "decoded": 4951896,
+        "duration": 10.525000035762787
+      },
+      {
+        "url": "dictionary/v0313-s.json.gz",
+        "transferred": 1882031,
+        "encoded": 1881731,
+        "decoded": 17373858,
+        "duration": 39.24000000953674
+      },
+      {
+        "url": "dictionary/v0314-s.json.gz",
+        "transferred": 1074370,
+        "encoded": 1074070,
+        "decoded": 9631905,
+        "duration": 17.694999992847443
+      },
+      {
+        "url": "dictionary/l.json",
+        "transferred": 359579,
+        "encoded": 359279,
+        "decoded": 359279,
+        "duration": 3.8600000143051147
+      },
+      {
+        "url": "dictionary/v03-l.json",
+        "transferred": 10718,
+        "encoded": 10418,
+        "decoded": 10418,
+        "duration": 3.634999990463257
+      },
+      {
+        "url": "dictionary/v0311-l.json",
+        "transferred": 10275,
+        "encoded": 9975,
+        "decoded": 9975,
+        "duration": 5.060000002384186
+      },
+      {
+        "url": "dictionary/v0313-l.json.gz",
+        "transferred": 657999,
+        "encoded": 657699,
+        "decoded": 6283375,
+        "duration": 16.014999985694885
+      },
+      {
+        "url": "dictionary/v0314-l.json.gz",
+        "transferred": 349179,
+        "encoded": 348879,
+        "decoded": 3048640,
+        "duration": 6.25
+      },
+      {
+        "url": "dictionary/v0313-d.json.gz",
+        "transferred": 941167,
+        "encoded": 940867,
+        "decoded": 8751771,
+        "duration": 12.105000019073486
+      },
+      {
+        "url": "dictionary/v0314-d.json.gz",
+        "transferred": 684432,
+        "encoded": 684132,
+        "decoded": 6743518,
+        "duration": 12.599999964237213
+      },
+      {
+        "url": "dictionary/w.json",
+        "transferred": 363793,
+        "encoded": 363493,
+        "decoded": 363493,
+        "duration": 6.89000004529953
+      },
+      {
+        "url": "dictionary/v03-w.json",
+        "transferred": 7786,
+        "encoded": 7486,
+        "decoded": 7486,
+        "duration": 7.235000014305115
+      },
+      {
+        "url": "dictionary/v0311-w.json",
+        "transferred": 11409,
+        "encoded": 11109,
+        "decoded": 11109,
+        "duration": 8.979999959468842
+      },
+      {
+        "url": "dictionary/v0313-w.json.gz",
+        "transferred": 447099,
+        "encoded": 446799,
+        "decoded": 4034968,
+        "duration": 15.10999995470047
+      },
+      {
+        "url": "dictionary/v0314-w.json.gz",
+        "transferred": 297822,
+        "encoded": 297522,
+        "decoded": 2730165,
+        "duration": 16.230000019073486
+      },
+      {
+        "url": "word-details/w.json.gz",
+        "transferred": 393132,
+        "encoded": 392832,
+        "decoded": 2644383,
+        "duration": 7.409999966621399
+      },
+      {
+        "url": "word-details/v0314-w.json.gz",
+        "transferred": 237402,
+        "encoded": 237102,
+        "decoded": 3235487,
+        "duration": 8.27999997138977
+      },
+      {
+        "url": "word-details/g.json.gz",
+        "transferred": 489672,
+        "encoded": 489372,
+        "decoded": 3341433,
+        "duration": 8.985000014305115
+      },
+      {
+        "url": "dictionary/g.json",
+        "transferred": 680039,
+        "encoded": 679739,
+        "decoded": 679739,
+        "duration": 4.259999990463257
+      },
+      {
+        "url": "dictionary/v03-g.json",
+        "transferred": 2851,
+        "encoded": 2551,
+        "decoded": 2551,
+        "duration": 2.3050000071525574
+      },
+      {
+        "url": "dictionary/v0311-g.json",
+        "transferred": 6120,
+        "encoded": 5820,
+        "decoded": 5820,
+        "duration": 5.594999969005585
+      },
+      {
+        "url": "dictionary/v0313-g.json.gz",
+        "transferred": 782469,
+        "encoded": 782169,
+        "decoded": 8195575,
+        "duration": 23.62999999523163
+      },
+      {
+        "url": "dictionary/v0314-g.json.gz",
+        "transferred": 483832,
+        "encoded": 483532,
+        "decoded": 4707694,
+        "duration": 6.889999985694885
+      },
+      {
+        "url": "dictionary/b.json",
+        "transferred": 656877,
+        "encoded": 656577,
+        "decoded": 656577,
+        "duration": 5.059999942779541
+      },
+      {
+        "url": "dictionary/v03-b.json",
+        "transferred": 4810,
+        "encoded": 4510,
+        "decoded": 4510,
+        "duration": 4.0200000405311584
+      },
+      {
+        "url": "dictionary/v0311-b.json",
+        "transferred": 11600,
+        "encoded": 11300,
+        "decoded": 11300,
+        "duration": 4.459999978542328
+      },
+      {
+        "url": "dictionary/v0313-b.json.gz",
+        "transferred": 1061996,
+        "encoded": 1061696,
+        "decoded": 10089792,
+        "duration": 27.935000002384186
+      },
+      {
+        "url": "dictionary/v0314-b.json.gz",
+        "transferred": 655659,
+        "encoded": 655359,
+        "decoded": 5963866,
+        "duration": 12.379999995231628
+      },
+      {
+        "url": "word-details/b.json.gz",
+        "transferred": 888156,
+        "encoded": 887856,
+        "decoded": 6166532,
+        "duration": 9.069999992847443
+      },
+      {
+        "url": "word-details/v0314-b.json.gz",
+        "transferred": 510472,
+        "encoded": 510172,
+        "decoded": 6923243,
+        "duration": 12.530000030994415
+      },
+      {
+        "url": "dictionary/w.json",
+        "transferred": 363793,
+        "encoded": 363493,
+        "decoded": 363493,
+        "duration": 3
+      },
+      {
+        "url": "dictionary/v03-w.json",
+        "transferred": 7786,
+        "encoded": 7486,
+        "decoded": 7486,
+        "duration": 2.5149999856948853
+      },
+      {
+        "url": "dictionary/v0311-w.json",
+        "transferred": 11409,
+        "encoded": 11109,
+        "decoded": 11109,
+        "duration": 4.620000004768372
+      },
+      {
+        "url": "dictionary/v0313-w.json.gz",
+        "transferred": 447099,
+        "encoded": 446799,
+        "decoded": 4034968,
+        "duration": 6.935000002384186
+      },
+      {
+        "url": "dictionary/v0314-w.json.gz",
+        "transferred": 297822,
+        "encoded": 297522,
+        "decoded": 2730165,
+        "duration": 7.625
+      },
+      {
+        "url": "dictionary/v0313-d.json.gz",
+        "transferred": 941167,
+        "encoded": 940867,
+        "decoded": 8751771,
+        "duration": 8.855000019073486
+      },
+      {
+        "url": "dictionary/v0314-d.json.gz",
+        "transferred": 684432,
+        "encoded": 684132,
+        "decoded": 6743518,
+        "duration": 13.7049999833107
+      },
+      {
+        "url": "dictionary/m.json",
+        "transferred": 655768,
+        "encoded": 655468,
+        "decoded": 655468,
+        "duration": 4.030000030994415
+      },
+      {
+        "url": "dictionary/v03-m.json",
+        "transferred": 3082,
+        "encoded": 2782,
+        "decoded": 2782,
+        "duration": 1.8050000071525574
+      },
+      {
+        "url": "dictionary/v0311-m.json",
+        "transferred": 4769,
+        "encoded": 4469,
+        "decoded": 4469,
+        "duration": 2.3549999594688416
+      },
+      {
+        "url": "dictionary/v0313-m.json.gz",
+        "transferred": 926790,
+        "encoded": 926490,
+        "decoded": 8767377,
+        "duration": 11.805000007152557
+      },
+      {
+        "url": "dictionary/v0314-m.json.gz",
+        "transferred": 496862,
+        "encoded": 496562,
+        "decoded": 4516398,
+        "duration": 13.48499995470047
+      },
+      {
+        "url": "dictionary/inflections.json",
+        "transferred": 864491,
+        "encoded": 864191,
+        "decoded": 864191,
+        "duration": 5.850000023841858
+      },
+      {
+        "url": "word-details/m.json.gz",
+        "transferred": 770019,
+        "encoded": 769719,
+        "decoded": 5382341,
+        "duration": 8.064999997615814
+      },
+      {
+        "url": "word-details/v0314-m.json.gz",
+        "transferred": 424282,
+        "encoded": 423982,
+        "decoded": 5772002,
+        "duration": 11.055000007152557
+      },
+      {
+        "url": "dictionary/v0313-c.json.gz",
+        "transferred": 1733064,
+        "encoded": 1732764,
+        "decoded": 16604665,
+        "duration": 43.144999980926514
+      },
+      {
+        "url": "dictionary/v0314-c.json.gz",
+        "transferred": 1204850,
+        "encoded": 1204550,
+        "decoded": 11998449,
+        "duration": 14.759999990463257
+      },
+      {
+        "url": "dictionary/w.json",
+        "transferred": 363793,
+        "encoded": 363493,
+        "decoded": 363493,
+        "duration": 3.9199999570846558
+      },
+      {
+        "url": "dictionary/v03-w.json",
+        "transferred": 7786,
+        "encoded": 7486,
+        "decoded": 7486,
+        "duration": 5.894999980926514
+      },
+      {
+        "url": "dictionary/v0311-w.json",
+        "transferred": 11409,
+        "encoded": 11109,
+        "decoded": 11109,
+        "duration": 6.514999985694885
+      },
+      {
+        "url": "dictionary/v0313-w.json.gz",
+        "transferred": 447099,
+        "encoded": 446799,
+        "decoded": 4034968,
+        "duration": 12.669999957084656
+      },
+      {
+        "url": "dictionary/v0314-w.json.gz",
+        "transferred": 297822,
+        "encoded": 297522,
+        "decoded": 2730165,
+        "duration": 13.465000033378601
+      },
+      {
+        "url": "dictionary/v0313-s.json.gz",
+        "transferred": 1882031,
+        "encoded": 1881731,
+        "decoded": 17373858,
+        "duration": 46.235000014305115
+      },
+      {
+        "url": "dictionary/v0314-s.json.gz",
+        "transferred": 1074370,
+        "encoded": 1074070,
+        "decoded": 9631905,
+        "duration": 22.775000035762787
+      },
+      {
+        "url": "dictionary/c.json",
+        "transferred": 1833476,
+        "encoded": 1833176,
+        "decoded": 1833176,
+        "duration": 4.5450000166893005
+      },
+      {
+        "url": "dictionary/v03-c.json",
+        "transferred": 13937,
+        "encoded": 13637,
+        "decoded": 13637,
+        "duration": 3.5350000262260437
+      },
+      {
+        "url": "dictionary/v0311-c.json",
+        "transferred": 9023,
+        "encoded": 8723,
+        "decoded": 8723,
+        "duration": 3.2800000309944153
+      },
+      {
+        "url": "word-details/c.json.gz",
+        "transferred": 1504477,
+        "encoded": 1504177,
+        "decoded": 10488003,
+        "duration": 13.014999985694885
+      },
+      {
+        "url": "word-details/v0314-c.json.gz",
+        "transferred": 680278,
+        "encoded": 679978,
+        "decoded": 8464810,
+        "duration": 18.8299999833107
+      },
+      {
+        "url": "dictionary/v0313-h.json.gz",
+        "transferred": 676854,
+        "encoded": 676554,
+        "decoded": 6531818,
+        "duration": 11.455000042915344
+      },
+      {
+        "url": "dictionary/v0314-h.json.gz",
+        "transferred": 560454,
+        "encoded": 560154,
+        "decoded": 5689113,
+        "duration": 53.44499999284744
+      },
+      {
+        "url": "dictionary/v0313-e.json.gz",
+        "transferred": 653897,
+        "encoded": 653597,
+        "decoded": 6069204,
+        "duration": 18.894999980926514
+      },
+      {
+        "url": "dictionary/v0314-e.json.gz",
+        "transferred": 490698,
+        "encoded": 490398,
+        "decoded": 4953071,
+        "duration": 15.025000035762787
+      },
+      {
+        "url": "dictionary/r.json",
+        "transferred": 494987,
+        "encoded": 494687,
+        "decoded": 494687,
+        "duration": 3.8550000190734863
+      },
+      {
+        "url": "dictionary/v03-r.json",
+        "transferred": 13279,
+        "encoded": 12979,
+        "decoded": 12979,
+        "duration": 1.8849999904632568
+      },
+      {
+        "url": "dictionary/v0311-r.json",
+        "transferred": 9389,
+        "encoded": 9089,
+        "decoded": 9089,
+        "duration": 2.14000004529953
+      },
+      {
+        "url": "dictionary/v0313-r.json.gz",
+        "transferred": 782104,
+        "encoded": 781804,
+        "decoded": 7164492,
+        "duration": 9.334999978542328
+      },
+      {
+        "url": "dictionary/v0314-r.json.gz",
+        "transferred": 480196,
+        "encoded": 479896,
+        "decoded": 4273248,
+        "duration": 14.610000014305115
+      },
+      {
+        "url": "dictionary/m.json",
+        "transferred": 655768,
+        "encoded": 655468,
+        "decoded": 655468,
+        "duration": 4.085000038146973
+      },
+      {
+        "url": "dictionary/v03-m.json",
+        "transferred": 3082,
+        "encoded": 2782,
+        "decoded": 2782,
+        "duration": 1.7850000262260437
+      },
+      {
+        "url": "dictionary/v0311-m.json",
+        "transferred": 4769,
+        "encoded": 4469,
+        "decoded": 4469,
+        "duration": 2.1449999809265137
+      },
+      {
+        "url": "dictionary/v0313-m.json.gz",
+        "transferred": 926790,
+        "encoded": 926490,
+        "decoded": 8767377,
+        "duration": 22.0799999833107
+      },
+      {
+        "url": "dictionary/v0314-m.json.gz",
+        "transferred": 496862,
+        "encoded": 496562,
+        "decoded": 4516398,
+        "duration": 7.195000052452087
+      },
+      {
+        "url": "dictionary/v0313-l.json.gz",
+        "transferred": 657999,
+        "encoded": 657699,
+        "decoded": 6283375,
+        "duration": 7.835000038146973
+      },
+      {
+        "url": "dictionary/v0314-l.json.gz",
+        "transferred": 349179,
+        "encoded": 348879,
+        "decoded": 3048640,
+        "duration": 6.540000021457672
+      },
+      {
+        "url": "dictionary/a.json",
+        "transferred": 1144332,
+        "encoded": 1144032,
+        "decoded": 1144032,
+        "duration": 3.965000033378601
+      },
+      {
+        "url": "dictionary/v03-a.json",
+        "transferred": 13475,
+        "encoded": 13175,
+        "decoded": 13175,
+        "duration": 1.8600000143051147
+      },
+      {
+        "url": "dictionary/v0311-a.json",
+        "transferred": 6536,
+        "encoded": 6236,
+        "decoded": 6236,
+        "duration": 4.189999997615814
+      },
+      {
+        "url": "dictionary/v0313-a.json.gz",
+        "transferred": 1478542,
+        "encoded": 1478242,
+        "decoded": 15481585,
+        "duration": 20.09500002861023
+      },
+      {
+        "url": "dictionary/v0314-a.json.gz",
+        "transferred": 723468,
+        "encoded": 723168,
+        "decoded": 6735329,
+        "duration": 19.189999997615814
+      },
+      {
+        "url": "word-details/a.json.gz",
+        "transferred": 980064,
+        "encoded": 979764,
+        "decoded": 6775671,
+        "duration": 13.264999985694885
+      },
+      {
+        "url": "word-details/v0314-a.json.gz",
+        "transferred": 511854,
+        "encoded": 511554,
+        "decoded": 5959265,
+        "duration": 12.645000040531158
+      },
+      {
+        "url": "dictionary/v0313-c.json.gz",
+        "transferred": 1733064,
+        "encoded": 1732764,
+        "decoded": 16604665,
+        "duration": 38.435000002384186
+      },
+      {
+        "url": "dictionary/v0314-c.json.gz",
+        "transferred": 1204850,
+        "encoded": 1204550,
+        "decoded": 11998449,
+        "duration": 63.064999997615814
+      },
+      {
+        "url": "dictionary/v0313-f.json.gz",
+        "transferred": 849416,
+        "encoded": 849116,
+        "decoded": 8190534,
+        "duration": 21.894999980926514
+      },
+      {
+        "url": "dictionary/v0314-f.json.gz",
+        "transferred": 554833,
+        "encoded": 554533,
+        "decoded": 5319595,
+        "duration": 20.42500001192093
+      },
+      {
+        "url": "dictionary/l.json",
+        "transferred": 359579,
+        "encoded": 359279,
+        "decoded": 359279,
+        "duration": 2.064999997615814
+      },
+      {
+        "url": "dictionary/v03-l.json",
+        "transferred": 10718,
+        "encoded": 10418,
+        "decoded": 10418,
+        "duration": 1.7900000214576721
+      },
+      {
+        "url": "dictionary/v0311-l.json",
+        "transferred": 10275,
+        "encoded": 9975,
+        "decoded": 9975,
+        "duration": 2.149999976158142
+      },
+      {
+        "url": "dictionary/v0313-b.json.gz",
+        "transferred": 1061996,
+        "encoded": 1061696,
+        "decoded": 10089792,
+        "duration": 11.120000004768372
+      },
+      {
+        "url": "dictionary/v0314-b.json.gz",
+        "transferred": 655659,
+        "encoded": 655359,
+        "decoded": 5963866,
+        "duration": 11.754999995231628
+      },
+      {
+        "url": "dictionary/e.json",
+        "transferred": 807414,
+        "encoded": 807114,
+        "decoded": 807114,
+        "duration": 4.699999988079071
+      },
+      {
+        "url": "dictionary/v03-e.json",
+        "transferred": 13063,
+        "encoded": 12763,
+        "decoded": 12763,
+        "duration": 6.85999995470047
+      },
+      {
+        "url": "dictionary/v0311-e.json",
+        "transferred": 2866,
+        "encoded": 2566,
+        "decoded": 2566,
+        "duration": 7.449999988079071
+      },
+      {
+        "url": "dictionary/v0313-e.json.gz",
+        "transferred": 653897,
+        "encoded": 653597,
+        "decoded": 6069204,
+        "duration": 16.169999957084656
+      },
+      {
+        "url": "dictionary/v0314-e.json.gz",
+        "transferred": 490698,
+        "encoded": 490398,
+        "decoded": 4953071,
+        "duration": 18.600000023841858
+      },
+      {
+        "url": "dictionary/v0313-d.json.gz",
+        "transferred": 941167,
+        "encoded": 940867,
+        "decoded": 8751771,
+        "duration": 12.080000042915344
+      },
+      {
+        "url": "dictionary/v0314-d.json.gz",
+        "transferred": 684432,
+        "encoded": 684132,
+        "decoded": 6743518,
+        "duration": 11.825000047683716
+      },
+      {
+        "url": "dictionary/o.json",
+        "transferred": 271257,
+        "encoded": 270957,
+        "decoded": 270957,
+        "duration": 5.120000004768372
+      },
+      {
+        "url": "dictionary/v03-o.json",
+        "transferred": 8215,
+        "encoded": 7915,
+        "decoded": 7915,
+        "duration": 3.685000002384186
+      },
+      {
+        "url": "dictionary/v0311-o.json",
+        "transferred": 2871,
+        "encoded": 2571,
+        "decoded": 2571,
+        "duration": 3.9950000047683716
+      },
+      {
+        "url": "dictionary/v0313-o.json.gz",
+        "transferred": 411320,
+        "encoded": 411020,
+        "decoded": 3856126,
+        "duration": 9.935000002384186
+      },
+      {
+        "url": "dictionary/v0314-o.json.gz",
+        "transferred": 215843,
+        "encoded": 215543,
+        "decoded": 1823226,
+        "duration": 6.805000007152557
+      },
+      {
+        "url": "word-details/o.json.gz",
+        "transferred": 365266,
+        "encoded": 364966,
+        "decoded": 2673344,
+        "duration": 5.185000002384186
+      },
+      {
+        "url": "word-details/v0314-o.json.gz",
+        "transferred": 178371,
+        "encoded": 178071,
+        "decoded": 2273379,
+        "duration": 5.599999964237213
+      },
+      {
+        "url": "dictionary/v0313-h.json.gz",
+        "transferred": 676854,
+        "encoded": 676554,
+        "decoded": 6531818,
+        "duration": 6.530000030994415
+      },
+      {
+        "url": "dictionary/v0314-h.json.gz",
+        "transferred": 560454,
+        "encoded": 560154,
+        "decoded": 5689113,
+        "duration": 11.139999985694885
+      },
+      {
+        "url": "dictionary/i.json",
+        "transferred": 804252,
+        "encoded": 803952,
+        "decoded": 803952,
+        "duration": 3.9950000047683716
+      },
+      {
+        "url": "dictionary/v03-i.json",
+        "transferred": 7710,
+        "encoded": 7410,
+        "decoded": 7410,
+        "duration": 3.824999988079071
+      },
+      {
+        "url": "dictionary/v0311-i.json",
+        "transferred": 3956,
+        "encoded": 3656,
+        "decoded": 3656,
+        "duration": 4.14000004529953
+      },
+      {
+        "url": "dictionary/v0313-i.json.gz",
+        "transferred": 593382,
+        "encoded": 593082,
+        "decoded": 5390280,
+        "duration": 13.110000014305115
+      },
+      {
+        "url": "dictionary/v0314-i.json.gz",
+        "transferred": 447441,
+        "encoded": 447141,
+        "decoded": 4728864,
+        "duration": 13.689999997615814
+      },
+      {
+        "url": "word-details/i.json.gz",
+        "transferred": 511013,
+        "encoded": 510713,
+        "decoded": 3508591,
+        "duration": 6.685000002384186
+      },
+      {
+        "url": "word-details/v0314-i.json.gz",
+        "transferred": 205390,
+        "encoded": 205090,
+        "decoded": 2453762,
+        "duration": 6.879999995231628
+      },
+      {
+        "url": "dictionary/v0313-a.json.gz",
+        "transferred": 1478542,
+        "encoded": 1478242,
+        "decoded": 15481585,
+        "duration": 37.269999980926514
+      },
+      {
+        "url": "dictionary/v0314-a.json.gz",
+        "transferred": 723468,
+        "encoded": 723168,
+        "decoded": 6735329,
+        "duration": 13.615000009536743
+      },
+      {
+        "url": "dictionary/v0313-c.json.gz",
+        "transferred": 1733064,
+        "encoded": 1732764,
+        "decoded": 16604665,
+        "duration": 54.810000002384186
+      },
+      {
+        "url": "dictionary/v0314-c.json.gz",
+        "transferred": 1204850,
+        "encoded": 1204550,
+        "decoded": 11998449,
+        "duration": 40.72000002861023
+      },
+      {
+        "url": "dictionary/s.json",
+        "transferred": 1286603,
+        "encoded": 1286303,
+        "decoded": 1286303,
+        "duration": 5.149999976158142
+      },
+      {
+        "url": "dictionary/v03-s.json",
+        "transferred": 5420,
+        "encoded": 5120,
+        "decoded": 5120,
+        "duration": 1.7400000095367432
+      },
+      {
+        "url": "dictionary/v0311-s.json",
+        "transferred": 5573,
+        "encoded": 5273,
+        "decoded": 5273,
+        "duration": 1.9350000023841858
+      },
+      {
+        "url": "dictionary/v0313-s.json.gz",
+        "transferred": 1882031,
+        "encoded": 1881731,
+        "decoded": 17373858,
+        "duration": 45.65499997138977
+      },
+      {
+        "url": "dictionary/v0314-s.json.gz",
+        "transferred": 1074370,
+        "encoded": 1074070,
+        "decoded": 9631905,
+        "duration": 18.540000021457672
+      },
+      {
+        "url": "word-details/s.json.gz",
+        "transferred": 1664186,
+        "encoded": 1663886,
+        "decoded": 11569212,
+        "duration": 17.024999976158142
+      },
+      {
+        "url": "word-details/v0314-s.json.gz",
+        "transferred": 805208,
+        "encoded": 804908,
+        "decoded": 10039048,
+        "duration": 16.009999990463257
+      },
+      {
+        "url": "dictionary/v0313-t.json.gz",
+        "transferred": 874638,
+        "encoded": 874338,
+        "decoded": 8063113,
+        "duration": 10.165000021457672
+      },
+      {
+        "url": "dictionary/v0314-t.json.gz",
+        "transferred": 517391,
+        "encoded": 517091,
+        "decoded": 4545978,
+        "duration": 9.019999980926514
+      },
+      {
+        "url": "dictionary/d.json",
+        "transferred": 1024269,
+        "encoded": 1023969,
+        "decoded": 1023969,
+        "duration": 4.25
+      },
+      {
+        "url": "dictionary/v03-d.json",
+        "transferred": 8101,
+        "encoded": 7801,
+        "decoded": 7801,
+        "duration": 2.134999990463257
+      },
+      {
+        "url": "dictionary/v0311-d.json",
+        "transferred": 1065,
+        "encoded": 765,
+        "decoded": 765,
+        "duration": 2.0049999952316284
+      },
+      {
+        "url": "dictionary/v0313-d.json.gz",
+        "transferred": 941167,
+        "encoded": 940867,
+        "decoded": 8751771,
+        "duration": 14.134999990463257
+      },
+      {
+        "url": "dictionary/v0314-d.json.gz",
+        "transferred": 684432,
+        "encoded": 684132,
+        "decoded": 6743518,
+        "duration": 19.144999980926514
+      },
+      {
+        "url": "word-details/d.json.gz",
+        "transferred": 822509,
+        "encoded": 822209,
+        "decoded": 5972494,
+        "duration": 8.839999973773956
+      },
+      {
+        "url": "word-details/v0314-d.json.gz",
+        "transferred": 411960,
+        "encoded": 411660,
+        "decoded": 5241123,
+        "duration": 9.370000004768372
+      },
+      {
+        "url": "dictionary/v0313-a.json.gz",
+        "transferred": 1478542,
+        "encoded": 1478242,
+        "decoded": 15481585,
+        "duration": 23.564999997615814
+      },
+      {
+        "url": "dictionary/v0314-a.json.gz",
+        "transferred": 723468,
+        "encoded": 723168,
+        "decoded": 6735329,
+        "duration": 18.37999999523163
+      },
+      {
+        "url": "dictionary/v0313-e.json.gz",
+        "transferred": 653897,
+        "encoded": 653597,
+        "decoded": 6069204,
+        "duration": 23.669999957084656
+      },
+      {
+        "url": "dictionary/v0314-e.json.gz",
+        "transferred": 490698,
+        "encoded": 490398,
+        "decoded": 4953071,
+        "duration": 19.225000023841858
+      }
+    ],
+    "pass": true
+  }
+}

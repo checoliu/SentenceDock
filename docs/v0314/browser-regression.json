@@ -1,0 +1,342 @@
+{
+  "browser": "156.0.8078.48",
+  "mode": "headless isolated native Chrome; real document PiP, real Tesseract over expressly enabled B canvas fixture; OS visibility and system picker NOT verified",
+  "checks": {
+    "bFrontBeforeWord": {
+      "focused": true,
+      "visibility": "visible"
+    },
+    "actualDictionaryRunning": "running\n收起词卡\n\n原形 run · 现在分词\n\nv.\n\n候选 · 奔跑\n\nvt./vi.\n\n候选 · 比喻 · intransitive · transitive · 流\n\nn.\n\n候选 · countable · uncountable · 跑\n\n词性待核对的补充\n发音",
+    "noOwnerFocusOnWord": true,
+    "fastSwitch": true,
+    "pipKeyboardFocus": "关闭悬浮窗词卡",
+    "escapeDelivery": [
+      {
+        "url": "http://127.0.0.1:4186/cross-tab-test.html",
+        "focus": true,
+        "active": "返回独立字幕窗",
+        "keys": []
+      },
+      {
+        "url": "http://127.0.0.1:4186/ocr-test.html",
+        "focus": true,
+        "active": null,
+        "keys": []
+      },
+      {
+        "url": "about:blank",
+        "focus": true,
+        "active": "学习字幕单词 Children",
+        "keys": [
+          {
+            "key": "Escape",
+            "prevented": false
+          }
+        ]
+      }
+    ],
+    "escapeClosesMeaningOnly": true,
+    "wordAndSentenceSaved": true,
+    "freezeResume": true,
+    "ownerRoutePreservesSession": true,
+    "nativeCycles": 3,
+    "singleWorkerInit": 1,
+    "stoppedTracks": true,
+    "restart": true,
+    "ocrWorkerReplacement": true,
+    "longSubtitleScroll": true,
+    "savedWordSurvivesReload": true,
+    "ownerPagehideClosesChild": true,
+    "zoom200": {
+      "width": 720,
+      "dpr": 2,
+      "overflow": false
+    },
+    "unsupportedInlineFallback": true
+  },
+  "sizes": [
+    {
+      "mode": "initial",
+      "inner": [
+        240,
+        52
+      ],
+      "outer": [
+        240,
+        86
+      ],
+      "overflow": false
+    },
+    {
+      "mode": "expanded",
+      "inner": [
+        320,
+        220
+      ],
+      "outer": [
+        320,
+        254
+      ],
+      "overflow": false
+    },
+    {
+      "mode": "collapsed",
+      "inner": [
+        240,
+        66
+      ],
+      "outer": [
+        240,
+        100
+      ],
+      "overflow": false
+    }
+  ],
+  "timings": [
+    {
+      "name": "source B next click to running in actual PiP (includes OCR/stability)",
+      "ms": 295
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "meaningFont": "16px",
+      "weight": "400"
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "meaningFont": "16px",
+      "weight": "400"
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "meaningFont": "16px",
+      "weight": "400"
+    },
+    {
+      "width": 1100,
+      "scrollWidth": 1100,
+      "meaningFont": "16px",
+      "weight": "400"
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "meaningFont": "16px",
+      "weight": "400"
+    }
+  ],
+  "external": [],
+  "errors": [],
+  "events": {
+    "events": [
+      {
+        "name": "fixture-stream",
+        "at": 245.44999998807907,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 1134.7400000095367,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 7002.925000011921,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 7096.504999995232,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 7159.47000002861,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 7234.949999988079,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 7299.435000002384,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 7370.125,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 7432.295000016689,
+        "visibility": "visible"
+      },
+      {
+        "name": "fixture-stream",
+        "at": 7499.240000009537,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 8503.105000019073,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 9555.585000038147,
+        "visibility": "visible"
+      }
+    ],
+    "jobs": [
+      {
+        "action": "init",
+        "ms": 100.73500001430511,
+        "text": ""
+      },
+      {
+        "action": "locate",
+        "ms": 89.06999999284744,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 109.42500001192093,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 31.694999992847443,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 60.660000026226044,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 105.40000003576279,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "locate",
+        "ms": 67.73000001907349,
+        "text": "Children are running beside the river.\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 41.889999985694885,
+        "text": "Children are running beside the river.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 59.68000000715256,
+        "text": "Children are running beside the river.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 193.4200000166893,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "locate",
+        "ms": 72.77000004053116,
+        "text": "Small discoveries make learning enjoyable.\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 43.160000026226044,
+        "text": "Small discoveries make learning enjoyable.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 63.47500002384186,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 28.680000007152557,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 48.75999999046326,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 120.1599999666214,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 41.64500004053116,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "init",
+        "ms": 96.60000002384186,
+        "text": ""
+      },
+      {
+        "action": "locate",
+        "ms": 85.72500002384186,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 108.60499995946884,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 30.69999998807907,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "init",
+        "ms": 109.43000000715256,
+        "text": ""
+      },
+      {
+        "action": "locate",
+        "ms": 90.71999996900558,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 111,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 34.14999997615814,
+        "text": "Iren are running beside the 1\n"
+      },
+      {
+        "action": "locate",
+        "ms": 96.95999997854233,
+        "text": "We preserve these historical documents\nfor future generations.\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 74.82499998807907,
+        "text": "We preserve these historical documents\nfor future generations.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 98.12999999523163,
+        "text": "We preserve these historical documents\nfor future generations.\n"
+      }
+    ]
+  },
+  "pass": true
+}

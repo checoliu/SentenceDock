@@ -1,0 +1,67 @@
+
+> sentence-dock@0.3.14 prebuild
+> npm run ocr:assets && npm run speech:assets
+
+
+> sentence-dock@0.3.14 ocr:assets
+> node scripts/copy_ocr_assets.mjs
+
+Local OCR assets ready: Tesseract 7.0.0, core 7.0.0, eng checksum verified (/Users/liuqinan/Documents/SentenceDock/public/ocr/)
+
+> sentence-dock@0.3.14 speech:assets
+> node scripts/copy_speech_assets.mjs
+
+Kokoro voices and licenses ready; Vite bundles the locked ONNX WASM.
+
+> sentence-dock@0.3.14 build
+> npm run typecheck && vite build
+
+
+> sentence-dock@0.3.14 typecheck
+> tsc --noEmit && tsc --noEmit -p tsconfig.speech.json
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 6164 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/tts-perf.html                                          0.80 kB │ gzip:     0.40 kB
+dist/speech-lab.html                                        0.84 kB │ gzip:     0.49 kB
+dist/ai-lab.html                                            1.08 kB │ gzip:     0.47 kB
+dist/capture-test.html                                      1.52 kB │ gzip:     0.64 kB
+dist/ocr-benchmark.html                                     1.58 kB │ gzip:     0.56 kB
+dist/dictionary-benchmark.html                              1.62 kB │ gzip:     0.58 kB
+dist/cross-tab-test.html                                    1.94 kB │ gzip:     0.89 kB
+dist/ocr-test.html                                          2.13 kB │ gzip:     1.18 kB
+dist/index.html                                             2.60 kB │ gzip:     0.98 kB
+dist/assets/ocr-host-ACjyntop.js                           17.48 kB
+dist/assets/ort-wasm-simd-threaded.jsep-B0TxsgQ-.mjs       44.48 kB
+dist/assets/kokoro.worker-D6yQF4eT.js                   2,211.77 kB
+dist/assets/ort-wasm-simd-threaded.jsep-B0T3yYHD.wasm  21,596.02 kB │ gzip: 5,087.10 kB
+dist/assets/DisclosureSummary-D8qn1kSC.css                  0.45 kB │ gzip:     0.26 kB
+dist/assets/ocrTest-D_jGnrm8.css                            0.50 kB │ gzip:     0.33 kB
+dist/assets/aiLab-y-eAfw4j.css                              1.54 kB │ gzip:     0.67 kB
+dist/assets/word-card-Bpq0raSr.css                         23.02 kB │ gzip:     4.51 kB
+dist/assets/styles-DKxlmHKO.css                            47.05 kB │ gzip:    11.18 kB
+dist/assets/subtitle-reading-BK19ve7D.css                  53.08 kB │ gzip:    10.45 kB
+dist/assets/preferences-BhC-YDGD.js                         0.18 kB │ gzip:     0.15 kB
+dist/assets/main-BGDYqff9.js                                0.53 kB │ gzip:     0.35 kB
+dist/assets/modulepreload-polyfill-B5Qt9EMX.js              0.71 kB │ gzip:     0.40 kB
+dist/assets/dictionaryBenchmark-CC6MM3qs.js                 1.23 kB │ gzip:     0.63 kB
+dist/assets/ttsPerf-Cl8mY2I5.js                             1.95 kB │ gzip:     1.08 kB
+dist/assets/ocrTest-B6LlcI_T.js                             2.38 kB │ gzip:     1.30 kB
+dist/assets/crossTabTest-C44uIN-b.js                        2.63 kB │ gzip:     1.43 kB
+dist/assets/ocr-benchmark-d6pDZaGE.js                       2.88 kB │ gzip:     1.51 kB
+dist/assets/captureTest-CwaCtVz3.js                         4.70 kB │ gzip:     2.45 kB
+dist/assets/speechLab-CuyVHVmN.js                           5.98 kB │ gzip:     2.79 kB
+dist/assets/SpeechSettings-Bfhg8t8s.js                      8.65 kB │ gzip:     3.47 kB
+dist/assets/word-details-DKdonpMC.js                       14.83 kB │ gzip:     6.39 kB
+dist/assets/DisclosureSummary-DjeCvtSf.js                  15.73 kB │ gzip:     5.08 kB
+dist/assets/capture-browser-XJcX9wDP.js                    22.33 kB │ gzip:     8.53 kB
+dist/assets/dictionary-BhUC44h9.js                         27.45 kB │ gzip:    11.04 kB
+dist/assets/word-card-m0GryBKz.js                          41.98 kB │ gzip:    14.35 kB
+dist/assets/aiLab-Dduax6-S.js                              63.49 kB │ gzip:    24.11 kB
+dist/assets/subtitle-reading-Do5LdgQc.js                   98.53 kB │ gzip:    32.99 kB
+dist/assets/chinese-BBGWEHC3.js                           107.59 kB │ gzip:    54.39 kB
+dist/assets/styles-Y_o9wFKy.js                            246.13 kB │ gzip:    78.28 kB
+✓ built in 2.75s

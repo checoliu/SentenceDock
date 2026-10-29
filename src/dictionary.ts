@@ -11,6 +11,12 @@ export interface DictionarySense {
   topics: string[];
   contextPreferred?: boolean;
   sourceSense?:string;
+  semanticGroup?:string;
+  contextCues?:string[];
+  sourceBilingualGloss?:string;
+  sourceChineseVariant?:'zh-Hans';
+  sourceOriginalGloss?:string;
+  sourceReviewNote?:string;
   sourceSynset?:string;
   sourceRecord?:string;
   sourceOrder?:number;
@@ -243,6 +249,7 @@ export function createDictionary(loadAsset: AssetLoader, options: {
   reviewed?: AssetLoader;
   enrichment?: AssetLoader;
   reliable?: AssetLoader;
+  deep?: AssetLoader;
   cacheEntries?:number;
   lemmas?: (word: string) => Promise<string[]>;
   partsOfSpeech?: (word: string, lemma: string) => Promise<string[]>;
@@ -272,12 +279,28 @@ export function createDictionary(loadAsset: AssetLoader, options: {
       return value;}
     catch{warnings.add('sense-linked');return {entries:{},forms:{},phrases:{},unavailable:true};}
   }
+  async function deep(word:string,warnings:Set<string>){
+   if(!options.deep)return null;
+   try{const value=await asset('v0314-'+word[0]+'.json.gz',options.deep) as {entries:Record<string,unknown>;annotations?:Record<string,{sourceSynset:string;contextCues:string[];sourceTags?:string[];sourceQualifier?:string}[]>;phrases?:Record<string,string[]>;senseLinks?:Record<string,{pos:string;sourceSense:string;semanticGroup:string;evidence:string}[]>;senseExclusions?:Record<string,{sourceSynset:string;definition:string;term:string;reason:string}[]>};
+    if(!value||typeof value.entries!=='object'||Array.isArray(value.entries))throw Error('语义补充格式错误');
+    const notes=value.annotations&&Object.hasOwn(value.annotations,word)?value.annotations[word]:[];
+    if(!Array.isArray(notes)||!notes.every(n=>n&&typeof n.sourceSynset==='string'&&Array.isArray(n.contextCues)&&n.contextCues.every(c=>typeof c==='string')&&(n.sourceTags===undefined||Array.isArray(n.sourceTags)&&n.sourceTags.every(t=>typeof t==='string'))))throw Error('语境补充格式错误');
+    const phraseValues=value.phrases&&Object.hasOwn(value.phrases,word)?value.phrases[word]:[];
+    if(!Array.isArray(phraseValues)||!phraseValues.every(p=>typeof p==='string'&&/^[a-z][a-z.' -]{0,99}$/i.test(p)))throw Error('词组索引格式错误');
+    const excluded=value.senseExclusions&&Object.hasOwn(value.senseExclusions,word)?value.senseExclusions[word]:[];
+    if(!Array.isArray(excluded)||!excluded.every(e=>e&&['sourceSynset','definition','term','reason'].every(k=>typeof (e as unknown as Record<string,unknown>)[k]==='string')))throw Error('义项审校格式错误');
+    const links=value.senseLinks&&Object.hasOwn(value.senseLinks,word)?value.senseLinks[word]:[];
+    if(!Array.isArray(links)||!links.every(l=>l&&['pos','sourceSense','semanticGroup','evidence'].every(k=>typeof (l as unknown as Record<string,unknown>)[k]==='string')))throw Error('语义关联格式错误');
+    return value;
+   }catch{warnings.add('semantic-supplement');return null;}
+  }
   async function entries(word:string,warnings:Set<string>){
     const key=normalizeWord(word),bucket=/^[a-z]/.test(key)?key[0]:'_';
     const sources:[string,Promise<DictionaryEntry[]>][]=[['primary',asset(bucket+'.json').then(v=>entriesFrom(v,key))]];
     if(options.supplement)sources.push(['supplement',asset('v03-'+bucket+'.json',options.supplement).then(v=>entriesFrom(v,key))]);
     if(options.reviewed)sources.push(['reviewed',asset('v0311-'+bucket+'.json',options.reviewed).then(v=>entriesFrom(v,key))]);
     if(options.enrichment)sources.push(['sense-linked',extra(key,warnings).then(v=>{if(v.unavailable)throw Error('补充词典不可用');return entriesFrom(v.entries,key);})]);
+    if(options.deep)sources.push(['semantic-supplement',deep(key,warnings).then(v=>{if(!v)throw Error('语义补充不可用');return entriesFrom(v.entries,key);})]);
     if(options.reliable)sources.push(['reliable',asset('reliable-zh-v0353.json',async name=>{
       const value=await options.reliable!(name) as {sources?:unknown[];entries?:{word?:unknown}[]};
       if(!value||!Array.isArray(value.sources)||!Array.isArray(value.entries))throw Error('可靠补源格式损坏');
@@ -288,7 +311,21 @@ export function createDictionary(loadAsset: AssetLoader, options: {
     const result=await Promise.allSettled(sources.map(s=>s[1]));const auditData=await extra(key,warnings),audit=Object.hasOwn(auditData.sourceAudit??{},key)?auditData.sourceAudit![key]:undefined;let available=0;const rows:DictionaryEntry[]=[];
     result.forEach((r,i)=>{if(r.status==='fulfilled'){available++;rows.push(...r.value.map(e=>{if(i!==0||!audit)return e;return {...e,...(audit.conflictingPOS?{pos:'unknown',sourcePosOriginal:e.pos}:{}),senses:e.senses.filter(s=>!audit.foreignGlosses.some(f=>dictionaryChinese(f.gloss)===s.gloss))};}).filter(e=>e.senses.length));}else warnings.add(sources[i][0]);});
     if(!available)throw Error('本地中文词典均不可用，请检查本地资源；已有学习记录仍可使用。');
-    return rows.filter((entry,i,all)=>all.findIndex(row=>JSON.stringify(row)===JSON.stringify(entry))===i);
+    if(audit)for(let i=0;i<rows.length;i++)if(rows[i].source==='Chinese Wiktionary contributors / Kaikki English subset')rows[i]={...rows[i],...(audit.conflictingPOS?{pos:'unknown',sourcePosOriginal:rows[i].pos}:{}),senses:rows[i].senses.filter(s=>!audit.foreignGlosses.some(f=>dictionaryChinese(f.gloss)===s.gloss))};
+    const extraSemantic=await deep(key,warnings);const annotations=extraSemantic?.annotations&&Object.hasOwn(extraSemantic.annotations,key)?extraSemantic.annotations[key]:[];
+    const exclusions=extraSemantic?.senseExclusions&&Object.hasOwn(extraSemantic.senseExclusions,key)?extraSemantic.senseExclusions[key]:[];
+    const links=extraSemantic?.senseLinks&&Object.hasOwn(extraSemantic.senseLinks,key)?extraSemantic.senseLinks[key]:[];
+    const annotated=rows.map(entry=>({...entry,senses:entry.senses.map(s=>{
+      const note=annotations.find(a=>a.sourceSynset===s.sourceSynset);let result=note?{...s,contextCues:note.contextCues,tags:[...new Set([...s.tags,...(note.sourceTags??[])])]}:s;
+      for(const excluded of exclusions)if(s.sourceSynset===excluded.sourceSynset||s.sourceSense===excluded.definition){
+        const labels=result.gloss.split(/[；;，,]/).map(g=>g.trim());const retained=labels.filter(g=>dictionaryChinese(g)!==dictionaryChinese(excluded.term));
+        if(retained.length!==labels.length)result={...result,gloss:retained.join('；'),sourceOriginalGloss:s.gloss,sourceReviewNote:excluded.reason};
+      }
+      const link=links.find(l=>l.pos===entry.pos&&l.sourceSense.trim().toLowerCase()===s.sourceSense?.trim().toLowerCase());
+      if(link){const note=annotations.find(a=>'pwn3:'+a.sourceSynset===link.semanticGroup);result={...result,semanticGroup:link.semanticGroup,...(note?{contextCues:note.contextCues,tags:[...new Set([...result.tags,...(note.sourceTags??[])])]}:{})};}
+      return result;
+    }).filter(s=>s.gloss.trim())}));
+    return annotated.filter((entry,i,all)=>all.findIndex(row=>JSON.stringify(row)===JSON.stringify(entry))===i);
   }
   const cache=new Map<string,Promise<DictionaryResult>>();
   async function queryUncached(query:string,sentence:string):Promise<DictionaryResult>{
@@ -400,9 +437,14 @@ export function createDictionary(loadAsset: AssetLoader, options: {
       // Respect spelling where a capitalization distinction exists (US vs us), while allowing sentence-initial capitals.
       const filtered=spellingCandidates(combined,query);
       const ranked = rankContext(filtered, sentence);
-      const phraseWords=(Object.hasOwn(additional.phrases,word)?additional.phrases[word]:[]).slice(0,12);
+      const semanticData=await deep(word,warnings);const deepPhrases=semanticData?.phrases&&Object.hasOwn(semanticData.phrases,word)?semanticData.phrases[word]:[];
+      const related=[...new Set([...(Object.hasOwn(additional.phrases,word)?additional.phrases[word]:[]),...deepPhrases])];
+      // A compact related-phrase list is not the base meaning store. Bound
+      // cross-letter reads while retaining exact lookup for every source phrase.
+      const cross=related.filter(p=>p.split(' ')[0]!==word).slice(0,2);
+      const phraseWords=[...related.filter(p=>p.split(' ')[0]===word).slice(0,12-cross.length),...cross];
       const phraseResults=await Promise.allSettled(phraseWords.map(async phrase=>{
-        const data=await extra(phrase,warnings);return entriesFrom(data.entries,phrase);
+        const [old,semantic]=await Promise.all([extra(phrase,warnings),deep(phrase,warnings)]);return [...entriesFrom(old.entries,phrase),...(semantic?entriesFrom(semantic.entries,phrase):[])];
       }));
       const phrases=phraseResults.flatMap(result=>{if(result.status==='fulfilled')return result.value;warnings.add('phrase-supplement');return [];});
       return {
@@ -444,6 +486,7 @@ const localDictionary = createDictionary(loadDictionaryAsset, {
   reviewed: loadDictionaryAsset,
   enrichment: loadDictionaryAsset,
   reliable: loadDictionaryAsset,
+  deep:loadDictionaryAsset,
   lemmas: async word => (await lookupWordDetails(word)).lemmas,
   partsOfSpeech: async (word, root) => lemmaPartsOfSpeech(await lookupWordDetails(word), word, root),
 });

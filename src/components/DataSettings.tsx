@@ -167,7 +167,7 @@ export function DataSettings({
             清理网站数据、隐私模式结束或更换浏览器会影响本地记录，请定期导出备份。
           </li>
           <li>
-            自动查词使用本地 Wiktionary、COW / Princeton WordNet 与有署名的英汉汇编，分别遵守 CC BY-SA 4.0 与 WordNet 许可；手动释义优先。
+            自动查词使用本地 Wiktionary、COW / Princeton WordNet 与有署名的英汉汇编，分别遵守 CC BY-SA 4.0 与 WordNet 许可；地区音标另含 CMU 美音转换资料。手动释义优先。
           </li>
           <li>AI 发音在本机生成；仅下载模型时联网。系统备用只使用本地英语声音。</li>
           <li>只导入你有权使用的内容。本应用不抓取字幕、歌词或外部网页。</li>

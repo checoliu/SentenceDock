@@ -50,3 +50,13 @@ Changes: offline letter sharding, gzip, exact synset joining (no inferred transl
 Full source/version/exclusion record: `docs/v0313/SOURCES.md`; distribution metadata: `v0313-manifest.json`; existing `CC-BY-SA-4.0.txt` remains the full CC text. For redistributors: retain attribution, license notices, source links and modification notice, and comply with share-alike for applicable data adaptations.
 
 Additional exact-gloss reverse index: CC-CEDICT by MDBG and CC-CEDICT editors/contributors; original CEDICT Copyright (C) 1997,1998 Paul Andrew Denisowski. Data CC BY-SA 4.0; original header in `licenses-v0313/CC-CEDICT-NOTICE.txt`. Fixed GitHub mirror commit/hash and attribution in `v0313-manifest.json`. Changes: complete explicit English gloss-unit reverse indexing, independent English headword/verb guards, no substring matching, no pinyin or English IPA. Unmarked POS remains unknown. Negative source-alias review in `v0313-review.json`; original terms retained. Source tool code was not copied/executed.
+
+## V0.3.14 语义深度与地区音标
+
+独立分片 v0314-* 不修改原始数据。English Wiktionary contributors 经 Kaikki 的显式中文翻译、地区 IPA：CC BY-SA 4.0；固定快照、逐词 URL/hash/失败及所用版本见 v0314-manifest.json 和项目 docs/v0314。CC-CEDICT / MDBG 与 PWN3 概念对齐属于开发审核的衍生资料，不是独立真人认证，保留 CC BY-SA 4.0 与原 WordNet 条款。只保留来源的中文，不生成翻译。词义分组不构成唯一语境结论。
+
+CMU Pronouncing Dictionary：Carnegie Mellon University，固定 commit 74790861f652b15e4ac49015a90074ad62a27690，BSD-style 原许可完整保留在 licenses-v0314/CMU-LICENSE.txt。仅将原始 ARPAbet 音素及重音按本项目公开、经测试的宽式转换规则表示为美式 IPA；不从拼写预测，不作英式音标，不保证人耳音频与转写逐项一致。未集成 ipa-dict 的 GPL 英式数据或商业词典。
+
+原有 CC BY-SA / WordNet 署名与义务持续适用。本轮没有修改项目代码许可证。
+
+本轮另合并中文 Wiktionary 的两个英语子集（“英語”“英语”，2026-10-01 dump／2026-10-27 extraction，CC BY-SA 4.0，Wiktionary contributors）。只取英语记录的字面中文义项、来源限定和明确地区音标，不导入媒体、引文、例句或词源；两份原始 URL、SHA-256 与版本见 docs/v0314/chinese-english-sources.json 及 v0314-manifest.json。上游词性冲突降为未定词性，保留原字段。转换与衍生分片继续履行 CC BY-SA 的署名、修改说明与相同方式共享要求。

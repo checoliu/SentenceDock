@@ -1,3 +1,4 @@
+import {semanticSenseGroups} from '../semantic-groups';
 import {LocalSpeechPreparation} from './LocalSpeechPreparation';
 import {openLearningSources} from '../learning-sources';
 import {setSpeechPreferences,useSpeech} from '../speech/player';
@@ -184,7 +185,8 @@ export function WordEditor({
   const verifiedLemma=suggestedLemma(model);
   useEffect(()=>{if(result&&details&&!manualLemma.current&&!existing)setLemma(verifiedLemma??normalizeWord(selection.word));},[verifiedLemma,result,details,existing,selection.word]);
   const groups=model.groups,learningDetails=model.details;
-  const knownGroups=groups.filter(g=>g.pos!=='unknown'),primaryGroups=(knownGroups.length?knownGroups:groups).slice(0,2),secondaryGroups=groups.filter(g=>!primaryGroups.includes(g));
+  const knownGroups=groups.filter(g=>g.pos!=='unknown'),eligibleGroups=knownGroups.length?knownGroups:groups;
+  const primaryPOS=[...new Set(eligibleGroups.map(g=>g.pos))].slice(0,2),primaryGroups=eligibleGroups.filter(g=>primaryPOS.includes(g.pos)),secondaryGroups=groups.filter(g=>!primaryGroups.includes(g));
   const dictionaryHeadword=selection.sourceTitle===DICTIONARY_PHRASE_SOURCE&&selection.sentence.trim()===selection.word.trim();
   const primaryExample=selection.sentence.trim()&&!dictionaryHeadword?{text:selection.sentence,translation:sourceTranslation(learningDetails,selection.sentence)}:learningDetails?.entries.flatMap(e=>e.senses.flatMap(s=>s.examples)).find(example=>!dictionaryHeadword||example.text.trim()!==selection.word.trim());
   const hasExamples=learningDetails?.entries.some(e=>e.senses.some(s=>s.examples.some(example=>example.text.trim()!==primaryExample?.text.trim())));
@@ -192,7 +194,16 @@ export function WordEditor({
   const rootWords=[...new Set([...(model.inflections.map(f=>f.root)),...(details?.lemmas??[]),...(lemma&&normalizeWord(lemma)!==normalizeWord(selection.word)?[lemma]:[])])].filter(w=>validLearningText(w)&&normalizeWord(w)!==normalizeWord(selection.word));
   const forms=inflectionLabels(model.inflections);
   const formNote=forms.length?forms.map(f=>(verifiedLemma?'原形 ':'词形参考 ')+f.root+' · '+f.label).join('；'):rootWords.join(' / ');
-  function renderMeaningGroup(group:typeof groups[number]){return <article className="meaning-group" key={group.pos+'|'+group.label}><span className="pos-badge" title={group.pos}>{group.label}</span><div className="meaning-content"><ol>{group.senses.slice(0,3).map((sense,j)=><li key={j}>{senseQualifiers(sense)&&<small className="sense-qualifier">{senseQualifiers(sense)} · </small>}{sense.gloss}</li>)}</ol>{group.senses.length>3&&<details><DisclosureSummary>其余 {group.senses.length-3} 条释义</DisclosureSummary><ol>{group.senses.slice(3).map((sense,j)=><li key={j}>{senseQualifiers(sense)&&<small className="sense-qualifier">{senseQualifiers(sense)} · </small>}{sense.gloss}</li>)}</ol></details>}</div></article>;}
+  function renderMeaningGroup(group:typeof groups[number]){
+    const allConcepts=semanticSenseGroups([group]),linked=allConcepts.filter(c=>c.linked);
+    const concepts=linked.length>1?[...linked,...allConcepts.filter(c=>!c.linked)]:allConcepts;
+    const renderConcept=(concept:typeof concepts[number])=><li key={concept.id} data-semantic-group={concept.id} title={concept.definition}>
+      {concept.senses.some(s=>s.contextPreferred)&&<small className="sense-context">语境候选 · </small>}
+      {(concept.senses.some(s=>s.sourceBilingualGloss)?concept.senses.filter(s=>s.sourceBilingualGloss).slice(0,2):concept.senses.slice(0,1)).map((sense,i)=><span key={i}>{i>0?'；':''}{senseQualifiers(sense)&&<small className="sense-qualifier">{senseQualifiers(sense)} · </small>}{sense.gloss}</span>)}
+      {concept.senses.length>1&&<details className="sense-aliases"><DisclosureSummary>其他表述</DisclosureSummary>{concept.senses.map((sense,i)=><p key={i}>{senseQualifiers(sense)&&<small>{senseQualifiers(sense)} · </small>}{sense.gloss}</p>)}</details>}
+    </li>;
+    return <article className="meaning-group" key={group.pos+'|'+group.label}><span className="pos-badge" title={group.pos}>{group.label}</span><div className="meaning-content"><ol>{concepts.slice(0,6).map(renderConcept)}</ol>{concepts.length>6&&<details><DisclosureSummary>其他义项 · {concepts.length-6} 组</DisclosureSummary><ol>{concepts.slice(6).map(renderConcept)}</ol></details>}</div></article>;
+  }
   const automatic=result?dictionaryMeaning(result,details,selection.sentence):'';
   const savedMeaning=existing?.meaning&&existing.meaningOrigin==='dictionary'&&existing.meaning!==automatic?existing.meaning:'';
   return (
@@ -201,7 +212,7 @@ export function WordEditor({
         <div className="word-topline"><span className="collection-state">{existing?'已收藏':'未收藏'}</span></div>
         <h2>{selection.word}</h2>
         {formNote&&<p className="word-form-note">{formNote}</p>}
-        <AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError} unconfirmed card onPrepareRequested={()=>setPreparationRequest(n=>n+1)}/>
+        <AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} unconfirmed card onPrepareRequested={()=>setPreparationRequest(n=>n+1)}/>
         <LocalSpeechPreparation word={selection.word} request={preparationRequest}/>
         {loading&&<p role="status" className="lookup-state">正在读取本机词典…</p>}
         {error&&<div role="alert"><p>{error}</p><button type="button" className="text-button" onClick={()=>setAttempt(n=>n+1)}>重试词典</button></div>}

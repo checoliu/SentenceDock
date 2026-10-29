@@ -1,3 +1,4 @@
+import {semanticSenseGroups,contextualSenseEvidence} from './semantic-groups';
 import type {DictionaryEntry,DictionaryResult,DictionarySense} from './dictionary';
 import type {WordDetails} from './word-details';
 import {chineseSenseKey,contextEvidence} from './word-details';
@@ -50,10 +51,10 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
   if(normalizeWord(entry.word)!==key&&mapped.includes(entry))group.lemma??=entry.word;
   const extended=entry as DictionaryEntry&{source?:string;sourceUrl?:string};const sourceId=extended.sourceUrl??extended.source??'https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)';
   const proof:SenseProvenance={sourceId,license:entry.license??'CC-BY-SA-4.0',word:entry.word,pos:entry.sourcePosOriginal??entry.pos,...(sense.sourceSense?{sourceSense:sense.sourceSense}:{}),...(sense.sourceSynset?{sourceSynset:sense.sourceSynset}:{}),...(sense.sourceRecord?{sourceRecord:sense.sourceRecord}:{})};
-  const gloss=dictionaryChinese(sense.gloss.trim());const duplicate=group.senses.find(s=>compatibleSenseEvidence(s,sense)&&(chineseSenseKey(s.gloss)===chineseSenseKey(gloss)||s.gloss.split("；").some(alias=>chineseSenseKey(alias)===chineseSenseKey(gloss))));if(duplicate){duplicate.provenance??=[];if(!duplicate.provenance.some(p=>JSON.stringify(p)===JSON.stringify(proof)))duplicate.provenance.push(proof);duplicate.basicLanguage ||= basicLanguage;if(duplicate.sourceId===sourceId){duplicate.tags=[...new Set([...duplicate.tags,...sense.tags])];duplicate.topics=[...new Set([...duplicate.topics,...sense.topics])];}if(duplicate.sourceId===sourceId&&!duplicate.sourceSense&&sense.sourceSense)duplicate.sourceSense=sense.sourceSense;else if(sense.sourceSense)duplicate.sourceAlias=true;continue;}
+  const gloss=sense.sourceChineseVariant==='zh-Hans'?sense.gloss.trim():dictionaryChinese(sense.gloss.trim());const duplicate=group.senses.find(s=>compatibleSenseEvidence(s,sense)&&(chineseSenseKey(s.gloss)===chineseSenseKey(gloss)||s.gloss.split("；").some(alias=>chineseSenseKey(alias)===chineseSenseKey(gloss))));if(duplicate){duplicate.provenance??=[];if(!duplicate.provenance.some(p=>JSON.stringify(p)===JSON.stringify(proof)))duplicate.provenance.push(proof);duplicate.sourceSynset??=sense.sourceSynset;duplicate.semanticGroup??=sense.semanticGroup;duplicate.contextCues=[...new Set([...(duplicate.contextCues??[]),...(sense.contextCues??[])])];duplicate.taggedCount??=sense.taggedCount;duplicate.sourceOrder??=sense.sourceOrder;duplicate.basicLanguage ||= basicLanguage;if(duplicate.sourceId===sourceId){duplicate.tags=[...new Set([...duplicate.tags,...sense.tags])];duplicate.topics=[...new Set([...duplicate.topics,...sense.topics])];}if(duplicate.sourceId===sourceId&&!duplicate.sourceSense&&sense.sourceSense)duplicate.sourceSense=sense.sourceSense;else if(sense.sourceSense)duplicate.sourceAlias=true;continue;}
   const reliability=normalizeWord(entry.word)===key?'current':mapped.includes(entry)?'verified-inflection':'lemma-reference';
   const normalized={...sense,gloss,provenance:[proof],sourceId,sourceLicense:entry.license??'CC-BY-SA-4.0',reliability,basicLanguage,sourcePos:entry.sourcePosOriginal??entry.pos} as LearningSense;
-  const same=sense.sourceSense?group.senses.find(s=>s.sourceSense===sense.sourceSense&&(!s.sourceRecord||!sense.sourceRecord||s.sourceRecord===sense.sourceRecord)&&s.sourceId===sourceId&&(!s.sourceSynset||!sense.sourceSynset||s.sourceSynset===sense.sourceSynset)&&s.tags.join()===sense.tags.join()&&s.topics.join()===sense.topics.join()):undefined;
+  const same=sense.sourceSense&&!sense.semanticGroup?group.senses.find(s=>s.sourceSense===sense.sourceSense&&(!s.sourceRecord||!sense.sourceRecord||s.sourceRecord===sense.sourceRecord)&&s.sourceId===sourceId&&(!s.sourceSynset||!sense.sourceSynset||s.sourceSynset===sense.sourceSynset)&&s.tags.join()===sense.tags.join()&&s.topics.join()===sense.topics.join()):undefined;
   if(same){same.gloss+='；'+gloss;same.provenance?.push(proof);}else group.senses.push(normalized);
  }
  const cleaned=details?cleanLearningDetails(details):null;
@@ -65,14 +66,16 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  const repeatedQuery=(sentence.match(new RegExp('\\b'+escaped+'\\b','gi'))??[]).length>1;
  const candidatePos=repeatedQuery?undefined:perfect||progressive?'verb':new RegExp('\\b(?:a|an|the)\\s+'+escaped+'\\s+[a-z]+','i').test(sentence)&&groups.some(g=>g.pos==='adj')&&!groups.some(g=>g.pos==='noun')?'adj':new RegExp('\\b'+escaped+'\\s+that\\b','i').test(sentence)&&evidence.kind==='grammar'?'verb':grammaticalCandidate(query,sentence,groups);
 
+ for(const group of groups)for(const sense of group.senses)if(contextualSenseEvidence(key,sentence,sense).length)sense.contextPreferred=true;
  rankMeanings(groups,cleaned,candidatePos);
- return {query,headword:query.trim(),groups,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
+ const semanticGroups=semanticSenseGroups(groups);
+ return {query,headword:query.trim(),groups,semanticGroups,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
 }
 export function hasExtendedLearning(details:WordDetails|null){return !!details?.entries.some(e=>e.forms.length||e.related.length||e.phrases?.length||e.senses.some(s=>s.synonyms.length||s.antonyms.length||s.derived.length||s.frames.length));}
 
 export function senseQualifiers(sense:DictionarySense){
- const names:Record<string,string>={rare:'罕用',dated:'旧用',obsolete:'废用',archaic:'古语',historical:'历史',informal:'口语',slang:'俚语',figuratively:'比喻',literally:'字面义',regional:'地区用法',dialectal:'方言',computing:'计算机',chemistry:'化学'};
- return [...new Set([...sense.tags,...sense.topics].map(t=>names[t]??t))].join(' · ');
+ const names:Record<string,string>={rare:'罕用',dated:'旧用',obsolete:'废用',archaic:'古语',historical:'历史',informal:'口语',slang:'俚语',figuratively:'比喻',literally:'字面义',regional:'地区用法',dialectal:'方言',nonstandard:'非标准用法',computing:'计算机',chemistry:'化学'};
+ return [...new Set([...sense.tags,...sense.topics].map(t=>names[t]??dictionaryChinese(t)))].join(' · ');
 }
 
 export function inflectionLabels(forms:ReturnType<typeof buildWordPresentation>['inflections']){

@@ -1,0 +1,86 @@
+{
+  "browser": "156.0.8078.48",
+  "modelRequests": [
+    {
+      "url": "http://127.0.0.1:11434/api/tags",
+      "page": "http://127.0.0.1:4186/dictionary-audit.html"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/tags",
+      "page": "http://127.0.0.1:4186/dictionary-audit.html"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/show",
+      "page": "http://127.0.0.1:4186/dictionary-audit.html"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "page": "http://127.0.0.1:4186/dictionary-audit.html"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/chat",
+      "page": "http://127.0.0.1:4186/dictionary-audit.html"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/tags",
+      "page": "http://127.0.0.1:4186/dictionary-audit.html"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/show",
+      "page": "http://127.0.0.1:4186/dictionary-audit.html"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/ps",
+      "page": "http://127.0.0.1:4186/dictionary-audit.html"
+    },
+    {
+      "url": "http://127.0.0.1:11434/api/chat",
+      "page": "http://127.0.0.1:4186/dictionary-audit.html"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "mockedSafetyChecks": {
+    "defaultOffNoModelRequests": true,
+    "serviceAbsentDictionaryWorks": true,
+    "busySignalCancelsPending": true,
+    "reloadRevokesConsent": true
+  },
+  "liveOllama": {
+    "available": true,
+    "dictionaryDuringAI": [
+      {
+        "word": "spring",
+        "ms": 197.4350000023842,
+        "chinese": true,
+        "loadedModelBytes": 3181631242
+      },
+      {
+        "word": "mean",
+        "ms": 134.9800000190735,
+        "chinese": true,
+        "loadedModelBytes": 3181631242
+      },
+      {
+        "word": "light",
+        "ms": 276.44999998807907,
+        "chinese": true,
+        "loadedModelBytes": 3181631242
+      },
+      {
+        "word": "hold",
+        "ms": 167.20500004291534,
+        "chinese": true,
+        "loadedModelBytes": 3181631242
+      },
+      {
+        "word": "take",
+        "ms": 155.9200000166893,
+        "chinese": true,
+        "loadedModelBytes": 3181631242
+      }
+    ],
+    "result": "AI建议 · 未采纳到词典\n\nkeep · 14609ms\n\n叫；叫喊；呼喊；喊；大叫；尖叫\n\nThe sentence 'They call this place home.' uses 'call' in the sense of 'assign a specified (usually proper) proper name to' or 'designate as,' which aligns with the verb sense of 'call' meaning 'to name or designate.' Among the provided senses, the gloss '叫；叫喊；呼喊；喊；大叫；尖叫' is the most relevant to the usage in the sentence, as it captures the act of naming or designating something. This sense is supported by the definition 'assign a specified (usually proper) proper name to' in the source 'src-1xhp\n\n原始响应和校验结果"
+  },
+  "pass": true
+}

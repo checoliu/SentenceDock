@@ -29,12 +29,22 @@ export function validateRegionalPronunciations(value:unknown,word:string):Region
 // missing prefix/suffix or invent unstated phonemes from a tilde inside a form.
 export function sourceIPAVariants(value:string):string[]{
  const text=value.trim(),inside=text.slice(1,-1);
+ // Source/build formatting can leave one unmatched slash or duplicate the
+ // delimiter. Repair only that wrapper around a single validated transcription;
+ // phonemes, region, optional IPA segments and original source stay unchanged.
+ if((text.startsWith('/')||text.endsWith('/'))&&/^\/{0,2}[^/\[\]]+\/{0,2}$/.test(text)){
+  const bare=text.replace(/^\/+|\/+$/g,'');const single=normalizeIPA('/'+bare+'/');
+  if(single)return[single];
+ }
+
  if((text.startsWith('/')&&text.endsWith('/')||text.startsWith('[')&&text.endsWith(']'))&&/[~⁓]/.test(inside)&&!/[\[\]/]/.test(inside))return inside.split(/\s*[~⁓]\s*/).flatMap(part=>{const n=normalizeIPA(text[0]+part+text.at(-1));return n?[n]:[];});
- // A phoneme mentioned inside an explanatory qualifier is not another word reading.
- if(/\([^)]*[\[\]\/][^)]*\)/.test(value))return [];
- const parts=value.match(/\/[^/]+\/|\[[^\]]+\]/g)??[];
- const rest=value.replace(/\/[^/]+\/|\[[^\]]+\]/g,'').replace(/\([A-Za-z -]+\)/g,'');
- if(parts.length>1&&/^(?:\s|[,;~⁓]|or)*$/.test(rest))return parts.flatMap(p=>{const n=normalizeIPA(p);return n?[n]:[];});
+ // Tokenize complete transcriptions before interpreting external qualifiers.
+ // A slash inside "(/æ/ raising)" describes a sound; it is not a word reading.
+ const parts:string[]=[];let rest='';let i=0;
+ while(i<text.length){const c=text[i];if(c==='/'||c==='['){const close=text.indexOf(c==='/'?'/':']',i+1);if(close<0){rest+='invalid';break;}parts.push(text.slice(i,close+1));i=close+1;}
+  else if(c==='('&&parts.length){let depth=1,j=i+1;for(;j<text.length&&depth;j++){if(text[j]==='(')depth++;if(text[j]===')')depth--;}if(depth||j-i>100){rest+='invalid';break;}i=j;}
+  else{rest+=c;i++;}}
+ if(parts.length)return /^(?:\s|[,;~⁓]|or)*$/.test(rest)?parts.flatMap(p=>{const n=normalizeIPA(p);return n?[n]:[];}):[];
  const single=normalizeIPA(value);return single?[single]:[];
 }
 

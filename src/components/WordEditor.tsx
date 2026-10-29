@@ -189,6 +189,7 @@ export function WordEditor({
   const primaryPOS=[...new Set(eligibleGroups.map(g=>g.pos))].slice(0,2),primaryGroups=eligibleGroups.filter(g=>primaryPOS.includes(g.pos)),secondaryGroups=groups.filter(g=>!primaryGroups.includes(g));
   const dictionaryHeadword=selection.sourceTitle===DICTIONARY_PHRASE_SOURCE&&selection.sentence.trim()===selection.word.trim();
   const primaryExample=selection.sentence.trim()&&!dictionaryHeadword?{text:selection.sentence,translation:sourceTranslation(learningDetails,selection.sentence)}:learningDetails?.entries.flatMap(e=>e.senses.flatMap(s=>s.examples)).find(example=>!dictionaryHeadword||example.text.trim()!==selection.word.trim());
+  const embeddedExamples=[...new Map((result?.entries??[]).flatMap(e=>e.senses.filter(s=>s.sourceInlineExample).map(s=>[s.sourceInlineExample!,{text:s.sourceInlineExample!,source:e.sourceUrl} ] as const))).values()];
   const hasExamples=learningDetails?.entries.some(e=>e.senses.some(s=>s.examples.some(example=>example.text.trim()!==primaryExample?.text.trim())));
   const hasEnglish=learningDetails?.entries.some(e=>e.senses.length);
   const rootWords=[...new Set([...(model.inflections.map(f=>f.root)),...(details?.lemmas??[]),...(lemma&&normalizeWord(lemma)!==normalizeWord(selection.word)?[lemma]:[])])].filter(w=>validLearningText(w)&&normalizeWord(w)!==normalizeWord(selection.word));
@@ -247,6 +248,7 @@ export function WordEditor({
               await onSave({id:normalizeWord(phrase),original:phrase,lemma:normalizeWord(phrase),meaning:found?dictionaryMeaning(found,null,sourceSentence):'',meaningOrigin:'dictionary',dictionarySource:found?dictionaryCitation(found,null,sourceSentence):'',sentence:sourceSentence||phrase,sourceTitle:sourceSentence?selection.sourceTitle:DICTIONARY_PHRASE_SOURCE,status:'new',createdAt:now,updatedAt:now,dueAt:now,reviews:0});
             }}/>}
           {hasEnglish&&<details className="knowledge-section"><DisclosureSummary>英文释义</DisclosureSummary><EnglishDefinitions details={learningDetails} showProvenance={false} heading={false}/></details>}
+          {embeddedExamples.length>0&&<details className="knowledge-section source-embedded-examples"><DisclosureSummary>来源内嵌例句（待核对）</DisclosureSummary><p className="knowledge-note">保留来源原文；未自动修正拼写，与上方学习原句分开。</p>{embeddedExamples.map((example,i)=><div key={i}><blockquote>{example.text}</blockquote>{example.source&&<a href={example.source} target="_blank" rel="noreferrer">词典来源</a>}</div>)}</details>}
           {hasExamples&&<details className="knowledge-section"><DisclosureSummary>更多词典例句</DisclosureSummary><DictionaryExamples details={learningDetails} showProvenance={false} excludeText={primaryExample?.text} heading={false}/></details>}
           <details className="knowledge-section manual-notes"><DisclosureSummary>{groups.length||model.manual?'编辑释义与学习状态':'添加中文释义'}</DisclosureSummary>
             <label className="field-label" htmlFor="lemma">词形 / 原形 <span>可手动修正</span></label>

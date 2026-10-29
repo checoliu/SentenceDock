@@ -1,3 +1,4 @@
+import{indexedAsset}from'./lexicon-assets';
 import {declaredAccents,regionalAccentLabel,sourceIPAVariants,validateRegionalPronunciations,type RegionalPronunciation} from './ipa';
 import {spellingCandidates} from './dictionary-spelling';
 import { normalizeDictionaryContent } from "./chinese";
@@ -121,25 +122,26 @@ function validate(entries: unknown): LexicalEntry[] {
   }
   return normalizeDictionaryContent(entries as LexicalEntry[]);
 }
-export function createWordDetails(load: (name: string) => Promise<unknown>,options:{pronunciations?:(name:string)=>Promise<unknown>;assetLimit?:number}={}) {
+export function createWordDetails(load: (name: string,word?:string) => Promise<unknown>,options:{pronunciations?:(name:string,word?:string)=>Promise<unknown>;assetLimit?:number;scoped?:boolean}={}) {
   const cache = new Map<string, Promise<unknown>>();
-  function asset(name: string) {
-    let value = cache.get(name);
+  function asset(name: string, word?:string) {
+    const cacheKey=options.scoped&&word?name+'|'+word:name;
+    let value = cache.get(cacheKey);
     if (!value) {
-      value = (name.startsWith('v0314-')?options.pronunciations!(name):load(name)).catch((e) => {
-        cache.delete(name);
+      value = (name.startsWith('v0314-')?options.pronunciations!(name,word):load(name,word)).catch((e) => {
+        cache.delete(cacheKey);
         throw e;
       });
-      cache.set(name, value);
+      cache.set(cacheKey, value);
       if(cache.size>(options.assetLimit??32))cache.delete(cache.keys().next().value!);
     }
-    else{cache.delete(name);cache.set(name,value);}
+    else{cache.delete(cacheKey);cache.set(cacheKey,value);}
     return value;
   }
   async function entries(word: string) {
     const w = normalizeWord(word);
     const bucket = /^[a-z]/.test(w) ? w[0] : "_";
-    const shard = await asset(bucket + ".json.gz");
+    const shard = await asset(bucket + ".json.gz",w);
     if (!shard || typeof shard !== "object" || Array.isArray(shard))
       throw Error("扩展词库格式错误。");
     return validate(
@@ -153,7 +155,7 @@ export function createWordDetails(load: (name: string) => Promise<unknown>,optio
         return { query, entries: [], lemmas: [] };
       const [direct, index] = await Promise.all([
         entries(key),
-        asset("forms.json.gz"),
+        asset("forms.json.gz",key),
       ]);
       if (!index || typeof index !== "object" || Array.isArray(index))
         throw Error("扩展词形索引损坏。");
@@ -185,7 +187,7 @@ export function createWordDetails(load: (name: string) => Promise<unknown>,optio
   return {async lookup(query:string,roots:string[]=[]):Promise<WordDetails>{
    if(!options.pronunciations)return core.lexical(query,roots);
    const key=normalizeWord(query);if(!/^[a-z][a-z.' -]{0,99}$/.test(key))return {query,entries:[],lemmas:[]};
-   const [lexical,regional]=await Promise.allSettled([core.lexical(query,roots),(async()=>{const shard=await asset('v0314-'+key[0]+'.json.gz');if(!shard||typeof shard!=='object'||Array.isArray(shard))throw Error('地区音标索引格式错误');const values=Object.hasOwn(shard,key)?(shard as Record<string,unknown>)[key]:[];if(!Array.isArray(values))throw Error('地区音标记录格式错误');
+   const [lexical,regional]=await Promise.allSettled([core.lexical(query,roots),(async()=>{const shard=await asset('v0314-'+key[0]+'.json.gz',key);if(!shard||typeof shard!=='object'||Array.isArray(shard))throw Error('地区音标索引格式错误');const values=Object.hasOwn(shard,key)?(shard as Record<string,unknown>)[key]:[];if(!Array.isArray(values))throw Error('地区音标记录格式错误');
     let invalid=false;const rows:RegionalPronunciation[]=[];for(const value of values){try{rows.push(...validateRegionalPronunciations([value],query));}catch{invalid=true;}}return {rows,invalid};})()]);
    if(lexical.status==='rejected'&&regional.status==='rejected')throw Error('本地词典和地区音标均不可用，已保存记录不受影响。'+(lexical.reason instanceof Error?lexical.reason.message:''));
    return {...(lexical.status==='fulfilled'?lexical.value:{query,entries:[],lemmas:[]}),pronunciations:regional.status==='fulfilled'?spellingCandidates(regional.value.rows,query):[],...((lexical.status==='rejected'||regional.status==='rejected'||regional.status==='fulfilled'&&regional.value.invalid)?{unavailableSources:[...(lexical.status==='rejected'?['lexical-details']:[]),...(regional.status==='rejected'||regional.status==='fulfilled'&&regional.value.invalid?['regional-ipa']:[])]}:{})};
@@ -200,7 +202,7 @@ async function loadDetailsAsset(name:string){
   // Content-Encoding can make fetch transparently decode .gz responses. Detect the actual bytes, not the file extension.
   const bytes = new Uint8Array(await response.arrayBuffer());
   if (bytes[0] !== 0x1f || bytes[1] !== 0x8b)
-    return JSON.parse(new TextDecoder().decode(bytes));
+    return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
   if (typeof DecompressionStream === "undefined")
     throw Error(
       "浏览器不支持词库解压，请更新 Chrome；已有笔记与手动编辑仍可使用。",
@@ -208,9 +210,10 @@ async function loadDetailsAsset(name:string){
   const stream = new Blob([bytes])
     .stream()
     .pipeThrough(new DecompressionStream("gzip"));
-  return new Response(stream).json();
+  return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await new Response(stream).arrayBuffer()));
 }
-const local=createWordDetails(loadDetailsAsset,{pronunciations:loadDetailsAsset});
+const scopedDetails=(name:string,word?:string)=>word?indexedAsset('details',name,word).catch(()=>loadDetailsAsset(name)):loadDetailsAsset(name);
+const local=createWordDetails(scopedDetails,{pronunciations:scopedDetails,scoped:true});
 export const lookupWordDetails = (word: string, lemmas: string[] = []) =>
   local.lookup(word, lemmas);
 export function dictionaryPronunciations(detail:Pick<WordDetails,'entries'|'pronunciations'>|null,word:string):RegionalPronunciation[]{

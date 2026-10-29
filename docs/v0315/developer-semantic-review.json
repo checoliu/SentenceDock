@@ -1,0 +1,73 @@
+{
+  "method": "Developer source/screenshot review, not independent human certification. 100 deterministic sample spellings, first two display groups inspected; no complete language gold standard.",
+  "denominator": 100,
+  "chinesePresent": 97,
+  "missing": [
+    "'s",
+    "'t",
+    "anymore"
+  ],
+  "orderingOrPOSCandidates": [
+    "i",
+    "he",
+    "of",
+    "there",
+    "line",
+    "ground",
+    "positive",
+    "transport",
+    "division",
+    "native",
+    "impression",
+    "snap"
+  ],
+  "candidateMeaning": "Review candidates, not confirmed mistranslations; archaic/domain senses may be legitimate. No deletion/reranking solely for this sample.",
+  "confirmedSourceConversionExamples": [
+    {
+      "word": "wisdom tooth",
+      "pos": "unknown",
+      "source": "https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt",
+      "sourceRecord": "ea0a928e24d9002063f99c3ef233c80b543b66f52a99de1ad6b9053eed5aad5f:1",
+      "sourceEnglish": "wisdom tooth",
+      "original": "智慧齿",
+      "beforeConversion": "智能齿",
+      "after": "智慧齿",
+      "verification": "Exact CEDICT simplified column + English unit + source line SHA; not independent language certification"
+    },
+    {
+      "word": "publish",
+      "pos": "verb",
+      "source": "https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt",
+      "sourceRecord": "5ecd536f57e14790098d082e6eb559eca88c36b54298da86f0ee2a7ccb61067e:2",
+      "sourceEnglish": "to publish",
+      "original": "登出",
+      "beforeConversion": "注销",
+      "after": "登出",
+      "verification": "Exact CEDICT simplified column + English unit + source line SHA; not independent language certification"
+    },
+    {
+      "word": "publish",
+      "pos": "verb",
+      "source": "https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt",
+      "sourceRecord": "f07bd064395c1ce72561a1ea11afb77c6dd609737aa35e80faff81a56880edba:1",
+      "sourceEnglish": "to publish",
+      "original": "登出来",
+      "beforeConversion": "注销来",
+      "after": "登出来",
+      "verification": "Exact CEDICT simplified column + English unit + source line SHA; not independent language certification"
+    },
+    {
+      "word": "subroutine",
+      "pos": "unknown",
+      "source": "https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt",
+      "sourceRecord": "4057d193107723e7675740d8354ef377b5a7612eeb89cf1830a3b81d498b8be2:1",
+      "sourceEnglish": "subroutine",
+      "original": "子程序",
+      "beforeConversion": "子进程",
+      "after": "子程序",
+      "verification": "Exact CEDICT simplified column + English unit + source line SHA; not independent language certification"
+    }
+  ],
+  "languageAccuracy": null,
+  "reason": "No independently adjudicated word-by-word truth for entire sample; cannot substitute nonempty Chinese or a model score."
+}

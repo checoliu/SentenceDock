@@ -1,0 +1,5 @@
+// @vitest-environment jsdom
+import{afterEach,it,expect,vi}from'vitest';import{render,screen,fireEvent,cleanup}from'@testing-library/react';
+vi.mock('../src/dictionary',()=>({lookupWord:vi.fn(async()=>({query:'sample',lemmas:[],expansions:[],entries:[{word:'sample',pos:'noun',sourceUrl:'https://zh.wiktionary.org/wiki/sample',license:'CC-BY-SA-4.0',senses:[{gloss:'样本',tags:[],topics:[]}]}]}))}));
+import{DictionaryAuditLab}from'../src/dictionary-audit-lab';afterEach(()=>{cleanup();vi.unstubAllGlobals()});
+it('starts disabled and dictionary access remains available without any Ollama request',async()=>{const f=vi.fn();vi.stubGlobal('fetch',f);render(<DictionaryAuditLab/>);expect((screen.getByRole('checkbox')as HTMLInputElement).checked).toBe(false);expect((screen.getByRole('button',{name:'请求本地审核'})as HTMLButtonElement).disabled).toBe(true);fireEvent.click(screen.getByRole('button',{name:'读取离线词义'}));expect(await screen.findByText('noun · 样本')).toBeTruthy();expect(f).not.toHaveBeenCalled();});

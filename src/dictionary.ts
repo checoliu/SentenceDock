@@ -1,3 +1,5 @@
+import{indexedAsset}from'./lexicon-assets';
+import {cleanDictionarySense} from './dictionary-text';
 import {spellingCandidates} from './dictionary-spelling';
 import {loadLocalDictionaryAsset} from './dictionary-assets';
 import {verifiedChineseEntries} from './reliable-dictionary';
@@ -16,6 +18,7 @@ export interface DictionarySense {
   sourceBilingualGloss?:string;
   sourceChineseVariant?:'zh-Hans';
   sourceOriginalGloss?:string;
+  sourceInlineExample?:string;
   sourceReviewNote?:string;
   sourceSynset?:string;
   sourceRecord?:string;
@@ -46,7 +49,7 @@ export interface DictionaryResult {
   inflections?:{root:string;pos:string;tags:string[]}[];
   phrases?:DictionaryEntry[];
 }
-type AssetLoader = (name: string) => Promise<unknown>;
+type AssetLoader = (name: string, word?:string) => Promise<unknown>;
 const contractions: Record<string, string[]> = {
   "don't": ["do not"],
   "doesn't": ["does not"],
@@ -169,7 +172,7 @@ function entriesFrom(value: unknown, word: string): DictionaryEntry[] {
       )
     )
       throw new Error("本地词条字段损坏。");
-    return normalizeDictionaryContent({ ...row, senses: row.senses.filter((sense: DictionarySense) => usableChinese(sense.gloss)&&!exampleInGloss(row.word,row.pos,sense.gloss)) } as DictionaryEntry);
+    return normalizeDictionaryContent({ ...row, senses: row.senses.filter((sense: DictionarySense) => usableChinese(sense.gloss)&&!exampleInGloss(row.word,row.pos,sense.gloss)).map(cleanDictionarySense) } as DictionaryEntry);
   }).filter(row => row.senses.length > 0);
 }
 const contextDomains = [
@@ -251,27 +254,29 @@ export function createDictionary(loadAsset: AssetLoader, options: {
   reliable?: AssetLoader;
   deep?: AssetLoader;
   cacheEntries?:number;
+  scoped?:boolean;
   lemmas?: (word: string) => Promise<string[]>;
   partsOfSpeech?: (word: string, lemma: string) => Promise<string[]>;
 } = {}) {
   const assets = new Map<string, Promise<unknown>>();
-  function asset(name: string, loader: AssetLoader = loadAsset) {
-    let pending = assets.get(name);
+  function asset(name: string, loader: AssetLoader = loadAsset, word?:string) {
+    const cacheKey=options.scoped&&word?name+'|'+word:name;
+    let pending = assets.get(cacheKey);
     if (!pending) {
-      pending = loader(name).catch((error) => {
-        if(assets.get(name)===pending)assets.delete(name);
+      pending = loader(name,word).catch((error) => {
+        if(assets.get(cacheKey)===pending)assets.delete(cacheKey);
         throw error;
       });
-      assets.set(name, pending);
+      assets.set(cacheKey, pending);
       if(assets.size>16)assets.delete(assets.keys().next().value!);
     }
-    assets.delete(name);assets.set(name,pending);return pending;
+    assets.delete(cacheKey);assets.set(cacheKey,pending);return pending;
   }
   type SourceAudit={foreignGlosses:{gloss:string;language:string}[];conflictingPOS:boolean;evidenceRevision?:string};
   type Extra={unavailable?:boolean;sourceAudit?:Record<string,SourceAudit>;entries:Record<string,unknown>;forms:Record<string,{root:string;pos:string;evidence:string;tags?:string[]}[]>;phrases:Record<string,string[]>};
   async function extra(word:string,warnings:Set<string>):Promise<Extra>{
     if(!options.enrichment)return {entries:{},forms:{},phrases:{}};
-    try{const value=await asset('v0313-'+word[0]+'.json.gz',options.enrichment) as Extra;if(!value||typeof value!=='object'||[value.entries,value.forms,value.phrases].some(v=>!v||typeof v!=='object'||Array.isArray(v)))throw Error('补充词典格式损坏');
+    try{const value=await asset('v0313-'+word[0]+'.json.gz',options.enrichment,word) as Extra;if(!value||typeof value!=='object'||[value.entries,value.forms,value.phrases].some(v=>!v||typeof v!=='object'||Array.isArray(v)))throw Error('补充词典格式损坏');
       const forms=Object.hasOwn(value.forms,word)?value.forms[word]:[],phrases=Object.hasOwn(value.phrases,word)?value.phrases[word]:[];
       if(!Array.isArray(forms)||!forms.every(f=>f&&typeof f.root==='string'&&/^[a-z][a-z.' -]{0,99}$/.test(f.root)&&typeof f.pos==='string'&&(!f.tags||Array.isArray(f.tags)&&f.tags.every(t=>typeof t==='string')))||!Array.isArray(phrases)||!phrases.every(p=>typeof p==='string'&&/^[a-z][a-z.' -]{0,99}$/.test(p)))throw Error('补充词形/短语格式损坏');
       if(value.sourceAudit&&(typeof value.sourceAudit!=='object'||Array.isArray(value.sourceAudit)))throw Error('补充审校索引损坏');
@@ -281,7 +286,7 @@ export function createDictionary(loadAsset: AssetLoader, options: {
   }
   async function deep(word:string,warnings:Set<string>){
    if(!options.deep)return null;
-   try{const value=await asset('v0314-'+word[0]+'.json.gz',options.deep) as {entries:Record<string,unknown>;annotations?:Record<string,{sourceSynset:string;contextCues:string[];sourceTags?:string[];sourceQualifier?:string}[]>;phrases?:Record<string,string[]>;senseLinks?:Record<string,{pos:string;sourceSense:string;semanticGroup:string;evidence:string}[]>;senseExclusions?:Record<string,{sourceSynset:string;definition:string;term:string;reason:string}[]>};
+   try{const value=await asset('v0314-'+word[0]+'.json.gz',options.deep,word) as {entries:Record<string,unknown>;annotations?:Record<string,{sourceSynset:string;contextCues:string[];sourceTags?:string[];sourceQualifier?:string}[]>;phrases?:Record<string,string[]>;senseLinks?:Record<string,{pos:string;sourceSense:string;semanticGroup:string;evidence:string}[]>;senseExclusions?:Record<string,{sourceSynset:string;definition:string;term:string;reason:string}[]>};
     if(!value||typeof value.entries!=='object'||Array.isArray(value.entries))throw Error('语义补充格式错误');
     const notes=value.annotations&&Object.hasOwn(value.annotations,word)?value.annotations[word]:[];
     if(!Array.isArray(notes)||!notes.every(n=>n&&typeof n.sourceSynset==='string'&&Array.isArray(n.contextCues)&&n.contextCues.every(c=>typeof c==='string')&&(n.sourceTags===undefined||Array.isArray(n.sourceTags)&&n.sourceTags.every(t=>typeof t==='string'))))throw Error('语境补充格式错误');
@@ -296,9 +301,9 @@ export function createDictionary(loadAsset: AssetLoader, options: {
   }
   async function entries(word:string,warnings:Set<string>){
     const key=normalizeWord(word),bucket=/^[a-z]/.test(key)?key[0]:'_';
-    const sources:[string,Promise<DictionaryEntry[]>][]=[['primary',asset(bucket+'.json').then(v=>entriesFrom(v,key))]];
-    if(options.supplement)sources.push(['supplement',asset('v03-'+bucket+'.json',options.supplement).then(v=>entriesFrom(v,key))]);
-    if(options.reviewed)sources.push(['reviewed',asset('v0311-'+bucket+'.json',options.reviewed).then(v=>entriesFrom(v,key))]);
+    const sources:[string,Promise<DictionaryEntry[]>][]=[['primary',asset(bucket+'.json',loadAsset,key).then(v=>entriesFrom(v,key))]];
+    if(options.supplement)sources.push(['supplement',asset('v03-'+bucket+'.json',options.supplement,key).then(v=>entriesFrom(v,key))]);
+    if(options.reviewed)sources.push(['reviewed',asset('v0311-'+bucket+'.json',options.reviewed,key).then(v=>entriesFrom(v,key))]);
     if(options.enrichment)sources.push(['sense-linked',extra(key,warnings).then(v=>{if(v.unavailable)throw Error('补充词典不可用');return entriesFrom(v.entries,key);})]);
     if(options.deep)sources.push(['semantic-supplement',deep(key,warnings).then(v=>{if(!v)throw Error('语义补充不可用');return entriesFrom(v.entries,key);})]);
     if(options.reliable)sources.push(['reliable',asset('reliable-zh-v0353.json',async name=>{
@@ -342,7 +347,7 @@ export function createDictionary(loadAsset: AssetLoader, options: {
         };
       const [direct, index] = await Promise.all([
         getEntries(word),
-        asset("inflections.json").catch(()=>{warnings.add("inflections");return {}; }),
+        asset("inflections.json",loadAsset,word).catch(()=>{warnings.add("inflections");return {}; }),
       ]);
       if (!index || typeof index !== "object" || Array.isArray(index))
         throw new Error("本地词形索引损坏。");
@@ -480,8 +485,14 @@ export function createDictionary(loadAsset: AssetLoader, options: {
     return structuredClone(result);
   }};
 }
-const loadDictionaryAsset=loadLocalDictionaryAsset;
+let globalInflections:Promise<unknown>|undefined;
+const loadDictionaryAsset:AssetLoader=(name,word)=>{
+ // This small graph is intentionally shared in full: visit() follows other keys.
+ if(name==='inflections.json')return globalInflections??=(loadLocalDictionaryAsset(name).catch(error=>{globalInflections=undefined;throw error;}));
+ return word?indexedAsset('dictionary',name,word).catch(()=>loadLocalDictionaryAsset(name)):loadLocalDictionaryAsset(name);
+};
 const localDictionary = createDictionary(loadDictionaryAsset, {
+  scoped:true,
   supplement: loadDictionaryAsset,
   reviewed: loadDictionaryAsset,
   enrichment: loadDictionaryAsset,

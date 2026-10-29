@@ -23,7 +23,7 @@ export function normalizeDictionaryContent<T>(value: T): T {
     return Object.fromEntries(
       Object.entries(value).map(([key, item]) => [
         key,
-        (key === "gloss" || key === "translation") && typeof item === "string"
+        (key === "gloss" || key === "translation" || key === "sourceInlineExample") && typeof item === "string"
           ? literalSimplified && key === 'gloss' ? item : dictionaryChinese(item)
           : normalizeDictionaryContent(item),
       ]),

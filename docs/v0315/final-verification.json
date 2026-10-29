@@ -1,0 +1,26 @@
+{
+  "baseline": "66e92749d10c88cec349cd8d92105265a6e4c14a",
+  "branch": "ui-hints-wip",
+  "initialWorkspace": "clean",
+  "tests": {
+    "files": 108,
+    "passed": 792,
+    "failed": 0,
+    "logSummary": " Test Files  108 passed (108)\n      Tests  792 passed (792)\n   Duration  14.43s (transform 2.60s, setup 0ms, import 49.25s, tests 50.78s, environment 16.70s)"
+  },
+  "typecheck": "passed: application and speech project",
+  "build": "passed: npm run build",
+  "diffCheck": "passed",
+  "isolatedBrowserReports": {
+    "before-browser.json": true,
+    "after-browser.json": true,
+    "ai-browser.json": true,
+    "browser-regression.json": true,
+    "encoding-browser.json": true,
+    "ipa-browser.json": true,
+    "performance.json": true
+  },
+  "learningDatabase": "Only fresh temporary browser contexts used; no existing user profile or DB opened/reset",
+  "originalAssetsByteChanges": [],
+  "codeBoundaries": "No changes to speech core, ONNX, OCR algorithm, PiP core, store schema or user records"
+}

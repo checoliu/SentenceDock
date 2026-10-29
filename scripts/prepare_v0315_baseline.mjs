@@ -1,0 +1,7 @@
+// Creates only task-owned ignored fixtures and an untracked dist benchmark bundle.
+import{mkdir,writeFile,copyFile}from'node:fs/promises';import{execFileSync}from'node:child_process';import{build}from'vite';
+const dir='.test-tools/v0315',ref='66e92749d10c88cec349cd8d92105265a6e4c14a';await mkdir(dir+'/baseline-core',{recursive:true});
+for(const name of ['ipa','semantic-groups','dictionary-assets','dictionary-spelling','dictionary','word-details','word-presentation','meaning-ranking','chinese','domain','reliable-dictionary'])await writeFile(dir+'/baseline-core/'+name+'.ts',execFileSync('git',['show',ref+':src/'+name+'.ts']));
+await writeFile(dir+'/baseline-entry.ts',`import {lookupWord}from'./baseline-core/dictionary';import{lookupWordDetails}from'./baseline-core/word-details';import{buildWordPresentation}from'./baseline-core/word-presentation';
+(window as any).__baselineDictionary={async lookup(word:string,sentence=''){const start=performance.now(),r=await lookupWord(word,sentence),d=await lookupWordDetails(word,r.lemmas),p=buildWordPresentation(r,d,sentence);return{word,ms:performance.now()-start,groups:p.groups.map(g=>({pos:g.pos,senses:g.senses.map(s=>({gloss:s.gloss}))}))};}};`);
+await build({configFile:false,build:{outDir:dir+'/baseline-build',lib:{entry:dir+'/baseline-entry.ts',name:'SentenceDockBaseline',formats:['iife'],fileName:()=> 'baseline.js'},rollupOptions:{output:{inlineDynamicImports:true}}}});await copyFile(dir+'/baseline-build/baseline.js','dist/__baseline-v0315.js');

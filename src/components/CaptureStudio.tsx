@@ -1,3 +1,4 @@
+import{LearningActivity}from'./LearningActivity';
 import {Icon} from './Icon';
 import {DisclosureSummary} from './DisclosureSummary';
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -111,6 +112,7 @@ export function CaptureStudio({
   const active = state.phase !== "idle";
   return (
     <div className="capture-layout">
+      <LearningActivity captureBusy={state.phase!=="idle"}/>
       <div className="view-title">
         <h1>
           字幕学习{" "}

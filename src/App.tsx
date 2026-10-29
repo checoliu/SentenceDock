@@ -1,3 +1,4 @@
+import{LearningActivity}from'./components/LearningActivity';
 import {OPEN_LEARNING_SOURCES,type LearningSourcesContext} from './learning-sources';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
@@ -210,6 +211,7 @@ export default function App() {
   }
   return (
     <div className={"app-shell product-v033 product-v038 "+(selection&&view!=="capture"?"word-open":"")} data-view={view} onPointerDown={()=>void wakeSpeechOutput().catch(()=>{})} onKeyDown={e=>{if(e.key==="Enter"||e.key===" ")void wakeSpeechOutput().catch(()=>{});}}>
+      <LearningActivity/>
       <aside className="sidebar">
         <a
           className="brand"
@@ -251,7 +253,7 @@ export default function App() {
             <span>数据与设置</span>
           </button>
           <div className="sidebar-version">
-            <i /> 本地优先 <span>V0.3.14</span>
+            <i /> 本地优先 <span>V0.3.15</span>
           </div>
         </div>
       </aside>

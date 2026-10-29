@@ -1,0 +1,2 @@
+import{it,expect,vi}from'vitest';import{publishLearningActivity,watchLearningActivity}from'../src/learning-priority';
+it('a same-origin text-free busy lease pauses and clears without any model request',async()=>{const updates:boolean[]=[];const stop=watchLearningActivity(v=>updates.push(v)),publish=publishLearningActivity(()=>true);await vi.waitFor(()=>expect(updates).toContain(true));publish();await vi.waitFor(()=>expect(updates.at(-1)).toBe(false));stop();});

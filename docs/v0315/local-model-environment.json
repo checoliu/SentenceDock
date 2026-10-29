@@ -1,0 +1,43 @@
+{
+  "checked": "2026-10-29",
+  "hardware": "Apple M4",
+  "memoryBytes": 17179869184,
+  "ollamaVersion": "0.40.11",
+  "model": "qwen3:4b-instruct",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "installedFileBytes": 2497293803,
+  "details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "qwen3",
+    "families": [
+      "qwen3"
+    ],
+    "parameter_size": "4.0B",
+    "quantization_level": "Q4_K_M"
+  },
+  "upstreamMetadata": {
+    "general.architecture": "qwen3",
+    "general.basename": "Qwen3",
+    "general.file_type": 15,
+    "general.finetune": "Instruct",
+    "general.license": "apache-2.0",
+    "general.license.link": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/blob/main/LICENSE",
+    "general.parameter_count": 4022468096,
+    "general.quantization_version": 2,
+    "general.size_label": "4B",
+    "general.tags": [
+      "text-generation"
+    ],
+    "general.type": "model",
+    "general.version": "2507"
+  },
+  "licenseTextSHA256": "d18a5cc71b84bc4af394a31116bd3932b42241de70c77d2b76d69a314ec8aa12",
+  "capabilities": [
+    "tools",
+    "thinking",
+    "completion"
+  ],
+  "listening": "127.0.0.1:11434 only (lsof observed); existing daemon, configuration unchanged",
+  "downloadedOrInstalled": false
+}

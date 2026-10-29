@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import './dialog-test-support';
-import {StrictMode,useState} from 'react';
+import {StrictMode,useState,Profiler} from 'react';
 import {afterEach,describe,expect,it,vi} from 'vitest';
 import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
 import {Library} from '../src/components/Library';
@@ -41,6 +41,12 @@ describe('native deletion confirmation',()=>{
   render(<Harness/>);fireEvent.click(screen.getByRole('button',{name:'删除 useful'}));fireEvent.click(screen.getByRole('button',{name:'确认删除'}));
   await waitFor(()=>expect(screen.queryByRole('dialog')).toBeNull());expect(remove).toHaveBeenCalledExactlyOnceWith('useful');expect(document.activeElement).toBe(screen.getByRole('textbox',{name:'搜索词库'}));
  });
+});
+it('restores deletion focus in the closing commit before passive effects',async()=>{
+ let observed:Element|null=null;
+ function Harness(){const[words,setWords]=useState([word]);return <Profiler id="delete-focus" onRender={()=>{if(!words.length&&!document.querySelector('dialog'))observed=document.activeElement;}}><Library words={words} busy={false} onOpen={vi.fn()} onRead={vi.fn()} onDelete={async()=>{setWords([]);}}/></Profiler>;}
+ render(<Harness/>);fireEvent.click(screen.getByRole('button',{name:'删除 useful'}));fireEvent.click(screen.getByRole('button',{name:'确认删除'}));
+ await waitFor(()=>expect(screen.queryByRole('dialog')).toBeNull());expect(observed).toBe(screen.getByRole('textbox',{name:'搜索词库'}));
 });
 describe('word card positioning and focus',()=>{
  const selection={word:'useful',sentence:word.sentence,sourceTitle:word.sourceTitle};

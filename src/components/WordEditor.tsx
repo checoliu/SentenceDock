@@ -1,3 +1,4 @@
+import {displayRows} from '../meaning-display';
 import {LocalSpeechPreparation} from './LocalSpeechPreparation';
 import {openLearningSources} from '../learning-sources';
 import {setSpeechPreferences,useSpeech} from '../speech/player';
@@ -184,9 +185,10 @@ export function WordEditor({
   const forms=inflectionLabels(model.inflections);
   const formNote=forms.length?forms.map(f=>(verifiedLemma?'原形 ':'词形参考 ')+f.root+' · '+f.label).join('；'):rootWords.join(' / ');
   function renderMeaningGroup(group:typeof primaryGroups[number]){
-    return <article className="meaning-group" key={group.pos+'|'+group.label}><span className="pos-badge">{group.label}</span><div className="meaning-content"><ol>{group.concepts.map(concept=><li key={concept.id} data-semantic-group={concept.id}>
+    return <article className="meaning-group" key={group.pos+'|'+group.label}><span className="pos-badge">{group.label}</span><div className="meaning-content"><ol>{displayRows(group.concepts).map(concept=><li key={concept.displayKey} data-semantic-group={concept.id}>
       {concept.senses.some(s=>s.contextPreferred)&&<small className="sense-context">语境候选 · </small>}
       {concept.label&&<small className="sense-qualifier">{concept.label} · </small>}{concept.text}
+      {new Set(concept.members.map(m=>m.definition).filter(Boolean)).size>1&&<details><DisclosureSummary>来源中的不同解释</DisclosureSummary>{[...new Set(concept.members.map(m=>m.definition).filter(Boolean))].map(d=><p key={d} lang="en">{d}</p>)}</details>}
     </li>)}</ol></div></article>;
   }
 

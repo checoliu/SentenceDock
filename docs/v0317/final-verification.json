@@ -1,0 +1,141 @@
+{
+  "baseline": "fa1f0a67eeaaf4aee7d024813bf5fda522e1182b",
+  "branch": "ui-hints-wip",
+  "tests": {
+    "tests-final.log": {
+      "passed": 839,
+      "failed": 0,
+      "files": 114,
+      "log": "\n> sentence-dock@0.3.17 test\n> vitest run\n\n\n RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock\n\nNot implemented: Window's scrollTo() method\n\n Test Files  114 passed (114)\n      Tests  839 passed (839)\n   Start at  22:36:50\n   Duration  15.02s (transform 2.54s, setup 0ms, import 49.51s, tests 55.61s, environment 16.50s)\n\n"
+    },
+    "tests-confirmation.log": {
+      "passed": 839,
+      "failed": 0,
+      "files": 114,
+      "log": "\n> sentence-dock@0.3.17 test\n> vitest run\n\n\n RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock\n\nNot implemented: Window's scrollTo() method\n\n Test Files  114 passed (114)\n      Tests  839 passed (839)\n   Start at  22:41:01\n   Duration  15.08s (transform 2.92s, setup 0ms, import 49.75s, tests 55.40s, environment 16.60s)\n\n"
+    }
+  },
+  "typecheck": true,
+  "build": true,
+  "diffCheck": true,
+  "browser": {
+    "after-browser": {
+      "pass": true,
+      "errors": [],
+      "external": [],
+      "sha256": "99b9b7981caade24275a9d769dd12a54cb5e647800bdecb3944547bac4976aa6"
+    },
+    "flow-browser": {
+      "pass": true,
+      "errors": [],
+      "external": [],
+      "sha256": "0b8e97feee5e6b20f0b042bb150cf3b4cffc90ec73cd94da4fa4e965b4a96994"
+    },
+    "browser-regression": {
+      "pass": true,
+      "errors": [],
+      "external": [],
+      "sha256": "b2ed3a8c34dffebaa6f0ef1d6938b9bb39822acda4756b8199ad29421eff1303"
+    },
+    "focus-browser": {
+      "pass": true,
+      "errors": [],
+      "external": [],
+      "sha256": "2cd79c79c273a9573424008180e9c3122c582b2a2eefa5c1234d6a501d279324"
+    },
+    "performance": {
+      "pass": true,
+      "errors": [],
+      "external": [],
+      "sha256": "adc1c7e3a53a8e5e44e8f30f6b4c38e7720820b752a946382fc4a01abcc1672d"
+    }
+  },
+  "protectedChanges": [],
+  "limitations": [
+    "No independent human semantic certification",
+    "No acoustic measurement or user-profile browser access",
+    "Legacy groups/semanticGroups are compatibility projections, not source truth"
+  ],
+  "focusRepeatRuns": 5,
+  "audit": {
+    "method": "500 stratified words; all their source senses. Program/source-evidence audit, no independent human certification, A is explicit concept provenance not proof of Chinese correctness.",
+    "denominator": 10888,
+    "currentRunWords": 500,
+    "sampleWords": 500,
+    "sampleSourceRecords": 11707,
+    "sampleSemanticGroups": 9399,
+    "confirmedAssociations": 1601,
+    "unresolvedAssociations": 9987,
+    "statuses": {
+      "A": 1570,
+      "B": 113,
+      "C": 0,
+      "D": 0,
+      "E": 10024
+    },
+    "rawChanges": 0,
+    "ipaChanges": 0,
+    "projectionOrderFailures": 0,
+    "sourceLoss": 0,
+    "foreignAttribution": 0,
+    "coreLabelLeaks": 0,
+    "lists": {
+      "frequency3000": {
+        "n": 3000,
+        "chinese": 2919,
+        "us": 2958,
+        "gb": 2012,
+        "both": 2012
+      },
+      "frequency10000": {
+        "n": 10000,
+        "chinese": 9276,
+        "us": 9755,
+        "gb": 5310,
+        "both": 5309
+      },
+      "ngsl": {
+        "n": 2809,
+        "chinese": 2803,
+        "us": 2809,
+        "gb": 2111,
+        "both": 2111
+      },
+      "nawl": {
+        "n": 957,
+        "chinese": 951,
+        "us": 955,
+        "gb": 649,
+        "both": 649
+      },
+      "legacy-priority": {
+        "n": 26,
+        "chinese": 26,
+        "us": 26,
+        "gb": 25,
+        "both": 25
+      },
+      "legacy-common": {
+        "n": 140,
+        "chinese": 140,
+        "us": 140,
+        "gb": 126,
+        "both": 126
+      },
+      "legacy-cet4_sample": {
+        "n": 113,
+        "chinese": 113,
+        "us": 113,
+        "gb": 90,
+        "both": 90
+      },
+      "legacy-cet6_sample": {
+        "n": 116,
+        "chinese": 116,
+        "us": 116,
+        "gb": 84,
+        "both": 84
+      }
+    }
+  }
+}

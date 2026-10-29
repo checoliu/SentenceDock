@@ -1,3 +1,4 @@
+import {sourceEvidence,sourceRecordIdentity} from './semantic-evidence';
 import{precisionMeanings,learnerQualifiers}from'./meaning-policy';
 import {semanticSenseGroups,contextualSenseEvidence} from './semantic-groups';
 import type {DictionaryEntry,DictionaryResult,DictionarySense} from './dictionary';
@@ -18,7 +19,7 @@ export function cleanLearningDetails(details:WordDetails):WordDetails{
  return {...details,lemmas:texts(details.lemmas),entries:details.entries.filter(e=>validLearningText(e.word)).map(e=>({...e,forms:e.forms.filter(f=>validLearningText(f.word)),related:texts(e.related),phrases:e.phrases?.filter(p=>validLearningText(p.word)&&validLearningText(p.definition)),senses:e.senses.filter(s=>validLearningText(s.definition)).map(s=>({...s,examples:s.examples.filter(x=>validLearningText(x.text)).map(x=>({...x,translation:validLearningText(x.translation)?x.translation:undefined})),synonyms:texts(s.synonyms),antonyms:texts(s.antonyms),derived:texts(s.derived),frames:texts(s.frames)}))}))};
 }
 export interface SenseProvenance{sourceId:string;license:string;word:string;pos:string;sourceSense?:string;sourceSynset?:string;sourceRecord?:string}
-export interface LearningSense extends DictionarySense{provenance?:SenseProvenance[];sourceAlias?:boolean;basicLanguage?:boolean;sourcePos?:string;sourceId:string;sourceLicense?:string;reliability:'current'|'verified-inflection'|'lemma-reference'}
+export interface LearningSense extends DictionarySense{provenance?:SenseProvenance[];sourceAlias?:boolean;basicLanguage?:boolean;sourcePos?:string;sourceIdentity?:string;sourceDisplayOrder?:number;sourceId:string;sourceLicense?:string;reliability:'current'|'verified-inflection'|'lemma-reference'}
 export interface LearningMeaningGroup{pos:string;label:string;word:string;mappedFrom?:string;lemma?:string;senses:LearningSense[]}
 function compatibleSenseEvidence(current:LearningSense,incoming:DictionarySense){
  const proof=current.provenance??[];
@@ -27,7 +28,9 @@ function compatibleSenseEvidence(current:LearningSense,incoming:DictionarySense)
  return !incoming.sourceSense||!proof.some(p=>p.sourceSense&&p.sourceSense.trim()!==incoming.sourceSense!.trim());
 }
 export function buildWordPresentation(result:DictionaryResult|null,details:WordDetails|null,sentence:string,manual=''){
- const query=result?.query??details?.query??'',key=normalizeWord(query),groups:LearningMeaningGroup[]=[];
+ const query=result?.query??details?.query??'',key=normalizeWord(query),groups:LearningMeaningGroup[]=[],evidenceGroups:LearningMeaningGroup[]=[];
+ const sourceFacts=sourceEvidence(result);
+ const directEvidenceGroups=new Set<LearningMeaningGroup>();
  const inflections=(details?.entries??[]).flatMap(e=>{
   const canonical=e.forms.find(f=>f.tags.includes('canonical')||f.tags.includes('positive')||e.pos==='noun'&&f.tags.some(t=>t.toLowerCase()==='singular'))?.word;
   const root=canonical??e.word;if(normalizeWord(root)===key)return [];
@@ -52,7 +55,16 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
   if(normalizeWord(entry.word)!==key&&mapped.includes(entry))group.lemma??=entry.word;
   const extended=entry as DictionaryEntry&{source?:string;sourceUrl?:string};const sourceId=extended.sourceUrl??extended.source??'https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)';
   const proof:SenseProvenance={sourceId,license:entry.license??'CC-BY-SA-4.0',word:entry.word,pos:entry.sourcePosOriginal??entry.pos,...(sense.sourceSense?{sourceSense:sense.sourceSense}:{}),...(sense.sourceSynset?{sourceSynset:sense.sourceSynset}:{}),...(sense.sourceRecord?{sourceRecord:sense.sourceRecord}:{})};
-  const gloss=sense.sourceChineseVariant==='zh-Hans'?sense.gloss.trim():dictionaryChinese(sense.gloss.trim());const duplicate=group.senses.find(s=>compatibleSenseEvidence(s,sense)&&(chineseSenseKey(s.gloss)===chineseSenseKey(gloss)||s.gloss.split("；").some(alias=>chineseSenseKey(alias)===chineseSenseKey(gloss))));if(duplicate){duplicate.provenance??=[];if(!duplicate.provenance.some(p=>JSON.stringify(p)===JSON.stringify(proof)))duplicate.provenance.push(proof);duplicate.sourceSynset??=sense.sourceSynset;duplicate.semanticGroup??=sense.semanticGroup;duplicate.contextCues=[...new Set([...(duplicate.contextCues??[]),...(sense.contextCues??[])])];duplicate.taggedCount??=sense.taggedCount;duplicate.sourceOrder??=sense.sourceOrder;duplicate.basicLanguage ||= basicLanguage;if(duplicate.sourceId===sourceId){duplicate.tags=[...new Set([...duplicate.tags,...sense.tags])];duplicate.topics=[...new Set([...duplicate.topics,...sense.topics])];}if(duplicate.sourceId===sourceId&&!duplicate.sourceSense&&sense.sourceSense)duplicate.sourceSense=sense.sourceSense;else if(sense.sourceSense)duplicate.sourceAlias=true;continue;}
+  const gloss=sense.sourceChineseVariant==='zh-Hans'?sense.gloss.trim():dictionaryChinese(sense.gloss.trim());
+  let factGroup=evidenceGroups.find(g=>g.pos===pos&&g.label===label);
+  if(!factGroup){factGroup={pos,label,word:query,...(normalizeWord(entry.word)!==key?{mappedFrom:entry.word}:{}),senses:[]};evidenceGroups.push(factGroup);}
+  // A shared POS can have several lemma references. This representative is
+  // for deterministic ranking only, not a claim of a unique grammatical root.
+  if(normalizeWord(entry.word)===key){directEvidenceGroups.add(factGroup);delete factGroup.mappedFrom;}
+  else if(!directEvidenceGroups.has(factGroup)&&(!factGroup.mappedFrom||entry.word<factGroup.mappedFrom))factGroup.mappedFrom=entry.word;
+  const sourceIdentity=sourceRecordIdentity({...sense,tags:[...sense.tags],topics:[...sense.topics],sourceId,license:entry.license??'CC-BY-SA-4.0',word:entry.word,pos:entry.sourcePosOriginal??entry.pos});
+  factGroup.senses.push({...sense,gloss,sourceDisplayOrder:entry.senses.indexOf(sense),sourceIdentity,sourceId,sourcePos:entry.sourcePosOriginal??entry.pos,sourceLicense:entry.license??'CC-BY-SA-4.0',provenance:[proof],basicLanguage,reliability:normalizeWord(entry.word)===key?'current':mapped.includes(entry)?'verified-inflection':'lemma-reference'});
+  const duplicate=group.senses.find(s=>compatibleSenseEvidence(s,sense)&&(chineseSenseKey(s.gloss)===chineseSenseKey(gloss)||s.gloss.split("；").some(alias=>chineseSenseKey(alias)===chineseSenseKey(gloss))));if(duplicate){duplicate.provenance??=[];if(!duplicate.provenance.some(p=>JSON.stringify(p)===JSON.stringify(proof)))duplicate.provenance.push(proof);duplicate.sourceSynset??=sense.sourceSynset;duplicate.semanticGroup??=sense.semanticGroup;duplicate.contextCues=[...new Set([...(duplicate.contextCues??[]),...(sense.contextCues??[])])];duplicate.taggedCount??=sense.taggedCount;duplicate.sourceOrder??=sense.sourceOrder;duplicate.basicLanguage ||= basicLanguage;if(duplicate.sourceId===sourceId){duplicate.tags=[...new Set([...duplicate.tags,...sense.tags])];duplicate.topics=[...new Set([...duplicate.topics,...sense.topics])];}if(duplicate.sourceId===sourceId&&!duplicate.sourceSense&&sense.sourceSense)duplicate.sourceSense=sense.sourceSense;else if(sense.sourceSense)duplicate.sourceAlias=true;continue;}
   const reliability=normalizeWord(entry.word)===key?'current':mapped.includes(entry)?'verified-inflection':'lemma-reference';
   const normalized={...sense,gloss,provenance:[proof],sourceId,sourceLicense:entry.license??'CC-BY-SA-4.0',reliability,basicLanguage,sourcePos:entry.sourcePosOriginal??entry.pos} as LearningSense;
   const same=sense.sourceSense&&!sense.semanticGroup?group.senses.find(s=>s.sourceSense===sense.sourceSense&&(!s.sourceRecord||!sense.sourceRecord||s.sourceRecord===sense.sourceRecord)&&s.sourceId===sourceId&&(!s.sourceSynset||!sense.sourceSynset||s.sourceSynset===sense.sourceSynset)&&s.tags.join()===sense.tags.join()&&s.topics.join()===sense.topics.join()):undefined;
@@ -69,8 +81,15 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
 
  for(const group of groups)for(const sense of group.senses)if(contextualSenseEvidence(key,sentence,sense).length)sense.contextPreferred=true;
  rankMeanings(groups,cleaned,candidatePos);
+ // Compatibility groups remain learner display aliases; facts never inherit
+ // a neighbour's identity. Stable source ordering precedes evidence ranking.
+ const posOrder=['noun','verb','adj','adv','pron','det','prep','conj','name','unknown'];
+ evidenceGroups.sort((a,b)=>posOrder.indexOf(a.pos)-posOrder.indexOf(b.pos)||a.label.localeCompare(b.label));
+ for(const g of evidenceGroups){g.senses.sort((a,b)=>Number(!a.sourceId.startsWith('https://zh.wiktionary.org/ ('))-Number(!b.sourceId.startsWith('https://zh.wiktionary.org/ ('))||(a.sourceOrder??a.sourceDisplayOrder??999)-(b.sourceOrder??b.sourceDisplayOrder??999)||(a.sourceIdentity!<b.sourceIdentity!?-1:a.sourceIdentity!>b.sourceIdentity!?1:0));for(const s of g.senses)if(contextualSenseEvidence(key,sentence,s).length)s.contextPreferred=true;}
+ rankMeanings(evidenceGroups,cleaned,candidatePos);
+ const evidenceSemanticGroups=semanticSenseGroups(evidenceGroups);
  const semanticGroups=semanticSenseGroups(groups);
- return {query,headword:query.trim(),groups,semanticGroups,precision:precisionMeanings(query,groups),inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
+ return {...sourceFacts,evidenceGroups,evidenceSemanticGroups,query,headword:query.trim(),groups,semanticGroups,precision:precisionMeanings(query,evidenceGroups),inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
 }
 export function hasExtendedLearning(details:WordDetails|null){return !!details?.entries.some(e=>e.forms.length||e.related.length||e.phrases?.length||e.senses.some(s=>s.synonyms.length||s.antonyms.length||s.derived.length||s.frames.length));}
 

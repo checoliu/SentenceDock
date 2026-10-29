@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   STATUS_LABELS,
   searchWords,
@@ -26,7 +26,7 @@ export function Library({
   const dialog = useRef<HTMLDialogElement>(null);
   const deleteTrigger = useRef<HTMLButtonElement | null>(null);
   const searchInput = useRef<HTMLInputElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!deleting || !dialog.current) return;
     const modal = dialog.current;
     modal.showModal();

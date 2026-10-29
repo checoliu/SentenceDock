@@ -5,8 +5,8 @@ export interface SemanticMeaningGroup{id:string;pos:string;label:string;senses:L
 export function semanticSenseGroups(groups:LearningMeaningGroup[]):SemanticMeaningGroup[]{
  const out:SemanticMeaningGroup[]=[];
  for(const group of groups)for(const[senseIndex,sense]of group.senses.entries()){
-  const evidence=sense.sourceSynset?'pwn3:'+sense.sourceSynset:sense.semanticGroup??(sense.sourceSense&&!sense.sourceRecord?sense.sourceId+'|'+sense.sourceSense.trim():undefined);
-  const id=group.pos+'|'+(evidence??'unlinked:'+group.label+':'+senseIndex);let existing=out.find(g=>g.id===id);
+  const evidence=sense.sourceSynset?'pwn3:'+sense.sourceSynset:sense.semanticGroup??(!sense.sourceIdentity&&sense.sourceSense&&!sense.sourceRecord?sense.sourceId+'|'+sense.sourceSense.trim():undefined);
+  const id=group.pos+'|'+(evidence??'unlinked:'+(sense.sourceIdentity??group.label+':'+senseIndex));let existing=out.find(g=>g.id===id);
   if(!existing){existing={id,pos:group.pos,label:group.label,senses:[],definition:sense.sourceSense||undefined,linked:!!evidence};out.push(existing);}
   existing.senses.push(sense);
  }

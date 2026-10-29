@@ -1,0 +1,102 @@
+{
+  "browser": "156.0.8078.48",
+  "platform": "arm64",
+  "measurement": "Local HTTP dictionary query+presentation in isolated Chrome. Not TTS/acoustic latency or independent human meaning certification.",
+  "errors": [],
+  "external": [],
+  "conditions": {
+    "cold": "one new context, disabled HTTP cache, one lookup; 10 contexts per version",
+    "hot": "same context and query cache after warm-up",
+    "rapid": "100 awaited lookups over same 20 words; no model calls"
+  },
+  "before": {
+    "cold": {
+      "n": 10,
+      "p50": 50.52500003576279,
+      "p95": 77.80500000715256,
+      "max": 77.80500000715256
+    },
+    "hot": {
+      "n": 50,
+      "p50": 0.6450000405311584,
+      "p95": 1.9900000095367432,
+      "max": 2.435000002384186
+    },
+    "longTasks": {
+      "count": 0,
+      "durations": [],
+      "max": 0
+    }
+  },
+  "after": {
+    "cold": {
+      "n": 10,
+      "p50": 54.04000002145767,
+      "p95": 77.4549999833107,
+      "max": 77.4549999833107
+    },
+    "hot": {
+      "n": 50,
+      "p50": 1.3050000071525574,
+      "p95": 3.6100000143051147,
+      "max": 3.9100000262260437
+    },
+    "longTasks": {
+      "count": 0,
+      "durations": [],
+      "max": 0
+    },
+    "rapid": {
+      "n": 100,
+      "p50": 9.210000038146973,
+      "p95": 46.54000002145767,
+      "max": 55.21000003814697
+    },
+    "heap": {
+      "usedJSHeapSize": 56263110,
+      "totalJSHeapSize": 105916986
+    }
+  },
+  "uiClicks": {
+    "method": "Playwright click through first visible Chinese; includes automation round trip, excludes animation settle and is not pure human reaction latency",
+    "samples": [
+      {
+        "word": "learn",
+        "ms": 217.21450000000004,
+        "text": "v.\n\n习得"
+      },
+      {
+        "word": "English",
+        "ms": 111.73429100000067,
+        "text": "n.\n\n英语\n\nadj.\n\n英格兰的"
+      },
+      {
+        "word": "preserve",
+        "ms": 100.46529100000043,
+        "text": "v.\n\n保持；维持\n\nn.\n\n私人渔猎场（或保留地）"
+      },
+      {
+        "word": "Learning",
+        "ms": 100.43274999999994,
+        "text": "n.\n\n学习\n\nv.\n\n习得"
+      },
+      {
+        "word": "opportunity",
+        "ms": 96.21279200000026,
+        "text": "n.\n\n机会"
+      },
+      {
+        "word": "development",
+        "ms": 112.82550000000083,
+        "text": "n.\n\n发展；成长；演变；生长；进化"
+      }
+    ],
+    "stats": {
+      "n": 6,
+      "p50": 100.46529100000043,
+      "p95": 217.21450000000004,
+      "max": 217.21450000000004
+    }
+  },
+  "pass": true
+}

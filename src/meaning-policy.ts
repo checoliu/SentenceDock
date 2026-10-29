@@ -20,7 +20,7 @@ export function tagMetadata(sense:{tags:string[];topics:string[]}){
 export function learnerQualifiers(sense:DictionarySense){
  const m=tagMetadata(sense);return [...new Set([...m.grammar.filter(t=>t==='通常用复数'),...m.style,...m.regions,...m.domains])].join(' · ');
 }
-export interface DisplayConcept{id:string;text:string;label:string;definition?:string;senses:LearningSense[];tier:MeaningTier;reason:string;order:number}
+export interface DisplayConcept{associationStatus?:'confirmed'|'unresolved'|'mixed';id:string;text:string;label:string;definition?:string;senses:LearningSense[];tier:MeaningTier;reason:string;order:number}
 export interface DisplayGroup{pos:string;label:string;word:string;concepts:DisplayConcept[];senses:LearningSense[]}
 export interface MeaningPrecision{core:DisplayGroup[];common:DisplayGroup[];special:DisplayGroup[];review:DisplayConcept[]}
 const reviewedWords=new Set(reviews.exhaustivelyReviewedWords);
@@ -67,15 +67,16 @@ export function precisionMeanings(query:string,groups:LearningMeaningGroup[]):Me
   if(!rule.id&&rule.tier==='core'&&!sense.basicLanguage&&!sense.contextPreferred&&!supported&&((count!==undefined&&count<2)||count===undefined&&measuredPOS.has(group.pos)&&!primary)){
    rule.tier='common';rule.reason='常用程度证据不足的其他来源义；不是罕用判定，完整保留';
   }
-  const key=[rule.tier,rule.pos,id].join('|');let item=collected.get(key);
+  const key=JSON.stringify([rule.tier,rule.pos,id,rule.label]);let item=collected.get(key);
   if(!item){item={pos:rule.pos,label:rule.pos===group.pos?group.label:rule.pos==='noun'?'n.':group.label,word:group.word,concept:{id,text:rule.text,label:rule.label,definition:concept.definition,senses:[],tier:rule.tier,reason:rule.reason,order:rule.order}};collected.set(key,item);}
   if(rule.order<item.concept.order){item.concept.text=rule.text;item.concept.label=rule.label;item.concept.order=rule.order;item.concept.reason=rule.reason;}
   item.concept.senses.push(sense);
  }
  for(const item of collected.values()){
   const {concept}=item;
+  const identified=concept.senses.filter(s=>!!s.sourceSynset).length;concept.associationStatus=identified===concept.senses.length?'confirmed':identified?'mixed':'unresolved';
   if(!concept.id.startsWith('review:')){
-   const precise=concept.senses.filter(s=>s.sourceSynset&&(s.sourceChineseVariant==='zh-Hans'||s.sourceTerms?.length)&&s.gloss.length>1).sort((a,b)=>a.gloss.length-b.gloss.length);
+   const precise=concept.senses.filter(s=>s.sourceSynset&&(s.sourceChineseVariant==='zh-Hans'||s.sourceTerms?.length)&&s.gloss.length>1).sort((a,b)=>Number(!!b.sourceTerms?.length)-Number(!!a.sourceTerms?.length)||Number(b.sourceChineseVariant==='zh-Hans')-Number(a.sourceChineseVariant==='zh-Hans')||a.sourceId.localeCompare(b.sourceId)||a.gloss.localeCompare(b.gloss));
    if(precise.length)concept.text=precise[0].gloss;
   }if(concept.tier==='review'){output.review.push(concept);continue;}
   const layer=output[concept.tier];let group=layer.find(g=>g.pos===item.pos&&g.label===item.label);
@@ -85,6 +86,7 @@ export function precisionMeanings(query:string,groups:LearningMeaningGroup[]):Me
  // core, but retain the second independent concept in the expandable layer.
  const printed=new Set<string>();
  for(const group of output.core){
+  group.concepts.sort((a,b)=>Number(b.senses.some(s=>!!s.sourceSynset))-Number(a.senses.some(s=>!!s.sourceSynset)));
   group.concepts=group.concepts.filter(concept=>{
    const key=[group.pos,group.label,concept.label,concept.text.normalize('NFKC').replace(/\s|[。.!！]+$/g,'')].join('|');
    if(!printed.has(key)){printed.add(key);return true;}

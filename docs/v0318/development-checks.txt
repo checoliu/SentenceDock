@@ -1,0 +1,139 @@
+Original source correction RED
+
+> sentence-dock@0.3.17 test
+> vitest run tests/v0318-corrections.test.js
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0318-corrections.test.js (2 tests | 2 failed) 19ms
+   × corrects the sourced American language sense without changing the person sense or raw record 6ms
+   × repairs England-versus-Britain and language-facility meanings with fixed source evidence 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0318-corrections.test.js > corrects the sourced American language sense without changing the person sense or raw record
+AssertionError: expected '美国人' to be '美国英语；美式英语' // Object.is equality
+
+Expected: "美国英语；美式英语"
+Received: "美国人"
+
+ ❯ tests/v0318-corrections.test.js:5:356
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/v0318-corrections.test.js > repairs England-versus-Britain and language-facility meanings with fixed source evidence
+AssertionError: expected '英国人的' to be '英格兰的' // Object.is equality
+
+Expected: "英格兰的"
+Received: "英国人的"
+
+ ❯ tests/v0318-corrections.test.js:6:344
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  23:02:04
+   Duration  172ms (transform 60ms, setup 0ms, import 90ms, tests 19ms, environment 0ms)
+
+
+Raw Chinese guard RED
+
+> sentence-dock@0.3.18 test
+> vitest run tests/v0318-corrections.test.js
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0318-corrections.test.js (8 tests | 1 failed) 32ms
+   × does not apply a reviewed correction after the original Chinese tuple drifts 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0318-corrections.test.js > does not apply a reviewed correction after the original Chinese tuple drifts
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/v0318-corrections.test.js:13:541
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  18:13:50
+   Duration  177ms (transform 61ms, setup 0ms, import 92ms, tests 32ms, environment 0ms)
+
+
+Raw Chinese guard GREEN
+
+> sentence-dock@0.3.18 test
+> vitest run tests/v0318-corrections.test.js
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  18:14:05
+   Duration  179ms (transform 60ms, setup 0ms, import 92ms, tests 35ms, environment 0ms)
+
+
+Rejected ordering experiment actual lead RED
+
+> sentence-dock@0.3.18 test
+> vitest run tests/v0318-corrections.test.js
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0318-corrections.test.js (8 tests | 1 failed) 40ms
+   × does not introduce a metal-wrapping first meaning for lead while preserving that sourced sense 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0318-corrections.test.js > does not introduce a metal-wrapping first meaning for lead while preserving that sourced sense
+AssertionError: expected '用铅包' to match /带领|引导|领路/
+
+- Expected:
+/带领|引导|领路/
+
++ Received:
+"用铅包"
+
+ ❯ tests/v0318-corrections.test.js:13:306
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  18:23:58
+   Duration  194ms (transform 63ms, setup 0ms, import 95ms, tests 40ms, environment 0ms)
+
+
+Ordering restored GREEN
+
+> sentence-dock@0.3.18 test
+> vitest run tests/v0318-corrections.test.js
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  18:24:15
+   Duration  182ms (transform 62ms, setup 0ms, import 93ms, tests 37ms, environment 0ms)

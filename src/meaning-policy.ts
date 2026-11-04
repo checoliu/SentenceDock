@@ -36,6 +36,7 @@ function consistentReview(row:typeof reviews.rows[number],sense:LearningSense){
 }
 const historical=new Set(['archaic','obsolete','rare','dated','historical','nonstandard','dialectal','slang','vulgar','offensive','derogatory','poetic','literary','technical']);
 function classify(word:string,group:LearningMeaningGroup,sense:LearningSense){
+ if(sense.sourceCorrection){const c=sense.sourceCorrection;return{tier:c.displayTier as MeaningTier,text:c.correctedMeaning,id:c.displayConcept,pos:group.pos,label:c.displayLabel,reason:c.correctionReason,order:10};}
  const key=word.toLowerCase(),r=reviewed.get([key,sense.sourcePos??group.pos,sense.sourceId,sense.gloss].join('|'))?.find(r=>consistentReview(r,sense));
  if(r&&sense.gloss.includes(r.display))return{tier:r.tier as MeaningTier,text:r.display,id:r.concept,pos:r.pos,label:r.label,reason:r.reason,order:r.order};
  const meta=tagMetadata(sense),g=sense.gloss;let tier:MeaningTier='core',reason='常规来源义，无专门范围限定';

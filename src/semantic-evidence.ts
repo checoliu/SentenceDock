@@ -19,9 +19,15 @@ export function canonicalEvidence(value: unknown): string {
   if (value && typeof value === 'object') return '{' + Object.entries(value).filter(([,v])=>v!==undefined).sort(([a],[b])=>a<b?-1:a>b?1:0).map(([k,v])=>JSON.stringify(k)+':'+canonicalEvidence(v)).join(',') + '}';
   return JSON.stringify(value) ?? 'null';
 }
+const identityCache=new Map<string,{value:string;bytes:number}>();
+let identityBytes=0;
 export function sourceRecordIdentity(fact:object):string {
  const {contextPreferred: _context, ...source}=fact as Record<string,unknown>;
- return canonicalEvidence(source);
+ const key=JSON.stringify(source),cached=identityCache.get(key);
+ if(cached){identityCache.delete(key);identityCache.set(key,cached);return cached.value;}
+ const value=canonicalEvidence(source),bytes=(key.length+value.length)*2;
+ if(bytes<=32768){identityCache.set(key,{value,bytes});identityBytes+=bytes;while(identityCache.size>512||identityBytes>512*1024){const oldest=identityCache.keys().next().value!;identityBytes-=identityCache.get(oldest)!.bytes;identityCache.delete(oldest);}}
+ return value;
 }
 export function sourceEvidence(result: DictionaryResult | null): {sourceRecords:SourceRecord[];semanticAssociations:SemanticAssociation[]} {
   const records:SourceRecord[]=[];

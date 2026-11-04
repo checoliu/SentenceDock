@@ -1,0 +1,69 @@
+{
+  "license": "CC-BY-SA-4.0; existing source notices retained",
+  "defaultOrdering": "unchanged",
+  "rows": [
+    {
+      "id": "v03181-hold",
+      "word": "hold",
+      "pos": "verb",
+      "label": "vt.",
+      "sourceIdentity": "{\"gloss\":\"抓，拿，持\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"sourceId\":\"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\",\"tags\":[\"transitive\"],\"topics\":[],\"word\":\"hold\"}",
+      "sourceMeaning": "抓，拿，持",
+      "lexicalEvidence": {
+        "source": "simple",
+        "pos": "verb",
+        "id": "simple:hold:verb:0",
+        "definition": "When you hold something, you put it in your hand and keep it there.",
+        "tags": [
+          "transitive"
+        ]
+      },
+      "beforePattern": "",
+      "afterPattern": "^\\s+(?:(?:the|a|an|this|that|my|your|his|her|our|their)\\s+)?(?:[a-z]+\\s+){0,2}(?:book|pen|bowl)\\s+in\\s+(?:my|your|his|her|our|their)\\s+(?:(?:left|right)\\s+)?hands?\\s*$",
+      "reason": "Only reviewed physical object heads book/pen/bowl followed by an explicit in-possessive-hand construction ending the clause. Unknown objects and abstract/compound uses retain baseline.",
+      "reviewStatus": "developer-source-alignment-not-independent-human",
+      "objectEvidence": [
+        {
+          "word": "book",
+          "source": "simple",
+          "id": "simple:book:noun:0",
+          "definition": "A book is a lot of paper joined together with writing and pictures printed on them for you to read or write in."
+        },
+        {
+          "word": "pen",
+          "source": "simple",
+          "id": "simple:hold:verb:0",
+          "example": "He held the pen tightly as he wrote the letter."
+        },
+        {
+          "word": "bowl",
+          "source": "ewn",
+          "id": "oewn-hold__2.35.00..",
+          "definition": "have or hold in one's hands or grip",
+          "example": "Hold this bowl for a moment, please"
+        }
+      ]
+    },
+    {
+      "id": "v03181-preserve",
+      "word": "preserve",
+      "pos": "noun",
+      "label": "n.",
+      "sourceIdentity": "{\"gloss\":\"果酱\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"noun\",\"sourceId\":\"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\",\"tags\":[],\"topics\":[],\"word\":\"preserve\"}",
+      "sourceMeaning": "果酱",
+      "lexicalEvidence": {
+        "source": "simple",
+        "pos": "noun",
+        "id": "simple:preserve:noun:1",
+        "definition": "A fruit preserve is a jam-like concoction.",
+        "tags": [
+          "countable"
+        ]
+      },
+      "beforePattern": "\\bfruit\\s+$",
+      "afterPattern": "^\\s+(?:is|was)\\b",
+      "reason": "Immediate fruit preserve compound followed by singular copula is/was, matching the licensed noun definition; does not infer nouns from fruit-subject verb uses.",
+      "reviewStatus": "developer-source-alignment-not-independent-human"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "browser": "156.0.8078.48",
+  "platform": "arm64",
+  "measurement": "Local HTTP dictionary query+presentation in isolated Chrome. Not TTS/acoustic latency or independent human meaning certification.",
+  "errors": [],
+  "external": [],
+  "conditions": {
+    "builds": "Separate full builds from exact Git baseline and current source; same public assets, HTTP headers, Chrome, fresh context; no extra baseline module in current app",
+    "cold": "one new context, disabled HTTP cache, one lookup; 10 contexts per version",
+    "hot": "same context and query cache after warm-up",
+    "rapid": "100 awaited lookups over same 20 words; no model calls"
+  },
+  "before": {
+    "cold": {
+      "n": 10,
+      "p50": 51.7150000333786,
+      "p95": 77.37999999523163,
+      "max": 77.37999999523163
+    },
+    "hot": {
+      "n": 50,
+      "p50": 0.9250000715255737,
+      "p95": 2.659999966621399,
+      "max": 2.965000033378601
+    },
+    "longTasks": {
+      "count": 0,
+      "durations": [],
+      "max": 0
+    }
+  },
+  "after": {
+    "cold": {
+      "n": 10,
+      "p50": 55.045000076293945,
+      "p95": 79.56000006198883,
+      "max": 79.56000006198883
+    },
+    "hot": {
+      "n": 50,
+      "p50": 0.9150000810623169,
+      "p95": 2.725000023841858,
+      "max": 3.024999976158142
+    },
+    "longTasks": {
+      "count": 0,
+      "durations": [],
+      "max": 0
+    },
+    "rapid": {
+      "n": 100,
+      "p50": 9.15499997138977,
+      "p95": 43.169999957084656,
+      "max": 57.40499997138977
+    },
+    "heap": {
+      "usedJSHeapSize": 69730407,
+      "totalJSHeapSize": 111447691
+    }
+  },
+  "uiClicks": {
+    "method": "Playwright click through first visible Chinese; includes automation round trip, excludes animation settle and is not pure human reaction latency",
+    "samples": [
+      {
+        "word": "learn",
+        "ms": 197.28979199999958,
+        "text": "v.\n\n习得"
+      },
+      {
+        "word": "English",
+        "ms": 115.68395799999962,
+        "text": "n.\n\n英语\n\nadj.\n\n英格兰的"
+      },
+      {
+        "word": "preserve",
+        "ms": 97.25191599999926,
+        "text": "v.\n\n保持；维持\n\nn.\n\n私人渔猎场（或保留地）"
+      },
+      {
+        "word": "Learning",
+        "ms": 98.67612499999996,
+        "text": "n.\n\n学习\n\nv.\n\n习得"
+      },
+      {
+        "word": "opportunity",
+        "ms": 97.49545800000033,
+        "text": "n.\n\n机会"
+      },
+      {
+        "word": "development",
+        "ms": 112.80712499999936,
+        "text": "n.\n\n发展；成长；演变；生长；进化"
+      }
+    ],
+    "stats": {
+      "n": 6,
+      "p50": 98.67612499999996,
+      "p95": 197.28979199999958,
+      "max": 197.28979199999958
+    }
+  },
+  "pass": true
+}

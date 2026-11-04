@@ -1,0 +1,119 @@
+Initial red (includes identified hold-true test assumption, corrected against source)
+
+> sentence-dock@0.3.18 test
+> vitest run tests/v03181-safe-ranking.test.ts
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v03181-safe-ranking.test.ts (16 tests | 3 failed) 58ms
+   × prioritizes the existing grasp sense only with an explicit in-hand argument 15ms
+   × prioritizes fruit preserve with licensed compound evidence, keeping all noun meanings 3ms
+   × does not infer a universal hold first sense: The rule may hold true. 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v03181-safe-ranking.test.ts > prioritizes the existing grasp sense only with an explicit in-hand argument
+AssertionError: expected 'v.' to be 'vt.' // Object.is equality
+
+Expected: "vt."
+Received: "v."
+
+ ❯ tests/v03181-safe-ranking.test.ts:8:164
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/v03181-safe-ranking.test.ts > prioritizes fruit preserve with licensed compound evidence, keeping all noun meanings
+AssertionError: expected '私人渔猎场（或保留地）' to be '果酱' // Object.is equality
+
+Expected: "果酱"
+Received: "私人渔猎场（或保留地）"
+
+ ❯ tests/v03181-safe-ranking.test.ts:9:227
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/v03181-safe-ranking.test.ts > does not infer a universal hold first sense: The rule may hold true.
+AssertionError: expected '合适；适当；适用' to be '使保持某状态；保持；维持' // Object.is equality
+
+Expected: "使保持某状态；保持；维持"
+Received: "合适；适当；适用"
+
+ ❯ tests/v03181-safe-ranking.test.ts:10:301
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 13 passed (16)
+   Start at  19:07:29
+   Duration  210ms (transform 65ms, setup 0ms, import 87ms, tests 58ms, environment 0ms)
+Ambiguity red
+
+> sentence-dock@0.3.18.1 test
+> vitest run tests/v03181-safe-ranking.test.js
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v03181-safe-ranking.test.js (31 tests | 7 failed) 106ms
+   × does not promote physical grasp for an unreviewed abstract object: I hold power in my hand. 5ms
+   × does not promote physical grasp for an unreviewed abstract object: I hold the future in my hands. 3ms
+   × does not mistake fruit subjects for noun compounds: Will fruit preserve its color? 2ms
+   × does not mistake fruit subjects for noun compounds: Does fruit preserve well? 1ms
+   × does not mistake fruit subjects for noun compounds: These fruit preserve their freshness. 2ms
+   × requires hand to end the reviewed construction: I hold the book in my hand luggage. 3ms
+   × requires hand to end the reviewed construction: I hold the book in my hand-me-down bag. 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v03181-safe-ranking.test.js > does not promote physical grasp for an unreviewed abstract object: I hold power in my hand.
+ FAIL  tests/v03181-safe-ranking.test.js > does not promote physical grasp for an unreviewed abstract object: I hold the future in my hands.
+AssertionError: expected 'vt.' not to be 'vt.' // Object.is equality
+ ❯ tests/v03181-safe-ranking.test.js:43:205
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/v03181-safe-ranking.test.js > does not mistake fruit subjects for noun compounds: Will fruit preserve its color?
+ FAIL  tests/v03181-safe-ranking.test.js > does not mistake fruit subjects for noun compounds: Does fruit preserve well?
+ FAIL  tests/v03181-safe-ranking.test.js > does not mistake fruit subjects for noun compounds: These fruit preserve their freshness.
+AssertionError: expected 'noun' to be 'verb' // Object.is equality
+
+Expected: "verb"
+Received: "noun"
+
+ ❯ tests/v03181-safe-ranking.test.js:44:229
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/v03181-safe-ranking.test.js > requires hand to end the reviewed construction: I hold the book in my hand luggage.
+ FAIL  tests/v03181-safe-ranking.test.js > requires hand to end the reviewed construction: I hold the book in my hand-me-down bag.
+AssertionError: expected 'vt.' not to be 'vt.' // Object.is equality
+ ❯ tests/v03181-safe-ranking.test.js:47:206
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 24 passed (31)
+   Start at  19:17:37
+   Duration  262ms (transform 64ms, setup 0ms, import 99ms, tests 106ms, environment 0ms)
+Scoped green
+
+> sentence-dock@0.3.18.1 test
+> vitest run tests/v03181-safe-ranking.test.js tests/v0318-corrections.test.js
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+
+ Test Files  2 passed (2)
+      Tests  39 passed (39)
+   Start at  19:17:43
+   Duration  267ms (transform 130ms, setup 0ms, import 205ms, tests 147ms, environment 0ms)

@@ -1,3 +1,4 @@
+import{rankReviewedContext}from'./context-ranking';
 import {correctedSourceSense,type SenseCorrection} from './sense-corrections';
 import {sourceEvidence,sourceRecordIdentity} from './semantic-evidence';
 import{precisionMeanings,learnerQualifiers}from'./meaning-policy';
@@ -90,7 +91,7 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  rankMeanings(evidenceGroups,cleaned,candidatePos);
  const evidenceSemanticGroups=semanticSenseGroups(evidenceGroups);
  const semanticGroups=semanticSenseGroups(groups);
- return {...sourceFacts,evidenceGroups,evidenceSemanticGroups,query,headword:query.trim(),groups,semanticGroups,precision:precisionMeanings(query,evidenceGroups),inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
+ return {...sourceFacts,evidenceGroups,evidenceSemanticGroups,query,headword:query.trim(),groups,semanticGroups,precision:rankReviewedContext(precisionMeanings(query,evidenceGroups),query,sentence,sourceFacts.sourceRecords,cleaned),inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
 }
 export function hasExtendedLearning(details:WordDetails|null){return !!details?.entries.some(e=>e.forms.length||e.related.length||e.phrases?.length||e.senses.some(s=>s.synonyms.length||s.antonyms.length||s.derived.length||s.frames.length));}
 

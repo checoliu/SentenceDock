@@ -1,0 +1,44 @@
+{
+  "browser": "156.0.8078.48",
+  "conditions": "Same static handler, same local original public data, fresh isolated contexts. Cold=first dictionary lookup in a fresh browser context; hot=same-query warm result cache. Browser cache starts empty; OS/server caches are not reset. Timing includes dictionary+details+presentation; no TTS inference or acoustic measurement.",
+  "errors": [],
+  "before": {
+    "cold": {
+      "n": 10,
+      "p50": 38.424999952316284,
+      "p95": 79.53000009059906,
+      "max": 79.53000009059906
+    },
+    "hot": {
+      "n": 50,
+      "p50": 0.4249999523162842,
+      "p95": 1.2549999952316284,
+      "max": 1.6949999332427979
+    },
+    "gcHeapBytes": 19548784,
+    "longTasks": {
+      "n": 0,
+      "max": 0
+    }
+  },
+  "after": {
+    "cold": {
+      "n": 10,
+      "p50": 36.52499997615814,
+      "p95": 79.72500002384186,
+      "max": 79.72500002384186
+    },
+    "hot": {
+      "n": 50,
+      "p50": 0.43999993801116943,
+      "p95": 1.1850000619888306,
+      "max": 1.840000033378601
+    },
+    "gcHeapBytes": 19563976,
+    "longTasks": {
+      "n": 0,
+      "max": 0
+    }
+  },
+  "pass": true
+}

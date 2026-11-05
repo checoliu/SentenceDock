@@ -1,0 +1,158 @@
+{
+  "method": "Developer source comparison; not independent language certification. Display tiers only; original source records and IPA unchanged.",
+  "license": "CC-BY-SA-4.0; original WordNet/COW notices continue to apply",
+  "rows": [
+    {
+      "word": "i",
+      "sourcePOS": "adj",
+      "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+      "gloss": "一",
+      "glossSHA256": "51a75f4634dfa8598a0a1436da0b7764830edd1f3a97661222387da2fe2b38d1",
+      "tier": "special",
+      "concept": "review:i-numerical-use",
+      "display": "一",
+      "pos": "adj",
+      "order": 10,
+      "label": "数值用法（非代词）",
+      "reason": "来源英文定义明确为单个单位的数值义，不是第一人称代词；保留原adj标签，不推断其他词性",
+      "evidence": [
+        {
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+          "word": "i",
+          "pos": "adj",
+          "sourceSense": "used of a single unit or thing; not two or more",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:i:adj:1"
+        }
+      ],
+      "review": "developer-source-review-not-independent-human-certification",
+      "expectedSense": "used of a single unit or thing; not two or more",
+      "expectedRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:i:adj:1",
+      "expectedSynset": null,
+      "sourceTags": [],
+      "sourceTopics": []
+    },
+    {
+      "word": "i",
+      "sourcePOS": "adj",
+      "sourceId": "https://omwn.org/omw1.html",
+      "gloss": "一",
+      "glossSHA256": "51a75f4634dfa8598a0a1436da0b7764830edd1f3a97661222387da2fe2b38d1",
+      "tier": "special",
+      "concept": "review:i-numerical-use",
+      "display": "一",
+      "pos": "adj",
+      "order": 10,
+      "label": "数值用法（非代词）",
+      "reason": "来源英文定义明确为单个单位的数值义，不是第一人称代词；保留原adj标签，不推断其他词性",
+      "evidence": [
+        {
+          "sourceId": "https://omwn.org/omw1.html",
+          "license": "WordNet-COW-and-PWN3",
+          "word": "i",
+          "pos": "adj",
+          "sourceSense": "used of a single unit or thing; not two or more",
+          "sourceSynset": "02186338-a"
+        }
+      ],
+      "review": "developer-source-review-not-independent-human-certification",
+      "expectedSense": "used of a single unit or thing; not two or more",
+      "expectedRecord": null,
+      "expectedSynset": "02186338-a",
+      "sourceTags": [],
+      "sourceTopics": []
+    },
+    {
+      "word": "we",
+      "sourcePOS": "pron",
+      "sourceId": "https://kaikki.org/dictionary/English/meaning/w/we/we.jsonl",
+      "gloss": "咱人",
+      "glossSHA256": "1dfd4ae2d10a1d338b2efc2636661f3d8bd44aae0cb006f66aa15f0739c339fc",
+      "tier": "special",
+      "concept": "review:we-hokkien-inclusive",
+      "display": "咱人",
+      "pos": "pron",
+      "order": 10,
+      "label": "闽南语表达",
+      "reason": "原始Chinese翻译明确带Hokkien范围；保留包容式/排除式原义，不当作无范围的普通话核心译词",
+      "evidence": [
+        {
+          "sourceId": "https://kaikki.org/dictionary/English/meaning/w/we/we.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "word": "we",
+          "pos": "pron",
+          "sourceSense": "inclusive we (the speaker and the person(s) being addressed, and possibly others)"
+        }
+      ],
+      "review": "developer-source-review-not-independent-human-certification",
+      "expectedSense": "inclusive we (the speaker and the person(s) being addressed, and possibly others)",
+      "expectedRecord": null,
+      "expectedSynset": null,
+      "sourceTags": [
+        "Hokkien"
+      ],
+      "sourceTopics": []
+    },
+    {
+      "word": "we",
+      "sourcePOS": "pron",
+      "sourceId": "https://kaikki.org/dictionary/English/meaning/w/we/we.jsonl",
+      "gloss": "阮",
+      "glossSHA256": "2d518fb7f0a2c8aba3e29998b24f230ab7b041397bab26466542190d8ea0618a",
+      "tier": "special",
+      "concept": "review:we-hokkien-exclusive",
+      "display": "阮",
+      "pos": "pron",
+      "order": 10,
+      "label": "闽南语表达",
+      "reason": "原始Chinese翻译明确带Hokkien范围；保留包容式/排除式原义，不当作无范围的普通话核心译词",
+      "evidence": [
+        {
+          "sourceId": "https://kaikki.org/dictionary/English/meaning/w/we/we.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "word": "we",
+          "pos": "pron",
+          "sourceSense": "exclusive we (the speaker and at least one other person, but excluding the person(s) being addressed)"
+        }
+      ],
+      "review": "developer-source-review-not-independent-human-certification",
+      "expectedSense": "exclusive we (the speaker and at least one other person, but excluding the person(s) being addressed)",
+      "expectedRecord": null,
+      "expectedSynset": null,
+      "sourceTags": [
+        "Hokkien"
+      ],
+      "sourceTopics": []
+    },
+    {
+      "word": "he",
+      "sourcePOS": "noun",
+      "sourceId": "https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)",
+      "gloss": "他（用于男子，或不清楚性别的人物（但现今通常用he/she））",
+      "glossSHA256": "c9730f8d0a8aa0cd23bb76bb357c8a86bae887ff32aab5e7eb62a8ed49f9d954",
+      "tier": "review",
+      "concept": "review:he-legacy-noun-pos-pending",
+      "display": "他（用于男子，或不清楚性别的人物（但现今通常用he/she））",
+      "pos": "noun",
+      "order": 10,
+      "label": "旧条目词性待核对",
+      "reason": "遗留名词记录重复了已明确归为代词的中文解释，缺少独立名词语义证据；保留原记录及真实其他名词，不改写词性",
+      "evidence": [
+        {
+          "sourceId": "https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)",
+          "license": "CC-BY-SA-4.0",
+          "word": "he",
+          "pos": "noun"
+        }
+      ],
+      "review": "developer-source-review-not-independent-human-certification",
+      "expectedSense": null,
+      "expectedRecord": null,
+      "expectedSynset": null,
+      "sourceTags": [],
+      "sourceTopics": [],
+      "legacyPinnedFile": "public/dictionary/h.json",
+      "legacyPinnedSHA256": "d8af829b8d7a80ba1bfc9b80b368fd9a80499409449fa24225d4afb0f8337304"
+    }
+  ]
+}

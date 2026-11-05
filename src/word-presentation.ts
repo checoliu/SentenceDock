@@ -22,7 +22,7 @@ export function cleanLearningDetails(details:WordDetails):WordDetails{
  return {...details,lemmas:texts(details.lemmas),entries:details.entries.filter(e=>validLearningText(e.word)).map(e=>({...e,forms:e.forms.filter(f=>validLearningText(f.word)),related:texts(e.related),phrases:e.phrases?.filter(p=>validLearningText(p.word)&&validLearningText(p.definition)),senses:e.senses.filter(s=>validLearningText(s.definition)).map(s=>({...s,examples:s.examples.filter(x=>validLearningText(x.text)).map(x=>({...x,translation:validLearningText(x.translation)?x.translation:undefined})),synonyms:texts(s.synonyms),antonyms:texts(s.antonyms),derived:texts(s.derived),frames:texts(s.frames)}))}))};
 }
 export interface SenseProvenance{sourceId:string;license:string;word:string;pos:string;sourceSense?:string;sourceSynset?:string;sourceRecord?:string}
-export interface LearningSense extends DictionarySense{provenance?:SenseProvenance[];sourceAlias?:boolean;basicLanguage?:boolean;sourcePos?:string;sourceCorrection?:SenseCorrection;categoryHeading?:boolean;usageNote?:string;usageDescription?:boolean;historicalSource?:boolean;usageTags?:string[];sourceIdentity?:string;sourceDisplayOrder?:number;sourceId:string;sourceLicense?:string;reliability:'current'|'verified-inflection'|'lemma-reference'}
+export interface LearningSense extends DictionarySense{provenance?:SenseProvenance[];sourceAlias?:boolean;basicLanguage?:boolean;sourcePos?:string;sourceCorrection?:SenseCorrection;categoryHeading?:boolean;usageNote?:string;usageDescription?:boolean;historicalSource?:boolean;usageTags?:string[];caseVariant?:boolean;sourceIdentity?:string;sourceDisplayOrder?:number;sourceId:string;sourceLicense?:string;reliability:'current'|'verified-inflection'|'lemma-reference'}
 function usageNoteText(sense:LearningSense){
  const tagged={...sense,tags:sense.usageTags??sense.tags},meta=tagMetadata(tagged);
  // Keep known source restrictions even on legacy copies that lost their tags.
@@ -48,12 +48,16 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  }).filter((f,i,all)=>all.findIndex(x=>x.root===f.root&&x.pos===f.pos&&x.tags.join()===f.tags.join())===i);
  for(const f of result?.inflections??[])if(!inflections.some(v=>v.root===f.root&&v.pos===f.pos))inflections.push(f);
  const valid=(result?.entries??[]).map(e=>({...e,senses:e.senses.filter(s=>!s.tags.includes('form-of')&&validLearningText(s.gloss)&&/\p{Script=Han}/u.test(s.gloss))})).filter(e=>e.senses.length);
+ // A lowercase pronoun and a distinct capitalized entry are not one lexical
+ // identity. Sentence-initial/all-caps input alone is not evidence of a name.
+ const pronounCaseCollision=valid.some(e=>e.word===key&&normalizePartOfSpeech(e.pos).pos==='pron')&&!valid.some(e=>e.word===query&&/^[A-Z]{2,}$/.test(query));
  const direct=valid.filter(e=>normalizeWord(e.word)===key);
  const mapped=valid.filter(e=>normalizeWord(e.word)!==key&&inflections.some(f=>normalizeWord(f.root)===normalizeWord(e.word)&&f.pos===normalizePartOfSpeech(e.pos).pos));
  // With no lexical evidence, the dictionary's already validated lemma candidates remain references.
  const chosen=direct.length?[...direct,...mapped]:valid;
  for(const entry of chosen)for(const sense of entry.senses){
   const basicLanguage=languageSense(entry,sense,details,valid);
+  const caseVariant=pronounCaseCollision&&normalizeWord(entry.word)===key&&entry.word!==key;
   let {pos,label}=normalizePartOfSpeech(basicLanguage?'noun':entry.pos,sense.tags);
   if(pos==='unknown'){
    const equivalent=valid.filter(e=>normalizeWord(e.word)===normalizeWord(entry.word)&&e.pos!=='unknown'&&e.senses.some(s=>chineseSenseKey(dictionaryChinese(s.gloss))===chineseSenseKey(dictionaryChinese(sense.gloss))));
@@ -73,7 +77,7 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
   if(normalizeWord(entry.word)===key){directEvidenceGroups.add(factGroup);delete factGroup.mappedFrom;}
   else if(!directEvidenceGroups.has(factGroup)&&(!factGroup.mappedFrom||entry.word<factGroup.mappedFrom))factGroup.mappedFrom=entry.word;
   const sourceIdentity=sourceRecordIdentity({...sense,tags:[...sense.tags],topics:[...sense.topics],sourceId,license:entry.license??'CC-BY-SA-4.0',word:entry.word,pos:entry.sourcePosOriginal??entry.pos});
-  factGroup.senses.push(classifySourceCategory(entry.word,entry.sourcePosOriginal??entry.pos,sourceId,correctedSourceSense(entry.word,{...sense,gloss,sourceDisplayOrder:entry.senses.indexOf(sense),sourceIdentity,sourceId,sourcePos:entry.sourcePosOriginal??entry.pos,sourceLicense:entry.license??'CC-BY-SA-4.0',provenance:[proof],basicLanguage,reliability:normalizeWord(entry.word)===key?'current':mapped.includes(entry)?'verified-inflection':'lemma-reference'},sense.gloss),sourceIdentity));
+  factGroup.senses.push(classifySourceCategory(entry.word,entry.sourcePosOriginal??entry.pos,sourceId,correctedSourceSense(entry.word,{...sense,gloss,...(caseVariant?{caseVariant:true}:{}),sourceDisplayOrder:entry.senses.indexOf(sense),sourceIdentity,sourceId,sourcePos:entry.sourcePosOriginal??entry.pos,sourceLicense:entry.license??'CC-BY-SA-4.0',provenance:[proof],basicLanguage,reliability:normalizeWord(entry.word)===key?'current':mapped.includes(entry)?'verified-inflection':'lemma-reference'},sense.gloss),sourceIdentity));
   const duplicate=group.senses.find(s=>compatibleSenseEvidence(s,sense)&&(chineseSenseKey(s.gloss)===chineseSenseKey(gloss)||s.gloss.split("；").some(alias=>chineseSenseKey(alias)===chineseSenseKey(gloss))));if(duplicate){duplicate.provenance??=[];if(!duplicate.provenance.some(p=>JSON.stringify(p)===JSON.stringify(proof)))duplicate.provenance.push(proof);duplicate.sourceSynset??=sense.sourceSynset;duplicate.semanticGroup??=sense.semanticGroup;duplicate.contextCues=[...new Set([...(duplicate.contextCues??[]),...(sense.contextCues??[])])];duplicate.taggedCount??=sense.taggedCount;duplicate.sourceOrder??=sense.sourceOrder;duplicate.basicLanguage ||= basicLanguage;if(duplicate.sourceId===sourceId){duplicate.tags=[...new Set([...duplicate.tags,...sense.tags])];duplicate.topics=[...new Set([...duplicate.topics,...sense.topics])];}if(duplicate.sourceId===sourceId&&!duplicate.sourceSense&&sense.sourceSense)duplicate.sourceSense=sense.sourceSense;else if(sense.sourceSense)duplicate.sourceAlias=true;continue;}
   const reliability=normalizeWord(entry.word)===key?'current':mapped.includes(entry)?'verified-inflection':'lemma-reference';
   const normalized={...sense,gloss,provenance:[proof],sourceId,sourceLicense:entry.license??'CC-BY-SA-4.0',reliability,basicLanguage,sourcePos:entry.sourcePosOriginal??entry.pos} as LearningSense;
@@ -99,8 +103,12 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  rankMeanings(evidenceGroups,cleaned,candidatePos);
  const evidenceSemanticGroups=semanticSenseGroups(evidenceGroups);
  const semanticGroups=semanticSenseGroups(groups);
+ const precision=rankReviewedContext(precisionMeanings(query,evidenceGroups),query,sentence,sourceFacts.sourceRecords,cleaned);
+ // With attested lowercase pronoun + capitalized collision, do not let a
+ // nominal use or chemical/name entry displace the ordinary pronoun.
+ if(pronounCaseCollision&&valid.some(e=>normalizeWord(e.word)===key&&e.word!==key))precision.core.sort((a,b)=>Number(b.pos==='pron')-Number(a.pos==='pron'));
  const grammarNotes=[...new Set(evidenceGroups.flatMap(g=>g.senses.filter(s=>s.categoryHeading||s.usageDescription).map(usageNoteText)))];
- return {grammarNotes,...sourceFacts,evidenceGroups,evidenceSemanticGroups,query,headword:query.trim(),groups,semanticGroups,precision:rankReviewedContext(precisionMeanings(query,evidenceGroups),query,sentence,sourceFacts.sourceRecords,cleaned),inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
+ return {grammarNotes,...sourceFacts,evidenceGroups,evidenceSemanticGroups,query,headword:query.trim(),groups,semanticGroups,precision,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
 }
 export function hasExtendedLearning(details:WordDetails|null){return !!details?.entries.some(e=>e.forms.length||e.related.length||e.phrases?.length||e.senses.some(s=>s.synonyms.length||s.antonyms.length||s.derived.length||s.frames.length));}
 

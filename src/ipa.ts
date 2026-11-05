@@ -76,3 +76,18 @@ export function pronunciationEvidence(p:RegionalPronunciation|null){
  if(p.accent!=='unknown'&&regions.length>0&&!regions.includes(p.accent)&&p.source!=='cmudict')return{status:'C' as const,reason:'地区标签缺少原始证据'};
  return p.accent!=='unknown'&&p.pos!=='unknown'&&regions.includes(p.accent)?{status:'A' as const,reason:'明确地区与词性来源（不等于专家认证）'}:{status:'B' as const,reason:p.accent==='unknown'?'来源未明确地区':p.pos==='unknown'?'来源未明确词性':'地区标记缺少可核对标签'};
 }
+
+// Only incompatible *lexically conditioned* source readings require a context
+// warning. Different dialects, weak forms or transcription systems are not by
+// themselves evidence of homography; all alternatives remain available.
+export function hasContextualReadings(rows:RegionalPronunciation[],preferredPOS?:string){
+ const groups=new Map<string,Set<string>>();
+ for(const p of rows){
+  const grammar=(p.tags??[]).filter(t=>['past','present','participle','infinitive','plural','singular'].includes(t)).sort().join(',');
+  if(p.source!=='en-wikt'||!p.reading&&!grammar||p.pos==='unknown'||preferredPOS&&p.pos!==preferredPOS||!p.ipa.startsWith('/')||pronunciationEvidence(p).status==='C')continue;
+  if((p.tags??[]).some(t=>['unstressed','weak','weak-form','Early','Modern'].includes(t)))continue;
+  const key=p.pos+'|'+(p.reading??grammar),forms=groups.get(key)??new Set<string>();
+  forms.add(p.ipa.replace(/[\/\s.]/g,''));groups.set(key,forms);
+ }
+ const variants=[...groups.values()];return variants.some((a,i)=>variants.slice(i+1).some(b=>![...a].some(ipa=>b.has(ipa))));
+}

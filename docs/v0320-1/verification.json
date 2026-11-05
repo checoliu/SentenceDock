@@ -1,0 +1,22 @@
+{
+  "base": "f69c5ea764ede0b501924782af83a20dfc01cd1a",
+  "testCommand": "npm test",
+  "summary": [
+    "Test Files  121 passed (121)",
+    "Tests  944 passed (944)",
+    "Start at  20:42:34",
+    "Duration  15.06s (transform 2.95s, setup 0ms, import 50.55s, tests 53.99s, environment 16.60s)"
+  ],
+  "nonfatalHarnessWarning": "Not implemented: Window’s scrollTo() method (jsdom); actual isolated Chrome pageerror=0",
+  "buildCommand": "npm run build -- --outDir .test-tools/v0320-1-dist",
+  "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.speech.json",
+  "buildSeconds": 3.06,
+  "sourceDataChanged": false,
+  "audioModelDownloaded": false,
+  "previewDistReplaced": false,
+  "browserReports": [
+    "after-browser.json",
+    "flow.json",
+    "performance.json"
+  ]
+}

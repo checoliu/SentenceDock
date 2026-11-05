@@ -36,6 +36,7 @@ function consistentReview(row:typeof reviews.rows[number],sense:LearningSense){
 }
 const historical=new Set(['archaic','obsolete','rare','dated','historical','nonstandard','dialectal','slang','vulgar','offensive','derogatory','poetic','literary','technical','現棄用','棄用僅用於短語','現在為古']);
 function classify(word:string,group:LearningMeaningGroup,sense:LearningSense){
+ if(sense.caseVariant)return{tier:'special' as MeaningTier,text:sense.gloss,id:undefined,pos:group.pos,label:'大写词条用法',reason:'独立大写来源与小写代词共存；不以句首大写判定专名，原记录保留',order:10};
  if(sense.usageDescription)return{tier:'review' as MeaningTier,text:sense.gloss,id:undefined,pos:group.pos,label:'语法用法',reason:'Reviewed source describes grammatical relationship, retained separately from translations',order:10};
  if(sense.historicalSource)return{tier:'special' as MeaningTier,text:sense.gloss,id:undefined,pos:group.pos,label:'旧用',reason:'Explicit original obsolete qualifier recovered for reviewed legacy record',order:10};
  if(sense.categoryHeading)return{tier:'review' as MeaningTier,text:sense.gloss,id:undefined,pos:group.pos,label:'语法分类',reason:'Reviewed source hierarchy category, retained as usage information',order:10};
@@ -72,7 +73,7 @@ export function precisionMeanings(query:string,groups:LearningMeaningGroup[]):Me
    rule.tier='common';rule.reason='常用程度证据不足的其他来源义；不是罕用判定，完整保留';
   }
   const key=JSON.stringify([rule.tier,rule.pos,id,rule.label]);let item=collected.get(key);
-  if(!item){item={pos:rule.pos,label:rule.pos===group.pos?group.label:rule.pos==='noun'?'n.':group.label,word:group.word,concept:{id,text:rule.text,label:rule.label,definition:concept.definition,senses:[],tier:rule.tier,reason:rule.reason,order:rule.order}};collected.set(key,item);}
+  if(!item){item={pos:rule.pos,label:rule.pos===group.pos?group.label:({noun:'n.',verb:'v.',adj:'adj.',adv:'adv.',prep:'prep.',pron:'pron.',det:'det.',conj:'conj.'} as Record<string,string>)[rule.pos]??group.label,word:group.word,concept:{id,text:rule.text,label:rule.label,definition:concept.definition,senses:[],tier:rule.tier,reason:rule.reason,order:rule.order}};collected.set(key,item);}
   if(rule.order<item.concept.order){item.concept.text=rule.text;item.concept.label=rule.label;item.concept.order=rule.order;item.concept.reason=rule.reason;}
   item.concept.senses.push(sense);
  }

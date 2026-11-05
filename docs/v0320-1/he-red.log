@@ -1,0 +1,28 @@
+
+> sentence-dock@0.3.20 test
+> vitest run tests/v0320-1-wordcard.test.jsx
+
+
+ RUN  v4.1.12 <project>
+
+ ❯ tests/v0320-1-wordcard.test.jsx (18 tests | 1 failed) 116ms
+   × prioritizes the attested lowercase he pronoun when the same lookup also carries the capitalized chemical symbol 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0320-1-wordcard.test.jsx > prioritizes the attested lowercase he pronoun when the same lookup also carries the capitalized chemical symbol
+AssertionError: expected 'noun' to be 'pron' // Object.is equality
+
+Expected: "pron"
+Received: "noun"
+
+ ❯ tests/v0320-1-wordcard.test.jsx:15:175
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  20:36:57
+   Duration  1.09s (transform 120ms, setup 0ms, import 649ms, tests 116ms, environment 257ms)

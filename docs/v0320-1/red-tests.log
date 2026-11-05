@@ -1,0 +1,71 @@
+
+> sentence-dock@0.3.20 test
+> vitest run tests/v0320-1-wordcard.test.jsx
+
+
+ RUN  v4.1.12 <project>
+
+ ❯ tests/v0320-1-wordcard.test.jsx (15 tests | 7 failed) 110ms
+   × She puts the sourced pronoun before retained capitalized ethnic-name senses 7ms
+   × she puts the sourced pronoun before retained capitalized ethnic-name senses 1ms
+   × SHE puts the sourced pronoun before retained capitalized ethnic-name senses 1ms
+   × beside has a reviewed preposition core and preserves comparison separately 1ms
+   × Beside has a reviewed preposition core and preserves comparison separately 1ms
+   × she does not label regional or transcription variants as unresolved lexical readings 22ms
+   × beside does not label regional or transcription variants as unresolved lexical readings 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0320-1-wordcard.test.jsx > She puts the sourced pronoun before retained capitalized ethnic-name senses
+ FAIL  tests/v0320-1-wordcard.test.jsx > she puts the sourced pronoun before retained capitalized ethnic-name senses
+ FAIL  tests/v0320-1-wordcard.test.jsx > SHE puts the sourced pronoun before retained capitalized ethnic-name senses
+AssertionError: expected 'noun' to be 'pron' // Object.is equality
+
+Expected: "pron"
+Received: "noun"
+
+ ❯ tests/v0320-1-wordcard.test.jsx:5:160
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/v0320-1-wordcard.test.jsx > beside has a reviewed preposition core and preserves comparison separately
+ FAIL  tests/v0320-1-wordcard.test.jsx > Beside has a reviewed preposition core and preserves comparison separately
+AssertionError: expected undefined to be 'prep.' // Object.is equality
+
+- Expected:
+"prep."
+
++ Received:
+undefined
+
+ ❯ tests/v0320-1-wordcard.test.jsx:6:184
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/v0320-1-wordcard.test.jsx > she does not label regional or transcription variants as unresolved lexical readings
+ FAIL  tests/v0320-1-wordcard.test.jsx > beside does not label regional or transcription variants as unresolved lexical readings
+AssertionError: expected <small class="knowledge-note"></small> to be null
+
+- Expected:
+null
+
++ Received:
+<small
+  class="knowledge-note"
+>
+  当前语境读音未确定。
+  请展开核对词性与用法。
+</small>
+
+ ❯ tests/v0320-1-wordcard.test.jsx:9:240
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 8 passed (15)
+   Start at  20:29:21
+   Duration  1.45s (transform 120ms, setup 0ms, import 988ms, tests 110ms, environment 283ms)

@@ -1,4 +1,4 @@
-import {regionalAccentLabel,pronunciationEvidence} from '../ipa';
+import {regionalAccentLabel,pronunciationEvidence,hasContextualReadings} from '../ipa';
 import {useState} from 'react';
 import {DisclosureSummary} from './DisclosureSummary';
 import {useOwnedPlayback} from '../speech/use-owned-playback';
@@ -17,7 +17,7 @@ export function AccentPronunciation({word,details,loading=false,error=false,pref
  const playSpeech=useOwnedPlayback(word);
  const sourceReadings=dictionaryPronunciations(details,word),conflicts=sourceReadings.filter(p=>pronunciationEvidence(p).status==='C');
  const unscoped=sourceReadings.filter(p=>p.accent==='unknown'&&pronunciationEvidence(p).status!=='C');
- const ambiguousIPA=conflicts.length>0||new Set(unscoped.map(p=>p.ipa.replace(/[\/\s]/g,''))).size>1||(['us','gb'] as const).some(accent=>new Set(accentIPA(details,word,accent).map(p=>p.ipa)).size>1);
+ const ambiguousIPA=conflicts.length>0||hasContextualReadings(sourceReadings,preferredPOS);
  const readings=([...accentIPA(details,word,'us'),...accentIPA(details,word,'gb'),...unscoped,...conflicts]);
  return <section className="accent-pronunciation" aria-label="美音与英音"><div className="accent-pair">{(['us','gb'] as const).map(accent=>{
   const label=accent==='us'?'美音':'英音',voice=accent==='us'?us:gb,ready=accent==='us'?readyUS:readyGB;

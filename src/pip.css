@@ -65,6 +65,7 @@
 .pip-document .has-word .mini-lemma{font-size:12px;line-height:18px;margin:0;flex:none;color:var(--pip-muted)}
 .pip-document .has-word .mini-meaning-body{flex:1;min-height:24px;max-height:none;overflow:auto}
 .pip-document .has-word div.mini-meaning{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 6px;font-size:16px;line-height:1.6}
+.pip-document .has-word div.mini-meaning>.pos-badge{padding:0;margin-right:0;white-space:nowrap;overflow-wrap:normal;word-break:normal;align-self:start}
 .pip-document .has-word div.mini-meaning p{grid-column:2;font-size:16px;line-height:1.6;margin:0}
 .pip-document .has-word .mini-audio{margin:4px 0;font-size:12px}.pip-document .mini-audio summary{min-height:28px}
 .pip-document .has-word .mini-collect{min-width:36px;padding:4px}

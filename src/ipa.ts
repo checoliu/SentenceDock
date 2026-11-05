@@ -1,3 +1,4 @@
+import ipaReviews from './ipa-reviews.json';
 import {normalizeWord} from './domain';
 // Dictionary transcription only; never used to steer or replace the audio engine.
 export interface RegionalPronunciation {
@@ -51,9 +52,27 @@ export function sourceIPAVariants(value:string):string[]{
 export const US_TAGS=['US','General-American','General American','GA','Southern-US'];
 export const GB_TAGS=['UK','GB','British','Received-Pronunciation','Received Pronunciation','RP','England','Scotland','Wales','Northern-England','Northern-Ireland','Northumbria','Midlands','Southern-England'];
 const REGION_NAMES:Record<string,string>={'Southern-US':'美国南部',England:'英格兰',Scotland:'苏格兰',Wales:'威尔士','Northern-England':'北英格兰','Northern-Ireland':'北爱尔兰',Northumbria:'诺森布里亚',Midlands:'英格兰中部','Southern-England':'英格兰南部'};
-export function declaredAccents(tags:string[]):('us'|'gb')[]{return [...(US_TAGS.some(t=>tags.includes(t))?['us' as const]:[]),...(GB_TAGS.some(t=>tags.includes(t))?['gb' as const]:[])];}
+const regionTokens:Record<string,string[]>={en:[],'標準英音':['Received-Pronunciation'],'通用美式':['General-American'],'標準南英音':['British'],'英音':['UK'],'英式':['UK'],'正統英式':['Received-Pronunciation'],'英國':['UK'],'美國':['US'],'美式':['US'],'美式發音':['US'],'加拿大':['Canada'],'澳大利亞':['Australia'],'新西蘭':['New-Zealand'],'通用澳式':['Australia'],'通用南非':['South-Africa'],'愛爾蘭':['Ireland'],'新英格蘭':['New-England'],'蘇格蘭':['Scotland'],'北英格蘭':['Northern-England']};
+function expandedRegionTags(tags:string[]):string[]{
+ return tags.flatMap(tag=>{const parts=tag.split(/[，,]/).map(t=>t.trim());return parts.every(t=>Object.hasOwn(regionTokens,t))?parts.flatMap(t=>regionTokens[t]):[tag];});
+}
+export function declaredAccents(tags:string[]):('us'|'gb')[]{const expanded=expandedRegionTags(tags);return [...(US_TAGS.some(t=>expanded.includes(t))?['us' as const]:[]),...(GB_TAGS.some(t=>expanded.includes(t))?['gb' as const]:[])];}
+const pronunciationKey=(p:Pick<RegionalPronunciation,'word'|'pos'|'source'|'accent'|'ipa'|'tags'|'sourceRecord'>)=>JSON.stringify([normalizeWord(p.word),p.pos,p.source,p.accent,p.ipa,[...(p.tags??[])].sort(),p.sourceRecord??null]);
+const reviewedIPA=new Map(ipaReviews.rows.map(r=>[pronunciationKey({...r,accent:r.accent as RegionalPronunciation['accent'],sourceRecord:r.sourceRecord??undefined}),r]));
 export function regionalAccentLabel(p:Pick<RegionalPronunciation,'accent'|'tags'>):string{
- const tags=p.tags??[];const general=p.accent==='us'?US_TAGS.slice(0,4):GB_TAGS.slice(0,6);
+ const tags=expandedRegionTags(p.tags??[]);const general=p.accent==='us'?US_TAGS.slice(0,4):GB_TAGS.slice(0,6);
  if(general.some(t=>tags.includes(t)))return '';
  return tags.filter(t=>p.accent==='us'?t==='Southern-US':GB_TAGS.slice(6).includes(t)).map(t=>REGION_NAMES[t]).filter(Boolean).join(' / ');
+}
+
+// A display assessment, never an edit to the licensed source or the TTS input.
+export function pronunciationEvidence(p:RegionalPronunciation|null){
+ if(!p||!normalizeIPA(p.ipa))return{status:'D' as const,reason:'缺少有效词典音标'};
+ const reviewed=reviewedIPA.get(pronunciationKey(p));
+ if(reviewed)return{status:'C' as const,reason:reviewed.reason};
+ if((p.tags??[]).includes('POS-uncertain'))return{status:'C' as const,reason:'来源词性关联冲突，保留原记录待核对'};
+ const regions=declaredAccents(p.tags??[]);
+ if(p.source==='cmudict'&&p.accent!=='us')return{status:'C' as const,reason:'CMU来源不支持此地区'};
+ if(p.accent!=='unknown'&&regions.length>0&&!regions.includes(p.accent)&&p.source!=='cmudict')return{status:'C' as const,reason:'地区标签缺少原始证据'};
+ return p.accent!=='unknown'&&p.pos!=='unknown'&&regions.includes(p.accent)?{status:'A' as const,reason:'明确地区与词性来源（不等于专家认证）'}:{status:'B' as const,reason:p.accent==='unknown'?'来源未明确地区':p.pos==='unknown'?'来源未明确词性':'地区标记缺少可核对标签'};
 }

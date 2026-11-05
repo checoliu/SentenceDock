@@ -1,0 +1,400 @@
+{
+  "browser": "156.0.8078.48",
+  "mode": "headless isolated native Chrome; real document PiP, real Tesseract over expressly enabled B canvas fixture; OS visibility and system picker NOT verified",
+  "checks": {
+    "bFrontBeforeWord": {
+      "focused": true,
+      "visibility": "visible"
+    },
+    "actualDictionaryRunning": "running\n收起词卡\n\n原形 run · 现在分词\n\nv.\n\n奔跑；跑；跑步\n\nn.\n\n跑\n\n词性待核对的补充\n发音",
+    "noOwnerFocusOnWord": true,
+    "fastSwitch": true,
+    "pipKeyboardFocus": "关闭悬浮窗词卡",
+    "escapeDelivery": [
+      {
+        "url": "http://127.0.0.1:4186/cross-tab-test.html",
+        "focus": true,
+        "active": "返回独立字幕窗",
+        "keys": []
+      },
+      {
+        "url": "http://127.0.0.1:4186/ocr-test.html",
+        "focus": true,
+        "active": null,
+        "keys": []
+      },
+      {
+        "url": "about:blank",
+        "focus": true,
+        "active": "学习字幕单词 Children",
+        "keys": [
+          {
+            "key": "Escape",
+            "prevented": false
+          }
+        ]
+      }
+    ],
+    "escapeClosesMeaningOnly": true,
+    "wordAndSentenceSaved": true,
+    "freezeResume": true,
+    "ownerRoutePreservesSession": true,
+    "nativeCycles": 3,
+    "singleWorkerInit": 1,
+    "stoppedTracks": true,
+    "restart": true,
+    "ocrWorkerReplacement": true,
+    "longSubtitleScroll": true,
+    "context-hold": "vt.\n\n抓，拿，持",
+    "context-preserve": "n.\n\n果酱",
+    "context-of": "prep.\n\n从，远离（位置、人群、距离等）。\n\n表示差多少分钟到几整点。\n\n表示动作或情感的来源；引出原因、起因；出于，因为",
+    "context-live": "v.\n\n住；居住于",
+    "liveRegionalIPA": [
+      "/lɪv/",
+      "/lɪv/"
+    ],
+    "savedWordSurvivesReload": true,
+    "ownerPagehideClosesChild": true,
+    "zoom200": {
+      "width": 720,
+      "dpr": 2,
+      "overflow": false
+    },
+    "unsupportedInlineFallback": true
+  },
+  "sizes": [
+    {
+      "mode": "initial",
+      "inner": [
+        240,
+        52
+      ],
+      "outer": [
+        240,
+        86
+      ],
+      "overflow": false
+    },
+    {
+      "mode": "expanded",
+      "inner": [
+        320,
+        220
+      ],
+      "outer": [
+        320,
+        254
+      ],
+      "overflow": false
+    },
+    {
+      "mode": "collapsed",
+      "inner": [
+        240,
+        66
+      ],
+      "outer": [
+        240,
+        100
+      ],
+      "overflow": false
+    }
+  ],
+  "timings": [
+    {
+      "name": "source B next click to running in actual PiP (includes OCR/stability)",
+      "ms": 807
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "meaningFont": "16px",
+      "weight": "400"
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "meaningFont": "16px",
+      "weight": "400"
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "meaningFont": "16px",
+      "weight": "400"
+    },
+    {
+      "width": 1100,
+      "scrollWidth": 1100,
+      "meaningFont": "16px",
+      "weight": "400"
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "meaningFont": "16px",
+      "weight": "400"
+    }
+  ],
+  "external": [],
+  "errors": [],
+  "events": {
+    "events": [
+      {
+        "name": "fixture-stream",
+        "at": 275.18499994277954,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 1159.0900000333786,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 7077.554999947548,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 7154.465000033379,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 7217.554999947548,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 7280.615000009537,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 7343.424999952316,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 7426.110000014305,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 7489.899999976158,
+        "visibility": "visible"
+      },
+      {
+        "name": "fixture-stream",
+        "at": 7559.689999938011,
+        "visibility": "visible"
+      },
+      {
+        "name": "enter",
+        "at": 8570.664999961853,
+        "visibility": "visible"
+      },
+      {
+        "name": "child-pagehide",
+        "at": 12284.929999947548,
+        "visibility": "visible"
+      }
+    ],
+    "jobs": [
+      {
+        "action": "init",
+        "ms": 101.1800000667572,
+        "text": ""
+      },
+      {
+        "action": "locate",
+        "ms": 89.27999997138977,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 108.62000000476837,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 31.070000052452087,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 60.1800000667572,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 104.50499999523163,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "locate",
+        "ms": 54.72000002861023,
+        "text": "Children are running beside the river.\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 40.67999994754791,
+        "text": "Children are running beside the river.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 62.74500000476837,
+        "text": "Children are running beside the river.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 109.77499997615814,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "locate",
+        "ms": 67.80000007152557,
+        "text": "Small discoveries make learning enjoyable.\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 48.47000002861023,
+        "text": "Small discoveries make learning enjoyable.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 60.88499999046326,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 28.18500006198883,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 45.34500002861023,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 105.02500009536743,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 30.664999961853027,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "init",
+        "ms": 107.18500006198883,
+        "text": ""
+      },
+      {
+        "action": "locate",
+        "ms": 85.31499993801117,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 108.84500002861023,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 30.8400000333786,
+        "text": "She went to the hospital.\n"
+      },
+      {
+        "action": "init",
+        "ms": 100.11000001430511,
+        "text": ""
+      },
+      {
+        "action": "locate",
+        "ms": 104.29999995231628,
+        "text": "Children are running beside the river.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 110.50499999523163,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 43.549999952316284,
+        "text": "Children are running beside the river.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 93.0550000667572,
+        "text": "We preserve these historical documents\nfor future generations.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 100.60500001907349,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 68.87000000476837,
+        "text": "We preserve these historical documents\nfor future generations.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 60.360000014305115,
+        "text": "| hold the book in my hand.\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 34.830000042915344,
+        "text": "| hold the book in my hand.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 50.3950001001358,
+        "text": "| hold the book in my hand.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 97.93500006198883,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 33.144999980926514,
+        "text": "A fruit preserve is on the table.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 33.94500005245209,
+        "text": "A cup of tea.\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 19.205000042915344,
+        "text": "A cup of tea.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 49.83500003814697,
+        "text": "We live here.\n"
+      },
+      {
+        "action": "locate",
+        "ms": 98.97000002861023,
+        "text": "Wl ITV TIVO L/VVID TY\n\nwan vant         elie\n\n"
+      },
+      {
+        "action": "recognize",
+        "ms": 16.425000071525574,
+        "text": "We live here.\n"
+      }
+    ]
+  },
+  "pass": true
+}

@@ -1,5 +1,5 @@
 import{indexedAsset}from'./lexicon-assets';
-import {declaredAccents,regionalAccentLabel,sourceIPAVariants,validateRegionalPronunciations,type RegionalPronunciation} from './ipa';
+import {declaredAccents,pronunciationEvidence,regionalAccentLabel,sourceIPAVariants,validateRegionalPronunciations,type RegionalPronunciation} from './ipa';
 import {spellingCandidates} from './dictionary-spelling';
 import { normalizeDictionaryContent } from "./chinese";
 import { normalizeWord } from "./domain";
@@ -219,12 +219,13 @@ export const lookupWordDetails = (word: string, lemmas: string[] = []) =>
 export function dictionaryPronunciations(detail:Pick<WordDetails,'entries'|'pronunciations'>|null,word:string):RegionalPronunciation[]{
  const direct=spellingCandidates(detail?.entries??[],word).filter(e=>normalizeWord(e.word)===normalizeWord(word));
  const supplement=spellingCandidates(detail?.pronunciations??[],word).filter(p=>normalizeWord(p.word)===normalizeWord(word)&&!(/^[A-Z]{2,}$/.test(word)&&p.source==='cmudict'));
- const rows=[...supplement.filter(p=>p.source!=='cmudict'),...direct.flatMap(e=>e.pronunciations.flatMap(p=>{const ipas=sourceIPAVariants(p.ipa);const regions=p.accent==='unknown'?declaredAccents(p.tags??[]):[];return ipas.flatMap(ipa=>regions.length?regions.map(accent=>({...p,ipa,accent,word:e.word,pos:e.pos})):[{...p,ipa,word:e.word,pos:e.pos}]);})),...supplement.filter(p=>p.source==='cmudict')];
+ const regionalSupplement=supplement.flatMap(p=>p.accent==='unknown'&&declaredAccents(p.tags??[]).length?declaredAccents(p.tags??[]).map(accent=>({...p,accent})):[p]);
+ const rows=[...regionalSupplement.filter(p=>p.source!=='cmudict'),...direct.flatMap(e=>e.pronunciations.flatMap(p=>{const ipas=sourceIPAVariants(p.ipa);const regions=p.accent==='unknown'?declaredAccents(p.tags??[]):[];return ipas.flatMap(ipa=>regions.length?regions.map(accent=>({...p,ipa,accent,word:e.word,pos:e.pos})):[{...p,ipa,word:e.word,pos:e.pos}]);})),...regionalSupplement.filter(p=>p.source==='cmudict')];
  rows.sort((a,b)=>Number(a.source==='cmudict')-Number(b.source==='cmudict')||Number(!!regionalAccentLabel(a))-Number(!!regionalAccentLabel(b)));
  return rows.filter((p,i,all)=>all.findIndex(v=>v.ipa===p.ipa&&v.pos===p.pos&&v.accent===p.accent&&(v.tags??[]).join()===(p.tags??[]).join())===i);
 }
 export function accentIPA(detail:Pick<WordDetails,'entries'|'pronunciations'>|null,word:string,accent:'us'|'gb'){
- return dictionaryPronunciations(detail,word).filter(p=>p.accent===accent);
+ return dictionaryPronunciations(detail,word).filter(p=>p.accent===accent&&pronunciationEvidence(p).status!=='C');
 }
 const POS: Record<string, string> = {
   unknown:"词性未标注",

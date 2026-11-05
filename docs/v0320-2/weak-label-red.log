@@ -1,0 +1,28 @@
+
+> sentence-dock@0.3.20 test
+> vitest run tests/v0320-2-function-words.test.jsx
+
+
+ RUN  v4.1.12 <project>
+
+ ❯ tests/v0320-2-function-words.test.jsx (47 tests | 1 failed) 94ms
+   × marks a copied nominal weak-form note as POS-unconfirmed instead of presenting it as a confirmed noun weak reading 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0320-2-function-words.test.jsx > marks a copied nominal weak-form note as POS-unconfirmed instead of presenting it as a confirmed noun weak reading
+AssertionError: expected '弱读' to contain '待核对'
+
+Expected: "待核对"
+Received: "弱读"
+
+ ❯ tests/v0320-2-function-words.test.jsx:16:272
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 46 passed (47)
+   Start at  21:13:48
+   Duration  882ms (transform 122ms, setup 0ms, import 579ms, tests 94ms, environment 153ms)

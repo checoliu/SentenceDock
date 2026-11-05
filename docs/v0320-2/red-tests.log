@@ -1,0 +1,111 @@
+
+> sentence-dock@0.3.20 test
+> vitest run tests/v0320-2-function-words.test.jsx
+
+
+ RUN  v4.1.12 <project>
+
+ ❯ tests/v0320-2-function-words.test.jsx (43 tests | 10 failed) 91ms
+   × him retains its sourced basic function-word POS and Chinese meaning 3ms
+   × its retains its sourced basic function-word POS and Chinese meaning 1ms
+   × whom retains its sourced basic function-word POS and Chinese meaning 0ms
+   × him resolves the documented objective reference without treating capitalization as a name 0ms
+   × Him resolves the documented objective reference without treating capitalization as a name 0ms
+   × HIM resolves the documented objective reference without treating capitalization as a name 0ms
+   × retains mine grammatical restrictions as notes rather than independent Chinese translations 1ms
+   × does not label those as an ordinary noun or foreground royal we as unrestricted everyday Chinese 1ms
+   × recovers both regions from the literal strong/weak source notes for him without rewriting phones 1ms
+   × prioritizes an available general US its reading over an explicitly Northwestern variant 16ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0320-2-function-words.test.jsx > him retains its sourced basic function-word POS and Chinese meaning
+ FAIL  tests/v0320-2-function-words.test.jsx > its retains its sourced basic function-word POS and Chinese meaning
+ FAIL  tests/v0320-2-function-words.test.jsx > whom retains its sourced basic function-word POS and Chinese meaning
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/v0320-2-function-words.test.jsx:5:251
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/v0320-2-function-words.test.jsx > him resolves the documented objective reference without treating capitalization as a name
+ FAIL  tests/v0320-2-function-words.test.jsx > Him resolves the documented objective reference without treating capitalization as a name
+ FAIL  tests/v0320-2-function-words.test.jsx > HIM resolves the documented objective reference without treating capitalization as a name
+AssertionError: expected undefined to be 'pron' // Object.is equality
+
+- Expected:
+"pron"
+
++ Received:
+undefined
+
+ ❯ tests/v0320-2-function-words.test.jsx:6:187
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/v0320-2-function-words.test.jsx > retains mine grammatical restrictions as notes rather than independent Chinese translations
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/v0320-2-function-words.test.jsx:7:227
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/v0320-2-function-words.test.jsx > does not label those as an ordinary noun or foreground royal we as unrestricted everyday Chinese
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/v0320-2-function-words.test.jsx:8:183
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/v0320-2-function-words.test.jsx > recovers both regions from the literal strong/weak source notes for him without rewriting phones
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/v0320-2-function-words.test.jsx:9:292
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/v0320-2-function-words.test.jsx > prioritizes an available general US its reading over an explicitly Northwestern variant
+AssertionError: expected '/ɪʔ.s/' to be '/ɪts/' // Object.is equality
+
+Expected: "/ɪts/"
+Received: "/ɪʔ.s/"
+
+ ❯ tests/v0320-2-function-words.test.jsx:10:246
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 33 passed (43)
+   Start at  20:59:47
+   Duration  881ms (transform 120ms, setup 0ms, import 581ms, tests 91ms, environment 152ms)

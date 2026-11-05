@@ -1,0 +1,31 @@
+
+> sentence-dock@0.3.20 test
+> vitest run tests/v0320-2-function-words.test.jsx
+
+
+ RUN  v4.1.12 <project>
+
+ ❯ tests/v0320-2-function-words.test.jsx (44 tests | 1 failed) 116ms
+   × does not attach newly recovered function-word weak-form regions to a nominal use copied by the old builder 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0320-2-function-words.test.jsx > does not attach newly recovered function-word weak-form regions to a nominal use copied by the old builder
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/v0320-2-function-words.test.jsx:13:219
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 43 passed (44)
+   Start at  21:04:26
+   Duration  1.06s (transform 149ms, setup 0ms, import 676ms, tests 116ms, environment 200ms)

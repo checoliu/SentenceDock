@@ -1,0 +1,44 @@
+{
+  "browser": "156.0.8078.48",
+  "conditions": "Same static handler, same local original public data, fresh isolated contexts. Cold=first lookup with HTTP cache disabled; hot=same-query warm cache. Timing includes dictionary+details+presentation; no TTS inference or acoustic measurement.",
+  "errors": [],
+  "before": {
+    "cold": {
+      "n": 10,
+      "p50": 37.0699999332428,
+      "p95": 70.49000000953674,
+      "max": 70.49000000953674
+    },
+    "hot": {
+      "n": 50,
+      "p50": 0.44499993324279785,
+      "p95": 1.0950000286102295,
+      "max": 1.8300000429153442
+    },
+    "gcHeapBytes": 19188884,
+    "longTasks": {
+      "n": 0,
+      "max": 0
+    }
+  },
+  "after": {
+    "cold": {
+      "n": 10,
+      "p50": 37.65499997138977,
+      "p95": 69.60000002384186,
+      "max": 69.60000002384186
+    },
+    "hot": {
+      "n": 50,
+      "p50": 0.4049999713897705,
+      "p95": 1.0250000953674316,
+      "max": 1.9300000667572021
+    },
+    "gcHeapBytes": 19274668,
+    "longTasks": {
+      "n": 0,
+      "max": 0
+    }
+  },
+  "pass": true
+}

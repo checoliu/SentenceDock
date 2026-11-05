@@ -1,0 +1,43 @@
+
+> sentence-dock@0.3.20 test
+> vitest run tests/v0320-2-function-words.test.jsx
+
+
+ RUN  v4.1.12 <project>
+
+ ❯ tests/v0320-2-function-words.test.jsx (49 tests | 2 failed) 95ms
+   × presents ordinary attributive our as a determiner before its separate qualified uses 2ms
+   × organizes possessive her with determiners while retaining its object-pronoun meaning 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0320-2-function-words.test.jsx > presents ordinary attributive our as a determiner before its separate qualified uses
+AssertionError: expected 'pron' to be 'det' // Object.is equality
+
+Expected: "det"
+Received: "pron"
+
+ ❯ tests/v0320-2-function-words.test.jsx:17:160
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/v0320-2-function-words.test.jsx > organizes possessive her with determiners while retaining its object-pronoun meaning
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/v0320-2-function-words.test.jsx:18:313
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 47 passed (49)
+   Start at  21:16:27
+   Duration  891ms (transform 122ms, setup 0ms, import 589ms, tests 95ms, environment 153ms)

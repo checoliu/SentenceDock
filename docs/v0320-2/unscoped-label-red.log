@@ -1,0 +1,28 @@
+
+> sentence-dock@0.3.20 test
+> vitest run tests/v0320-2-function-words.test.jsx
+
+
+ RUN  v4.1.12 <project>
+
+ ❯ tests/v0320-2-function-words.test.jsx (50 tests | 1 failed) 98ms
+   × actually renders the nominal weak-note uncertainty in the unscoped source details 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0320-2-function-words.test.jsx > actually renders the nominal weak-note uncertainty in the unscoped source details
+AssertionError: expected '音标与异读来源地区音标独立于模型声线；试听沿用已选美音／英音。美音pron…' to contain '弱读词性关联待核对'
+
+Expected: "弱读词性关联待核对"
+Received: "音标与异读来源地区音标独立于模型声线；试听沿用已选美音／英音。美音pron. 代词 /ˈhɪm/ 强读 · English Wiktionary strong-form / UK / US A masculine pronoun; he as a grammatical object. / With dative effect or as an indirect object.; A masculine pronoun; he as a grammatical object. / Following a preposition.pron. 代词 /əm/ 弱读 · English Wiktionary weak-form / UK / US A masculine pronoun; he as a grammatical object. / With dative effect or as an indirect object.; A masculine pronoun; he as a grammatical object. / Following a preposition.pron. 代词 [ɪ̈m] 弱读 · English Wiktionary weak-form / UK / US A masculine pronoun; he as a grammatical object. / With dative effect or as an indirect object.; A masculine pronoun; he as a grammatical object. / Following a preposition.词性未标注 /hɪm/  · CMU Pronouncing Dictionary · 转换 IPA General-American 词性未标注 /ɪm/  · CMU Pronouncing Dictionary · 转换 IPA General-American 英音pron. 代词 /ˈhɪm/ 强读 · English Wiktionary strong-form / UK / US A masculine pronoun; he as a grammatical object. / With dative effect or as an indirect object.; A masculine pronoun; he as a grammatical object. / Following a preposition.pron. 代词 /əm/ 弱读 · English Wiktionary weak-form / UK / US A masculine pronoun; he as a grammatical object. / With dative effect or as an indirect object.; A masculine pronoun; he as a grammatical object. / Following a preposition.pron. 代词 [ɪ̈m] 弱读 · English Wiktionary weak-form / UK / US A masculine pronoun; he as a grammatical object. / With dative effect or as an indirect object.; A masculine pronoun; he as a grammatical object. / Following a preposition.词典未标地区（不据此区分英美） n. 名词 /ˈhɪm/ · English Wiktionary  A male person or animal.词典未标地区（不据此区分英美） n. 名词 /əm/ · English Wiktionary  A male person or animal.词典未标地区（不据此区分英美） n. 名词 [ɪ̈m] · English Wiktionary  A male person or animal.词典未标地区（不据此区分英美） pron. 代词 /hɪm/ · Simple Wiktionary  "
+
+ ❯ tests/v0320-2-function-words.test.jsx:19:234
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 49 passed (50)
+   Start at  21:32:59
+   Duration  1.39s (transform 144ms, setup 0ms, import 953ms, tests 98ms, environment 274ms)

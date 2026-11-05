@@ -3,7 +3,7 @@ import {normalizeWord} from './domain';
 // Dictionary transcription only; never used to steer or replace the audio engine.
 export interface RegionalPronunciation {
  word:string;pos:string;ipa:string;accent:'us'|'gb'|'unknown';source:string;tags:string[];
- sourceUrl?:string;license?:string;sourceRecord?:string;raw?:string;conversion?:string;reading?:string;originalIPA?:string;sourcePosOriginal?:string;
+ sourceNote?:string;originalTags?:string[];sourceUrl?:string;license?:string;sourceRecord?:string;raw?:string;conversion?:string;reading?:string;originalIPA?:string;sourcePosOriginal?:string;
 }
 export function normalizeIPA(value:string):string|null{
  const text=value.normalize('NFC').trim();
@@ -49,6 +49,15 @@ export function sourceIPAVariants(value:string):string[]{
  const single=normalizeIPA(value);return single?[single]:[];
 }
 
+// Parse only complete, literal source notes. No substring region guessing.
+export function sourceNoteTags(note:string|undefined):string[]{
+ if(!note||!/^(?:strong form|weak form), (?:UK|US)(?:, (?:UK|US))*$/.test(note))return [];
+ const [form,...regions]=note.split(', ');return [form==='strong form'?'strong-form':'weak-form',...regions];
+}
+export function pronunciationFormLabel(p:Pick<RegionalPronunciation,'tags'|'sourceNote'>&{pos?:string}){
+ const note=sourceNoteTags(p.sourceNote);if(p.pos&&!['pron','det','prep','conj','article','particle'].includes(p.pos)&&note.includes('weak-form'))return '弱读词性关联待核对';
+ const tags=[...(p.tags??[]),...note];return tags.includes('strong-form')?'强读':tags.includes('weak-form')?'弱读':tags.includes('stressed')?'重读':tags.includes('unstressed')?'非重读':'';
+}
 export const US_TAGS=['US','General-American','General American','GA','Southern-US'];
 export const GB_TAGS=['UK','GB','British','Received-Pronunciation','Received Pronunciation','RP','England','Scotland','Wales','Northern-England','Northern-Ireland','Northumbria','Midlands','Southern-England'];
 const REGION_NAMES:Record<string,string>={'Southern-US':'美国南部',England:'英格兰',Scotland:'苏格兰',Wales:'威尔士','Northern-England':'北英格兰','Northern-Ireland':'北爱尔兰',Northumbria:'诺森布里亚',Midlands:'英格兰中部','Southern-England':'英格兰南部'};
@@ -57,10 +66,10 @@ function expandedRegionTags(tags:string[]):string[]{
  return tags.flatMap(tag=>{const parts=tag.split(/[，,]/).map(t=>t.trim());return parts.every(t=>Object.hasOwn(regionTokens,t))?parts.flatMap(t=>regionTokens[t]):[tag];});
 }
 export function declaredAccents(tags:string[]):('us'|'gb')[]{const expanded=expandedRegionTags(tags);return [...(US_TAGS.some(t=>expanded.includes(t))?['us' as const]:[]),...(GB_TAGS.some(t=>expanded.includes(t))?['gb' as const]:[])];}
-const pronunciationKey=(p:Pick<RegionalPronunciation,'word'|'pos'|'source'|'accent'|'ipa'|'tags'|'sourceRecord'>)=>JSON.stringify([normalizeWord(p.word),p.pos,p.source,p.accent,p.ipa,[...(p.tags??[])].sort(),p.sourceRecord??null]);
+const pronunciationKey=(p:Pick<RegionalPronunciation,'word'|'pos'|'source'|'accent'|'ipa'|'tags'|'sourceRecord'>&{originalTags?:string[]})=>JSON.stringify([normalizeWord(p.word),p.pos,p.source,p.accent,p.ipa,[...(p.originalTags??p.tags??[])].sort(),p.sourceRecord??null]);
 const reviewedIPA=new Map(ipaReviews.rows.map(r=>[pronunciationKey({...r,accent:r.accent as RegionalPronunciation['accent'],sourceRecord:r.sourceRecord??undefined}),r]));
 export function regionalAccentLabel(p:Pick<RegionalPronunciation,'accent'|'tags'>):string{
- const tags=expandedRegionTags(p.tags??[]);const general=p.accent==='us'?US_TAGS.slice(0,4):GB_TAGS.slice(0,6);
+ const tags=expandedRegionTags(p.tags??[]);if(p.accent==='us'&&tags.includes('Northwestern'))return '美国西北部';const general=p.accent==='us'?US_TAGS.slice(0,4):GB_TAGS.slice(0,6);
  if(general.some(t=>tags.includes(t)))return '';
  return tags.filter(t=>p.accent==='us'?t==='Southern-US':GB_TAGS.slice(6).includes(t)).map(t=>REGION_NAMES[t]).filter(Boolean).join(' / ');
 }

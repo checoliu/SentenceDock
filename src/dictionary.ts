@@ -1,3 +1,4 @@
+import{grammaticalReferenceEntries}from'./function-word-references';
 import{indexedAsset}from'./lexicon-assets';
 import {cleanDictionarySense} from './dictionary-text';
 import {spellingCandidates} from './dictionary-spelling';
@@ -8,6 +9,7 @@ import { normalizeDictionaryContent,dictionaryChinese } from "./chinese";
 import { normalizeWord, tokenize } from "./domain";
 import { lookupWordDetails, lemmaPartsOfSpeech, type WordDetails } from "./word-details";
 export interface DictionarySense {
+  sourceDerivation?:{kind:string;root:string;references:{url:string;sha256:string;license:string;original:string}[]};
   sourceTerms?:string[];
   gloss: string;
   tags: string[];
@@ -316,7 +318,8 @@ export function createDictionary(loadAsset: AssetLoader, options: {
     }).then(value=>(value as DictionaryEntry[]).filter(e=>normalizeWord(e.word)===key))]);
     const result=await Promise.allSettled(sources.map(s=>s[1]));const auditData=await extra(key,warnings),audit=Object.hasOwn(auditData.sourceAudit??{},key)?auditData.sourceAudit![key]:undefined;let available=0;const rows:DictionaryEntry[]=[];
     result.forEach((r,i)=>{if(r.status==='fulfilled'){available++;rows.push(...r.value.map(e=>{if(i!==0||!audit)return e;return {...e,...(audit.conflictingPOS?{pos:'unknown',sourcePosOriginal:e.pos}:{}),senses:e.senses.filter(s=>!audit.foreignGlosses.some(f=>dictionaryChinese(f.gloss)===s.gloss))};}).filter(e=>e.senses.length));}else warnings.add(sources[i][0]);});
-    if(!available)throw Error('本地中文词典均不可用，请检查本地资源；已有学习记录仍可使用。');
+    rows.push(...grammaticalReferenceEntries(key));
+    if(!available&&!rows.length)throw Error('本地中文词典均不可用，请检查本地资源；已有学习记录仍可使用。');
     if(audit)for(let i=0;i<rows.length;i++)if(rows[i].source==='Chinese Wiktionary contributors / Kaikki English subset')rows[i]={...rows[i],...(audit.conflictingPOS?{pos:'unknown',sourcePosOriginal:rows[i].pos}:{}),senses:rows[i].senses.filter(s=>!audit.foreignGlosses.some(f=>dictionaryChinese(f.gloss)===s.gloss))};
     const extraSemantic=await deep(key,warnings);const annotations=extraSemantic?.annotations&&Object.hasOwn(extraSemantic.annotations,key)?extraSemantic.annotations[key]:[];
     const exclusions=extraSemantic?.senseExclusions&&Object.hasOwn(extraSemantic.senseExclusions,key)?extraSemantic.senseExclusions[key]:[];

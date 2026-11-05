@@ -219,6 +219,7 @@ export function WordEditor({
           {primaryExample.translation&&<p lang="zh">{primaryExample.translation}</p>}
         </details>}
         <details className="more-learning"><DisclosureSummary>更多学习</DisclosureSummary>
+          {model.grammarNotes.length>0&&<details className="knowledge-section"><DisclosureSummary>语法与用法</DisclosureSummary><ul>{model.grammarNotes.map(note=><li key={note}>{note}</li>)}</ul></details>}
           <div className="more-learning-content">
           <label className="word-speed">单词语速<select aria-label="单词发音语速" value={speech.preferences.speed} onChange={e=>setSpeechPreferences({speed:e.target.value as 'normal'|'slow'})}><option value="normal">正常</option><option value="slow">慢速</option></select></label>
           {selection.sentence.trim()&&<PronounceButton word={selection.sentence} compact quietPreparation/>}

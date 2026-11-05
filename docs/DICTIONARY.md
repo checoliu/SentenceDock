@@ -156,3 +156,8 @@ CC BY-SA义务适用于这份数据及其修改：再分发须保留署名、许
 Wiktionary 的中文与地区音标保持 CC BY-SA 4.0；CMU 原音素仅转换为美式宽式 IPA，保留原许可、重音、源行和转换版本。不使用 GPL 英式 ipa-dict，不猜词形发音。来源、重建、质量分母与限制见 [V0314 来源](v0314/SOURCES.md)、[验收报告](V0314-DICTIONARY-IPA-VALIDATION.md)。
 
 V0.3.14 同时处理中文维基英语子集 `senses.glosses` 与英文维基 `sounds.note` 的显式地区列表；并不从音频名、TTS 或拼写推断地区。已逐条核实的 CC-CEDICT 简体概念译文标为 `sourceChineseVariant=zh-Hans`，避免地区词汇转换将“行程”变成“进程”。完整新增来源、局限、覆盖率及数据体积见 `V0314-DICTIONARY-IPA-VALIDATION.md` 与 `v0314/SOURCES.md`。
+
+
+## V0.3.19 来源结构与展示分离
+
+未增加或改写原始词库/IPA。派生分类审核把已确认的中文 Wiktionary 分类标题与语法说明从直接译义移入可展开用法区，并保留原限定、源身份和未决关联；不按中文相同合并语义。派生资料保留 CC BY-SA 4.0 归属，详见 [本轮来源说明](v0319/SOURCES.md) 和 [验收及未决项](V0319-DICTIONARY-CATEGORY-QUALITY.md)。机器扫描不等于完整词库语义审校。

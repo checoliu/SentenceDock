@@ -4,7 +4,7 @@ import type{LearningMeaningGroup,LearningSense}from'./word-presentation';
 import{semanticSenseGroups}from'./semantic-groups';
 export type MeaningTier='core'|'common'|'special'|'review';
 const grammar:Record<string,string>={'in-plural':'通常用复数',plural:'复数形式','usually-plural':'通常用复数',singular:'单数形式',countable:'可数',uncountable:'不可数',transitive:'及物',intransitive:'不及物',attributive:'作定语',predicative:'作表语','usually-attributive':'通常作定语'};
-const style:Record<string,string>={figurative:'比喻',figuratively:'比喻',archaic:'古语',obsolete:'废用',rare:'罕用',uncommon:'不常见',dated:'旧用',historical:'历史用法',slang:'俚语',informal:'口语',formal:'正式',literary:'文学用语',poetic:'诗歌用语',offensive:'冒犯用语',vulgar:'粗俗用语',derogatory:'贬义',nonstandard:'非标准用法',humorous:'诙谐用法',technical:'专业用语',literally:'字面义'};
+const style:Record<string,string>={figurative:'比喻',figuratively:'比喻',archaic:'古语',obsolete:'废用',rare:'罕用',uncommon:'不常见',dated:'旧用',historical:'历史用法',slang:'俚语',informal:'口语',formal:'正式',literary:'文学用语',poetic:'诗歌用语',offensive:'冒犯用语',vulgar:'粗俗用语',derogatory:'贬义',nonstandard:'非标准用法',humorous:'诙谐用法',technical:'专业用语','現棄用':'废用','棄用僅用於短語':'废用，仅见于短语','現在為古':'古语',literally:'字面义'};
 const regions:Record<string,string>={regional:'地区用法',dialectal:'方言',US:'美式用法',UK:'英式用法',British:'英式用法',American:'美式用法',Australia:'澳洲用法',Canada:'加拿大用法',Hokkien:'闽南语表达',Cantonese:'粤语表达','Min-Nan':'闽南语表达',Hakka:'客家语表达',Wu:'吴语表达'};
 const domains:Record<string,string>={Amish:'阿米什社群用语',computing:'计算机',computer:'计算机',programming:'编程',chemistry:'化学',physics:'物理',biology:'生物',mathematics:'数学',medicine:'医学',medical:'医学',printing:'印刷',billiards:'台球',bowling:'保龄球',finance:'金融',business:'商业',law:'法律',legal:'法律',music:'音乐',linguistics:'语言学',grammar:'语法',sports:'体育',sport:'体育',military:'军事',religion:'宗教',Christianity:'基督教',geography:'地理',nautical:'航海',aviation:'航空',engineering:'工程',architecture:'建筑',agriculture:'农业',astronomy:'天文学',botany:'植物学',zoology:'动物学',anatomy:'解剖学',geology:'地质学',economics:'经济学',statistics:'统计学',gaming:'游戏',chess:'国际象棋',baseball:'棒球',cricket:'板球',tennis:'网球'};
 const pos=new Set(['noun','verb','adj','adv','pron','prep','det','conj','name','article','particle','intj','num']);
@@ -34,8 +34,11 @@ function consistentReview(row:typeof reviews.rows[number],sense:LearningSense){
  const matches=(actual:string|undefined,expected:string|null|undefined,field:'sourceSense'|'sourceRecord'|'sourceSynset')=>expected&&!actual?false:!actual||actual===expected||evidence.some(p=>p[field]===actual);
  return matches(sense.sourceSense,row.expectedSense,'sourceSense')&&matches(sense.sourceRecord,row.expectedRecord,'sourceRecord')&&matches(sense.sourceSynset,row.expectedSynset,'sourceSynset');
 }
-const historical=new Set(['archaic','obsolete','rare','dated','historical','nonstandard','dialectal','slang','vulgar','offensive','derogatory','poetic','literary','technical']);
+const historical=new Set(['archaic','obsolete','rare','dated','historical','nonstandard','dialectal','slang','vulgar','offensive','derogatory','poetic','literary','technical','現棄用','棄用僅用於短語','現在為古']);
 function classify(word:string,group:LearningMeaningGroup,sense:LearningSense){
+ if(sense.usageDescription)return{tier:'review' as MeaningTier,text:sense.gloss,id:undefined,pos:group.pos,label:'语法用法',reason:'Reviewed source describes grammatical relationship, retained separately from translations',order:10};
+ if(sense.historicalSource)return{tier:'special' as MeaningTier,text:sense.gloss,id:undefined,pos:group.pos,label:'旧用',reason:'Explicit original obsolete qualifier recovered for reviewed legacy record',order:10};
+ if(sense.categoryHeading)return{tier:'review' as MeaningTier,text:sense.gloss,id:undefined,pos:group.pos,label:'语法分类',reason:'Reviewed source hierarchy category, retained as usage information',order:10};
  if(sense.sourceCorrection){const c=sense.sourceCorrection;return{tier:c.displayTier as MeaningTier,text:c.correctedMeaning,id:c.displayConcept,pos:group.pos,label:c.displayLabel,reason:c.correctionReason,order:10};}
  const key=word.toLowerCase(),r=reviewed.get([key,sense.sourcePos??group.pos,sense.sourceId,sense.gloss].join('|'))?.find(r=>consistentReview(r,sense));
  if(r&&sense.gloss.includes(r.display))return{tier:r.tier as MeaningTier,text:r.display,id:r.concept,pos:r.pos,label:r.label,reason:r.reason,order:r.order};

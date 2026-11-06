@@ -202,7 +202,7 @@ export function WordEditor({
         <h2>{selection.word}</h2>
         {formNote&&<p className="word-form-note">{formNote}</p>}
         <AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} contextReading={model.contextMatch?.reading} unconfirmed card onPrepareRequested={()=>setPreparationRequest(n=>n+1)}/>
-        <LocalSpeechPreparation word={selection.word} request={preparationRequest}/>
+        <LocalSpeechPreparation word={selection.word} request={preparationRequest} contextReading={model.contextMatch?.reading}/>
         {loading&&<p role="status" className="lookup-state">正在读取本机词典…</p>}
         {error&&<div role="alert"><p>{error}</p><button type="button" className="text-button" onClick={()=>setAttempt(n=>n+1)}>重试词典</button></div>}
         {!loading&&!error&&model.missingChinese&&<p className="missing-meaning">未收录可靠中文释义，请手动填写。</p>}

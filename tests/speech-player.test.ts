@@ -633,3 +633,47 @@ it('an old explicit download cannot re-enable an engine the user disabled during
  let finish!:()=>void;model.downloadModel.mockImplementationOnce(()=>new Promise<void>(r=>{finish=r;}));const player=await import('../src/speech/player');const loading=player.enableKokoro();player.setSpeechPreferences({engine:'system',consent:false});finish();await loading;
  const {renderHook}=await import('@testing-library/react');const hook=renderHook(()=>player.useSpeech());expect(hook.result.current.preferences.engine).toBe('system');expect(hook.result.current.preferences.consent).toBe(false);expect(hook.result.current.cached).toBe(true);hook.unmount();
 });
+
+it("isolates selected readings from each other and the ordinary word cache", async () => {
+  const player = await import("../src/speech/player");
+  for (const [index, phonemes] of [undefined, "ɹˈɛd", "ɹˈiːd"].entries()) {
+    const play = player.playSpeech("read", "af_heart", phonemes ? { phonemes } : {});
+    await vi.waitFor(() => expect(frames).toHaveLength(index + 1));
+    expect(frames[index].data).toMatchObject({ text: "read", voice: "af_heart" });
+    expect(Reflect.get(frames[index].data, "phonemes")).toBe(phonemes);
+    complete(index);
+    await play;
+  }
+  await player.playSpeech("read", "af_heart", { phonemes: "ɹˈɛd" });
+  expect(frames).toHaveLength(3);
+  expect(starts).toBe(4);
+});
+
+it("does not play a stale pronunciation after switching to another reading of the same spelling", async () => {
+  const player = await import("../src/speech/player");
+  const past = player.playSpeech("read", "af_heart", { phonemes: "ɹˈɛd" });
+  await vi.waitFor(() => expect(frames).toHaveLength(1));
+  const present = player.playSpeech("read", "af_heart", { phonemes: "ɹˈiːd" });
+  complete(0);
+  await past;
+  expect(starts).toBe(0);
+  await vi.waitFor(() => expect(frames).toHaveLength(2));
+  expect(Reflect.get(frames[1].data, "phonemes")).toBe("ɹˈiːd");
+  complete(1);
+  await present;
+  expect(starts).toBe(1);
+});
+
+it("does not substitute an uncontrolled system reading after an explicit phoneme failure", async () => {
+  const speak=vi.fn(),getVoices=vi.fn(()=>[]);
+  vi.stubGlobal("speechSynthesis",{speak,cancel:vi.fn(),getVoices});
+  const player=await import("../src/speech/player");
+  const play=player.playSpeech("read","af_heart",{phonemes:"ɹˈɛd"});
+  await vi.waitFor(()=>expect(frames).toHaveLength(1));
+  frames[0].worker.onmessage?.({data:{id:frames[0].data.id,error:"tokenizer rejected the request"}});
+  await play;
+  expect(starts).toBe(0);
+  expect(speak).not.toHaveBeenCalled();
+  expect(getVoices).not.toHaveBeenCalled();
+  expect(player.speechReadiness("read","af_heart","ɹˈɛd")).toBe(false);
+});

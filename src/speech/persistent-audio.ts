@@ -3,8 +3,9 @@ export interface CachedPCM {audio:Float32Array<ArrayBuffer>;sampleRate:number}
 interface Meta {key:string;bytes:number;lastUsed:number;created:number}
 const request=<T>(r:IDBRequest<T>)=>new Promise<T>((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
 const finished=(tx:IDBTransaction)=>new Promise<void>((resolve,reject)=>{tx.oncomplete=()=>resolve();tx.onerror=tx.onabort=()=>reject(tx.error??new Error('发音缓存不可用'));});
-export async function speechAudioKey(input:{text:string;voice:string;accent:string;speed:number}) {
- const raw=JSON.stringify(['kokoro-q8-v1',MODEL_REVISION,input.voice,input.accent,input.speed,input.text]);
+export async function speechAudioKey(input:{text:string;voice:string;accent:string;speed:number;phonemes?:string}) {
+ const raw=JSON.stringify(['kokoro-q8-v1',MODEL_REVISION,input.voice,input.accent,input.speed,input.text,
+  ...(input.phonemes === undefined ? [] : ["kokoro-phonemes-v1", input.phonemes])]);
  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
  return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');
 }

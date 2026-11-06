@@ -61,6 +61,7 @@ type State = {
   metrics: Metrics | null;
   activeText: string;
   activeVoice?: VoiceId;
+  activePhonemes?: string;
   diagnostic: SpeechDiagnostic | null;
   readyRevision?:number;
   modelPreparing?:boolean;
@@ -178,10 +179,12 @@ const backgroundBudget=new PreparationBudget();
 const inFlight = new Map<string, Promise<AudioResult>>();
 const writes=new Set<Promise<void>>();
 let cacheEpoch = 0;
-const memoryKey = (text:string, voice:VoiceId, speed:number) => JSON.stringify([MODEL_REVISION, "q8-wasm", text, voice, voice.startsWith("a") ? "us" : "gb", speed]);
-async function diskKey(text:string,voice:VoiceId,speed:number){
+const memoryKey = (text:string, voice:VoiceId, speed:number, phonemes?:string) =>
+  JSON.stringify([MODEL_REVISION, "q8-wasm", text, voice, voice.startsWith("a") ? "us" : "gb", speed,
+    ...(phonemes === undefined ? [] : ["kokoro-phonemes-v1", phonemes])]);
+async function diskKey(text:string,voice:VoiceId,speed:number,phonemes?:string){
   if(!state.preferences.cacheMB || typeof indexedDB === "undefined" || !crypto.subtle) return "";
-  return speechAudioKey({text,voice,speed,accent:voice.startsWith("a")?"us":"gb"}).catch(()=>"");
+  return speechAudioKey({text,voice,speed,accent:voice.startsWith("a")?"us":"gb",phonemes}).catch(()=>"");
 }
 async function cachedAudio(key:string,hash:string):Promise<AudioResult|undefined>{
   const epoch=cacheEpoch;
@@ -192,10 +195,10 @@ async function cachedAudio(key:string,hash:string):Promise<AudioResult|undefined
     if(disk&&epoch===cacheEpoch){const value:AudioResult={...disk,loadMs:0,generateMs:0,cold:false,duration:disk.audio.length/disk.sampleRate,cacheHit:true,cacheTier:"disk",pipeline:{clickAt:0,lookupMs:0,queueMs:0,handoffAt:0,workerRoundTripMs:0,nativeBufferMs:0,diskWriteMs:0}};audioCache.set(key,value);const at=performance.now();prepareBuffer(key,value);value.pipeline!.nativeBufferMs=performance.now()-at;patch({readyRevision:(state.readyRevision??0)+1});return value;}
   }
 }
-function synthesize(text:string,voice:VoiceId,speed:number,key:string,hash:string):Promise<AudioResult>{
+function synthesize(text:string,voice:VoiceId,speed:number,key:string,hash:string,phonemes?:string):Promise<AudioResult>{
   const existing=inFlight.get(key);if(existing)return existing;
   const epoch=cacheEpoch;
-  const job=generate(text,voice,speed).then(value=>{
+  const job=generate(text,voice,speed,undefined,phonemes).then(value=>{
     const bufferAt=performance.now();
     if(epoch===cacheEpoch){
       audioCache.set(key,value);prepareBuffer(key,value);patch({readyRevision:(state.readyRevision??0)+1});
@@ -218,8 +221,17 @@ function prepareBuffer(key:string,value:AudioResult){
  if(bufferCache.peek(key)||typeof AudioBuffer==='undefined')return false;
  try{const buffer=new AudioBuffer({length:value.audio.length,sampleRate:value.sampleRate,numberOfChannels:1});buffer.copyToChannel(value.audio,0);bufferCache.set(key,{audio:value.audio,buffer});return !!bufferCache.peek(key);}catch{/* Keep PCM for retry, but never claim native readiness. */return false;}
 }
-export function speechReadiness(text:string,override?:VoiceId){const p=state.preferences;return p.consent&&p.engine==='kokoro'&&!!audioCache.peek(memoryKey(text,override??voiceForAccent(p,p.accent),p.speed==='slow'?.8:1))&&!!bufferCache.peek(memoryKey(text,override??voiceForAccent(p,p.accent),p.speed==='slow'?.8:1));}
-export function useAudioReady(text:string,voice?:VoiceId){const current=useSpeech();const [,tick]=useState(0);useEffect(()=>{if(!current.preferences.consent)return;const id=setInterval(()=>tick(v=>v+1),2000);return()=>clearInterval(id);},[current.preferences.consent]);return speechReadiness(text,voice);}
+export function speechReadiness(text:string,override?:VoiceId,phonemes?:string){
+  const p=state.preferences;
+  const key=memoryKey(text,override??voiceForAccent(p,p.accent),p.speed==='slow'?.8:1,phonemes);
+  return p.consent&&p.engine==='kokoro'&&!!audioCache.peek(key)&&!!bufferCache.peek(key);
+}
+export function useAudioReady(text:string,voice?:VoiceId,phonemes?:string){
+  const current=useSpeech();
+  const [,tick]=useState(0);
+  useEffect(()=>{if(!current.preferences.consent)return;const id=setInterval(()=>tick(v=>v+1),2000);return()=>clearInterval(id);},[current.preferences.consent]);
+  return speechReadiness(text,voice,phonemes);
+}
 export async function warmSpeechModel(){
  const p=state.preferences;if(!p.consent||!p.preload||p.engine!=='kokoro'||state.phase!=='idle'||modelReady||document.visibilityState==='hidden')return;
  if(warming)return warming;
@@ -301,6 +313,7 @@ function generate(
   voice: VoiceId,
   speed: number,
   action?:"warm",
+  phonemes?:string,
 ): Promise<AudioResult> {
   if (!worker) {
     worker = new Worker(new URL("./kokoro.worker.ts", import.meta.url), {
@@ -319,7 +332,7 @@ function generate(
   return new Promise((resolve, reject) => {
     const id = ++requestId,started=performance.now();
     pending = { id, resolve:value=>resolve({...value,pipeline:{...value.pipeline!,workerRoundTripMs:performance.now()-started}}), reject, timer: setTimeout(releaseWorker, 90000) };
-    worker!.postMessage({ id, text, voice, speed,...(action?{action}:{}) });
+    worker!.postMessage({ id, text, voice, speed, ...(action ? {action} : {}), ...(phonemes === undefined ? {} : {phonemes}) });
   });
 }
 // Read-only request identity for UI lifecycle cleanup; model/cache policy unchanged.
@@ -340,7 +353,7 @@ export function stopSpeech() {
   gain?.disconnect();
   gain = undefined;
   if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
-  patch({ phase: download && !backgroundDownload ? "downloading" : "idle", activeText: "" });
+  patch({ phase: download && !backgroundDownload ? "downloading" : "idle", activeText: "", activePhonemes: undefined });
 }
 function systemPlay(
   text: string,
@@ -425,13 +438,14 @@ export async function wakeSpeechOutput(){
  if(!state.preferences.consent||state.preferences.engine!=="kokoro"||typeof AudioContext==='undefined'||context?.state==='running')return;
  context??=new AudioContext({latencyHint:"interactive"});await context.resume();
 }
-export async function playSpeech(text: string, override?: VoiceId, options:{prepareOnly?:boolean}={}) {
+export async function playSpeech(text: string, override?: VoiceId, options:{prepareOnly?:boolean; phonemes?:string}={}) {
+  const {phonemes}=options;
   const clickStarted=performance.now();
   stopSpeech();
   const token = generation;
   patch({
     message: "",
-    phase:"generating",activeText:text,
+    phase:"generating",activeText:text,activePhonemes:phonemes,
     metrics: null,
     activeVoice:
       override ?? voiceForAccent(state.preferences, state.preferences.accent),
@@ -448,6 +462,10 @@ export async function playSpeech(text: string, override?: VoiceId, options:{prep
   }
   try {
     const prefs = state.preferences;
+    if (phonemes !== undefined && prefs.engine !== "kokoro") {
+      patch({phase:"idle",message:"语境发音未播放。系统声音无法按指定音素合成。"});
+      return;
+    }
     if (prefs.engine === "system" && !override) {
       if(options.prepareOnly){patch({phase:"idle",activeText:text,message:"系统语音不支持音频预生成；请选择 Kokoro 或直接播放系统语音。"});return;}
       patch({ activeText: text });
@@ -457,10 +475,10 @@ export async function playSpeech(text: string, override?: VoiceId, options:{prep
     const voice = override ?? voiceForAccent(prefs, prefs.accent);
     const speed = prefs.speed === "slow" ? 0.8 : 1;
     const lookupAt=performance.now();
-    const cacheKey=memoryKey(text,voice,speed);
+    const cacheKey=memoryKey(text,voice,speed,phonemes);
     // Memory hits bypass both model checks and the obsolete inference queue.
     let audio = prefs.consent ? await cachedAudio(cacheKey, "") : undefined;
-    const hash = audio ? "" : await diskKey(text,voice,speed);
+    const hash = audio ? "" : await diskKey(text,voice,speed,phonemes);
     if(!audio&&prefs.consent&&hash)audio=await cachedAudio(cacheKey,hash);
     const hasModel = audio || modelReady ? true : await modelCached();
     if (!prefs.consent || !hasModel) {
@@ -487,7 +505,7 @@ export async function playSpeech(text: string, override?: VoiceId, options:{prep
         queueMs=performance.now()-queuedAt;
         const cached=await cachedAudio(cacheKey,hash);
         if(generation!==token)return undefined;
-        return cached ?? synthesize(text,voice,speed,cacheKey,hash);
+        return cached ?? synthesize(text,voice,speed,cacheKey,hash,phonemes);
       });
     }
     if (!audio || generation !== token) return;
@@ -523,7 +541,7 @@ export async function playSpeech(text: string, override?: VoiceId, options:{prep
         engine: "kokoro",
         voice,
         language: voice.startsWith("a") ? "en-us" : "en-gb",
-        phonemizer: voice.startsWith("a") ? "en-us" : "en",
+        phonemizer: phonemes !== undefined ? "词典音素" : voice.startsWith("a") ? "en-us" : "en",
         speed,
         cacheHit: Boolean(audio.cacheHit),
         fallback: false,
@@ -550,6 +568,10 @@ export async function playSpeech(text: string, override?: VoiceId, options:{prep
   } catch (e) {
     if (generation !== token) return;
     const detail = e instanceof Error ? e.message : "AI 语音不可用。";
+    if (phonemes !== undefined) {
+      patch({phase:"idle",message:detail+" 语境发音未播放。"});
+      return;
+    }
     if(options.prepareOnly){patch({phase:"idle",activeText:text,message:detail+" 未播放，请重试或在设置选择本地系统语音。"});return;}
     try {
       systemPlay(text, token, detail + " 已切换系统本地声音。", override);

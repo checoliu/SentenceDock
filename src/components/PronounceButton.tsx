@@ -28,7 +28,7 @@ export function PronounceButton({
   const [localNotice,setLocalNotice]=useState('');
   const state = useSpeech();
   const ready=useAudioReady(word);
-  const active = state.activeText === word;
+  const active = state.activeText === word && state.activePhonemes === undefined;
   const action=speechAction(state,ready,active);
   const waiting=active&&state.phase==="generating";
   const longWait=useLongSpeechWait(waiting);

@@ -3,6 +3,7 @@ import wasmModuleUrl from "../../node_modules/onnxruntime-web/dist/ort-wasm-simd
 import wasmBinaryUrl from "../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.wasm?url";
 import { KokoroTTS, TextSplitterStream } from "kokoro-js";
 import { env } from "@huggingface/transformers";
+import { allowsContextualPhonemes } from "./contextual-phonemes";
 import {speechThreadCount} from "./runtime";
 import { MODEL_CACHE, MODEL_ROOT } from "./model";
 import { splitSpeechText, VOICES, type VoiceId } from "./preferences";
@@ -57,12 +58,16 @@ self.onmessage = async (
     text: string;
     voice: VoiceId;
     speed: number;
+    phonemes?: string;
     action?:"warm";
   }>,
 ) => {
-  const { id, text, voice, speed } = event.data;
+  const { id, text, voice, speed, phonemes } = event.data;
   try {
     if (!VOICES.some((v) => v.id === voice)) throw new Error("未知声线。");
+    if (phonemes !== undefined && !allowsContextualPhonemes(text, phonemes, voice.startsWith("a") ? "us" : "gb")) {
+      throw new Error("本地模型没有通过这条词典读音的绑定校验。");
+    }
     const start = performance.now();
     const cold = !model;
     model ??= KokoroTTS.from_pretrained("kokoro", {
@@ -78,7 +83,21 @@ self.onmessage = async (
     timing={tokenizeMs:0,inferenceMs:0,styleMs:0};
     const samples: Float32Array<ArrayBufferLike>[] = [];
     let firstChunkMs=0;
-    for (const chunk of splitSpeechText(text)) {
+    if (phonemes !== undefined) {
+      // The model tokenizer can silently discard unsupported symbols. Verify
+      // that every approved character reached the actual ONNX input tensor.
+      const expected = tts.tokenizer.model.convert_tokens_to_ids([...phonemes]);
+      const {input_ids} = tts.tokenizer(phonemes, {truncation:false});
+      const actual = Array.from(input_ids.data as BigInt64Array, Number);
+      if (expected.some(value => !Number.isInteger(value) || value === 0) ||
+          actual.length !== expected.length + 2 || actual[0] !== 0 || actual.at(-1) !== 0 ||
+          expected.some((value, index) => actual[index + 1] !== value)) {
+        throw new Error("词典音素与本地模型 tokenizer 不兼容。");
+      }
+      const result = await tts.generate_from_ids(input_ids, {voice,speed});
+      firstChunkMs = performance.now() - loaded;
+      samples.push(result.audio);
+    } else for (const chunk of splitSpeechText(text)) {
       const stream = new TextSplitterStream();
       stream.push(chunk);
       stream.close(); // kokoro-js 1.2.1 string streams do not close themselves.

@@ -37,3 +37,11 @@ it('evicts expired PCM before live LRU rows and never refills a disabled cache f
  const disabled=new PersistentAudioCache({factory:new IDBFactory(),name:'pending-disable'});const pending=disabled.put('a',audio);await disabled.setLimit(0);await pending;
  expect((await disabled.stats()).entries).toBe(0);disabled.close();
 });
+
+it('separates contextual readings from legacy spelling keys and each other', async () => {
+ const base={text:'read',voice:'af_heart',speed:1,accent:'us'};
+ const keys=await Promise.all([undefined,'ɹˈɛd','ɹˈiːd'].map(phonemes=>speechAudioKey({...base,phonemes})));
+ expect(new Set(keys).size).toBe(3);
+ expect(await speechAudioKey(base)).toBe(keys[0]);
+ expect(await speechAudioKey({...base,phonemes:'ɹˈɛd',speed:.8})).not.toBe(keys[1]);
+});

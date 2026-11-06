@@ -134,3 +134,13 @@ it('an unenabled sentence voice stays in the subtitle window without navigating 
 it('both unenabled word accents stay inside the subtitle document',async()=>{state();const {AccentPronunciation}=await import('../src/components/AccentPronunciation');const open=vi.fn();window.addEventListener('sentence-dock:open-speech-settings',open);try{render(<AccentPronunciation word="running" details={null} compact stayInWindow/>);fireEvent.click(screen.getByRole('button',{name:/running 的美音/}));fireEvent.click(screen.getByRole('button',{name:/running 的英音/}));expect(screen.getByText('本地发音未启用')).toBeTruthy();expect(open).not.toHaveBeenCalled();expect(player.playSpeech).not.toHaveBeenCalled();}finally{window.removeEventListener('sentence-dock:open-speech-settings',open);}});
 
 it('a PiP playback failure keeps its real error but offers no owner-page settings jump',()=>{state({activeText:'running',message:'Kokoro 模型缓存暂不可用，请检查声音设置。'});render(<PronounceButton word="running" stayInWindow controls={false}/>);expect(screen.getByText(/Kokoro 模型缓存暂不可用/)).toBeTruthy();expect(screen.queryByRole('button',{name:'声音设置'})).toBeNull();});
+
+it("uses the verified source IPA of the selected read variant when the user clicks an accent", async () => {
+  const { default: cases } = await import("../docs/v0322/cases.json");
+  const { AccentPronunciation } = await import("../src/components/AccentPronunciation");
+  const reading = cases.find(sample => sample.id === "read-perfect")?.reading;
+  state({ preferences: { ...DEFAULT_SPEECH, consent: true }, cached: true });
+  render(<AccentPronunciation word="read" details={null} contextReading={reading as NonNullable<Parameters<typeof AccentPronunciation>[0]["contextReading"]>} card />);
+  fireEvent.click(screen.getByRole("button", { name: /read 的美音/ }));
+  expect(player.playSpeech).toHaveBeenLastCalledWith("read", "af_heart", { phonemes: "ɹˈɛd" });
+});

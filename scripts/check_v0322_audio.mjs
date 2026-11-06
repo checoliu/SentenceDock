@@ -1,0 +1,384 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+
+const {chromium}=await import(process.env.SENTENCEDOCK_PLAYWRIGHT || 'playwright');
+const phase=process.argv[2];
+assert.ok(['before','after'].includes(phase));
+const ports=JSON.parse(await readFile('.test-tools/v0322/ports.json'));
+const base='http://127.0.0.1:'+ports[phase];
+const cases=JSON.parse(await readFile('docs/v0322/cases.json'));
+const modelFiles={'config.json':44,'tokenizer.json':3497,'tokenizer_config.json':113,'onnx/model_quantized.onnx':92361116};
+const modelHash=createHash('sha256').update(await readFile('.test-tools/models/onnx/model_quantized.onnx')).digest('hex');
+assert.equal(modelHash,'fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478');
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const context=await browser.newContext({viewport:{width:1440,height:980},reducedMotion:'reduce'});
+const report={phase,modelHash,browser:browser.version(),samples:[],anchors:[],errors:[],external:[]};
+const out='docs/v0322';
+const keepClips=new Set(['read','lead','record','present','wind']);
+const accents=[['美音','af_heart'],['英音','bf_emma']];
+const button=(p,name)=>p.getByRole('button',{name,exact:true});
+
+await context.route('**/*',route=>{
+  const url=route.request().url();
+  if(new URL(url).origin===base)return route.continue();
+  report.external.push(url);
+  return route.abort();
+});
+await context.addInitScript(origin=>{
+  if(location.origin!==origin)return;
+  window.__speechQA={requests:[],replies:[],starts:[],clicks:[],pcm:null};
+  const NativeWorker=Worker;
+  window.Worker=class extends NativeWorker {
+    constructor(url,...args){
+      super(url,...args);
+      if(!String(url).includes('kokoro.worker'))return;
+      const native=this.postMessage.bind(this);
+      this.postMessage=(job,...rest)=>{
+        window.__speechQA.requests.push({...job,at:performance.now()});
+        const sent=native(job,...rest);
+        window.__speechQA.onSend?.(job);
+        return sent;
+      };
+      this.addEventListener('message',e=>{
+        const {id,cold,loadMs,generateMs,workerTimings,error}=e.data;
+        window.__speechQA.replies.push({id,cold,loadMs,generateMs,workerTimings,error,at:performance.now()});
+      });
+    }
+  };
+  document.addEventListener('click',e=>{
+    const el=e.target.closest?.('button');
+    if(el?.matches('.accent-play')||el?.textContent==='播放并计时')window.__speechQA.clicks.push(performance.now());
+  },true);
+  const start=AudioBufferSourceNode.prototype.start;
+  AudioBufferSourceNode.prototype.start=function(...args){
+    const value=start.apply(this,args);
+    window.__speechQA.starts.push({at:performance.now(),offset:args[1]||0,sampleRate:this.buffer.sampleRate});
+    window.__speechQA.pcm=this.buffer.getChannelData(0).slice();
+    return value;
+  };
+},base);
+context.on('page',p=>p.on('pageerror',e=>report.errors.push(e.message)));
+const page=await context.newPage();
+
+async function seedModel(){
+  await page.goto(base+'/__test-model/config.json');
+  await page.evaluate(async files=>{
+    const cache=await caches.open('sentence-dock-kokoro-q8-v1');
+    for(const [file,size] of Object.entries(files)){
+      const response=await fetch('/__test-model/'+file);
+      const data=await response.arrayBuffer();
+      if(!response.ok||data.byteLength!==size)throw Error('Invalid existing local model artifact');
+      await cache.put('/speech/models/kokoro/'+file,new Response(data,{headers:{'x-sentence-dock-verified':String(size)}}));
+    }
+    localStorage.setItem('sentence-dock.speech.v1',JSON.stringify({consent:true,preload:false,cacheMB:64,usVoice:'af_heart',gbVoice:'bf_emma'}));
+  },modelFiles);
+}
+
+function wav(pcm,rate,offset) {
+  const count=pcm.length/4,trim=Math.min(count,Math.round(offset*rate));
+  const b=Buffer.alloc(44+(count-trim)*2);
+  b.write('RIFF'); b.writeUInt32LE(b.length-8,4); b.write('WAVEfmt ',8);
+  b.writeUInt32LE(16,16); b.writeUInt16LE(1,20); b.writeUInt16LE(1,22);
+  b.writeUInt32LE(rate,24); b.writeUInt32LE(rate*2,28); b.writeUInt16LE(2,32); b.writeUInt16LE(16,34);
+  b.write('data',36);b.writeUInt32LE(b.length-44,40);
+  for(let i=trim;i<count;i++)b.writeInt16LE(Math.round(Math.max(-1,Math.min(1,pcm.readFloatLE(i*4)))*32767),44+(i-trim)*2);
+  return b;
+}
+async function play(p,control,{id,word,voice,clip=false,child=false}){
+  const before=await p.evaluate(()=>({starts:window.__speechQA.starts.length,jobs:window.__speechQA.requests.length,replies:window.__speechQA.replies.length}));
+  const prepare=/^准备 /.test(await control.getAttribute('aria-label')??'');
+  if(child)await p.evaluate(()=>window.__speechQA.clicks.push(performance.now()));
+  await control.click();
+  if(prepare){
+    await p.waitForFunction(()=>[...document.querySelectorAll('.accent-play')].some(el=>el.getAttribute('data-audio-ready')==='true'&&el.getAttribute('aria-label')?.startsWith('播放 ')));
+    await control.click();
+  }
+  await p.waitForFunction(n=>window.__speechQA.starts.length>n,before.starts,{timeout:90000});
+  const actual=await p.evaluate(({jobs,replies})=>{
+    const q=window.__speechQA, a=q.pcm;
+    const bytes=new Uint8Array(a.buffer);
+    let bin='';
+    for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));
+    return {pcm:btoa(bin),frames:a.length,peak:a.reduce((max,v)=>Math.max(max,Math.abs(v)),0),
+      start:q.starts.at(-1),firstClick:q.clicks.at(-1),preparationClick:q.clicks.at(-2),jobs:q.requests.slice(jobs),replies:q.replies.slice(replies)};
+  },before);
+  const pcm=Buffer.from(actual.pcm,'base64');
+  const digest=createHash('sha256').update(pcm).digest('hex');
+  assert.ok(Number.isFinite(actual.peak)&&actual.peak>0.01&&actual.frames>2000,id+' playable PCM');
+  assert.equal(actual.start.sampleRate,24000);
+  const rec={id,word,voice,digest,measurement:child?'harness-dispatch-to-start':'click-event-to-start',samples:actual.frames,peak:actual.peak,sampleRate:actual.start.sampleRate,
+    clickToStartMs:actual.start.at-actual.firstClick,firstClickToStartMs:actual.start.at-(prepare?actual.preparationClick:actual.firstClick),
+    prepareThenPlay:prepare,newJobs:actual.jobs,replies:actual.replies};
+  if(clip){
+    const file=phase+'-'+id+'-'+voice+'.wav';
+    await writeFile(out+'/audio/'+file,wav(pcm,actual.start.sampleRate,actual.start.offset));
+    rec.wav='audio/'+file;
+  }
+  return rec;
+}
+async function app(){
+  await page.goto(base);
+  await page.locator('#source-text').fill(cases.map(c=>c.sentence).join(' '));
+  await button(page,'开始阅读').click();
+}
+async function openCard(sample){
+  const readWord=page.getByRole('button',{name:'学习单词 '+sample.word,exact:true});
+  const index=cases.filter(c=>c.word===sample.word).findIndex(c=>c.id===sample.id);
+  await readWord.nth(index).click();
+  await page.locator('.reading-mini-card .mini-meaning').first().waitFor();
+  await button(page,'展开完整词卡').click();
+  await page.locator('.core-meanings li').first().waitFor();
+  await page.waitForFunction(()=>document.querySelectorAll('.accent-play').length===2&&!document.querySelector('.accent-pair')?.textContent.includes('正在读取音标'));
+}
+async function verifyAudioBindings(){
+  const baseline=JSON.parse(await readFile(out+'/before-audio.json'));
+  assert.ok(baseline.pass);
+  const pronunciationTable=JSON.parse(await readFile('src/speech/contextual-phonemes.json'));
+  const anchorCases={'reed':'read-modal','red':'read-perfect','led':'lead-metal','wined':'wind-clock'};
+  const samples=report.samples;
+  for(const sample of cases)for(const [,voice] of accents){
+    const audio=samples.find(row=>row.id===sample.id&&row.voice===voice);
+    assert.equal(audio.newJobs.length,1);
+    assert.equal(audio.newJobs[0].text,sample.word);
+    assert.equal(audio.newJobs[0].voice,voice);
+    const region=voice.startsWith('a')?'us':'gb';
+    assert.deepEqual(audio.displayed,sample.reading[region]?[sample.reading[region].ipa]:[]);
+    if(sample.reading.status==='matched'){
+      const expected=sample.reading[region]??sample.reading.unscoped;
+      const binding=pronunciationTable.rows.find(row=>row.word===sample.word&&row.accent===expected.accent&&row.ipa===expected.ipa&&(row.sourceRecord??null)===(expected.sourceRecord??null));
+      assert.equal(audio.newJobs[0].phonemes,binding.phonemes);
+    } else {
+      assert.equal(audio.newJobs[0].phonemes,undefined);
+      const prior=baseline.samples.find(row=>row.id===sample.id&&row.voice===voice);
+      assert.equal(audio.digest,prior.digest);
+    }
+  }
+  for(const [,voice] of accents)for(const word of new Set(cases.map(row=>row.word))){
+    const old=baseline.samples.filter(row=>row.word===word&&row.voice===voice);
+    assert.equal(new Set(old.map(row=>row.digest)).size,1);
+    const current=samples.filter(row=>row.word===word&&row.voice===voice);
+    assert.equal(new Set(current.map(row=>row.digest)).size,2,word+' distinct real PCM');
+  }
+  for(const anchor of report.anchors){
+    const target=samples.find(s=>s.id===anchorCases[anchor.word]&&s.voice===anchor.voice);
+    if(target)assert.equal(anchor.digest,target.digest,anchor.id+' independent reference');
+    if(anchor.word==='read'){
+      assert.equal(anchor.newJobs.length,1);
+      assert.equal(anchor.newJobs[0].phonemes,undefined);
+    }
+  }
+}
+const past=()=>cases.find(c=>c.id==='read-perfect');
+const present=()=>cases.find(c=>c.id==='read-modal');
+const us=p=>p.getByRole('button',{name:/read 的美音$/});
+const gb=p=>p.getByRole('button',{name:/read 的英音$/});
+async function checkBrowser(){
+  const shots='docs/screenshots/v0322';
+  await mkdir(shots,{recursive:true});
+  report.browserChecks={viewports:[]};
+  await page.goto(base);
+  for(const width of [320,390,768,1100,1440]){
+    await page.setViewportSize({width,height:960});
+    await button(page,'学习单词 read').nth(1).click();
+    const mini=page.locator('.reading-mini-card');
+    await mini.getByText('美 /ɹɛd/ · 英 /ɹɛd/',{exact:true}).waitFor();
+    await mini.locator('.mini-audio > summary').click();
+    assert.equal(await mini.locator('.accent-play[data-speech-mode=contextual]').count(),2);
+    if(width===390){
+      const result=await play(page,us(mini),{id:'reading-mini-past',word:'read',voice:'af_heart'});
+      assert.equal(result.digest,report.replay.digest);
+      report.browserChecks.mini=result;
+      await page.screenshot({path:shots+'/mini-390.png'});
+    }
+    await button(page,'展开完整词卡').click();
+    await page.locator('.core-meanings li').first().waitFor();
+    await page.waitForFunction(()=>document.querySelectorAll('.accent-play[data-speech-mode=contextual] .ipa-reading').length===2);
+    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+    assert.equal(overflow,false);
+    report.browserChecks.viewports.push({width,overflow,ipa:await page.locator('.accent-play .ipa-reading').allTextContents()});
+    await page.screenshot({path:shots+'/full-'+width+'.png'});
+    await button(page,'关闭单词卡片').click();
+  }
+  // Schedule cancellation immediately after the real Worker receives its job.
+  await openCard(past());
+  await page.locator('.more-learning > summary').click();
+  await page.getByLabel('单词发音语速').selectOption('slow');
+  const cancelledAt=await page.evaluate(()=>{
+    const q=window.__speechQA;
+    q.onSend=job=>{
+      if(job.speed!==.8)return;
+      q.onSend=undefined;
+      queueMicrotask(()=>document.querySelector('[aria-label="关闭单词卡片"]').click());
+    };
+    return {starts:q.starts.length,replies:q.replies.length};
+  });
+  await us(page).click();
+  await page.waitForFunction(n=>window.__speechQA.replies.length>n,cancelledAt.replies);
+  assert.equal(await page.evaluate(()=>window.__speechQA.starts.length),cancelledAt.starts);
+  report.browserChecks.cancelledAfterSend=true;
+  // Race two voices while a slow reading is still in the real inference queue.
+  await openCard(present());
+  const race=await page.evaluate(()=>{
+    const q=window.__speechQA;
+    q.onSend=job=>{
+      if(job.voice!=='af_heart'||job.speed!==.8)return;
+      q.onSend=undefined;
+      queueMicrotask(()=>document.querySelector('.accent-play[aria-label$="的英音"]').click());
+    };
+    return {starts:q.starts.length,jobs:q.requests.length};
+  });
+  await us(page).click();
+  await page.waitForFunction(n=>window.__speechQA.starts.length>n,race.starts);
+  const rapid=await page.evaluate(({jobs,starts})=>({
+    voices:window.__speechQA.requests.slice(jobs).map(({voice,speed,phonemes})=>({voice,speed,phonemes})),
+    starts:window.__speechQA.starts.length-starts,
+  }),race);
+  assert.deepEqual(rapid,{voices:['af_heart','bf_emma'].map(voice=>({voice,speed:.8,phonemes:'ɹˈiːd'})),starts:1});
+  report.browserChecks.rapidAccentSwitch=rapid;
+  await page.locator('.more-learning > summary').click();
+  await page.getByLabel('单词发音语速').selectOption('normal');
+  await button(page,'关闭单词卡片').click();
+  await checkSubtitle(shots);
+
+  const profile=await mkdtemp(join(tmpdir(),'sd-v0322-zoom-'));
+  try{
+    await mkdir(join(profile,'Default'),{recursive:true});
+    await writeFile(join(profile,'Default/Preferences'),JSON.stringify({partition:{default_zoom_level:{x:Math.log(2)/Math.log(1.2)}}}));
+    const zoom=await chromium.launchPersistentContext(profile,{channel:'chrome',headless:true,viewport:null,args:['--window-size=1440,1100']});
+    try {
+      await zoom.route('**/*',route=>{
+        if(new URL(route.request().url()).origin===base)return route.continue();
+        report.external.push(route.request().url());
+        return route.abort();
+      });
+      const p=zoom.pages()[0];
+      p.on('pageerror',e=>report.errors.push(e.message));
+      await p.goto(base);
+      await p.locator('#source-text').fill(past().sentence);
+      await button(p,'开始阅读').click();
+      await button(p,'学习单词 read').click();
+      await button(p,'展开完整词卡').click();
+      await p.waitForFunction(()=>document.querySelectorAll('.accent-play[data-speech-mode=contextual] .ipa-reading').length===2);
+      const metrics=await p.evaluate(()=>({dpr:devicePixelRatio,width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth}));
+      assert.equal(metrics.dpr,2);
+      assert.equal(metrics.overflow,false);
+      report.browserChecks.zoom=metrics;
+      await p.locator('.accent-pair').scrollIntoViewIfNeeded();
+      const cdp=await zoom.newCDPSession(p);
+      await writeFile(shots+'/zoom200.png',Buffer.from((await cdp.send('Page.captureScreenshot')).data,'base64'));
+    }finally{await zoom.close();}
+  }finally{await rm(profile,{recursive:true,force:true});}
+}
+async function checkSubtitle(shots){
+  await context.addInitScript(({origin,sentence})=>{
+    if(location.origin!==origin||!navigator.mediaDevices)return;
+    navigator.mediaDevices.getDisplayMedia=async()=>{
+      const canvas=document.createElement('canvas');
+      canvas.width=1280;canvas.height=720;
+      const draw=()=>{
+        const ctx=canvas.getContext('2d');
+        ctx.fillStyle='#173b30';ctx.fillRect(0,0,1280,720);
+        ctx.font='46px Arial';ctx.textAlign='center';ctx.fillStyle='#fff';
+        ctx.fillText(sentence,640,620);
+      };
+      draw();
+      const stream=canvas.captureStream(4),timer=setInterval(draw,250);
+      const track=stream.getVideoTracks()[0],stop=track.stop.bind(track);
+      track.stop=()=>{clearInterval(timer);stop();};
+      return stream;
+    };
+  },{origin:base,sentence:past().sentence});
+  await page.reload();
+  await button(page,'字幕学习').click();
+  await button(page,'开始共享画面').click();
+  const created=context.waitForEvent('page');
+  await button(page,'开启独立悬浮窗').click();
+  const pip=await created;
+  await button(pip,'展开独立悬浮窗').click();
+  await button(pip,'学习字幕单词 read').waitFor({timeout:45000});
+  assert.equal((await pip.locator('.mini-sentence').innerText()).trim(),past().sentence);
+  await button(pip,'学习字幕单词 read').click();
+  await pip.locator('.mini-audio > summary').click();
+  await pip.waitForFunction(()=>document.querySelectorAll('.accent-play[data-speech-mode=contextual] .ipa-reading').length===2);
+  const playback=await play(page,us(pip),{id:'native-pip-read',word:'read',voice:'af_heart',child:true});
+  assert.equal(playback.digest,report.replay.digest);
+  report.browserChecks.nativePiP=playback;
+  await pip.locator('.mini-audio').scrollIntoViewIfNeeded();
+  await pip.screenshot({path:shots+'/native-pip.png'});
+  await button(pip,'收藏单词').click();
+  await button(pip,'已收藏').waitFor();
+  const closed=pip.waitForEvent('close');
+  await button(pip,'关闭独立悬浮窗').click();
+  await closed;
+  await button(page,'停止共享').click();
+  await button(page,'阅读空间').click();
+  await page.getByRole('tab',{name:'字幕摘录',exact:true}).click();
+  await button(page,past().sentence).first().click();
+  await button(page,'学习字幕单词 read').click();
+  await page.waitForFunction(()=>document.querySelectorAll('.accent-play[data-speech-mode=contextual] .ipa-reading').length===2);
+  const subtitle=await play(page,gb(page),{id:'subtitle-history-read',word:'read',voice:'bf_emma'});
+  assert.equal(subtitle.digest,report.samples.find(s=>s.id==='read-perfect'&&s.voice==='bf_emma').digest);
+  report.browserChecks.subtitle=subtitle;
+  await page.screenshot({path:shots+'/subtitle.png'});
+  await page.reload();
+  await button(page,'我的词库').click();
+  const saved=page.locator('.collection-card').filter({has:button(page,'read')});
+  await saved.waitFor();
+  report.browserChecks.persisted=(await saved.locator('blockquote').innerText()).trim();
+  assert.equal(report.browserChecks.persisted,past().sentence);
+}
+
+try {
+  await mkdir(out+'/audio',{recursive:true});
+  await seedModel();
+  await app();
+  for(const sample of cases){
+    await openCard(sample);
+    for(const [accent,voice] of accents){
+      const control=page.getByRole('button',{name:new RegExp(sample.word+' 的'+accent+'$')});
+      const record=await play(page,control,{id:sample.id,word:sample.word,voice,clip:keepClips.has(sample.word)});
+      const displayed=await control.locator('.ipa-reading').allTextContents();
+      report.samples.push({...record,displayed,pronunciationState:await control.getAttribute('data-pronunciation-state')});
+    }
+    await button(page,'关闭单词卡片').click();
+  }
+  await openCard(cases.find(c=>c.id==='read-perfect'));
+  const readUS=page.getByRole('button',{name:/read 的美音$/});
+  report.replay=await play(page,readUS,{id:'memory-read-perfect',word:'read',voice:'af_heart'});
+  await button(page,'关闭单词卡片').click();
+  await page.reload();
+  await openCard(cases.find(c=>c.id==='read-perfect'));
+  report.reload=await play(page,readUS,{id:'disk-read-perfect',word:'read',voice:'af_heart'});
+  assert.equal(report.reload.digest,report.replay.digest);
+  assert.deepEqual(report.replay.newJobs,[]);
+  assert.deepEqual(report.reload.newJobs,[]);
+  if(phase==='after'){
+    await button(page,'关闭单词卡片').click();
+    await openCard(cases.find(c=>c.id==='read-modal'));
+    report.reloadPresent=await play(page,readUS,{id:'disk-read-modal',word:'read',voice:'af_heart'});
+    assert.notEqual(report.reloadPresent.digest,report.reload.digest);
+    assert.deepEqual(report.reloadPresent.newJobs,[]);
+    await page.goto(base+'/tts-perf.html');
+    for(const word of ['reed','red','led','wined','read'])for(const [,voice] of accents){
+      await page.getByLabel('测试文本',{exact:true}).fill(word);
+      await page.getByLabel('测试声线',{exact:true}).selectOption(voice);
+      report.anchors.push(await play(page,button(page,'播放并计时'),{id:'reference-'+word,word,voice}));
+      await button(page,'停止').click();
+    }
+    await verifyAudioBindings();
+    await checkBrowser();
+  }
+  assert.deepEqual(report.errors,[]);
+  assert.deepEqual(report.external,[]);
+  report.pass=true;
+} catch(error) {
+  report.failure=error.stack;
+  process.exitCode=1;
+} finally {
+  await browser.close();
+  await writeFile(out+'/'+phase+'-audio.json',JSON.stringify(report,null,2)+'\n');
+}
+console.log({phase,samples:report.samples.length,pass:report.pass,failure:report.failure});

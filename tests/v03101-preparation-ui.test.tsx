@@ -38,3 +38,17 @@ it('keeps download facts visible before consent and puts cache limits behind a d
  fireEvent.click(screen.getByText('离线与缓存说明'));expect(disclosure.open).toBe(true);expect(screen.getByText(/清理缓存后可能需要重新下载/)).toBeTruthy();
  expect(player.enableKokoro).not.toHaveBeenCalled();expect(screen.getByRole('button',{name:'允许下载并自动准备'})).toBeTruthy();expect(screen.getByRole('button',{name:'暂不启用'})).toBeTruthy();
 });
+
+it('reports the contextual cache instead of an already prepared standalone word',async()=>{
+ const {default:samples}=await import('../docs/v0322/cases.json');
+ const reading=samples.find(sample=>sample.id==='read-perfect')?.reading as Parameters<typeof LocalSpeechPreparation>[0]['contextReading'];
+ state.preferences={...DEFAULT_SPEECH,consent:true,preload:false};
+ state.cached=true;
+ player.useAudioReady.mockImplementation((_word,_voice,phonemes)=>phonemes===undefined);
+ const view=render(<LocalSpeechPreparation word="read" contextReading={reading}/>);
+ expect(screen.queryByText('本地发音已就绪')).toBeNull();
+ expect(screen.getByText('点击喇叭生成或播放语境发音')).toBeTruthy();
+ player.useAudioReady.mockImplementation((_word,_voice,phonemes)=>phonemes==='ɹˈɛd');
+ view.rerender(<LocalSpeechPreparation word="read" contextReading={reading}/>);
+ expect(screen.getByText('本地发音已就绪')).toBeTruthy();
+});

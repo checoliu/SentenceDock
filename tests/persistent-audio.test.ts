@@ -1,5 +1,5 @@
-import {expect,it} from 'vitest';
-import {IDBFactory} from 'fake-indexeddb';
+import {expect,it,vi} from 'vitest';
+import {IDBFactory,IDBObjectStore} from 'fake-indexeddb';
 import {PersistentAudioCache,speechAudioKey} from '../src/speech/persistent-audio';
 const audio={audio:new Float32Array([.1,.2]),sampleRate:24000};
 it('persists across instances, uses bounded LRU and leaves learning data separate',async()=>{
@@ -44,4 +44,41 @@ it('separates contextual readings from legacy spelling keys and each other', asy
  expect(new Set(keys).size).toBe(3);
  expect(await speechAudioKey(base)).toBe(keys[0]);
  expect(await speechAudioKey({...base,phonemes:'ɹˈɛd',speed:.8})).not.toBe(keys[1]);
+});
+
+it('avoids deleting missing keys while retaining expiry cleanup',async()=>{
+ let now=0;
+ const cache=new PersistentAudioCache({factory:new IDBFactory(),name:'miss-cleanup',now:()=>now,ttl:10});
+ const remove=vi.spyOn(IDBObjectStore.prototype,'delete');
+ try{
+  expect(await cache.get('absent')).toBeUndefined();
+  expect(remove).not.toHaveBeenCalled();
+  await cache.put('expired',audio);
+  now=11;
+  expect(await cache.get('expired')).toBeUndefined();
+  expect(remove.mock.calls).toEqual([['expired'],['expired']]);
+  expect((await cache.stats()).entries).toBe(0);
+ }finally{remove.mockRestore();cache.close();}
+});
+
+it('removes a corrupt orphan whose stored value is undefined',async()=>{
+ const factory=new IDBFactory();
+ const cache=new PersistentAudioCache({factory,name:'orphan-value'});
+ expect(await cache.get('missing')).toBeUndefined();
+ const db=await new Promise<IDBDatabase>((resolve,reject)=>{
+  const open=factory.open('orphan-value');
+  open.onsuccess=()=>resolve(open.result);open.onerror=()=>reject(open.error);
+ });
+ try{
+  const tx=db.transaction('audio','readwrite');
+  const done=new Promise<void>((resolve,reject)=>{tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error);});
+  tx.objectStore('audio').put(undefined,'orphan');
+  await done;
+  expect(await cache.get('orphan')).toBeUndefined();
+  const keys=await new Promise<IDBValidKey[]>((resolve,reject)=>{
+   const read=db.transaction('audio','readonly').objectStore('audio').getAllKeys();
+   read.onsuccess=()=>resolve(read.result);read.onerror=()=>reject(read.error);
+  });
+  expect(keys).toEqual([]);
+ }finally{db.close();cache.close();}
 });

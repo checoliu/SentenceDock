@@ -7,6 +7,8 @@ import {join} from 'node:path';
 const {chromium}=await import(process.env.SENTENCEDOCK_PLAYWRIGHT || 'playwright');
 const phase=process.argv[2];
 assert.ok(['before','after'].includes(phase));
+const profile=Boolean(process.env.SD_QA_SPEECH_PROFILE);
+if(profile)assert.ok(process.env.SD_QA_OUT,'Set a dedicated output directory for speech profiling.');
 const ports=JSON.parse(await readFile(process.env.SD_QA_PORTS || '.test-tools/v0322/ports.json'));
 const build=process.env.SD_QA_BUILD || phase;
 const base='http://127.0.0.1:'+ports[build];
@@ -39,9 +41,24 @@ await context.route('**/*',route=>{
   report.external.push(url);
   return route.abort();
 });
-await context.addInitScript(origin=>{
+await context.addInitScript(({origin,profile})=>{
   if(location.origin!==origin)return;
-  window.__speechQA={requests:[],replies:[],starts:[],clicks:[],resumes:[],pcm:null};
+  window.__speechQA={requests:[],replies:[],starts:[],clicks:[],resumes:[],pcm:null,cacheOps:[],longTasks:[]};
+  if(profile){
+    new PerformanceObserver(list=>window.__speechQA.longTasks.push(...list.getEntries().map(e=>e.duration))).observe({type:'longtask',buffered:true});
+    for(const operation of ['get','getAll','delete']){
+      const invoke=IDBObjectStore.prototype[operation];
+      IDBObjectStore.prototype[operation]=function(...args){
+        const request=invoke.apply(this,args);
+        if(this.transaction.db.name==='sentence-dock-audio-v1'&&(operation!=='getAll'||this.name==='audio'&&args[0]!==undefined)){
+          const record={operation,store:this.name,at:performance.now()};
+          window.__speechQA.cacheOps.push(record);
+          request.addEventListener('success',()=>{record.doneAt=performance.now();},{once:true});
+        }
+        return request;
+      };
+    }
+  }
   const NativeWorker=Worker;
   window.Worker=class extends NativeWorker {
     constructor(url,...args){
@@ -79,7 +96,7 @@ await context.addInitScript(origin=>{
     window.__speechQA.pcm=this.buffer.getChannelData(0).slice();
     return value;
   };
-},base);
+},{origin:base,profile});
 context.on('page',p=>p.on('pageerror',e=>report.errors.push(e.message)));
 const page=await context.newPage();
 
@@ -108,7 +125,7 @@ function wav(pcm,rate,offset) {
   return b;
 }
 async function play(p,control,{id,word,voice,clip=false,child=false}){
-  const before=await p.evaluate(()=>({starts:window.__speechQA.starts.length,jobs:window.__speechQA.requests.length,replies:window.__speechQA.replies.length,resumes:window.__speechQA.resumes.length}));
+  const before=await p.evaluate(()=>({starts:window.__speechQA.starts.length,jobs:window.__speechQA.requests.length,replies:window.__speechQA.replies.length,resumes:window.__speechQA.resumes.length,cacheOps:window.__speechQA.cacheOps.length}));
   const prepare=/^准备 /.test(await control.getAttribute('aria-label')??'');
   if(child)await p.evaluate(()=>window.__speechQA.clicks.push(performance.now()));
   await control.click();
@@ -117,13 +134,13 @@ async function play(p,control,{id,word,voice,clip=false,child=false}){
     await control.click();
   }
   await p.waitForFunction(n=>window.__speechQA.starts.length>n,before.starts,{timeout:90000});
-  const actual=await p.evaluate(({jobs,replies,resumes})=>{
+  const actual=await p.evaluate(({jobs,replies,resumes,cacheOps})=>{
     const q=window.__speechQA, a=q.pcm;
     const bytes=new Uint8Array(a.buffer);
     let bin='';
     for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));
     return {pcm:btoa(bin),timeOrigin:performance.timeOrigin,frames:a.length,peak:a.reduce((max,v)=>Math.max(max,Math.abs(v)),0),
-      start:q.starts.at(-1),firstClick:q.clicks.at(-1),preparationClick:q.clicks.at(-2),jobs:q.requests.slice(jobs),replies:q.replies.slice(replies),resumes:q.resumes.slice(resumes)};
+      start:q.starts.at(-1),firstClick:q.clicks.at(-1),preparationClick:q.clicks.at(-2),jobs:q.requests.slice(jobs),replies:q.replies.slice(replies),resumes:q.resumes.slice(resumes),cacheOps:q.cacheOps.slice(cacheOps)};
   },before);
   const pcm=Buffer.from(actual.pcm,'base64');
   const digest=createHash('sha256').update(pcm).digest('hex');
@@ -144,6 +161,7 @@ async function play(p,control,{id,word,voice,clip=false,child=false}){
       onnxStartAt:onnxStart,onnxEndAt:onnxEnd,pcmReplyAt:actual.replies[0]?.at,scheduledAt:actual.start.at,audioContextRunningAt:actual.start.running.at,
       previousAudioContextState:actual.start.running.before,resumes:actual.resumes,inferenceMs:actual.replies[0]?.workerTimings?.inferenceMs},
     prepareThenPlay:prepare,newJobs:actual.jobs,replies:actual.replies};
+  if(profile)rec.cacheOps=actual.cacheOps.filter(op=>op.at<=actual.start.at);
   if(clip){
     const file=phase+'-'+id+'-'+voice+'.wav';
     await writeFile(out+'/audio/'+file,wav(pcm,actual.start.sampleRate,actual.start.offset));
@@ -476,11 +494,26 @@ async function checkCitationForms(words){
     for(const [accent,voice] of accents){
       const control=page.getByRole('button',{name:new RegExp(word+' 的'+accent+'$')});
       await page.evaluate(()=>window.__speechQA.audioContext.suspend());
+      let visibility;
+      if(process.env.SD_QA_BACKGROUND){
+        await sourcePage.bringToFront();
+        // Some isolated headless sessions report both tabs as visible.
+        const hidden=await page.waitForFunction(()=>document.hidden,null,{timeout:800}).then(()=>true,error=>{
+          if(error.name!=='TimeoutError')throw error;
+          return false;
+        });
+        const background=await page.evaluate(()=>({visibility:document.visibilityState,focus:document.hasFocus()}));
+        await page.bringToFront();
+        const returned=await page.evaluate(()=>({visibility:document.visibilityState,focus:document.hasFocus()}));
+        if(process.env.SD_QA_REQUIRE_HIDDEN)assert.equal(hidden,true);
+        assert.equal(returned.focus,true);
+        visibility={background,returned,hiddenObserved:hidden};
+      }
       const replay=await play(page,control,{id:'resume-'+word,word,voice});
       assert.deepEqual(replay.newJobs,[]);
       assert.ok(replay.timeline.resumes.some(event=>event.before==='suspended'&&event.state==='running'));
       assert.equal(replay.digest,report.samples.find(row=>row.word===word&&row.voice===voice).digest);
-      (report.memoryReplays??=[]).push(replay);
+      (report.memoryReplays??=[]).push({...replay,...(visibility?{visibility}:{})});
     }
     await button(page,'关闭单词卡片').click();
   }
@@ -564,10 +597,56 @@ async function checkNewContext(){
   }
 }
 
+async function checkSpeechProfile(){
+  const inputs=[
+    {kind:'word',text:'beautiful'},
+    {kind:'word',text:'schedule'},
+    {kind:'sentence',text:'I realized that learning English could be interesting.'},
+    {kind:'sentence',text:'For all our scientific advances, we still have a lot to learn.'},
+    {kind:'sentence',text:'When the rain stopped, we walked through the quiet streets and talked about the stories we had read.'},
+  ];
+  const perf=base+'/tts-perf.html';
+  await page.goto(perf);
+  const cdp=await context.newCDPSession(page);
+  const heaps=async()=>{await cdp.send('HeapProfiler.collectGarbage');return (await cdp.send('Runtime.getHeapUsage')).usedSize;};
+  report.profile={samples:[],heapStart:await heaps(),longTasks:[]};
+  async function speak(input,voice,tier){
+    await page.getByLabel('测试文本',{exact:true}).fill(input.text);
+    await page.getByLabel('测试声线',{exact:true}).selectOption(voice);
+    const row=await play(page,button(page,'播放并计时'),{id:input.kind+'-'+tier,word:input.text,voice});
+    await page.waitForFunction(()=>document.querySelector('[aria-label="计时记录"]')?.textContent.includes('"phase": "playing"'));
+    const displayed=JSON.parse(await page.getByLabel('计时记录').textContent());
+    assert.equal(displayed.diagnostic.engine,'kokoro');
+    assert.equal(displayed.diagnostic.voice,voice);
+    assert.equal(displayed.metrics.cacheTier,tier);
+    assert.equal(row.newJobs.length,tier==='none'?1:0);
+    const base=report.profile.samples.find(s=>s.tier==='none'&&s.word===input.text&&s.voice===voice);
+    if(base)assert.equal(row.digest,base.digest);
+    report.profile.samples.push({...row,kind:input.kind,tier,metrics:displayed.metrics,diagnostic:displayed.diagnostic});
+    await button(page,'停止').click();
+  }
+  for(const input of inputs)for(const [,voice] of accents){
+    await speak(input,voice,'none');
+    await speak(input,voice,'memory');
+  }
+  await page.waitForFunction(()=>{
+    const data=document.querySelector('[aria-label="计时记录"]')?.textContent;
+    return data&&JSON.parse(data).stats?.disk?.entries===10;
+  });
+  report.profile.longTasks.push(...await page.evaluate(()=>window.__speechQA.longTasks));
+  await page.reload();
+  for(const input of [inputs[0],inputs.at(-1)])for(const [,voice] of accents)await speak(input,voice,'disk');
+  report.profile.longTasks.push(...await page.evaluate(()=>window.__speechQA.longTasks));
+  report.profile.heapEnd=await heaps();
+  await page.screenshot({path:out+'/speech-profile.png'});
+}
+
 try {
   await mkdir(out+'/audio',{recursive:true});
   await seedModel();
-  if(process.env.SD_QA_CONTEXT_NEW){
+  if(profile&&process.env.SD_QA_PROFILE_ONLY){
+    await checkSpeechProfile();
+  }else if(process.env.SD_QA_CONTEXT_NEW){
     await checkNewContext();
   }else if(process.env.SD_QA_PENDING_CHECK){
     await checkPendingPronunciation();

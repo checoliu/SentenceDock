@@ -1,0 +1,74 @@
+{
+  "phase": "after",
+  "modelHash": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+  "browser": "156.0.8078.48",
+  "samples": [],
+  "anchors": [],
+  "errors": [],
+  "external": [],
+  "pending": {
+    "disabled": true,
+    "mode": "pending",
+    "settled": {
+      "id": "settled-contextual-read",
+      "word": "read",
+      "voice": "af_heart",
+      "digest": "793ebde6f6b5d940a5e1f7f9a32847d8fa5403abd776594508e7d9ac98b95aaf",
+      "measurement": "click-event-to-start",
+      "samples": 28200,
+      "peak": 0.4924600422382355,
+      "sampleRate": 24000,
+      "clickToStartMs": 2263.985000014305,
+      "firstClickToStartMs": 2263.985000014305,
+      "timeline": {
+        "clickAt": 447.5900000333786,
+        "workerRequestAt": 466.75999999046326,
+        "onnxStartAt": 1238.52001953125,
+        "onnxEndAt": 2706.77001953125,
+        "pcmReplyAt": 2707.195000052452,
+        "scheduledAt": 2711.5750000476837,
+        "audioContextRunningAt": 462.7350000143051,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 462.7350000143051,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1468.25
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 1,
+          "text": "read",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "ɹˈɛd",
+          "at": 466.75999999046326
+        }
+      ],
+      "replies": [
+        {
+          "id": 1,
+          "cold": true,
+          "loadMs": 701.9449999332428,
+          "generateMs": 1478.5350000858307,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.4799998998641968,
+            "inferenceMs": 1468.25,
+            "styleMs": 9.46999990940094,
+            "inferenceStartedAt": 1793978891191.66,
+            "inferenceFinishedAt": 1793978892659.91,
+            "pcmMs": 0.2749999761581421,
+            "preprocessMs": 0.06500029563903809
+          },
+          "at": 2707.195000052452
+        }
+      ]
+    }
+  },
+  "pass": true
+}

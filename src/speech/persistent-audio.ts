@@ -32,11 +32,16 @@ export class PersistentAudioCache {
  async get(key:string):Promise<CachedPCM|undefined>{
   if(!this.limit)return;
   const db=await this.db(),tx=db.transaction(['audio','meta'],'readwrite'),done=finished(tx);
-  const [row,meta]=await Promise.all([request(tx.objectStore('audio').get(key)),request(tx.objectStore('meta').get(key))]);
+  // The exact-key array distinguishes a missing row from a stored undefined.
+  const [rows,meta]=await Promise.all([request(tx.objectStore('audio').getAll(key,1)),request(tx.objectStore('meta').get(key))]);
+  const row=rows[0];
   const valid=meta&&this.now()-meta.created<=this.ttl&&row?.audio instanceof ArrayBuffer&&row.audio.byteLength===meta.bytes&&row.sampleRate===24000&&row.audio.byteLength>0&&row.audio.byteLength<=this.limit&&row.audio.byteLength%4===0;
   let value:CachedPCM|undefined;
   if(valid){const audio=new Float32Array(row.audio);if(audio.every(Number.isFinite)){value={audio,sampleRate:row.sampleRate};tx.objectStore('meta').put({...meta,lastUsed:this.now()});}}
-  if(!value){tx.objectStore('audio').delete(key);tx.objectStore('meta').delete(key);}
+  if(!value){
+   if(rows.length)tx.objectStore('audio').delete(key);
+   if(meta!==undefined)tx.objectStore('meta').delete(key);
+  }
   await done;return value;
  }
  async put(key:string,value:CachedPCM){

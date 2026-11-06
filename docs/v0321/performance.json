@@ -1,0 +1,101 @@
+{
+  "browser": "156.0.8078.48",
+  "conditions": "Same local static handler, Chrome and samples. Cold is the first lookup in a fresh browser context. Hot is the same word and sentence with a warm result cache. OS cache is retained. No audio or OCR work overlaps the benchmark.",
+  "ids": [
+    "lead-metal",
+    "record-verb",
+    "present-gift",
+    "object-verb",
+    "read-perfect",
+    "wind-clock",
+    "live-verb",
+    "use-noun",
+    "bank-deposit",
+    "recorded-perfect"
+  ],
+  "errors": [],
+  "external": [],
+  "modes": {
+    "contextual": {
+      "before": {
+        "cold": {
+          "n": 10,
+          "p50": 75.74500000476837,
+          "p95": 78.86000001430511,
+          "max": 78.86000001430511
+        },
+        "hot": {
+          "n": 50,
+          "p50": 1.065000057220459,
+          "p95": 3.3450000286102295,
+          "max": 3.4800000190734863
+        },
+        "gcHeapBytes": 20599636,
+        "longTasks": {
+          "n": 0,
+          "max": 0
+        }
+      },
+      "after": {
+        "cold": {
+          "n": 10,
+          "p50": 77.08500003814697,
+          "p95": 84.85000002384186,
+          "max": 84.85000002384186
+        },
+        "hot": {
+          "n": 50,
+          "p50": 1.1100000143051147,
+          "p95": 3.509999990463257,
+          "max": 3.8000000715255737
+        },
+        "gcHeapBytes": 20728164,
+        "longTasks": {
+          "n": 0,
+          "max": 0
+        }
+      }
+    },
+    "neutral": {
+      "before": {
+        "cold": {
+          "n": 10,
+          "p50": 75.96000003814697,
+          "p95": 82.9099999666214,
+          "max": 82.9099999666214
+        },
+        "hot": {
+          "n": 50,
+          "p50": 1.0299999713897705,
+          "p95": 3.2799999713897705,
+          "max": 3.4450000524520874
+        },
+        "gcHeapBytes": 20592632,
+        "longTasks": {
+          "n": 0,
+          "max": 0
+        }
+      },
+      "after": {
+        "cold": {
+          "n": 10,
+          "p50": 74.86000001430511,
+          "p95": 82.38999998569489,
+          "max": 82.38999998569489
+        },
+        "hot": {
+          "n": 50,
+          "p50": 1.0099999904632568,
+          "p95": 3.2050000429153442,
+          "max": 3.4800000190734863
+        },
+        "gcHeapBytes": 20620640,
+        "longTasks": {
+          "n": 0,
+          "max": 0
+        }
+      }
+    }
+  },
+  "pass": true
+}

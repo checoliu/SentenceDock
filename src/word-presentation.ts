@@ -1,3 +1,4 @@
+import {contextualMatch} from './contextual-match';
 import{classifySourceCategory}from'./source-category';
 import{rankReviewedContext}from'./context-ranking';
 import {correctedSourceSense,type SenseCorrection} from './sense-corrections';
@@ -103,12 +104,15 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  rankMeanings(evidenceGroups,cleaned,candidatePos);
  const evidenceSemanticGroups=semanticSenseGroups(evidenceGroups);
  const semanticGroups=semanticSenseGroups(groups);
- const precision=rankReviewedContext(precisionMeanings(query,evidenceGroups),query,sentence,sourceFacts.sourceRecords,cleaned);
+ const baselinePrecision=rankReviewedContext(precisionMeanings(query,evidenceGroups),query,sentence,sourceFacts.sourceRecords,cleaned);
  // With attested lowercase pronoun + capitalized collision, do not let a
  // nominal use or chemical/name entry displace the ordinary pronoun.
- if(pronounCaseCollision&&valid.some(e=>normalizeWord(e.word)===key&&e.word!==key))precision.core.sort((a,b)=>Number(b.pos==='pron')-Number(a.pos==='pron'));
+ if(pronounCaseCollision&&valid.some(e=>normalizeWord(e.word)===key&&e.word!==key))baselinePrecision.core.sort((a,b)=>Number(b.pos==='pron')-Number(a.pos==='pron'));
+ const match=contextualMatch(baselinePrecision,query,sentence,cleaned,inflections);
+ const precision=match?.precision??baselinePrecision;
+ const contextMatch=match&&{pos:match.pos,reading:match.reading,senseMatched:match.senseMatched};
  const grammarNotes=[...new Set(evidenceGroups.flatMap(g=>g.senses.filter(s=>s.categoryHeading||s.usageDescription).map(usageNoteText)))];
- return {grammarNotes,...sourceFacts,evidenceGroups,evidenceSemanticGroups,query,headword:query.trim(),groups,semanticGroups,precision,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,context:evidence.kind==='uncertain'?null:evidence,candidatePos};
+ return {grammarNotes,...sourceFacts,evidenceGroups,evidenceSemanticGroups,query,headword:query.trim(),groups,semanticGroups,precision,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,contextMatch,context:evidence.kind==='uncertain'?null:evidence,candidatePos:match?.pos??candidatePos};
 }
 export function hasExtendedLearning(details:WordDetails|null){return !!details?.entries.some(e=>e.forms.length||e.related.length||e.phrases?.length||e.senses.some(s=>s.synonyms.length||s.antonyms.length||s.derived.length||s.frames.length));}
 

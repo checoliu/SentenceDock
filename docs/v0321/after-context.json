@@ -1,0 +1,655 @@
+{
+  "baseline": "d2757ecbc475966518832693171d7774048339fe",
+  "phase": "after",
+  "total": 40,
+  "required": 29,
+  "uncertainty": 10,
+  "totals": {
+    "correct": 29,
+    "reasonable-abstention": 10,
+    "incorrect": 0,
+    "missing-evidence": 1
+  },
+  "results": [
+    {
+      "id": "lead-guide",
+      "word": "lead",
+      "sentence": "She will lead the visitors to the gallery.",
+      "kind": "required",
+      "pos": "verb",
+      "meaning": "带领；引导；引路",
+      "shown": {
+        "us": null,
+        "gb": null,
+        "unscoped": "/ˈliːd/"
+      },
+      "warn": false,
+      "senseMatched": true,
+      "outcome": "correct"
+    },
+    {
+      "id": "lead-metal",
+      "word": "lead",
+      "sentence": "The counterweight is made of lead.",
+      "kind": "required",
+      "pos": "noun",
+      "meaning": "铅",
+      "shown": {
+        "us": "/lɛd/",
+        "gb": "/lɛd/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": true,
+      "outcome": "correct"
+    },
+    {
+      "id": "lead-pos-alone",
+      "word": "lead",
+      "sentence": "They will lead it.",
+      "kind": "uncertain",
+      "pos": "verb",
+      "meaning": "带领；引导；引路",
+      "shown": {
+        "us": null,
+        "gb": null,
+        "unscoped": null
+      },
+      "warn": true,
+      "senseMatched": false,
+      "outcome": "reasonable-abstention"
+    },
+    {
+      "id": "lead-gap",
+      "word": "lead",
+      "sentence": "We will lead the group through the east gate.",
+      "kind": "gap",
+      "pos": "verb",
+      "meaning": "带领；引导；引路",
+      "shown": {
+        "us": null,
+        "gb": null,
+        "unscoped": "/ˈliːd/"
+      },
+      "warn": false,
+      "senseMatched": true,
+      "outcome": "missing-evidence"
+    },
+    {
+      "id": "record-noun",
+      "word": "record",
+      "sentence": "The record is incomplete.",
+      "kind": "required",
+      "pos": "noun",
+      "meaning": "最高纪录",
+      "shown": {
+        "us": "/ˈɹɛk.ɚd/",
+        "gb": "/ˈɹɛk.ɔːd/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "record-verb",
+      "word": "record",
+      "sentence": "We will record the interview tomorrow.",
+      "kind": "required",
+      "pos": "verb",
+      "meaning": "记录",
+      "shown": {
+        "us": "/ɹɪˈkɔɹd/",
+        "gb": "/ɹɪˈkɔːd/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "present-gift",
+      "word": "present",
+      "sentence": "She wrapped a birthday present for her sister.",
+      "kind": "required",
+      "pos": "noun",
+      "meaning": "礼物",
+      "shown": {
+        "us": null,
+        "gb": null,
+        "unscoped": "/ˈprɛzənt/"
+      },
+      "warn": false,
+      "senseMatched": true,
+      "outcome": "correct"
+    },
+    {
+      "id": "present-verb",
+      "word": "present",
+      "sentence": "They will present the results on Monday.",
+      "kind": "required",
+      "pos": "verb",
+      "meaning": "展出；展示；展览；演示；示范",
+      "shown": {
+        "us": "/pɹɪˈzɛnt/",
+        "gb": "/pɹɪˈzɛnt/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "object-noun",
+      "word": "object",
+      "sentence": "The object is heavier than it looks.",
+      "kind": "required",
+      "pos": "noun",
+      "meaning": "客体；对象；物体；目标",
+      "shown": {
+        "us": "/ˈɑb.d͡ʒɛkt/",
+        "gb": "/ˈɒb.d͡ʒɛkt/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "object-verb",
+      "word": "object",
+      "sentence": "I will object to that proposal.",
+      "kind": "required",
+      "pos": "verb",
+      "meaning": "反对；拒绝",
+      "shown": {
+        "us": "/əbˈd͡ʒɛkt/",
+        "gb": "/əbˈd͡ʒɛkt/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "read-modal",
+      "word": "read",
+      "sentence": "I will read the report tonight.",
+      "kind": "required",
+      "pos": "verb",
+      "meaning": "看；读；阅读",
+      "shown": {
+        "us": "/ɹid/",
+        "gb": "/ɹiːd/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "read-perfect",
+      "word": "read",
+      "sentence": "We have already read the report.",
+      "kind": "required",
+      "pos": "verb",
+      "meaning": "看；读；阅读",
+      "shown": {
+        "us": "/ɹɛd/",
+        "gb": "/ɹɛd/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "read-ambiguous",
+      "word": "read",
+      "sentence": "They read the report.",
+      "kind": "uncertain",
+      "pos": "verb",
+      "meaning": "看；读；阅读",
+      "shown": {
+        "us": null,
+        "gb": null,
+        "unscoped": null
+      },
+      "warn": true,
+      "senseMatched": false,
+      "outcome": "reasonable-abstention"
+    },
+    {
+      "id": "read-repeated",
+      "word": "read",
+      "sentence": "I will read what you have already read.",
+      "kind": "uncertain",
+      "pos": "verb",
+      "meaning": "看；读；阅读",
+      "shown": {
+        "us": null,
+        "gb": null,
+        "unscoped": null
+      },
+      "warn": true,
+      "senseMatched": false,
+      "outcome": "reasonable-abstention"
+    },
+    {
+      "id": "wind-air",
+      "word": "wind",
+      "sentence": "The wind was blowing across the dunes.",
+      "kind": "required",
+      "pos": "noun",
+      "meaning": "气流；风",
+      "shown": {
+        "us": "/ˈwɪnd/",
+        "gb": "/ˈwɪnd/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": true,
+      "outcome": "correct"
+    },
+    {
+      "id": "wind-clock",
+      "word": "wind",
+      "sentence": "She will wind the old clock.",
+      "kind": "required",
+      "pos": "verb",
+      "meaning": "上发条",
+      "shown": {
+        "us": null,
+        "gb": null,
+        "unscoped": "/waɪnd/"
+      },
+      "warn": false,
+      "senseMatched": true,
+      "outcome": "correct"
+    },
+    {
+      "id": "wind-unspecified",
+      "word": "wind",
+      "sentence": "I will wind it.",
+      "kind": "uncertain",
+      "pos": "verb",
+      "meaning": "卷绕；弯曲；盘绕",
+      "shown": {
+        "us": null,
+        "gb": null,
+        "unscoped": null
+      },
+      "warn": true,
+      "senseMatched": false,
+      "outcome": "reasonable-abstention"
+    },
+    {
+      "id": "close-door",
+      "word": "close",
+      "sentence": "You must close the door before dusk.",
+      "kind": "required",
+      "pos": "verb",
+      "meaning": "关；关上；关闭；闭",
+      "shown": {
+        "us": "/ˈkloʊ̯z/",
+        "gb": "/ˈkləʊz/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "close-distance",
+      "word": "close",
+      "sentence": "It is close to the station.",
+      "kind": "uncertain",
+      "pos": "verb",
+      "meaning": "关；关上；关闭；闭",
+      "shown": {
+        "us": null,
+        "gb": null,
+        "unscoped": null
+      },
+      "warn": true,
+      "senseMatched": false,
+      "outcome": "reasonable-abstention"
+    },
+    {
+      "id": "live-verb",
+      "word": "live",
+      "sentence": "They will live near the coast next year.",
+      "kind": "required",
+      "pos": "verb",
+      "meaning": "住；居住于",
+      "shown": {
+        "us": null,
+        "gb": null,
+        "unscoped": "/ˈlɪv/"
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "live-adjective",
+      "word": "live",
+      "sentence": "This is a live broadcast.",
+      "kind": "uncertain",
+      "pos": "adj",
+      "meaning": "实况播送的；实况转播的；现场直播的",
+      "shown": {
+        "us": null,
+        "gb": null,
+        "unscoped": null
+      },
+      "warn": true,
+      "senseMatched": false,
+      "outcome": "reasonable-abstention"
+    },
+    {
+      "id": "use-noun",
+      "word": "use",
+      "sentence": "The use of tablets is optional.",
+      "kind": "required",
+      "pos": "noun",
+      "meaning": "作用；功能；机能",
+      "shown": {
+        "us": "/jus/",
+        "gb": "/juːs/",
+        "unscoped": "/(j)ɪu̯s/"
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "use-verb",
+      "word": "use",
+      "sentence": "We will use a different map.",
+      "kind": "required",
+      "pos": "verb",
+      "meaning": "用, 使用, 应用",
+      "shown": {
+        "us": "/juz/",
+        "gb": "/juːz/",
+        "unscoped": "/(j)ɪu̯z/"
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "run-exercise",
+      "word": "run",
+      "sentence": "I will run around the park before breakfast.",
+      "kind": "required",
+      "pos": "verb",
+      "meaning": "奔跑；跑；跑步",
+      "shown": {
+        "us": "/ɹʌn/",
+        "gb": "/ɹʌn/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "run-manager",
+      "word": "run",
+      "sentence": "They run the business together.",
+      "kind": "uncertain",
+      "pos": "verb",
+      "meaning": "奔跑；跑；跑步",
+      "shown": {
+        "us": "/ɹʌn/",
+        "gb": "/ɹʌn/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "reasonable-abstention"
+    },
+    {
+      "id": "learn-knowledge",
+      "word": "learn",
+      "sentence": "She will learn the basics this term.",
+      "kind": "required",
+      "pos": "verb",
+      "meaning": "习得",
+      "shown": {
+        "us": "/lɝn/",
+        "gb": "/lɜːn/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "learn-news",
+      "word": "learn",
+      "sentence": "I was surprised to learn that the bridge had closed.",
+      "kind": "uncertain",
+      "pos": "verb",
+      "meaning": "习得",
+      "shown": {
+        "us": "/lɝn/",
+        "gb": "/lɜːn/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "reasonable-abstention"
+    },
+    {
+      "id": "bank-river",
+      "word": "bank",
+      "sentence": "We sat on the river bank beside the reeds.",
+      "kind": "required",
+      "pos": "noun",
+      "meaning": "岸；河边",
+      "shown": {
+        "us": "/ˈbæŋk/",
+        "gb": "/ˈbæŋk/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": true,
+      "outcome": "correct"
+    },
+    {
+      "id": "bank-deposit",
+      "word": "bank",
+      "sentence": "They went to the bank to deposit their pay.",
+      "kind": "required",
+      "pos": "noun",
+      "meaning": "存放款金融机构；银行",
+      "shown": {
+        "us": "/ˈbæŋk/",
+        "gb": "/ˈbæŋk/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": true,
+      "outcome": "correct"
+    },
+    {
+      "id": "bank-ambiguous",
+      "word": "bank",
+      "sentence": "I stopped at the bank.",
+      "kind": "uncertain",
+      "pos": "noun",
+      "meaning": "岸；河边",
+      "shown": {
+        "us": "/ˈbæŋk/",
+        "gb": "/ˈbæŋk/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "reasonable-abstention"
+    },
+    {
+      "id": "hold-hand",
+      "word": "hold",
+      "sentence": "I hold the book in my left hand.",
+      "kind": "required",
+      "pos": "verb",
+      "meaning": "抓，拿，持",
+      "shown": {
+        "us": "/hoʊld/",
+        "gb": "/həʊld/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "preserve-fruit",
+      "word": "preserve",
+      "sentence": "The fruit preserve is sweet.",
+      "kind": "required",
+      "pos": "noun",
+      "meaning": "果酱",
+      "shown": {
+        "us": "/pɹəˈzɝv/",
+        "gb": "/pɹəˈzɜːv/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "beside-preposition",
+      "word": "beside",
+      "sentence": "Put the chair beside the window.",
+      "kind": "required",
+      "pos": "prep",
+      "meaning": "在旁边",
+      "shown": {
+        "us": "/bɪˈsaɪd/",
+        "gb": "/bɪˈsaɪd/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "she-capital",
+      "word": "She",
+      "sentence": "She will call tomorrow.",
+      "kind": "required",
+      "pos": "pron",
+      "meaning": "她。",
+      "shown": {
+        "us": "/ʃi/",
+        "gb": "/ʃiː/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "him-object",
+      "word": "him",
+      "sentence": "Please show him the map.",
+      "kind": "required",
+      "pos": "pron",
+      "meaning": "他（he 的宾格）",
+      "shown": {
+        "us": "/ˈhɪm/",
+        "gb": "/ˈhɪm/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "recorded-perfect",
+      "word": "recorded",
+      "sentence": "We have already recorded the interview.",
+      "kind": "required",
+      "pos": "verb",
+      "meaning": "记录",
+      "shown": {
+        "us": "/ɹəˈkɔɹdɪd/",
+        "gb": "/ɹɪˈkɔːdɪd/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "closed-perfect",
+      "word": "closed",
+      "sentence": "They have already closed the gate.",
+      "kind": "required",
+      "pos": "verb",
+      "meaning": "关；关上；关闭；闭",
+      "shown": {
+        "us": "/kloʊzd/",
+        "gb": "/kləʊzd/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "closed-adjective",
+      "word": "closed",
+      "sentence": "The closed door was painted blue.",
+      "kind": "required",
+      "pos": "adj",
+      "meaning": "关；关着的；关闭的；闭合的",
+      "shown": {
+        "us": "/kloʊzd/",
+        "gb": "/kləʊzd/",
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "led-perfect",
+      "word": "led",
+      "sentence": "They have already led the visitors outside.",
+      "kind": "required",
+      "pos": "verb",
+      "meaning": "带领；引导；引路",
+      "shown": {
+        "us": "/lɛd/",
+        "gb": null,
+        "unscoped": null
+      },
+      "warn": false,
+      "senseMatched": false,
+      "outcome": "correct"
+    },
+    {
+      "id": "lead-hyphen",
+      "word": "lead",
+      "sentence": "The lead-free solder is on the shelf.",
+      "kind": "uncertain",
+      "pos": "noun",
+      "meaning": "领先",
+      "shown": {
+        "us": null,
+        "gb": null,
+        "unscoped": null
+      },
+      "warn": true,
+      "senseMatched": false,
+      "outcome": "reasonable-abstention"
+    }
+  ]
+}

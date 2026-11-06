@@ -130,7 +130,7 @@ export function WordEditor({
   }, [selection.word, selection.sentence, lookup, attempt]);
   useEffect(()=>{if(result&&!manualMeaning.current){const automatic=dictionaryMeaning(result,details,selection.sentence);setMeaning(automatic);setOrigin(automatic?"dictionary":"manual");setDictionarySource(dictionaryCitation(result,details,selection.sentence));}},[result,details,selection.sentence]);
   async function save() {
-    if (!lemma.trim() || savingRef.current || busy) return;
+    if (!lemma.trim() || savingRef.current || busy || awaitingAutomaticContext) return;
     // A fast save may precede passive autofill effects; derive the same sourced default here.
     const defaultMeaning=!manualMeaning.current&&result?dictionaryMeaning(result,details,selection.sentence):undefined;
     const savedOrigin=defaultMeaning?"dictionary":origin;
@@ -172,6 +172,7 @@ export function WordEditor({
     finally{savingRef.current=false;setSaving(false);}
   }
   const model=buildWordPresentation(result,details,selection.sentence,existing?.meaningOrigin!=="dictionary"?existing?.meaning:undefined);
+  const awaitingAutomaticContext=!!result&&!!selection.sentence.trim()&&!details&&!detailsError&&!manualMeaning.current;
   const verifiedLemma=suggestedLemma(model);
   useEffect(()=>{if(result&&details&&!manualLemma.current&&!existing)setLemma(verifiedLemma??normalizeWord(selection.word));},[verifiedLemma,result,details,existing,selection.word]);
   const groups=model.groups,learningDetails=model.details;
@@ -200,13 +201,14 @@ export function WordEditor({
         <div className="word-topline"><span className="collection-state">{existing?'已收藏':'未收藏'}</span></div>
         <h2>{selection.word}</h2>
         {formNote&&<p className="word-form-note">{formNote}</p>}
-        <AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} unconfirmed card onPrepareRequested={()=>setPreparationRequest(n=>n+1)}/>
+        <AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} contextReading={model.contextMatch?.reading} unconfirmed card onPrepareRequested={()=>setPreparationRequest(n=>n+1)}/>
         <LocalSpeechPreparation word={selection.word} request={preparationRequest}/>
         {loading&&<p role="status" className="lookup-state">正在读取本机词典…</p>}
         {error&&<div role="alert"><p>{error}</p><button type="button" className="text-button" onClick={()=>setAttempt(n=>n+1)}>重试词典</button></div>}
         {!loading&&!error&&model.missingChinese&&<p className="missing-meaning">未收录可靠中文释义，请手动填写。</p>}
         {(groups.length>0||model.manual.trim()||savedMeaning)&&<section className={"knowledge-section chinese-definitions"+(groups.some(g=>g.senses.some(s=>s.gloss.length>28))||groups.reduce((n,g)=>n+g.senses.length,0)>5?" dense-definitions":"")} aria-label="离线词典结果">
           <h3>中文释义</h3>
+          {model.contextMatch?.senseMatched&&<small className="knowledge-note">原句匹配义项已靠前</small>}
           {model.manual.trim()&&<div className="saved-chinese"><strong>我的释义</strong><p>{model.manual}</p></div>}
           {savedMeaning&&<details className="saved-chinese" aria-label="已保存的学习释义"><DisclosureSummary>已保存释义</DisclosureSummary><p>{savedMeaning}</p></details>}
           <div className="core-meanings">{primaryGroups.map(renderMeaningGroup)}</div>
@@ -256,7 +258,7 @@ export function WordEditor({
       </div>
       <footer className="word-card-footer" role="group" aria-label="词卡操作">
         {saveFailure&&<p role="alert" className="word-save-error">{saveFailure}</p>}
-        <button className="button primary" disabled={busy||saving} aria-busy={saving} type="submit"><Icon name={existing?'check':'plus'} size={18}/>{saving?'保存中…':existing?'保存修改':'收藏到词库'}</button>
+        <button className="button primary" disabled={busy||saving||awaitingAutomaticContext} aria-busy={saving} type="submit"><Icon name={existing?'check':'plus'} size={18}/>{saving?'保存中…':existing?'保存修改':'收藏到词库'}</button>
       </footer>
     </form>
   );

@@ -1,0 +1,552 @@
+{
+  "phase": "after",
+  "browser": "156.0.8078.48",
+  "errors": [],
+  "external": [],
+  "recovery": {
+    "crash": 1183.960000038147,
+    "first": {
+      "id": 4,
+      "action": "recognize",
+      "host": 2,
+      "requestAt": 1556.7350000143051,
+      "crop": {
+        "x": 344,
+        "y": 555,
+        "width": 591,
+        "height": 86,
+        "videoWidth": 1280,
+        "videoHeight": 720,
+        "time": 0.771516,
+        "marker": 1
+      },
+      "width": 1182,
+      "height": 172,
+      "bytes": 813216,
+      "replyAt": 1592.7050000429153,
+      "text": "She went to the hospital.\n",
+      "confidence": 96,
+      "timing": {
+        "encodeMs": 1.975000023841858,
+        "inferenceMs": 33.9300000667572,
+        "transferMs": 0.9049999713897705
+      }
+    },
+    "firstCropCoversTargetInk": false,
+    "target": {
+      "marker": 2,
+      "ink": [
+        {
+          "left": 252.099609375,
+          "right": 1026.955078125,
+          "top": 577.966796875,
+          "bottom": 619.259765625
+        }
+      ],
+      "expected": "Children are running beside the river."
+    },
+    "held": {
+      "id": 2,
+      "action": "locate",
+      "host": 2,
+      "requestAt": 1284.4700000286102,
+      "crop": {
+        "x": 0,
+        "y": 288,
+        "width": 1280,
+        "height": 396,
+        "videoWidth": 1280,
+        "videoHeight": 720,
+        "time": 0.771516,
+        "marker": 1
+      },
+      "width": 1600,
+      "height": 495,
+      "bytes": 3168000,
+      "replyAt": 1365.1650000810623,
+      "text": "She went to the hospital.\n",
+      "lines": [
+        {
+          "text": "She went to the hospital.\n",
+          "confidence": 96,
+          "x": 29.875,
+          "y": 72.92929292929293,
+          "width": 40.1875,
+          "height": 10.707070707070706
+        }
+      ],
+      "confidence": 95,
+      "timing": {
+        "encodeMs": 4.395000100135803,
+        "inferenceMs": 76.21499991416931,
+        "transferMs": 1.4900000095367432
+      }
+    },
+    "captionAfterFirst": "She went to the hospital.",
+    "firstComplete": {
+      "id": 6,
+      "action": "recognize",
+      "host": 2,
+      "requestAt": 1872.835000038147,
+      "crop": {
+        "x": 213,
+        "y": 555,
+        "width": 852,
+        "height": 86,
+        "videoWidth": 1280,
+        "videoHeight": 720,
+        "time": 1.273136,
+        "marker": 2
+      },
+      "width": 1600,
+      "height": 162,
+      "bytes": 1036800,
+      "replyAt": 1915.5299999713898,
+      "text": "Children are running beside the river.\n",
+      "confidence": 95,
+      "timing": {
+        "encodeMs": 1.8949999809265137,
+        "inferenceMs": 40.74500000476837,
+        "transferMs": 0.8899999856948853
+      }
+    },
+    "completeCropCovered": true,
+    "recoveredMs": 746.960000038147,
+    "caption": "Children are running beside the river."
+  },
+  "suite": [
+    {
+      "id": "short",
+      "lines": [
+        "We can learn together."
+      ],
+      "marker": 3,
+      "ink": [
+        {
+          "left": 405.8203125,
+          "right": 871.30078125,
+          "top": 578.50390625,
+          "bottom": 619.259765625
+        }
+      ],
+      "expected": "We can learn together.",
+      "first": {
+        "id": 10,
+        "action": "recognize",
+        "host": 2,
+        "requestAt": 2856.7050000429153,
+        "crop": {
+          "x": 213,
+          "y": 555,
+          "width": 852,
+          "height": 86,
+          "videoWidth": 1280,
+          "videoHeight": 720,
+          "time": 2.275225,
+          "marker": 3
+        },
+        "width": 1600,
+        "height": 162,
+        "bytes": 1036800,
+        "replyAt": 2886.975000023842,
+        "text": "We can learn together.\n",
+        "confidence": 95,
+        "timing": {
+          "encodeMs": 2.2100000381469727,
+          "inferenceMs": 27.985000014305115,
+          "transferMs": 0.8849999904632568
+        }
+      },
+      "firstCropCovered": true,
+      "complete": true,
+      "actual": {
+        "text": "We can learn together.",
+        "at": 2898.649999976158
+      },
+      "latencyMs": 607.1749999523163
+    },
+    {
+      "id": "long",
+      "lines": [
+        "Careful readers notice small details in every sentence."
+      ],
+      "marker": 4,
+      "ink": [
+        {
+          "left": 74.7138671875,
+          "right": 1204.3408203125,
+          "top": 577.966796875,
+          "bottom": 619.259765625
+        }
+      ],
+      "expected": "Careful readers notice small details in every sentence.",
+      "first": {
+        "id": 13,
+        "action": "recognize",
+        "host": 2,
+        "requestAt": 3415.195000052452,
+        "crop": {
+          "x": 36,
+          "y": 555,
+          "width": 1207,
+          "height": 86,
+          "videoWidth": 1280,
+          "videoHeight": 720,
+          "time": 2.776164,
+          "marker": 4
+        },
+        "width": 1600,
+        "height": 114,
+        "bytes": 729600,
+        "replyAt": 3464.360000014305,
+        "text": "Careful readers notice small details in every sentence.\n",
+        "confidence": 96,
+        "timing": {
+          "encodeMs": 1.899999976158142,
+          "inferenceMs": 47.200000047683716,
+          "transferMs": 0.9450000524520874
+        }
+      },
+      "firstCropCovered": true,
+      "complete": true,
+      "actual": {
+        "text": "Careful readers notice small details in every sentence.",
+        "at": 3482.264999985695
+      },
+      "latencyMs": 583.2300000190735
+    },
+    {
+      "id": "two-lines",
+      "lines": [
+        "The children read their letters,",
+        "then walked across the park."
+      ],
+      "marker": 5,
+      "ink": [
+        {
+          "left": 325.5224609375,
+          "right": 952.2431640625,
+          "top": 528.50390625,
+          "bottom": 567.025390625
+        },
+        {
+          "left": 339.884765625,
+          "right": 937.751953125,
+          "top": 578.50390625,
+          "bottom": 618.6796875
+        }
+      ],
+      "expected": "The children read their letters, then walked across the park.",
+      "first": {
+        "id": 16,
+        "action": "recognize",
+        "host": 2,
+        "requestAt": 3923.685000061989,
+        "crop": {
+          "x": 213,
+          "y": 506,
+          "width": 852,
+          "height": 134,
+          "videoWidth": 1280,
+          "videoHeight": 720,
+          "time": 3.277452,
+          "marker": 5
+        },
+        "width": 1600,
+        "height": 252,
+        "bytes": 1612800,
+        "replyAt": 3989.8799999952316,
+        "text": "The children read their letters,\nthen walked across the park.\n",
+        "confidence": 95,
+        "timing": {
+          "encodeMs": 2.7300000190734863,
+          "inferenceMs": 63.39999997615814,
+          "transferMs": 0.6150000095367432
+        }
+      },
+      "firstCropCovered": true,
+      "complete": true,
+      "actual": {
+        "text": "The children read their letters, then walked across the park.",
+        "at": 3998.389999985695
+      },
+      "latencyMs": 515.8650000095367
+    },
+    {
+      "id": "three-lines",
+      "lines": [
+        "The train arrived early.",
+        "We found two empty seats.",
+        "The journey was quiet."
+      ],
+      "marker": 6,
+      "ink": [
+        {
+          "left": 406.5830078125,
+          "right": 871.3330078125,
+          "top": 478.50390625,
+          "bottom": 519.259765625
+        },
+        {
+          "left": 356.96484375,
+          "right": 920.15625,
+          "top": 527.966796875,
+          "bottom": 569.259765625
+        },
+        {
+          "left": 403.7900390625,
+          "right": 874.1259765625,
+          "top": 578.50390625,
+          "bottom": 619.259765625
+        }
+      ],
+      "expected": "The train arrived early. We found two empty seats. The journey was quiet.",
+      "first": {
+        "id": 19,
+        "action": "recognize",
+        "host": 2,
+        "requestAt": 4438.080000042915,
+        "crop": {
+          "x": 318,
+          "y": 456,
+          "width": 641,
+          "height": 185,
+          "videoWidth": 1280,
+          "videoHeight": 720,
+          "time": 3.778577,
+          "marker": 6
+        },
+        "width": 1282,
+        "height": 370,
+        "bytes": 1897360,
+        "replyAt": 4522.495000004768,
+        "text": "The train arrived early.\nWe found two empty seats.\nThe journey was quiet.\n",
+        "confidence": 95,
+        "timing": {
+          "encodeMs": 3.715000033378601,
+          "inferenceMs": 80.64499998092651,
+          "transferMs": 1.0950000286102295
+        }
+      },
+      "firstCropCovered": true,
+      "complete": true,
+      "actual": {
+        "text": "The train arrived early. We found two empty seats. The journey was quiet.",
+        "at": 4531.445000052452
+      },
+      "latencyMs": 532.8200000524521
+    },
+    {
+      "id": "near-edges",
+      "lines": [
+        "They carried the small wooden boxes across the narrow bridge."
+      ],
+      "fontSize": 42,
+      "marker": 7,
+      "ink": [
+        {
+          "left": 4.88330078125,
+          "right": 1273.12744140625,
+          "top": 579.935546875,
+          "bottom": 618.8388671875
+        }
+      ],
+      "expected": "They carried the small wooden boxes across the narrow bridge.",
+      "first": {
+        "id": 21,
+        "action": "recognize",
+        "host": 2,
+        "requestAt": 4879.950000047684,
+        "crop": {
+          "x": 0,
+          "y": 456,
+          "width": 1280,
+          "height": 185,
+          "videoWidth": 1280,
+          "videoHeight": 720,
+          "time": 4.278854,
+          "marker": 7
+        },
+        "width": 1600,
+        "height": 231,
+        "bytes": 1478400,
+        "replyAt": 4938.455000042915,
+        "text": "They carried the small wooden boxes across the narrow bridge.\n",
+        "confidence": 95,
+        "timing": {
+          "encodeMs": 2.25,
+          "inferenceMs": 56.19500005245209,
+          "transferMs": 3
+        }
+      },
+      "firstCropCovered": true,
+      "complete": true,
+      "actual": {
+        "text": "They carried the small wooden boxes across the narrow bridge.",
+        "at": 4947.600000023842
+      },
+      "latencyMs": 415.89999997615814
+    },
+    {
+      "id": "long-word",
+      "lines": [
+        "Good communication helps every team."
+      ],
+      "marker": 8,
+      "ink": [
+        {
+          "left": 225.22265625,
+          "right": 1053.853515625,
+          "top": 577.966796875,
+          "bottom": 619.259765625
+        }
+      ],
+      "expected": "Good communication helps every team.",
+      "first": {
+        "id": 24,
+        "action": "recognize",
+        "host": 2,
+        "requestAt": 5406.784999966621,
+        "crop": {
+          "x": 186,
+          "y": 456,
+          "width": 906,
+          "height": 185,
+          "videoWidth": 1280,
+          "videoHeight": 720,
+          "time": 4.778675,
+          "marker": 8
+        },
+        "width": 1600,
+        "height": 327,
+        "bytes": 2092800,
+        "replyAt": 5454.1900000572205,
+        "text": "Good communication helps every team.\n",
+        "confidence": 95,
+        "timing": {
+          "encodeMs": 2.600000023841858,
+          "inferenceMs": 44.75499999523163,
+          "transferMs": 1.09499990940094
+        }
+      },
+      "firstCropCovered": true,
+      "complete": true,
+      "actual": {
+        "text": "Good communication helps every team.",
+        "at": 5464.045000076294
+      },
+      "latencyMs": 516.1800000667572
+    },
+    {
+      "id": "punctuation",
+      "lines": [
+        "Wait, please! Is this the right train?"
+      ],
+      "marker": 9,
+      "ink": [
+        {
+          "left": 275.474609375,
+          "right": 1002.677734375,
+          "top": 578.181640625,
+          "bottom": 619.259765625
+        }
+      ],
+      "expected": "Wait, please! Is this the right train?",
+      "first": {
+        "id": 27,
+        "action": "recognize",
+        "host": 2,
+        "requestAt": 5905.600000023842,
+        "crop": {
+          "x": 236,
+          "y": 556,
+          "width": 805,
+          "height": 85,
+          "videoWidth": 1280,
+          "videoHeight": 720,
+          "time": 5.279814,
+          "marker": 9
+        },
+        "width": 1600,
+        "height": 169,
+        "bytes": 1081600,
+        "replyAt": 5946.865000009537,
+        "text": "Wait, please! Is this the right train?\n",
+        "confidence": 95,
+        "timing": {
+          "encodeMs": 2.384999990463257,
+          "inferenceMs": 38.83500003814697,
+          "transferMs": 0.9049999713897705
+        }
+      },
+      "firstCropCovered": true,
+      "complete": true,
+      "actual": {
+        "text": "Wait, please! Is this the right train?",
+        "at": 5964.5
+      },
+      "latencyMs": 500.2300000190735
+    },
+    {
+      "id": "continuous-long",
+      "lines": [
+        "The young students finished their work before the bell rang."
+      ],
+      "marker": 10,
+      "ink": [
+        {
+          "left": 13.880859375,
+          "right": 1264.03515625,
+          "top": 577.966796875,
+          "bottom": 619.259765625
+        }
+      ],
+      "expected": "The young students finished their work before the bell rang.",
+      "first": {
+        "id": 29,
+        "action": "recognize",
+        "host": 2,
+        "requestAt": 6400.6050000190735,
+        "crop": {
+          "x": 0,
+          "y": 555,
+          "width": 1280,
+          "height": 86,
+          "videoWidth": 1280,
+          "videoHeight": 720,
+          "time": 5.780455,
+          "marker": 10
+        },
+        "width": 1600,
+        "height": 108,
+        "bytes": 691200,
+        "replyAt": 6452.0650000572205,
+        "text": "The young students finished their work before the bell rang.\n",
+        "confidence": 95,
+        "timing": {
+          "encodeMs": 1.8799999952316284,
+          "inferenceMs": 49.52500009536743,
+          "transferMs": 0.7200000286102295
+        }
+      },
+      "firstCropCovered": true,
+      "complete": true,
+      "actual": {
+        "text": "The young students finished their work before the bell rang.",
+        "at": 6464.825000047684
+      },
+      "latencyMs": 500.0750000476837
+    }
+  ],
+  "tracks": [
+    [
+      "ended"
+    ]
+  ],
+  "history": {
+    "short": 1,
+    "recovered": 1,
+    "clipped": 0
+  },
+  "pass": true
+}

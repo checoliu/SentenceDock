@@ -15,12 +15,14 @@ export interface OcrEngine {
   terminate(): Promise<unknown>;
   available?(): boolean;
 }
+type ReadFrame = (region: CropRegion) => { image: HTMLCanvasElement; black: boolean; signature?: string; pixels?: Uint8ClampedArray };
 export interface CaptureDependencies {
   request(): Promise<MediaStream>;
   attach(stream: MediaStream): Promise<void>;
   detach(): void;
   createOcr(signal: AbortSignal,onStage?:(stage:string)=>void): Promise<OcrEngine>;
-  frame(region: CropRegion): { image: HTMLCanvasElement; black: boolean; signature?: string;pixels?:Uint8ClampedArray };
+  frame: ReadFrame;
+  snapshot?(): Promise<{ frame: ReadFrame; release(): void }>;
   isSelf(stream: MediaStream): boolean;
   watchFrames?(region:()=>CropRegion,changed:()=>void):()=>void;
 }
@@ -288,18 +290,29 @@ export class CaptureSession {
     let confirmSoon=false;
     const current=()=>token===this.generation&&revision===this.revision&&this.state.phase==="live";
     let image: HTMLCanvasElement | undefined;
+    let snapshot: Awaited<ReturnType<NonNullable<CaptureDependencies["snapshot"]>>> | undefined;
+    const releaseSnapshot=()=>{snapshot?.release();snapshot=undefined;};
     try {
       if (this.stream && this.deps.isSelf(this.stream))
         throw new Error("检测到自身网页，请停止并重新选择共享源。");
+      const frameAt=Date.now();
+      if(this.autoLocate&&this.deps.snapshot){
+        // The video can advance while the Worker is finding the subtitle box.
+        const snapshotStart=performance.now();
+        snapshot=await this.deps.snapshot();
+        timing.cropMs+=performance.now()-snapshotStart;
+        if(!current())return;
+      }
+      const frameFrom=snapshot?.frame??this.deps.frame;
       if(this.autoLocate){
         // Probe outside the old ROI too: an unchanged first line can gain a second line.
         // The shared surface includes browser/page chrome and letterboxing, not
         // just a full-bleed video. Compare a second bounded band unless a
         // candidate matches the existing lock.
-        const bands=[{x:5,y:40,width:90,height:55},{x:5,y:10,width:90,height:45}];
+        const bands=[{x:0,y:40,width:100,height:55},{x:0,y:10,width:100,height:45}];
         let candidates:TextLine[]=[];
         for(const [index,search] of bands.entries()){
-          const cropStart=performance.now(),scan=this.deps.frame(search);timing.cropMs+=performance.now()-cropStart;
+          const cropStart=performance.now(),scan=frameFrom(search);timing.cropMs+=performance.now()-cropStart;
           try{
             const unchanged=!!scan.signature&&scan.signature===this.locationSignature;
             if(index===0&&this.locator.status().locked&&unchanged&&started-this.lastLocateAt<6000)break;
@@ -315,9 +328,10 @@ export class CaptureSession {
           if(region){this.region=region;this.update({region,trackingNotice:this.locator.status().locked?'字幕区域已锁定；手动拖动可停止跟踪。':'发现字幕候选，正在确认；可手动调整。'});}
         }else if(started-this.lastLocateAt<500){this.locator.update([]);this.update({trackingNotice:'未找到可靠字幕；请核对预览或手动框选。'});}
       }
-      const cropStart=performance.now(),sampledAt=Date.now();
-      const frame = this.deps.frame(this.region);timing.cropMs+=performance.now()-cropStart;
+      const cropStart=performance.now(),sampledAt=snapshot?frameAt:Date.now();
+      const frame = frameFrom(this.region);timing.cropMs+=performance.now()-cropStart;
       image = frame.image;
+      releaseSnapshot();
       if (frame.black) {
         this.cached=null;this.locationSignature='';
         if(this.autoLocate){this.locator.update([]);this.update({trackingNotice:"当前画面不可见，未确认锁定；保留原区域。"});}
@@ -365,6 +379,7 @@ export class CaptureSession {
         });
       } else this.update({ notice: "字幕未变化；冻结后可点击单词。" });
     } catch (error) {
+      releaseSnapshot();
       if (token !== this.generation || revision !== this.revision) return;
       if(error instanceof OcrFailure&&error.code!=='image'&&error.code!=='stopped'){
         if(this.recoveries++<1){await this.retryOcr();}
@@ -379,6 +394,7 @@ export class CaptureSession {
         image.width = 0;
         image.height = 0;
       }
+      releaseSnapshot();
       timing.totalMs=performance.now()-clock;timing.discarded=!current();
       if(token===this.generation){this.timings.push(timing);this.timings=this.timings.slice(-120);}
       if (token === this.generation) {this.running = false;if(this.state.ocrStatus==="recognizing")this.update({ocrStatus:this.muted?"paused":"ready"});}

@@ -79,36 +79,51 @@ export function browserCapture(
             (t as CaptureTrack).getCaptureHandle?.()?.handle === SELF_HANDLE,
         );
     },
-    frame(region) {
-      const r = cropPixels(region, video.videoWidth, video.videoHeight);
-      // Bound work and memory even on a large monitor; preserve subtitle aspect ratio.
-      const scale = Math.min(2, 1600 / r.width, 600 / r.height);
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.round(r.width * scale));
-      canvas.height = Math.max(1, Math.round(r.height * scale));
-      const ctx = canvas.getContext("2d", { willReadFrequently: true });
-      if (!ctx) throw new Error("无法读取画面区域。");
-      ctx.drawImage(
-        video,
-        r.x,
-        r.y,
-        r.width,
-        r.height,
-        0,
-        0,
-        canvas.width,
-        canvas.height,
-      );
-      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const pixels=imageData.data;
-      let lit = 0;
-      for (let i = 0; i < pixels.length; i += 16)
-        if (pixels[i] + pixels[i + 1] + pixels[i + 2] > 60) lit++;
-      const black=lit / (pixels.length / 16) < 0.001;
-      if(!black&&normalizeOcrPolarity(pixels))ctx.putImageData(imageData,0,0);
-      return { image: canvas, black, pixels, signature:frameSignature(pixels,canvas.width,canvas.height) };
+    frame: region=>readFrame(video,video.videoWidth,video.videoHeight,region),
+    async snapshot(){
+      if(!video.videoWidth||!video.videoHeight)throw new Error("共享画面尚未就绪。");
+      if(typeof createImageBitmap==='function'){
+        const bitmap=await createImageBitmap(video);
+        return {frame:region=>readFrame(bitmap,bitmap.width,bitmap.height,region),release:()=>bitmap.close()};
+      }
+      const canvas=document.createElement('canvas');
+      canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+      const ctx=canvas.getContext('2d');
+      if(!ctx)throw new Error("无法读取画面区域。");
+      ctx.drawImage(video,0,0);
+      return {frame:region=>readFrame(canvas,canvas.width,canvas.height,region),release:()=>{canvas.width=0;canvas.height=0;}};
     },
   };
+}
+
+function readFrame(source:CanvasImageSource,width:number,height:number,region:Parameters<CaptureDependencies['frame']>[0]){
+  const r = cropPixels(region, width, height);
+  // Bound work and memory even on a large monitor; preserve subtitle aspect ratio.
+  const scale = Math.min(2, 1600 / r.width, 600 / r.height);
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(r.width * scale));
+  canvas.height = Math.max(1, Math.round(r.height * scale));
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) throw new Error("无法读取画面区域。");
+  ctx.drawImage(
+    source,
+    r.x,
+    r.y,
+    r.width,
+    r.height,
+    0,
+    0,
+    canvas.width,
+    canvas.height,
+  );
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const pixels=imageData.data;
+  let lit = 0;
+  for (let i = 0; i < pixels.length; i += 16)
+    if (pixels[i] + pixels[i + 1] + pixels[i + 2] > 60) lit++;
+  const black=lit / (pixels.length / 16) < 0.001;
+  if(!black&&normalizeOcrPolarity(pixels))ctx.putImageData(imageData,0,0);
+  return { image: canvas, black, pixels, signature:frameSignature(pixels,canvas.width,canvas.height) };
 }
 
 // Hash every RGB pixel: sparse sampling can miss a short word or punctuation change.

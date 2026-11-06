@@ -4,6 +4,7 @@
   "rows": [
     {
       "id": "v03181-hold",
+      "wholeSentenceEvidence": true,
       "word": "hold",
       "pos": "verb",
       "label": "vt.",
@@ -18,9 +19,9 @@
           "transitive"
         ]
       },
-      "beforePattern": "",
-      "afterPattern": "^\\s+(?:(?:the|a|an|this|that|my|your|his|her|our|their)\\s+)?(?:[a-z]+\\s+){0,2}(?:book|pen|bowl)\\s+in\\s+(?:my|your|his|her|our|their)\\s+(?:(?:left|right)\\s+)?hands?\\s*$",
-      "reason": "Only reviewed physical object heads book/pen/bowl followed by an explicit in-possessive-hand construction ending the clause. Unknown objects and abstract/compound uses retain baseline.",
+      "beforePattern": "^\\s*(?:(?:please|do not|don['’]t)\\s+|(?:i|you|he|she|it|we|they)\\s+(?:(?:will|would|can|could|must|shall|should|may|might|do|does|did)\\s+(?:not\\s+)?)?|(?:can|could|would|will)\\s+you\\s+)?$",
+      "afterPattern": "^\\s+(?:(?:the|a|an|this|that|my|your|his|her|our|their)\\s+)?(?:(?:small|large|old|new|red|blue|empty|full)\\s+){0,2}(?:book|pen|bowl|cup)\\s+in\\s+(?:my|your|his|her|our|their)\\s+(?:(?:left|right)\\s+)?hands?(?:\\s+until\\s+(?:i|you|he|she|it|we|they)\\s+[a-z]+(?:\\s+[a-z]+){0,5})?\\s*$",
+      "reason": "Attested concrete object plus an explicit possessive-hand argument. A short until-clause can follow the complete argument. Require a verb frame; keep ambiguous objects, hand compounds and repeated targets unresolved.",
       "reviewStatus": "developer-source-alignment-not-independent-human",
       "objectEvidence": [
         {
@@ -41,11 +42,18 @@
           "id": "oewn-hold__2.35.00..",
           "definition": "have or hold in one's hands or grip",
           "example": "Hold this bowl for a moment, please"
+        },
+        {
+          "word": "cup",
+          "source": "simple",
+          "id": "simple:cup:noun:0",
+          "definition": "A cup is deep round container open at the top, normally used to drink out of."
         }
       ]
     },
     {
       "id": "v03181-preserve",
+      "wholeSentenceEvidence": false,
       "word": "preserve",
       "pos": "noun",
       "label": "n.",

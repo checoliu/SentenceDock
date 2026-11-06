@@ -1,0 +1,841 @@
+{
+  "head": "b5a72c92a059d1eb4ba70bcbf41c62106d92c3c4",
+  "words": 517,
+  "fixed": 500,
+  "withSource": 484,
+  "beforeContext": {
+    "correct": 12,
+    "reasonable-abstention": 5,
+    "incorrect": 1,
+    "missing-evidence": 2
+  },
+  "afterContext": {
+    "correct": 13,
+    "reasonable-abstention": 5,
+    "incorrect": 0,
+    "missing-evidence": 2
+  },
+  "changed": [],
+  "contexts": [
+    {
+      "word": "read",
+      "sentence": "We will read the letters tomorrow.",
+      "pos": "verb",
+      "meaning": "阅读",
+      "reading": "matched",
+      "reference": "v0322/cases.json#read-modal",
+      "outcome": "correct",
+      "actualPOS": "verb",
+      "actualMeaning": "看；读；阅读",
+      "readingMatch": {
+        "status": "matched",
+        "us": {
+          "word": "read",
+          "pos": "verb",
+          "ipa": "/ɹid/",
+          "accent": "us",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/r/re/read.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Canada",
+            "General-American"
+          ],
+          "sourceRecord": "e9141245ec8e8556471a",
+          "reading": "To look at and interpret letters or other information that is written.; To look at and interpret letters or other information that is written. / To be understood or physically read in a specific way."
+        },
+        "gb": {
+          "word": "read",
+          "pos": "verb",
+          "ipa": "/ɹiːd/",
+          "accent": "gb",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/r/re/read.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Australia",
+            "New-Zealand",
+            "UK"
+          ],
+          "sourceRecord": "64ef5d19e9691f4798c1",
+          "reading": "To look at and interpret letters or other information that is written.; To look at and interpret letters or other information that is written. / To be understood or physically read in a specific way."
+        }
+      }
+    },
+    {
+      "word": "read",
+      "sentence": "I have already read the last chapter.",
+      "pos": "verb",
+      "meaning": "阅读",
+      "reading": "matched",
+      "reference": "v0322/cases.json#read-perfect",
+      "outcome": "correct",
+      "actualPOS": "verb",
+      "actualMeaning": "看；读；阅读",
+      "readingMatch": {
+        "status": "matched",
+        "us": {
+          "word": "read",
+          "pos": "verb",
+          "ipa": "/ɹɛd/",
+          "accent": "us",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/r/re/read.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Canada",
+            "General-American",
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "0b0b0a30545854cf10bd",
+          "reading": "simple past and past participle of read"
+        },
+        "gb": {
+          "word": "read",
+          "pos": "verb",
+          "ipa": "/ɹɛd/",
+          "accent": "gb",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/r/re/read.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Canada",
+            "General-American",
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "a6e0ef98c598bd6d083f",
+          "reading": "simple past and past participle of read"
+        }
+      }
+    },
+    {
+      "word": "wind",
+      "sentence": "Please wind the clock before bedtime.",
+      "pos": "verb",
+      "meaning": "上发条",
+      "reading": "matched",
+      "reference": "v0322/cases.json#wind-clock",
+      "outcome": "missing-evidence",
+      "actualPOS": "noun",
+      "actualMeaning": "气流；风",
+      "readingMatch": {
+        "status": "uncertain"
+      }
+    },
+    {
+      "word": "lead",
+      "sentence": "They can lead the group to safety.",
+      "pos": "verb",
+      "meaning": "带领",
+      "reading": "matched",
+      "reference": "v0322/cases.json#lead-guide",
+      "outcome": "correct",
+      "actualPOS": "verb",
+      "actualMeaning": "带领；引导；引路",
+      "readingMatch": {
+        "status": "matched",
+        "unscoped": {
+          "word": "lead",
+          "pos": "verb",
+          "ipa": "/ˈliːd/",
+          "accent": "unknown",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/l/le/lead.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [],
+          "sourceRecord": "a7020ed5b62c00eafde1",
+          "reading": "To guide or conduct. / To guide or conduct with the hand, or by means of some physical contact connection.; To guide or conduct. / To guide or conduct in a certain course, or to a certain place or end, by making the way known; to show the way, especi"
+        }
+      }
+    },
+    {
+      "word": "record",
+      "sentence": "We will record the interview tomorrow.",
+      "pos": "verb",
+      "meaning": "记录",
+      "reading": "matched",
+      "reference": "v0322/cases.json#record-verb",
+      "outcome": "correct",
+      "actualPOS": "verb",
+      "actualMeaning": "记录",
+      "readingMatch": {
+        "status": "matched",
+        "us": {
+          "word": "record",
+          "pos": "verb",
+          "ipa": "/ɹɪˈkɔɹd/",
+          "accent": "us",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/r/re/record.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "General-American"
+          ],
+          "sourceRecord": "14d302e9ae762df3eff9",
+          "reading": "To make a record of information.; To make an audio or video recording of."
+        },
+        "gb": {
+          "word": "record",
+          "pos": "verb",
+          "ipa": "/ɹɪˈkɔːd/",
+          "accent": "gb",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/r/re/record.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "349cc2d744a7235f7f0f",
+          "reading": "To make a record of information.; To make an audio or video recording of."
+        }
+      }
+    },
+    {
+      "word": "present",
+      "sentence": "They will present their findings on Friday.",
+      "pos": "verb",
+      "meaning": "展示",
+      "reading": "matched",
+      "reference": "v0322/cases.json#present-verb",
+      "outcome": "correct",
+      "actualPOS": "verb",
+      "actualMeaning": "展出；展示；展览；演示；示范",
+      "readingMatch": {
+        "status": "matched",
+        "us": {
+          "word": "present",
+          "pos": "verb",
+          "ipa": "/pɹɪˈzɛnt/",
+          "accent": "us",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/p/pr/present.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "General-American"
+          ],
+          "sourceRecord": "2da4917b7d946917e01c",
+          "reading": "To bring (someone) into the presence of (a person); to introduce formally.; To appear or represent oneself outwardly."
+        },
+        "gb": {
+          "word": "present",
+          "pos": "verb",
+          "ipa": "/pɹɪˈzɛnt/",
+          "accent": "gb",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/p/pr/present.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "f6272c95c0d308bef400",
+          "reading": "To bring (someone) into the presence of (a person); to introduce formally.; To appear or represent oneself outwardly."
+        }
+      }
+    },
+    {
+      "word": "object",
+      "sentence": "They might object to the proposal.",
+      "pos": "verb",
+      "meaning": "反对",
+      "reading": "matched",
+      "reference": "v0322/cases.json#object-verb",
+      "outcome": "correct",
+      "actualPOS": "verb",
+      "actualMeaning": "反对；拒绝",
+      "readingMatch": {
+        "status": "matched",
+        "us": {
+          "word": "object",
+          "pos": "verb",
+          "ipa": "/əbˈd͡ʒɛkt/",
+          "accent": "us",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/o/ob/object.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "General-American",
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "a8ef17a60daf9ec0d932",
+          "reading": "To disagree with or oppose something or someone; (especially in a Court of Law) to raise an objection.; To offer in opposition as a criminal charge or by way of accusation or reproach; to adduce as an objection or adverse reason."
+        },
+        "gb": {
+          "word": "object",
+          "pos": "verb",
+          "ipa": "/əbˈd͡ʒɛkt/",
+          "accent": "gb",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/o/ob/object.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "General-American",
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "8c9e431e0580d2f724e7",
+          "reading": "To disagree with or oppose something or someone; (especially in a Court of Law) to raise an objection.; To offer in opposition as a criminal charge or by way of accusation or reproach; to adduce as an objection or adverse reason."
+        }
+      }
+    },
+    {
+      "word": "live",
+      "sentence": "They live in another city now.",
+      "pos": "verb",
+      "meaning": "住",
+      "reading": "matched",
+      "reference": "v0322/cases.json#live-verb",
+      "outcome": "missing-evidence",
+      "actualPOS": "verb",
+      "actualMeaning": "住；居住于",
+      "readingMatch": {
+        "status": "uncertain"
+      }
+    },
+    {
+      "word": "hold",
+      "sentence": "Hold the cup in your hand until I return.",
+      "pos": "verb",
+      "meaning": "抓",
+      "reference": "V0318-1-SAFE-MERGE.md",
+      "outcome": "correct",
+      "actualPOS": "verb",
+      "actualMeaning": "抓，拿，持",
+      "readingMatch": null
+    },
+    {
+      "word": "preserve",
+      "sentence": "The fruit preserve is on the breakfast table.",
+      "pos": "noun",
+      "meaning": "果酱",
+      "reference": "V0318-1-SAFE-MERGE.md",
+      "outcome": "correct",
+      "actualPOS": "noun",
+      "actualMeaning": "果酱",
+      "readingMatch": null
+    },
+    {
+      "word": "beside",
+      "sentence": "The red chair stands beside the window.",
+      "pos": "prep",
+      "meaning": "旁边",
+      "reference": "V0320-1-REAL-WORDCARD-QUALITY.md",
+      "outcome": "correct",
+      "actualPOS": "prep",
+      "actualMeaning": "在旁边",
+      "readingMatch": null
+    },
+    {
+      "word": "she",
+      "sentence": "She closed the heavy door.",
+      "pos": "pron",
+      "meaning": "她",
+      "reference": "V0320-1-REAL-WORDCARD-QUALITY.md",
+      "outcome": "correct",
+      "actualPOS": "pron",
+      "actualMeaning": "她。",
+      "readingMatch": null
+    },
+    {
+      "word": "him",
+      "sentence": "They waited for him outside the theater.",
+      "pos": "pron",
+      "meaning": "宾格",
+      "reference": "V0320-2-FUNCTION-WORD-QUALITY.md",
+      "outcome": "correct",
+      "actualPOS": "pron",
+      "actualMeaning": "他（he 的宾格）",
+      "readingMatch": null
+    },
+    {
+      "word": "can",
+      "sentence": "We can finish the work today.",
+      "pos": "verb",
+      "meaning": "能够",
+      "reference": "https://kaikki.org/dictionary/English/meaning/c/ca/can.jsonl",
+      "outcome": "correct",
+      "actualPOS": "verb",
+      "actualMeaning": "能够",
+      "readingMatch": null
+    },
+    {
+      "word": "journey",
+      "sentence": "The journey took two days.",
+      "pos": "noun",
+      "meaning": "旅程",
+      "excluded": "旅游",
+      "reference": "https://kaikki.org/dictionary/English/meaning/j/jo/journey.jsonl",
+      "outcome": "correct",
+      "actualPOS": "noun",
+      "actualMeaning": "旅程",
+      "readingMatch": null
+    },
+    {
+      "word": "read",
+      "sentence": "I read the newspaper at breakfast.",
+      "abstain": true,
+      "reference": "v0321/cases.json#read-ambiguous",
+      "outcome": "reasonable-abstention",
+      "actualPOS": "verb",
+      "actualMeaning": "看；读；阅读",
+      "readingMatch": {
+        "status": "uncertain"
+      }
+    },
+    {
+      "word": "wind",
+      "sentence": "We talked about wind after dinner.",
+      "abstain": true,
+      "reference": "v0322/cases.json#wind-air",
+      "outcome": "reasonable-abstention",
+      "actualPOS": "noun",
+      "actualMeaning": "气流；风",
+      "readingMatch": {
+        "status": "uncertain"
+      }
+    },
+    {
+      "word": "bank",
+      "sentence": "They talked about the bank on the way home.",
+      "abstain": true,
+      "reference": "v0321/cases.json#bank-ambiguous",
+      "outcome": "reasonable-abstention",
+      "actualPOS": "noun",
+      "actualMeaning": "岸；河边",
+      "readingMatch": null
+    },
+    {
+      "word": "lead",
+      "sentence": "The label said lead.",
+      "abstain": true,
+      "reference": "v0321/cases.json#lead-pos-alone",
+      "outcome": "reasonable-abstention",
+      "actualPOS": "noun",
+      "actualMeaning": "领先",
+      "readingMatch": {
+        "status": "uncertain"
+      }
+    },
+    {
+      "word": "close",
+      "sentence": "I thought the finish was close.",
+      "abstain": true,
+      "reference": "v0322/cases.json#close-distance",
+      "outcome": "reasonable-abstention",
+      "actualPOS": "verb",
+      "actualMeaning": "关；关上；关闭；闭",
+      "readingMatch": {
+        "status": "uncertain"
+      }
+    }
+  ],
+  "beforeCases": [
+    {
+      "word": "read",
+      "sentence": "We will read the letters tomorrow.",
+      "pos": "verb",
+      "meaning": "阅读",
+      "reading": "matched",
+      "reference": "v0322/cases.json#read-modal",
+      "outcome": "correct",
+      "actualPOS": "verb",
+      "actualMeaning": "看；读；阅读",
+      "readingMatch": {
+        "status": "matched",
+        "us": {
+          "word": "read",
+          "pos": "verb",
+          "ipa": "/ɹid/",
+          "accent": "us",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/r/re/read.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Canada",
+            "General-American"
+          ],
+          "sourceRecord": "e9141245ec8e8556471a",
+          "reading": "To look at and interpret letters or other information that is written.; To look at and interpret letters or other information that is written. / To be understood or physically read in a specific way."
+        },
+        "gb": {
+          "word": "read",
+          "pos": "verb",
+          "ipa": "/ɹiːd/",
+          "accent": "gb",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/r/re/read.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Australia",
+            "New-Zealand",
+            "UK"
+          ],
+          "sourceRecord": "64ef5d19e9691f4798c1",
+          "reading": "To look at and interpret letters or other information that is written.; To look at and interpret letters or other information that is written. / To be understood or physically read in a specific way."
+        }
+      }
+    },
+    {
+      "word": "read",
+      "sentence": "I have already read the last chapter.",
+      "pos": "verb",
+      "meaning": "阅读",
+      "reading": "matched",
+      "reference": "v0322/cases.json#read-perfect",
+      "outcome": "correct",
+      "actualPOS": "verb",
+      "actualMeaning": "看；读；阅读",
+      "readingMatch": {
+        "status": "matched",
+        "us": {
+          "word": "read",
+          "pos": "verb",
+          "ipa": "/ɹɛd/",
+          "accent": "us",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/r/re/read.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Canada",
+            "General-American",
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "0b0b0a30545854cf10bd",
+          "reading": "simple past and past participle of read"
+        },
+        "gb": {
+          "word": "read",
+          "pos": "verb",
+          "ipa": "/ɹɛd/",
+          "accent": "gb",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/r/re/read.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Canada",
+            "General-American",
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "a6e0ef98c598bd6d083f",
+          "reading": "simple past and past participle of read"
+        }
+      }
+    },
+    {
+      "word": "wind",
+      "sentence": "Please wind the clock before bedtime.",
+      "pos": "verb",
+      "meaning": "上发条",
+      "reading": "matched",
+      "reference": "v0322/cases.json#wind-clock",
+      "outcome": "missing-evidence",
+      "actualPOS": "noun",
+      "actualMeaning": "气流；风",
+      "readingMatch": {
+        "status": "uncertain"
+      }
+    },
+    {
+      "word": "lead",
+      "sentence": "They can lead the group to safety.",
+      "pos": "verb",
+      "meaning": "带领",
+      "reading": "matched",
+      "reference": "v0322/cases.json#lead-guide",
+      "outcome": "correct",
+      "actualPOS": "verb",
+      "actualMeaning": "带领；引导；引路",
+      "readingMatch": {
+        "status": "matched",
+        "unscoped": {
+          "word": "lead",
+          "pos": "verb",
+          "ipa": "/ˈliːd/",
+          "accent": "unknown",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/l/le/lead.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [],
+          "sourceRecord": "a7020ed5b62c00eafde1",
+          "reading": "To guide or conduct. / To guide or conduct with the hand, or by means of some physical contact connection.; To guide or conduct. / To guide or conduct in a certain course, or to a certain place or end, by making the way known; to show the way, especi"
+        }
+      }
+    },
+    {
+      "word": "record",
+      "sentence": "We will record the interview tomorrow.",
+      "pos": "verb",
+      "meaning": "记录",
+      "reading": "matched",
+      "reference": "v0322/cases.json#record-verb",
+      "outcome": "correct",
+      "actualPOS": "verb",
+      "actualMeaning": "记录",
+      "readingMatch": {
+        "status": "matched",
+        "us": {
+          "word": "record",
+          "pos": "verb",
+          "ipa": "/ɹɪˈkɔɹd/",
+          "accent": "us",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/r/re/record.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "General-American"
+          ],
+          "sourceRecord": "14d302e9ae762df3eff9",
+          "reading": "To make a record of information.; To make an audio or video recording of."
+        },
+        "gb": {
+          "word": "record",
+          "pos": "verb",
+          "ipa": "/ɹɪˈkɔːd/",
+          "accent": "gb",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/r/re/record.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "349cc2d744a7235f7f0f",
+          "reading": "To make a record of information.; To make an audio or video recording of."
+        }
+      }
+    },
+    {
+      "word": "present",
+      "sentence": "They will present their findings on Friday.",
+      "pos": "verb",
+      "meaning": "展示",
+      "reading": "matched",
+      "reference": "v0322/cases.json#present-verb",
+      "outcome": "correct",
+      "actualPOS": "verb",
+      "actualMeaning": "展出；展示；展览；演示；示范",
+      "readingMatch": {
+        "status": "matched",
+        "us": {
+          "word": "present",
+          "pos": "verb",
+          "ipa": "/pɹɪˈzɛnt/",
+          "accent": "us",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/p/pr/present.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "General-American"
+          ],
+          "sourceRecord": "2da4917b7d946917e01c",
+          "reading": "To bring (someone) into the presence of (a person); to introduce formally.; To appear or represent oneself outwardly."
+        },
+        "gb": {
+          "word": "present",
+          "pos": "verb",
+          "ipa": "/pɹɪˈzɛnt/",
+          "accent": "gb",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/p/pr/present.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "f6272c95c0d308bef400",
+          "reading": "To bring (someone) into the presence of (a person); to introduce formally.; To appear or represent oneself outwardly."
+        }
+      }
+    },
+    {
+      "word": "object",
+      "sentence": "They might object to the proposal.",
+      "pos": "verb",
+      "meaning": "反对",
+      "reading": "matched",
+      "reference": "v0322/cases.json#object-verb",
+      "outcome": "correct",
+      "actualPOS": "verb",
+      "actualMeaning": "反对；拒绝",
+      "readingMatch": {
+        "status": "matched",
+        "us": {
+          "word": "object",
+          "pos": "verb",
+          "ipa": "/əbˈd͡ʒɛkt/",
+          "accent": "us",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/o/ob/object.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "General-American",
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "a8ef17a60daf9ec0d932",
+          "reading": "To disagree with or oppose something or someone; (especially in a Court of Law) to raise an objection.; To offer in opposition as a criminal charge or by way of accusation or reproach; to adduce as an objection or adverse reason."
+        },
+        "gb": {
+          "word": "object",
+          "pos": "verb",
+          "ipa": "/əbˈd͡ʒɛkt/",
+          "accent": "gb",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/o/ob/object.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "General-American",
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "8c9e431e0580d2f724e7",
+          "reading": "To disagree with or oppose something or someone; (especially in a Court of Law) to raise an objection.; To offer in opposition as a criminal charge or by way of accusation or reproach; to adduce as an objection or adverse reason."
+        }
+      }
+    },
+    {
+      "word": "live",
+      "sentence": "They live in another city now.",
+      "pos": "verb",
+      "meaning": "住",
+      "reading": "matched",
+      "reference": "v0322/cases.json#live-verb",
+      "outcome": "missing-evidence",
+      "actualPOS": "verb",
+      "actualMeaning": "住；居住于",
+      "readingMatch": {
+        "status": "uncertain"
+      }
+    },
+    {
+      "word": "hold",
+      "sentence": "Hold the cup in your hand until I return.",
+      "pos": "verb",
+      "meaning": "抓",
+      "reference": "V0318-1-SAFE-MERGE.md",
+      "outcome": "incorrect",
+      "actualPOS": "verb",
+      "actualMeaning": "使保持某状态；保持；维持",
+      "readingMatch": null
+    },
+    {
+      "word": "preserve",
+      "sentence": "The fruit preserve is on the breakfast table.",
+      "pos": "noun",
+      "meaning": "果酱",
+      "reference": "V0318-1-SAFE-MERGE.md",
+      "outcome": "correct",
+      "actualPOS": "noun",
+      "actualMeaning": "果酱",
+      "readingMatch": null
+    },
+    {
+      "word": "beside",
+      "sentence": "The red chair stands beside the window.",
+      "pos": "prep",
+      "meaning": "旁边",
+      "reference": "V0320-1-REAL-WORDCARD-QUALITY.md",
+      "outcome": "correct",
+      "actualPOS": "prep",
+      "actualMeaning": "在旁边",
+      "readingMatch": null
+    },
+    {
+      "word": "she",
+      "sentence": "She closed the heavy door.",
+      "pos": "pron",
+      "meaning": "她",
+      "reference": "V0320-1-REAL-WORDCARD-QUALITY.md",
+      "outcome": "correct",
+      "actualPOS": "pron",
+      "actualMeaning": "她。",
+      "readingMatch": null
+    },
+    {
+      "word": "him",
+      "sentence": "They waited for him outside the theater.",
+      "pos": "pron",
+      "meaning": "宾格",
+      "reference": "V0320-2-FUNCTION-WORD-QUALITY.md",
+      "outcome": "correct",
+      "actualPOS": "pron",
+      "actualMeaning": "他（he 的宾格）",
+      "readingMatch": null
+    },
+    {
+      "word": "can",
+      "sentence": "We can finish the work today.",
+      "pos": "verb",
+      "meaning": "能够",
+      "reference": "https://kaikki.org/dictionary/English/meaning/c/ca/can.jsonl",
+      "outcome": "correct",
+      "actualPOS": "verb",
+      "actualMeaning": "能够",
+      "readingMatch": null
+    },
+    {
+      "word": "journey",
+      "sentence": "The journey took two days.",
+      "pos": "noun",
+      "meaning": "旅程",
+      "excluded": "旅游",
+      "reference": "https://kaikki.org/dictionary/English/meaning/j/jo/journey.jsonl",
+      "outcome": "correct",
+      "actualPOS": "noun",
+      "actualMeaning": "旅程",
+      "readingMatch": null
+    },
+    {
+      "word": "read",
+      "sentence": "I read the newspaper at breakfast.",
+      "abstain": true,
+      "reference": "v0321/cases.json#read-ambiguous",
+      "outcome": "reasonable-abstention",
+      "actualPOS": "verb",
+      "actualMeaning": "看；读；阅读",
+      "readingMatch": {
+        "status": "uncertain"
+      }
+    },
+    {
+      "word": "wind",
+      "sentence": "We talked about wind after dinner.",
+      "abstain": true,
+      "reference": "v0322/cases.json#wind-air",
+      "outcome": "reasonable-abstention",
+      "actualPOS": "noun",
+      "actualMeaning": "气流；风",
+      "readingMatch": {
+        "status": "uncertain"
+      }
+    },
+    {
+      "word": "bank",
+      "sentence": "They talked about the bank on the way home.",
+      "abstain": true,
+      "reference": "v0321/cases.json#bank-ambiguous",
+      "outcome": "reasonable-abstention",
+      "actualPOS": "noun",
+      "actualMeaning": "岸；河边",
+      "readingMatch": null
+    },
+    {
+      "word": "lead",
+      "sentence": "The label said lead.",
+      "abstain": true,
+      "reference": "v0321/cases.json#lead-pos-alone",
+      "outcome": "reasonable-abstention",
+      "actualPOS": "noun",
+      "actualMeaning": "领先",
+      "readingMatch": {
+        "status": "uncertain"
+      }
+    },
+    {
+      "word": "close",
+      "sentence": "I thought the finish was close.",
+      "abstain": true,
+      "reference": "v0322/cases.json#close-distance",
+      "outcome": "reasonable-abstention",
+      "actualPOS": "verb",
+      "actualMeaning": "关；关上；关闭；闭",
+      "readingMatch": {
+        "status": "uncertain"
+      }
+    }
+  ]
+}

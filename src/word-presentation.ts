@@ -120,13 +120,16 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  rankMeanings(evidenceGroups,cleaned,candidatePos);
  const evidenceSemanticGroups=semanticSenseGroups(evidenceGroups);
  const semanticGroups=semanticSenseGroups(groups);
- const baselinePrecision=rankReviewedContext(precisionMeanings(query,evidenceGroups),query,sentence,sourceFacts.sourceRecords,cleaned);
+ const neutralPrecision=precisionMeanings(query,evidenceGroups);
+ const reviewed=rankReviewedContext(neutralPrecision,query,sentence,sourceFacts.sourceRecords,cleaned);
+ const baselinePrecision=reviewed?.precision??neutralPrecision;
  // With attested lowercase pronoun + capitalized collision, do not let a
  // nominal use or chemical/name entry displace the ordinary pronoun.
  if(pronounCaseCollision&&valid.some(e=>normalizeWord(e.word)===key&&e.word!==key))baselinePrecision.core.sort((a,b)=>Number(b.pos==='pron')-Number(a.pos==='pron'));
  const match=contextualMatch(baselinePrecision,query,sentence,cleaned,inflections);
  const precision=match?.precision??baselinePrecision;
- const contextMatch=match&&{pos:match.pos,reading:match.reading,senseMatched:match.senseMatched};
+ const contextMatch=match?{pos:match.pos,reading:match.reading,senseMatched:match.senseMatched}:
+  reviewed?.confirmed?{pos:reviewed.pos,reading:undefined,senseMatched:true}:undefined;
  const grammarNotes=[...new Set(evidenceGroups.flatMap(g=>g.senses.filter(s=>s.categoryHeading||s.usageDescription).map(usageNoteText)))];
  return {grammarNotes,...sourceFacts,evidenceGroups,evidenceSemanticGroups,query,headword:query.trim(),groups,semanticGroups,precision,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,contextMatch,context:evidence.kind==='uncertain'?null:evidence,candidatePos:match?.pos??candidatePos};
 }

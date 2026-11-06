@@ -45,3 +45,30 @@ it.each(['Will fruit preserve its color?','Does fruit preserve well?','These fru
 it.each(['I hold the pen in my hand.','We hold a bowl in our right hands.'])('supports independently sourced physical example nouns: %s',sentence=>{expect(core(model('hold',sentence))[0].concepts[0].text).toBe('抓，拿，持');});
 
 it.each(['I hold the book in my hand luggage.','I hold the book in my hand-me-down bag.'])('requires hand to end the reviewed construction: %s',sentence=>{expect(core(model('hold',sentence))[0].label).not.toBe('vt.');});
+
+it('uses the attested physical grasp for a cup in hand with a bounded temporal clause',()=>{
+  const p=model('hold','Hold the cup in your hand until I return.');
+  expect(p.precision.core[0].concepts[0].text).toBe('抓，拿，持');
+  expect(p.contextMatch).toMatchObject({pos:'verb',senseMatched:true});
+  expect(p.contextMatch.reading).toBeUndefined();
+  expect(p.sourceRecords).toEqual(model('hold').sourceRecords);
+});
+it('does not treat a noun mention as the verb even when a physical phrase follows',()=>{
+  const p=model('hold','The password is hold the book in your hand.');
+  expect(p.precision.core[0].concepts[0].text).not.toBe('抓，拿，持');
+  expect(p.contextMatch?.senseMatched).not.toBe(true);
+});
+it('does not certify a reviewed grasp inside a metalinguistic colon boundary',()=>{
+  const p=model('hold','The password is: hold the book in your hand.');
+  expect(p.contextMatch?.senseMatched).not.toBe(true);
+  expect(core(p)[0].label).not.toBe('vt.');
+});
+it('does not certify jam from a fruit preserve phrase with no disambiguating complement',()=>{
+  const p=model('preserve','The fruit preserve is a protected area of native orchards.');
+  expect(p.contextMatch?.senseMatched).not.toBe(true);
+});
+it('does not match a proper-name compound by its final token',()=>{
+  const p=model('hold','Hold the World Cup in your hands until you can host it.');
+  expect(p.contextMatch?.senseMatched).not.toBe(true);
+  expect(core(p)[0].label).not.toBe('vt.');
+});

@@ -7,8 +7,8 @@ import {join} from 'node:path';
 const {chromium}=await import(process.env.SENTENCEDOCK_PLAYWRIGHT || 'playwright');
 const phase=process.argv[2];
 assert.ok(['before','after'].includes(phase));
-const ports=JSON.parse(await readFile('.test-tools/v0322/ports.json'));
-const base='http://127.0.0.1:'+ports[phase];
+const ports=JSON.parse(await readFile(process.env.SD_QA_PORTS || '.test-tools/v0322/ports.json'));
+const base='http://127.0.0.1:'+ports[process.env.SD_QA_BUILD || phase];
 const cases=JSON.parse(await readFile('docs/v0322/cases.json'));
 const modelFiles={'config.json':44,'tokenizer.json':3497,'tokenizer_config.json':113,'onnx/model_quantized.onnx':92361116};
 const modelHash=createHash('sha256').update(await readFile('.test-tools/models/onnx/model_quantized.onnx')).digest('hex');
@@ -16,8 +16,8 @@ assert.equal(modelHash,'fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const context=await browser.newContext({viewport:{width:1440,height:980},reducedMotion:'reduce'});
 const report={phase,modelHash,browser:browser.version(),samples:[],anchors:[],errors:[],external:[]};
-const out='docs/v0322';
-const keepClips=new Set(['read','lead','record','present','wind']);
+const out=process.env.SD_QA_OUT || 'docs/v0322';
+const keepClips=new Set(process.env.SD_QA_OUT ? [] : ['read','lead','record','present','wind']);
 const accents=[['美音','af_heart'],['英音','bf_emma']];
 const button=(p,name)=>p.getByRole('button',{name,exact:true});
 
@@ -52,10 +52,16 @@ await context.addInitScript(origin=>{
     const el=e.target.closest?.('button');
     if(el?.matches('.accent-play')||el?.textContent==='播放并计时')window.__speechQA.clicks.push(performance.now());
   },true);
+  const resume=AudioContext.prototype.resume;
+  AudioContext.prototype.resume=async function(...args){
+    const before=this.state;
+    await resume.apply(this,args);
+    window.__speechQA.running={at:performance.now(),before,state:this.state};
+  };
   const start=AudioBufferSourceNode.prototype.start;
   AudioBufferSourceNode.prototype.start=function(...args){
     const value=start.apply(this,args);
-    window.__speechQA.starts.push({at:performance.now(),offset:args[1]||0,sampleRate:this.buffer.sampleRate});
+    window.__speechQA.starts.push({at:performance.now(),offset:args[1]||0,sampleRate:this.buffer.sampleRate,state:this.context.state,running:window.__speechQA.running});
     window.__speechQA.pcm=this.buffer.getChannelData(0).slice();
     return value;
   };
@@ -109,8 +115,13 @@ async function play(p,control,{id,word,voice,clip=false,child=false}){
   const digest=createHash('sha256').update(pcm).digest('hex');
   assert.ok(Number.isFinite(actual.peak)&&actual.peak>0.01&&actual.frames>2000,id+' playable PCM');
   assert.equal(actual.start.sampleRate,24000);
+  assert.equal(actual.start.state,'running');
+  assert.equal(actual.start.running.state,'running');
   const rec={id,word,voice,digest,measurement:child?'harness-dispatch-to-start':'click-event-to-start',samples:actual.frames,peak:actual.peak,sampleRate:actual.start.sampleRate,
     clickToStartMs:actual.start.at-actual.firstClick,firstClickToStartMs:actual.start.at-(prepare?actual.preparationClick:actual.firstClick),
+    timeline:{clickAt:prepare?actual.preparationClick:actual.firstClick,workerRequestAt:actual.jobs[0]?.at,
+      pcmReplyAt:actual.replies[0]?.at,scheduledAt:actual.start.at,audioContextRunningAt:actual.start.running.at,
+      previousAudioContextState:actual.start.running.before,inferenceMs:actual.replies[0]?.workerTimings?.inferenceMs},
     prepareThenPlay:prepare,newJobs:actual.jobs,replies:actual.replies};
   if(clip){
     const file=phase+'-'+id+'-'+voice+'.wav';
@@ -134,7 +145,7 @@ async function openCard(sample){
   await page.waitForFunction(()=>document.querySelectorAll('.accent-play').length===2&&!document.querySelector('.accent-pair')?.textContent.includes('正在读取音标'));
 }
 async function verifyAudioBindings(){
-  const baseline=JSON.parse(await readFile(out+'/before-audio.json'));
+  const baseline=JSON.parse(await readFile('docs/v0322/before-audio.json'));
   assert.ok(baseline.pass);
   const pronunciationTable=JSON.parse(await readFile('src/speech/contextual-phonemes.json'));
   const anchorCases={'reed':'read-modal','red':'read-perfect','led':'lead-metal','wined':'wind-clock'};
@@ -176,7 +187,7 @@ const present=()=>cases.find(c=>c.id==='read-modal');
 const us=p=>p.getByRole('button',{name:/read 的美音$/});
 const gb=p=>p.getByRole('button',{name:/read 的英音$/});
 async function checkBrowser(){
-  const shots='docs/screenshots/v0322';
+  const shots=process.env.SD_QA_OUT ? out+'/screenshots' : 'docs/screenshots/v0322';
   await mkdir(shots,{recursive:true});
   report.browserChecks={viewports:[]};
   await page.goto(base);
@@ -348,6 +359,16 @@ try {
   await openCard(cases.find(c=>c.id==='read-perfect'));
   const readUS=page.getByRole('button',{name:/read 的美音$/});
   report.replay=await play(page,readUS,{id:'memory-read-perfect',word:'read',voice:'af_heart'});
+  if(process.env.SD_QA_OUT){
+    report.memoryReplays=[];
+    for(let i=0;i<6;i++)for(const [accent,voice] of accents){
+      const control=page.getByRole('button',{name:new RegExp('read 的'+accent+'$')});
+      const replay=await play(page,control,{id:'memory-read-perfect-'+i,word:'read',voice});
+      assert.deepEqual(replay.newJobs,[]);
+      assert.equal(replay.digest,report.samples.find(s=>s.id==='read-perfect'&&s.voice===voice).digest);
+      report.memoryReplays.push(replay);
+    }
+  }
   await button(page,'关闭单词卡片').click();
   await page.reload();
   await openCard(cases.find(c=>c.id==='read-perfect'));

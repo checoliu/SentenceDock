@@ -2,9 +2,13 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 import json
 import threading
+import sys
 
-root = Path(__file__).resolve().parents[1] / '.test-tools' / 'v0322'
-model = root.parent / 'models'
+test_root = Path(__file__).resolve().parents[1] / '.test-tools'
+root = (test_root / (sys.argv[1] if len(sys.argv) > 1 else 'v0322')).resolve()
+if not root.is_relative_to(test_root):
+    raise ValueError('The test build must be under .test-tools')
+model = test_root / 'models'
 files = {'config.json', 'tokenizer.json', 'tokenizer_config.json', 'onnx/model_quantized.onnx'}
 
 class Handler(SimpleHTTPRequestHandler):

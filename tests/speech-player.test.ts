@@ -677,3 +677,24 @@ it("does not substitute an uncontrolled system reading after an explicit phoneme
   expect(getVoices).not.toHaveBeenCalled();
   expect(player.speechReadiness("read","af_heart","ɹˈɛd")).toBe(false);
 });
+
+it.each(["missing model", "no consent"])("does not substitute system audio for a bound reading with %s", async (unavailable) => {
+  const speak = vi.fn();
+  vi.stubGlobal("SpeechSynthesisUtterance", class { constructor(public text: string) {} });
+  vi.stubGlobal("speechSynthesis", {
+    speak,
+    cancel: vi.fn(),
+    getVoices: () => [{ name: "Local", voiceURI: "local", lang: "en-US", localService: true }],
+  });
+  if (unavailable === "missing model") model.modelCached.mockResolvedValue(false);
+  else localStorage.setItem("sentence-dock.speech.v1", JSON.stringify({ consent: false }));
+  const player = await import("../src/speech/player");
+  await player.playSpeech("read", "af_heart", { phonemes: "ɹˈɛd" });
+  expect(speak).not.toHaveBeenCalled();
+  expect(starts).toBe(0);
+  expect(frames).toHaveLength(0);
+  const { renderHook } = await import("@testing-library/react");
+  const { result, unmount } = renderHook(() => player.useSpeech());
+  expect(result.current.message).toContain("语境发音未播放");
+  unmount();
+});

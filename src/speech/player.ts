@@ -484,6 +484,11 @@ export async function playSpeech(text: string, override?: VoiceId, options:{prep
     if (!prefs.consent || !hasModel) {
       if (generation !== token) return;
       patch({ cached: hasModel, activeText: text });
+      if (phonemes !== undefined) {
+        const reason = !prefs.consent ? "尚未确认启用 Kokoro。" : "Kokoro 模型缓存不完整或未下载。";
+        patch({ phase: "idle", message: reason + " 语境发音未播放。" });
+        return;
+      }
       if(options.prepareOnly){patch({phase:"idle",message:!prefs.consent?"请先在数据与设置启用本地 AI 发音。":"本地模型尚未完整缓存，请在数据与设置下载。"});return;}
       systemPlay(text,token,(!prefs.consent ? "尚未确认启用 Kokoro。" : "Kokoro 模型缓存不完整或未下载。")+"当前使用系统本地声音；请到「数据与设置」检查。",override);
       return;

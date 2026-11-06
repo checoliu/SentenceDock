@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 
 const {chromium} = await import(process.env.SENTENCEDOCK_PLAYWRIGHT || 'playwright');
-const ports = JSON.parse(await readFile('.test-tools/v0321-ports.json'));
+const ports = JSON.parse(await readFile(process.env.SD_QA_PORTS || '.test-tools/v0321-ports.json'));
 const cases = JSON.parse(await readFile('docs/v0321/cases.json'));
 const ids = ['lead-metal','record-verb','present-gift','object-verb','read-perfect','wind-clock','live-verb','use-noun','bank-deposit','recorded-perfect'];
 const samples = ids.map(id=>cases.find(sample=>sample.id===id));
@@ -23,6 +23,7 @@ try {
       const base='http://127.0.0.1:'+ports[phase];
       const cold=[],hot=[],long=[];
       let gcHeapBytes;
+      const resources=[];
       for (const [index,sample] of samples.entries()) {
         const context=await browser.newContext();
         try {
@@ -49,11 +50,16 @@ try {
             gcHeapBytes=(await cdp.send('Runtime.getHeapUsage')).usedSize;
           }
           long.push(...await page.evaluate(()=>window.__long));
+          resources.push(await page.evaluate(()=>{
+            const entries=performance.getEntriesByType('resource');
+            return {count:entries.length,transferBytes:entries.reduce((n,e)=>n+e.transferSize,0),
+              lastEndMs:Math.max(0,...entries.map(e=>e.responseEnd))};
+          }));
         } finally {
           await context.close();
         }
       }
-      report.modes[mode][phase]={cold:stats(cold),hot:stats(hot),gcHeapBytes,longTasks:{n:long.length,max:Math.max(0,...long)}};
+      report.modes[mode][phase]={cold:stats(cold),hot:stats(hot),gcHeapBytes,resources,longTasks:{n:long.length,max:Math.max(0,...long)}};
     }
   }
   assert.deepEqual(report.errors,[]);
@@ -64,6 +70,6 @@ try {
   process.exitCode=1;
 } finally {
   await browser.close();
-  await writeFile('docs/v0321/performance.json',JSON.stringify(report,null,2)+'\n');
+  await writeFile(process.env.SD_QA_PERF || 'docs/v0321/performance.json',JSON.stringify(report,null,2)+'\n');
 }
 console.log(JSON.stringify(report,null,2));

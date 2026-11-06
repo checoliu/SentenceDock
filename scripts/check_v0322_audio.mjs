@@ -532,10 +532,44 @@ async function checkPendingPronunciation(){
   }finally{release();}
 }
 
+async function checkNewContext(){
+  const command='Please wind the clock before bedtime.';
+  const title='The Wind Is Blowing is the headline.';
+  await page.goto(base);
+  await page.locator('#source-text').fill(command+' '+title);
+  await button(page,'开始阅读').click();
+  for(const [word,confirmed] of [['wind',build==='after'],['Wind',build==='before']]){
+    await button(page,'学习单词 '+word).click();
+    await page.locator('.reading-mini-card .mini-meaning').first().waitFor();
+    const reading=page.locator('.reading-mini-card .knowledge-note').filter({hasText:confirmed?(word==='wind'?/waɪnd/:/美 /):/原句读音待确认/});
+    await reading.first().waitFor();
+    await button(page,'展开完整词卡').click();
+    const cards=page.locator('.full-word-card .accent-play');
+    await page.waitForFunction(state=>[...document.querySelectorAll('.full-word-card .accent-play')].every(el=>el.dataset.pronunciationState===state)&&document.querySelectorAll('.full-word-card .accent-play').length===2,
+      confirmed?'matched':'uncertain');
+    const text=await page.locator('.core-meanings').innerText();
+    if(word==='wind'&&confirmed)assert.match(text,/上发条/);
+    if(word==='Wind'&&!confirmed)assert.match(await page.locator('.accent-pronunciation').innerText(),/原句读音待确认/);
+    (report.contextCases??=[]).push({word,confirmed,text,states:await cards.evaluateAll(els=>els.map(el=>el.dataset.pronunciationState))});
+    await page.screenshot({path:out+'/context-'+(word==='wind'?'command':'title')+'.png'});
+    if(word==='wind'&&confirmed)for(const [accent,voice] of accents){
+      const control=page.getByRole('button',{name:new RegExp('wind 的'+accent+'$')});
+      const sample=await play(page,control,{id:'wind-explicit-instruction',word:'wind',voice});
+      assert.equal(sample.newJobs[0].phonemes,'wˈaɪnd');
+      const prior=JSON.parse(await readFile('docs/v03228/after-audio.json'));
+      assert.equal(sample.digest,prior.samples.find(row=>row.id==='wind-clock'&&row.voice===voice).digest);
+      report.samples.push(sample);
+    }
+    await button(page,'关闭单词卡片').click();
+  }
+}
+
 try {
   await mkdir(out+'/audio',{recursive:true});
   await seedModel();
-  if(process.env.SD_QA_PENDING_CHECK){
+  if(process.env.SD_QA_CONTEXT_NEW){
+    await checkNewContext();
+  }else if(process.env.SD_QA_PENDING_CHECK){
     await checkPendingPronunciation();
   }else if(process.env.SD_QA_CAPTURE_ONLY){
     report.browserChecks={};

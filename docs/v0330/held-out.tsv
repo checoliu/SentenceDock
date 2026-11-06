@@ -1,0 +1,49 @@
+# id | word | expected kind | local evidence key | original test sentence
+r1|read|reading|read-modal|You might read the instruction once more.
+r2|read|reading|read-perfect|They have just read the safety notice.
+r3|read|reading|read-modal|We should not read the private note.
+r4|read|candidate|read-ambiguous|Did you read it before sunrise?
+r5|read|candidate|read-repeated|I will read it if you read it too.
+r6|read|candidate|read-modal|They wi11 read this note.
+r7|read|candidate|read-modal|We will Read is the title of the performance.
+l1|lead|reading|lead-guide|They can lead our visitors through the building.
+l2|lead|reading|lead-metal|The older roof was made entirely of lead.
+l3|lead|candidate|lead-pos-alone|Will they lead without any instructions?
+l4|lead|candidate|lead-metal|The logo is made of Lead.
+q1|record|reading|record-noun|Our record was the best result that month.
+q2|record|reading|record-verb|You could record the whole announcement.
+q3|record|candidate|record-verb|The record-breaking performance went ahead.
+q4|record|candidate|record-verb|They Will Record is the name of a local group.
+p1|present|reading|present-gift|Maya chose a birthday present for her brother.
+p2|present|reading|present-verb|We must not present the revised report yet.
+p3|present|candidate|present-gift|The chosen title is Birthday Present.
+p4|present|candidate|present-verb|Present during the second part.
+w1|wind|reading|wind-air|The wind was blowing across the bridge.
+w2|wind|reading|wind-clock|Please wind your old watch after lunch.
+w3|wind|reading|wind-clock|Do not wind the mechanical clock before noon.
+w4|wind|candidate|wind-clock|Could you wind the clock cable around the stand?
+w5|wind|candidate|wind-air|The Wind Is Blowing is the headline.
+w6|wind|candidate|wind-clock|Wind across the platform.
+b1|bank|sense|bank-river|They painted the river bank beside the path.
+b2|bank|sense|bank-deposit|I went to the bank to deposit my cheque.
+b3|bank|candidate|bank-ambiguous|Meet me near the bank just before nine.
+b4|bank|candidate|bank-river|On this map the River Bank is a café.
+h1|hold|sense|hold-hand|Could you hold the blue bowl in your left hand?
+h2|hold|candidate|hold-hand|They will hold the meeting in the school hall.
+h3|hold|candidate|hold-hand|Hold the book in your hand luggage until boarding.
+h4|hold|candidate|hold-hand|They need a tighter hold on the rope.
+t1|run|candidate|run-exercise|The machines may run for another hour.
+t2|run|candidate|run-manager|She may run the office while he travels.
+t3|learn|candidate|learn-news|They might learn who opened the gate.
+t4|learn|candidate|learn-knowledge|The group is here to learn.
+m1|make|candidate|dictionary:make|The students didn't make it to the train.
+m2|make|candidate|dictionary:make|It may make the room feel smaller.
+j1|journey|display|noun:旅程|The journey had been planned for months.
+t5|train|candidate|dictionary:train|They train at the station after work.
+t6|train|candidate|dictionary:train|The train had already left.
+s1|She|display|she-capital|She stayed outside while the others went in.
+s2|him|display|him-object|I sat beside him until the lesson ended.
+s3|whom|display|pron:宾格|To whom should I send the receipt?
+e1|English|candidate|dictionary:English|The English version was easier to understand.
+e2|American|candidate|dictionary:American|An American joined the conversation.
+x1|preserve|candidate|preserve-fruit|A fruit preserve stood beside the plates.

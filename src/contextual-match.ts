@@ -14,11 +14,13 @@ const rules = bindings.rows.map(row => ({
   ...row,
   before: new RegExp(row.before, 'i'),
   after: new RegExp(row.after, 'i'),
+  instructionAfter: row.instructionAfter ? new RegExp(row.instructionAfter, 'i') : undefined,
 }));
 const subject = '(?:i|you|he|she|it|we|they)';
 const modal = new RegExp('^\\s*' + subject + '\\s+(?:will|would|can|could|must|shall|should|may|might)\\s+(?:not\\s+)?$', 'i');
 const perfect = new RegExp('^\\s*' + subject + '\\s+(?:have|has|had)\\s+(?:already|just|never|ever)\\s+$', 'i');
 const determiner = /^\s*(?:a|an|the|this|that|my|your|his|her|our|their)\s+$/i;
+const explicitCommand = /^\s*(?:please|do\s+not|don['’]t)\s+$/i;
 const nominalTail = /^\s+(?:is|was|were|are|has|had|of)\b/i;
 
 function localContext(word: string, sentence: string) {
@@ -26,9 +28,13 @@ function localContext(word: string, sentence: string) {
   const occurrences = tokens.filter(token => normalizeWord(token[0]) === normalizeWord(word));
   if (occurrences.length !== 1) return null;
   const token = occurrences[0];
+  const prefix=sentence.slice(0, token.index),suffix=sentence.slice(token.index! + token[0].length);
+  const before=prefix.split(/[.!?;:\n]/).at(-1) ?? '';
   return {
-    before: sentence.slice(0, token.index).split(/[.!?;:\n]/).at(-1) ?? '',
-    after: sentence.slice(token.index! + token[0].length).split(/[.!?;:\n]/)[0],
+    before,
+    // Capitalization inside an English clause can mark a title or a name.
+    embeddedCapital:/[a-z]/i.test(before)&&/^[A-Z]/.test(token[0]),
+    after:suffix.split(/[.!?;:\n]/)[0],prefix,suffix,
   };
 }
 
@@ -75,7 +81,7 @@ export function contextualMatch(
   const heteronym = hasContextualReadings(readings);
   const uncertain: ContextualReading | undefined = heteronym ? {status:'uncertain'} : undefined;
   const context = localContext(word, sentence);
-  if (!context || /^[A-Z]{2,}$/.test(word)) return uncertain ? {precision, reading:uncertain, pos:undefined, senseMatched:false} : undefined;
+  if (!context || context.embeddedCapital || /^[A-Z]{2,}$/.test(word)) return uncertain ? {precision, reading:uncertain, pos:undefined, senseMatched:false} : undefined;
 
   const {before,after} = context;
   const isBase = modal.test(before);
@@ -83,8 +89,12 @@ export function contextualMatch(
   const isNominal = determiner.test(before) && nominalTail.test(after);
   const eligible = readings.filter(p => pronunciationEvidence(p).status !== 'C' && !pronunciationFormLabel(p) && !(p.tags??[]).some(t => ['archaic','historical','obsolete'].includes(t)));
   const candidates = [...precision.core, ...precision.common];
-  const selected = rules.filter(rule => rule.word === normalizeWord(word) && (!rule.frame || isBase)
-    && rule.before.test(before) && rule.after.test(after)
+  const selected = rules.filter(rule => rule.word === normalizeWord(word)
+    && (((!rule.frame || isBase) && rule.before.test(before) && rule.after.test(after))
+      // An explicit instruction must cover the whole sentence. Local fragments
+      // can hide a title prefix or a suffix that changes the interpretation.
+      || (rule.instructionAfter && explicitCommand.test(context.prefix)
+        && rule.instructionAfter.test(context.suffix.replace(/[.!?]\s*$/,''))))
     && (!rule.lexicalEvidence || details.entries.some(entry => entry.word === rule.word && entry.pos === rule.pos
       && entry.source === rule.lexicalEvidence?.source
       && entry.senses.some(s => s.id === rule.lexicalEvidence?.id && s.definition === rule.lexicalEvidence?.definition))));

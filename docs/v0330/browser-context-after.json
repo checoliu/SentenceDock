@@ -1,0 +1,151 @@
+{
+  "phase": "after",
+  "modelHash": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+  "browser": "156.0.8078.48",
+  "samples": [
+    {
+      "id": "wind-explicit-instruction",
+      "word": "wind",
+      "voice": "af_heart",
+      "digest": "1fa8e4dc3f2fd82f2bdf1fcc2363f2d85bba181d87704af317311076df160b69",
+      "measurement": "click-event-to-start",
+      "samples": 33600,
+      "peak": 0.5344172120094299,
+      "sampleRate": 24000,
+      "clickToStartMs": 2670.9499999284744,
+      "firstClickToStartMs": 2670.9499999284744,
+      "timeline": {
+        "clickAt": 509.8400000333786,
+        "workerRequestAt": 531.375,
+        "onnxStartAt": 1352.8798828125,
+        "onnxEndAt": 3174.5849609375,
+        "pcmReplyAt": 3175.0900000333786,
+        "scheduledAt": 3180.789999961853,
+        "audioContextRunningAt": 526.5199999809265,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 526.5199999809265,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1821.7050000429153
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 1,
+          "text": "wind",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "wˈaɪnd",
+          "at": 531.375
+        }
+      ],
+      "replies": [
+        {
+          "id": 1,
+          "cold": true,
+          "loadMs": 748.8399999141693,
+          "generateMs": 1830.8950001001358,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.5299999713897705,
+            "inferenceMs": 1821.7050000429153,
+            "styleMs": 8.254999995231628,
+            "inferenceStartedAt": 1793978167013.9849,
+            "inferenceFinishedAt": 1793978168835.69,
+            "pcmMs": 0.33500003814697266,
+            "preprocessMs": 0.07500004768371582
+          },
+          "at": 3175.0900000333786
+        }
+      ]
+    },
+    {
+      "id": "wind-explicit-instruction",
+      "word": "wind",
+      "voice": "bf_emma",
+      "digest": "3b54c7beab813dee3761aab125a6c8a7595f256202aaf3a911c0004d1847065a",
+      "measurement": "click-event-to-start",
+      "samples": 23400,
+      "peak": 0.5349034070968628,
+      "sampleRate": 24000,
+      "clickToStartMs": 1153.75,
+      "firstClickToStartMs": 1153.75,
+      "timeline": {
+        "clickAt": 3225.014999985695,
+        "workerRequestAt": 3247.2050000429153,
+        "onnxStartAt": 3251.39501953125,
+        "onnxEndAt": 4374.099853515625,
+        "pcmReplyAt": 4374.524999976158,
+        "scheduledAt": 4378.764999985695,
+        "audioContextRunningAt": 3242.5349999666214,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 3242.5349999666214,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1122.7050000429153
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 2,
+          "text": "wind",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "wˈaɪnd",
+          "at": 3247.2050000429153
+        }
+      ],
+      "replies": [
+        {
+          "id": 2,
+          "cold": false,
+          "loadMs": 0.004999995231628418,
+          "generateMs": 1127.1749999523163,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.0700000524520874,
+            "inferenceMs": 1122.7050000429153,
+            "styleMs": 4.049999952316284,
+            "inferenceStartedAt": 1793978168912.5,
+            "inferenceFinishedAt": 1793978170035.2048,
+            "pcmMs": 0.32499992847442627,
+            "preprocessMs": 0.029999971389770508
+          },
+          "at": 4374.524999976158
+        }
+      ]
+    }
+  ],
+  "anchors": [],
+  "errors": [],
+  "external": [],
+  "contextCases": [
+    {
+      "word": "wind",
+      "confirmed": true,
+      "text": "v.\n上发条\n卷绕；弯曲；盘绕\n吹气\n缠绕\n（用于被动）喘气\nn.\n气流；风\n风",
+      "states": [
+        "matched",
+        "matched"
+      ]
+    },
+    {
+      "word": "Wind",
+      "confirmed": false,
+      "text": "n.\n气流；风\n风\nv.\n卷绕；弯曲；盘绕\n吹气\n缠绕\n（用于被动）喘气",
+      "states": [
+        "uncertain",
+        "uncertain"
+      ]
+    }
+  ],
+  "pass": true
+}

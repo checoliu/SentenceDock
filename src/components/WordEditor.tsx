@@ -182,7 +182,7 @@ export function WordEditor({
   const embeddedExamples=[...new Map((result?.entries??[]).flatMap(e=>e.senses.filter(s=>s.sourceInlineExample).map(s=>[s.sourceInlineExample!,{text:s.sourceInlineExample!,source:e.sourceUrl} ] as const))).values()];
   const hasExamples=learningDetails?.entries.some(e=>e.senses.some(s=>s.examples.some(example=>example.text.trim()!==primaryExample?.text.trim())));
   const hasEnglish=learningDetails?.entries.some(e=>e.senses.length);
-  const rootWords=[...new Set([...(model.inflections.map(f=>f.root)),...(details?.lemmas??[]),...(lemma&&normalizeWord(lemma)!==normalizeWord(selection.word)?[lemma]:[])])].filter(w=>validLearningText(w)&&normalizeWord(w)!==normalizeWord(selection.word));
+  const rootWords=[...new Set([...(model.inflections.map(f=>f.root)),...(learningDetails?.lemmas??[]),...(lemma&&normalizeWord(lemma)!==normalizeWord(selection.word)?[lemma]:[])])].filter(w=>validLearningText(w)&&normalizeWord(w)!==normalizeWord(selection.word));
   const forms=inflectionLabels(model.inflections);
   const formNote=forms.length?forms.map(f=>(verifiedLemma?'原形 ':'词形参考 ')+f.root+' · '+f.label).join('；'):rootWords.join(' / ');
   function renderMeaningGroup(group:typeof primaryGroups[number]){

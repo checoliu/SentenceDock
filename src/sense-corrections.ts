@@ -5,6 +5,6 @@ const byWord=new Map<string,SenseCorrection[]>();
 for(const row of data.rows)byWord.set(row.word,[...(byWord.get(row.word)??[]),row]);
 export function correctedSourceSense(word:string,sense:LearningSense,originalGloss=sense.gloss):LearningSense{
  const same=(a:string[],b:string[])=>a.length===b.length&&[...a].sort().join('\0')===[...b].sort().join('\0');
- const row=byWord.get(word)?.find(r=>r.partOfSpeech===sense.sourcePos&&r.sourceId===sense.sourceId&&(r.sourceRecordId??undefined)===sense.sourceRecord&&r.sourceDefinition===sense.sourceSense&&r.originalMeaning===originalGloss&&same(r.usageTags,sense.tags)&&same(r.topics,sense.topics));
+ const row=byWord.get(word)?.find(r=>r.partOfSpeech===sense.sourcePos&&r.sourceId===sense.sourceId&&(r.sourceRecordId??undefined)===sense.sourceRecord&&(r.sourceDefinition??undefined)===(sense.sourceSense??undefined)&&r.originalMeaning===originalGloss&&same(r.usageTags,sense.tags)&&same(r.topics,sense.topics));
  return row?{...sense,gloss:row.correctedMeaning,sourceCorrection:structuredClone(row)}:sense;
 }

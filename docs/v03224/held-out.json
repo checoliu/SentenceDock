@@ -1,0 +1,22 @@
+[
+  {"word":"read","sentence":"We will read the letters tomorrow.","pos":"verb","meaning":"阅读","reading":"matched","reference":"v0322/cases.json#read-modal"},
+  {"word":"read","sentence":"I have already read the last chapter.","pos":"verb","meaning":"阅读","reading":"matched","reference":"v0322/cases.json#read-perfect"},
+  {"word":"wind","sentence":"Please wind the clock before bedtime.","pos":"verb","meaning":"上发条","reading":"matched","reference":"v0322/cases.json#wind-clock"},
+  {"word":"lead","sentence":"They can lead the group to safety.","pos":"verb","meaning":"带领","reading":"matched","reference":"v0322/cases.json#lead-guide"},
+  {"word":"record","sentence":"We will record the interview tomorrow.","pos":"verb","meaning":"记录","reading":"matched","reference":"v0322/cases.json#record-verb"},
+  {"word":"present","sentence":"They will present their findings on Friday.","pos":"verb","meaning":"展示","reading":"matched","reference":"v0322/cases.json#present-verb"},
+  {"word":"object","sentence":"They might object to the proposal.","pos":"verb","meaning":"反对","reading":"matched","reference":"v0322/cases.json#object-verb"},
+  {"word":"live","sentence":"They live in another city now.","pos":"verb","meaning":"住","reading":"matched","reference":"v0322/cases.json#live-verb"},
+  {"word":"hold","sentence":"Hold the cup in your hand until I return.","pos":"verb","meaning":"抓","reference":"V0318-1-SAFE-MERGE.md"},
+  {"word":"preserve","sentence":"The fruit preserve is on the breakfast table.","pos":"noun","meaning":"果酱","reference":"V0318-1-SAFE-MERGE.md"},
+  {"word":"beside","sentence":"The red chair stands beside the window.","pos":"prep","meaning":"旁边","reference":"V0320-1-REAL-WORDCARD-QUALITY.md"},
+  {"word":"she","sentence":"She closed the heavy door.","pos":"pron","meaning":"她","reference":"V0320-1-REAL-WORDCARD-QUALITY.md"},
+  {"word":"him","sentence":"They waited for him outside the theater.","pos":"pron","meaning":"宾格","reference":"V0320-2-FUNCTION-WORD-QUALITY.md"},
+  {"word":"can","sentence":"We can finish the work today.","pos":"verb","meaning":"能够","reference":"https://kaikki.org/dictionary/English/meaning/c/ca/can.jsonl"},
+  {"word":"journey","sentence":"The journey took two days.","pos":"noun","meaning":"旅程","excluded":"旅游","reference":"https://kaikki.org/dictionary/English/meaning/j/jo/journey.jsonl"},
+  {"word":"read","sentence":"I read the newspaper at breakfast.","abstain":true,"reference":"v0321/cases.json#read-ambiguous"},
+  {"word":"wind","sentence":"We talked about wind after dinner.","abstain":true,"reference":"v0322/cases.json#wind-air"},
+  {"word":"bank","sentence":"They talked about the bank on the way home.","abstain":true,"reference":"v0321/cases.json#bank-ambiguous"},
+  {"word":"lead","sentence":"The label said lead.","abstain":true,"reference":"v0321/cases.json#lead-pos-alone"},
+  {"word":"close","sentence":"I thought the finish was close.","abstain":true,"reference":"v0322/cases.json#close-distance"}
+]

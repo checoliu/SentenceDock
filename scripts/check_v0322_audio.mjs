@@ -351,13 +351,34 @@ async function checkCitationForms(words){
   await sourcePage.waitForFunction(()=>window.__dictionaryBench);
   await page.bringToFront();
   await page.goto(base);
-  await page.locator('#source-text').fill(words.map(word=>'We examined '+word+'.').join(' '));
+  const example=word=>process.env.SD_QA_SEMANTICS&&word==='can'?'We can finish the work today.':
+    process.env.SD_QA_SEMANTICS&&word==='journey'?'The journey took two days.':'We examined '+word+'.';
+  await page.locator('#source-text').fill(words.map(example).join(' '));
   await button(page,'开始阅读').click();
   for(const word of words){
     const lexical=await sourcePage.evaluate(word=>window.__dictionaryBench.lookup(word),word);
     await button(page,'学习单词 '+word).click();
+    const mini=page.locator('.reading-mini-card .mini-meaning').first();
+    await mini.waitFor();
+    const preview=await mini.innerText();
     await button(page,'展开完整词卡').click();
     await page.waitForFunction(()=>document.querySelectorAll('.accent-play').length===2&&!document.querySelector('.accent-pair')?.textContent.includes('正在读取音标'),undefined,{polling:100});
+    if(process.env.SD_QA_SEMANTICS){
+      const full=page.locator('.full-word-card');
+      const core=await full.locator('.core-meanings').innerText();
+      const roots=await full.locator('.word-form-note').allTextContents();
+      (report.semantics??=[]).push({word,preview,core,roots});
+      if(process.env.SD_QA_BUILD==='after'&&word==='can'){
+        assert.match(core,/能够/);
+        assert.doesNotMatch(core,/不会|不能|不了/);
+        assert.deepEqual(roots,[]);
+      }
+      if(process.env.SD_QA_BUILD==='after'&&word==='journey'){
+        assert.match(core,/旅程/);
+        assert.doesNotMatch(core,/旅游/);
+      }
+      if(['can','journey'].includes(word))await page.screenshot({path:out+'/'+word+'.png'});
+    }
     for(const [accent,voice] of accents){
       const control=page.getByRole('button',{name:new RegExp(word+' 的'+accent+'$')});
       const displayed=await control.locator('.ipa-reading').allTextContents();
@@ -367,7 +388,7 @@ async function checkCitationForms(words){
       const sources=candidates.filter(row=>displayed.includes(row.ipa));
       assert.ok(!displayed.length||sources.length>0,word+' sourced IPA');
       report.samples.push({...audio,displayed,form:text,displayedSources:sources,
-        sentence:'We examined '+word+'.',review:'PCM and source verified; pronunciation pending human listening'});
+        sentence:example(word),review:'PCM and source verified; pronunciation pending human listening'});
     }
     if(word==='the')await page.screenshot({path:out+'/the.png'});
     await button(page,'关闭单词卡片').click();

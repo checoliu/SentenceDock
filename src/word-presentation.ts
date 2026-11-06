@@ -42,10 +42,22 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  const query=result?.query??details?.query??'',key=normalizeWord(query),groups:LearningMeaningGroup[]=[],evidenceGroups:LearningMeaningGroup[]=[];
  const sourceFacts=sourceEvidence(result);
  const directEvidenceGroups=new Set<LearningMeaningGroup>();
- const inflections=(details?.entries??[]).flatMap(e=>{
+ const lexicalEntries=details?.entries??[];
+ const simplePresent=(tags:string[])=>tags.length===1&&tags[0]==='present';
+ const directPresent=new Set(lexicalEntries.filter(e=>e.source==='simple'&&normalizeWord(e.word)===key&&
+  e.forms.some(f=>normalizeWord(f.word)===key&&simplePresent(f.tags))).map(e=>e.pos));
+ const reversedRoots=new Set<string>();
+ const inflections=lexicalEntries.flatMap(e=>{
   const canonical=e.forms.find(f=>f.tags.includes('canonical')||f.tags.includes('positive')||e.pos==='noun'&&f.tags.some(t=>t.toLowerCase()==='singular'))?.word;
   const root=canonical??e.word;if(normalizeWord(root)===key)return [];
-  return e.forms.filter(f=>normalizeWord(f.word)===key&&!f.tags.includes('canonical')).map(f=>({root,pos:normalizePartOfSpeech(e.pos).pos,tags:f.tags}));
+  // Some Simple entries repeat the entire paradigm under a past or negative
+  // headword. A documented present headword must not restore one of those
+  // other forms as its root just because the same table is copied there.
+  const reversed=!canonical&&e.source==='simple'&&directPresent.has(e.pos)&&
+   e.forms.some(f=>normalizeWord(f.word)===normalizeWord(e.word)&&f.tags.some(t=>t==='past'||t==='negative'));
+  const forms=e.forms.filter(f=>normalizeWord(f.word)===key&&!f.tags.includes('canonical'));
+  if(reversed&&forms.some(f=>simplePresent(f.tags)))reversedRoots.add(normalizeWord(root));
+  return forms.filter(f=>!(reversed&&simplePresent(f.tags))).map(f=>({root,pos:normalizePartOfSpeech(e.pos).pos,tags:f.tags}));
  }).filter((f,i,all)=>all.findIndex(x=>x.root===f.root&&x.pos===f.pos&&x.tags.join()===f.tags.join())===i);
  for(const f of result?.inflections??[])if(!inflections.some(v=>v.root===f.root&&v.pos===f.pos))inflections.push(f);
  const valid=(result?.entries??[]).map(e=>({...e,senses:e.senses.filter(s=>!s.tags.includes('form-of')&&validLearningText(s.gloss)&&/\p{Script=Han}/u.test(s.gloss))})).filter(e=>e.senses.length);
@@ -86,6 +98,10 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
   if(same){same.gloss+='；'+gloss;same.provenance?.push(proof);}else group.senses.push(normalized);
  }
  const cleaned=details?cleanLearningDetails(details):null;
+ if(cleaned&&reversedRoots.size){
+  const verifiedRoots=new Set(inflections.map(f=>normalizeWord(f.root)));
+  cleaned.lemmas=cleaned.lemmas.filter(root=>!reversedRoots.has(normalizeWord(root))||verifiedRoots.has(normalizeWord(root)));
+ }
  const evidence=contextEvidence(cleaned,sentence);
  // These are visible grammar candidates, never a unique inferred meaning or deletion of other POS.
  const escaped=key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');

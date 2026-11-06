@@ -60,3 +60,7 @@ CMU Pronouncing Dictionary：Carnegie Mellon University，固定 commit 74790861
 原有 CC BY-SA / WordNet 署名与义务持续适用。本轮没有修改项目代码许可证。
 
 本轮另合并中文 Wiktionary 的两个英语子集（“英語”“英语”，2026-10-01 dump／2026-10-27 extraction，CC BY-SA 4.0，Wiktionary contributors）。只取英语记录的字面中文义项、来源限定和明确地区音标，不导入媒体、引文、例句或词源；两份原始 URL、SHA-256 与版本见 docs/v0314/chinese-english-sources.json 及 v0314-manifest.json。上游词性冲突降为未定词性，保留原字段。转换与衍生分片继续履行 CC BY-SA 的署名、修改说明与相同方式共享要求。
+
+## V0.3.27 本地译文校对
+
+`src/definition-translation-reviews.json` 为基于已随项目提供的 COW／PWN3 与其汇编记录英文定义的校对译文。汇编条目与对应 COW 义项有共享数据谱系。校对表保留原文、词性、来源标识及关联。原数据与词典派生数据继续适用各自的 WordNet 及 CC BY-SA 4.0 声明，应用代码许可不受影响。词卡资料与来源面板分别标出项目校对译文和原始记录。

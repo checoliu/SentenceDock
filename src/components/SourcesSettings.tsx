@@ -1,14 +1,24 @@
 import {DisclosureSummary} from './DisclosureSummary';
 import {DictionarySources} from './WordKnowledge';
 import {DETAIL_SOURCES,lexicalPOS} from '../word-details';
+import type {SenseCorrection} from '../sense-corrections';
 import type {LearningSourcesContext} from '../learning-sources';
 export function SourcesSettings({context}:{context:LearningSourcesContext|null}){
+ const precision=context?.dictionaryReview?.precision;
+ const corrections=new Map<string,Extract<SenseCorrection,{reviewMethod:string}>>();
+ if(precision)for(const group of [...precision.core,...precision.common,...precision.special])for(const sense of group.senses){
+  const correction=sense.sourceCorrection;
+  if(correction&&'reviewMethod' in correction)corrections.set(correction.id,correction);
+ }
  return <article id="learning-sources" tabIndex={-1} className="data-card learning-sources" aria-label="资料与来源">
   <h2>资料与来源</h2>
   <p>中文、英文释义和音标使用本机词库，手动笔记独立保存。商业词典仅提供官方查询入口。</p>
   {context&&<section aria-label="当前词条来源"><h3>{context.selection.word}</h3><dl><dt>来源标题</dt><dd>{context.selection.sourceTitle||'未填写'}</dd><dt>来源句子</dt><dd>{context.selection.sentence||'未填写'}</dd>{context.savedSentence!==undefined&&(context.savedSentence!==context.selection.sentence||context.savedTitle!==context.selection.sourceTitle)&&<><dt>收藏关联</dt><dd>{context.savedTitle}<blockquote>{context.savedSentence}</blockquote></dd></>}<dt>中文词典记录</dt><dd>{context.citation}</dd></dl>
    {context.dictionaryReview&&<details className="source-meaning-records"><DisclosureSummary>中文源义与审核记录</DisclosureSummary><p>以下为查询来源资料，不等同已确认的常用释义。未核实部分不进入默认释义；原始标签仅供核对。</p>
     {context.dictionaryReview.precision.review.length>0&&<section aria-label="待核对词义"><h4>待核对（不作为确认释义）</h4>{context.dictionaryReview.precision.review.map(c=><div key={c.id}><p>{c.text}</p><small>{c.reason}</small></div>)}</section>}
+    {corrections.size>0&&<section aria-label="项目校对译文"><h4>项目校对译文</h4><p>译文依据下列英文定义。原始中文和数据许可仍可核对。</p>
+      <ul>{[...corrections.values()].map(c=><li key={c.id}><p>{c.correctedMeaning}</p><p lang="en">{c.sourceDefinition}</p><p>原译 {c.originalMeaning} · <a href={c.sourceId} target="_blank" rel="noreferrer">词义来源</a></p></li>)}</ul>
+    </section>}
     <details><DisclosureSummary>全部中文查询记录（含来源）</DisclosureSummary><pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{JSON.stringify(context.dictionaryReview.result.entries,null,2)}</pre></details>
    </details>}
    {Boolean(context.unscopedIPA?.length)&&<p>原词库未标地区：{context.unscopedIPA!.join(" / ")}（不据此区分英美）</p>}

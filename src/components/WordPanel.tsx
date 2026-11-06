@@ -10,6 +10,7 @@ import {LearningDock} from './LearningDock';
 interface Props{selection:Selection|null;existing?:WordCard;busy:boolean;onSave:(word:WordCard)=>Promise<boolean>;onClose:()=>void;subtitle?:SubtitleSnapshot;inlineContext?:boolean;previewFirst?:boolean;onSubtitleSelect?:(selection:Selection)=>void}
 export function WordPanel({selection,existing,busy,onSave,onClose,subtitle,inlineContext=false,previewFirst=false,onSubtitleSelect}:Props){
  const [collapsed,setCollapsed]=useState(!selection),[preview,setPreview]=useState(previewFirst),panel=useRef<HTMLElement>(null),opener=useRef<HTMLElement|null>(null),focusOnExpand=useRef(false),fromMini=useRef(false);
+ const pendingSaveFocus=useRef<{selection:Selection;updatedAt:number|undefined}|null>(null);
  const position=useRef({x:window.scrollX,y:window.scrollY,moved:false,manual:false}),priorSelection=useRef(selection);
  useLayoutEffect(()=>{if(priorSelection.current!==selection){position.current={x:window.scrollX,y:window.scrollY,moved:false,manual:false};priorSelection.current=selection;}setCollapsed(!selection);setPreview(previewFirst);},[selection,previewFirst]);
  useEffect(()=>{
@@ -48,6 +49,28 @@ export function WordPanel({selection,existing,busy,onSave,onClose,subtitle,inlin
   const cancel=enterSurface(panel.current,keyboard,fromMini.current);fromMini.current=false;
   return cancel;
  },[collapsed,preview]);
+ useLayoutEffect(()=>{
+  const pending=pendingSaveFocus.current;
+  if(!pending)return;
+  if(pending.selection!==selection||collapsed||preview){pendingSaveFocus.current=null;return;}
+  if(pending.updatedAt===existing?.updatedAt||busy)return;
+  pendingSaveFocus.current=null;
+  const card=panel.current;
+  // The editor is keyed to the saved revision and replaces the old submit
+  // control. Restore keyboard focus only if the learner has not moved it.
+  if(card&&card.ownerDocument.activeElement===card.ownerDocument.body)
+   card.querySelector<HTMLButtonElement>('.word-card-footer button[type="submit"]:enabled')?.focus({preventScroll:true});
+ },[selection,existing?.updatedAt,busy,collapsed,preview]);
+ async function saveFromPanel(word:WordCard){
+  const card=panel.current,active=card?.ownerDocument.activeElement;
+  const pending=selection&&word.id===normalizeWord(selection.word)&&active&&card?.contains(active)&&
+   active.matches('.word-card-footer button[type="submit"]:focus-visible')
+   ?{selection,updatedAt:existing?.updatedAt}:null;
+  if(pending)pendingSaveFocus.current=pending;
+  let saved=false;
+  try{saved=await onSave(word);return saved;}
+  finally{if(!saved&&pendingSaveFocus.current===pending)pendingSaveFocus.current=null;}
+ }
  function dismiss(close:boolean,keyboard=false){
   exitSurface(panel.current,keyboard);if(opener.current?.isConnected)opener.current.focus({preventScroll:true});
   const saved={...position.current};if(close)onClose();else setCollapsed(true);
@@ -58,5 +81,5 @@ export function WordPanel({selection,existing,busy,onSave,onClose,subtitle,inlin
  const current=selection?{text:selection.sentence,frozen:true,sourceTitle:selection.sourceTitle}:subtitle??{text:'',frozen:true,sourceTitle:'阅读空间'};
  const key=selection?normalizeWord(selection.word)+'|'+selection.sentence+'|'+selection.sourceTitle:'';
  return <>{collapsed&&<LearningDock subtitle={current} onSelect={onSubtitleSelect} onFull={expand}/>}
- <aside ref={panel} tabIndex={-1} className={'word-panel'+(preview?' reading-preview':'')} hidden={collapsed} aria-label="单词学习面板" onKeyDown={e=>{if(e.key==='Escape'&&!e.nativeEvent.isComposing&&e.keyCode!==229&&!e.defaultPrevented){e.stopPropagation();dismiss(true,true);}}}><header className="panel-header"><span className="panel-label"><Icon name="book" size={15}/> {preview?'单词速览':'单词学习'}</span><button type="button" className="icon-button" aria-label="收起学习面板" onClick={e=>dismiss(false,e.detail===0)}><Icon name="down" size={18}/></button><button type="button" className="icon-button" aria-label="关闭单词卡片" onClick={e=>dismiss(true,e.detail===0)}><Icon name="close" size={18}/></button></header>{subtitle&&!selection&&!inlineContext&&<SubtitleSentence subtitle={subtitle} onSelect={onSubtitleSelect}/>}{selection&&<div className="panel-editor">{preview?<MiniWordCard key={key} selection={selection} existing={existing} busy={busy} onSave={onSave} onReturn={expandPreview} variant="reading"/>:<WordEditor key={key+'|'+(existing?.updatedAt??0)} selection={selection} existing={existing} busy={busy} onSave={onSave}/>}</div>}</aside></>;
+ <aside ref={panel} tabIndex={-1} className={'word-panel'+(preview?' reading-preview':'')} hidden={collapsed} aria-label="单词学习面板" onKeyDown={e=>{if(e.key==='Escape'&&!e.nativeEvent.isComposing&&e.keyCode!==229&&!e.defaultPrevented){e.stopPropagation();dismiss(true,true);}}}><header className="panel-header"><span className="panel-label"><Icon name="book" size={15}/> {preview?'单词速览':'单词学习'}</span><button type="button" className="icon-button" aria-label="收起学习面板" onClick={e=>dismiss(false,e.detail===0)}><Icon name="down" size={18}/></button><button type="button" className="icon-button" aria-label="关闭单词卡片" onClick={e=>dismiss(true,e.detail===0)}><Icon name="close" size={18}/></button></header>{subtitle&&!selection&&!inlineContext&&<SubtitleSentence subtitle={subtitle} onSelect={onSubtitleSelect}/>}{selection&&<div className="panel-editor">{preview?<MiniWordCard key={key} selection={selection} existing={existing} busy={busy} onSave={onSave} onReturn={expandPreview} variant="reading"/>:<WordEditor key={key+'|'+(existing?.updatedAt??0)} selection={selection} existing={existing} busy={busy} onSave={saveFromPanel}/>}</div>}</aside></>;
 }

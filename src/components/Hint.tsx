@@ -127,7 +127,9 @@ export function Hint({
       onKeyDown={(event) => {
         if (event.key === "Escape" && phase !== "idle") {
           close();
-          event.stopPropagation();
+          // A visible tooltip owns Escape. A queued tooltip has no visible
+          // surface to dismiss, so let the containing card or window close.
+          if (visible) event.stopPropagation();
         }
       }}
       onClick={() => {

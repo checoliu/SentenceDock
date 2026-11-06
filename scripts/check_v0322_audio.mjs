@@ -15,7 +15,18 @@ const modelHash=createHash('sha256').update(await readFile('.test-tools/models/o
 assert.equal(modelHash,'fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478');
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const context=await browser.newContext({viewport:{width:1440,height:980},reducedMotion:'reduce'});
+const stability=Boolean(process.env.SD_QA_STABILITY);
 const report={phase,modelHash,browser:browser.version(),samples:[],anchors:[],errors:[],external:[]};
+if(stability){
+  report.consoleErrors=[];report.resourceErrors=[];report.ocrDiagnostics=[];
+  context.on('page',p=>p.on('console',m=>{
+    if(m.type()!=='error')return;
+    if(/^Estimating resolution as \d+$/.test(m.text()))report.ocrDiagnostics.push(m.text());
+    else report.consoleErrors.push(m.text());
+  }));
+  context.on('response',r=>{if(r.status()>=400)report.resourceErrors.push({url:r.url(),status:r.status()});});
+  context.on('requestfailed',r=>{if(r.failure()?.errorText!=='net::ERR_ABORTED')report.resourceErrors.push({url:r.url(),reason:r.failure()?.errorText});});
+}
 const out=process.env.SD_QA_OUT || 'docs/v0322';
 const keepClips=new Set(process.env.SD_QA_OUT ? [] : ['read','lead','record','present','wind']);
 const accents=[['美音','af_heart'],['英音','bf_emma']];
@@ -286,9 +297,12 @@ async function checkBrowser(){
   }finally{await rm(profile,{recursive:true,force:true});}
 }
 async function checkSubtitle(shots){
-  await context.addInitScript(({origin,sentence})=>{
+  await context.addInitScript(({origin,sentence,stability})=>{
     if(location.origin!==origin||!navigator.mediaDevices)return;
+    const qa=window.__captureQA={attempts:0,releases:0};
     navigator.mediaDevices.getDisplayMedia=async()=>{
+      qa.attempts++;
+      if(stability&&qa.attempts===1)throw new DOMException('QA cancelled selection','NotAllowedError');
       const canvas=document.createElement('canvas');
       canvas.width=1280;canvas.height=720;
       const draw=()=>{
@@ -300,15 +314,21 @@ async function checkSubtitle(shots){
       draw();
       const stream=canvas.captureStream(4),timer=setInterval(draw,250);
       const track=stream.getVideoTracks()[0],stop=track.stop.bind(track);
-      track.stop=()=>{clearInterval(timer);stop();};
+      track.stop=()=>{if(track.readyState!=='ended')qa.releases++;clearInterval(timer);stop();};
       return stream;
     };
-  },{origin:base,sentence:past().sentence});
+  },{origin:base,sentence:past().sentence,stability});
   await page.reload();
   await button(page,'字幕学习').click();
   await button(page,'开始共享画面').click();
+  if(stability){
+    await page.getByText(/未获得共享权限或你已取消/).waitFor();
+    await button(page,'开始共享画面').click();
+  }
+  const launcher=button(page,'开启独立悬浮窗');
   const created=context.waitForEvent('page');
-  await button(page,'开启独立悬浮窗').click();
+  if(stability){await launcher.focus();await page.keyboard.press('Enter');}
+  else await launcher.click();
   const pip=await created;
   await button(pip,'展开独立悬浮窗').click();
   await button(pip,'学习字幕单词 read').waitFor({timeout:45000});
@@ -323,10 +343,56 @@ async function checkSubtitle(shots){
   await pip.screenshot({path:shots+'/native-pip.png'});
   await button(pip,'收藏单词').click();
   await button(pip,'已收藏').waitFor();
-  const closed=pip.waitForEvent('close');
-  await button(pip,'关闭独立悬浮窗').click();
-  await closed;
+  if(stability){
+    await pip.evaluate(()=>{
+      window.__pipKeys=[];
+      document.addEventListener('keydown',e=>window.__pipKeys.push({key:e.key,trusted:e.isTrusted,
+        target:e.target.getAttribute?.('aria-label'),wordCard:!!document.querySelector('.mini-word-card')}),true);
+    });
+    await pip.bringToFront();
+    await button(pip,'已收藏').press('Escape');
+    await pip.locator('.mini-word-card').waitFor({state:'hidden'});
+    assert.equal(await button(pip,'学习字幕单词 read').evaluate(el=>el===document.activeElement),true);
+  }
+  if(stability&&await pip.getByRole('tooltip').count()){
+    await button(pip,'学习字幕单词 read').press('Escape');
+    await pip.getByRole('tooltip').waitFor({state:'hidden'});
+  }
+  const closed=pip.waitForEvent('close',{timeout:4000}).then(()=>true,()=>false);
+  if(stability)await button(pip,'学习字幕单词 read').press('Escape');
+  else await button(pip,'关闭独立悬浮窗').click();
+  const escaped=await closed;
+  if(stability){
+    report.browserChecks.pipClosedByEscape=escaped;
+    if(!escaped){
+      report.browserChecks.pipKeyTrace=await pip.evaluate(()=>({keys:window.__pipKeys,
+        active:document.activeElement?.getAttribute('aria-label'),visible:document.visibilityState,
+        wordCard:!!document.querySelector('.mini-word-card'),closed:window.closed}));
+      assert.notEqual(process.env.SD_QA_BUILD,'after','Pending hint must not swallow Escape');
+      const manuallyClosed=pip.waitForEvent('close');
+      await button(pip,'关闭独立悬浮窗').click();
+      await manuallyClosed;
+    }
+  }else assert.equal(escaped,true);
+  if(stability){
+    assert.equal(await launcher.evaluate(el=>el===document.activeElement),true);
+    const reopened=context.waitForEvent('page');
+    await launcher.click();
+    const second=await reopened;
+    const ended=second.waitForEvent('close');
+    await button(second,'关闭独立悬浮窗').click();
+    await ended;
+  }
   await button(page,'停止共享').click();
+  if(stability){
+    await page.waitForFunction(()=>window.__captureQA.releases===1);
+    await button(page,'开始共享画面').click();
+    await button(page,'停止共享').click();
+    await page.waitForFunction(()=>window.__captureQA.releases===2);
+    report.browserChecks.captureRecovery=await page.evaluate(()=>window.__captureQA);
+    assert.deepEqual(report.browserChecks.captureRecovery,{attempts:3,releases:2});
+    report.browserChecks.pipEscapeAndReopen=true;
+  }
   await button(page,'阅读空间').click();
   await page.getByRole('tab',{name:'字幕摘录',exact:true}).click();
   await button(page,past().sentence).first().click();
@@ -414,7 +480,17 @@ async function checkCitationForms(words){
 try {
   await mkdir(out+'/audio',{recursive:true});
   await seedModel();
-  if(process.env.SD_QA_CITATION){
+  if(process.env.SD_QA_CAPTURE_ONLY){
+    report.browserChecks={};
+    await app();
+    await openCard(past());
+    for(const [accent,voice] of accents){
+      const record=await play(page,page.getByRole('button',{name:new RegExp('read 的'+accent+'$')}),{id:'read-perfect',word:'read',voice});
+      report.samples.push(record);
+    }
+    report.replay=report.samples[0];
+    await checkSubtitle(out);
+  }else if(process.env.SD_QA_CITATION){
     await checkCitationForms(process.env.SD_QA_CITATION.split(','));
   }else{
   await app();
@@ -467,6 +543,7 @@ try {
   }
   assert.deepEqual(report.errors,[]);
   assert.deepEqual(report.external,[]);
+  if(stability){assert.deepEqual(report.consoleErrors,[]);assert.deepEqual(report.resourceErrors,[]);}
   report.pass=true;
 } catch(error) {
   report.failure=error.stack;

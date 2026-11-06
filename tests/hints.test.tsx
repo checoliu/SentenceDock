@@ -352,3 +352,16 @@ it('uses the same grammatical ranking as the full card instead of raw dictionary
 });
 
 it('a closed tooltip does not swallow Escape intended for its containing subtitle card',()=>{const close=vi.fn();render(<div onKeyDown={e=>{if(e.key==='Escape')close();}}><Hint content="说明"><button>字幕词</button></Hint></div>);fireEvent.click(screen.getByRole('button',{name:'字幕词'}));fireEvent.keyDown(screen.getByRole('button',{name:'字幕词'}),{key:'Escape'});expect(close).toHaveBeenCalledOnce();});
+
+it("cancels a pending tooltip without intercepting Escape meant for its parent", () => {
+  vi.useFakeTimers();
+  const close = vi.fn();
+  render(<div onKeyDown={close}><Hint content="字幕说明"><button>字幕词</button></Hint></div>);
+  const word = screen.getByRole("button", { name: "字幕词" });
+  act(() => word.focus());
+  expect(screen.queryByRole("tooltip")).toBeNull();
+  fireEvent.keyDown(word, { key: "Escape" });
+  expect(close).toHaveBeenCalledOnce();
+  act(() => vi.advanceTimersByTime(700));
+  expect(screen.queryByRole("tooltip")).toBeNull();
+});

@@ -1,0 +1,3794 @@
+{
+  "phase": "after",
+  "modelHash": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+  "browser": "156.0.8078.48",
+  "samples": [
+    {
+      "id": "read-modal",
+      "word": "read",
+      "voice": "af_heart",
+      "digest": "46748cfd577e0eb3423ac53e6b97726db0903ee45cedd98692a639df9a0d8732",
+      "measurement": "click-event-to-start",
+      "samples": 29400,
+      "peak": 0.4512965679168701,
+      "sampleRate": 24000,
+      "clickToStartMs": 2064.3849999904633,
+      "firstClickToStartMs": 2064.3849999904633,
+      "timeline": {
+        "clickAt": 453.8899999856949,
+        "workerRequestAt": 476.789999961853,
+        "pcmReplyAt": 2513.6549999713898,
+        "scheduledAt": 2518.274999976158,
+        "audioContextRunningAt": 472.2450000047684,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 472.2450000047684,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1349.7699999809265
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 1,
+          "text": "read",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "ɹˈiːd",
+          "at": 476.789999961853
+        }
+      ],
+      "replies": [
+        {
+          "id": 1,
+          "cold": true,
+          "loadMs": 618.3200000524521,
+          "generateMs": 1359.0900000333786,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.46000003814697266,
+            "inferenceMs": 1349.7699999809265,
+            "styleMs": 8.534999966621399,
+            "pcmMs": 0.2650001049041748,
+            "preprocessMs": 0.059999942779541016
+          },
+          "at": 2513.6549999713898
+        }
+      ],
+      "displayed": [
+        "/ɹid/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "read-modal",
+      "word": "read",
+      "voice": "bf_emma",
+      "digest": "7244ef43d6069a62e10e65dd68b5ce2e5536cffa695a343878f2e57c6e956dbf",
+      "measurement": "click-event-to-start",
+      "samples": 18600,
+      "peak": 0.6430966854095459,
+      "sampleRate": 24000,
+      "clickToStartMs": 782.3799999952316,
+      "firstClickToStartMs": 782.3799999952316,
+      "timeline": {
+        "clickAt": 2570.5349999666214,
+        "workerRequestAt": 2590.689999938011,
+        "pcmReplyAt": 3349.0499999523163,
+        "scheduledAt": 3352.914999961853,
+        "audioContextRunningAt": 2586.814999938011,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 2586.814999938011,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 754.335000038147
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 2,
+          "text": "read",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "ɹˈiːd",
+          "at": 2590.689999938011
+        }
+      ],
+      "replies": [
+        {
+          "id": 2,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 758.25,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.060000061988830566,
+            "inferenceMs": 754.335000038147,
+            "styleMs": 3.6200000047683716,
+            "pcmMs": 0.2099999189376831,
+            "preprocessMs": 0.02499997615814209
+          },
+          "at": 3349.0499999523163
+        }
+      ],
+      "displayed": [
+        "/ɹiːd/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "read-perfect",
+      "word": "read",
+      "voice": "af_heart",
+      "digest": "793ebde6f6b5d940a5e1f7f9a32847d8fa5403abd776594508e7d9ac98b95aaf",
+      "measurement": "click-event-to-start",
+      "samples": 28200,
+      "peak": 0.4924600422382355,
+      "sampleRate": 24000,
+      "clickToStartMs": 1129.429999947548,
+      "firstClickToStartMs": 1129.429999947548,
+      "timeline": {
+        "clickAt": 3588.5099999904633,
+        "workerRequestAt": 3608.0999999046326,
+        "pcmReplyAt": 4714.2699999809265,
+        "scheduledAt": 4717.939999938011,
+        "audioContextRunningAt": 3604.764999985695,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 3604.764999985695,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1105.7749999761581
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 3,
+          "text": "read",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "ɹˈɛd",
+          "at": 3608.0999999046326
+        }
+      ],
+      "replies": [
+        {
+          "id": 3,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1106.0499999523163,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.07499992847442627,
+            "inferenceMs": 1105.7749999761581,
+            "styleMs": 0.02500009536743164,
+            "pcmMs": 0.14499998092651367,
+            "preprocessMs": 0.029999971389770508
+          },
+          "at": 4714.2699999809265
+        }
+      ],
+      "displayed": [
+        "/ɹɛd/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "read-perfect",
+      "word": "read",
+      "voice": "bf_emma",
+      "digest": "55eba4d5f09383e35d2b02abac1d8094fb0c176bfb5fde520acd0718be262153",
+      "measurement": "click-event-to-start",
+      "samples": 19800,
+      "peak": 0.5850947499275208,
+      "sampleRate": 24000,
+      "clickToStartMs": 811.7999999523163,
+      "firstClickToStartMs": 811.7999999523163,
+      "timeline": {
+        "clickAt": 4754.634999990463,
+        "workerRequestAt": 4774.989999890327,
+        "pcmReplyAt": 5562.754999995232,
+        "scheduledAt": 5566.4349999427795,
+        "audioContextRunningAt": 4771.544999957085,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 4771.544999957085,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 787.4449999332428
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 4,
+          "text": "read",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "ɹˈɛd",
+          "at": 4774.989999890327
+        }
+      ],
+      "replies": [
+        {
+          "id": 4,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 787.664999961853,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.06499993801116943,
+            "inferenceMs": 787.4449999332428,
+            "styleMs": 0.019999980926513672,
+            "pcmMs": 0.12000000476837158,
+            "preprocessMs": 0.020000100135803223
+          },
+          "at": 5562.754999995232
+        }
+      ],
+      "displayed": [
+        "/ɹɛd/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "lead-guide",
+      "word": "lead",
+      "voice": "af_heart",
+      "digest": "96db5d84aff4cae617bb41d212931982e49c0ce90897a65267d42b23a9726395",
+      "measurement": "click-event-to-start",
+      "samples": 33000,
+      "peak": 0.4139501452445984,
+      "sampleRate": 24000,
+      "clickToStartMs": 1333.054999947548,
+      "firstClickToStartMs": 1333.054999947548,
+      "timeline": {
+        "clickAt": 5821.414999961853,
+        "workerRequestAt": 5846.0599999427795,
+        "pcmReplyAt": 7146.259999990463,
+        "scheduledAt": 7154.469999909401,
+        "audioContextRunningAt": 5837.939999938011,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 5837.939999938011,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1299.8500000238419
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 5,
+          "text": "lead",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "lˈiːd",
+          "at": 5846.0599999427795
+        }
+      ],
+      "replies": [
+        {
+          "id": 5,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1300.0950000286102,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.05500006675720215,
+            "inferenceMs": 1299.8500000238419,
+            "styleMs": 0.014999985694885254,
+            "pcmMs": 0.15999996662139893,
+            "preprocessMs": 0.014999985694885254
+          },
+          "at": 7146.259999990463
+        }
+      ],
+      "displayed": [],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "lead-guide",
+      "word": "lead",
+      "voice": "bf_emma",
+      "digest": "7b7207ac0a7210e8375302b7a0a499ec2af4e1b23fe79dffac2c066b366b49cd",
+      "measurement": "click-event-to-start",
+      "samples": 20400,
+      "peak": 0.5317806005477905,
+      "sampleRate": 24000,
+      "clickToStartMs": 856.1500000953674,
+      "firstClickToStartMs": 856.1500000953674,
+      "timeline": {
+        "clickAt": 7204.864999890327,
+        "workerRequestAt": 7228.924999952316,
+        "pcmReplyAt": 8052.870000004768,
+        "scheduledAt": 8061.014999985695,
+        "audioContextRunningAt": 7220.9349999427795,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 7220.9349999427795,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 823.5099999904633
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 6,
+          "text": "lead",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "lˈiːd",
+          "at": 7228.924999952316
+        }
+      ],
+      "replies": [
+        {
+          "id": 6,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 823.8450000286102,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.05500006675720215,
+            "inferenceMs": 823.5099999904633,
+            "styleMs": 0.034999966621398926,
+            "pcmMs": 0.23000001907348633,
+            "preprocessMs": 0.019999980926513672
+          },
+          "at": 8052.870000004768
+        }
+      ],
+      "displayed": [],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "lead-metal",
+      "word": "lead",
+      "voice": "af_heart",
+      "digest": "be4aec4b4a36d0a609d1c626e7bf88117e43624119d5ec25b2155016d5545dea",
+      "measurement": "click-event-to-start",
+      "samples": 31200,
+      "peak": 0.4232536554336548,
+      "sampleRate": 24000,
+      "clickToStartMs": 1247.8799999952316,
+      "firstClickToStartMs": 1247.8799999952316,
+      "timeline": {
+        "clickAt": 8319.474999904633,
+        "workerRequestAt": 8343.784999966621,
+        "pcmReplyAt": 9558.894999980927,
+        "scheduledAt": 9567.354999899864,
+        "audioContextRunningAt": 8336.399999976158,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 8336.399999976158,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1214.7649999856949
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 7,
+          "text": "lead",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "lˈɛd",
+          "at": 8343.784999966621
+        }
+      ],
+      "replies": [
+        {
+          "id": 7,
+          "cold": false,
+          "loadMs": 0.004999995231628418,
+          "generateMs": 1215.0049999952316,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.060000061988830566,
+            "inferenceMs": 1214.7649999856949,
+            "styleMs": 0.004999995231628418,
+            "pcmMs": 0.16499996185302734,
+            "preprocessMs": 0.014999985694885254
+          },
+          "at": 9558.894999980927
+        }
+      ],
+      "displayed": [
+        "/lɛd/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "lead-metal",
+      "word": "lead",
+      "voice": "bf_emma",
+      "digest": "ad4d8dcd828e3dd3705766d0632cf260e3d97f73b6db09bcd38afb1a622e0365",
+      "measurement": "click-event-to-start",
+      "samples": 18600,
+      "peak": 0.4385131299495697,
+      "sampleRate": 24000,
+      "clickToStartMs": 771.7350000143051,
+      "firstClickToStartMs": 771.7350000143051,
+      "timeline": {
+        "clickAt": 9620.52999997139,
+        "workerRequestAt": 9645.71499991417,
+        "pcmReplyAt": 10384.599999904633,
+        "scheduledAt": 10392.264999985695,
+        "audioContextRunningAt": 9637.614999890327,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 9637.614999890327,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 738.6000000238419
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 8,
+          "text": "lead",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "lˈɛd",
+          "at": 9645.71499991417
+        }
+      ],
+      "replies": [
+        {
+          "id": 8,
+          "cold": false,
+          "loadMs": 0.004999995231628418,
+          "generateMs": 738.7800000905991,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.059999942779541016,
+            "inferenceMs": 738.6000000238419,
+            "styleMs": 0.009999990463256836,
+            "pcmMs": 0.10500001907348633,
+            "preprocessMs": 0.010000109672546387
+          },
+          "at": 10384.599999904633
+        }
+      ],
+      "displayed": [
+        "/lɛd/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "record-noun",
+      "word": "record",
+      "voice": "af_heart",
+      "digest": "22f416efb6ff378884af47496e3fe0f4bfa28d34b11cd3426faa8b485585a148",
+      "measurement": "click-event-to-start",
+      "samples": 34200,
+      "peak": 0.5500333309173584,
+      "sampleRate": 24000,
+      "clickToStartMs": 1399.545000076294,
+      "firstClickToStartMs": 1399.545000076294,
+      "timeline": {
+        "clickAt": 10637.974999904633,
+        "workerRequestAt": 10663.269999980927,
+        "pcmReplyAt": 12033.114999890327,
+        "scheduledAt": 12037.519999980927,
+        "audioContextRunningAt": 10658.43499994278,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 10658.43499994278,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1369.505000114441
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 9,
+          "text": "record",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "ɹˈɛkɚd",
+          "at": 10663.269999980927
+        }
+      ],
+      "replies": [
+        {
+          "id": 9,
+          "cold": false,
+          "loadMs": 0.004999995231628418,
+          "generateMs": 1369.7400000095367,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.04499995708465576,
+            "inferenceMs": 1369.505000114441,
+            "styleMs": 0.009999990463256836,
+            "pcmMs": 0.16999995708465576,
+            "preprocessMs": 0.009999990463256836
+          },
+          "at": 12033.114999890327
+        }
+      ],
+      "displayed": [
+        "/ˈɹɛk.ɚd/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "record-noun",
+      "word": "record",
+      "voice": "bf_emma",
+      "digest": "8c08b65e52d516645734b6ca5300fc89d1c6d4647f5751101ab071c37584bfd8",
+      "measurement": "click-event-to-start",
+      "samples": 22200,
+      "peak": 0.7210838198661804,
+      "sampleRate": 24000,
+      "clickToStartMs": 909.5750000476837,
+      "firstClickToStartMs": 909.5750000476837,
+      "timeline": {
+        "clickAt": 12087.80999994278,
+        "workerRequestAt": 12108.674999952316,
+        "pcmReplyAt": 12993.144999980927,
+        "scheduledAt": 12997.384999990463,
+        "audioContextRunningAt": 12104.71499991417,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 12104.71499991417,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 884.1549999713898
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 10,
+          "text": "record",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "ɹˈɛkɔːd",
+          "at": 12108.674999952316
+        }
+      ],
+      "replies": [
+        {
+          "id": 10,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 884.3600000143051,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.060000061988830566,
+            "inferenceMs": 884.1549999713898,
+            "styleMs": 0.014999985694885254,
+            "pcmMs": 0.11500000953674316,
+            "preprocessMs": 0.014999985694885254
+          },
+          "at": 12993.144999980927
+        }
+      ],
+      "displayed": [
+        "/ˈɹɛk.ɔːd/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "record-verb",
+      "word": "record",
+      "voice": "af_heart",
+      "digest": "52cb00fcbe20417a692267f4bbdf1b6c544c5dbd6c2d108cd049106106fbc3be",
+      "measurement": "click-event-to-start",
+      "samples": 34800,
+      "peak": 0.5590493679046631,
+      "sampleRate": 24000,
+      "clickToStartMs": 1373.6050000190735,
+      "firstClickToStartMs": 1373.6050000190735,
+      "timeline": {
+        "clickAt": 13220.90499997139,
+        "workerRequestAt": 13241.159999966621,
+        "pcmReplyAt": 14590.284999966621,
+        "scheduledAt": 14594.509999990463,
+        "audioContextRunningAt": 13237.539999961853,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 13237.539999961853,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1348.7949999570847
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 11,
+          "text": "record",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "ɹɪkˈɔɹd",
+          "at": 13241.159999966621
+        }
+      ],
+      "replies": [
+        {
+          "id": 11,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1349.0299999713898,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.034999966621398926,
+            "inferenceMs": 1348.7949999570847,
+            "styleMs": 0.015000104904174805,
+            "pcmMs": 0.17499995231628418,
+            "preprocessMs": 0.009999990463256836
+          },
+          "at": 14590.284999966621
+        }
+      ],
+      "displayed": [
+        "/ɹɪˈkɔɹd/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "record-verb",
+      "word": "record",
+      "voice": "bf_emma",
+      "digest": "798ca28ec6074df6a9b285738adbc45784e75944984c814b64fa0d625d034d30",
+      "measurement": "click-event-to-start",
+      "samples": 21600,
+      "peak": 0.5928449034690857,
+      "sampleRate": 24000,
+      "clickToStartMs": 894.1800000667572,
+      "firstClickToStartMs": 894.1800000667572,
+      "timeline": {
+        "clickAt": 14635.734999895096,
+        "workerRequestAt": 14656.5,
+        "pcmReplyAt": 15525.870000004768,
+        "scheduledAt": 15529.914999961853,
+        "audioContextRunningAt": 14652.804999947548,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 14652.804999947548,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 869.1050000190735
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 12,
+          "text": "record",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "ɹɪkˈɔːd",
+          "at": 14656.5
+        }
+      ],
+      "replies": [
+        {
+          "id": 12,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 869.2749999761581,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.039999961853027344,
+            "inferenceMs": 869.1050000190735,
+            "styleMs": 0.014999985694885254,
+            "pcmMs": 0.11000001430511475,
+            "preprocessMs": 0.004999995231628418
+          },
+          "at": 15525.870000004768
+        }
+      ],
+      "displayed": [
+        "/ɹɪˈkɔːd/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "present-gift",
+      "word": "present",
+      "voice": "af_heart",
+      "digest": "22a7917e1151c6cc8e8b57f33f048be1f96b9c555f093b2b961b945c4f767cd2",
+      "measurement": "click-event-to-start",
+      "samples": 32400,
+      "peak": 0.5630242824554443,
+      "sampleRate": 24000,
+      "clickToStartMs": 1286.429999947548,
+      "firstClickToStartMs": 1286.429999947548,
+      "timeline": {
+        "clickAt": 15769.25,
+        "workerRequestAt": 15790.814999938011,
+        "pcmReplyAt": 17051.484999895096,
+        "scheduledAt": 17055.679999947548,
+        "audioContextRunningAt": 15787.084999918938,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 15787.084999918938,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1260.3600000143051
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 13,
+          "text": "present",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "pɹˈɛzənt",
+          "at": 15790.814999938011
+        }
+      ],
+      "replies": [
+        {
+          "id": 13,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1260.5750000476837,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.03500008583068848,
+            "inferenceMs": 1260.3600000143051,
+            "styleMs": 0.014999985694885254,
+            "pcmMs": 0.1549999713897705,
+            "preprocessMs": 0.009999990463256836
+          },
+          "at": 17051.484999895096
+        }
+      ],
+      "displayed": [],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "present-gift",
+      "word": "present",
+      "voice": "bf_emma",
+      "digest": "66ab51725ed69588a8a30e640bf663beb28940be3d8737ce0c47b6f4b252ae2f",
+      "measurement": "click-event-to-start",
+      "samples": 22800,
+      "peak": 0.608730137348175,
+      "sampleRate": 24000,
+      "clickToStartMs": 966.7350000143051,
+      "firstClickToStartMs": 966.7350000143051,
+      "timeline": {
+        "clickAt": 17104.099999904633,
+        "workerRequestAt": 17123.7199999094,
+        "pcmReplyAt": 18066.81499993801,
+        "scheduledAt": 18070.834999918938,
+        "audioContextRunningAt": 17119.949999928474,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 17119.949999928474,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 942.75
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 14,
+          "text": "present",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "pɹˈɛzənt",
+          "at": 17123.7199999094
+        }
+      ],
+      "replies": [
+        {
+          "id": 14,
+          "cold": false,
+          "loadMs": 0.004999995231628418,
+          "generateMs": 943.0149999856949,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.034999966621398926,
+            "inferenceMs": 942.75,
+            "styleMs": 0.014999985694885254,
+            "pcmMs": 0.21000003814697266,
+            "preprocessMs": 0.004999995231628418
+          },
+          "at": 18066.81499993801
+        }
+      ],
+      "displayed": [],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "present-verb",
+      "word": "present",
+      "voice": "af_heart",
+      "digest": "3936a343ed24069efdf49fb9b0f57358ba0f69b7cad03a8de8def62f84d836b0",
+      "measurement": "click-event-to-start",
+      "samples": 33600,
+      "peak": 0.46055668592453003,
+      "sampleRate": 24000,
+      "clickToStartMs": 1330.1150000095367,
+      "firstClickToStartMs": 1330.1150000095367,
+      "timeline": {
+        "clickAt": 18286.444999933243,
+        "workerRequestAt": 18308.50499999523,
+        "pcmReplyAt": 19611.724999904633,
+        "scheduledAt": 19616.55999994278,
+        "audioContextRunningAt": 18304.62000000477,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 18304.62000000477,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1302.8700000047684
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 15,
+          "text": "present",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "pɹɪzˈɛnt",
+          "at": 18308.50499999523
+        }
+      ],
+      "replies": [
+        {
+          "id": 15,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1303.1100000143051,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.034999966621398926,
+            "inferenceMs": 1302.8700000047684,
+            "styleMs": 0.009999990463256836,
+            "pcmMs": 0.18500006198883057,
+            "preprocessMs": 0.009999990463256836
+          },
+          "at": 19611.724999904633
+        }
+      ],
+      "displayed": [
+        "/pɹɪˈzɛnt/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "present-verb",
+      "word": "present",
+      "voice": "bf_emma",
+      "digest": "897aa9bda6af2e780ac218dbc1907a038be8c298828ff4063db3f56604ce2c85",
+      "measurement": "click-event-to-start",
+      "samples": 24000,
+      "peak": 0.6037150621414185,
+      "sampleRate": 24000,
+      "clickToStartMs": 983.1549999713898,
+      "firstClickToStartMs": 983.1549999713898,
+      "timeline": {
+        "clickAt": 19653.774999976158,
+        "workerRequestAt": 19673.334999918938,
+        "pcmReplyAt": 20632.774999976158,
+        "scheduledAt": 20636.929999947548,
+        "audioContextRunningAt": 19669.614999890327,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 19669.614999890327,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 959.1699999570847
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 16,
+          "text": "present",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "pɹɪzˈɛnt",
+          "at": 19673.334999918938
+        }
+      ],
+      "replies": [
+        {
+          "id": 16,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 959.3400000333786,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.029999971389770508,
+            "inferenceMs": 959.1699999570847,
+            "styleMs": 0.004999995231628418,
+            "pcmMs": 0.12000000476837158,
+            "preprocessMs": 0.015000104904174805
+          },
+          "at": 20632.774999976158
+        }
+      ],
+      "displayed": [
+        "/pɹɪˈzɛnt/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "wind-air",
+      "word": "wind",
+      "voice": "af_heart",
+      "digest": "c948810ed0bddd243a0a926e694cbb68163673dbef3f756733bca58a627d81c1",
+      "measurement": "click-event-to-start",
+      "samples": 33600,
+      "peak": 0.589182436466217,
+      "sampleRate": 24000,
+      "clickToStartMs": 1333.5350000858307,
+      "firstClickToStartMs": 1333.5350000858307,
+      "timeline": {
+        "clickAt": 20853.974999904633,
+        "workerRequestAt": 20873.625,
+        "pcmReplyAt": 22183.83999991417,
+        "scheduledAt": 22187.509999990463,
+        "audioContextRunningAt": 20870.21499991417,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 20870.21499991417,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1309.0049999952316
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 17,
+          "text": "wind",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "wˈɪnd",
+          "at": 20873.625
+        }
+      ],
+      "replies": [
+        {
+          "id": 17,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1310.1299999952316,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.034999966621398926,
+            "inferenceMs": 1309.0049999952316,
+            "styleMs": 0.014999985694885254,
+            "pcmMs": 1.0750000476837158,
+            "preprocessMs": 0
+          },
+          "at": 22183.83999991417
+        }
+      ],
+      "displayed": [
+        "/ˈwɪnd/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "wind-air",
+      "word": "wind",
+      "voice": "bf_emma",
+      "digest": "96dc2f7bf91e57969162efb6eadd514391ba8971c1b0291a458cc77af9165829",
+      "measurement": "click-event-to-start",
+      "samples": 21600,
+      "peak": 0.5776973366737366,
+      "sampleRate": 24000,
+      "clickToStartMs": 882.8300000429153,
+      "firstClickToStartMs": 882.8300000429153,
+      "timeline": {
+        "clickAt": 22219.18999993801,
+        "workerRequestAt": 22239.30999994278,
+        "pcmReplyAt": 23098.364999890327,
+        "scheduledAt": 23102.019999980927,
+        "audioContextRunningAt": 22235.834999918938,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 22235.834999918938,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 858.8099999427795
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 18,
+          "text": "wind",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "wˈɪnd",
+          "at": 22239.30999994278
+        }
+      ],
+      "replies": [
+        {
+          "id": 18,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 858.960000038147,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.03500008583068848,
+            "inferenceMs": 858.8099999427795,
+            "styleMs": 0.009999990463256836,
+            "pcmMs": 0.10500001907348633,
+            "preprocessMs": 0.004999995231628418
+          },
+          "at": 23098.364999890327
+        }
+      ],
+      "displayed": [
+        "/ˈwɪnd/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "wind-clock",
+      "word": "wind",
+      "voice": "af_heart",
+      "digest": "1fa8e4dc3f2fd82f2bdf1fcc2363f2d85bba181d87704af317311076df160b69",
+      "measurement": "click-event-to-start",
+      "samples": 33600,
+      "peak": 0.5344172120094299,
+      "sampleRate": 24000,
+      "clickToStartMs": 1349.4550000429153,
+      "firstClickToStartMs": 1349.4550000429153,
+      "timeline": {
+        "clickAt": 23320.974999904633,
+        "workerRequestAt": 23338.949999928474,
+        "pcmReplyAt": 24666.4699999094,
+        "scheduledAt": 24670.429999947548,
+        "audioContextRunningAt": 23335.524999976158,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 23335.524999976158,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1327.1999999284744
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 19,
+          "text": "wind",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "wˈaɪnd",
+          "at": 23338.949999928474
+        }
+      ],
+      "replies": [
+        {
+          "id": 19,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1327.4150000810623,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.03500008583068848,
+            "inferenceMs": 1327.1999999284744,
+            "styleMs": 0.004999995231628418,
+            "pcmMs": 0.1650000810623169,
+            "preprocessMs": 0.014999985694885254
+          },
+          "at": 24666.4699999094
+        }
+      ],
+      "displayed": [],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "wind-clock",
+      "word": "wind",
+      "voice": "bf_emma",
+      "digest": "3b54c7beab813dee3761aab125a6c8a7595f256202aaf3a911c0004d1847065a",
+      "measurement": "click-event-to-start",
+      "samples": 23400,
+      "peak": 0.5349034070968628,
+      "sampleRate": 24000,
+      "clickToStartMs": 967.1200000047684,
+      "firstClickToStartMs": 967.1200000047684,
+      "timeline": {
+        "clickAt": 24702.429999947548,
+        "workerRequestAt": 24722.694999933243,
+        "pcmReplyAt": 25665.93499994278,
+        "scheduledAt": 25669.549999952316,
+        "audioContextRunningAt": 24719.24500000477,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 24719.24500000477,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 942.9800000190735
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 20,
+          "text": "wind",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "wˈaɪnd",
+          "at": 24722.694999933243
+        }
+      ],
+      "replies": [
+        {
+          "id": 20,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 943.1450001001358,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.03500008583068848,
+            "inferenceMs": 942.9800000190735,
+            "styleMs": 0.014999985694885254,
+            "pcmMs": 0.11000001430511475,
+            "preprocessMs": 0.004999995231628418
+          },
+          "at": 25665.93499994278
+        }
+      ],
+      "displayed": [],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "object-noun",
+      "word": "object",
+      "voice": "af_heart",
+      "digest": "229cef94b2e154c54248a2c6e5c1010b1926c884ad700ecdbe642f721072e0c1",
+      "measurement": "click-event-to-start",
+      "samples": 35400,
+      "peak": 0.5376718640327454,
+      "sampleRate": 24000,
+      "clickToStartMs": 1409.755000114441,
+      "firstClickToStartMs": 1409.755000114441,
+      "timeline": {
+        "clickAt": 25887.364999890327,
+        "workerRequestAt": 25906.794999957085,
+        "pcmReplyAt": 27293.704999923706,
+        "scheduledAt": 27297.12000000477,
+        "audioContextRunningAt": 25903.864999890327,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 25903.864999890327,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1386.5749999284744
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 21,
+          "text": "object",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "ˈɑːbdʒɛkt",
+          "at": 25906.794999957085
+        }
+      ],
+      "replies": [
+        {
+          "id": 21,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1386.8100000619888,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.05500006675720215,
+            "inferenceMs": 1386.5749999284744,
+            "styleMs": 0.009999990463256836,
+            "pcmMs": 0.1650000810623169,
+            "preprocessMs": 0.004999995231628418
+          },
+          "at": 27293.704999923706
+        }
+      ],
+      "displayed": [
+        "/ˈɑb.d͡ʒɛkt/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "object-noun",
+      "word": "object",
+      "voice": "bf_emma",
+      "digest": "29d5f8fdb0b90d4e8b0542744c5801a2555197f1239e1fb0a953ab3112f86798",
+      "measurement": "click-event-to-start",
+      "samples": 24000,
+      "peak": 0.610895037651062,
+      "sampleRate": 24000,
+      "clickToStartMs": 972.7850000858307,
+      "firstClickToStartMs": 972.7850000858307,
+      "timeline": {
+        "clickAt": 27335.4699999094,
+        "workerRequestAt": 27356.639999985695,
+        "pcmReplyAt": 28305.0949999094,
+        "scheduledAt": 28308.25499999523,
+        "audioContextRunningAt": 27353.759999990463,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 27353.759999990463,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 948.0950000286102
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 22,
+          "text": "object",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "ˈɒbdʒɛkt",
+          "at": 27356.639999985695
+        }
+      ],
+      "replies": [
+        {
+          "id": 22,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 948.3650000095367,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.04999995231628418,
+            "inferenceMs": 948.0950000286102,
+            "styleMs": 0.009999990463256836,
+            "pcmMs": 0.20500004291534424,
+            "preprocessMs": 0.004999995231628418
+          },
+          "at": 28305.0949999094
+        }
+      ],
+      "displayed": [
+        "/ˈɒb.d͡ʒɛkt/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "object-verb",
+      "word": "object",
+      "voice": "af_heart",
+      "digest": "01df551396ef64ba01958be269f945c663c37a0fddf14add0115712a1632bf4f",
+      "measurement": "click-event-to-start",
+      "samples": 34800,
+      "peak": 0.5319387912750244,
+      "sampleRate": 24000,
+      "clickToStartMs": 1428.554999947548,
+      "firstClickToStartMs": 1428.554999947548,
+      "timeline": {
+        "clickAt": 28470.024999976158,
+        "workerRequestAt": 28490.8449999094,
+        "pcmReplyAt": 29895.444999933243,
+        "scheduledAt": 29898.579999923706,
+        "audioContextRunningAt": 28487.02999997139,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 28487.02999997139,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1404.2849999666214
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 23,
+          "text": "object",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "əbdʒˈɛkt",
+          "at": 28490.8449999094
+        }
+      ],
+      "replies": [
+        {
+          "id": 23,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1404.5,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.039999961853027344,
+            "inferenceMs": 1404.2849999666214,
+            "styleMs": 0.004999995231628418,
+            "pcmMs": 0.1650000810623169,
+            "preprocessMs": 0.009999990463256836
+          },
+          "at": 29895.444999933243
+        }
+      ],
+      "displayed": [
+        "/əbˈd͡ʒɛkt/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "object-verb",
+      "word": "object",
+      "voice": "bf_emma",
+      "digest": "c35c8fdd81465f5c26db657ce060f3569419ece396d51d16ec6bfe04636ac339",
+      "measurement": "click-event-to-start",
+      "samples": 23400,
+      "peak": 0.48401379585266113,
+      "sampleRate": 24000,
+      "clickToStartMs": 962.125,
+      "firstClickToStartMs": 962.125,
+      "timeline": {
+        "clickAt": 29937.109999895096,
+        "workerRequestAt": 29954.989999890327,
+        "pcmReplyAt": 30895.959999918938,
+        "scheduledAt": 30899.234999895096,
+        "audioContextRunningAt": 29952.424999952316,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 29952.424999952316,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 940.6950000524521
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 24,
+          "text": "object",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "əbdʒˈɛkt",
+          "at": 29954.989999890327
+        }
+      ],
+      "replies": [
+        {
+          "id": 24,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 940.8799999952316,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.029999971389770508,
+            "inferenceMs": 940.6950000524521,
+            "styleMs": 0.009999990463256836,
+            "pcmMs": 0.12999999523162842,
+            "preprocessMs": 0.014999985694885254
+          },
+          "at": 30895.959999918938
+        }
+      ],
+      "displayed": [
+        "/əbˈd͡ʒɛkt/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "close-door",
+      "word": "close",
+      "voice": "af_heart",
+      "digest": "05ad85634955fb85906bb933c786e13c359b037a72c98d781b84e5ed5478d238",
+      "measurement": "click-event-to-start",
+      "samples": 34800,
+      "peak": 0.5329357385635376,
+      "sampleRate": 24000,
+      "clickToStartMs": 1457.4049999713898,
+      "firstClickToStartMs": 1457.4049999713898,
+      "timeline": {
+        "clickAt": 31152.704999923706,
+        "workerRequestAt": 31176.364999890327,
+        "pcmReplyAt": 32603.0949999094,
+        "scheduledAt": 32610.109999895096,
+        "audioContextRunningAt": 31170.444999933243,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 31170.444999933243,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1426.2150000333786
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 25,
+          "text": "close",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "klˈoʊz",
+          "at": 31176.364999890327
+        }
+      ],
+      "replies": [
+        {
+          "id": 25,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1426.6150000095367,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.039999961853027344,
+            "inferenceMs": 1426.2150000333786,
+            "styleMs": 0.04499995708465576,
+            "pcmMs": 0.31000006198883057,
+            "preprocessMs": 0.009999990463256836
+          },
+          "at": 32603.0949999094
+        }
+      ],
+      "displayed": [
+        "/ˈkloʊ̯z/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "close-door",
+      "word": "close",
+      "voice": "bf_emma",
+      "digest": "801b9cbd8c15958440f9e6afc030ee869321e45eb654516faad6ee16f924c48d",
+      "measurement": "click-event-to-start",
+      "samples": 21000,
+      "peak": 0.489992618560791,
+      "sampleRate": 24000,
+      "clickToStartMs": 889.2149999141693,
+      "firstClickToStartMs": 889.2149999141693,
+      "timeline": {
+        "clickAt": 32653.25499999523,
+        "workerRequestAt": 32675.759999990463,
+        "pcmReplyAt": 33535.699999928474,
+        "scheduledAt": 33542.4699999094,
+        "audioContextRunningAt": 32669.084999918938,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 32669.084999918938,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 859.5249999761581
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 26,
+          "text": "close",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "klˈəʊz",
+          "at": 32675.759999990463
+        }
+      ],
+      "replies": [
+        {
+          "id": 26,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 859.8450000286102,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.039999961853027344,
+            "inferenceMs": 859.5249999761581,
+            "styleMs": 0.04500007629394531,
+            "pcmMs": 0.23000001907348633,
+            "preprocessMs": 0.009999990463256836
+          },
+          "at": 33535.699999928474
+        }
+      ],
+      "displayed": [
+        "/ˈkləʊz/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "close-distance",
+      "word": "close",
+      "voice": "af_heart",
+      "digest": "1c95b9ba6eb908bb6da67dc1946fcc3edf34434b00a496778bb9ef5043f0ee3a",
+      "measurement": "click-event-to-start",
+      "samples": 33600,
+      "peak": 0.516118049621582,
+      "sampleRate": 24000,
+      "clickToStartMs": 6.875,
+      "firstClickToStartMs": 1422.1750000715256,
+      "timeline": {
+        "clickAt": 33802.854999899864,
+        "workerRequestAt": 33826.0949999094,
+        "pcmReplyAt": 35167.4699999094,
+        "scheduledAt": 35225.02999997139,
+        "audioContextRunningAt": 35224.80999994278,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 33819.42999994755,
+            "before": "running",
+            "state": "running"
+          },
+          {
+            "at": 35224.80999994278,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1324.2649999856949
+      },
+      "prepareThenPlay": true,
+      "newJobs": [
+        {
+          "id": 27,
+          "text": "close",
+          "voice": "af_heart",
+          "speed": 1,
+          "at": 33826.0949999094
+        }
+      ],
+      "replies": [
+        {
+          "id": 27,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1341.2749999761581,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.09499990940093994,
+            "inferenceMs": 1324.2649999856949,
+            "styleMs": 0.019999980926513672,
+            "pcmMs": 0.35500001907348633,
+            "preprocessMs": 16.540000081062317
+          },
+          "at": 35167.4699999094
+        }
+      ],
+      "displayed": [],
+      "pronunciationState": "uncertain"
+    },
+    {
+      "id": "close-distance",
+      "word": "close",
+      "voice": "bf_emma",
+      "digest": "d1b8e00b15119c6d3a743c54bcbcdc34c6514536930b659dca27e1df875796c8",
+      "measurement": "click-event-to-start",
+      "samples": 21000,
+      "peak": 0.5213038325309753,
+      "sampleRate": 24000,
+      "clickToStartMs": 19.205000042915344,
+      "firstClickToStartMs": 1391.0449999570847,
+      "timeline": {
+        "clickAt": 35269.62000000477,
+        "workerRequestAt": 35293.20999991894,
+        "pcmReplyAt": 36153.97499990463,
+        "scheduledAt": 36660.66499996185,
+        "audioContextRunningAt": 36660.46499991417,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 35287.06999993324,
+            "before": "running",
+            "state": "running"
+          },
+          {
+            "at": 36660.46499991417,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 858.2649999856949
+      },
+      "prepareThenPlay": true,
+      "newJobs": [
+        {
+          "id": 28,
+          "text": "close",
+          "voice": "bf_emma",
+          "speed": 1,
+          "at": 35293.20999991894
+        }
+      ],
+      "replies": [
+        {
+          "id": 28,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 860.670000076294,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.0849999189376831,
+            "inferenceMs": 858.2649999856949,
+            "styleMs": 0.015000104904174805,
+            "pcmMs": 0.10000002384185791,
+            "preprocessMs": 2.2050000429153442
+          },
+          "at": 36153.97499990463
+        }
+      ],
+      "displayed": [],
+      "pronunciationState": "uncertain"
+    },
+    {
+      "id": "live-verb",
+      "word": "live",
+      "voice": "af_heart",
+      "digest": "d693e2dde32a1c120086b1b0957c9307251274f89c305a2b7a286757ea57c693",
+      "measurement": "click-event-to-start",
+      "samples": 31200,
+      "peak": 0.43673285841941833,
+      "sampleRate": 24000,
+      "clickToStartMs": 1248.0149999856949,
+      "firstClickToStartMs": 1248.0149999856949,
+      "timeline": {
+        "clickAt": 36920.03499996662,
+        "workerRequestAt": 36940.43999993801,
+        "pcmReplyAt": 38164.375,
+        "scheduledAt": 38168.049999952316,
+        "audioContextRunningAt": 36936.859999895096,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 36936.859999895096,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1223.6200000047684
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 29,
+          "text": "live",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "lˈɪv",
+          "at": 36940.43999993801
+        }
+      ],
+      "replies": [
+        {
+          "id": 29,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1223.835000038147,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.03500008583068848,
+            "inferenceMs": 1223.6200000047684,
+            "styleMs": 0.009999990463256836,
+            "pcmMs": 0.15999996662139893,
+            "preprocessMs": 0.009999990463256836
+          },
+          "at": 38164.375
+        }
+      ],
+      "displayed": [],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "live-verb",
+      "word": "live",
+      "voice": "bf_emma",
+      "digest": "aea7c81df85fa11d600caebb0c96b201ea5986482592dc39b85e1faf763daa2b",
+      "measurement": "click-event-to-start",
+      "samples": 16800,
+      "peak": 0.48705559968948364,
+      "sampleRate": 24000,
+      "clickToStartMs": 722.1150000095367,
+      "firstClickToStartMs": 722.1150000095367,
+      "timeline": {
+        "clickAt": 38203.3449999094,
+        "workerRequestAt": 38223.98999989033,
+        "pcmReplyAt": 38921.72499990463,
+        "scheduledAt": 38925.45999991894,
+        "audioContextRunningAt": 38220.25,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 38220.25,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 697.4850000143051
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 30,
+          "text": "live",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "lˈɪv",
+          "at": 38223.98999989033
+        }
+      ],
+      "replies": [
+        {
+          "id": 30,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 697.6499999761581,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.034999966621398926,
+            "inferenceMs": 697.4850000143051,
+            "styleMs": 0.019999980926513672,
+            "pcmMs": 0.10500001907348633,
+            "preprocessMs": 0.009999990463256836
+          },
+          "at": 38921.72499990463
+        }
+      ],
+      "displayed": [],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "live-adjective",
+      "word": "live",
+      "voice": "af_heart",
+      "digest": "c057a924ac9455a22fd3aa70fb1c53f6b82294bf272616a466e9579ec4588598",
+      "measurement": "click-event-to-start",
+      "samples": 32400,
+      "peak": 0.4264448583126068,
+      "sampleRate": 24000,
+      "clickToStartMs": 3.6600000858306885,
+      "firstClickToStartMs": 1353.170000076294,
+      "timeline": {
+        "clickAt": 39152.454999923706,
+        "workerRequestAt": 39175.33999991417,
+        "pcmReplyAt": 40458.234999895096,
+        "scheduledAt": 40505.625,
+        "audioContextRunningAt": 40505.424999952316,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 39169.954999923706,
+            "before": "running",
+            "state": "running"
+          },
+          {
+            "at": 40505.424999952316,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1275.5600000619888
+      },
+      "prepareThenPlay": true,
+      "newJobs": [
+        {
+          "id": 31,
+          "text": "live",
+          "voice": "af_heart",
+          "speed": 1,
+          "at": 39175.33999991417
+        }
+      ],
+      "replies": [
+        {
+          "id": 31,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1282.795000076294,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.06999993324279785,
+            "inferenceMs": 1275.5600000619888,
+            "styleMs": 0.009999990463256836,
+            "pcmMs": 0.21000003814697266,
+            "preprocessMs": 6.950000047683716
+          },
+          "at": 40458.234999895096
+        }
+      ],
+      "displayed": [],
+      "pronunciationState": "uncertain"
+    },
+    {
+      "id": "live-adjective",
+      "word": "live",
+      "voice": "bf_emma",
+      "digest": "a89faf2bad7f5325eef619d92b0f2d2a52d47ad65cf13806b1575d9227e812fc",
+      "measurement": "click-event-to-start",
+      "samples": 18600,
+      "peak": 0.46430906653404236,
+      "sampleRate": 24000,
+      "clickToStartMs": 4.3399999141693115,
+      "firstClickToStartMs": 854.6150000095367,
+      "timeline": {
+        "clickAt": 40553.34999990463,
+        "workerRequestAt": 40573.544999957085,
+        "pcmReplyAt": 41318.24500000477,
+        "scheduledAt": 41407.96499991417,
+        "audioContextRunningAt": 41407.86499989033,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 40569.99500000477,
+            "before": "running",
+            "state": "running"
+          },
+          {
+            "at": 41407.86499989033,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 741.5250000953674
+      },
+      "prepareThenPlay": true,
+      "newJobs": [
+        {
+          "id": 32,
+          "text": "live",
+          "voice": "bf_emma",
+          "speed": 1,
+          "at": 40573.544999957085
+        }
+      ],
+      "replies": [
+        {
+          "id": 32,
+          "cold": false,
+          "loadMs": 0.004999995231628418,
+          "generateMs": 744.6100000143051,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.08999991416931152,
+            "inferenceMs": 741.5250000953674,
+            "styleMs": 0.019999980926513672,
+            "pcmMs": 0.10500001907348633,
+            "preprocessMs": 2.8700000047683716
+          },
+          "at": 41318.24500000477
+        }
+      ],
+      "displayed": [],
+      "pronunciationState": "uncertain"
+    },
+    {
+      "id": "use-noun",
+      "word": "use",
+      "voice": "af_heart",
+      "digest": "e7d14462b2ea463e765fff130e95059f82523f4c286d45dd2dbaa6fe3245c584",
+      "measurement": "click-event-to-start",
+      "samples": 31200,
+      "peak": 0.5363496541976929,
+      "sampleRate": 24000,
+      "clickToStartMs": 1244.9599999189377,
+      "firstClickToStartMs": 1244.9599999189377,
+      "timeline": {
+        "clickAt": 41653.14999997616,
+        "workerRequestAt": 41675.704999923706,
+        "pcmReplyAt": 42894.294999957085,
+        "scheduledAt": 42898.109999895096,
+        "audioContextRunningAt": 41671.80499994755,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 41671.80499994755,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1218.2849999666214
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 33,
+          "text": "use",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "jˈuːs",
+          "at": 41675.704999923706
+        }
+      ],
+      "replies": [
+        {
+          "id": 33,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1218.4950000047684,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.03500008583068848,
+            "inferenceMs": 1218.2849999666214,
+            "styleMs": 0.014999985694885254,
+            "pcmMs": 0.1549999713897705,
+            "preprocessMs": 0.004999995231628418
+          },
+          "at": 42894.294999957085
+        }
+      ],
+      "displayed": [
+        "/jus/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "use-noun",
+      "word": "use",
+      "voice": "bf_emma",
+      "digest": "c94a26d41899a78a00440a05c6cdb8c06e449fcafebe59b849dd8befa0a925fd",
+      "measurement": "click-event-to-start",
+      "samples": 19200,
+      "peak": 0.504472017288208,
+      "sampleRate": 24000,
+      "clickToStartMs": 782.2200000286102,
+      "firstClickToStartMs": 782.2200000286102,
+      "timeline": {
+        "clickAt": 42936.44499993324,
+        "workerRequestAt": 42957,
+        "pcmReplyAt": 43715.044999957085,
+        "scheduledAt": 43718.66499996185,
+        "audioContextRunningAt": 42953.61499989033,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 42953.61499989033,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 757.7250000238419
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 34,
+          "text": "use",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "jˈuːs",
+          "at": 42957
+        }
+      ],
+      "replies": [
+        {
+          "id": 34,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 757.9649999141693,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.034999966621398926,
+            "inferenceMs": 757.7250000238419,
+            "styleMs": 0.014999985694885254,
+            "pcmMs": 0.18499994277954102,
+            "preprocessMs": 0.004999995231628418
+          },
+          "at": 43715.044999957085
+        }
+      ],
+      "displayed": [
+        "/juːs/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "use-verb",
+      "word": "use",
+      "voice": "af_heart",
+      "digest": "cd8ea2e3a7924d7d7eadf2b5de27e5617bd3ffd7e5df01fe2fd073f3da2a770e",
+      "measurement": "click-event-to-start",
+      "samples": 32400,
+      "peak": 0.43549326062202454,
+      "sampleRate": 24000,
+      "clickToStartMs": 1285.2799999713898,
+      "firstClickToStartMs": 1285.2799999713898,
+      "timeline": {
+        "clickAt": 43920.174999952316,
+        "workerRequestAt": 43939.074999928474,
+        "pcmReplyAt": 45201.47499990463,
+        "scheduledAt": 45205.454999923706,
+        "audioContextRunningAt": 43935.92999994755,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 43935.92999994755,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1262.079999923706
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 35,
+          "text": "use",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "jˈuːz",
+          "at": 43939.074999928474
+        }
+      ],
+      "replies": [
+        {
+          "id": 35,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1262.3000000715256,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.03000009059906006,
+            "inferenceMs": 1262.079999923706,
+            "styleMs": 0.009999990463256836,
+            "pcmMs": 0.1700000762939453,
+            "preprocessMs": 0.014999985694885254
+          },
+          "at": 45201.47499990463
+        }
+      ],
+      "displayed": [
+        "/juz/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "use-verb",
+      "word": "use",
+      "voice": "bf_emma",
+      "digest": "1b7578c2ea52eff6841fab74c3cf867f1727424e4534894a152e69201a6df1e5",
+      "measurement": "click-event-to-start",
+      "samples": 21000,
+      "peak": 0.48835766315460205,
+      "sampleRate": 24000,
+      "clickToStartMs": 864.9350000619888,
+      "firstClickToStartMs": 864.9350000619888,
+      "timeline": {
+        "clickAt": 45253.05999994278,
+        "workerRequestAt": 45273.30499994755,
+        "pcmReplyAt": 46114.574999928474,
+        "scheduledAt": 46117.99500000477,
+        "audioContextRunningAt": 45269.62000000477,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 45269.62000000477,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 841.0199999809265
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 36,
+          "text": "use",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "jˈuːz",
+          "at": 45273.30499994755
+        }
+      ],
+      "replies": [
+        {
+          "id": 36,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 841.1750000715256,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.040000081062316895,
+            "inferenceMs": 841.0199999809265,
+            "styleMs": 0.009999990463256836,
+            "pcmMs": 0.10000002384185791,
+            "preprocessMs": 0.004999995231628418
+          },
+          "at": 46114.574999928474
+        }
+      ],
+      "displayed": [
+        "/juːz/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "produce-noun",
+      "word": "produce",
+      "voice": "af_heart",
+      "digest": "5b324c1b319fcdd239c005c9dc48bbd85382a32e11492474ea02645f6062b04d",
+      "measurement": "click-event-to-start",
+      "samples": 33600,
+      "peak": 0.5583798289299011,
+      "sampleRate": 24000,
+      "clickToStartMs": 1347.4650000333786,
+      "firstClickToStartMs": 1347.4650000333786,
+      "timeline": {
+        "clickAt": 46320.109999895096,
+        "workerRequestAt": 46338.81499993801,
+        "pcmReplyAt": 47663.78999996185,
+        "scheduledAt": 47667.574999928474,
+        "audioContextRunningAt": 46336.299999952316,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 46336.299999952316,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1324.5299999713898
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 37,
+          "text": "produce",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "pɹˈoʊduːs",
+          "at": 46338.81499993801
+        }
+      ],
+      "replies": [
+        {
+          "id": 37,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1324.8600000143051,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.05500006675720215,
+            "inferenceMs": 1324.5299999713898,
+            "styleMs": 0.004999995231628418,
+            "pcmMs": 0.2549999952316284,
+            "preprocessMs": 0.014999985694885254
+          },
+          "at": 47663.78999996185
+        }
+      ],
+      "displayed": [
+        "/ˈpɹoʊ.dus/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "produce-noun",
+      "word": "produce",
+      "voice": "bf_emma",
+      "digest": "fc3334fd5be9188ccfb872370ad4a0a939f66d02977a58beb7777fe628b07530",
+      "measurement": "click-event-to-start",
+      "samples": 26400,
+      "peak": 0.7066192626953125,
+      "sampleRate": 24000,
+      "clickToStartMs": 1076.3849999904633,
+      "firstClickToStartMs": 1076.3849999904633,
+      "timeline": {
+        "clickAt": 47703.00499999523,
+        "workerRequestAt": 47720.979999899864,
+        "pcmReplyAt": 48776.359999895096,
+        "scheduledAt": 48779.389999985695,
+        "audioContextRunningAt": 47717.979999899864,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 47717.979999899864,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1055.0900000333786
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 38,
+          "text": "produce",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "pɹˈɒdʒuːs",
+          "at": 47720.979999899864
+        }
+      ],
+      "replies": [
+        {
+          "id": 38,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1055.2699999809265,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.04499995708465576,
+            "inferenceMs": 1055.0900000333786,
+            "styleMs": 0.004999995231628418,
+            "pcmMs": 0.12999999523162842,
+            "preprocessMs": 0.004999995231628418
+          },
+          "at": 48776.359999895096
+        }
+      ],
+      "displayed": [
+        "/ˈpɹɒd͡ʒuːs/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "produce-verb",
+      "word": "produce",
+      "voice": "af_heart",
+      "digest": "e7222e02c35e2527c651e23d5bbf3fce7d9085e2d4021b795e52374348c6c076",
+      "measurement": "click-event-to-start",
+      "samples": 34800,
+      "peak": 0.48490381240844727,
+      "sampleRate": 24000,
+      "clickToStartMs": 1396.625,
+      "firstClickToStartMs": 1396.625,
+      "timeline": {
+        "clickAt": 49019.33499991894,
+        "workerRequestAt": 49038.204999923706,
+        "pcmReplyAt": 50412.78999996185,
+        "scheduledAt": 50415.95999991894,
+        "audioContextRunningAt": 49035.21499991417,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 49035.21499991417,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1374.2450000047684
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 39,
+          "text": "produce",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "pɹədˈuːs",
+          "at": 49038.204999923706
+        }
+      ],
+      "replies": [
+        {
+          "id": 39,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1374.4900000095367,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.04500007629394531,
+            "inferenceMs": 1374.2450000047684,
+            "styleMs": 0.009999990463256836,
+            "pcmMs": 0.1799999475479126,
+            "preprocessMs": 0.009999990463256836
+          },
+          "at": 50412.78999996185
+        }
+      ],
+      "displayed": [
+        "/pɹəˈdus/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "produce-verb",
+      "word": "produce",
+      "voice": "bf_emma",
+      "digest": "5ee924f1c13d8bcaaeea562f7fc50933c85b57eb1c36d9faff8a72f44ac17fcf",
+      "measurement": "click-event-to-start",
+      "samples": 30600,
+      "peak": 0.6883705854415894,
+      "sampleRate": 24000,
+      "clickToStartMs": 1226.3649998903275,
+      "firstClickToStartMs": 1226.3649998903275,
+      "timeline": {
+        "clickAt": 50452.24500000477,
+        "workerRequestAt": 50471.979999899864,
+        "pcmReplyAt": 51675.68499994278,
+        "scheduledAt": 51678.609999895096,
+        "audioContextRunningAt": 50469.389999985695,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 50469.389999985695,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1203.414999961853
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 40,
+          "text": "produce",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "pɹədʒˈuːs",
+          "at": 50471.979999899864
+        }
+      ],
+      "replies": [
+        {
+          "id": 40,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1203.6100000143051,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.04499995708465576,
+            "inferenceMs": 1203.414999961853,
+            "styleMs": 0.004999995231628418,
+            "pcmMs": 0.15000009536743164,
+            "preprocessMs": 0
+          },
+          "at": 51675.68499994278
+        }
+      ],
+      "displayed": [
+        "/pɹəˈd͡ʒuːs/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "conduct-noun",
+      "word": "conduct",
+      "voice": "af_heart",
+      "digest": "cbb37a7d29e773314644189bcb237a9d42dfa6da0568e904f0f16fc457139503",
+      "measurement": "click-event-to-start",
+      "samples": 32400,
+      "peak": 0.47902241349220276,
+      "sampleRate": 24000,
+      "clickToStartMs": 1307.4750000238419,
+      "firstClickToStartMs": 1307.4750000238419,
+      "timeline": {
+        "clickAt": 51886.4699999094,
+        "workerRequestAt": 51905.89499998093,
+        "pcmReplyAt": 53191.25,
+        "scheduledAt": 53193.94499993324,
+        "audioContextRunningAt": 51903.3449999094,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 51903.3449999094,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1285.030000090599
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 41,
+          "text": "conduct",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "kˈɑːndʌkt",
+          "at": 51905.89499998093
+        }
+      ],
+      "replies": [
+        {
+          "id": 41,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1285.2450000047684,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.034999966621398926,
+            "inferenceMs": 1285.030000090599,
+            "styleMs": 0.019999980926513672,
+            "pcmMs": 0.1549999713897705,
+            "preprocessMs": 0.004999995231628418
+          },
+          "at": 53191.25
+        }
+      ],
+      "displayed": [
+        "/ˈkɑndʌkt/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "conduct-noun",
+      "word": "conduct",
+      "voice": "bf_emma",
+      "digest": "f080242261ef3b713ea74a251ced2b27651c1b65648502ac49ca3035f9d92b22",
+      "measurement": "click-event-to-start",
+      "samples": 23400,
+      "peak": 0.5285728573799133,
+      "sampleRate": 24000,
+      "clickToStartMs": 960.6950000524521,
+      "firstClickToStartMs": 960.6950000524521,
+      "timeline": {
+        "clickAt": 53235.079999923706,
+        "workerRequestAt": 53254.96499991417,
+        "pcmReplyAt": 54193.479999899864,
+        "scheduledAt": 54195.77499997616,
+        "audioContextRunningAt": 53252.55499994755,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 53252.55499994755,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 938.2549999952316
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 42,
+          "text": "conduct",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "kˈɒndʌkt",
+          "at": 53254.96499991417
+        }
+      ],
+      "replies": [
+        {
+          "id": 42,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 938.4300000667572,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.04999995231628418,
+            "inferenceMs": 938.2549999952316,
+            "styleMs": 0.004999995231628418,
+            "pcmMs": 0.11500000953674316,
+            "preprocessMs": 0.005000114440917969
+          },
+          "at": 54193.479999899864
+        }
+      ],
+      "displayed": [
+        "/ˈkɒndʌkt/"
+      ],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "conduct-verb",
+      "word": "conduct",
+      "voice": "af_heart",
+      "digest": "11c545533fdd7c53458f26a4ab41e55bd24b3f74bbc9531f2403c8ddad9e080c",
+      "measurement": "click-event-to-start",
+      "samples": 33000,
+      "peak": 0.43630650639533997,
+      "sampleRate": 24000,
+      "clickToStartMs": 1320.710000038147,
+      "firstClickToStartMs": 1320.710000038147,
+      "timeline": {
+        "clickAt": 54418.55999994278,
+        "workerRequestAt": 54438.31999993324,
+        "pcmReplyAt": 55736.56499993801,
+        "scheduledAt": 55739.26999998093,
+        "audioContextRunningAt": 54435.88499999046,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 54435.88499999046,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1297.9399999380112
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 43,
+          "text": "conduct",
+          "voice": "af_heart",
+          "speed": 1,
+          "phonemes": "kəndˈʌkt",
+          "at": 54438.31999993324
+        }
+      ],
+      "replies": [
+        {
+          "id": 43,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1298.1500000953674,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.03500008583068848,
+            "inferenceMs": 1297.9399999380112,
+            "styleMs": 0.009999990463256836,
+            "pcmMs": 0.15500009059906006,
+            "preprocessMs": 0.009999990463256836
+          },
+          "at": 55736.56499993801
+        }
+      ],
+      "displayed": [],
+      "pronunciationState": "matched"
+    },
+    {
+      "id": "conduct-verb",
+      "word": "conduct",
+      "voice": "bf_emma",
+      "digest": "d6e0b32bd1e39b134b2626fe51dd42a5383cdcaeefb8758e2224def6b54cc7af",
+      "measurement": "click-event-to-start",
+      "samples": 24000,
+      "peak": 0.5210515260696411,
+      "sampleRate": 24000,
+      "clickToStartMs": 967.2400000095367,
+      "firstClickToStartMs": 967.2400000095367,
+      "timeline": {
+        "clickAt": 55786.01999998093,
+        "workerRequestAt": 55803.95999991894,
+        "pcmReplyAt": 56750.764999985695,
+        "scheduledAt": 56753.25999999046,
+        "audioContextRunningAt": 55801.625,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 55801.625,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 946.4499999284744
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 44,
+          "text": "conduct",
+          "voice": "bf_emma",
+          "speed": 1,
+          "phonemes": "kəndˈʌkt",
+          "at": 55803.95999991894
+        }
+      ],
+      "replies": [
+        {
+          "id": 44,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 946.7200000286102,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.03500008583068848,
+            "inferenceMs": 946.4499999284744,
+            "styleMs": 0.004999995231628418,
+            "pcmMs": 0.2200000286102295,
+            "preprocessMs": 0.009999990463256836
+          },
+          "at": 56750.764999985695
+        }
+      ],
+      "displayed": [],
+      "pronunciationState": "matched"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "reference-reed",
+      "word": "reed",
+      "voice": "af_heart",
+      "digest": "46748cfd577e0eb3423ac53e6b97726db0903ee45cedd98692a639df9a0d8732",
+      "measurement": "click-event-to-start",
+      "samples": 29400,
+      "peak": 0.4512965679168701,
+      "sampleRate": 24000,
+      "clickToStartMs": 1670.875,
+      "firstClickToStartMs": 1670.875,
+      "timeline": {
+        "clickAt": 62.84500002861023,
+        "workerRequestAt": 79.875,
+        "pcmReplyAt": 1732.8450000286102,
+        "scheduledAt": 1733.7200000286102,
+        "audioContextRunningAt": 79.04500007629395,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 79.04500007629395,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1173.7450000047684
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 1,
+          "text": "reed",
+          "voice": "af_heart",
+          "speed": 1,
+          "at": 79.875
+        }
+      ],
+      "replies": [
+        {
+          "id": 1,
+          "cold": true,
+          "loadMs": 403.3049999475479,
+          "generateMs": 1194.1200000047684,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.5149999856948853,
+            "inferenceMs": 1173.7450000047684,
+            "styleMs": 0.7350000143051147,
+            "pcmMs": 0.2549999952316284,
+            "preprocessMs": 18.87000000476837
+          },
+          "at": 1732.8450000286102
+        }
+      ]
+    },
+    {
+      "id": "reference-reed",
+      "word": "reed",
+      "voice": "bf_emma",
+      "digest": "7244ef43d6069a62e10e65dd68b5ce2e5536cffa695a343878f2e57c6e956dbf",
+      "measurement": "click-event-to-start",
+      "samples": 18600,
+      "peak": 0.6430966854095459,
+      "sampleRate": 24000,
+      "clickToStartMs": 772.0699999332428,
+      "firstClickToStartMs": 772.0699999332428,
+      "timeline": {
+        "clickAt": 1813.0500000715256,
+        "workerRequestAt": 1828.1650000810623,
+        "pcmReplyAt": 2584.639999985695,
+        "scheduledAt": 2585.1200000047684,
+        "audioContextRunningAt": 1827.6599999666214,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 1827.6599999666214,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 748.7949999570847
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 2,
+          "text": "reed",
+          "voice": "bf_emma",
+          "speed": 1,
+          "at": 1828.1650000810623
+        }
+      ],
+      "replies": [
+        {
+          "id": 2,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 756.3050000667572,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.15500009059906006,
+            "inferenceMs": 748.7949999570847,
+            "styleMs": 0.49000000953674316,
+            "pcmMs": 0.2200000286102295,
+            "preprocessMs": 6.649999976158142
+          },
+          "at": 2584.639999985695
+        }
+      ]
+    },
+    {
+      "id": "reference-red",
+      "word": "red",
+      "voice": "af_heart",
+      "digest": "793ebde6f6b5d940a5e1f7f9a32847d8fa5403abd776594508e7d9ac98b95aaf",
+      "measurement": "click-event-to-start",
+      "samples": 28200,
+      "peak": 0.4924600422382355,
+      "sampleRate": 24000,
+      "clickToStartMs": 1130.4649999141693,
+      "firstClickToStartMs": 1130.4649999141693,
+      "timeline": {
+        "clickAt": 2661.810000061989,
+        "workerRequestAt": 2678.6200000047684,
+        "pcmReplyAt": 3791.7400000095367,
+        "scheduledAt": 3792.274999976158,
+        "audioContextRunningAt": 2678.1349999904633,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 2678.1349999904633,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1111.0100001096725
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 3,
+          "text": "red",
+          "voice": "af_heart",
+          "speed": 1,
+          "at": 2678.6200000047684
+        }
+      ],
+      "replies": [
+        {
+          "id": 3,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1113,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.1099998950958252,
+            "inferenceMs": 1111.0100001096725,
+            "styleMs": 0.039999961853027344,
+            "pcmMs": 0.15000009536743164,
+            "preprocessMs": 1.6899999380111694
+          },
+          "at": 3791.7400000095367
+        }
+      ]
+    },
+    {
+      "id": "reference-red",
+      "word": "red",
+      "voice": "bf_emma",
+      "digest": "55eba4d5f09383e35d2b02abac1d8094fb0c176bfb5fde520acd0718be262153",
+      "measurement": "click-event-to-start",
+      "samples": 19800,
+      "peak": 0.5850947499275208,
+      "sampleRate": 24000,
+      "clickToStartMs": 829.4499999284744,
+      "firstClickToStartMs": 829.4499999284744,
+      "timeline": {
+        "clickAt": 3861.960000038147,
+        "workerRequestAt": 3877.6750000715256,
+        "pcmReplyAt": 4690.889999985695,
+        "scheduledAt": 4691.409999966621,
+        "audioContextRunningAt": 3877.2799999713898,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 3877.2799999713898,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 810.875
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 4,
+          "text": "red",
+          "voice": "bf_emma",
+          "speed": 1,
+          "at": 3877.6750000715256
+        }
+      ],
+      "replies": [
+        {
+          "id": 4,
+          "cold": false,
+          "loadMs": 0.004999995231628418,
+          "generateMs": 813.0550000667572,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.11999988555908203,
+            "inferenceMs": 810.875,
+            "styleMs": 0.04499995708465576,
+            "pcmMs": 0.23000001907348633,
+            "preprocessMs": 1.785000205039978
+          },
+          "at": 4690.889999985695
+        }
+      ]
+    },
+    {
+      "id": "reference-led",
+      "word": "led",
+      "voice": "af_heart",
+      "digest": "be4aec4b4a36d0a609d1c626e7bf88117e43624119d5ec25b2155016d5545dea",
+      "measurement": "click-event-to-start",
+      "samples": 31200,
+      "peak": 0.4232536554336548,
+      "sampleRate": 24000,
+      "clickToStartMs": 1258.1299999952316,
+      "firstClickToStartMs": 1258.1299999952316,
+      "timeline": {
+        "clickAt": 4761.15499997139,
+        "workerRequestAt": 4778.379999995232,
+        "pcmReplyAt": 6018.620000004768,
+        "scheduledAt": 6019.284999966621,
+        "audioContextRunningAt": 4778.009999990463,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 4778.009999990463,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1238.0499999523163
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 5,
+          "text": "led",
+          "voice": "af_heart",
+          "speed": 1,
+          "at": 4778.379999995232
+        }
+      ],
+      "replies": [
+        {
+          "id": 5,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1240.1499999761581,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.10500001907348633,
+            "inferenceMs": 1238.0499999523163,
+            "styleMs": 0.020000100135803223,
+            "pcmMs": 0.1499999761581421,
+            "preprocessMs": 1.8249999284744263
+          },
+          "at": 6018.620000004768
+        }
+      ]
+    },
+    {
+      "id": "reference-led",
+      "word": "led",
+      "voice": "bf_emma",
+      "digest": "ad4d8dcd828e3dd3705766d0632cf260e3d97f73b6db09bcd38afb1a622e0365",
+      "measurement": "click-event-to-start",
+      "samples": 18600,
+      "peak": 0.4385131299495697,
+      "sampleRate": 24000,
+      "clickToStartMs": 762.2200000286102,
+      "firstClickToStartMs": 762.2200000286102,
+      "timeline": {
+        "clickAt": 6094.65499997139,
+        "workerRequestAt": 6111.375,
+        "pcmReplyAt": 6856.379999995232,
+        "scheduledAt": 6856.875,
+        "audioContextRunningAt": 6110.884999990463,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 6110.884999990463,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 743.0350000858307
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 6,
+          "text": "led",
+          "voice": "bf_emma",
+          "speed": 1,
+          "at": 6111.375
+        }
+      ],
+      "replies": [
+        {
+          "id": 6,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 744.9000000953674,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.07499992847442627,
+            "inferenceMs": 743.0350000858307,
+            "styleMs": 0.019999980926513672,
+            "pcmMs": 0.09500002861022949,
+            "preprocessMs": 1.6750000715255737
+          },
+          "at": 6856.379999995232
+        }
+      ]
+    },
+    {
+      "id": "reference-wined",
+      "word": "wined",
+      "voice": "af_heart",
+      "digest": "1fa8e4dc3f2fd82f2bdf1fcc2363f2d85bba181d87704af317311076df160b69",
+      "measurement": "click-event-to-start",
+      "samples": 33600,
+      "peak": 0.5344172120094299,
+      "sampleRate": 24000,
+      "clickToStartMs": 1325.0049999952316,
+      "firstClickToStartMs": 1325.0049999952316,
+      "timeline": {
+        "clickAt": 6927.215000033379,
+        "workerRequestAt": 6945.090000033379,
+        "pcmReplyAt": 8251.670000076294,
+        "scheduledAt": 8252.22000002861,
+        "audioContextRunningAt": 6944.610000014305,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 6944.610000014305,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1303.6200000047684
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 7,
+          "text": "wined",
+          "voice": "af_heart",
+          "speed": 1,
+          "at": 6945.090000033379
+        }
+      ],
+      "replies": [
+        {
+          "id": 7,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1306.4800000190735,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.09000003337860107,
+            "inferenceMs": 1303.6200000047684,
+            "styleMs": 0.014999985694885254,
+            "pcmMs": 0.17499995231628418,
+            "preprocessMs": 2.5800000429153442
+          },
+          "at": 8251.670000076294
+        }
+      ]
+    },
+    {
+      "id": "reference-wined",
+      "word": "wined",
+      "voice": "bf_emma",
+      "digest": "3b54c7beab813dee3761aab125a6c8a7595f256202aaf3a911c0004d1847065a",
+      "measurement": "click-event-to-start",
+      "samples": 23400,
+      "peak": 0.5349034070968628,
+      "sampleRate": 24000,
+      "clickToStartMs": 947.2050000429153,
+      "firstClickToStartMs": 947.2050000429153,
+      "timeline": {
+        "clickAt": 8326.634999990463,
+        "workerRequestAt": 8345,
+        "pcmReplyAt": 9273.355000019073,
+        "scheduledAt": 9273.840000033379,
+        "audioContextRunningAt": 8344.540000081062,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 8344.540000081062,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 926.0749999284744
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 8,
+          "text": "wined",
+          "voice": "bf_emma",
+          "speed": 1,
+          "at": 8345
+        }
+      ],
+      "replies": [
+        {
+          "id": 8,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 928.2400000095367,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.07499992847442627,
+            "inferenceMs": 926.0749999284744,
+            "styleMs": 0.015000104904174805,
+            "pcmMs": 0.1099998950958252,
+            "preprocessMs": 1.970000147819519
+          },
+          "at": 9273.355000019073
+        }
+      ]
+    },
+    {
+      "id": "reference-read",
+      "word": "read",
+      "voice": "af_heart",
+      "digest": "46748cfd577e0eb3423ac53e6b97726db0903ee45cedd98692a639df9a0d8732",
+      "measurement": "click-event-to-start",
+      "samples": 29400,
+      "peak": 0.4512965679168701,
+      "sampleRate": 24000,
+      "clickToStartMs": 1207.3849999904633,
+      "firstClickToStartMs": 1207.3849999904633,
+      "timeline": {
+        "clickAt": 9344.615000009537,
+        "workerRequestAt": 9360.425000071526,
+        "pcmReplyAt": 10551.465000033379,
+        "scheduledAt": 10552,
+        "audioContextRunningAt": 9360.06500005722,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 9360.06500005722,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 1189.0199999809265
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 9,
+          "text": "read",
+          "voice": "af_heart",
+          "speed": 1,
+          "at": 9360.425000071526
+        }
+      ],
+      "replies": [
+        {
+          "id": 9,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 1190.9499999284744,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.08000004291534424,
+            "inferenceMs": 1189.0199999809265,
+            "styleMs": 0.009999990463256836,
+            "pcmMs": 0.1549999713897705,
+            "preprocessMs": 1.684999942779541
+          },
+          "at": 10551.465000033379
+        }
+      ]
+    },
+    {
+      "id": "reference-read",
+      "word": "read",
+      "voice": "bf_emma",
+      "digest": "7244ef43d6069a62e10e65dd68b5ce2e5536cffa695a343878f2e57c6e956dbf",
+      "measurement": "click-event-to-start",
+      "samples": 18600,
+      "peak": 0.6430966854095459,
+      "sampleRate": 24000,
+      "clickToStartMs": 775.3549998998642,
+      "firstClickToStartMs": 775.3549998998642,
+      "timeline": {
+        "clickAt": 10626.800000071526,
+        "workerRequestAt": 10643.995000004768,
+        "pcmReplyAt": 11401.670000076294,
+        "scheduledAt": 11402.15499997139,
+        "audioContextRunningAt": 10643.585000038147,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 10643.585000038147,
+            "before": "running",
+            "state": "running"
+          }
+        ],
+        "inferenceMs": 755.6950000524521
+      },
+      "prepareThenPlay": false,
+      "newJobs": [
+        {
+          "id": 10,
+          "text": "read",
+          "voice": "bf_emma",
+          "speed": 1,
+          "at": 10643.995000004768
+        }
+      ],
+      "replies": [
+        {
+          "id": 10,
+          "cold": false,
+          "loadMs": 0,
+          "generateMs": 757.5650000572205,
+          "workerTimings": {
+            "threads": 2,
+            "tokenizeMs": 0.0849999189376831,
+            "inferenceMs": 755.6950000524521,
+            "styleMs": 0.009999990463256836,
+            "pcmMs": 0.09000003337860107,
+            "preprocessMs": 1.6850000619888306
+          },
+          "at": 11401.670000076294
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "consoleErrors": [],
+  "resourceErrors": [],
+  "ocrDiagnostics": [
+    "Estimating resolution as 594",
+    "Estimating resolution as 594"
+  ],
+  "replay": {
+    "id": "memory-read-perfect",
+    "word": "read",
+    "voice": "af_heart",
+    "digest": "793ebde6f6b5d940a5e1f7f9a32847d8fa5403abd776594508e7d9ac98b95aaf",
+    "measurement": "click-event-to-start",
+    "samples": 28200,
+    "peak": 0.4924600422382355,
+    "sampleRate": 24000,
+    "clickToStartMs": 18.729999899864197,
+    "firstClickToStartMs": 18.729999899864197,
+    "timeline": {
+      "clickAt": 56935.875,
+      "scheduledAt": 56954.604999899864,
+      "audioContextRunningAt": 56954.48999989033,
+      "previousAudioContextState": "running",
+      "resumes": [
+        {
+          "at": 56954.48999989033,
+          "before": "running",
+          "state": "running"
+        }
+      ]
+    },
+    "prepareThenPlay": false,
+    "newJobs": [],
+    "replies": []
+  },
+  "memoryReplays": [
+    {
+      "id": "memory-read-perfect-0",
+      "word": "read",
+      "voice": "af_heart",
+      "digest": "793ebde6f6b5d940a5e1f7f9a32847d8fa5403abd776594508e7d9ac98b95aaf",
+      "measurement": "click-event-to-start",
+      "samples": 28200,
+      "peak": 0.4924600422382355,
+      "sampleRate": 24000,
+      "clickToStartMs": 3.2450000047683716,
+      "firstClickToStartMs": 3.2450000047683716,
+      "timeline": {
+        "clickAt": 57001.625,
+        "scheduledAt": 57004.87000000477,
+        "audioContextRunningAt": 57004.75999999046,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 57004.75999999046,
+            "before": "running",
+            "state": "running"
+          }
+        ]
+      },
+      "prepareThenPlay": false,
+      "newJobs": [],
+      "replies": []
+    },
+    {
+      "id": "memory-read-perfect-0",
+      "word": "read",
+      "voice": "bf_emma",
+      "digest": "55eba4d5f09383e35d2b02abac1d8094fb0c176bfb5fde520acd0718be262153",
+      "measurement": "click-event-to-start",
+      "samples": 19800,
+      "peak": 0.5850947499275208,
+      "sampleRate": 24000,
+      "clickToStartMs": 18.230000019073486,
+      "firstClickToStartMs": 18.230000019073486,
+      "timeline": {
+        "clickAt": 57035.729999899864,
+        "scheduledAt": 57053.95999991894,
+        "audioContextRunningAt": 57053.87000000477,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 57053.87000000477,
+            "before": "running",
+            "state": "running"
+          }
+        ]
+      },
+      "prepareThenPlay": false,
+      "newJobs": [],
+      "replies": []
+    },
+    {
+      "id": "memory-read-perfect-1",
+      "word": "read",
+      "voice": "af_heart",
+      "digest": "793ebde6f6b5d940a5e1f7f9a32847d8fa5403abd776594508e7d9ac98b95aaf",
+      "measurement": "click-event-to-start",
+      "samples": 28200,
+      "peak": 0.4924600422382355,
+      "sampleRate": 24000,
+      "clickToStartMs": 3.8350000381469727,
+      "firstClickToStartMs": 3.8350000381469727,
+      "timeline": {
+        "clickAt": 57102.65999996662,
+        "scheduledAt": 57106.49500000477,
+        "audioContextRunningAt": 57106.375,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 57106.375,
+            "before": "running",
+            "state": "running"
+          }
+        ]
+      },
+      "prepareThenPlay": false,
+      "newJobs": [],
+      "replies": []
+    },
+    {
+      "id": "memory-read-perfect-1",
+      "word": "read",
+      "voice": "bf_emma",
+      "digest": "55eba4d5f09383e35d2b02abac1d8094fb0c176bfb5fde520acd0718be262153",
+      "measurement": "click-event-to-start",
+      "samples": 19800,
+      "peak": 0.5850947499275208,
+      "sampleRate": 24000,
+      "clickToStartMs": 3.8399999141693115,
+      "firstClickToStartMs": 3.8399999141693115,
+      "timeline": {
+        "clickAt": 57151.38499999046,
+        "scheduledAt": 57155.22499990463,
+        "audioContextRunningAt": 57155.125,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 57155.125,
+            "before": "running",
+            "state": "running"
+          }
+        ]
+      },
+      "prepareThenPlay": false,
+      "newJobs": [],
+      "replies": []
+    },
+    {
+      "id": "memory-read-perfect-2",
+      "word": "read",
+      "voice": "af_heart",
+      "digest": "793ebde6f6b5d940a5e1f7f9a32847d8fa5403abd776594508e7d9ac98b95aaf",
+      "measurement": "click-event-to-start",
+      "samples": 28200,
+      "peak": 0.4924600422382355,
+      "sampleRate": 24000,
+      "clickToStartMs": 3.5299999713897705,
+      "firstClickToStartMs": 3.5299999713897705,
+      "timeline": {
+        "clickAt": 57184.324999928474,
+        "scheduledAt": 57187.854999899864,
+        "audioContextRunningAt": 57187.734999895096,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 57187.734999895096,
+            "before": "running",
+            "state": "running"
+          }
+        ]
+      },
+      "prepareThenPlay": false,
+      "newJobs": [],
+      "replies": []
+    },
+    {
+      "id": "memory-read-perfect-2",
+      "word": "read",
+      "voice": "bf_emma",
+      "digest": "55eba4d5f09383e35d2b02abac1d8094fb0c176bfb5fde520acd0718be262153",
+      "measurement": "click-event-to-start",
+      "samples": 19800,
+      "peak": 0.5850947499275208,
+      "sampleRate": 24000,
+      "clickToStartMs": 3.4199999570846558,
+      "firstClickToStartMs": 3.4199999570846558,
+      "timeline": {
+        "clickAt": 57217.55999994278,
+        "scheduledAt": 57220.979999899864,
+        "audioContextRunningAt": 57220.88499999046,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 57220.88499999046,
+            "before": "running",
+            "state": "running"
+          }
+        ]
+      },
+      "prepareThenPlay": false,
+      "newJobs": [],
+      "replies": []
+    },
+    {
+      "id": "memory-read-perfect-3",
+      "word": "read",
+      "voice": "af_heart",
+      "digest": "793ebde6f6b5d940a5e1f7f9a32847d8fa5403abd776594508e7d9ac98b95aaf",
+      "measurement": "click-event-to-start",
+      "samples": 28200,
+      "peak": 0.4924600422382355,
+      "sampleRate": 24000,
+      "clickToStartMs": 3.4649999141693115,
+      "firstClickToStartMs": 3.4649999141693115,
+      "timeline": {
+        "clickAt": 57250.76999998093,
+        "scheduledAt": 57254.234999895096,
+        "audioContextRunningAt": 57254.12999999523,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 57254.12999999523,
+            "before": "running",
+            "state": "running"
+          }
+        ]
+      },
+      "prepareThenPlay": false,
+      "newJobs": [],
+      "replies": []
+    },
+    {
+      "id": "memory-read-perfect-3",
+      "word": "read",
+      "voice": "bf_emma",
+      "digest": "55eba4d5f09383e35d2b02abac1d8094fb0c176bfb5fde520acd0718be262153",
+      "measurement": "click-event-to-start",
+      "samples": 19800,
+      "peak": 0.5850947499275208,
+      "sampleRate": 24000,
+      "clickToStartMs": 3.4850000143051147,
+      "firstClickToStartMs": 3.4850000143051147,
+      "timeline": {
+        "clickAt": 57285.699999928474,
+        "scheduledAt": 57289.18499994278,
+        "audioContextRunningAt": 57289.0949999094,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 57289.0949999094,
+            "before": "running",
+            "state": "running"
+          }
+        ]
+      },
+      "prepareThenPlay": false,
+      "newJobs": [],
+      "replies": []
+    },
+    {
+      "id": "memory-read-perfect-4",
+      "word": "read",
+      "voice": "af_heart",
+      "digest": "793ebde6f6b5d940a5e1f7f9a32847d8fa5403abd776594508e7d9ac98b95aaf",
+      "measurement": "click-event-to-start",
+      "samples": 28200,
+      "peak": 0.4924600422382355,
+      "sampleRate": 24000,
+      "clickToStartMs": 3.2450000047683716,
+      "firstClickToStartMs": 3.2450000047683716,
+      "timeline": {
+        "clickAt": 57317.80999994278,
+        "scheduledAt": 57321.05499994755,
+        "audioContextRunningAt": 57320.93999993801,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 57320.93999993801,
+            "before": "running",
+            "state": "running"
+          }
+        ]
+      },
+      "prepareThenPlay": false,
+      "newJobs": [],
+      "replies": []
+    },
+    {
+      "id": "memory-read-perfect-4",
+      "word": "read",
+      "voice": "bf_emma",
+      "digest": "55eba4d5f09383e35d2b02abac1d8094fb0c176bfb5fde520acd0718be262153",
+      "measurement": "click-event-to-start",
+      "samples": 19800,
+      "peak": 0.5850947499275208,
+      "sampleRate": 24000,
+      "clickToStartMs": 3.340000033378601,
+      "firstClickToStartMs": 3.340000033378601,
+      "timeline": {
+        "clickAt": 57352.2199999094,
+        "scheduledAt": 57355.55999994278,
+        "audioContextRunningAt": 57355.47499990463,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 57355.47499990463,
+            "before": "running",
+            "state": "running"
+          }
+        ]
+      },
+      "prepareThenPlay": false,
+      "newJobs": [],
+      "replies": []
+    },
+    {
+      "id": "memory-read-perfect-5",
+      "word": "read",
+      "voice": "af_heart",
+      "digest": "793ebde6f6b5d940a5e1f7f9a32847d8fa5403abd776594508e7d9ac98b95aaf",
+      "measurement": "click-event-to-start",
+      "samples": 28200,
+      "peak": 0.4924600422382355,
+      "sampleRate": 24000,
+      "clickToStartMs": 3.4450000524520874,
+      "firstClickToStartMs": 3.4450000524520874,
+      "timeline": {
+        "clickAt": 57385.80999994278,
+        "scheduledAt": 57389.25499999523,
+        "audioContextRunningAt": 57389.14499998093,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 57389.14499998093,
+            "before": "running",
+            "state": "running"
+          }
+        ]
+      },
+      "prepareThenPlay": false,
+      "newJobs": [],
+      "replies": []
+    },
+    {
+      "id": "memory-read-perfect-5",
+      "word": "read",
+      "voice": "bf_emma",
+      "digest": "55eba4d5f09383e35d2b02abac1d8094fb0c176bfb5fde520acd0718be262153",
+      "measurement": "click-event-to-start",
+      "samples": 19800,
+      "peak": 0.5850947499275208,
+      "sampleRate": 24000,
+      "clickToStartMs": 3.3200000524520874,
+      "firstClickToStartMs": 3.3200000524520874,
+      "timeline": {
+        "clickAt": 57418.9699999094,
+        "scheduledAt": 57422.28999996185,
+        "audioContextRunningAt": 57422.20999991894,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 57422.20999991894,
+            "before": "running",
+            "state": "running"
+          }
+        ]
+      },
+      "prepareThenPlay": false,
+      "newJobs": [],
+      "replies": []
+    }
+  ],
+  "reload": {
+    "id": "disk-read-perfect",
+    "word": "read",
+    "voice": "af_heart",
+    "digest": "793ebde6f6b5d940a5e1f7f9a32847d8fa5403abd776594508e7d9ac98b95aaf",
+    "measurement": "click-event-to-start",
+    "samples": 28200,
+    "peak": 0.4924600422382355,
+    "sampleRate": 24000,
+    "clickToStartMs": 20.049999952316284,
+    "firstClickToStartMs": 20.049999952316284,
+    "timeline": {
+      "clickAt": 245.97500002384186,
+      "scheduledAt": 266.02499997615814,
+      "audioContextRunningAt": 265.789999961853,
+      "previousAudioContextState": "running",
+      "resumes": [
+        {
+          "at": 265.789999961853,
+          "before": "running",
+          "state": "running"
+        }
+      ]
+    },
+    "prepareThenPlay": false,
+    "newJobs": [],
+    "replies": []
+  },
+  "reloadPresent": {
+    "id": "disk-read-modal",
+    "word": "read",
+    "voice": "af_heart",
+    "digest": "46748cfd577e0eb3423ac53e6b97726db0903ee45cedd98692a639df9a0d8732",
+    "measurement": "click-event-to-start",
+    "samples": 29400,
+    "peak": 0.4512965679168701,
+    "sampleRate": 24000,
+    "clickToStartMs": 20.0349999666214,
+    "firstClickToStartMs": 20.0349999666214,
+    "timeline": {
+      "clickAt": 512.8600000143051,
+      "scheduledAt": 532.8949999809265,
+      "audioContextRunningAt": 532.6749999523163,
+      "previousAudioContextState": "running",
+      "resumes": [
+        {
+          "at": 532.6749999523163,
+          "before": "running",
+          "state": "running"
+        }
+      ]
+    },
+    "prepareThenPlay": false,
+    "newJobs": [],
+    "replies": []
+  },
+  "browserChecks": {
+    "viewports": [
+      {
+        "width": 320,
+        "overflow": false,
+        "ipa": [
+          "/ɹɛd/",
+          "/ɹɛd/"
+        ]
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "ipa": [
+          "/ɹɛd/",
+          "/ɹɛd/"
+        ]
+      },
+      {
+        "width": 768,
+        "overflow": false,
+        "ipa": [
+          "/ɹɛd/",
+          "/ɹɛd/"
+        ]
+      },
+      {
+        "width": 1100,
+        "overflow": false,
+        "ipa": [
+          "/ɹɛd/",
+          "/ɹɛd/"
+        ]
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "ipa": [
+          "/ɹɛd/",
+          "/ɹɛd/"
+        ]
+      }
+    ],
+    "mini": {
+      "id": "reading-mini-past",
+      "word": "read",
+      "voice": "af_heart",
+      "digest": "793ebde6f6b5d940a5e1f7f9a32847d8fa5403abd776594508e7d9ac98b95aaf",
+      "measurement": "click-event-to-start",
+      "samples": 28200,
+      "peak": 0.4924600422382355,
+      "sampleRate": 24000,
+      "clickToStartMs": 17.93999993801117,
+      "firstClickToStartMs": 17.93999993801117,
+      "timeline": {
+        "clickAt": 428.04500007629395,
+        "scheduledAt": 445.9850000143051,
+        "audioContextRunningAt": 445.7000000476837,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 445.7000000476837,
+            "before": "running",
+            "state": "running"
+          }
+        ]
+      },
+      "prepareThenPlay": false,
+      "newJobs": [],
+      "replies": []
+    },
+    "cancelledAfterSend": true,
+    "rapidAccentSwitch": {
+      "voices": [
+        {
+          "voice": "af_heart",
+          "speed": 0.8,
+          "phonemes": "ɹˈiːd"
+        },
+        {
+          "voice": "bf_emma",
+          "speed": 0.8,
+          "phonemes": "ɹˈiːd"
+        }
+      ],
+      "starts": 1
+    },
+    "nativePiP": {
+      "id": "native-pip-read",
+      "word": "read",
+      "voice": "af_heart",
+      "digest": "793ebde6f6b5d940a5e1f7f9a32847d8fa5403abd776594508e7d9ac98b95aaf",
+      "measurement": "harness-dispatch-to-start",
+      "samples": 28200,
+      "peak": 0.4924600422382355,
+      "sampleRate": 24000,
+      "clickToStartMs": 48.83499991893768,
+      "firstClickToStartMs": 48.83499991893768,
+      "timeline": {
+        "clickAt": 678.045000076294,
+        "scheduledAt": 726.8799999952316,
+        "audioContextRunningAt": 726.6349999904633,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 726.6349999904633,
+            "before": "running",
+            "state": "running"
+          }
+        ]
+      },
+      "prepareThenPlay": false,
+      "newJobs": [],
+      "replies": []
+    },
+    "pipClosedByEscape": false,
+    "pipKeyTrace": {
+      "keys": [
+        {
+          "key": "Escape",
+          "trusted": true,
+          "target": null,
+          "wordCard": true
+        },
+        {
+          "key": "Escape",
+          "trusted": true,
+          "target": "学习字幕单词 read",
+          "wordCard": false
+        }
+      ],
+      "active": "学习字幕单词 read",
+      "visible": "visible",
+      "wordCard": false,
+      "closed": false
+    },
+    "captureRecovery": {
+      "attempts": 3,
+      "releases": 2
+    },
+    "pipEscapeAndReopen": true,
+    "subtitle": {
+      "id": "subtitle-history-read",
+      "word": "read",
+      "voice": "bf_emma",
+      "digest": "55eba4d5f09383e35d2b02abac1d8094fb0c176bfb5fde520acd0718be262153",
+      "measurement": "click-event-to-start",
+      "samples": 19800,
+      "peak": 0.5850947499275208,
+      "sampleRate": 24000,
+      "clickToStartMs": 19.575000047683716,
+      "firstClickToStartMs": 19.575000047683716,
+      "timeline": {
+        "clickAt": 5262.524999976158,
+        "scheduledAt": 5282.100000023842,
+        "audioContextRunningAt": 5281.920000076294,
+        "previousAudioContextState": "running",
+        "resumes": [
+          {
+            "at": 5281.920000076294,
+            "before": "running",
+            "state": "running"
+          }
+        ]
+      },
+      "prepareThenPlay": false,
+      "newJobs": [],
+      "replies": []
+    },
+    "persisted": "We have already read the report.",
+    "zoom": {
+      "dpr": 2,
+      "width": 720,
+      "overflow": false
+    }
+  },
+  "pass": true
+}

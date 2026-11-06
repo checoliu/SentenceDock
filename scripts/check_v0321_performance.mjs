@@ -23,7 +23,8 @@ try {
       const base='http://127.0.0.1:'+ports[phase];
       const cold=[],hot=[],long=[];
       let gcHeapBytes;
-      const resources=[];
+      const resources=[],sustained=[];
+      let heapAfterSustained;
       for (const [index,sample] of samples.entries()) {
         const context=await browser.newContext();
         try {
@@ -48,6 +49,11 @@ try {
             const cdp=await context.newCDPSession(page);
             await cdp.send('HeapProfiler.collectGarbage');
             gcHeapBytes=(await cdp.send('Runtime.getHeapUsage')).usedSize;
+            if(process.env.SD_QA_STABILITY){
+              for(let run=0;run<12;run++)for(const {word,sentence} of samples)sustained.push((await lookup(word,sentence)).ms);
+              await cdp.send('HeapProfiler.collectGarbage');
+              heapAfterSustained=(await cdp.send('Runtime.getHeapUsage')).usedSize;
+            }
           }
           long.push(...await page.evaluate(()=>window.__long));
           resources.push(await page.evaluate(()=>{
@@ -59,7 +65,7 @@ try {
           await context.close();
         }
       }
-      report.modes[mode][phase]={cold:stats(cold),hot:stats(hot),gcHeapBytes,resources,longTasks:{n:long.length,max:Math.max(0,...long)}};
+      report.modes[mode][phase]={cold:stats(cold),hot:stats(hot),gcHeapBytes,resources,...(sustained.length?{sustained:stats(sustained),heapAfterSustained}:{}),longTasks:{n:long.length,max:Math.max(0,...long)}};
     }
   }
   assert.deepEqual(report.errors,[]);

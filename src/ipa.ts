@@ -55,8 +55,19 @@ export function sourceNoteTags(note:string|undefined):string[]{
  const [form,...regions]=note.split(', ');return [form==='strong form'?'strong-form':'weak-form',...regions];
 }
 export function pronunciationFormLabel(p:Pick<RegionalPronunciation,'tags'|'sourceNote'>&{pos?:string}){
- const note=sourceNoteTags(p.sourceNote);if(p.pos&&!['pron','det','prep','conj','article','particle'].includes(p.pos)&&note.includes('weak-form'))return '弱读词性关联待核对';
- const tags=[...(p.tags??[]),...note];return tags.includes('strong-form')?'强读':tags.includes('weak-form')?'弱读':tags.includes('stressed')?'重读':tags.includes('unstressed')?'非重读':'';
+ const noteTags=sourceNoteTags(p.sourceNote);
+ // Longer source notes may describe a form without establishing any region.
+ const clauses=p.sourceNote?.split(/[,;]\s*/)??[];
+ const weak=clauses.find(note=>/^(?:weak form(?: before (?:consonants|vowels))?|unstressed)$/.test(note));
+ const formPOS=['pron','det','prep','conj','article','particle','verb','adv'];
+ if(p.pos&&!formPOS.includes(p.pos)&&(weak||noteTags.includes('weak-form')))return '弱读词性关联待核对';
+ const tags=[...(p.tags??[]),...noteTags];
+ if(tags.includes('strong-form')||clauses.includes('strong form'))return '强读';
+ if(weak==='weak form before consonants')return '弱读（辅音前）';
+ if(weak==='weak form before vowels')return '弱读（元音前）';
+ if(tags.includes('weak-form')||weak==='weak form')return '弱读';
+ if(tags.includes('stressed')||clauses.includes('stressed form'))return '重读';
+ return tags.includes('unstressed')||weak==='unstressed'?'非重读':'';
 }
 export const US_TAGS=['US','General-American','General American','GA','Southern-US'];
 export const GB_TAGS=['UK','GB','British','Received-Pronunciation','Received Pronunciation','RP','England','Scotland','Wales','Northern-England','Northern-Ireland','Northumbria','Midlands','Southern-England'];

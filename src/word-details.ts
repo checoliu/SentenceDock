@@ -1,5 +1,5 @@
 import{indexedAsset}from'./lexicon-assets';
-import {sourceNoteTags,declaredAccents,pronunciationEvidence,regionalAccentLabel,sourceIPAVariants,validateRegionalPronunciations,type RegionalPronunciation} from './ipa';
+import {sourceNoteTags,pronunciationFormLabel,declaredAccents,pronunciationEvidence,regionalAccentLabel,sourceIPAVariants,validateRegionalPronunciations,type RegionalPronunciation} from './ipa';
 import {spellingCandidates} from './dictionary-spelling';
 import { normalizeDictionaryContent } from "./chinese";
 import { normalizeWord } from "./domain";
@@ -223,7 +223,13 @@ export function dictionaryPronunciations(detail:Pick<WordDetails,'entries'|'pron
  const regionalSupplement=annotated.flatMap(p=>p.accent==='unknown'&&declaredAccents(p.tags??[]).length?declaredAccents(p.tags??[]).map(accent=>({...p,accent})):[p]);
  const rows=[...regionalSupplement.filter(p=>p.source!=='cmudict'),...direct.flatMap(e=>e.pronunciations.flatMap(p=>{const ipas=sourceIPAVariants(p.ipa);const regions=p.accent==='unknown'?declaredAccents(p.tags??[]):[];return ipas.flatMap(ipa=>regions.length?regions.map(accent=>({...p,ipa,accent,word:e.word,pos:e.pos})):[{...p,ipa,word:e.word,pos:e.pos}]);})),...regionalSupplement.filter(p=>p.source==='cmudict')];
  rows.sort((a,b)=>Number(a.source==='cmudict')-Number(b.source==='cmudict')||Number(!!regionalAccentLabel(a))-Number(!!regionalAccentLabel(b)));
- return rows.filter((p,i,all)=>all.findIndex(v=>v.ipa===p.ipa&&v.pos===p.pos&&v.accent===p.accent&&(v.tags??[]).join()===(p.tags??[]).join())===i);
+ const shown=new Set<string>();
+ return rows.filter(p=>{
+  // The same transcription can be attested in more than one usage form.
+  const key=JSON.stringify([p.ipa,p.pos,p.accent,(p.tags??[]).join(),pronunciationFormLabel(p)]);
+  if(shown.has(key))return false;
+  shown.add(key);return true;
+ });
 }
 export function accentIPA(detail:Pick<WordDetails,'entries'|'pronunciations'>|null,word:string,accent:'us'|'gb'){
  return dictionaryPronunciations(detail,word).filter(p=>p.accent===accent&&pronunciationEvidence(p).status!=='C');

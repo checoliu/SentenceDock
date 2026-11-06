@@ -29,7 +29,7 @@ await context.route('**/*',route=>{
 });
 await context.addInitScript(origin=>{
   if(location.origin!==origin)return;
-  window.__speechQA={requests:[],replies:[],starts:[],clicks:[],pcm:null};
+  window.__speechQA={requests:[],replies:[],starts:[],clicks:[],resumes:[],pcm:null};
   const NativeWorker=Worker;
   window.Worker=class extends NativeWorker {
     constructor(url,...args){
@@ -54,9 +54,11 @@ await context.addInitScript(origin=>{
   },true);
   const resume=AudioContext.prototype.resume;
   AudioContext.prototype.resume=async function(...args){
+    window.__speechQA.audioContext=this;
     const before=this.state;
     await resume.apply(this,args);
     window.__speechQA.running={at:performance.now(),before,state:this.state};
+    window.__speechQA.resumes.push(window.__speechQA.running);
   };
   const start=AudioBufferSourceNode.prototype.start;
   AudioBufferSourceNode.prototype.start=function(...args){
@@ -94,7 +96,7 @@ function wav(pcm,rate,offset) {
   return b;
 }
 async function play(p,control,{id,word,voice,clip=false,child=false}){
-  const before=await p.evaluate(()=>({starts:window.__speechQA.starts.length,jobs:window.__speechQA.requests.length,replies:window.__speechQA.replies.length}));
+  const before=await p.evaluate(()=>({starts:window.__speechQA.starts.length,jobs:window.__speechQA.requests.length,replies:window.__speechQA.replies.length,resumes:window.__speechQA.resumes.length}));
   const prepare=/^准备 /.test(await control.getAttribute('aria-label')??'');
   if(child)await p.evaluate(()=>window.__speechQA.clicks.push(performance.now()));
   await control.click();
@@ -103,13 +105,13 @@ async function play(p,control,{id,word,voice,clip=false,child=false}){
     await control.click();
   }
   await p.waitForFunction(n=>window.__speechQA.starts.length>n,before.starts,{timeout:90000});
-  const actual=await p.evaluate(({jobs,replies})=>{
+  const actual=await p.evaluate(({jobs,replies,resumes})=>{
     const q=window.__speechQA, a=q.pcm;
     const bytes=new Uint8Array(a.buffer);
     let bin='';
     for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));
     return {pcm:btoa(bin),frames:a.length,peak:a.reduce((max,v)=>Math.max(max,Math.abs(v)),0),
-      start:q.starts.at(-1),firstClick:q.clicks.at(-1),preparationClick:q.clicks.at(-2),jobs:q.requests.slice(jobs),replies:q.replies.slice(replies)};
+      start:q.starts.at(-1),firstClick:q.clicks.at(-1),preparationClick:q.clicks.at(-2),jobs:q.requests.slice(jobs),replies:q.replies.slice(replies),resumes:q.resumes.slice(resumes)};
   },before);
   const pcm=Buffer.from(actual.pcm,'base64');
   const digest=createHash('sha256').update(pcm).digest('hex');
@@ -121,7 +123,7 @@ async function play(p,control,{id,word,voice,clip=false,child=false}){
     clickToStartMs:actual.start.at-actual.firstClick,firstClickToStartMs:actual.start.at-(prepare?actual.preparationClick:actual.firstClick),
     timeline:{clickAt:prepare?actual.preparationClick:actual.firstClick,workerRequestAt:actual.jobs[0]?.at,
       pcmReplyAt:actual.replies[0]?.at,scheduledAt:actual.start.at,audioContextRunningAt:actual.start.running.at,
-      previousAudioContextState:actual.start.running.before,inferenceMs:actual.replies[0]?.workerTimings?.inferenceMs},
+      previousAudioContextState:actual.start.running.before,resumes:actual.resumes,inferenceMs:actual.replies[0]?.workerTimings?.inferenceMs},
     prepareThenPlay:prepare,newJobs:actual.jobs,replies:actual.replies};
   if(clip){
     const file=phase+'-'+id+'-'+voice+'.wav';
@@ -342,9 +344,58 @@ async function checkSubtitle(shots){
   assert.equal(report.browserChecks.persisted,past().sentence);
 }
 
+
+async function checkCitationForms(words){
+  const sourcePage=await context.newPage();
+  await sourcePage.goto(base+'/dictionary-benchmark.html');
+  await sourcePage.waitForFunction(()=>window.__dictionaryBench);
+  await page.bringToFront();
+  await page.goto(base);
+  await page.locator('#source-text').fill(words.map(word=>'We examined '+word+'.').join(' '));
+  await button(page,'开始阅读').click();
+  for(const word of words){
+    const lexical=await sourcePage.evaluate(word=>window.__dictionaryBench.lookup(word),word);
+    await button(page,'学习单词 '+word).click();
+    await button(page,'展开完整词卡').click();
+    await page.waitForFunction(()=>document.querySelectorAll('.accent-play').length===2&&!document.querySelector('.accent-pair')?.textContent.includes('正在读取音标'),undefined,{polling:100});
+    for(const [accent,voice] of accents){
+      const control=page.getByRole('button',{name:new RegExp(word+' 的'+accent+'$')});
+      const displayed=await control.locator('.ipa-reading').allTextContents();
+      const text=await control.innerText();
+      const audio=await play(page,control,{id:'citation-'+word,word,voice,clip:phase==='after'&&process.env.SD_QA_BUILD==='after'&&['are','the','you','bath','go','water'].includes(word)});
+      const candidates=lexical.ipa[voice.startsWith('a')?'us':'gb'];
+      const sources=candidates.filter(row=>displayed.includes(row.ipa));
+      assert.ok(!displayed.length||sources.length>0,word+' sourced IPA');
+      report.samples.push({...audio,displayed,form:text,displayedSources:sources,
+        sentence:'We examined '+word+'.',review:'PCM and source verified; pronunciation pending human listening'});
+    }
+    if(word==='the')await page.screenshot({path:out+'/the.png'});
+    await button(page,'关闭单词卡片').click();
+  }
+  for(const word of words.slice(0,3)){
+    await button(page,'学习单词 '+word).click();
+    await button(page,'展开完整词卡').click();
+    await page.waitForFunction(()=>document.querySelectorAll('.accent-play').length===2);
+    for(const [accent,voice] of accents){
+      const control=page.getByRole('button',{name:new RegExp(word+' 的'+accent+'$')});
+      await page.evaluate(()=>window.__speechQA.audioContext.suspend());
+      const replay=await play(page,control,{id:'resume-'+word,word,voice});
+      assert.deepEqual(replay.newJobs,[]);
+      assert.ok(replay.timeline.resumes.some(event=>event.before==='suspended'&&event.state==='running'));
+      assert.equal(replay.digest,report.samples.find(row=>row.word===word&&row.voice===voice).digest);
+      (report.memoryReplays??=[]).push(replay);
+    }
+    await button(page,'关闭单词卡片').click();
+  }
+  await sourcePage.close();
+}
+
 try {
   await mkdir(out+'/audio',{recursive:true});
   await seedModel();
+  if(process.env.SD_QA_CITATION){
+    await checkCitationForms(process.env.SD_QA_CITATION.split(','));
+  }else{
   await app();
   for(const sample of cases){
     await openCard(sample);
@@ -391,6 +442,7 @@ try {
     }
     await verifyAudioBindings();
     await checkBrowser();
+  }
   }
   assert.deepEqual(report.errors,[]);
   assert.deepEqual(report.external,[]);

@@ -59,6 +59,10 @@ function rankFirst(precision: MeaningPrecision, group: DisplayGroup, concept?: D
   return {...precision, core:[preferred, ...precision.core.filter(g=>g!==samePOS)], common:replace(precision.common)};
 }
 
+export function canMatchContext(word: string, sentence: string): boolean {
+  return !!sentence.trim() && sentence.length <= 3000 && normalizeWord(sentence) !== normalizeWord(word);
+}
+
 export function contextualMatch(
   precision: MeaningPrecision,
   word: string,
@@ -66,7 +70,7 @@ export function contextualMatch(
   details: WordDetails | null,
   inflections: {root:string; pos:string; tags:string[]}[],
 ) {
-  if (!details || !sentence.trim() || sentence.length > 3000 || normalizeWord(sentence) === normalizeWord(word)) return undefined;
+  if (!details || !canMatchContext(word, sentence)) return undefined;
   const readings = dictionaryPronunciations(details, word);
   const heteronym = hasContextualReadings(readings);
   const uncertain: ContextualReading | undefined = heteronym ? {status:'uncertain'} : undefined;

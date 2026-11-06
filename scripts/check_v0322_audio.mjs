@@ -8,7 +8,8 @@ const {chromium}=await import(process.env.SENTENCEDOCK_PLAYWRIGHT || 'playwright
 const phase=process.argv[2];
 assert.ok(['before','after'].includes(phase));
 const ports=JSON.parse(await readFile(process.env.SD_QA_PORTS || '.test-tools/v0322/ports.json'));
-const base='http://127.0.0.1:'+ports[process.env.SD_QA_BUILD || phase];
+const build=process.env.SD_QA_BUILD || phase;
+const base='http://127.0.0.1:'+ports[build];
 const cases=JSON.parse(await readFile('docs/v0322/cases.json'));
 const modelFiles={'config.json':44,'tokenizer.json':3497,'tokenizer_config.json':113,'onnx/model_quantized.onnx':92361116};
 const modelHash=createHash('sha256').update(await readFile('.test-tools/models/onnx/model_quantized.onnx')).digest('hex');
@@ -121,7 +122,7 @@ async function play(p,control,{id,word,voice,clip=false,child=false}){
     const bytes=new Uint8Array(a.buffer);
     let bin='';
     for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));
-    return {pcm:btoa(bin),frames:a.length,peak:a.reduce((max,v)=>Math.max(max,Math.abs(v)),0),
+    return {pcm:btoa(bin),timeOrigin:performance.timeOrigin,frames:a.length,peak:a.reduce((max,v)=>Math.max(max,Math.abs(v)),0),
       start:q.starts.at(-1),firstClick:q.clicks.at(-1),preparationClick:q.clicks.at(-2),jobs:q.requests.slice(jobs),replies:q.replies.slice(replies),resumes:q.resumes.slice(resumes)};
   },before);
   const pcm=Buffer.from(actual.pcm,'base64');
@@ -130,10 +131,17 @@ async function play(p,control,{id,word,voice,clip=false,child=false}){
   assert.equal(actual.start.sampleRate,24000);
   assert.equal(actual.start.state,'running');
   assert.equal(actual.start.running.state,'running');
+  const timings=actual.replies[0]?.workerTimings;
+  const onnxStart=timings?.inferenceStartedAt===undefined?undefined:timings.inferenceStartedAt-actual.timeOrigin;
+  const onnxEnd=timings?.inferenceFinishedAt===undefined?undefined:timings.inferenceFinishedAt-actual.timeOrigin;
+  if(process.env.SD_QA_ASSERT_ONNX&&actual.jobs.length){
+    assert.ok(Number.isFinite(onnxStart)&&Number.isFinite(onnxEnd),id+' measured ONNX boundaries');
+    assert.ok(onnxStart>=actual.jobs[0].at-0.5&&onnxEnd>=onnxStart&&onnxEnd<=actual.replies[0].at+0.5,id+' ONNX chronology');
+  }
   const rec={id,word,voice,digest,measurement:child?'harness-dispatch-to-start':'click-event-to-start',samples:actual.frames,peak:actual.peak,sampleRate:actual.start.sampleRate,
     clickToStartMs:actual.start.at-actual.firstClick,firstClickToStartMs:actual.start.at-(prepare?actual.preparationClick:actual.firstClick),
     timeline:{clickAt:prepare?actual.preparationClick:actual.firstClick,workerRequestAt:actual.jobs[0]?.at,
-      pcmReplyAt:actual.replies[0]?.at,scheduledAt:actual.start.at,audioContextRunningAt:actual.start.running.at,
+      onnxStartAt:onnxStart,onnxEndAt:onnxEnd,pcmReplyAt:actual.replies[0]?.at,scheduledAt:actual.start.at,audioContextRunningAt:actual.start.running.at,
       previousAudioContextState:actual.start.running.before,resumes:actual.resumes,inferenceMs:actual.replies[0]?.workerTimings?.inferenceMs},
     prepareThenPlay:prepare,newJobs:actual.jobs,replies:actual.replies};
   if(clip){
@@ -359,8 +367,10 @@ async function checkSubtitle(shots){
     await pip.getByRole('tooltip').waitFor({state:'hidden'});
   }
   const closed=pip.waitForEvent('close',{timeout:4000}).then(()=>true,()=>false);
-  if(stability)await button(pip,'学习字幕单词 read').press('Escape');
-  else await button(pip,'关闭独立悬浮窗').click();
+  if(stability){
+    // The native window can close on keydown, before Playwright sends keyup.
+    await pip.keyboard.press('Escape').catch(error=>{if(!pip.isClosed())throw error;});
+  }else await button(pip,'关闭独立悬浮窗').click();
   const escaped=await closed;
   if(stability){
     report.browserChecks.pipClosedByEscape=escaped;
@@ -477,10 +487,57 @@ async function checkCitationForms(words){
   await sourcePage.close();
 }
 
+async function checkPendingPronunciation(){
+  const sample=past();
+  let hash=2166136261;
+  for(const code of new TextEncoder().encode(sample.word))hash=Math.imul(hash^code,16777619)>>>0;
+  const shard=(hash%512).toString(16).padStart(3,'0');
+  let release;
+  const held=new Promise(resolve=>{release=resolve;});
+  await page.route(base+'/lexicon-v0315/'+shard+'.json.gz',async route=>{
+    await held;await route.continue();
+  });
+  try{
+    await page.goto(base);
+    await page.locator('#source-text').fill(sample.sentence);
+    await button(page,'开始阅读').click();
+    await button(page,'学习单词 read').click();
+    await button(page,'展开完整词卡').click();
+    const control=page.locator('.full-word-card .accent-play').first();
+    await control.waitFor();
+    const disabled=await control.isDisabled(),mode=await control.getAttribute('data-speech-mode');
+    report.pending={disabled,mode};
+    if(build==='before'){
+      assert.equal(disabled,false);
+      const wrong=await play(page,control,{id:'early-standalone-read',word:'read',voice:'af_heart'});
+      assert.equal(wrong.newJobs.length,1);
+      assert.equal(wrong.newJobs[0].phonemes,undefined);
+      report.pending.early=wrong;
+    }else{
+      assert.equal(disabled,true);
+      assert.equal(mode,'pending');
+      assert.equal(await control.getAttribute('data-audio-ready'),'false');
+      const bounds=await control.boundingBox();
+      assert.ok(bounds);
+      await page.mouse.click(bounds.x+bounds.width/2,bounds.y+bounds.height/2);
+      assert.equal(await page.evaluate(()=>window.__speechQA.starts.length),0);
+      assert.equal(await page.getByText('本地发音已就绪',{exact:true}).count(),0);
+    }
+    release();
+    await page.locator('.accent-play[data-speech-mode=contextual] .ipa-reading').first().waitFor();
+    const expected=await play(page,control,{id:'settled-contextual-read',word:'read',voice:'af_heart'});
+    assert.equal(expected.newJobs[0].phonemes,'ɹˈɛd');
+    if(report.pending.early)assert.notEqual(expected.digest,report.pending.early.digest);
+    report.pending.settled=expected;
+  }finally{release();}
+}
+
 try {
   await mkdir(out+'/audio',{recursive:true});
   await seedModel();
-  if(process.env.SD_QA_CAPTURE_ONLY){
+  if(process.env.SD_QA_PENDING_CHECK){
+    await checkPendingPronunciation();
+  }else if(process.env.SD_QA_CAPTURE_ONLY){
     report.browserChecks={};
     await app();
     await openCard(past());

@@ -1,3 +1,4 @@
+import {canMatchContext} from '../contextual-match';
 import {displayRows} from '../meaning-display';
 import {Icon} from './Icon';
 import {DisclosureSummary} from './DisclosureSummary';
@@ -35,6 +36,7 @@ export function MiniWordCard({selection,existing,busy,onSave,onReturn,onClose,lo
  const model=useMemo(()=>buildWordPresentation(result,details,selection.sentence),[result,details,selection.sentence]),groups=model.precision.core.length?model.precision.core:model.precision.common.length?model.precision.common:model.precision.special;
  const awaitingContext=!!selection.sentence.trim()&&!details&&!detailsError;
  const readingMatch=model.contextMatch?.reading;
+ const speechContextPending=canMatchContext(selection.word,selection.sentence)&&(awaitingContext||!result&&!error);
  const showStored=!!stored&&(existing?.meaningOrigin!=='dictionary'||!groups.length);
  const forms=inflectionLabels(model.inflections);
  const knownGroups=groups.filter(g=>g.pos!=='unknown'),mainGroups=knownGroups.length?knownGroups:groups;
@@ -43,7 +45,7 @@ export function MiniWordCard({selection,existing,busy,onSave,onReturn,onClose,lo
  return <section className={"mini-word-card"+(reading?" reading-mini-card":"")} aria-label={reading?"阅读简义词卡":"悬浮窗词卡"}>
   <header className="mini-word-heading"><h2>{selection.word}</h2>{compact&&<button type="button" className="icon-button mini-collect" aria-label={saving?'正在收藏…':existing?'已收藏':'收藏单词'} disabled={busy||saving||!!existing||!result||awaitingContext} aria-busy={saving} onClick={()=>void collect()}><Icon name={existing?'check':'star'} size={18}/></button>}{onClose&&<button type="button" className="text-button" aria-label="关闭悬浮窗词卡" onClick={onClose}>收起词卡</button>}</header>
   {forms.length>0&&<p className="mini-lemma">{suggestedLemma(model)?"原形 ":"词形参考 "}{forms.map(f=>f.root+" · "+f.label).join("；")}</p>}
-  {!reading&&!compact&&<AccentPronunciation word={selection.word} details={details} compact={compact} stayInWindow={!allowReturn} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} contextReading={readingMatch} unconfirmed/>}
+  {!reading&&!compact&&<AccentPronunciation word={selection.word} details={details} compact={compact} stayInWindow={!allowReturn} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} contextReading={readingMatch} contextPending={speechContextPending} unconfirmed/>}
   {!reading&&!compact&&(groups.length>0||existing?.meaning)&&<h3>中文释义</h3>}
   <div className="mini-meaning-body">
   {!showStored&&!model.precision.core.length&&!model.precision.common.length&&model.precision.special.length>0&&<p className="knowledge-note">仅有带用法限定的释义，请结合范围核对。</p>}
@@ -53,7 +55,7 @@ export function MiniWordCard({selection,existing,busy,onSave,onReturn,onClose,lo
   {showStored?<><p className="mini-meaning">{storedPreview}</p>{(longStored||compact&&storedPreview!==stored)&&<details className="stored-meaning"><DisclosureSummary>展开已存释义</DisclosureSummary><p>{stored}</p></details>}</>:error?<p role="alert">{error}</p>:!result?<p role="status">正在查词…</p>:groups.length?shownGroups.map((group,i)=><div className="mini-meaning" key={i}><span className="pos-badge">{group.label}</span>{normalizeWord(group.word)!==normalizeWord(selection.word)&&<strong>{group.word}</strong>}{compact?displayRows(group.concepts).map((concept,j)=><p key={j}>{concept.label&&<small>{concept.label} · </small>}{concept.text}</p>):<p>{displayRows(group.concepts).slice(0,reading?1:2).map(c=>(c.label?'〔'+c.label+'〕':'')+c.text).join('；')}</p>}</div>):<p>{reading?model.groups.length?'暂无已核实的常用释义，可展开查看。':'未收录可靠中文释义，可展开后补充。':compact&&!allowReturn?'暂无可靠中文释义':'未收录可靠中文释义，可返回主页面手动填写。'}</p>}
   {!showStored&&!reading&&knownGroups.length>0&&unknownSupplements.length>0&&<details className="stored-meaning"><DisclosureSummary>词性待核对的补充</DisclosureSummary>{unknownSupplements.flatMap(g=>g.concepts).map((c,i)=><p key={i}>{c.label&&<small>{c.label} · </small>}{c.text}</p>)}</details>}
   {!showStored&&stored&&<details className="stored-meaning"><DisclosureSummary>已存释义</DisclosureSummary><p>{stored}</p></details>}
-  {(compact||reading&&readingMatch)&&<details className="mini-audio"><DisclosureSummary>发音</DisclosureSummary><AccentPronunciation word={selection.word} details={details} compact stayInWindow={!allowReturn} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} contextReading={readingMatch} unconfirmed/></details>}
+  {(compact||reading&&readingMatch)&&<details className="mini-audio"><DisclosureSummary>发音</DisclosureSummary><AccentPronunciation word={selection.word} details={details} compact stayInWindow={!allowReturn} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} contextReading={readingMatch} contextPending={speechContextPending} unconfirmed/></details>}
   </div>
   {(!compact||allowReturn)&&<div className="pip-actions">{!compact&&<button type="button" className="button primary" disabled={busy||saving||!!existing||!result||awaitingContext} aria-busy={saving} onClick={()=>void collect()}>{saving?'正在收藏…':existing?'已收藏':'收藏单词'}</button>}{allowReturn&&<button type="button" className="text-button" disabled={saving} onClick={event=>{if(!savingToken.current)onReturn(event.detail===0);}}>{reading?'展开完整词卡':'在主页面编辑'}</button>}</div>}
   {feedback&&<p className={(reading&&feedback==='已收藏'||compact&&!feedback.startsWith('保存失败'))?'sr-only':undefined} role={feedback.startsWith('保存失败')?'alert':'status'}>{feedback}</p>}

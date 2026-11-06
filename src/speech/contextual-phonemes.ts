@@ -10,6 +10,11 @@ const identity = (reading: ReadingIdentity) => JSON.stringify([
 ]);
 const rows = bindings.modelRevision === MODEL_REVISION ? bindings.rows : [];
 const phonemesByReading = new Map(rows.map(row => [identity(row), row.phonemes]));
+const boundSpellings = new Set(rows.map(row => row.word));
+export function hasContextualPhonemeBinding(word: string) {
+  return boundSpellings.has(word.toLowerCase());
+}
+
 
 // Bind only the selected dictionary record for the clicked spelling. A
 // regionless record can supply phonemes without assigning it an IPA region.

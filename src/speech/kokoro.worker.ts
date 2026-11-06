@@ -44,10 +44,19 @@ globalThis.fetch = async (input, init) => {
   return nativeFetch(input, init);
 };
 let model: Promise<KokoroTTS> | undefined;
-let timing={tokenizeMs:0,inferenceMs:0,styleMs:0};
+let timing:{tokenizeMs:number;inferenceMs:number;styleMs:number;inferenceStartedAt?:number;inferenceFinishedAt?:number}={tokenizeMs:0,inferenceMs:0,styleMs:0};
 function instrument(tts:KokoroTTS){
  tts.tokenizer=new Proxy(tts.tokenizer,{apply(target,receiver,args){const at=performance.now();try{return Reflect.apply(target,receiver,args);}finally{timing.tokenizeMs+=performance.now()-at;}}});
- tts.model=new Proxy(tts.model,{async apply(target,receiver,args){const at=performance.now();try{return await Reflect.apply(target,receiver,args);}finally{timing.inferenceMs+=performance.now()-at;}}});
+ tts.model=new Proxy(tts.model,{async apply(target,receiver,args){
+  const at=performance.now();
+  timing.inferenceStartedAt??=performance.timeOrigin+at;
+  try{return await Reflect.apply(target,receiver,args);}
+  finally{
+   const finished=performance.now();
+   timing.inferenceMs+=finished-at;
+   timing.inferenceFinishedAt=performance.timeOrigin+finished;
+  }
+ }});
  const generate=tts.generate_from_ids.bind(tts);
  tts.generate_from_ids=async (...args)=>{const at=performance.now(),inference=timing.inferenceMs;try{return await generate(...args);}finally{timing.styleMs+=performance.now()-at-(timing.inferenceMs-inference);}};
  return tts;

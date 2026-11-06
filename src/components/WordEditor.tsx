@@ -1,3 +1,4 @@
+import {canMatchContext} from '../contextual-match';
 import {displayRows} from '../meaning-display';
 import {LocalSpeechPreparation} from './LocalSpeechPreparation';
 import {openLearningSources} from '../learning-sources';
@@ -171,6 +172,7 @@ export function WordEditor({
     catch{setSaveFailure("保存出现问题，请保留输入并重试。");}
     finally{savingRef.current=false;setSaving(false);}
   }
+  const speechContextPending=canMatchContext(selection.word,selection.sentence)&&(loading||!details&&!detailsError);
   const model=buildWordPresentation(result,details,selection.sentence,existing?.meaningOrigin!=="dictionary"?existing?.meaning:undefined);
   const awaitingAutomaticContext=!!result&&!!selection.sentence.trim()&&!details&&!detailsError&&!manualMeaning.current;
   const verifiedLemma=suggestedLemma(model);
@@ -201,8 +203,8 @@ export function WordEditor({
         <div className="word-topline"><span className="collection-state">{existing?'已收藏':'未收藏'}</span></div>
         <h2>{selection.word}</h2>
         {formNote&&<p className="word-form-note">{formNote}</p>}
-        <AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} contextReading={model.contextMatch?.reading} unconfirmed card onPrepareRequested={()=>setPreparationRequest(n=>n+1)}/>
-        <LocalSpeechPreparation word={selection.word} request={preparationRequest} contextReading={model.contextMatch?.reading}/>
+        <AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} contextReading={model.contextMatch?.reading} contextPending={speechContextPending} unconfirmed card onPrepareRequested={()=>setPreparationRequest(n=>n+1)}/>
+        <LocalSpeechPreparation word={selection.word} request={preparationRequest} contextReading={model.contextMatch?.reading} contextPending={speechContextPending}/>
         {loading&&<p role="status" className="lookup-state">正在读取本机词典…</p>}
         {error&&<div role="alert"><p>{error}</p><button type="button" className="text-button" onClick={()=>setAttempt(n=>n+1)}>重试词典</button></div>}
         {!loading&&!error&&model.missingChinese&&<p className="missing-meaning">未收录可靠中文释义，请手动填写。</p>}

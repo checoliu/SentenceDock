@@ -144,3 +144,55 @@ it("uses the verified source IPA of the selected read variant when the user clic
   fireEvent.click(screen.getByRole("button", { name: /read 的美音/ }));
   expect(player.playSpeech).toHaveBeenLastCalledWith("read", "af_heart", { phonemes: "ɹˈɛd" });
 });
+
+it("waits for a bound spelling's context even when standalone audio is ready",async()=>{
+  const {AccentPronunciation}=await import('../src/components/AccentPronunciation');
+  const {default:cases}=await import('../docs/v0322/cases.json');
+  const reading=cases.find(sample=>sample.id==='read-perfect')?.reading as NonNullable<Parameters<typeof AccentPronunciation>[0]['contextReading']>;
+  state({preferences:{...DEFAULT_SPEECH,consent:true},cached:true});
+  player.useAudioReady.mockReturnValueOnce(true).mockReturnValueOnce(true);
+  const view=render(<AccentPronunciation word="read" details={null} contextPending loading card/>);
+  const accent=screen.getByRole('button',{name:/read 的美音/}) as HTMLButtonElement;
+  expect(accent.disabled).toBe(true);
+  expect(accent.dataset.speechMode).toBe('pending');
+  expect(accent.dataset.audioReady).toBe('false');
+  fireEvent.click(accent);
+  expect(player.playSpeech).not.toHaveBeenCalled();
+  view.rerender(<AccentPronunciation word="read" details={null} contextReading={reading} card/>);
+  fireEvent.click(screen.getByRole('button',{name:/read 的美音/}));
+  expect(player.playSpeech).toHaveBeenCalledExactlyOnceWith('read','af_heart',{phonemes:'ɹˈɛd'});
+});
+
+it("does not delay ordinary spellings while contextual dictionary data loads",async()=>{
+  const {AccentPronunciation}=await import('../src/components/AccentPronunciation');
+  state({preferences:{...DEFAULT_SPEECH,consent:true},cached:true});
+  render(<AccentPronunciation word="garden" details={null} contextPending loading card/>);
+  expect((screen.getByRole('button',{name:/garden 的美音/}) as HTMLButtonElement).disabled).toBe(false);
+});
+
+it("does not advertise a cached citation recording while the original sentence is being checked",async()=>{
+  const {LocalSpeechPreparation}=await import('../src/components/LocalSpeechPreparation');
+  state({preferences:{...DEFAULT_SPEECH,consent:true},cached:true});
+  player.refreshModelCache.mockResolvedValueOnce(undefined);
+  player.useAudioReady.mockReturnValueOnce(true).mockReturnValueOnce(true);
+  render(<LocalSpeechPreparation word="read" contextPending/>);
+  expect(screen.getByRole('status').textContent).toBe('正在核对原句读音');
+  expect(screen.queryByText('本地发音已就绪')).toBeNull();
+});
+
+it("compact cards wait for sentence evidence but not for citation-only words",async()=>{
+  const {MiniWordCard}=await import('../src/components/MiniWordCard');
+  state({preferences:{...DEFAULT_SPEECH,consent:true},cached:true});
+  const props={
+    lookup:()=>new Promise<never>(()=>{}),
+    detailsLookup:()=>new Promise<never>(()=>{}),
+    compact:true, allowReturn:false, busy:false, onSave:async()=>true, onReturn:()=>{},
+  };
+  const view=render(<MiniWordCard {...props} selection={{word:'read',sentence:'We have already read the report.',sourceTitle:'字幕'}}/>);
+  const accent=()=>screen.getByRole('button',{name:/read 的美音/}) as HTMLButtonElement;
+  expect(accent().disabled).toBe(true);
+  fireEvent.click(accent());
+  expect(player.playSpeech).not.toHaveBeenCalled();
+  view.rerender(<MiniWordCard {...props} selection={{word:'read',sentence:'read',sourceTitle:'词库'}}/>);
+  expect(accent().disabled).toBe(false);
+});

@@ -18,7 +18,7 @@ import {
 } from "./preferences";
 
 type Phase = "idle" | "downloading" | "generating" | "playing";
-export type WorkerTimings = { threads?:number; preprocessMs:number; tokenizeMs:number; inferenceMs:number; styleMs:number; pcmMs:number };
+export type WorkerTimings = { threads?:number; preprocessMs:number; tokenizeMs:number; inferenceMs:number; styleMs:number; pcmMs:number; inferenceStartedAt?:number; inferenceFinishedAt?:number };
 type Metrics = {
   workerTimings?:WorkerTimings;
   pipeline?:{clickAt:number;lookupMs:number;queueMs:number;workerRoundTripMs:number;nativeBufferMs:number;diskWriteMs:number;handoffAt:number};

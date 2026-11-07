@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -690,10 +691,67 @@ async function checkSpeechProfile(){
   await page.screenshot({path:out+'/speech-profile.png'});
 }
 
+async function checkStartupProfile(){
+  const inputs=[
+    {id:'beautiful-us',text:'beautiful',voice:'af_heart'},
+    {id:'beautiful-gb',text:'beautiful',voice:'bf_emma'},
+    {id:'read-present',text:'read',voice:'af_heart',phonemes:'ɹˈiːd'},
+    {id:'read-past',text:'read',voice:'af_heart',phonemes:'ɹˈɛd'},
+    {id:'sentence-us',text:'I realized that learning English could be interesting.',voice:'af_heart'},
+    {id:'sentence-gb',text:'I realized that learning English could be interesting.',voice:'bf_emma'},
+    {id:'long-us',text:'We must preserve these historical documents for future generations.',voice:'af_heart'},
+    {id:'long-gb',text:'We must preserve these historical documents for future generations.',voice:'bf_emma'},
+  ];
+  const cdp=await context.newCDPSession(page);
+  const heap=async()=>{await cdp.send('HeapProfiler.collectGarbage');return (await cdp.send('Runtime.getHeapUsage')).usedSize;};
+  const system=await browser.newBrowserCDPSession();
+  const resources=async()=>{
+    const {processInfo}=await system.send('SystemInfo.getProcessInfo');
+    const ids=processInfo.map(p=>Number(p.id));
+    assert.ok(ids.length&&ids.every(id=>Number.isSafeInteger(id)&&id>0));
+    const rss=execFileSync('ps',['-o','rss=','-p',ids.join(',')],{encoding:'utf8'}).trim().split(/\s+/).map(Number);
+    return {at:Date.now(),processes:ids.length,rssBytes:rss.reduce((n,v)=>n+v*1024,0),cpuSeconds:processInfo.reduce((n,p)=>n+p.cpuTime,0)};
+  };
+  report.startup={conditions:'Same cached model, fixed 1300ms post-navigation window, empty reading material, cacheMB=0 in this isolated context. Cold disables optional preload. Allowed-idle enables it. Time before clicking and heap are included.',samples:[]};
+  for(const condition of ['cold','allowed-idle'])for(const input of inputs){
+    await page.evaluate(preload=>localStorage.setItem('sentence-dock.speech.v1',JSON.stringify({consent:true,preload,cacheMB:0,usVoice:'af_heart',gbVoice:'bf_emma'})),condition==='allowed-idle');
+    await page.goto(base+'/ocr-benchmark.html');
+    await page.waitForFunction(()=>window.__subtitleBench?.speech());
+    const heapStart=await heap();
+    const resourcesStart=await resources();
+    await page.waitForTimeout(1300);
+    const preparation=await page.evaluate(()=>({at:performance.now(),requests:window.__speechQA.requests,replies:window.__speechQA.replies,starts:window.__speechQA.starts.length}));
+    assert.equal(preparation.starts,0,'idle preparation must not play');
+    assert.ok(preparation.requests.every(r=>r.action==='warm'),'empty material must not generate speech');
+    const heapPrepared=await heap();
+    const resourcesPrepared=await resources();
+    await page.evaluate(input=>{
+      window.__startupInput=input;
+      const button=document.createElement('button');button.id='startup-play';button.textContent='播放并计时';button.style.cssText='position:fixed;right:12px;top:120px;z-index:1000';button.onclick=()=>{
+        const {text,voice,phonemes}=window.__startupInput;
+        void window.__subtitleBench.speak(text,voice,phonemes===undefined?{}:{phonemes});
+      };document.body.prepend(button);
+    },input);
+    const record=await play(page,page.locator('#startup-play'),{id:input.id,word:input.text,voice:input.voice,clip:condition==='allowed-idle'});
+    await page.waitForFunction(()=>window.__subtitleBench.speech()?.phase==='playing');
+    const speech=await page.evaluate(()=>window.__subtitleBench.speech());
+    assert.equal(speech.diagnostic.engine,'kokoro');assert.equal(speech.diagnostic.voice,input.voice);
+    assert.equal(record.newJobs.length,1);assert.equal(record.newJobs[0].phonemes,input.phonemes);
+    await page.evaluate(()=>window.__subtitleBench.stopSpeech());
+    const replay=await play(page,page.locator('#startup-play'),{id:input.id+'-memory',word:input.text,voice:input.voice});
+    assert.deepEqual(replay.newJobs,[]);assert.equal(replay.digest,record.digest);
+    await page.evaluate(()=>window.__subtitleBench.stopSpeech());
+    report.startup.samples.push({condition,input,preparation,heapStart,heapPrepared,resourcesStart,resourcesPrepared,resourcesAfter:await resources(),heapAfter:await heap(),record,replay,metrics:speech.metrics,diagnostic:speech.diagnostic,longTasks:await page.evaluate(()=>window.__speechQA.longTasks)});
+  }
+  await page.screenshot({path:out+'/startup-profile.png'});
+}
+
 try {
   await mkdir(out+'/audio',{recursive:true});
   await seedModel();
-  if(profile&&process.env.SD_QA_PROFILE_ONLY){
+  if(process.env.SD_QA_STARTUP_PROFILE){
+    await checkStartupProfile();
+  }else if(profile&&process.env.SD_QA_PROFILE_ONLY){
     await checkSpeechProfile();
   }else if(process.env.SD_QA_SEMANTIC_NEW){
     await checkSemanticQuality();

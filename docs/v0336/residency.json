@@ -1,0 +1,105 @@
+{
+  "conditions": "Each row uses a fresh isolated Chrome process. Seed only existing local model files; no speech synthesis. RSS covers only process IDs from that test browser CDP session. JS heap excludes worker WASM.",
+  "rows": [
+    {
+      "phase": "before",
+      "preload": false,
+      "before": {
+        "at": 1794039254196,
+        "jsHeapBytes": 654156,
+        "rssBytes": 1179320320,
+        "cpuSeconds": 1.176711
+      },
+      "after": {
+        "at": 1794039255870,
+        "jsHeapBytes": 4678792,
+        "rssBytes": 1260158976,
+        "cpuSeconds": 1.4854590000000003
+      },
+      "diagnostic": {
+        "jobs": [],
+        "replies": [],
+        "starts": 0
+      }
+    },
+    {
+      "phase": "before",
+      "preload": true,
+      "before": {
+        "at": 1794039256441,
+        "jsHeapBytes": 654132,
+        "rssBytes": 1176174592,
+        "cpuSeconds": 1.1936509999999998
+      },
+      "after": {
+        "at": 1794039258112,
+        "jsHeapBytes": 4678792,
+        "rssBytes": 1253965824,
+        "cpuSeconds": 1.4891180000000002
+      },
+      "diagnostic": {
+        "jobs": [],
+        "replies": [],
+        "starts": 0
+      }
+    },
+    {
+      "phase": "after",
+      "preload": false,
+      "before": {
+        "at": 1794039258673,
+        "jsHeapBytes": 654156,
+        "rssBytes": 1177780224,
+        "cpuSeconds": 1.1952909999999997
+      },
+      "after": {
+        "at": 1794039260346,
+        "jsHeapBytes": 4678860,
+        "rssBytes": 1255964672,
+        "cpuSeconds": 1.491998
+      },
+      "diagnostic": {
+        "jobs": [],
+        "replies": [],
+        "starts": 0
+      }
+    },
+    {
+      "phase": "after",
+      "preload": true,
+      "before": {
+        "at": 1794039260920,
+        "jsHeapBytes": 654132,
+        "rssBytes": 1176305664,
+        "cpuSeconds": 1.1832679999999998
+      },
+      "after": {
+        "at": 1794039262592,
+        "jsHeapBytes": 4698572,
+        "rssBytes": 2005450752,
+        "cpuSeconds": 4.223027
+      },
+      "diagnostic": {
+        "jobs": [
+          {
+            "id": 1,
+            "text": "",
+            "voice": "af_heart",
+            "speed": 1,
+            "action": "warm",
+            "at": 47.825000047683716
+          }
+        ],
+        "replies": [
+          {
+            "id": 1,
+            "loadMs": 615.460000038147,
+            "at": 729.1650000810623
+          }
+        ],
+        "starts": 0
+      }
+    }
+  ],
+  "pass": true
+}

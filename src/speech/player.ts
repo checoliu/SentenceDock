@@ -233,10 +233,10 @@ export function useAudioReady(text:string,voice?:VoiceId,phonemes?:string){
   return speechReadiness(text,voice,phonemes);
 }
 export async function warmSpeechModel(){
- const p=state.preferences;if(!p.consent||!p.preload||p.engine!=='kokoro'||state.phase!=='idle'||modelReady||document.visibilityState==='hidden')return;
+ const p=state.preferences;if(!p.consent||!p.preload||p.engine!=='kokoro'||state.phase!=='idle'||modelReady||captureLoad.active||document.visibilityState==='hidden')return;
  if(warming)return warming;
  const token=generation;
- warming=(async()=>{if(!(await modelCached())||token!==generation||state.phase!=="idle")return;await queue.run(async()=>{if(token!==generation||state.phase!=="idle"||modelReady)return;await generate('',voiceForAccent(p,p.accent),1,'warm');});})().catch(()=>{}).finally(()=>{warming=undefined;});return warming;
+ warming=(async()=>{if(!(await modelCached())||token!==generation||state.phase!=="idle"||captureLoad.active)return;await queue.run(async()=>{if(token!==generation||state.phase!=="idle"||modelReady||captureLoad.active)return;await generate('',voiceForAccent(p,p.accent),1,'warm');});})().catch(()=>{}).finally(()=>{warming=undefined;});return warming;
 }
 const captureLoad={active:false,ms:0};
 export function setSpeechCaptureLoad(active:boolean,ms=0){captureLoad.active=active;captureLoad.ms=ms;}

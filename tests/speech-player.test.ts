@@ -698,3 +698,17 @@ it.each(["missing model", "no consent"])("does not substitute system audio for a
   expect(result.current.message).toContain("语境发音未播放");
   unmount();
 });
+it('defers model-only idle initialization while OCR capture is active',async()=>{
+ const player=await import('../src/speech/player');
+ player.setSpeechCaptureLoad(true,80);
+ const blocked=player.warmSpeechModel();
+ await settle();
+ if(frames.length)complete(0);
+ await blocked;
+ expect(frames).toHaveLength(0);
+ player.setSpeechCaptureLoad(false);
+ const warm=player.warmSpeechModel();
+ await vi.waitFor(()=>expect(frames).toHaveLength(1));
+ complete(0);await warm;
+ expect(starts).toBe(0);
+});

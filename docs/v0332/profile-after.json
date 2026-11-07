@@ -1,0 +1,2419 @@
+{
+  "phase": "after",
+  "modelHash": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+  "browser": "156.0.8078.48",
+  "samples": [],
+  "anchors": [],
+  "errors": [],
+  "external": [],
+  "consoleErrors": [],
+  "resourceErrors": [],
+  "ocrDiagnostics": [],
+  "threadFallbackWarnings": [],
+  "profile": {
+    "samples": [
+      {
+        "id": "word-none",
+        "word": "beautiful",
+        "voice": "af_heart",
+        "digest": "5fd005962d6e2dd3b3de4e9f3c606b03f79e28acd985092455e33a12fd4de3a3",
+        "measurement": "click-event-to-start",
+        "samples": 33600,
+        "peak": 0.5802252292633057,
+        "sampleRate": 24000,
+        "clickToStartMs": 2462.5749999284744,
+        "firstClickToStartMs": 2462.5749999284744,
+        "timeline": {
+          "clickAt": 95.44000005722046,
+          "workerRequestAt": 242.54999995231628,
+          "onnxStartAt": 1038.110107421875,
+          "onnxEndAt": 2555.820068359375,
+          "pcmReplyAt": 2556.5349999666214,
+          "scheduledAt": 2558.014999985695,
+          "audioContextRunningAt": 241.09500002861023,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 241.09500002861023,
+              "before": "running",
+              "state": "running"
+            }
+          ],
+          "inferenceMs": 1517.710000038147
+        },
+        "prepareThenPlay": false,
+        "newJobs": [
+          {
+            "id": 1,
+            "text": "beautiful",
+            "voice": "af_heart",
+            "speed": 1,
+            "at": 242.54999995231628
+          }
+        ],
+        "replies": [
+          {
+            "id": 1,
+            "cold": true,
+            "loadMs": 698.125,
+            "generateMs": 1553.335000038147,
+            "workerTimings": {
+              "threads": 4,
+              "tokenizeMs": 1.1100000143051147,
+              "inferenceMs": 1517.710000038147,
+              "styleMs": 9.429999947547913,
+              "inferenceStartedAt": 1794020040731.83,
+              "inferenceFinishedAt": 1794020042249.54,
+              "pcmMs": 0.41999995708465576,
+              "preprocessMs": 24.675000071525574
+            },
+            "at": 2556.5349999666214
+          }
+        ],
+        "cacheOps": [
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 96.36000001430511,
+            "doneAt": 131.28999996185303
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 96.37000000476837,
+            "doneAt": 131.9099999666214
+          },
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 241.5549999475479,
+            "doneAt": 242.12999999523163
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 241.56000006198883,
+            "doneAt": 242.1799999475479
+          }
+        ],
+        "kind": "word",
+        "tier": "none",
+        "metrics": {
+          "loadMs": 698.125,
+          "workerTimings": {
+            "threads": 4,
+            "tokenizeMs": 1.1100000143051147,
+            "inferenceMs": 1517.710000038147,
+            "styleMs": 9.429999947547913,
+            "inferenceStartedAt": 1794020040731.83,
+            "inferenceFinishedAt": 1794020042249.54,
+            "pcmMs": 0.41999995708465576,
+            "preprocessMs": 24.675000071525574
+          },
+          "pipeline": {
+            "workerRoundTripMs": 2314.0500000715256,
+            "nativeBufferMs": 0.15999996662139893,
+            "diskWriteMs": 0,
+            "clickAt": 95.62000000476837,
+            "lookupMs": 36.794999957084656,
+            "queueMs": 0.38499999046325684,
+            "handoffAt": 2558.070000052452
+          },
+          "generateMs": 1553.335000038147,
+          "duration": 1.232375,
+          "resumeMs": 0.09000003337860107,
+          "bufferMs": 0.07499992847442627,
+          "estimatedSignalMs": 2696.475000023842,
+          "firstSignalMs": 204.91666666666666,
+          "skippedLeadMs": 167.625,
+          "outputLatencyMs": 29.333333333333332,
+          "firstChunkMs": 1552.9250000715256,
+          "cold": true,
+          "cacheTier": "none",
+          "clickToAudioMs": 2462.4650000333786
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "af_heart",
+          "language": "en-us",
+          "phonemizer": "en-us",
+          "speed": 1,
+          "cacheHit": false,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 698.125,
+          "generateMs": 1553.335000038147,
+          "segments": 1,
+          "cacheTier": "none",
+          "clickToAudioMs": 2462.4400000572205
+        }
+      },
+      {
+        "id": "word-memory",
+        "word": "beautiful",
+        "voice": "af_heart",
+        "digest": "5fd005962d6e2dd3b3de4e9f3c606b03f79e28acd985092455e33a12fd4de3a3",
+        "measurement": "click-event-to-start",
+        "samples": 33600,
+        "peak": 0.5802252292633057,
+        "sampleRate": 24000,
+        "clickToStartMs": 0.5900000333786011,
+        "firstClickToStartMs": 0.5900000333786011,
+        "timeline": {
+          "clickAt": 2627.304999947548,
+          "scheduledAt": 2627.8949999809265,
+          "audioContextRunningAt": 2627.7050000429153,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 2627.7050000429153,
+              "before": "running",
+              "state": "running"
+            }
+          ]
+        },
+        "prepareThenPlay": false,
+        "newJobs": [],
+        "replies": [],
+        "cacheOps": [],
+        "kind": "word",
+        "tier": "memory",
+        "metrics": {
+          "loadMs": 0,
+          "pipeline": {
+            "workerRoundTripMs": 0,
+            "nativeBufferMs": 0,
+            "diskWriteMs": 0,
+            "clickAt": 2627.3250000476837,
+            "lookupMs": 0.3500000238418579,
+            "queueMs": 0,
+            "handoffAt": 2627.914999961853
+          },
+          "generateMs": 0,
+          "duration": 1.232375,
+          "resumeMs": 0.014999985694885254,
+          "bufferMs": 0.039999961853027344,
+          "estimatedSignalMs": 234.75999999046326,
+          "firstSignalMs": 204.91666666666666,
+          "skippedLeadMs": 167.625,
+          "outputLatencyMs": 29.333333333333332,
+          "cold": false,
+          "cacheHit": true,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.5949999094009399
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "af_heart",
+          "language": "en-us",
+          "phonemizer": "en-us",
+          "speed": 1,
+          "cacheHit": true,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 0,
+          "segments": 1,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.5849999189376831
+        }
+      },
+      {
+        "id": "word-none",
+        "word": "beautiful",
+        "voice": "bf_emma",
+        "digest": "f3d2e7953921dabd8f1416e142ca0c75eb27a51acd5021af074a6619782528db",
+        "measurement": "click-event-to-start",
+        "samples": 25200,
+        "peak": 0.5255878567695618,
+        "sampleRate": 24000,
+        "clickToStartMs": 1020.6299999952316,
+        "firstClickToStartMs": 1020.6299999952316,
+        "timeline": {
+          "clickAt": 2693.960000038147,
+          "workerRequestAt": 2710.225000023842,
+          "onnxStartAt": 2724.1650390625,
+          "onnxEndAt": 3713.324951171875,
+          "pcmReplyAt": 3713.889999985695,
+          "scheduledAt": 3714.5900000333786,
+          "audioContextRunningAt": 2709.625,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 2709.625,
+              "before": "running",
+              "state": "running"
+            }
+          ],
+          "inferenceMs": 989.1600000858307
+        },
+        "prepareThenPlay": false,
+        "newJobs": [
+          {
+            "id": 2,
+            "text": "beautiful",
+            "voice": "bf_emma",
+            "speed": 1,
+            "at": 2710.225000023842
+          }
+        ],
+        "replies": [
+          {
+            "id": 2,
+            "cold": false,
+            "loadMs": 0.004999995231628418,
+            "generateMs": 1003.5199999809265,
+            "workerTimings": {
+              "threads": 4,
+              "tokenizeMs": 0.17499995231628418,
+              "inferenceMs": 989.1600000858307,
+              "styleMs": 3.9799998998641968,
+              "inferenceStartedAt": 1794020042417.885,
+              "inferenceFinishedAt": 1794020043407.045,
+              "pcmMs": 0.3549998998641968,
+              "preprocessMs": 9.850000143051147
+            },
+            "at": 3713.889999985695
+          }
+        ],
+        "cacheOps": [
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 2694.4049999713898,
+            "doneAt": 2709.514999985695
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 2694.4249999523163,
+            "doneAt": 2709.5299999713898
+          },
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 2709.9500000476837,
+            "doneAt": 2710.100000023842
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 2709.9650000333786,
+            "doneAt": 2710.1349999904633
+          }
+        ],
+        "kind": "word",
+        "tier": "none",
+        "metrics": {
+          "loadMs": 0.004999995231628418,
+          "workerTimings": {
+            "threads": 4,
+            "tokenizeMs": 0.17499995231628418,
+            "inferenceMs": 989.1600000858307,
+            "styleMs": 3.9799998998641968,
+            "inferenceStartedAt": 1794020042417.885,
+            "inferenceFinishedAt": 1794020043407.045,
+            "pcmMs": 0.3549998998641968,
+            "preprocessMs": 9.850000143051147
+          },
+          "pipeline": {
+            "workerRoundTripMs": 1003.6899999380112,
+            "nativeBufferMs": 0.06500005722045898,
+            "diskWriteMs": 0,
+            "clickAt": 2693.9700000286102,
+            "lookupMs": 15.59500002861023,
+            "queueMs": 0.26999998092651367,
+            "handoffAt": 3714.6299999952316
+          },
+          "generateMs": 1003.5199999809265,
+          "duration": 0.9279583333333334,
+          "resumeMs": 0.019999980926513672,
+          "bufferMs": 0.04499995708465576,
+          "estimatedSignalMs": 1141.9133332570393,
+          "firstSignalMs": 92,
+          "skippedLeadMs": 122.04166666666666,
+          "outputLatencyMs": 29.333333333333332,
+          "firstChunkMs": 1003.1499999761581,
+          "cold": false,
+          "cacheTier": "none",
+          "clickToAudioMs": 1020.6599999666214
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "bf_emma",
+          "language": "en-gb",
+          "phonemizer": "en",
+          "speed": 1,
+          "cacheHit": false,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0.004999995231628418,
+          "generateMs": 1003.5199999809265,
+          "segments": 1,
+          "cacheTier": "none",
+          "clickToAudioMs": 1020.6549999713898
+        }
+      },
+      {
+        "id": "word-memory",
+        "word": "beautiful",
+        "voice": "bf_emma",
+        "digest": "f3d2e7953921dabd8f1416e142ca0c75eb27a51acd5021af074a6619782528db",
+        "measurement": "click-event-to-start",
+        "samples": 25200,
+        "peak": 0.5255878567695618,
+        "sampleRate": 24000,
+        "clickToStartMs": 0.42500007152557373,
+        "firstClickToStartMs": 0.42500007152557373,
+        "timeline": {
+          "clickAt": 3793.899999976158,
+          "scheduledAt": 3794.3250000476837,
+          "audioContextRunningAt": 3794.225000023842,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 3794.225000023842,
+              "before": "running",
+              "state": "running"
+            }
+          ]
+        },
+        "prepareThenPlay": false,
+        "newJobs": [],
+        "replies": [],
+        "cacheOps": [],
+        "kind": "word",
+        "tier": "memory",
+        "metrics": {
+          "loadMs": 0,
+          "pipeline": {
+            "workerRoundTripMs": 0,
+            "nativeBufferMs": 0,
+            "diskWriteMs": 0,
+            "clickAt": 3793.9099999666214,
+            "lookupMs": 0.26999998092651367,
+            "queueMs": 0,
+            "handoffAt": 3794.335000038147
+          },
+          "generateMs": 0,
+          "duration": 0.9279583333333334,
+          "resumeMs": 0.019999980926513672,
+          "bufferMs": 0.02499997615814209,
+          "estimatedSignalMs": 121.71333332856496,
+          "firstSignalMs": 92,
+          "skippedLeadMs": 122.04166666666666,
+          "outputLatencyMs": 29.333333333333332,
+          "cold": false,
+          "cacheHit": true,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.42500007152557373
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "bf_emma",
+          "language": "en-gb",
+          "phonemizer": "en",
+          "speed": 1,
+          "cacheHit": true,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 0,
+          "segments": 1,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.42500007152557373
+        }
+      },
+      {
+        "id": "word-none",
+        "word": "schedule",
+        "voice": "af_heart",
+        "digest": "cae64698b559de37d1742037e59c7fb50f8e392fa4bbd58fbcaf9d3d9a8567bd",
+        "measurement": "click-event-to-start",
+        "samples": 34800,
+        "peak": 0.5106354355812073,
+        "sampleRate": 24000,
+        "clickToStartMs": 1334.5250000953674,
+        "firstClickToStartMs": 1334.5250000953674,
+        "timeline": {
+          "clickAt": 3860.929999947548,
+          "workerRequestAt": 3876.695000052452,
+          "onnxStartAt": 3890.985107421875,
+          "onnxEndAt": 5194.2451171875,
+          "pcmReplyAt": 5194.615000009537,
+          "scheduledAt": 5195.455000042915,
+          "audioContextRunningAt": 3876.2050000429153,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 3876.2050000429153,
+              "before": "running",
+              "state": "running"
+            }
+          ],
+          "inferenceMs": 1303.2599999904633
+        },
+        "prepareThenPlay": false,
+        "newJobs": [
+          {
+            "id": 3,
+            "text": "schedule",
+            "voice": "af_heart",
+            "speed": 1,
+            "at": 3876.695000052452
+          }
+        ],
+        "replies": [
+          {
+            "id": 3,
+            "cold": false,
+            "loadMs": 0,
+            "generateMs": 1317.7549999952316,
+            "workerTimings": {
+              "threads": 4,
+              "tokenizeMs": 0.1350001096725464,
+              "inferenceMs": 1303.2599999904633,
+              "styleMs": 0.029999971389770508,
+              "inferenceStartedAt": 1794020043584.705,
+              "inferenceFinishedAt": 1794020044887.965,
+              "pcmMs": 0.18999993801116943,
+              "preprocessMs": 14.149999976158142
+            },
+            "at": 5194.615000009537
+          }
+        ],
+        "cacheOps": [
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 3861.389999985695,
+            "doneAt": 3876.1050000190735
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 3861.399999976158,
+            "doneAt": 3876.125
+          },
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 3876.5299999713898,
+            "doneAt": 3876.6200000047684
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 3876.539999961853,
+            "doneAt": 3876.625
+          }
+        ],
+        "kind": "word",
+        "tier": "none",
+        "metrics": {
+          "loadMs": 0,
+          "workerTimings": {
+            "threads": 4,
+            "tokenizeMs": 0.1350001096725464,
+            "inferenceMs": 1303.2599999904633,
+            "styleMs": 0.029999971389770508,
+            "inferenceStartedAt": 1794020043584.705,
+            "inferenceFinishedAt": 1794020044887.965,
+            "pcmMs": 0.18999993801116943,
+            "preprocessMs": 14.149999976158142
+          },
+          "pipeline": {
+            "workerRoundTripMs": 1317.945000052452,
+            "nativeBufferMs": 0.039999961853027344,
+            "diskWriteMs": 0,
+            "clickAt": 3860.945000052452,
+            "lookupMs": 15.205000042915344,
+            "queueMs": 0.26999998092651367,
+            "handoffAt": 5195.495000004768
+          },
+          "generateMs": 1317.7549999952316,
+          "duration": 1.2822916666666666,
+          "resumeMs": 0.019999980926513672,
+          "bufferMs": 0.034999966621398926,
+          "estimatedSignalMs": 1553.789999961853,
+          "firstSignalMs": 190.04166666666666,
+          "skippedLeadMs": 167.70833333333334,
+          "outputLatencyMs": 29.333333333333332,
+          "firstChunkMs": 1317.5750000476837,
+          "cold": false,
+          "cacheTier": "none",
+          "clickToAudioMs": 1334.554999947548
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "af_heart",
+          "language": "en-us",
+          "phonemizer": "en-us",
+          "speed": 1,
+          "cacheHit": false,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 1317.7549999952316,
+          "segments": 1,
+          "cacheTier": "none",
+          "clickToAudioMs": 1334.5449999570847
+        }
+      },
+      {
+        "id": "word-memory",
+        "word": "schedule",
+        "voice": "af_heart",
+        "digest": "cae64698b559de37d1742037e59c7fb50f8e392fa4bbd58fbcaf9d3d9a8567bd",
+        "measurement": "click-event-to-start",
+        "samples": 34800,
+        "peak": 0.5106354355812073,
+        "sampleRate": 24000,
+        "clickToStartMs": 0.4500000476837158,
+        "firstClickToStartMs": 0.4500000476837158,
+        "timeline": {
+          "clickAt": 5277.129999995232,
+          "scheduledAt": 5277.580000042915,
+          "audioContextRunningAt": 5277.4400000572205,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 5277.4400000572205,
+              "before": "running",
+              "state": "running"
+            }
+          ]
+        },
+        "prepareThenPlay": false,
+        "newJobs": [],
+        "replies": [],
+        "cacheOps": [],
+        "kind": "word",
+        "tier": "memory",
+        "metrics": {
+          "loadMs": 0,
+          "pipeline": {
+            "workerRoundTripMs": 0,
+            "nativeBufferMs": 0.009999990463256836,
+            "diskWriteMs": 0,
+            "clickAt": 5277.1449999809265,
+            "lookupMs": 0.25999999046325684,
+            "queueMs": 0,
+            "handoffAt": 5277.59500002861
+          },
+          "generateMs": 0,
+          "duration": 1.2822916666666666,
+          "resumeMs": 0.020000100135803223,
+          "bufferMs": 0.02499997615814209,
+          "estimatedSignalMs": 219.76499998569489,
+          "firstSignalMs": 190.04166666666666,
+          "skippedLeadMs": 167.70833333333334,
+          "outputLatencyMs": 29.333333333333332,
+          "cold": false,
+          "cacheHit": true,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.4500000476837158
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "af_heart",
+          "language": "en-us",
+          "phonemizer": "en-us",
+          "speed": 1,
+          "cacheHit": true,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 0,
+          "segments": 1,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.4500000476837158
+        }
+      },
+      {
+        "id": "word-none",
+        "word": "schedule",
+        "voice": "bf_emma",
+        "digest": "e387c6e94025b028608d3c3915877705f5fb98b3bf4996fe92760f2c7fb76025",
+        "measurement": "click-event-to-start",
+        "samples": 24600,
+        "peak": 0.6285163760185242,
+        "sampleRate": 24000,
+        "clickToStartMs": 955.5299999713898,
+        "firstClickToStartMs": 955.5299999713898,
+        "timeline": {
+          "clickAt": 5343.875,
+          "workerRequestAt": 5360.009999990463,
+          "onnxStartAt": 5362.60009765625,
+          "onnxEndAt": 6298.425048828125,
+          "pcmReplyAt": 6298.764999985695,
+          "scheduledAt": 6299.40499997139,
+          "audioContextRunningAt": 5359.5650000572205,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 5359.5650000572205,
+              "before": "running",
+              "state": "running"
+            }
+          ],
+          "inferenceMs": 935.8249999284744
+        },
+        "prepareThenPlay": false,
+        "newJobs": [
+          {
+            "id": 4,
+            "text": "schedule",
+            "voice": "bf_emma",
+            "speed": 1,
+            "at": 5360.009999990463
+          }
+        ],
+        "replies": [
+          {
+            "id": 4,
+            "cold": false,
+            "loadMs": 0,
+            "generateMs": 938.6500000953674,
+            "workerTimings": {
+              "threads": 4,
+              "tokenizeMs": 0.16499996185302734,
+              "inferenceMs": 935.8249999284744,
+              "styleMs": 0.02500009536743164,
+              "inferenceStartedAt": 1794020045056.32,
+              "inferenceFinishedAt": 1794020045992.145,
+              "pcmMs": 0.19000005722045898,
+              "preprocessMs": 2.450000047683716
+            },
+            "at": 6298.764999985695
+          }
+        ],
+        "cacheOps": [
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 5344.289999961853,
+            "doneAt": 5359.475000023842
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 5344.294999957085,
+            "doneAt": 5359.490000009537
+          },
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 5359.835000038147,
+            "doneAt": 5359.924999952316
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 5359.84500002861,
+            "doneAt": 5359.950000047684
+          }
+        ],
+        "kind": "word",
+        "tier": "none",
+        "metrics": {
+          "loadMs": 0,
+          "workerTimings": {
+            "threads": 4,
+            "tokenizeMs": 0.16499996185302734,
+            "inferenceMs": 935.8249999284744,
+            "styleMs": 0.02500009536743164,
+            "inferenceStartedAt": 1794020045056.32,
+            "inferenceFinishedAt": 1794020045992.145,
+            "pcmMs": 0.19000005722045898,
+            "preprocessMs": 2.450000047683716
+          },
+          "pipeline": {
+            "workerRoundTripMs": 938.7749999761581,
+            "nativeBufferMs": 0.05000007152557373,
+            "diskWriteMs": 0,
+            "clickAt": 5343.889999985695,
+            "lookupMs": 15.644999980926514,
+            "queueMs": 0.2349998950958252,
+            "handoffAt": 6299.429999947548
+          },
+          "generateMs": 938.6500000953674,
+          "duration": 0.9262499999999999,
+          "resumeMs": 0.010000109672546387,
+          "bufferMs": 0.03500008583068848,
+          "estimatedSignalMs": 1099.3550000190735,
+          "firstSignalMs": 114.54166666666666,
+          "skippedLeadMs": 98.75,
+          "outputLatencyMs": 29.333333333333332,
+          "firstChunkMs": 938.4650000333786,
+          "cold": false,
+          "cacheTier": "none",
+          "clickToAudioMs": 955.539999961853
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "bf_emma",
+          "language": "en-gb",
+          "phonemizer": "en",
+          "speed": 1,
+          "cacheHit": false,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 938.6500000953674,
+          "segments": 1,
+          "cacheTier": "none",
+          "clickToAudioMs": 955.539999961853
+        }
+      },
+      {
+        "id": "word-memory",
+        "word": "schedule",
+        "voice": "bf_emma",
+        "digest": "e387c6e94025b028608d3c3915877705f5fb98b3bf4996fe92760f2c7fb76025",
+        "measurement": "click-event-to-start",
+        "samples": 24600,
+        "peak": 0.6285163760185242,
+        "sampleRate": 24000,
+        "clickToStartMs": 0.41499996185302734,
+        "firstClickToStartMs": 0.41499996185302734,
+        "timeline": {
+          "clickAt": 6377.009999990463,
+          "scheduledAt": 6377.424999952316,
+          "audioContextRunningAt": 6377.330000042915,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 6377.330000042915,
+              "before": "running",
+              "state": "running"
+            }
+          ]
+        },
+        "prepareThenPlay": false,
+        "newJobs": [],
+        "replies": [],
+        "cacheOps": [],
+        "kind": "word",
+        "tier": "memory",
+        "metrics": {
+          "loadMs": 0,
+          "pipeline": {
+            "workerRoundTripMs": 0,
+            "nativeBufferMs": 0.005000114440917969,
+            "diskWriteMs": 0,
+            "clickAt": 6377.024999976158,
+            "lookupMs": 0.2700001001358032,
+            "queueMs": 0,
+            "handoffAt": 6377.4400000572205
+          },
+          "generateMs": 0,
+          "duration": 0.9262499999999999,
+          "resumeMs": 0.014999985694885254,
+          "bufferMs": 0.029999971389770508,
+          "estimatedSignalMs": 144.24000000953674,
+          "firstSignalMs": 114.54166666666666,
+          "skippedLeadMs": 98.75,
+          "outputLatencyMs": 29.333333333333332,
+          "cold": false,
+          "cacheHit": true,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.4200000762939453
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "bf_emma",
+          "language": "en-gb",
+          "phonemizer": "en",
+          "speed": 1,
+          "cacheHit": true,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 0,
+          "segments": 1,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.4150000810623169
+        }
+      },
+      {
+        "id": "sentence-none",
+        "word": "I realized that learning English could be interesting.",
+        "voice": "af_heart",
+        "digest": "5a5bc9e3d0b6f6bc7f63ebf87bc3ebdebde1d5b6b65b0d4e1b973e9ef2823793",
+        "measurement": "click-event-to-start",
+        "samples": 77400,
+        "peak": 0.4525166153907776,
+        "sampleRate": 24000,
+        "clickToStartMs": 2860.814999938011,
+        "firstClickToStartMs": 2860.814999938011,
+        "timeline": {
+          "clickAt": 6443.990000009537,
+          "workerRequestAt": 6460.120000004768,
+          "onnxStartAt": 6482.60009765625,
+          "onnxEndAt": 9303.304931640625,
+          "pcmReplyAt": 9303.929999947548,
+          "scheduledAt": 9304.804999947548,
+          "audioContextRunningAt": 6459.600000023842,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 6459.600000023842,
+              "before": "running",
+              "state": "running"
+            }
+          ],
+          "inferenceMs": 2820.704999923706
+        },
+        "prepareThenPlay": false,
+        "newJobs": [
+          {
+            "id": 5,
+            "text": "I realized that learning English could be interesting.",
+            "voice": "af_heart",
+            "speed": 1,
+            "at": 6460.120000004768
+          }
+        ],
+        "replies": [
+          {
+            "id": 5,
+            "cold": false,
+            "loadMs": 0.004999995231628418,
+            "generateMs": 2843.680000066757,
+            "workerTimings": {
+              "threads": 4,
+              "tokenizeMs": 0.19499993324279785,
+              "inferenceMs": 2820.704999923706,
+              "styleMs": 0.02500009536743164,
+              "inferenceStartedAt": 1794020046176.32,
+              "inferenceFinishedAt": 1794020048997.025,
+              "pcmMs": 0.45500004291534424,
+              "preprocessMs": 22.305000066757202
+            },
+            "at": 9303.929999947548
+          }
+        ],
+        "cacheOps": [
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 6444.429999947548,
+            "doneAt": 6459.504999995232
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 6444.4400000572205,
+            "doneAt": 6459.5199999809265
+          },
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 6459.884999990463,
+            "doneAt": 6460.039999961853
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 6459.8949999809265,
+            "doneAt": 6460.049999952316
+          }
+        ],
+        "kind": "sentence",
+        "tier": "none",
+        "metrics": {
+          "loadMs": 0.004999995231628418,
+          "workerTimings": {
+            "threads": 4,
+            "tokenizeMs": 0.19499993324279785,
+            "inferenceMs": 2820.704999923706,
+            "styleMs": 0.02500009536743164,
+            "inferenceStartedAt": 1794020046176.32,
+            "inferenceFinishedAt": 1794020048997.025,
+            "pcmMs": 0.45500004291534424,
+            "preprocessMs": 22.305000066757202
+          },
+          "pipeline": {
+            "workerRoundTripMs": 2843.8400000333786,
+            "nativeBufferMs": 0.0549999475479126,
+            "diskWriteMs": 0,
+            "clickAt": 6444.004999995232,
+            "lookupMs": 15.535000085830688,
+            "queueMs": 0.24000000953674316,
+            "handoffAt": 9304.84500002861
+          },
+          "generateMs": 2843.680000066757,
+          "duration": 3.057291666666667,
+          "resumeMs": 0.009999990463256836,
+          "bufferMs": 0.03500008583068848,
+          "estimatedSignalMs": 3055.151666680972,
+          "firstSignalMs": 165.08333333333331,
+          "skippedLeadMs": 167.70833333333334,
+          "outputLatencyMs": 29.333333333333332,
+          "firstChunkMs": 2843.2300000190735,
+          "cold": false,
+          "cacheTier": "none",
+          "clickToAudioMs": 2860.8400000333786
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "af_heart",
+          "language": "en-us",
+          "phonemizer": "en-us",
+          "speed": 1,
+          "cacheHit": false,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0.004999995231628418,
+          "generateMs": 2843.680000066757,
+          "segments": 1,
+          "cacheTier": "none",
+          "clickToAudioMs": 2860.8400000333786
+        }
+      },
+      {
+        "id": "sentence-memory",
+        "word": "I realized that learning English could be interesting.",
+        "voice": "af_heart",
+        "digest": "5a5bc9e3d0b6f6bc7f63ebf87bc3ebdebde1d5b6b65b0d4e1b973e9ef2823793",
+        "measurement": "click-event-to-start",
+        "samples": 77400,
+        "peak": 0.4525166153907776,
+        "sampleRate": 24000,
+        "clickToStartMs": 0.4649999141693115,
+        "firstClickToStartMs": 0.4649999141693115,
+        "timeline": {
+          "clickAt": 9377.195000052452,
+          "scheduledAt": 9377.659999966621,
+          "audioContextRunningAt": 9377.539999961853,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 9377.539999961853,
+              "before": "running",
+              "state": "running"
+            }
+          ]
+        },
+        "prepareThenPlay": false,
+        "newJobs": [],
+        "replies": [],
+        "cacheOps": [],
+        "kind": "sentence",
+        "tier": "memory",
+        "metrics": {
+          "loadMs": 0,
+          "pipeline": {
+            "workerRoundTripMs": 0,
+            "nativeBufferMs": 0.004999995231628418,
+            "diskWriteMs": 0,
+            "clickAt": 9377.210000038147,
+            "lookupMs": 0.29499995708465576,
+            "queueMs": 0,
+            "handoffAt": 9377.679999947548
+          },
+          "generateMs": 0,
+          "duration": 3.057291666666667,
+          "resumeMs": 0.009999990463256836,
+          "bufferMs": 0.040000081062316895,
+          "estimatedSignalMs": 194.82666663328806,
+          "firstSignalMs": 165.08333333333331,
+          "skippedLeadMs": 167.70833333333334,
+          "outputLatencyMs": 29.333333333333332,
+          "cold": false,
+          "cacheHit": true,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.4750000238418579
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "af_heart",
+          "language": "en-us",
+          "phonemizer": "en-us",
+          "speed": 1,
+          "cacheHit": true,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 0,
+          "segments": 1,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.46999990940093994
+        }
+      },
+      {
+        "id": "sentence-none",
+        "word": "I realized that learning English could be interesting.",
+        "voice": "bf_emma",
+        "digest": "88d6bb5bd98dd41653a30115c8c4a2390c562aed2a935e2e7e884b0dec50b243",
+        "measurement": "click-event-to-start",
+        "samples": 83400,
+        "peak": 0.5873783826828003,
+        "sampleRate": 24000,
+        "clickToStartMs": 3021.6549999713898,
+        "firstClickToStartMs": 3021.6549999713898,
+        "timeline": {
+          "clickAt": 9443.81500005722,
+          "workerRequestAt": 9460.230000019073,
+          "onnxStartAt": 9464.405029296875,
+          "onnxEndAt": 12463.130126953125,
+          "pcmReplyAt": 12464.185000061989,
+          "scheduledAt": 12465.47000002861,
+          "audioContextRunningAt": 9459.605000019073,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 9459.605000019073,
+              "before": "running",
+              "state": "running"
+            }
+          ],
+          "inferenceMs": 2998.725000023842
+        },
+        "prepareThenPlay": false,
+        "newJobs": [
+          {
+            "id": 6,
+            "text": "I realized that learning English could be interesting.",
+            "voice": "bf_emma",
+            "speed": 1,
+            "at": 9460.230000019073
+          }
+        ],
+        "replies": [
+          {
+            "id": 6,
+            "cold": false,
+            "loadMs": 0,
+            "generateMs": 3003.8150000572205,
+            "workerTimings": {
+              "threads": 4,
+              "tokenizeMs": 0.1549999713897705,
+              "inferenceMs": 2998.725000023842,
+              "styleMs": 0.014999985694885254,
+              "inferenceStartedAt": 1794020049158.125,
+              "inferenceFinishedAt": 1794020052156.85,
+              "pcmMs": 0.8799999952316284,
+              "preprocessMs": 4.040000081062317
+            },
+            "at": 12464.185000061989
+          }
+        ],
+        "cacheOps": [
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 9444.185000061989,
+            "doneAt": 9459.5
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 9444.195000052452,
+            "doneAt": 9459.514999985695
+          },
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 9459.914999961853,
+            "doneAt": 9460.159999966621
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 9459.924999952316,
+            "doneAt": 9460.159999966621
+          }
+        ],
+        "kind": "sentence",
+        "tier": "none",
+        "metrics": {
+          "loadMs": 0,
+          "workerTimings": {
+            "threads": 4,
+            "tokenizeMs": 0.1549999713897705,
+            "inferenceMs": 2998.725000023842,
+            "styleMs": 0.014999985694885254,
+            "inferenceStartedAt": 1794020049158.125,
+            "inferenceFinishedAt": 1794020052156.85,
+            "pcmMs": 0.8799999952316284,
+            "preprocessMs": 4.040000081062317
+          },
+          "pipeline": {
+            "workerRoundTripMs": 3003.985000014305,
+            "nativeBufferMs": 0.09499990940093994,
+            "diskWriteMs": 0,
+            "clickAt": 9443.830000042915,
+            "lookupMs": 15.745000004768372,
+            "queueMs": 0.2749999761581421,
+            "handoffAt": 12465.514999985695
+          },
+          "generateMs": 3003.8150000572205,
+          "duration": 3.3015416666666666,
+          "resumeMs": 0.014999985694885254,
+          "bufferMs": 0.029999971389770508,
+          "estimatedSignalMs": 3141.3833332856498,
+          "firstSignalMs": 90.50000000000003,
+          "skippedLeadMs": 173.45833333333331,
+          "outputLatencyMs": 29.333333333333332,
+          "firstChunkMs": 3002.935000061989,
+          "cold": false,
+          "cacheTier": "none",
+          "clickToAudioMs": 3021.6849999427795
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "bf_emma",
+          "language": "en-gb",
+          "phonemizer": "en",
+          "speed": 1,
+          "cacheHit": false,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 3003.8150000572205,
+          "segments": 1,
+          "cacheTier": "none",
+          "clickToAudioMs": 3021.679999947548
+        }
+      },
+      {
+        "id": "sentence-memory",
+        "word": "I realized that learning English could be interesting.",
+        "voice": "bf_emma",
+        "digest": "88d6bb5bd98dd41653a30115c8c4a2390c562aed2a935e2e7e884b0dec50b243",
+        "measurement": "click-event-to-start",
+        "samples": 83400,
+        "peak": 0.5873783826828003,
+        "sampleRate": 24000,
+        "clickToStartMs": 0.4099999666213989,
+        "firstClickToStartMs": 0.4099999666213989,
+        "timeline": {
+          "clickAt": 12543.610000014305,
+          "scheduledAt": 12544.019999980927,
+          "audioContextRunningAt": 12543.924999952316,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 12543.924999952316,
+              "before": "running",
+              "state": "running"
+            }
+          ]
+        },
+        "prepareThenPlay": false,
+        "newJobs": [],
+        "replies": [],
+        "cacheOps": [],
+        "kind": "sentence",
+        "tier": "memory",
+        "metrics": {
+          "loadMs": 0,
+          "pipeline": {
+            "workerRoundTripMs": 0,
+            "nativeBufferMs": 0.004999995231628418,
+            "diskWriteMs": 0,
+            "clickAt": 12543.620000004768,
+            "lookupMs": 0.26999998092651367,
+            "queueMs": 0,
+            "handoffAt": 12544.034999966621
+          },
+          "generateMs": 0,
+          "duration": 3.3015416666666666,
+          "resumeMs": 0.014999985694885254,
+          "bufferMs": 0.03000009059906006,
+          "estimatedSignalMs": 120.20333333810173,
+          "firstSignalMs": 90.50000000000003,
+          "skippedLeadMs": 173.45833333333331,
+          "outputLatencyMs": 29.333333333333332,
+          "cold": false,
+          "cacheHit": true,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.41999995708465576
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "bf_emma",
+          "language": "en-gb",
+          "phonemizer": "en",
+          "speed": 1,
+          "cacheHit": true,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 0,
+          "segments": 1,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.41499996185302734
+        }
+      },
+      {
+        "id": "sentence-none",
+        "word": "For all our scientific advances, we still have a lot to learn.",
+        "voice": "af_heart",
+        "digest": "8a7b36afd72a178d93a6a451bd82e03cf02190910b8888e9289808dbca2779c4",
+        "measurement": "click-event-to-start",
+        "samples": 100800,
+        "peak": 0.5279614329338074,
+        "sampleRate": 24000,
+        "clickToStartMs": 3605.7699999809265,
+        "firstClickToStartMs": 3605.7699999809265,
+        "timeline": {
+          "clickAt": 12610.460000038147,
+          "workerRequestAt": 12626.610000014305,
+          "onnxStartAt": 12632.550048828125,
+          "onnxEndAt": 16214.39990234375,
+          "pcmReplyAt": 16215.240000009537,
+          "scheduledAt": 16216.230000019073,
+          "audioContextRunningAt": 12626.169999957085,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 12626.169999957085,
+              "before": "running",
+              "state": "running"
+            }
+          ],
+          "inferenceMs": 3581.850000023842
+        },
+        "prepareThenPlay": false,
+        "newJobs": [
+          {
+            "id": 7,
+            "text": "For all our scientific advances, we still have a lot to learn.",
+            "voice": "af_heart",
+            "speed": 1,
+            "at": 12626.610000014305
+          }
+        ],
+        "replies": [
+          {
+            "id": 7,
+            "cold": false,
+            "loadMs": 0.004999995231628418,
+            "generateMs": 3588.5349999666214,
+            "workerTimings": {
+              "threads": 4,
+              "tokenizeMs": 0.13999998569488525,
+              "inferenceMs": 3581.850000023842,
+              "styleMs": 0.02499997615814209,
+              "inferenceStartedAt": 1794020052326.27,
+              "inferenceFinishedAt": 1794020055908.1199,
+              "pcmMs": 0.6949999332427979,
+              "preprocessMs": 5.825000047683716
+            },
+            "at": 16215.240000009537
+          }
+        ],
+        "cacheOps": [
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 12610.835000038147,
+            "doneAt": 12626.090000033379
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 12610.84500002861,
+            "doneAt": 12626.105000019073
+          },
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 12626.424999952316,
+            "doneAt": 12626.544999957085
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 12626.435000061989,
+            "doneAt": 12626.554999947548
+          }
+        ],
+        "kind": "sentence",
+        "tier": "none",
+        "metrics": {
+          "loadMs": 0.004999995231628418,
+          "workerTimings": {
+            "threads": 4,
+            "tokenizeMs": 0.13999998569488525,
+            "inferenceMs": 3581.850000023842,
+            "styleMs": 0.02499997615814209,
+            "inferenceStartedAt": 1794020052326.27,
+            "inferenceFinishedAt": 1794020055908.1199,
+            "pcmMs": 0.6949999332427979,
+            "preprocessMs": 5.825000047683716
+          },
+          "pipeline": {
+            "workerRoundTripMs": 3588.6449999809265,
+            "nativeBufferMs": 0.08500003814697266,
+            "diskWriteMs": 0,
+            "clickAt": 12610.47000002861,
+            "lookupMs": 15.659999966621399,
+            "queueMs": 0.2250000238418579,
+            "handoffAt": 16216.284999966621
+          },
+          "generateMs": 3588.5349999666214,
+          "duration": 4.027875,
+          "resumeMs": 0.009999990463256836,
+          "bufferMs": 0.029999971389770508,
+          "estimatedSignalMs": 3760.350000023842,
+          "firstSignalMs": 125.29166666666666,
+          "skippedLeadMs": 172.125,
+          "outputLatencyMs": 29.333333333333332,
+          "firstChunkMs": 3587.835000038147,
+          "cold": false,
+          "cacheTier": "none",
+          "clickToAudioMs": 3605.814999938011
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "af_heart",
+          "language": "en-us",
+          "phonemizer": "en-us",
+          "speed": 1,
+          "cacheHit": false,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0.004999995231628418,
+          "generateMs": 3588.5349999666214,
+          "segments": 1,
+          "cacheTier": "none",
+          "clickToAudioMs": 3605.8099999427795
+        }
+      },
+      {
+        "id": "sentence-memory",
+        "word": "For all our scientific advances, we still have a lot to learn.",
+        "voice": "af_heart",
+        "digest": "8a7b36afd72a178d93a6a451bd82e03cf02190910b8888e9289808dbca2779c4",
+        "measurement": "click-event-to-start",
+        "samples": 100800,
+        "peak": 0.5279614329338074,
+        "sampleRate": 24000,
+        "clickToStartMs": 0.5500000715255737,
+        "firstClickToStartMs": 0.5500000715255737,
+        "timeline": {
+          "clickAt": 16310.409999966621,
+          "scheduledAt": 16310.960000038147,
+          "audioContextRunningAt": 16310.754999995232,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 16310.754999995232,
+              "before": "running",
+              "state": "running"
+            }
+          ]
+        },
+        "prepareThenPlay": false,
+        "newJobs": [],
+        "replies": [],
+        "cacheOps": [],
+        "kind": "sentence",
+        "tier": "memory",
+        "metrics": {
+          "loadMs": 0,
+          "pipeline": {
+            "workerRoundTripMs": 0,
+            "nativeBufferMs": 0,
+            "diskWriteMs": 0,
+            "clickAt": 16310.419999957085,
+            "lookupMs": 0.3049999475479126,
+            "queueMs": 0,
+            "handoffAt": 16310.985000014305
+          },
+          "generateMs": 0,
+          "duration": 4.027875,
+          "resumeMs": 0.009999990463256836,
+          "bufferMs": 0.029999971389770508,
+          "estimatedSignalMs": 155.0900000333786,
+          "firstSignalMs": 125.29166666666666,
+          "skippedLeadMs": 172.125,
+          "outputLatencyMs": 29.333333333333332,
+          "cold": false,
+          "cacheHit": true,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.565000057220459
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "af_heart",
+          "language": "en-us",
+          "phonemizer": "en-us",
+          "speed": 1,
+          "cacheHit": true,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 0,
+          "segments": 1,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.565000057220459
+        }
+      },
+      {
+        "id": "sentence-none",
+        "word": "For all our scientific advances, we still have a lot to learn.",
+        "voice": "bf_emma",
+        "digest": "d3ea08fb2fae06ceb67a9962c5df6ed799330c3cfeb28cbbe2b9b8121d6846b5",
+        "measurement": "click-event-to-start",
+        "samples": 102600,
+        "peak": 0.5618539452552795,
+        "sampleRate": 24000,
+        "clickToStartMs": 3685.2599999904633,
+        "firstClickToStartMs": 3685.2599999904633,
+        "timeline": {
+          "clickAt": 16393.955000042915,
+          "workerRequestAt": 16410.09000003338,
+          "onnxStartAt": 16428.14501953125,
+          "onnxEndAt": 20077.31494140625,
+          "pcmReplyAt": 20078.15499997139,
+          "scheduledAt": 20079.21500003338,
+          "audioContextRunningAt": 16409.50499999523,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 16409.50499999523,
+              "before": "running",
+              "state": "running"
+            }
+          ],
+          "inferenceMs": 3649.170000076294
+        },
+        "prepareThenPlay": false,
+        "newJobs": [
+          {
+            "id": 8,
+            "text": "For all our scientific advances, we still have a lot to learn.",
+            "voice": "bf_emma",
+            "speed": 1,
+            "at": 16410.09000003338
+          }
+        ],
+        "replies": [
+          {
+            "id": 8,
+            "cold": false,
+            "loadMs": 0.004999995231628418,
+            "generateMs": 3667.935000061989,
+            "workerTimings": {
+              "threads": 4,
+              "tokenizeMs": 0.1399998664855957,
+              "inferenceMs": 3649.170000076294,
+              "styleMs": 0.014999985694885254,
+              "inferenceStartedAt": 1794020056121.865,
+              "inferenceFinishedAt": 1794020059771.035,
+              "pcmMs": 0.7000000476837158,
+              "preprocessMs": 17.91000008583069
+            },
+            "at": 20078.15499997139
+          }
+        ],
+        "cacheOps": [
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 16394.40999996662,
+            "doneAt": 16409.389999985695
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 16394.419999957085,
+            "doneAt": 16409.414999961853
+          },
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 16409.830000042915,
+            "doneAt": 16409.985000014305
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 16409.84000003338,
+            "doneAt": 16410.014999985695
+          }
+        ],
+        "kind": "sentence",
+        "tier": "none",
+        "metrics": {
+          "loadMs": 0.004999995231628418,
+          "workerTimings": {
+            "threads": 4,
+            "tokenizeMs": 0.1399998664855957,
+            "inferenceMs": 3649.170000076294,
+            "styleMs": 0.014999985694885254,
+            "inferenceStartedAt": 1794020056121.865,
+            "inferenceFinishedAt": 1794020059771.035,
+            "pcmMs": 0.7000000476837158,
+            "preprocessMs": 17.91000008583069
+          },
+          "pipeline": {
+            "workerRoundTripMs": 3668.094999909401,
+            "nativeBufferMs": 0.10000002384185791,
+            "diskWriteMs": 0,
+            "clickAt": 16393.975000023842,
+            "lookupMs": 15.504999995231628,
+            "queueMs": 0.2799999713897705,
+            "handoffAt": 20079.259999990463
+          },
+          "generateMs": 3667.935000061989,
+          "duration": 4.124791666666667,
+          "resumeMs": 0.009999990463256836,
+          "bufferMs": 0.04499995708465576,
+          "estimatedSignalMs": 3828.579999923706,
+          "firstSignalMs": 114.04166666666666,
+          "skippedLeadMs": 150.20833333333334,
+          "outputLatencyMs": 29.333333333333332,
+          "firstChunkMs": 3667.235000014305,
+          "cold": false,
+          "cacheTier": "none",
+          "clickToAudioMs": 3685.2849999666214
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "bf_emma",
+          "language": "en-gb",
+          "phonemizer": "en",
+          "speed": 1,
+          "cacheHit": false,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0.004999995231628418,
+          "generateMs": 3667.935000061989,
+          "segments": 1,
+          "cacheTier": "none",
+          "clickToAudioMs": 3685.2849999666214
+        }
+      },
+      {
+        "id": "sentence-memory",
+        "word": "For all our scientific advances, we still have a lot to learn.",
+        "voice": "bf_emma",
+        "digest": "d3ea08fb2fae06ceb67a9962c5df6ed799330c3cfeb28cbbe2b9b8121d6846b5",
+        "measurement": "click-event-to-start",
+        "samples": 102600,
+        "peak": 0.5618539452552795,
+        "sampleRate": 24000,
+        "clickToStartMs": 0.4500000476837158,
+        "firstClickToStartMs": 0.4500000476837158,
+        "timeline": {
+          "clickAt": 20177.294999957085,
+          "scheduledAt": 20177.74500000477,
+          "audioContextRunningAt": 20177.634999990463,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 20177.634999990463,
+              "before": "running",
+              "state": "running"
+            }
+          ]
+        },
+        "prepareThenPlay": false,
+        "newJobs": [],
+        "replies": [],
+        "cacheOps": [],
+        "kind": "sentence",
+        "tier": "memory",
+        "metrics": {
+          "loadMs": 0,
+          "pipeline": {
+            "workerRoundTripMs": 0,
+            "nativeBufferMs": 0,
+            "diskWriteMs": 0,
+            "clickAt": 20177.31000006199,
+            "lookupMs": 0.29499995708465576,
+            "queueMs": 0,
+            "handoffAt": 20177.764999985695
+          },
+          "generateMs": 0,
+          "duration": 4.124791666666667,
+          "resumeMs": 0.009999990463256836,
+          "bufferMs": 0.034999966621398926,
+          "estimatedSignalMs": 143.77499997615814,
+          "firstSignalMs": 114.04166666666666,
+          "skippedLeadMs": 150.20833333333334,
+          "outputLatencyMs": 29.333333333333332,
+          "cold": false,
+          "cacheHit": true,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.4549999237060547
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "bf_emma",
+          "language": "en-gb",
+          "phonemizer": "en",
+          "speed": 1,
+          "cacheHit": true,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 0,
+          "segments": 1,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.4549999237060547
+        }
+      },
+      {
+        "id": "sentence-none",
+        "word": "When the rain stopped, we walked through the quiet streets and talked about the stories we had read.",
+        "voice": "af_heart",
+        "digest": "f24aed385ba86bff66d05f1db6398129dbba567edbeeb26775a78974d84557eb",
+        "measurement": "click-event-to-start",
+        "samples": 130200,
+        "peak": 0.4573226273059845,
+        "sampleRate": 24000,
+        "clickToStartMs": 4573.070000052452,
+        "firstClickToStartMs": 4573.070000052452,
+        "timeline": {
+          "clickAt": 20260.49500000477,
+          "workerRequestAt": 20276.644999980927,
+          "onnxStartAt": 20283.909912109375,
+          "onnxEndAt": 24830.625,
+          "pcmReplyAt": 24832.144999980927,
+          "scheduledAt": 24833.56500005722,
+          "audioContextRunningAt": 20276.174999952316,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 20276.174999952316,
+              "before": "running",
+              "state": "running"
+            }
+          ],
+          "inferenceMs": 4546.715000033379
+        },
+        "prepareThenPlay": false,
+        "newJobs": [
+          {
+            "id": 9,
+            "text": "When the rain stopped, we walked through the quiet streets and talked about the stories we had read.",
+            "voice": "af_heart",
+            "speed": 1,
+            "at": 20276.644999980927
+          }
+        ],
+        "replies": [
+          {
+            "id": 9,
+            "cold": false,
+            "loadMs": 0,
+            "generateMs": 4555.390000104904,
+            "workerTimings": {
+              "threads": 4,
+              "tokenizeMs": 0.16999995708465576,
+              "inferenceMs": 4546.715000033379,
+              "styleMs": 0.019999980926513672,
+              "inferenceStartedAt": 1794020059977.63,
+              "inferenceFinishedAt": 1794020064524.345,
+              "pcmMs": 1.340000033378601,
+              "preprocessMs": 7.145000100135803
+            },
+            "at": 24832.144999980927
+          }
+        ],
+        "cacheOps": [
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 20260.924999952316,
+            "doneAt": 20276.075000047684
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 20260.929999947548,
+            "doneAt": 20276.100000023842
+          },
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 20276.46500003338,
+            "doneAt": 20276.56500005722
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 20276.47000002861,
+            "doneAt": 20276.575000047684
+          }
+        ],
+        "kind": "sentence",
+        "tier": "none",
+        "metrics": {
+          "loadMs": 0,
+          "workerTimings": {
+            "threads": 4,
+            "tokenizeMs": 0.16999995708465576,
+            "inferenceMs": 4546.715000033379,
+            "styleMs": 0.019999980926513672,
+            "inferenceStartedAt": 1794020059977.63,
+            "inferenceFinishedAt": 1794020064524.345,
+            "pcmMs": 1.340000033378601,
+            "preprocessMs": 7.145000100135803
+          },
+          "pipeline": {
+            "workerRoundTripMs": 4555.52999997139,
+            "nativeBufferMs": 0.07500004768371582,
+            "diskWriteMs": 0,
+            "clickAt": 20260.514999985695,
+            "lookupMs": 15.634999990463257,
+            "queueMs": 0.2349998950958252,
+            "handoffAt": 24833.62999999523
+          },
+          "generateMs": 4555.390000104904,
+          "duration": 5.272875,
+          "resumeMs": 0.009999990463256836,
+          "bufferMs": 0.02499997615814209,
+          "estimatedSignalMs": 4762.889999985695,
+          "firstSignalMs": 160.54166666666663,
+          "skippedLeadMs": 152.125,
+          "outputLatencyMs": 29.333333333333332,
+          "firstChunkMs": 4554.045000076294,
+          "cold": false,
+          "cacheTier": "none",
+          "clickToAudioMs": 4573.115000009537
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "af_heart",
+          "language": "en-us",
+          "phonemizer": "en-us",
+          "speed": 1,
+          "cacheHit": false,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 4555.390000104904,
+          "segments": 1,
+          "cacheTier": "none",
+          "clickToAudioMs": 4573.115000009537
+        }
+      },
+      {
+        "id": "sentence-memory",
+        "word": "When the rain stopped, we walked through the quiet streets and talked about the stories we had read.",
+        "voice": "af_heart",
+        "digest": "f24aed385ba86bff66d05f1db6398129dbba567edbeeb26775a78974d84557eb",
+        "measurement": "click-event-to-start",
+        "samples": 130200,
+        "peak": 0.4573226273059845,
+        "sampleRate": 24000,
+        "clickToStartMs": 0.5849999189376831,
+        "firstClickToStartMs": 0.5849999189376831,
+        "timeline": {
+          "clickAt": 24926.72000002861,
+          "scheduledAt": 24927.304999947548,
+          "audioContextRunningAt": 24927.075000047684,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 24927.075000047684,
+              "before": "running",
+              "state": "running"
+            }
+          ]
+        },
+        "prepareThenPlay": false,
+        "newJobs": [],
+        "replies": [],
+        "cacheOps": [],
+        "kind": "sentence",
+        "tier": "memory",
+        "metrics": {
+          "loadMs": 0,
+          "pipeline": {
+            "workerRoundTripMs": 0,
+            "nativeBufferMs": 0,
+            "diskWriteMs": 0,
+            "clickAt": 24926.740000009537,
+            "lookupMs": 0.30500006675720215,
+            "queueMs": 0,
+            "handoffAt": 24927.330000042915
+          },
+          "generateMs": 0,
+          "duration": 5.272875,
+          "resumeMs": 0.014999985694885254,
+          "bufferMs": 0.039999961853027344,
+          "estimatedSignalMs": 190.35500001907346,
+          "firstSignalMs": 160.54166666666663,
+          "skippedLeadMs": 152.125,
+          "outputLatencyMs": 29.333333333333332,
+          "cold": false,
+          "cacheHit": true,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.5950000286102295
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "af_heart",
+          "language": "en-us",
+          "phonemizer": "en-us",
+          "speed": 1,
+          "cacheHit": true,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 0,
+          "segments": 1,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.5900000333786011
+        }
+      },
+      {
+        "id": "sentence-none",
+        "word": "When the rain stopped, we walked through the quiet streets and talked about the stories we had read.",
+        "voice": "bf_emma",
+        "digest": "3bc9d7363f45341185b1b74732390fbe5818df3101b059bfa6cd9da5e2182890",
+        "measurement": "click-event-to-start",
+        "samples": 130200,
+        "peak": 0.7476511001586914,
+        "sampleRate": 24000,
+        "clickToStartMs": 4562.850000023842,
+        "firstClickToStartMs": 4562.850000023842,
+        "timeline": {
+          "clickAt": 25009.889999985695,
+          "workerRequestAt": 25026.139999985695,
+          "onnxStartAt": 25032.699951171875,
+          "onnxEndAt": 29570.39990234375,
+          "pcmReplyAt": 29571.605000019073,
+          "scheduledAt": 29572.740000009537,
+          "audioContextRunningAt": 25025.695000052452,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 25025.695000052452,
+              "before": "running",
+              "state": "running"
+            }
+          ],
+          "inferenceMs": 4537.699999928474
+        },
+        "prepareThenPlay": false,
+        "newJobs": [
+          {
+            "id": 10,
+            "text": "When the rain stopped, we walked through the quiet streets and talked about the stories we had read.",
+            "voice": "bf_emma",
+            "speed": 1,
+            "at": 25026.139999985695
+          }
+        ],
+        "replies": [
+          {
+            "id": 10,
+            "cold": false,
+            "loadMs": 0,
+            "generateMs": 4545.350000023842,
+            "workerTimings": {
+              "threads": 4,
+              "tokenizeMs": 0.17500007152557373,
+              "inferenceMs": 4537.699999928474,
+              "styleMs": 0.014999985694885254,
+              "inferenceStartedAt": 1794020064726.42,
+              "inferenceFinishedAt": 1794020069264.1199,
+              "pcmMs": 1.0199999809265137,
+              "preprocessMs": 6.440000057220459
+            },
+            "at": 29571.605000019073
+          }
+        ],
+        "cacheOps": [
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 25010.264999985695,
+            "doneAt": 25025.59000003338
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 25010.27999997139,
+            "doneAt": 25025.610000014305
+          },
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 25025.950000047684,
+            "doneAt": 25026.044999957085
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 25025.955000042915,
+            "doneAt": 25026.070000052452
+          }
+        ],
+        "kind": "sentence",
+        "tier": "none",
+        "metrics": {
+          "loadMs": 0,
+          "workerTimings": {
+            "threads": 4,
+            "tokenizeMs": 0.17500007152557373,
+            "inferenceMs": 4537.699999928474,
+            "styleMs": 0.014999985694885254,
+            "inferenceStartedAt": 1794020064726.42,
+            "inferenceFinishedAt": 1794020069264.1199,
+            "pcmMs": 1.0199999809265137,
+            "preprocessMs": 6.440000057220459
+          },
+          "pipeline": {
+            "workerRoundTripMs": 4545.5,
+            "nativeBufferMs": 0.07500004768371582,
+            "diskWriteMs": 0,
+            "clickAt": 25009.90499997139,
+            "lookupMs": 15.759999990463257,
+            "queueMs": 0.2099999189376831,
+            "handoffAt": 29572.794999957085
+          },
+          "generateMs": 4545.350000023842,
+          "duration": 5.275291666666666,
+          "resumeMs": 0.020000100135803223,
+          "bufferMs": 0.029999971389770508,
+          "estimatedSignalMs": 4731.216666738192,
+          "firstSignalMs": 139.08333333333334,
+          "skippedLeadMs": 149.70833333333334,
+          "outputLatencyMs": 29.333333333333332,
+          "firstChunkMs": 4544.330000042915,
+          "cold": false,
+          "cacheTier": "none",
+          "clickToAudioMs": 4562.889999985695
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "bf_emma",
+          "language": "en-gb",
+          "phonemizer": "en",
+          "speed": 1,
+          "cacheHit": false,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 4545.350000023842,
+          "segments": 1,
+          "cacheTier": "none",
+          "clickToAudioMs": 4562.889999985695
+        }
+      },
+      {
+        "id": "sentence-memory",
+        "word": "When the rain stopped, we walked through the quiet streets and talked about the stories we had read.",
+        "voice": "bf_emma",
+        "digest": "3bc9d7363f45341185b1b74732390fbe5818df3101b059bfa6cd9da5e2182890",
+        "measurement": "click-event-to-start",
+        "samples": 130200,
+        "peak": 0.7476511001586914,
+        "sampleRate": 24000,
+        "clickToStartMs": 0.46000003814697266,
+        "firstClickToStartMs": 0.46000003814697266,
+        "timeline": {
+          "clickAt": 29659.975000023842,
+          "scheduledAt": 29660.43500006199,
+          "audioContextRunningAt": 29660.320000052452,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 29660.320000052452,
+              "before": "running",
+              "state": "running"
+            }
+          ]
+        },
+        "prepareThenPlay": false,
+        "newJobs": [],
+        "replies": [],
+        "cacheOps": [],
+        "kind": "sentence",
+        "tier": "memory",
+        "metrics": {
+          "loadMs": 0,
+          "pipeline": {
+            "workerRoundTripMs": 0,
+            "nativeBufferMs": 0,
+            "diskWriteMs": 0,
+            "clickAt": 29659.990000009537,
+            "lookupMs": 0.2950000762939453,
+            "queueMs": 0,
+            "handoffAt": 29660.455000042915
+          },
+          "generateMs": 0,
+          "duration": 5.275291666666666,
+          "resumeMs": 0.009999990463256836,
+          "bufferMs": 0.034999966621398926,
+          "estimatedSignalMs": 168.82166663805646,
+          "firstSignalMs": 139.08333333333334,
+          "skippedLeadMs": 149.70833333333334,
+          "outputLatencyMs": 29.333333333333332,
+          "cold": false,
+          "cacheHit": true,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.4650000333786011
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "bf_emma",
+          "language": "en-gb",
+          "phonemizer": "en",
+          "speed": 1,
+          "cacheHit": true,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 0,
+          "segments": 1,
+          "cacheTier": "memory",
+          "clickToAudioMs": 0.4650000333786011
+        }
+      },
+      {
+        "id": "word-disk",
+        "word": "beautiful",
+        "voice": "af_heart",
+        "digest": "5fd005962d6e2dd3b3de4e9f3c606b03f79e28acd985092455e33a12fd4de3a3",
+        "measurement": "click-event-to-start",
+        "samples": 33600,
+        "peak": 0.5802252292633057,
+        "sampleRate": 24000,
+        "clickToStartMs": 14.889999985694885,
+        "firstClickToStartMs": 14.889999985694885,
+        "timeline": {
+          "clickAt": 82.23500001430511,
+          "scheduledAt": 97.125,
+          "audioContextRunningAt": 96.85500001907349,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 96.85500001907349,
+              "before": "running",
+              "state": "running"
+            }
+          ]
+        },
+        "prepareThenPlay": false,
+        "newJobs": [],
+        "replies": [],
+        "cacheOps": [
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 83.11000001430511,
+            "doneAt": 95.26999998092651
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 83.12000000476837,
+            "doneAt": 95.31499993801117
+          }
+        ],
+        "kind": "word",
+        "tier": "disk",
+        "metrics": {
+          "loadMs": 0,
+          "pipeline": {
+            "clickAt": 82.41499996185303,
+            "lookupMs": 13.519999980926514,
+            "queueMs": 0,
+            "handoffAt": 97.15499997138977,
+            "workerRoundTripMs": 0,
+            "nativeBufferMs": 0.034999966621398926,
+            "diskWriteMs": 0
+          },
+          "generateMs": 0,
+          "duration": 1.232375,
+          "resumeMs": 0.060000061988830566,
+          "bufferMs": 0.039999961853027344,
+          "estimatedSignalMs": 224.85000002384186,
+          "firstSignalMs": 204.91666666666666,
+          "skippedLeadMs": 167.625,
+          "outputLatencyMs": 5.333333333333333,
+          "cold": false,
+          "cacheHit": true,
+          "cacheTier": "disk",
+          "clickToAudioMs": 14.75
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "af_heart",
+          "language": "en-us",
+          "phonemizer": "en-us",
+          "speed": 1,
+          "cacheHit": true,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 0,
+          "segments": 1,
+          "cacheTier": "disk",
+          "clickToAudioMs": 14.730000019073486
+        }
+      },
+      {
+        "id": "word-disk",
+        "word": "beautiful",
+        "voice": "bf_emma",
+        "digest": "f3d2e7953921dabd8f1416e142ca0c75eb27a51acd5021af074a6619782528db",
+        "measurement": "click-event-to-start",
+        "samples": 25200,
+        "peak": 0.5255878567695618,
+        "sampleRate": 24000,
+        "clickToStartMs": 16.7849999666214,
+        "firstClickToStartMs": 16.7849999666214,
+        "timeline": {
+          "clickAt": 179.5,
+          "scheduledAt": 196.2849999666214,
+          "audioContextRunningAt": 196.07999992370605,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 196.07999992370605,
+              "before": "running",
+              "state": "running"
+            }
+          ]
+        },
+        "prepareThenPlay": false,
+        "newJobs": [],
+        "replies": [],
+        "cacheOps": [
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 179.95999991893768,
+            "doneAt": 195.3399999141693
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 179.97499990463257,
+            "doneAt": 195.40499997138977
+          }
+        ],
+        "kind": "word",
+        "tier": "disk",
+        "metrics": {
+          "loadMs": 0,
+          "pipeline": {
+            "clickAt": 179.51499998569489,
+            "lookupMs": 16.514999985694885,
+            "queueMs": 0,
+            "handoffAt": 196.3199999332428,
+            "workerRoundTripMs": 0,
+            "nativeBufferMs": 0.02499997615814209,
+            "diskWriteMs": 0
+          },
+          "generateMs": 0,
+          "duration": 0.9279583333333334,
+          "resumeMs": 0.029999971389770508,
+          "bufferMs": 0.04500007629394531,
+          "estimatedSignalMs": 138.02833326657614,
+          "firstSignalMs": 92,
+          "skippedLeadMs": 122.04166666666666,
+          "outputLatencyMs": 29.333333333333332,
+          "cold": false,
+          "cacheHit": true,
+          "cacheTier": "disk",
+          "clickToAudioMs": 16.80999994277954
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "bf_emma",
+          "language": "en-gb",
+          "phonemizer": "en",
+          "speed": 1,
+          "cacheHit": true,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 0,
+          "segments": 1,
+          "cacheTier": "disk",
+          "clickToAudioMs": 16.799999952316284
+        }
+      },
+      {
+        "id": "sentence-disk",
+        "word": "When the rain stopped, we walked through the quiet streets and talked about the stories we had read.",
+        "voice": "af_heart",
+        "digest": "f24aed385ba86bff66d05f1db6398129dbba567edbeeb26775a78974d84557eb",
+        "measurement": "click-event-to-start",
+        "samples": 130200,
+        "peak": 0.4573226273059845,
+        "sampleRate": 24000,
+        "clickToStartMs": 17.62000000476837,
+        "firstClickToStartMs": 17.62000000476837,
+        "timeline": {
+          "clickAt": 279.6799999475479,
+          "scheduledAt": 297.2999999523163,
+          "audioContextRunningAt": 297.1200000047684,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 297.1200000047684,
+              "before": "running",
+              "state": "running"
+            }
+          ]
+        },
+        "prepareThenPlay": false,
+        "newJobs": [],
+        "replies": [],
+        "cacheOps": [
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 280.20499992370605,
+            "doneAt": 295.3199999332428
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 280.21999990940094,
+            "doneAt": 295.4449999332428
+          }
+        ],
+        "kind": "sentence",
+        "tier": "disk",
+        "metrics": {
+          "loadMs": 0,
+          "pipeline": {
+            "clickAt": 279.70499992370605,
+            "lookupMs": 17.375,
+            "queueMs": 0,
+            "handoffAt": 297.36500000953674,
+            "workerRoundTripMs": 0,
+            "nativeBufferMs": 0.039999961853027344,
+            "diskWriteMs": 0
+          },
+          "generateMs": 0,
+          "duration": 5.272875,
+          "resumeMs": 0.020000100135803223,
+          "bufferMs": 0.04999995231628418,
+          "estimatedSignalMs": 207.4150000810623,
+          "firstSignalMs": 160.54166666666663,
+          "skippedLeadMs": 152.125,
+          "outputLatencyMs": 29.333333333333332,
+          "cold": false,
+          "cacheHit": true,
+          "cacheTier": "disk",
+          "clickToAudioMs": 17.665000081062317
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "af_heart",
+          "language": "en-us",
+          "phonemizer": "en-us",
+          "speed": 1,
+          "cacheHit": true,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 0,
+          "segments": 1,
+          "cacheTier": "disk",
+          "clickToAudioMs": 17.65500009059906
+        }
+      },
+      {
+        "id": "sentence-disk",
+        "word": "When the rain stopped, we walked through the quiet streets and talked about the stories we had read.",
+        "voice": "bf_emma",
+        "digest": "3bc9d7363f45341185b1b74732390fbe5818df3101b059bfa6cd9da5e2182890",
+        "measurement": "click-event-to-start",
+        "samples": 130200,
+        "peak": 0.7476511001586914,
+        "sampleRate": 24000,
+        "clickToStartMs": 16.605000019073486,
+        "firstClickToStartMs": 16.605000019073486,
+        "timeline": {
+          "clickAt": 396.4599999189377,
+          "scheduledAt": 413.06499993801117,
+          "audioContextRunningAt": 412.9449999332428,
+          "previousAudioContextState": "running",
+          "resumes": [
+            {
+              "at": 412.9449999332428,
+              "before": "running",
+              "state": "running"
+            }
+          ]
+        },
+        "prepareThenPlay": false,
+        "newJobs": [],
+        "replies": [],
+        "cacheOps": [
+          {
+            "operation": "getAll",
+            "store": "audio",
+            "at": 396.8899999856949,
+            "doneAt": 411.79499995708466
+          },
+          {
+            "operation": "get",
+            "store": "meta",
+            "at": 396.90499997138977,
+            "doneAt": 411.8949999809265
+          }
+        ],
+        "kind": "sentence",
+        "tier": "disk",
+        "metrics": {
+          "loadMs": 0,
+          "pipeline": {
+            "clickAt": 396.47499990463257,
+            "lookupMs": 16.429999947547913,
+            "queueMs": 0,
+            "handoffAt": 413.1100000143051,
+            "workerRoundTripMs": 0,
+            "nativeBufferMs": 0.05500006675720215,
+            "diskWriteMs": 0
+          },
+          "generateMs": 0,
+          "duration": 5.275291666666666,
+          "resumeMs": 0.014999985694885254,
+          "bufferMs": 0.040000081062316895,
+          "estimatedSignalMs": 184.96666673819226,
+          "firstSignalMs": 139.08333333333334,
+          "skippedLeadMs": 149.70833333333334,
+          "outputLatencyMs": 29.333333333333332,
+          "cold": false,
+          "cacheHit": true,
+          "cacheTier": "disk",
+          "clickToAudioMs": 16.635000109672546
+        },
+        "diagnostic": {
+          "engine": "kokoro",
+          "voice": "bf_emma",
+          "language": "en-gb",
+          "phonemizer": "en",
+          "speed": 1,
+          "cacheHit": true,
+          "fallback": false,
+          "reason": "",
+          "loadMs": 0,
+          "generateMs": 0,
+          "segments": 1,
+          "cacheTier": "disk",
+          "clickToAudioMs": 16.635000109672546
+        }
+      }
+    ],
+    "heapStart": 1652776,
+    "longTasks": [
+      109
+    ],
+    "environment": {
+      "isolated": true,
+      "logicalCores": 10
+    },
+    "heapEnd": 7042932
+  },
+  "pass": true
+}

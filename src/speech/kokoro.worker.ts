@@ -137,7 +137,7 @@ self.onmessage = async (
         sampleRate: 24000,
         loadMs: loaded - start,
         generateMs: performance.now() - loaded,
-        workerTimings:{threads,...timing,pcmMs:performance.now()-pcmAt,preprocessMs:Math.max(0,pcmAt-loaded-timing.tokenizeMs-timing.inferenceMs-timing.styleMs)},
+        workerTimings:{threads:env.backends.onnx.wasm!.numThreads,...timing,pcmMs:performance.now()-pcmAt,preprocessMs:Math.max(0,pcmAt-loaded-timing.tokenizeMs-timing.inferenceMs-timing.styleMs)},
         cold,
         firstChunkMs,
         segments: samples.length,

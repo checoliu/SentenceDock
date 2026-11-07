@@ -1,4 +1,5 @@
-// No new model/backend: only bound the existing WASM thread pool.
-export function speechThreadCount(isolated:boolean,cores?:number):1|2 {
- return isolated&&cores!==undefined&&cores>=4?2:1;
+// Keep a bounded WASM pool and retain single-threaded playback without isolation.
+export function speechThreadCount(isolated:boolean,cores?:number):1|2|4 {
+ if(!isolated||!cores||cores<4)return 1;
+ return cores>=8?4:2;
 }

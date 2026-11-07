@@ -8,6 +8,11 @@ const {chromium}=await import(process.env.SENTENCEDOCK_PLAYWRIGHT || 'playwright
 const phase=process.argv[2];
 assert.ok(['before','after'].includes(phase));
 const profile=Boolean(process.env.SD_QA_SPEECH_PROFILE);
+const threadOverride=process.env.SD_QA_THREADS;
+const expectedThreads=threadOverride||process.env.SD_QA_EXPECT_THREADS;
+let overrideResponses=0;
+if(threadOverride)assert.ok(profile&&['1','2','4'].includes(threadOverride)&&process.env.SD_QA_OUT);
+
 if(profile)assert.ok(process.env.SD_QA_OUT,'Set a dedicated output directory for speech profiling.');
 const ports=JSON.parse(await readFile(process.env.SD_QA_PORTS || '.test-tools/v0322/ports.json'));
 const build=process.env.SD_QA_BUILD || phase;
@@ -21,8 +26,9 @@ const context=await browser.newContext({viewport:{width:1440,height:980},reduced
 const stability=Boolean(process.env.SD_QA_STABILITY);
 const report={phase,modelHash,browser:browser.version(),samples:[],anchors:[],errors:[],external:[]};
 if(stability){
-  report.consoleErrors=[];report.resourceErrors=[];report.ocrDiagnostics=[];
+  report.consoleErrors=[];report.resourceErrors=[];report.ocrDiagnostics=[];report.threadFallbackWarnings=[];
   context.on('page',p=>p.on('console',m=>{
+    if(/falling back to single-threading|multi-threading is not supported/i.test(m.text()))report.threadFallbackWarnings.push(m.text());
     if(m.type()!=='error')return;
     if(/^Estimating resolution as \d+$/.test(m.text()))report.ocrDiagnostics.push(m.text());
     else report.consoleErrors.push(m.text());
@@ -35,9 +41,21 @@ const keepClips=new Set(process.env.SD_QA_OUT ? [] : ['read','lead','record','pr
 const accents=[['美音','af_heart'],['英音','bf_emma']];
 const button=(p,name)=>p.getByRole('button',{name,exact:true});
 
-await context.route('**/*',route=>{
+await context.route('**/*',async route=>{
   const url=route.request().url();
-  if(new URL(url).origin===base)return route.continue();
+  const source=new URL(url);
+  if(source.origin===base){
+    if(threadOverride&&/^\/assets\/kokoro\.worker-[^/]+\.js$/.test(source.pathname)){
+      const response=await route.fetch({maxRedirects:0});
+      assert.ok(response.ok(),"local worker fixture must not redirect");
+      const code=await response.text();
+      const pattern=/const ([$\w]+)=[$\w]+\(globalThis\.crossOriginIsolated,navigator\.hardwareConcurrency\);[$\w]+\.backends\.onnx\.wasm\.numThreads=\1;/g;
+      assert.equal([...code.matchAll(pattern)].length,1,'exact thread-policy site');
+      overrideResponses++;
+      return route.fulfill({response,body:code.replace(pattern,part=>part.replace(/=[$\w]+\(globalThis\.crossOriginIsolated,navigator\.hardwareConcurrency\)/,'='+threadOverride))});
+    }
+    return route.continue();
+  }
   report.external.push(url);
   return route.abort();
 });
@@ -161,6 +179,7 @@ async function play(p,control,{id,word,voice,clip=false,child=false}){
       onnxStartAt:onnxStart,onnxEndAt:onnxEnd,pcmReplyAt:actual.replies[0]?.at,scheduledAt:actual.start.at,audioContextRunningAt:actual.start.running.at,
       previousAudioContextState:actual.start.running.before,resumes:actual.resumes,inferenceMs:actual.replies[0]?.workerTimings?.inferenceMs},
     prepareThenPlay:prepare,newJobs:actual.jobs,replies:actual.replies};
+  if(expectedThreads&&actual.jobs.length)assert.equal(timings?.threads,Number(expectedThreads),id+' applied WASM threads');
   if(profile)rec.cacheOps=actual.cacheOps.filter(op=>op.at<=actual.start.at);
   if(clip){
     const file=phase+'-'+id+'-'+voice+'.wav';
@@ -609,7 +628,7 @@ async function checkSpeechProfile(){
   await page.goto(perf);
   const cdp=await context.newCDPSession(page);
   const heaps=async()=>{await cdp.send('HeapProfiler.collectGarbage');return (await cdp.send('Runtime.getHeapUsage')).usedSize;};
-  report.profile={samples:[],heapStart:await heaps(),longTasks:[]};
+  report.profile={samples:[],heapStart:await heaps(),longTasks:[],environment:await page.evaluate(()=>({isolated:crossOriginIsolated,logicalCores:navigator.hardwareConcurrency}))};
   async function speak(input,voice,tier){
     await page.getByLabel('测试文本',{exact:true}).fill(input.text);
     await page.getByLabel('测试声线',{exact:true}).selectOption(voice);
@@ -713,7 +732,8 @@ try {
   }
   assert.deepEqual(report.errors,[]);
   assert.deepEqual(report.external,[]);
-  if(stability){assert.deepEqual(report.consoleErrors,[]);assert.deepEqual(report.resourceErrors,[]);}
+  if(threadOverride){report.overrideResponses=overrideResponses;assert.ok(overrideResponses>0);}
+  if(stability){assert.deepEqual(report.consoleErrors,[]);assert.deepEqual(report.resourceErrors,[]);if(Number(expectedThreads)>1)assert.deepEqual(report.threadFallbackWarnings,[]);}
   report.pass=true;
 } catch(error) {
   report.failure=error.stack;

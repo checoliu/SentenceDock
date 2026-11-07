@@ -8,7 +8,7 @@ const [phase,output,baseline]=process.argv.slice(2);
 assert.ok(output&&['before','after'].includes(phase));
 const read=async file=>JSON.parse(await readFile(file));
 const anchors=await read('docs/v0321/cases.json');
-const fixture=(await readFile('docs/v0330/held-out.tsv','utf8')).trim().split('\n').filter(row=>!row.startsWith('#')).map(row=>{
+const fixture=(await readFile(process.env.SD_QA_CONTEXT_FIXTURE||'docs/v0330/held-out.tsv','utf8')).trim().split('\n').filter(row=>!row.startsWith('#')).map(row=>{
   const [id,word,kind,evidence,sentence]=row.split('|');
   assert.ok(id&&word&&evidence&&sentence);
   return {id,word,kind,evidence,sentence};
@@ -64,7 +64,10 @@ try{
     assert.equal(prior.total,report.total);
     for(const [i,row] of rows.entries()){
       const old=prior.rows[i];
-      for(const key of ['id','sentence','raw','source','links','ipa','manual','neutral'])assert.equal(row[key],old[key],row.id+' '+key);
+      for(const key of ['id','sentence','raw','source','links','ipa','manual','neutral']){
+        if(key==='neutral'&&(process.env.SD_QA_REVIEW_WORDS||'').split(',').includes(row.word))continue;
+        assert.equal(row[key],old[key],row.id+' '+key);
+      }
       if(old.outcome==='correct-certain')assert.equal(row.outcome,old.outcome,row.id+' lost certainty');
       if(row.outcome==='wrong-certainty')assert.equal(old.outcome,row.outcome,row.id+' new wrong certainty');
     }

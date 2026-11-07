@@ -30,11 +30,18 @@ function localContext(word: string, sentence: string) {
   const token = occurrences[0];
   const prefix=sentence.slice(0, token.index),suffix=sentence.slice(token.index! + token[0].length);
   const before=prefix.split(/[.!?;:\n]/).at(-1) ?? '';
+  const after=suffix.split(/[.!?;:\n]/)[0];
+  const earlier=before.trim().split(/\s+/);
+  const naming=/\b(?:is|was)\s+(?:the|a)\s+(?:title|heading|headline|name)(?=\s*(?:$|,)|\s+(?:of|for)\b)/i.exec(after);
+  const nameTail=naming?after.slice(0,naming.index).trim():'';
+  // Only a short nominal tail or title-cased label is enough to veto the
+  // main reading. A longer relative clause can name something else.
+  const namesCurrentClause=!!naming&&(!nameTail||/^(?:a|an|the)\s+[a-z]+$/i.test(nameTail)
+    ||/^(?:[A-Z][a-z]+\s+)+[A-Z][a-z]+$/.test(nameTail));
+  const adjacentCapital=/^(?:a|an|the)$/i.test(earlier.at(-2)??'')&&/^[A-Z][a-z]+$/.test(earlier.at(-1)??'');
   return {
-    before,
-    // Capitalization inside an English clause can mark a title or a name.
-    embeddedCapital:/[a-z]/i.test(before)&&/^[A-Z]/.test(token[0]),
-    after:suffix.split(/[.!?;:\n]/)[0],prefix,suffix,
+    before,after,prefix,suffix,
+    namingUse:namesCurrentClause||adjacentCapital||(/[a-z]/i.test(before)&&/^[A-Z]/.test(token[0])),
   };
 }
 
@@ -81,7 +88,7 @@ export function contextualMatch(
   const heteronym = hasContextualReadings(readings);
   const uncertain: ContextualReading | undefined = heteronym ? {status:'uncertain'} : undefined;
   const context = localContext(word, sentence);
-  if (!context || context.embeddedCapital || /^[A-Z]{2,}$/.test(word)) return uncertain ? {precision, reading:uncertain, pos:undefined, senseMatched:false} : undefined;
+  if (!context || context.namingUse || /^[A-Z]{2,}$/.test(word)) return uncertain ? {precision, reading:uncertain, pos:undefined, senseMatched:false} : undefined;
 
   const {before,after} = context;
   const isBase = modal.test(before);

@@ -616,6 +616,36 @@ async function checkNewContext(){
   }
 }
 
+async function checkSemanticQuality(){
+  await page.goto(base);
+  await page.locator('#source-text').fill('The wind Is Blowing was the heading of that page. The run lasted all night.');
+  await button(page,'开始阅读').click();
+  for(const word of ['wind','run']){
+    await button(page,'学习单词 '+word).click();
+    await page.locator('.reading-mini-card .mini-meaning').first().waitFor();
+    await button(page,'展开完整词卡').click();
+    if(word==='wind'){
+      const wanted=build==='after'?'uncertain':'matched';
+      await page.waitForFunction(state=>[...document.querySelectorAll('.accent-play')].length===2&&[...document.querySelectorAll('.accent-play')].every(el=>el.dataset.pronunciationState===state),wanted);
+      const text=await page.locator('.accent-pronunciation').innerText();
+      const modes=await page.locator('.accent-play').evaluateAll(els=>els.map(el=>el.dataset.speechMode));
+      if(build==='after'){
+        assert.deepEqual(modes,['standalone','standalone']);
+        assert.match(text,/原句读音待确认/);
+      }
+      report.title={wanted,text,modes};
+    }else{
+      const expected=build==='after'?'连续运行期':'经营时期';
+      await page.locator('.core-meanings').getByText(expected,{exact:true}).waitFor();
+      const core=await page.locator('.core-meanings').innerText();
+      if(build==='after')assert.doesNotMatch(core,/经营时期/);
+      report.translation={expected,core};
+    }
+    await page.screenshot({path:out+'/semantic-'+word+'.png'});
+    await button(page,'关闭单词卡片').click();
+  }
+}
+
 async function checkSpeechProfile(){
   const inputs=[
     {kind:'word',text:'beautiful'},
@@ -665,6 +695,8 @@ try {
   await seedModel();
   if(profile&&process.env.SD_QA_PROFILE_ONLY){
     await checkSpeechProfile();
+  }else if(process.env.SD_QA_SEMANTIC_NEW){
+    await checkSemanticQuality();
   }else if(process.env.SD_QA_CONTEXT_NEW){
     await checkNewContext();
   }else if(process.env.SD_QA_PENDING_CHECK){

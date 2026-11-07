@@ -47,7 +47,7 @@ for(const word of lists.nawl){
 assert.ok(sample.length>=100);
 const headwords='concern measure date line note support'.split(' ');
 const derived='concerns measures measured measuring dates lines notes supports'.split(' ');
-const cases=[...headwords,...derived];
+const cases=[...new Set([...headwords,...derived,...(process.env.SD_QA_REVIEW_WORDS||'').split(',').filter(Boolean)])];
 const rawSnapshot=process.env.SD_QA_VERIFIED_RAW?await readGzip(process.env.SD_QA_VERIFIED_RAW):null;
 if(rawSnapshot)assert.equal(rawSnapshot.baseline,baseline);
 const universe=gunzipSync(await readFile('docs/v0318/all-word-results.jsonl.gz')).toString().trim().split('\n').map(line=>JSON.parse(line).word);

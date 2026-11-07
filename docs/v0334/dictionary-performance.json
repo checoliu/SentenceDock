@@ -1,0 +1,337 @@
+{
+  "browser": "156.0.8078.48",
+  "conditions": "Same local static handler, Chrome and samples. Cold is the first lookup in a fresh browser context. Hot is the same word and sentence with a warm result cache. OS cache is retained. No audio or OCR work overlaps the benchmark.",
+  "ids": [
+    "lead-metal",
+    "record-verb",
+    "present-gift",
+    "object-verb",
+    "read-perfect",
+    "wind-clock",
+    "live-verb",
+    "use-noun",
+    "bank-deposit",
+    "recorded-perfect"
+  ],
+  "errors": [],
+  "external": [],
+  "modes": {
+    "contextual": {
+      "before": {
+        "cold": {
+          "n": 10,
+          "p50": 75.74500000476837,
+          "p95": 79.85500001907349,
+          "max": 79.85500001907349
+        },
+        "hot": {
+          "n": 50,
+          "p50": 1.1200000047683716,
+          "p95": 3.465000033378601,
+          "max": 3.7350000143051147
+        },
+        "gcHeapBytes": 20870016,
+        "resources": [
+          {
+            "count": 35,
+            "transferBytes": 3577370,
+            "lastEndMs": 137.3550000190735
+          },
+          {
+            "count": 34,
+            "transferBytes": 3492918,
+            "lastEndMs": 119.76999998092651
+          },
+          {
+            "count": 34,
+            "transferBytes": 3475413,
+            "lastEndMs": 129.10000002384186
+          },
+          {
+            "count": 27,
+            "transferBytes": 2550390,
+            "lastEndMs": 120.55499994754791
+          },
+          {
+            "count": 35,
+            "transferBytes": 3623852,
+            "lastEndMs": 112.63999998569489
+          },
+          {
+            "count": 35,
+            "transferBytes": 3557018,
+            "lastEndMs": 102.82500004768372
+          },
+          {
+            "count": 35,
+            "transferBytes": 3516069,
+            "lastEndMs": 111.98000001907349
+          },
+          {
+            "count": 35,
+            "transferBytes": 3526356,
+            "lastEndMs": 107.92000007629395
+          },
+          {
+            "count": 35,
+            "transferBytes": 3645382,
+            "lastEndMs": 104.19999992847443
+          },
+          {
+            "count": 137,
+            "transferBytes": 15885798,
+            "lastEndMs": 569.1549999713898
+          }
+        ],
+        "sustained": {
+          "n": 120,
+          "p50": 0.9500000476837158,
+          "p95": 3.284999966621399,
+          "max": 4.710000038146973
+        },
+        "heapAfterSustained": 21019876,
+        "longTasks": {
+          "n": 0,
+          "max": 0
+        }
+      },
+      "after": {
+        "cold": {
+          "n": 10,
+          "p50": 71.05999994277954,
+          "p95": 83.625,
+          "max": 83.625
+        },
+        "hot": {
+          "n": 50,
+          "p50": 1.1150000095367432,
+          "p95": 3.409999966621399,
+          "max": 3.8149999380111694
+        },
+        "gcHeapBytes": 20869792,
+        "resources": [
+          {
+            "count": 35,
+            "transferBytes": 3577830,
+            "lastEndMs": 111.31000006198883
+          },
+          {
+            "count": 34,
+            "transferBytes": 3493378,
+            "lastEndMs": 109.84499990940094
+          },
+          {
+            "count": 34,
+            "transferBytes": 3475873,
+            "lastEndMs": 109.76499998569489
+          },
+          {
+            "count": 27,
+            "transferBytes": 2550850,
+            "lastEndMs": 110.25999999046326
+          },
+          {
+            "count": 35,
+            "transferBytes": 3624312,
+            "lastEndMs": 111.95500004291534
+          },
+          {
+            "count": 35,
+            "transferBytes": 3557478,
+            "lastEndMs": 107.44000005722046
+          },
+          {
+            "count": 35,
+            "transferBytes": 3516529,
+            "lastEndMs": 108.25
+          },
+          {
+            "count": 35,
+            "transferBytes": 3526816,
+            "lastEndMs": 109.5349999666214
+          },
+          {
+            "count": 35,
+            "transferBytes": 3645842,
+            "lastEndMs": 111.31499993801117
+          },
+          {
+            "count": 137,
+            "transferBytes": 15886258,
+            "lastEndMs": 572.0599999427795
+          }
+        ],
+        "sustained": {
+          "n": 120,
+          "p50": 0.9750000238418579,
+          "p95": 3.359999895095825,
+          "max": 4.7799999713897705
+        },
+        "heapAfterSustained": 21020012,
+        "longTasks": {
+          "n": 0,
+          "max": 0
+        }
+      }
+    },
+    "neutral": {
+      "before": {
+        "cold": {
+          "n": 10,
+          "p50": 74.75999999046326,
+          "p95": 78.69500005245209,
+          "max": 78.69500005245209
+        },
+        "hot": {
+          "n": 50,
+          "p50": 0.9299999475479126,
+          "p95": 3.2649999856948853,
+          "max": 3.5700000524520874
+        },
+        "gcHeapBytes": 20757260,
+        "resources": [
+          {
+            "count": 35,
+            "transferBytes": 3577370,
+            "lastEndMs": 114.17999994754791
+          },
+          {
+            "count": 34,
+            "transferBytes": 3492918,
+            "lastEndMs": 107.38499999046326
+          },
+          {
+            "count": 34,
+            "transferBytes": 3475413,
+            "lastEndMs": 105.41999995708466
+          },
+          {
+            "count": 27,
+            "transferBytes": 2550390,
+            "lastEndMs": 102.46000003814697
+          },
+          {
+            "count": 35,
+            "transferBytes": 3623852,
+            "lastEndMs": 111.85500001907349
+          },
+          {
+            "count": 35,
+            "transferBytes": 3557018,
+            "lastEndMs": 111.09500002861023
+          },
+          {
+            "count": 35,
+            "transferBytes": 3516069,
+            "lastEndMs": 109.19500005245209
+          },
+          {
+            "count": 35,
+            "transferBytes": 3526356,
+            "lastEndMs": 112.51999998092651
+          },
+          {
+            "count": 35,
+            "transferBytes": 3645382,
+            "lastEndMs": 106.26499998569489
+          },
+          {
+            "count": 137,
+            "transferBytes": 15885798,
+            "lastEndMs": 562.5600000619888
+          }
+        ],
+        "sustained": {
+          "n": 120,
+          "p50": 0.8399999141693115,
+          "p95": 3.09499990940094,
+          "max": 4.640000104904175
+        },
+        "heapAfterSustained": 20881612,
+        "longTasks": {
+          "n": 0,
+          "max": 0
+        }
+      },
+      "after": {
+        "cold": {
+          "n": 10,
+          "p50": 74.83500003814697,
+          "p95": 83.4449999332428,
+          "max": 83.4449999332428
+        },
+        "hot": {
+          "n": 50,
+          "p50": 0.9500000476837158,
+          "p95": 3.215000033378601,
+          "max": 3.4950000047683716
+        },
+        "gcHeapBytes": 20758124,
+        "resources": [
+          {
+            "count": 35,
+            "transferBytes": 3577830,
+            "lastEndMs": 114.125
+          },
+          {
+            "count": 34,
+            "transferBytes": 3493378,
+            "lastEndMs": 112.45999991893768
+          },
+          {
+            "count": 34,
+            "transferBytes": 3475873,
+            "lastEndMs": 108.8199999332428
+          },
+          {
+            "count": 27,
+            "transferBytes": 2550850,
+            "lastEndMs": 103.2849999666214
+          },
+          {
+            "count": 35,
+            "transferBytes": 3624312,
+            "lastEndMs": 107.5699999332428
+          },
+          {
+            "count": 35,
+            "transferBytes": 3557478,
+            "lastEndMs": 107.67500007152557
+          },
+          {
+            "count": 35,
+            "transferBytes": 3516529,
+            "lastEndMs": 107.79499995708466
+          },
+          {
+            "count": 35,
+            "transferBytes": 3526816,
+            "lastEndMs": 100.25999999046326
+          },
+          {
+            "count": 35,
+            "transferBytes": 3645842,
+            "lastEndMs": 107.81499993801117
+          },
+          {
+            "count": 137,
+            "transferBytes": 15886258,
+            "lastEndMs": 569.3450000286102
+          }
+        ],
+        "sustained": {
+          "n": 120,
+          "p50": 0.8550000190734863,
+          "p95": 3.0449999570846558,
+          "max": 4.585000038146973
+        },
+        "heapAfterSustained": 20881528,
+        "longTasks": {
+          "n": 0,
+          "max": 0
+        }
+      }
+    }
+  },
+  "pass": true
+}

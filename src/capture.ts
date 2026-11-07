@@ -7,6 +7,7 @@ export interface CropRegion {
   height: number;
 }
 export const DEFAULT_CROP: CropRegion = { x: 5, y: 70, width: 90, height: 25 };
+const OCR_RECOVERY_HEALTH_MS = 10_000;
 export interface OcrEngine {
   recognize(
     image: HTMLCanvasElement,
@@ -140,14 +141,34 @@ export class CaptureSession {
   private stopWatching:(()=>void)|null=null;
   private lastTickAt=-Infinity;
   private pendingFrame=false;
+  private unwatch() {
+    this.stopWatching?.();
+    this.stopWatching = null;
+  }
   private watch(){
-    this.stopWatching?.();const token=this.generation;
+    this.unwatch();const token=this.generation;
     this.stopWatching=this.deps.watchFrames?.(()=>this.region,()=>{
       if(token!==this.generation||this.state.phase!=='live'||this.muted||this.state.ocrStatus==='failed')return;this.pendingFrame=true;if(!this.running)this.schedule(Math.max(0,500-(Date.now()-this.lastTickAt)));
     })??null;
   }
   private recovering=false;
-  private recoveries=0;
+  private canAutoRecover = true;
+  private healthySince: number | null = null;
+  private async handleWorkerFailure(error: OcrFailure) {
+    if (this.canAutoRecover) {
+      this.canAutoRecover = false;
+      await this.retryOcr();
+      return;
+    }
+    const worker = this.worker;
+    this.worker = null;
+    this.clearTimer();
+    this.unwatch();
+    this.abort?.abort();
+    this.cached = null;
+    this.update({ocrStatus:'failed',error:captureError(error),notice:'自动恢复未成功，可重试识别或停止共享。'});
+    await worker?.terminate();
+  }
   private muted=false;
   private ended = () => {
     void this.stop().then(()=>{if(this.state.phase==='idle')this.update({notice:'共享已结束，请重新点击开始共享并授权。'});});
@@ -158,14 +179,17 @@ export class CaptureSession {
     if(!this.stream)return;
     if(this.stream.getVideoTracks().some(t=>t.readyState==='ended')){this.ended();return;}
     if(this.state.phase==='live'&&!this.running&&!this.recovering){
-      if(this.worker?.available?.()===false&&this.recoveries<1){this.recoveries++;await this.retryOcr();}
+      if(this.worker?.available?.()===false){
+        await this.handleWorkerFailure(new OcrFailure('worker','OCR Worker 已失效，请重试识别。'));
+      }
       else if(this.worker&&!this.muted)this.schedule(0);
     }
   }
   async retryOcr(){
     if(this.recovering||!this.stream||this.stream.getVideoTracks().some(t=>t.readyState==='ended'))return;
     this.recovering=true;const token=++this.generation;
-    this.revision++;this.clearTimer();this.abort?.abort();const old=this.worker;this.worker=null;
+    this.revision++;this.clearTimer();this.unwatch();this.abort?.abort();const old=this.worker;this.worker=null;
+    this.healthySince = null;
     this.running=false;this.cached=null;this.lastLocateAt=-Infinity;this.locationSignature='';
     this.update({ocrStatus:'recovering',error:'',notice:'正在重建本地 OCR；共享画面保持连接。'});
     try{
@@ -173,7 +197,6 @@ export class CaptureSession {
       this.abort=new AbortController();const worker=await this.deps.createOcr(this.abort.signal,stage=>{if(token===this.generation)this.update({modelStage:stage});});
       if(token!==this.generation){await worker.terminate();return;}
       this.worker=worker;this.watch();this.failures=0;this.update({ocrStatus:this.state.phase==='frozen'||this.muted?'paused':'ready',error:'',notice:'OCR 已恢复。'});
-      if(!this.muted)this.schedule(0);
     }catch(error){if(token===this.generation)this.update({ocrStatus:'failed',error:captureError(error),notice:'画面仍在共享，可重试识别或停止共享。'});}
     finally{if(token===this.generation){this.recovering=false;if(this.worker&&!this.muted)this.schedule(0);}}
   }
@@ -194,7 +217,7 @@ export class CaptureSession {
     const token = ++this.generation;
     this.lastKey = "";
     this.cached=null;this.timings=[];this.lastLocateAt=-Infinity;this.locator=new SubtitleLocator();this.locationSignature="";
-    this.failures = 0;this.recoveries=0;this.recovering=false;this.muted=false;
+    this.failures = 0;this.canAutoRecover=true;this.healthySince=null;this.recovering=false;this.muted=false;
     this.update({
       phase: "starting",ocrStatus:"initializing",source:undefined,modelStage:undefined,
       text: "",
@@ -293,6 +316,8 @@ export class CaptureSession {
     let snapshot: Awaited<ReturnType<NonNullable<CaptureDependencies["snapshot"]>>> | undefined;
     const releaseSnapshot=()=>{snapshot?.release();snapshot=undefined;};
     try {
+      if (this.worker.available?.() === false)
+        throw new OcrFailure('worker', 'OCR Worker 已失效，请重试识别。');
       if (this.stream && this.deps.isSelf(this.stream))
         throw new Error("检测到自身网页，请停止并重新选择共享源。");
       const frameAt=Date.now();
@@ -353,6 +378,12 @@ export class CaptureSession {
         this.state.phase !== "live"
       )
         return;
+      // Cached or stale results cannot show that a replacement Worker is healthy.
+      if (!timing.reused && !this.canAutoRecover) {
+        const now = performance.now();
+        this.healthySince ??= now;
+        if (now - this.healthySince >= OCR_RECOVERY_HEALTH_MS) this.canAutoRecover = true;
+      }
       this.update({ocrMs:timing.locateMs+timing.ocrMs});
       this.failures = 0;
       if (/SENTENCEDOCK[_ -]CAPTURE[_ -]GUARD|SENTENCEDOCK[\s·-]+LOCAL[\s·-]+LEARNING/i.test(result.text)) {
@@ -382,8 +413,7 @@ export class CaptureSession {
       releaseSnapshot();
       if (token !== this.generation || revision !== this.revision) return;
       if(error instanceof OcrFailure&&error.code!=='image'&&error.code!=='stopped'){
-        if(this.recoveries++<1){await this.retryOcr();}
-        else{this.abort?.abort();await this.worker?.terminate();if(token!==this.generation)return;this.worker=null;this.update({ocrStatus:'failed',error:captureError(error),notice:'自动恢复未成功，可重试识别或停止共享。'});}
+        await this.handleWorkerFailure(error);
       }else if (++this.failures >= 3 || /自身/.test(captureError(error))) {
         await this.stopWithError("连续识别失败或检测到自身画面，已释放共享资源。请调整来源后重试。");
       } else
@@ -410,7 +440,7 @@ export class CaptureSession {
     ++this.generation;
     ++this.revision;
     this.clearTimer();
-    this.stopWatching?.();this.stopWatching=null;
+    this.unwatch();
     this.abort?.abort();
     this.abort = null;
     this.running = false;this.recovering=false;this.cached=null;

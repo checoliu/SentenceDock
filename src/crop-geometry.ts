@@ -47,12 +47,23 @@ export class SubtitleLocator{
     const x=Math.min(line.x,other.x),y=Math.min(line.y,other.y);line={...line,x,y,width:Math.max(line.x+line.width,other.x+other.width)-x,height:Math.max(line.y+line.height,other.y+other.height)-y};
    }
   }
-  const next={x:Math.max(0,line.x-3),y:Math.max(0,line.y-3),width:Math.min(100, line.x+line.width+3)-Math.max(0,line.x-3),height:Math.min(100,line.y+line.height+3)-Math.max(0,line.y-3)};
+  // Keep the established glyph padding, bounded by actual neighboring text
+  // boxes. A clipped non-English row can otherwise look like Latin fragments.
+  let topPadding=3,bottomPadding=3;
+  for(const other of lines){
+   const horizontalOverlap=Math.min(line.x+line.width,other.x+other.width)-Math.max(line.x,other.x);
+   if(horizontalOverlap<=0)continue;
+   if(other.y+other.height<=line.y)topPadding=Math.min(topPadding,(line.y-other.y-other.height)*.45);
+   if(other.y>=line.y+line.height)bottomPadding=Math.min(bottomPadding,(other.y-line.y-line.height)*.45);
+  }
+  const next={x:Math.max(0,line.x-3),y:Math.max(0,line.y-topPadding),width:Math.min(100,line.x+line.width+3)-Math.max(0,line.x-3),height:Math.min(100,line.y+line.height+bottomPadding)-Math.max(0,line.y-topPadding)};
   this.count=this.candidate&&distance(this.candidate,next)<15?this.count+1:1;this.candidate=next;
-  const union=(a:CropRegion,b:CropRegion)=>{const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);return {x,y,width:Math.max(a.x+a.width,b.x+b.width)-x,height:Math.max(a.y+a.height,b.y+b.height)-y};};
-  if(this.lock&&distance(this.lock,next)<15){this.lock=union({x:this.lock.x*.7+next.x*.3,y:this.lock.y*.7+next.y*.3,width:this.lock.width*.7+next.width*.3,height:this.lock.height*.7+next.height*.3},next);}
+  // Smooth horizontal motion without retaining a stale vertical band. The
+  // current OCR line group already includes every aligned subtitle row.
+  const coverWidth=(a:CropRegion,b:CropRegion)=>{const x=Math.min(a.x,b.x);return {x,y:b.y,width:Math.max(a.x+a.width,b.x+b.width)-x,height:b.height};};
+  if(this.lock&&distance(this.lock,next)<15){this.lock=coverWidth({x:this.lock.x*.7+next.x*.3,y:this.lock.y*.7+next.y*.3,width:this.lock.width*.7+next.width*.3,height:this.lock.height*.7+next.height*.3},next);}
   else if(this.count>=2)this.lock=next;
-  else if(this.lock)return union(this.lock,next); // Safe OCR crop while the wider candidate is still unconfirmed.
+  else if(this.lock)return coverWidth(this.lock,next); // Keep full width while confirming the current vertical band.
 
   return this.lock;
  }

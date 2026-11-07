@@ -1,0 +1,9 @@
+{
+  "rule": "confidence<45; >=4 Latin symbols; >=85% capitals; >=50% glyph boxes with width/height .8..1.2; original raw preserved; no lexical rewriting",
+  "development": 12,
+  "validation": 20,
+  "new_unseen_confirmation": 12,
+  "note": "The first 20 validation outputs were inspected for scoring. Threshold tightening used the development capitals fixture only. Fresh 12 outputs have not been generated before this freeze.",
+  "filterSHA256": "cb28c1b428cbe6d447cb11e9201ae6dfa94bd51779cd5457489bfa7311527db0",
+  "fixturesSHA256": "3f7f016348cb5b3ccee47550cc1736fa53c851c1c5ad8e2aa5c7e5ae15378b45"
+}

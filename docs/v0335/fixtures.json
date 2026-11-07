@@ -1,0 +1,645 @@
+{
+  "source": "Self-authored fixed Canvas strings. English and Chinese targets reviewed by development assistant; no independent human linguistic certification.",
+  "samples": [
+    {
+      "id": "01-pure",
+      "split": "development",
+      "english": "The birds returned before sunset.",
+      "chinese": null,
+      "lines": [
+        "The birds returned before sunset."
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "02-mixed",
+      "split": "development",
+      "english": "We are leaving after lunch.",
+      "chinese": "我们午饭后出发。",
+      "lines": [
+        "We are leaving after lunch.",
+        "我们午饭后出发。"
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "03-upper",
+      "split": "development",
+      "english": "Children are running beside the river.",
+      "chinese": "孩子们在河边奔跑。",
+      "lines": [
+        "孩子们在河边奔跑。",
+        "Children are running beside the river."
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "04-double",
+      "split": "development",
+      "english": "The train arrived early. We found two empty seats.",
+      "chinese": "火车提前到站了。",
+      "lines": [
+        "The train arrived early.",
+        "We found two empty seats.",
+        "火车提前到站了。"
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "05-small",
+      "split": "development",
+      "english": "Please keep the door open.",
+      "chinese": "请让门开着。",
+      "lines": [
+        "Please keep the door open.",
+        "请让门开着。"
+      ],
+      "font": "Arial",
+      "size": 24,
+      "bright": false,
+      "busy": false,
+      "bold": false
+    },
+    {
+      "id": "06-caps",
+      "split": "development",
+      "english": "WE WILL MEET NEAR THE OLD BRIDGE.",
+      "chinese": null,
+      "lines": [
+        "WE WILL MEET NEAR THE OLD BRIDGE."
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "07-name",
+      "split": "development",
+      "english": "Maya and William visited Oxford.",
+      "chinese": null,
+      "lines": [
+        "Maya and William visited Oxford."
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "08-chinese",
+      "split": "development",
+      "english": "",
+      "chinese": "欢迎来到我们的学校。",
+      "lines": [
+        "欢迎来到我们的学校。"
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "09-bright",
+      "split": "development",
+      "english": "She placed the letter on the table.",
+      "chinese": "她把信放在桌上。",
+      "lines": [
+        "She placed the letter on the table.",
+        "她把信放在桌上。"
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": true,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "10-serif",
+      "split": "development",
+      "english": "The library closes at six.",
+      "chinese": "图书馆六点关门。",
+      "lines": [
+        "The library closes at six.",
+        "图书馆六点关门。"
+      ],
+      "font": "Georgia",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": false
+    },
+    {
+      "id": "11-long",
+      "split": "development",
+      "english": "Careful readers notice small details in every sentence.",
+      "chinese": null,
+      "lines": [
+        "Careful readers notice small details in every sentence."
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "12-busy",
+      "split": "development",
+      "english": "A small boat crossed the wide lake.",
+      "chinese": "一条小船驶过宽阔的湖面。",
+      "lines": [
+        "A small boat crossed the wide lake.",
+        "一条小船驶过宽阔的湖面。"
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": true,
+      "bold": true
+    },
+    {
+      "id": "13-pure2",
+      "split": "held-out",
+      "english": "Fresh bread was waiting on the kitchen counter.",
+      "chinese": null,
+      "lines": [
+        "Fresh bread was waiting on the kitchen counter."
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "14-mixed2",
+      "split": "held-out",
+      "english": "Their garden is full of roses.",
+      "chinese": "他们的花园开满玫瑰。",
+      "lines": [
+        "Their garden is full of roses.",
+        "他们的花园开满玫瑰。"
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "15-upper2",
+      "split": "held-out",
+      "english": "The quiet streets were covered with snow.",
+      "chinese": "寂静的街道被白雪覆盖。",
+      "lines": [
+        "寂静的街道被白雪覆盖。",
+        "The quiet streets were covered with snow."
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "16-double2",
+      "split": "held-out",
+      "english": "We waited for the rain to stop. Then we walked home together.",
+      "chinese": "我们等雨停后一起步行回家。",
+      "lines": [
+        "We waited for the rain to stop.",
+        "Then we walked home together.",
+        "我们等雨停后一起步行回家。"
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "17-small2",
+      "split": "held-out",
+      "english": "Every student brought a notebook.",
+      "chinese": "每个学生都带了笔记本。",
+      "lines": [
+        "Every student brought a notebook.",
+        "每个学生都带了笔记本。"
+      ],
+      "font": "Arial",
+      "size": 24,
+      "bright": false,
+      "busy": false,
+      "bold": false
+    },
+    {
+      "id": "18-caps2",
+      "split": "held-out",
+      "english": "PLEASE WAIT HERE UNTIL THE DOOR OPENS.",
+      "chinese": null,
+      "lines": [
+        "PLEASE WAIT HERE UNTIL THE DOOR OPENS."
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "19-name2",
+      "split": "held-out",
+      "english": "Dr. Lewis arrived from New York.",
+      "chinese": null,
+      "lines": [
+        "Dr. Lewis arrived from New York."
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "20-chinese2",
+      "split": "held-out",
+      "english": "",
+      "chinese": "现在请安静。",
+      "lines": [
+        "现在请安静。"
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "21-bright2",
+      "split": "held-out",
+      "english": "Someone left an umbrella by the window.",
+      "chinese": "有人把伞落在窗边。",
+      "lines": [
+        "Someone left an umbrella by the window.",
+        "有人把伞落在窗边。"
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": true,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "22-serif2",
+      "split": "held-out",
+      "english": "Her brother fixed the broken bicycle.",
+      "chinese": "她哥哥修好了自行车。",
+      "lines": [
+        "Her brother fixed the broken bicycle.",
+        "她哥哥修好了自行车。"
+      ],
+      "font": "Georgia",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": false
+    },
+    {
+      "id": "23-long2",
+      "split": "held-out",
+      "english": "After the storm passed, the children returned to the park.",
+      "chinese": null,
+      "lines": [
+        "After the storm passed, the children returned to the park."
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "24-busy2",
+      "split": "held-out",
+      "english": "The passengers boarded the train on time.",
+      "chinese": "旅客们准时上车。",
+      "lines": [
+        "The passengers boarded the train on time.",
+        "旅客们准时上车。"
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": true,
+      "bold": true
+    },
+    {
+      "id": "25-numbers",
+      "split": "held-out",
+      "english": "The meeting starts at 3:30 p.m. in Room 12.",
+      "chinese": null,
+      "lines": [
+        "The meeting starts at 3:30 p.m. in Room 12."
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "26-acronym",
+      "split": "held-out",
+      "english": "NASA launched another research mission.",
+      "chinese": null,
+      "lines": [
+        "NASA launched another research mission."
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "27-lowcase",
+      "split": "held-out",
+      "english": "we heard the wind outside the window.",
+      "chinese": null,
+      "lines": [
+        "we heard the wind outside the window."
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "28-punctuation",
+      "split": "held-out",
+      "english": "Stop! Did you hear that strange sound?",
+      "chinese": null,
+      "lines": [
+        "Stop! Did you hear that strange sound?"
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "29-chinese3",
+      "split": "held-out",
+      "english": "",
+      "chinese": "请在这里等候下一班列车。",
+      "lines": [
+        "请在这里等候下一班列车。"
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "30-chinese4",
+      "split": "held-out",
+      "english": "",
+      "chinese": "今天的天气非常好。",
+      "lines": [
+        "今天的天气非常好。"
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "31-mixed3",
+      "split": "held-out",
+      "english": "The answer was clear to everyone.",
+      "chinese": "所有人都明白了答案。",
+      "lines": [
+        "The answer was clear to everyone.",
+        "所有人都明白了答案。"
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "32-mixed4",
+      "split": "held-out",
+      "english": "They have already read the report.",
+      "chinese": "他们已经阅读了报告。",
+      "lines": [
+        "They have already read the report.",
+        "他们已经阅读了报告。"
+      ],
+      "font": "Arial",
+      "size": 40,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "33-independent",
+      "split": "fresh-confirmation",
+      "english": "We stored the maps in a dry wooden drawer.",
+      "chinese": "我们把地图放在干燥的木抽屉里。",
+      "lines": [
+        "We stored the maps in a dry wooden drawer.",
+        "我们把地图放在干燥的木抽屉里。"
+      ],
+      "font": "Arial",
+      "size": 38,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "34-independent",
+      "split": "fresh-confirmation",
+      "english": "The farmer checked the fence before breakfast.",
+      "chinese": "农夫早饭前检查了围栏。",
+      "lines": [
+        "The farmer checked the fence before breakfast.",
+        "农夫早饭前检查了围栏。"
+      ],
+      "font": "Arial",
+      "size": 38,
+      "bright": false,
+      "busy": true,
+      "bold": false
+    },
+    {
+      "id": "35-independent",
+      "split": "fresh-confirmation",
+      "english": "Two friends shared a taxi to the station.",
+      "chinese": "两个朋友乘同一辆出租车去车站。",
+      "lines": [
+        "Two friends shared a taxi to the station.",
+        "两个朋友乘同一辆出租车去车站。"
+      ],
+      "font": "Arial",
+      "size": 38,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "36-independent",
+      "split": "fresh-confirmation",
+      "english": "The workshop begins on Friday morning.",
+      "chinese": "工作坊周五早上开始。",
+      "lines": [
+        "The workshop begins on Friday morning.",
+        "工作坊周五早上开始。"
+      ],
+      "font": "Arial",
+      "size": 38,
+      "bright": false,
+      "busy": true,
+      "bold": false
+    },
+    {
+      "id": "37-independent",
+      "split": "fresh-confirmation",
+      "english": "Please write your name at the top of the page.",
+      "chinese": "请把名字写在纸的上方。",
+      "lines": [
+        "Please write your name at the top of the page.",
+        "请把名字写在纸的上方。"
+      ],
+      "font": "Arial",
+      "size": 38,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "38-independent",
+      "split": "fresh-confirmation",
+      "english": "The dog slept quietly beside the fireplace.",
+      "chinese": "狗安静地睡在壁炉旁。",
+      "lines": [
+        "The dog slept quietly beside the fireplace.",
+        "狗安静地睡在壁炉旁。"
+      ],
+      "font": "Arial",
+      "size": 38,
+      "bright": false,
+      "busy": true,
+      "bold": false
+    },
+    {
+      "id": "39-independent",
+      "split": "fresh-confirmation",
+      "english": "COME HOME NOW.",
+      "chinese": null,
+      "lines": [
+        "COME HOME NOW."
+      ],
+      "font": "Arial",
+      "size": 24,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "40-independent",
+      "split": "fresh-confirmation",
+      "english": "WARM MILK HELPS HER SLEEP.",
+      "chinese": null,
+      "lines": [
+        "WARM MILK HELPS HER SLEEP."
+      ],
+      "font": "Arial",
+      "size": 24,
+      "bright": false,
+      "busy": true,
+      "bold": false
+    },
+    {
+      "id": "41-independent",
+      "split": "fresh-confirmation",
+      "english": "MY NAME IS MAYA.",
+      "chinese": null,
+      "lines": [
+        "MY NAME IS MAYA."
+      ],
+      "font": "Arial",
+      "size": 24,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "42-independent",
+      "split": "fresh-confirmation",
+      "english": "WE WERE WAITING BY THE MAIN GATE.",
+      "chinese": null,
+      "lines": [
+        "WE WERE WAITING BY THE MAIN GATE."
+      ],
+      "font": "Arial",
+      "size": 24,
+      "bright": false,
+      "busy": true,
+      "bold": false
+    },
+    {
+      "id": "43-independent",
+      "split": "fresh-confirmation",
+      "english": "OPEN THE WINDOW AND TURN OFF THE LIGHT.",
+      "chinese": null,
+      "lines": [
+        "OPEN THE WINDOW AND TURN OFF THE LIGHT."
+      ],
+      "font": "Arial",
+      "size": 24,
+      "bright": false,
+      "busy": false,
+      "bold": true
+    },
+    {
+      "id": "44-independent",
+      "split": "fresh-confirmation",
+      "english": "THIS MAP SHOWS THE WAY TO THE MUSEUM.",
+      "chinese": null,
+      "lines": [
+        "THIS MAP SHOWS THE WAY TO THE MUSEUM."
+      ],
+      "font": "Arial",
+      "size": 24,
+      "bright": false,
+      "busy": true,
+      "bold": false
+    }
+  ]
+}

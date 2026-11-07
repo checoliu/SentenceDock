@@ -1,3 +1,4 @@
+import {filterOcrLines} from './ocr-lines';
 import {createWorker,PSM} from 'tesseract.js';
 // Owned host; terminating it also releases its nested Tesseract worker.
 const scope=self as unknown as {postMessage(message:unknown):void;onmessage:((event:MessageEvent)=>void)|null;location:Location};
@@ -31,9 +32,11 @@ scope.onmessage=async(event)=>{
       }
       const encodeMs=performance.now()-encodeAt,inferenceAt=performance.now();
       await engine.setParameters({tessedit_pageseg_mode:action==='locate'?PSM.AUTO:PSM.SINGLE_BLOCK});
-      const {data}=await engine.recognize(new Uint8Array(encoded),{},{text:true,blocks:action==='locate'});
-      const lines=action==='locate'?(data.blocks??[]).flatMap(block=>block.paragraphs.flatMap(paragraph=>paragraph.lines.map(line=>({text:line.text,confidence:line.confidence,x:line.bbox.x0/width*100,y:line.bbox.y0/height*100,width:(line.bbox.x1-line.bbox.x0)/width*100,height:(line.bbox.y1-line.bbox.y0)/height*100})))):undefined;
-      scope.postMessage({id,text:data.text,confidence:data.confidence,lines,timing:{encodeMs,inferenceMs:performance.now()-inferenceAt}});
+      const {data}=await engine.recognize(new Uint8Array(encoded),{},{text:true,blocks:true});
+      const rawLines=(data.blocks??[]).flatMap(block=>block.paragraphs.flatMap(paragraph=>paragraph.lines));
+      const filtered=filterOcrLines(data.text,data.confidence,rawLines);
+      const lines=action==='locate'?rawLines.map(line=>({text:line.text,confidence:line.confidence,x:line.bbox.x0/width*100,y:line.bbox.y0/height*100,width:(line.bbox.x1-line.bbox.x0)/width*100,height:(line.bbox.y1-line.bbox.y0)/height*100})):undefined;
+      scope.postMessage({id,text:filtered.text,confidence:filtered.confidence,rawText:filtered.rawText,excludedLines:filtered.excludedLines,lines,timing:{encodeMs,inferenceMs:performance.now()-inferenceAt}});
     }
   }catch{scope.postMessage({id,code:action==='init'?'resource':'worker',error:'本地 OCR 任务失败。'});}
 };

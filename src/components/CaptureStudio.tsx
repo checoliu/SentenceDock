@@ -224,6 +224,7 @@ export function CaptureStudio({
           <button type="button" className="text-button" onClick={()=>manualRegion({...DEFAULT_CROP})}>重置区域</button>
         </div>
         {state.trackingNotice&&!/暂时不可读|当前画面不可见/.test(state.trackingNotice)&&<p className="capture-tracking" role="status">{state.trackingNotice}</p>}
+        {state.scriptWarning&&<p role="status">{state.scriptWarning}</p>}
         <details className="crop-advanced"><DisclosureSummary>精确调整区域</DisclosureSummary><fieldset className="crop-controls">
           <legend>调整字幕区域 · 相对共享画面的百分比</legend>
           {(
@@ -257,6 +258,7 @@ export function CaptureStudio({
           </button>
         </fieldset></details>
         <details className="capture-details"><DisclosureSummary>来源与识别详情</DisclosureSummary>
+        {state.recognitionEvidence&&<div><p>暂缓收录的识别原文</p><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{state.recognitionEvidence.raw}</pre></div>}
         <label className="field-label" htmlFor="capture-title">
           本次来源名称
         </label>

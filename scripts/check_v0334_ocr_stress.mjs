@@ -165,7 +165,7 @@ try {
       return {ink, image: canvas.toDataURL('image/png').split(',')[1]};
     }, {fixture, marker});
     await writeFile(dir + '/frames/' + fixture.id + '.png', Buffer.from(image, 'base64'));
-    const row = {...fixture, marker, ink, expected: fixture.lines.join(' '), from};
+    const row = {...fixture, marker, ink, expected: (fixture.mixed&&process.env.SD_QA_MIXED_ENGLISH_ONLY?fixture.lines.filter(line=>/[A-Za-z]/.test(line)):fixture.lines).join(' '), from};
     report.fixtures.push(row);
     return row;
   }
@@ -212,7 +212,7 @@ try {
       result.manualRecovery = true;
     }
   }
-  await crash({id: 'first-recovery', lines: ['Children are running beside the river.']}, true);
+  await crash({id: 'first-recovery', lines: ['Children are running beside the river.', ...(process.env.SD_QA_MIXED_ENGLISH_ONLY?['孩子们在河边奔跑。']:[])],mixed: !!process.env.SD_QA_MIXED_ENGLISH_ONLY}, true);
   const runningAt = (await readState()).at;
   for (const fixture of fixtures) {
     const row = await setFrame(fixture);

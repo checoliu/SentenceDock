@@ -1,0 +1,90 @@
+{
+  "before": {
+    "pipeline": {
+      "chineseLines": 26,
+      "chineseLeaked": 26,
+      "excludedEnglish": [],
+      "englishCases": 40,
+      "englishExact": 40
+    },
+    "rawOCREnglishCER": 0,
+    "englishCharacters": 1492,
+    "OCRms": {
+      "n": 44,
+      "p50": 70.55499994754791,
+      "p95": 103.70500004291534
+    },
+    "remaining": [
+      "02-mixed",
+      "03-upper",
+      "04-double",
+      "05-small",
+      "09-bright",
+      "10-serif",
+      "12-busy",
+      "14-mixed2",
+      "15-upper2",
+      "16-double2",
+      "17-small2",
+      "21-bright2",
+      "22-serif2",
+      "24-busy2",
+      "31-mixed3",
+      "32-mixed4",
+      "33-independent",
+      "34-independent",
+      "35-independent",
+      "36-independent",
+      "37-independent",
+      "38-independent"
+    ]
+  },
+  "after": {
+    "pipeline": {
+      "chineseLines": 26,
+      "chineseLeaked": 3,
+      "excludedEnglish": [],
+      "englishCases": 40,
+      "englishExact": 40
+    },
+    "rawOCREnglishCER": 0,
+    "englishCharacters": 1492,
+    "OCRms": {
+      "n": 44,
+      "p50": 65.79000008106232,
+      "p95": 97.70000004768372
+    },
+    "remaining": [
+      "14-mixed2",
+      "22-serif2",
+      "32-mixed4"
+    ]
+  },
+  "splits": {
+    "development": {
+      "samples": 12,
+      "english": 11,
+      "englishExact": 11,
+      "chineseLines": 8,
+      "remaining": []
+    },
+    "held-out": {
+      "samples": 20,
+      "english": 17,
+      "englishExact": 17,
+      "chineseLines": 12,
+      "remaining": [
+        "14-mixed2",
+        "22-serif2",
+        "32-mixed4"
+      ]
+    },
+    "fresh-confirmation": {
+      "samples": 12,
+      "english": 12,
+      "englishExact": 12,
+      "chineseLines": 6,
+      "remaining": []
+    }
+  }
+}

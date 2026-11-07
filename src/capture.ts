@@ -1,3 +1,4 @@
+import type {OcrText} from './ocr-lines';
 import {OcrFailure} from "./ocr-errors";
 import {SubtitleLocator,isSubtitleLine,subtitleContrast,type TextLine} from "./crop-geometry";
 export interface CropRegion {
@@ -12,7 +13,7 @@ export interface OcrEngine {
   recognize(
     image: HTMLCanvasElement,
     locate?: boolean,
-  ): Promise<{ text: string; confidence: number; lines?:TextLine[] }>;
+  ): Promise<OcrText & {lines?:TextLine[]}>;
   terminate(): Promise<unknown>;
   available?(): boolean;
 }
@@ -40,6 +41,8 @@ export interface CaptureState {
   autoLocate?:boolean;
   ocrMs?:number;
   trackingNotice?:string;
+  scriptWarning?:string;
+  recognitionEvidence?:{raw:string;excludedLines:string[]};
   observation?:{raw:string;text:string;confidence:number;time:number;sequence:number};
 }
 export function cropPixels(region: CropRegion, width: number, height: number) {
@@ -130,7 +133,7 @@ export class CaptureSession {
   private failures = 0;
   private region = { ...DEFAULT_CROP };
   private lastKey = "";
-  private cached:{signature:string;region:string;at:number;result:{text:string;confidence:number}}|null=null;
+  private cached:{signature:string;region:string;at:number;result:OcrText}|null=null;
   private lastLocateAt=-Infinity;
   private timings:CaptureTiming[]=[];
   profile(){return this.timings.map(sample=>({...sample}));}
@@ -220,7 +223,7 @@ export class CaptureSession {
     this.failures = 0;this.canAutoRecover=true;this.healthySince=null;this.recovering=false;this.muted=false;
     this.update({
       phase: "starting",ocrStatus:"initializing",source:undefined,modelStage:undefined,
-      text: "",
+      text: "",scriptWarning:"",recognitionEvidence:undefined,
       error: "",
       notice: "请选择有权共享的英文字幕画面。",
       accepted: 0,observation:undefined,ocrMs:undefined,
@@ -345,11 +348,11 @@ export class CaptureSession {
             const locateStart=performance.now(),located=await this.worker.recognize(scan.image,true);timing.locateMs+=performance.now()-locateStart;
             if(!current())return;
             if(index===0){this.locationSignature=scan.signature??'';this.lastLocateAt=started;}
-            candidates.push(...(located.lines??[]).map(line=>({...line,visualScore:scan.pixels?subtitleContrast(scan.pixels,scan.image.width,scan.image.height,line):undefined,x:search.x+line.x*search.width/100,y:search.y+line.y*search.height/100,width:line.width*search.width/100,height:line.height*search.height/100})).filter(isSubtitleLine));
-            if(this.locator.status().locked&&candidates.some(line=>line.y+line.height/2>=this.region.y&&line.y+line.height/2<=this.region.y+this.region.height))break;
+            candidates.push(...(located.lines??[]).map(line=>({...line,visualScore:scan.pixels?subtitleContrast(scan.pixels,scan.image.width,scan.image.height,line):undefined,x:search.x+line.x*search.width/100,y:search.y+line.y*search.height/100,width:line.width*search.width/100,height:line.height*search.height/100})));
+            if(this.locator.status().locked&&candidates.some(line=>isSubtitleLine(line)&&line.y+line.height/2>=this.region.y&&line.y+line.height/2<=this.region.y+this.region.height))break;
           }finally{scan.image.width=0;scan.image.height=0;}
         }
-        if(candidates.length){const region=this.locator.update(candidates)??this.locator.provisional();
+        if(candidates.some(isSubtitleLine)){const region=this.locator.update(candidates)??this.locator.provisional();
           if(region){this.region=region;this.update({region,trackingNotice:this.locator.status().locked?'字幕区域已锁定；手动拖动可停止跟踪。':'发现字幕候选，正在确认；可手动调整。'});}
         }else if(started-this.lastLocateAt<500){this.locator.update([]);this.update({trackingNotice:'未找到可靠字幕；请核对预览或手动框选。'});}
       }
@@ -367,7 +370,7 @@ export class CaptureSession {
         return;
       }
       const regionKey=JSON.stringify(this.region),cached=this.cached;
-      let result:{text:string;confidence:number};
+      let result:OcrText;
       if(frame.signature&&cached&&frame.signature===cached.signature&&regionKey===cached.region&&sampledAt-cached.at<4000){result=cached.result;timing.reused=true;}
       else{const ocrStart=performance.now();result=await this.worker.recognize(image);timing.ocrMs=performance.now()-ocrStart;
        if(current())this.cached=frame.signature?{signature:frame.signature,region:regionKey,at:sampledAt,result}:null;
@@ -384,9 +387,9 @@ export class CaptureSession {
         this.healthySince ??= now;
         if (now - this.healthySince >= OCR_RECOVERY_HEALTH_MS) this.canAutoRecover = true;
       }
-      this.update({ocrMs:timing.locateMs+timing.ocrMs});
+      this.update({ocrMs:timing.locateMs+timing.ocrMs,recognitionEvidence:result.excludedLines?.length?{raw:(result.rawText??result.text).slice(0,600),excludedLines:result.excludedLines.map(line=>line.slice(0,600)).slice(0,12)}:undefined,scriptWarning:result.excludedLines?.length?"部分低置信文字已暂缓收录，请核对识别区域。":""});
       this.failures = 0;
-      if (/SENTENCEDOCK[_ -]CAPTURE[_ -]GUARD|SENTENCEDOCK[\s·-]+LOCAL[\s·-]+LEARNING/i.test(result.text)) {
+      if (/SENTENCEDOCK[_ -]CAPTURE[_ -]GUARD|SENTENCEDOCK[\s·-]+LOCAL[\s·-]+LEARNING/i.test(result.rawText??result.text)) {
         await this.stopWithError("检测到自身网页递归画面，请改选视频标签页，或将 SentenceDock 移出共享区域。");
         return;
       }
@@ -398,7 +401,7 @@ export class CaptureSession {
         });
         return;
       }
-      this.update({observation:{raw:result.text.slice(0,600),text,confidence:result.confidence,time:sampledAt,sequence:++this.observationSequence}});
+      this.update({observation:{raw:(result.rawText??result.text).slice(0,600),text,confidence:result.confidence,time:sampledAt,sequence:++this.observationSequence}});
       const key = text.toLowerCase().replace(/[^a-z0-9]/g, "");
       if (key !== this.lastKey) {
         confirmSoon=!!frame.signature&&timing.ocrMs<400;

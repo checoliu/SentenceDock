@@ -1,3 +1,4 @@
+import {filterOcrLines} from './ocr-lines';
 // Dedicated local, self-authored Canvas fixture. Never captures desktop/video or persists frames.
 import {useEffect} from 'react';
 import {playSpeech,stopSpeech,useSpeech,speechCacheStats} from './speech/player';
@@ -25,7 +26,7 @@ const observed=new Set<string>();new MutationObserver(()=>{document.querySelecto
 let refresh=setInterval(()=>ctx.drawImage(canvas,0,0),200);window.addEventListener('pagehide',()=>{clearInterval(refresh);streams.forEach(s=>s.getTracks().forEach(t=>t.stop()));},{once:true});
 let speechSnapshot:ReturnType<typeof useSpeech>|undefined;
 function SpeechProbe(){const state=useSpeech();useEffect(()=>{speechSnapshot=state;},[state]);return null;}
-(window as any).__subtitleBench={data,draw,speak:playSpeech,stopSpeech,speech:()=>speechSnapshot,speechCacheStats,frame:()=>canvas.toDataURL('image/png'),profiles:()=>[...sessions].map(s=>s.profile()),textProfiles:()=>[...histories].map(h=>({samples:h.profile(),trace:h.trace()})),states:()=>[...sessions].map(s=>s.state),crash:()=>{hosts.at(-1)?.terminate();hosts.at(-1)?.dispatchEvent(new Event('error'));},tracks:()=>streams.map(s=>s.getTracks().map(t=>t.readyState))};
+(window as any).__subtitleBench={filterLines:filterOcrLines,data,draw,speak:playSpeech,stopSpeech,speech:()=>speechSnapshot,speechCacheStats,frame:()=>canvas.toDataURL('image/png'),profiles:()=>[...sessions].map(s=>s.profile()),textProfiles:()=>[...histories].map(h=>({samples:h.profile(),trace:h.trace()})),states:()=>[...sessions].map(s=>s.state),crash:()=>{hosts.at(-1)?.terminate();hosts.at(-1)?.dispatchEvent(new Event('error'));},tracks:()=>streams.map(s=>s.getTracks().map(t=>t.readyState))};
 createRoot(document.getElementById('root')!).render(<><App/><SpeechProbe/></>);
 
 import "./brand.css";

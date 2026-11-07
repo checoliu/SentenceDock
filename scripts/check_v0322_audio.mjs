@@ -62,7 +62,7 @@ await context.route('**/*',async route=>{
 });
 await context.addInitScript(({origin,profile})=>{
   if(location.origin!==origin)return;
-  window.__speechQA={requests:[],replies:[],starts:[],clicks:[],resumes:[],pcm:null,cacheOps:[],longTasks:[]};
+  window.__speechQA={requests:[],replies:[],starts:[],ends:[],clicks:[],resumes:[],pcm:null,cacheOps:[],longTasks:[]};
   if(profile){
     new PerformanceObserver(list=>window.__speechQA.longTasks.push(...list.getEntries().map(e=>e.duration))).observe({type:'longtask',buffered:true});
     for(const operation of ['get','getAll','delete']){
@@ -98,7 +98,7 @@ await context.addInitScript(({origin,profile})=>{
   };
   document.addEventListener('click',e=>{
     const el=e.target.closest?.('button');
-    if(el?.matches('.accent-play')||el?.textContent==='播放并计时')window.__speechQA.clicks.push(performance.now());
+    if(el?.matches('.accent-play, .pronunciation .speech-actions button[aria-label]')||el?.textContent==='播放并计时')window.__speechQA.clicks.push(performance.now());
   },true);
   const resume=AudioContext.prototype.resume;
   AudioContext.prototype.resume=async function(...args){
@@ -112,6 +112,8 @@ await context.addInitScript(({origin,profile})=>{
   AudioBufferSourceNode.prototype.start=function(...args){
     const value=start.apply(this,args);
     window.__speechQA.starts.push({at:performance.now(),offset:args[1]||0,sampleRate:this.buffer.sampleRate,state:this.context.state,running:window.__speechQA.running});
+    const scheduledAt=window.__speechQA.starts.at(-1).at;
+    this.addEventListener('ended',()=>window.__speechQA.ends.push({scheduledAt,at:performance.now()}),{once:true});
     window.__speechQA.pcm=this.buffer.getChannelData(0).slice();
     return value;
   };
@@ -175,7 +177,7 @@ async function play(p,control,{id,word,voice,clip=false,child=false}){
     assert.ok(onnxStart>=actual.jobs[0].at-0.5&&onnxEnd>=onnxStart&&onnxEnd<=actual.replies[0].at+0.5,id+' ONNX chronology');
   }
   const rec={id,word,voice,digest,measurement:child?'harness-dispatch-to-start':'click-event-to-start',samples:actual.frames,peak:actual.peak,sampleRate:actual.start.sampleRate,
-    clickToStartMs:actual.start.at-actual.firstClick,firstClickToStartMs:actual.start.at-(prepare?actual.preparationClick:actual.firstClick),
+    playbackOffsetSeconds:actual.start.offset,clickToStartMs:actual.start.at-actual.firstClick,firstClickToStartMs:actual.start.at-(prepare?actual.preparationClick:actual.firstClick),
     timeline:{clickAt:prepare?actual.preparationClick:actual.firstClick,workerRequestAt:actual.jobs[0]?.at,
       onnxStartAt:onnxStart,onnxEndAt:onnxEnd,pcmReplyAt:actual.replies[0]?.at,scheduledAt:actual.start.at,audioContextRunningAt:actual.start.running.at,
       previousAudioContextState:actual.start.running.before,resumes:actual.resumes,inferenceMs:actual.replies[0]?.workerTimings?.inferenceMs},
@@ -746,10 +748,185 @@ async function checkStartupProfile(){
   await page.screenshot({path:out+'/startup-profile.png'});
 }
 
+async function checkRealWorld(){
+ const fixtureBytes=await readFile('docs/v0337/scenarios.json');
+ const fixture=JSON.parse(fixtureBytes);
+ assert.equal(createHash('sha256').update(fixtureBytes).digest('hex'),(await readFile('docs/v0337/frozen.sha256','utf8')).split(/\s+/)[0]);
+ const expected=JSON.parse(await readFile(process.env.SD_QA_REAL_CONTEXT));
+ assert.equal(fixture.contextSamples.length,24);assert.equal(new Set(fixture.contextSamples.map(row=>row.id)).size,24);
+ assert.deepEqual(fixture.contextSamples.map(({id,word,kind,evidence,sentence})=>({id,word,kind,evidence,sentence})),expected.rows.map(({id,word,kind,evidence,sentence})=>({id,word,kind,evidence,sentence})));
+ report.real={article:[],contexts:[],audio:[],evaluationScope:'Functional UI/audio/data assertions only; not linguistic or human-listening certification.',semanticQualityGate:'not-passed: developer review documents 9 unsuitable contextual first meanings in the 24-case set',humanListening:'pending'};
+ await page.goto(base+'/ocr-benchmark.html');
+ await page.locator('#source-title').fill(fixture.article.title);
+ await page.locator('#source-text').fill(fixture.article.text);
+ await button(page,'开始阅读').click();
+ const open=async(control,word)=>{
+  await control.click();await page.locator('.reading-mini-card .mini-meaning').first().waitFor();
+  const mini=await page.locator('.reading-mini-card .mini-meaning').first().innerText();
+  await button(page,'展开完整词卡').click();
+  await page.locator('.core-meanings li').first().waitFor();
+  await page.waitForFunction(()=>document.querySelectorAll('.accent-play').length===2&&!document.querySelector('.accent-pair')?.textContent.includes('正在读取音标'));
+  assert.equal(await page.locator('.full-word-card h2').innerText(),word);
+  return {mini,surface:word,first:await page.locator('.core-meanings li').first().innerText(),accentText:await page.locator('.accent-play').allTextContents(),core:await page.locator('.core-meanings').innerText(),example:await page.locator('.primary-example blockquote').innerText(),ipa:await page.locator('.accent-play .ipa-reading').allTextContents(),reading:await page.locator('.accent-play').evaluateAll(nodes=>nodes.map(el=>({state:el.dataset.pronunciationState,mode:el.dataset.speechMode})))};
+ };
+ for(const word of fixture.article.targets){
+  const control=button(page,'学习单词 '+word).first();
+  const view=await open(control,word);report.real.article.push({word,...view});
+  if(word==='bank'){
+   report.real.audio.push(await play(page,page.getByRole('button',{name:/bank 的美音$/}),{id:'article-bank',word,voice:'af_heart',clip:true}));
+   await page.evaluate(()=>window.__subtitleBench.stopSpeech());
+   for(const width of [320,390,768,1100,1440]){
+    await page.setViewportSize({width,height:980});
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    await page.waitForTimeout(100);
+    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert.equal(overflow,false);
+    await page.screenshot({path:out+'/article-bank-'+width+'.png'});
+   }
+   await page.setViewportSize({width:1440,height:980});
+   await page.locator('.more-learning > summary').click();await page.locator('.manual-notes > summary').click();
+   await page.locator('#meaning').fill('手动学习笔记：本段的 bank 指河岸，保留这条个人记录。');
+   await button(page,'收藏到词库').focus();await page.keyboard.press('Enter');await button(page,'保存修改').waitFor();
+   await page.waitForFunction(()=>!document.querySelector('.word-card-footer button')?.disabled);
+   assert.equal(await button(page,'保存修改').evaluate(el=>el===document.activeElement),true);
+  }
+  await button(page,'关闭单词卡片').click();
+ }
+ const articleSentence=fixture.article.text.split('\n\n').at(-1);
+ await open(button(page,'学习单词 went'), 'went');
+ await page.locator('.more-learning > summary').click();
+ report.real.sentenceAudio=[];
+ for(const [accent,voice] of [['us','af_heart'],['gb','bf_emma']]){
+  await page.getByRole('combobox',{name:'句子口音',exact:true}).selectOption(accent);
+  const control=page.locator('.more-learning .pronunciation .speech-actions button[aria-label]').first();
+  const before=await page.evaluate(()=>({at:performance.now(),jobs:window.__speechQA.requests.length}));
+  if(/^准备 /.test(await control.getAttribute('aria-label'))){await control.click();}
+  await control.locator('xpath=.').evaluate(el=>el.scrollIntoView({block:'nearest'}));
+  await page.waitForFunction(()=>document.querySelector('.more-learning .pronunciation .speech-actions button[aria-label]')?.getAttribute('data-audio-ready')==='true',null,{timeout:90000});
+  const preparation=await page.evaluate(from=>({ms:performance.now()-from.at,jobs:window.__speechQA.requests.slice(from.jobs)}),before);
+  if(preparation.jobs.length){assert.equal(preparation.jobs.length,1);assert.equal(preparation.jobs[0].text,articleSentence);assert.equal(preparation.jobs[0].voice,voice);assert.equal(preparation.jobs[0].phonemes,undefined);}
+  const audio=await play(page,control,{id:'article-sentence',word:articleSentence,voice,clip:true});
+  assert.deepEqual(audio.newJobs,[],'prepared complete sentence must not infer on play');
+  await page.waitForFunction(()=>window.__subtitleBench.speech()?.phase==='idle'&&window.__subtitleBench.speech()?.activeText==='',null,{timeout:30000});
+  const endedAt=await page.evaluate(()=>performance.now());
+  const actualEnd=await page.evaluate(at=>window.__speechQA.ends.find(end=>end.scheduledAt===at),audio.timeline.scheduledAt);
+  const durationMs=(audio.samples/audio.sampleRate-audio.playbackOffsetSeconds)*1000;
+  const sentenceResult={accent,preparation,audio,endedAt,actualEnd,durationMs};
+  report.real.sentenceAudio.push(sentenceResult);
+  assert.ok(actualEnd&&actualEnd.at-audio.timeline.scheduledAt>=durationMs-150,'full sentence must reach natural end before accent switch');
+  sentenceResult.naturalEndObserved=true;
+ }
+ await page.getByRole('combobox',{name:'句子口音',exact:true}).selectOption('us');
+ await button(page,'关闭单词卡片').click();
+ await page.screenshot({path:out+'/article.png'});
+ await page.reload();await button(page,'我的词库').click();
+ await page.getByText('手动学习笔记：本段的 bank 指河岸，保留这条个人记录。',{exact:true}).waitFor();
+ report.real.articlePersisted=true;
+ await button(page,'阅读空间').click();await button(page,'新建材料').click();
+ await page.locator('#source-title').fill('独立语境场景 V0.3.37');
+ await page.locator('#source-text').fill(fixture.contextSamples.map(row=>row.sentence).join(' '));await button(page,'开始阅读').click();
+ for(const [index,sample] of fixture.contextSamples.entries()){
+  const row=page.locator('.sentence-row').filter({hasText:sample.sentence});
+  await row.waitFor({timeout:20000});
+  assert.equal(await row.count(),1,sample.id+' sentence row');
+  const token=row.getByRole('button',{name:new RegExp('^学习单词 '+sample.word+'$','i')}).first();
+  const surface=await token.innerText();
+  const view=await open(token,surface);
+  const reference=expected.rows.find(r=>r.id===sample.id);
+  assert.ok(reference);
+  if(reference.display){assert.ok(view.first.includes(reference.display),sample.id+' shared first concept');
+   if(sample.word==='bank')assert.ok(view.mini.includes('手动学习笔记：本段的 bank 指河岸，保留这条个人记录。'));
+   else assert.ok(view.mini.includes(reference.display),sample.id+' automatic mini concept');
+  }
+  assert.equal(view.example,sample.sentence,sample.id+' original source sentence');
+  for(const [i,accent] of ['us','gb'].entries()){
+   assert.equal(view.reading[i].state,reference.reading?.status??'unconfirmed',sample.id+' pronunciation state');
+   assert.equal(view.reading[i].mode,reference.phonemes[accent]?'contextual':'standalone',sample.id+' actual phoneme mode');
+  }
+  if(reference.reading?.status==='matched')assert.deepEqual(view.ipa,['us','gb'].map(accent=>reference.reading[accent]?.ipa).filter(Boolean),sample.id+' selected IPA');
+  report.real.contexts.push({...sample,...view,baselineEvidenceClass:reference.outcome,manualPriority:sample.word==='bank'});
+  if(index<4){
+   for(const [accent,voice] of accents){
+    const control=page.getByRole('button',{name:new RegExp(sample.word+' 的'+accent+'$')});
+    const record=await play(page,control,{id:'new-'+sample.id,word:sample.word,voice,clip:true});
+    const phonemes=reference.phonemes[voice.startsWith('a')?'us':'gb'];
+    if(record.newJobs.length){
+     assert.equal(record.newJobs.length,1);assert.equal(record.newJobs[0].text,sample.word);assert.equal(record.newJobs[0].voice,voice);assert.equal(record.newJobs[0].phonemes,phonemes??undefined);
+    }else{
+     const prior=report.real.audio.find(row=>row.word===sample.word&&row.voice===voice&&(row.newJobs[0]?.phonemes??null)===(phonemes??null));
+     assert.ok(prior,sample.id+' prior matching audio identity');assert.equal(record.digest,prior.digest,sample.id+' cached audio identity');
+    }
+    report.real.audio.push(record);
+   }
+  }
+  await button(page,'关闭单词卡片').click();
+ }
+ const sentence=fixture.contextSamples[1].sentence;
+ await page.evaluate(sentence=>window.__subtitleBench.draw(sentence),sentence);
+ await button(page,'字幕学习').click();await button(page,'开始共享画面').click();
+ await page.waitForFunction(s=>document.querySelector('.capture-caption')?.textContent===s,sentence,{timeout:25000});
+ await page.screenshot({path:out+'/new-ocr.png'});
+ const created=context.waitForEvent('page');await button(page,'开启独立悬浮窗').click();const pip=await created;
+ await pip.setViewportSize({width:420,height:500});
+ report.real.pipLayout={width:420,height:500,scope:'Explicit headless test viewport; native macOS window size/always-on-top not verified.'};
+ await button(pip,'展开独立悬浮窗').click();await button(pip,'学习字幕单词 read').click();
+ await pip.locator('.mini-audio > summary').click();
+ await pip.waitForFunction(()=>document.querySelectorAll('.accent-play[data-speech-mode=contextual] .ipa-reading').length===2);
+ const audio=await play(page,us(pip),{id:'new-pip-read',word:'read',voice:'af_heart',child:true});
+ const equivalent=report.real.audio.find(r=>r.id==='new-02'&&r.voice==='af_heart');assert.equal(audio.digest,equivalent.digest);assert.deepEqual(audio.newJobs,[]);
+ report.real.audio.push(audio);
+ await button(pip,'收藏单词').click();await button(pip,'已收藏').waitFor();
+ await pip.screenshot({path:out+'/new-pip.png'});
+ await button(pip,'关闭悬浮窗词卡').click();
+ await button(pip,'学习字幕单词 report').click();await pip.locator('.mini-audio > summary').click();
+ const reportAudio=pip.getByRole('button',{name:/report 的美音$/});
+ const speechFrom=await page.evaluate(()=>({at:performance.now(),jobs:window.__speechQA.requests.length}));
+ await reportAudio.click();
+ await page.evaluate(()=>{
+  let n=0;window.__concurrentTimer=setInterval(()=>window.__subtitleBench.draw(++n%2?'The report is waiting on the desk.':'Please keep the report beside the window.'),250);
+ });
+ await pip.waitForFunction(()=>document.querySelector('.accent-play[aria-label*="report 的美音"]')?.getAttribute('data-audio-ready')==='true',{},{timeout:25000});
+ await page.evaluate(()=>clearInterval(window.__concurrentTimer));
+ const work=await page.evaluate(from=>({requests:window.__speechQA.requests.slice(from.jobs),replies:window.__speechQA.replies.filter(r=>r.at>=from.at),ocr:window.__subtitleBench.data.jobs.filter(j=>j.at+j.ms>=from.at&&['locate','recognize'].includes(j.action))}),speechFrom);
+ assert.equal(work.requests.length,1);assert.equal(work.requests[0].text,'report');
+ const inference=work.replies.find(r=>r.id===work.requests[0].id)?.workerTimings;
+ assert.ok(inference);const start=inference.inferenceStartedAt- await page.evaluate(()=>performance.timeOrigin),end=inference.inferenceFinishedAt-await page.evaluate(()=>performance.timeOrigin);
+ const overlapping=work.ocr.filter(j=>j.at<=end&&j.at+j.ms>=start);
+ assert.ok(overlapping.length,'actual OCR jobs must overlap new speech inference');
+ report.real.concurrent={...work,overlapping,inferenceMs:inference.inferenceMs};
+ report.real.audio.push(await play(page,reportAudio,{id:'new-pip-report',word:'report',voice:'af_heart',child:true}));
+ await page.evaluate(sentence=>window.__subtitleBench.draw(sentence),sentence);
+ await page.waitForFunction(s=>document.querySelector('.capture-caption')?.textContent===s,sentence,{timeout:15000});
+ await button(pip,'关闭悬浮窗词卡').click();
+ const closed=pip.waitForEvent('close');await button(pip,'关闭独立悬浮窗').click();await closed;
+ await button(page,'停止共享').click();await page.reload();await button(page,'我的词库').click();
+ await button(page,'read').waitFor();report.real.pipPersisted=true;
+ await button(page,'每日复习').click();
+ await button(page,'查看我的释义').click();await page.getByText('手动学习笔记：本段的 bank 指河岸，保留这条个人记录。',{exact:true}).waitFor();
+ await page.getByRole('button',{name:/基本记住/}).click();
+ await button(page,'查看我的释义').click();await page.getByRole('button',{name:/基本记住/}).click();
+ await page.getByText('暂无到期复习',{exact:true}).waitFor();report.real.reviewed=2;
+ await button(page,'数据与设置').click();const downloading=page.waitForEvent('download');await button(page,'导出学习数据').click();
+ const backup=JSON.parse(await readFile(await (await downloading).path(),'utf8'));
+ assert.equal(backup.words.length,2);assert.equal(backup.words.find(w=>w.original==='bank').meaningOrigin,'manual');assert.equal(backup.words.find(w=>w.original==='bank').meaning,'手动学习笔记：本段的 bank 指河岸，保留这条个人记录。');
+ assert.equal(backup.words.find(w=>w.original==='read').sentence,sentence);
+ assert.ok(backup.words.every(word=>word.reviews===1));
+ const bank=backup.words.find(word=>word.original==='bank');assert.equal(bank.sentence,report.real.article.find(row=>row.word==='bank').example);assert.equal(bank.sourceTitle,fixture.article.title);
+ const upload=page.locator('input[type=file][accept=".json,application/json"]');
+ await upload.setInputFiles({name:'scenario-backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
+ await button(page,'确认合并导入').click();await page.getByRole('heading',{name:'备份已校验，等待你确认'}).waitFor({state:'hidden'});
+ const downloadedAgain=page.waitForEvent('download');await button(page,'导出学习数据').click();
+ const merged=JSON.parse(await readFile(await (await downloadedAgain).path(),'utf8'));
+ const preserved=data=>data.words.map(({id,meaning,meaningOrigin,sentence,sourceTitle,reviews})=>({id,meaning,meaningOrigin,sentence,sourceTitle,reviews})).sort((a,b)=>a.id.localeCompare(b.id));
+ assert.deepEqual(preserved(merged),preserved(backup));assert.equal(merged.documents.length,backup.documents.length);
+ report.real.backup={documents:backup.documents.length,words:backup.words.length,idempotentMerge:true,postMergeFieldsVerified:true,missingDataRestoreTested:false,reviewCounts:backup.words.map(w=>w.reviews)};
+}
+
 try {
   await mkdir(out+'/audio',{recursive:true});
   await seedModel();
-  if(process.env.SD_QA_STARTUP_PROFILE){
+  if(process.env.SD_QA_REAL_CONTEXT){
+    await checkRealWorld();
+  }else if(process.env.SD_QA_STARTUP_PROFILE){
     await checkStartupProfile();
   }else if(profile&&process.env.SD_QA_PROFILE_ONLY){
     await checkSpeechProfile();

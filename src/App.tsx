@@ -253,7 +253,7 @@ export default function App() {
             <span>数据与设置</span>
           </button>
           <div className="sidebar-version">
-            <i /> 本地优先 <span>V0.3.36</span>
+            <i /> 本地优先 <span>V0.3.37</span>
           </div>
         </div>
       </aside>

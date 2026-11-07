@@ -1,0 +1,40 @@
+Apple M4
+17179869184
+
+
+> sentence-dock@0.3.37 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+Not implemented: Window's scrollTo() method
+
+ Test Files  135 passed (135)
+      Tests  1188 passed (1188)
+   Start at  16:41:01
+   Duration  17.54s (transform 3.11s, setup 0ms, import 61.14s, tests 59.83s, environment 20.16s)
+
+
+
+> sentence-dock@0.3.37 typecheck
+> tsc --noEmit && tsc --noEmit -p tsconfig.speech.json
+
+
+BBvTN5pS.js                        2.67 kB │ gzip:     1.46 kB
+dist/assets/ocr-benchmark-DxIjNpZ3.js                       3.62 kB │ gzip:     1.82 kB
+dist/assets/captureTest-BSgYNJZf.js                         4.85 kB │ gzip:     2.52 kB
+dist/assets/speechLab-oHYgFWDQ.js                           5.98 kB │ gzip:     2.79 kB
+dist/assets/SpeechSettings-CHmA7ymI.js                      8.65 kB │ gzip:     3.47 kB
+dist/assets/dictionaryAudit-C6ZFc49f.js                    14.76 kB │ gzip:     6.10 kB
+dist/assets/DisclosureSummary-CSVqS1q4.js                  15.73 kB │ gzip:     5.08 kB
+dist/assets/ai-lab-Ddn58cSN.js                             23.21 kB │ gzip:    10.16 kB
+dist/assets/capture-browser-BE3pbDgQ.js                    24.02 kB │ gzip:     9.04 kB
+dist/assets/word-details-o79fzQZB.js                       32.68 kB │ gzip:    10.15 kB
+dist/assets/aiLab-D4XUU-BH.js                              40.85 kB │ gzip:    15.68 kB
+dist/assets/word-card-CfWLwD-_.js                          43.57 kB │ gzip:    14.84 kB
+dist/assets/chinese-Dy-WRlQV.js                           107.86 kB │ gzip:    54.59 kB
+dist/assets/subtitle-reading-D9M2f4oE.js                  109.55 kB │ gzip:    36.60 kB
+dist/assets/styles-DN7zgppb.js                            246.81 kB │ gzip:    78.44 kB
+dist/assets/dictionary-C7o-jw7o.js                        272.70 kB │ gzip:    47.59 kB
+✓ built in 3.07s

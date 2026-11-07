@@ -1,0 +1,749 @@
+{
+  "phase": "before",
+  "total": 24,
+  "counts": {
+    "correct-certain": 2,
+    "correct-display-only": 3,
+    "retained-candidate": 4,
+    "wrong-certainty": 0,
+    "insufficient-evidence": 14,
+    "unverified-display": 1
+  },
+  "rows": [
+    {
+      "id": "01",
+      "word": "read",
+      "kind": "reading",
+      "evidence": "read-modal",
+      "sentence": "My sister will read the schedule tomorrow.",
+      "outcome": "insufficient-evidence",
+      "display": "看；读；阅读",
+      "pos": "verb",
+      "sourceIdentities": [
+        "{\"gloss\":\"看；读；阅读\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:00625119-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"interpret something that is written or printed\",\"sourceSynset\":\"00625119-v\",\"sourceTerms\":[\"看\",\"读\",\"阅读\"],\"taggedCount\":115,\"tags\":[],\"topics\":[],\"word\":\"read\"}",
+        "{\"gloss\":\"阅读, 读, 看\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:00625119-v\",\"sourceGloss\":\"阅读, 读, 看\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:read:verb:1\",\"sourceSense\":\"interpret something that is written or printed\",\"tags\":[],\"topics\":[],\"word\":\"read\"}"
+      ],
+      "reading": {
+        "status": "uncertain"
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "6527a6f5a491d0dfbf64b5086acca83af89f91fd18461992165f8d9274674084",
+      "source": "c42aa7d7c77d995215aa4030f1753cad51a3fe93c34b0e230a03cff2bbd6e584",
+      "links": "8aba1470a2f1bacb50dcfe84cf100db3bfd7032d83620e8311618fa18b93765a",
+      "ipa": "617d57807a004bf1d0fd81caaf0083a748ec4db1562bec97a5738eeef23d2845",
+      "manual": "保留手寫",
+      "neutral": "52afd903d581286faf5c8cf77c44edfd02c7b42bd4a8018b5b8ad3accfdb63bf"
+    },
+    {
+      "id": "02",
+      "word": "read",
+      "kind": "reading",
+      "evidence": "read-perfect",
+      "sentence": "She has already read the final report.",
+      "outcome": "correct-certain",
+      "display": "看；读；阅读",
+      "pos": "verb",
+      "sourceIdentities": [
+        "{\"gloss\":\"看；读；阅读\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:00625119-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"interpret something that is written or printed\",\"sourceSynset\":\"00625119-v\",\"sourceTerms\":[\"看\",\"读\",\"阅读\"],\"taggedCount\":115,\"tags\":[],\"topics\":[],\"word\":\"read\"}",
+        "{\"gloss\":\"阅读, 读, 看\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:00625119-v\",\"sourceGloss\":\"阅读, 读, 看\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:read:verb:1\",\"sourceSense\":\"interpret something that is written or printed\",\"tags\":[],\"topics\":[],\"word\":\"read\"}"
+      ],
+      "reading": {
+        "status": "matched",
+        "us": {
+          "word": "read",
+          "pos": "verb",
+          "ipa": "/ɹɛd/",
+          "accent": "us",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/r/re/read.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Canada",
+            "General-American",
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "0b0b0a30545854cf10bd",
+          "reading": "simple past and past participle of read"
+        },
+        "gb": {
+          "word": "read",
+          "pos": "verb",
+          "ipa": "/ɹɛd/",
+          "accent": "gb",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/r/re/read.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Canada",
+            "General-American",
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "a6e0ef98c598bd6d083f",
+          "reading": "simple past and past participle of read"
+        }
+      },
+      "phonemes": {
+        "us": "ɹˈɛd",
+        "gb": "ɹˈɛd"
+      },
+      "raw": "6527a6f5a491d0dfbf64b5086acca83af89f91fd18461992165f8d9274674084",
+      "source": "c42aa7d7c77d995215aa4030f1753cad51a3fe93c34b0e230a03cff2bbd6e584",
+      "links": "8aba1470a2f1bacb50dcfe84cf100db3bfd7032d83620e8311618fa18b93765a",
+      "ipa": "617d57807a004bf1d0fd81caaf0083a748ec4db1562bec97a5738eeef23d2845",
+      "manual": "保留手寫",
+      "neutral": "52afd903d581286faf5c8cf77c44edfd02c7b42bd4a8018b5b8ad3accfdb63bf"
+    },
+    {
+      "id": "03",
+      "word": "record",
+      "kind": "reading",
+      "evidence": "record-verb",
+      "sentence": "Please record the number before you leave.",
+      "outcome": "insufficient-evidence",
+      "display": "最高纪录",
+      "pos": "noun",
+      "sourceIdentities": [
+        "{\"gloss\":\"最高纪录\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:13596986-n\",\"sourceGloss\":\"最高纪录\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:1\",\"sourceSense\":\"the number of wins versus losses and ties a team has had\",\"tags\":[],\"topics\":[],\"word\":\"record\"}",
+        "{\"gloss\":\"最高纪录\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:13596986-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":3,\"sourceSense\":\"the number of wins versus losses and ties a team has had\",\"sourceSynset\":\"13596986-n\",\"sourceTerms\":[\"最高纪录\"],\"taggedCount\":7,\"tags\":[],\"topics\":[],\"word\":\"record\"}"
+      ],
+      "reading": {
+        "status": "uncertain"
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "d129218c850b4472c2490424cedb77b5857e11b35cb5f7d619033e9b103ebda2",
+      "source": "d71da7a0d99ff8b34812bf5e97259c4c254b4d01b85d28a326e42c314ba47baf",
+      "links": "b091f880d4ce71c42bb749848e73d15f7cfc869fec52853301328c65952e63c3",
+      "ipa": "8cc6eca950850d28ddf6e34fb8a28ca7434f834354e6d242e0da3307dd82ff2f",
+      "manual": "保留手寫",
+      "neutral": "94c93f258007a7ff2c39be61cf766cd6a124d64bb4170e648a9e72d54044af48"
+    },
+    {
+      "id": "04",
+      "word": "record",
+      "kind": "reading",
+      "evidence": "record-noun",
+      "sentence": "My brother bought a record at the market.",
+      "outcome": "insufficient-evidence",
+      "display": "最高纪录",
+      "pos": "noun",
+      "sourceIdentities": [
+        "{\"gloss\":\"最高纪录\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:13596986-n\",\"sourceGloss\":\"最高纪录\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:1\",\"sourceSense\":\"the number of wins versus losses and ties a team has had\",\"tags\":[],\"topics\":[],\"word\":\"record\"}",
+        "{\"gloss\":\"最高纪录\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:13596986-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":3,\"sourceSense\":\"the number of wins versus losses and ties a team has had\",\"sourceSynset\":\"13596986-n\",\"sourceTerms\":[\"最高纪录\"],\"taggedCount\":7,\"tags\":[],\"topics\":[],\"word\":\"record\"}"
+      ],
+      "reading": {
+        "status": "uncertain"
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "d129218c850b4472c2490424cedb77b5857e11b35cb5f7d619033e9b103ebda2",
+      "source": "d71da7a0d99ff8b34812bf5e97259c4c254b4d01b85d28a326e42c314ba47baf",
+      "links": "b091f880d4ce71c42bb749848e73d15f7cfc869fec52853301328c65952e63c3",
+      "ipa": "8cc6eca950850d28ddf6e34fb8a28ca7434f834354e6d242e0da3307dd82ff2f",
+      "manual": "保留手寫",
+      "neutral": "94c93f258007a7ff2c39be61cf766cd6a124d64bb4170e648a9e72d54044af48"
+    },
+    {
+      "id": "05",
+      "word": "lead",
+      "kind": "reading",
+      "evidence": "lead-metal",
+      "sentence": "The metal pipe contains lead.",
+      "outcome": "insufficient-evidence",
+      "display": "领先",
+      "pos": "noun",
+      "sourceIdentities": [
+        "{\"gloss\":\"领先\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:05157143-n\",\"sourceGloss\":\"领先\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:lead:noun:1\",\"sourceSense\":\"an advantage held by a competitor in a race\",\"tags\":[],\"topics\":[],\"word\":\"lead\"}",
+        "{\"gloss\":\"领先\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:05157143-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"an advantage held by a competitor in a race\",\"sourceSynset\":\"05157143-n\",\"sourceTerms\":[\"领先\"],\"taggedCount\":7,\"tags\":[],\"topics\":[],\"word\":\"lead\"}"
+      ],
+      "reading": {
+        "status": "uncertain"
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "789db6a422abb560458e93231ec01563f7c38dc51a6953124c73a1a851be220f",
+      "source": "ff9c26f6769db3cfb30bfe3820f2f2a49be4948aae80fd3b8637cbd28b97a11c",
+      "links": "3044e5d1eef18f5480fd66def069e7052a3e2c7cb4c47b0592af80f87426d8ab",
+      "ipa": "9654093d00971d8688697bf3e9fefaee5b5c38966afc262d95e6d3f53b75f3e5",
+      "manual": "保留手寫",
+      "neutral": "4e8928178417dd2574c3519ffc28bae36eac57bcbc4b16b4f1a8fa87c2de950f"
+    },
+    {
+      "id": "06",
+      "word": "lead",
+      "kind": "sense",
+      "evidence": "lead-guide",
+      "sentence": "The guide will lead the group outside.",
+      "outcome": "insufficient-evidence",
+      "display": "带领；引导；引路",
+      "pos": "verb",
+      "sourceIdentities": [
+        "{\"contextCues\":[\"somebody\",\"somewhere\",\"take\"],\"gloss\":\"带领；引导；引路\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01999798-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"take somebody somewhere\",\"sourceSynset\":\"01999798-v\",\"sourceTerms\":[\"带领\",\"引导\",\"引路\"],\"taggedCount\":40,\"tags\":[],\"topics\":[],\"word\":\"lead\"}",
+        "{\"contextCues\":[\"somebody\",\"somewhere\",\"take\"],\"gloss\":\"引路, 引导, 带领\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01999798-v\",\"sourceGloss\":\"引路, 引导, 带领\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:lead:verb:1\",\"sourceSense\":\"take somebody somewhere\",\"tags\":[],\"topics\":[],\"word\":\"lead\"}"
+      ],
+      "reading": {
+        "status": "uncertain"
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "789db6a422abb560458e93231ec01563f7c38dc51a6953124c73a1a851be220f",
+      "source": "ff9c26f6769db3cfb30bfe3820f2f2a49be4948aae80fd3b8637cbd28b97a11c",
+      "links": "3044e5d1eef18f5480fd66def069e7052a3e2c7cb4c47b0592af80f87426d8ab",
+      "ipa": "9654093d00971d8688697bf3e9fefaee5b5c38966afc262d95e6d3f53b75f3e5",
+      "manual": "保留手寫",
+      "neutral": "4e8928178417dd2574c3519ffc28bae36eac57bcbc4b16b4f1a8fa87c2de950f"
+    },
+    {
+      "id": "07",
+      "word": "wind",
+      "kind": "reading",
+      "evidence": "wind-clock",
+      "sentence": "Wind the small clock before dinner.",
+      "outcome": "insufficient-evidence",
+      "display": "气流；风",
+      "pos": "noun",
+      "sourceIdentities": [
+        "{\"gloss\":\"气流, 风\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:11525955-n\",\"sourceGloss\":\"气流, 风\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:wind:noun:1\",\"sourceSense\":\"air moving (sometimes with considerable force) from an area of high pressure to an area of low pressure\",\"tags\":[],\"topics\":[],\"word\":\"wind\"}",
+        "{\"gloss\":\"气流；风\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:11525955-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"air moving (sometimes with considerable force) from an area of high pressure to an area of low pressure\",\"sourceSynset\":\"11525955-n\",\"sourceTerms\":[\"气流\",\"风\"],\"taggedCount\":28,\"tags\":[],\"topics\":[],\"word\":\"wind\"}"
+      ],
+      "reading": {
+        "status": "uncertain"
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "9d1a6fe2031b2aa2f53abde04d98c38b13ff23e7dda6073ef5b624955be42ada",
+      "source": "d1a5efb7a7f3fc3a76b64d94467bd56aeb19633994dec187627b4a7dc16a4ff7",
+      "links": "a9e81b685eae64e3a0d8c2c7fb0c6c68fc8315a5b779629419094d3f760515e9",
+      "ipa": "0402b6035e5911c2ce519dd95eb54e0ff2ccf53ccd478e663fcd0b6f49fe63cf",
+      "manual": "保留手寫",
+      "neutral": "ebf9696bd16a2831d0ca8c023a13694652e126b97406d29a9d2ff28f5c3d97f3"
+    },
+    {
+      "id": "08",
+      "word": "wind",
+      "kind": "reading",
+      "evidence": "wind-air",
+      "sentence": "The wind blew across the empty field.",
+      "outcome": "insufficient-evidence",
+      "display": "气流；风",
+      "pos": "noun",
+      "sourceIdentities": [
+        "{\"gloss\":\"气流, 风\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:11525955-n\",\"sourceGloss\":\"气流, 风\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:wind:noun:1\",\"sourceSense\":\"air moving (sometimes with considerable force) from an area of high pressure to an area of low pressure\",\"tags\":[],\"topics\":[],\"word\":\"wind\"}",
+        "{\"gloss\":\"气流；风\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:11525955-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"air moving (sometimes with considerable force) from an area of high pressure to an area of low pressure\",\"sourceSynset\":\"11525955-n\",\"sourceTerms\":[\"气流\",\"风\"],\"taggedCount\":28,\"tags\":[],\"topics\":[],\"word\":\"wind\"}"
+      ],
+      "reading": {
+        "status": "uncertain"
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "9d1a6fe2031b2aa2f53abde04d98c38b13ff23e7dda6073ef5b624955be42ada",
+      "source": "d1a5efb7a7f3fc3a76b64d94467bd56aeb19633994dec187627b4a7dc16a4ff7",
+      "links": "a9e81b685eae64e3a0d8c2c7fb0c6c68fc8315a5b779629419094d3f760515e9",
+      "ipa": "0402b6035e5911c2ce519dd95eb54e0ff2ccf53ccd478e663fcd0b6f49fe63cf",
+      "manual": "保留手寫",
+      "neutral": "ebf9696bd16a2831d0ca8c023a13694652e126b97406d29a9d2ff28f5c3d97f3"
+    },
+    {
+      "id": "09",
+      "word": "present",
+      "kind": "reading",
+      "evidence": "present-verb",
+      "sentence": "She will present her work after lunch.",
+      "outcome": "correct-certain",
+      "display": "展出；展示；展览；演示；示范",
+      "pos": "verb",
+      "sourceIdentities": [
+        "{\"contextCues\":[\"audience\",\"exhibition\",\"give\"],\"gloss\":\"展出；展示；展览；演示；示范\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02148788-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"give an exhibition of to an interested audience\",\"sourceSynset\":\"02148788-v\",\"sourceTerms\":[\"展出\",\"展示\",\"展览\",\"演示\",\"示范\"],\"taggedCount\":40,\"tags\":[],\"topics\":[],\"word\":\"present\"}",
+        "{\"contextCues\":[\"audience\",\"exhibition\",\"give\"],\"gloss\":\"展览, 演示, 示范, 展出, 展示\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02148788-v\",\"sourceGloss\":\"展览, 演示, 示范, 展出, 展示\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:present:verb:1\",\"sourceSense\":\"give an exhibition of to an interested audience\",\"tags\":[],\"topics\":[],\"word\":\"present\"}"
+      ],
+      "reading": {
+        "status": "matched",
+        "us": {
+          "word": "present",
+          "pos": "verb",
+          "ipa": "/pɹɪˈzɛnt/",
+          "accent": "us",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/p/pr/present.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "General-American"
+          ],
+          "sourceRecord": "2da4917b7d946917e01c",
+          "reading": "To bring (someone) into the presence of (a person); to introduce formally.; To appear or represent oneself outwardly."
+        },
+        "gb": {
+          "word": "present",
+          "pos": "verb",
+          "ipa": "/pɹɪˈzɛnt/",
+          "accent": "gb",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/p/pr/present.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "f6272c95c0d308bef400",
+          "reading": "To bring (someone) into the presence of (a person); to introduce formally.; To appear or represent oneself outwardly."
+        }
+      },
+      "phonemes": {
+        "us": "pɹɪzˈɛnt",
+        "gb": "pɹɪzˈɛnt"
+      },
+      "raw": "8fc6f6dbefa69615bd26af648c943b0ffe6a0ea94f24ea89734c49ebba927648",
+      "source": "2a3073026a305db57b41d3f8f473b1d5e2146c17df08c7cbb1aacd222dbe3a8f",
+      "links": "130ffcd78d7acea4dd082306adb8605e6410f633e75f9daaa4cc1542e9c801af",
+      "ipa": "5c8226fb77c5d6f42e5261c764cbd304a2d25e88ccdd815cbce51c933994609f",
+      "manual": "保留手寫",
+      "neutral": "ed96027c50a605e94c80787f9135f57325cd136110e1e1150975ebe051960637"
+    },
+    {
+      "id": "10",
+      "word": "present",
+      "kind": "display",
+      "evidence": "present-gift",
+      "sentence": "The present was wrapped in green paper.",
+      "outcome": "unverified-display",
+      "display": "当今；现在；目前",
+      "pos": "noun",
+      "sourceIdentities": [
+        "{\"gloss\":\"当今；现在；目前\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:15119536-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"the period of time that is happening now; any continuous stretch of time including the moment of speech\",\"sourceSynset\":\"15119536-n\",\"sourceTerms\":[\"当今\",\"现在\",\"目前\"],\"taggedCount\":17,\"tags\":[],\"topics\":[],\"word\":\"present\"}",
+        "{\"gloss\":\"现在, 当今, 目前\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:15119536-n\",\"sourceGloss\":\"现在, 当今, 目前\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:present:noun:1\",\"sourceSense\":\"the period of time that is happening now; any continuous stretch of time including the moment of speech\",\"tags\":[],\"topics\":[],\"word\":\"present\"}"
+      ],
+      "reading": {
+        "status": "matched",
+        "us": {
+          "word": "present",
+          "pos": "noun",
+          "ipa": "/ˈpɹɛz.ənt/",
+          "accent": "us",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/p/pr/present.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Canada",
+            "General-American",
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "1168e0cd23a1f5721f57",
+          "reading": "The current moment or period of time.; The present tense."
+        },
+        "gb": {
+          "word": "present",
+          "pos": "noun",
+          "ipa": "/ˈpɹɛz.ənt/",
+          "accent": "gb",
+          "source": "en-wikt",
+          "sourceUrl": "https://kaikki.org/dictionary/English/meaning/p/pr/present.jsonl",
+          "license": "CC-BY-SA-4.0",
+          "tags": [
+            "Canada",
+            "General-American",
+            "Received-Pronunciation"
+          ],
+          "sourceRecord": "6216a3ed9f1656a48f01",
+          "reading": "The current moment or period of time.; The present tense."
+        }
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "8fc6f6dbefa69615bd26af648c943b0ffe6a0ea94f24ea89734c49ebba927648",
+      "source": "2a3073026a305db57b41d3f8f473b1d5e2146c17df08c7cbb1aacd222dbe3a8f",
+      "links": "130ffcd78d7acea4dd082306adb8605e6410f633e75f9daaa4cc1542e9c801af",
+      "ipa": "5c8226fb77c5d6f42e5261c764cbd304a2d25e88ccdd815cbce51c933994609f",
+      "manual": "保留手寫",
+      "neutral": "ed96027c50a605e94c80787f9135f57325cd136110e1e1150975ebe051960637"
+    },
+    {
+      "id": "11",
+      "word": "live",
+      "kind": "reading",
+      "evidence": "live-verb",
+      "sentence": "They live beside the river.",
+      "outcome": "insufficient-evidence",
+      "display": "住；居住于",
+      "pos": "verb",
+      "sourceIdentities": [
+        "{\"contextCues\":[\"inhabitant\"],\"gloss\":\"住；居住于\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02649830-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"inhabit or live in; be an inhabitant of\",\"sourceSynset\":\"02649830-v\",\"sourceTerms\":[\"住\",\"居住于\"],\"taggedCount\":129,\"tags\":[],\"topics\":[],\"word\":\"live\"}",
+        "{\"contextCues\":[\"inhabitant\"],\"gloss\":\"居住于, 住\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02649830-v\",\"sourceGloss\":\"居住于, 住\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:live:verb:1\",\"sourceSense\":\"inhabit or live in; be an inhabitant of\",\"tags\":[],\"topics\":[],\"word\":\"live\"}"
+      ],
+      "reading": {
+        "status": "uncertain"
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "29ec5160ff996b07f67f16d10c7a9de537c25ae3d8039be629f4637cb9873850",
+      "source": "cfe12b02109679555eb0a4c9ac5098d06f83eb28a360e53938b0a5417344efaf",
+      "links": "58a0d2242dc8a3e0f736e2bc01f0db4f4b34526a38b16bf8683d3ce03ceefec1",
+      "ipa": "f27ef223b293555384a46e345763ae53b255b658ce201d4e79cfc979e9efb33b",
+      "manual": "保留手寫",
+      "neutral": "46b5d18abce0ebcd81b98e0cfdf5dd319a7426d02c0e1d43bdd44211d780570b"
+    },
+    {
+      "id": "12",
+      "word": "close",
+      "kind": "reading",
+      "evidence": "close-door",
+      "sentence": "Please close the gate behind you.",
+      "outcome": "insufficient-evidence",
+      "display": "关；关上；关闭；闭",
+      "pos": "verb",
+      "sourceIdentities": [
+        "{\"contextCues\":[\"make\",\"move\",\"opening\",\"passage\"],\"gloss\":\"关上, 闭, 关, 关闭\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01345109-v\",\"sourceGloss\":\"关上, 闭, 关, 关闭\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:close:verb:1\",\"sourceSense\":\"move so that an opening or passage is obstructed; make shut\",\"tags\":[],\"topics\":[],\"word\":\"close\"}",
+        "{\"contextCues\":[\"make\",\"move\",\"opening\",\"passage\"],\"gloss\":\"关；关上；关闭；闭\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01345109-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"move so that an opening or passage is obstructed; make shut\",\"sourceSynset\":\"01345109-v\",\"sourceTerms\":[\"关\",\"关上\",\"关闭\",\"闭\"],\"taggedCount\":32,\"tags\":[],\"topics\":[],\"word\":\"close\"}"
+      ],
+      "reading": {
+        "status": "uncertain"
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "9ebe7ac9a0619029e0bff425e03032b9605351b953bd4a88bcf9531bdd58c3ba",
+      "source": "b44621f87549d99df752a5c19667b61ec6deff2715182eb2a608e295b9f9338f",
+      "links": "72c97837975e38997e12e4a31e270723486db9ca53b035b5f2e578dd41486547",
+      "ipa": "41edd8a9508ea74197170dba643f9f3a5b424bf7049aa35ea20d7ea0505ab139",
+      "manual": "保留手寫",
+      "neutral": "811b0708ac03155c28992e99f0a0b187807abd25ca962cedb8ddbdabc7f0215a"
+    },
+    {
+      "id": "13",
+      "word": "use",
+      "kind": "reading",
+      "evidence": "use-noun",
+      "sentence": "There is no use in waiting outside.",
+      "outcome": "insufficient-evidence",
+      "display": "用, 使用, 应用",
+      "pos": "verb",
+      "sourceIdentities": [
+        "{\"gloss\":\"用, 使用, 应用\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"用, 使用, 應用 /应用\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:use:verb:1\",\"sourceSense\":\"To employ; to apply; to utilize.\",\"tags\":[\"transitive\"],\"topics\":[],\"word\":\"use\"}"
+      ],
+      "reading": {
+        "status": "uncertain"
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "2297d9ee6d9ef0e5adc60997e7e13914d45a4d5c83132f8c76a9a1dbdd19b5e9",
+      "source": "a95e16bee040a7977adabf1c08bc541ae0107f70b2f5a80537334a9f7c04282d",
+      "links": "44d600c00533cb6a6c2d2b4a4620fe9e14394cd6967ce35765bad0afba08975d",
+      "ipa": "e27d9211b4fbb4de41323fccb8210e368afecd3421afed6e44658be209a01caf",
+      "manual": "保留手寫",
+      "neutral": "8857d6715cb549fff25fea58d02253cd370ca564f3b1799fe1b03a014dcf1a2e"
+    },
+    {
+      "id": "14",
+      "word": "use",
+      "kind": "reading",
+      "evidence": "use-verb",
+      "sentence": "We use a different entrance on weekends.",
+      "outcome": "insufficient-evidence",
+      "display": "用, 使用, 应用",
+      "pos": "verb",
+      "sourceIdentities": [
+        "{\"gloss\":\"用, 使用, 应用\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"用, 使用, 應用 /应用\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:use:verb:1\",\"sourceSense\":\"To employ; to apply; to utilize.\",\"tags\":[\"transitive\"],\"topics\":[],\"word\":\"use\"}"
+      ],
+      "reading": {
+        "status": "uncertain"
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "2297d9ee6d9ef0e5adc60997e7e13914d45a4d5c83132f8c76a9a1dbdd19b5e9",
+      "source": "a95e16bee040a7977adabf1c08bc541ae0107f70b2f5a80537334a9f7c04282d",
+      "links": "44d600c00533cb6a6c2d2b4a4620fe9e14394cd6967ce35765bad0afba08975d",
+      "ipa": "e27d9211b4fbb4de41323fccb8210e368afecd3421afed6e44658be209a01caf",
+      "manual": "保留手寫",
+      "neutral": "8857d6715cb549fff25fea58d02253cd370ca564f3b1799fe1b03a014dcf1a2e"
+    },
+    {
+      "id": "15",
+      "word": "run",
+      "kind": "sense",
+      "evidence": "run-manager",
+      "sentence": "They run a small family hotel near the sea.",
+      "outcome": "insufficient-evidence",
+      "display": "奔跑；跑；跑步",
+      "pos": "verb",
+      "sourceIdentities": [
+        "{\"contextCues\":[\"fast\",\"feet\",\"foot\",\"given\",\"ground\",\"move\",\"using\"],\"gloss\":\"跑\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"semanticGroup\":\"pwn3:01926311-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl\",\"sourceSense\":\"to move quickly on two feet\",\"tags\":[],\"topics\":[],\"word\":\"run\"}",
+        "{\"contextCues\":[\"fast\",\"feet\",\"foot\",\"given\",\"ground\",\"move\",\"using\"],\"gloss\":\"奔跑\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"semanticGroup\":\"pwn3:01926311-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl\",\"sourceSense\":\"to move quickly on two feet\",\"tags\":[],\"topics\":[],\"word\":\"run\"}",
+        "{\"contextCues\":[\"fast\",\"feet\",\"foot\",\"given\",\"ground\",\"move\",\"using\"],\"gloss\":\"奔跑, 跑, 跑步\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01926311-v\",\"sourceGloss\":\"奔跑, 跑, 跑步\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:run:verb:1\",\"sourceSense\":\"move fast by using one's feet, with one foot off the ground at any given time\",\"tags\":[],\"topics\":[],\"word\":\"run\"}",
+        "{\"contextCues\":[\"fast\",\"feet\",\"foot\",\"given\",\"ground\",\"move\",\"using\"],\"gloss\":\"奔跑；跑；跑步\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01926311-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"move fast by using one's feet, with one foot off the ground at any given time\",\"sourceSynset\":\"01926311-v\",\"sourceTerms\":[\"奔跑\",\"跑\",\"跑步\"],\"taggedCount\":106,\"tags\":[],\"topics\":[],\"word\":\"run\"}",
+        "{\"contextCues\":[\"fast\",\"feet\",\"foot\",\"given\",\"ground\",\"move\",\"using\"],\"gloss\":\"跑\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01926311-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl\",\"sourceOrder\":49,\"sourceRecord\":\"11c5923ee9abd6e2a855\",\"sourceSense\":\"to move quickly on two feet\",\"tags\":[],\"topics\":[],\"word\":\"run\"}",
+        "{\"contextCues\":[\"fast\",\"feet\",\"foot\",\"given\",\"ground\",\"move\",\"using\"],\"gloss\":\"奔跑\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01926311-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl\",\"sourceOrder\":50,\"sourceRecord\":\"1808f04aa6e7eabe1f85\",\"sourceSense\":\"to move quickly on two feet\",\"tags\":[],\"topics\":[],\"word\":\"run\"}"
+      ],
+      "reading": null,
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "e5f37aed6426fe8a421de635fa2261d19c98fac34531924cae797a3e54960b26",
+      "source": "81ece2ae67fba3f6770c97d55ec4d66faf08aeba5fc28be8a4857b72182dad8e",
+      "links": "f5679b48ca79d0698c6b0bd4c9697cfb9cf244061fbfdff185bf74fad8de6389",
+      "ipa": "577af1f943138fddbdbe911f4e7986d8127b140a80b823f5e76065db040de156",
+      "manual": "保留手寫",
+      "neutral": "1a96e8257971777ff3b0cd4ed6268813063157b586f5dff5c67bc037c266540b"
+    },
+    {
+      "id": "16",
+      "word": "learned",
+      "kind": "sense",
+      "evidence": "learn-news",
+      "sentence": "We learned the truth from her letter.",
+      "outcome": "insufficient-evidence",
+      "display": "习得",
+      "pos": "verb",
+      "sourceIdentities": [
+        "{\"contextCues\":[\"gain\",\"knowledge\"],\"gloss\":\"学习\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"semanticGroup\":\"pwn3:00597915-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/l/le/learn.jsonl\",\"sourceSense\":\"to acquire knowledge or ability\",\"tags\":[],\"topics\":[],\"word\":\"learn\"}",
+        "{\"contextCues\":[\"gain\",\"knowledge\"],\"gloss\":\"习得\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment\",\"reviewStatus\":\"developer-reviewed-bilingual-alignment-not-independent-language-certification\",\"semanticGroup\":\"pwn3:00597915-v\",\"sourceBilingualGloss\":\"to acquire (some skill through practice)\",\"sourceChineseVariant\":\"zh-Hans\",\"sourceId\":\"https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt\",\"sourceLine\":88429,\"sourceOrder\":1,\"sourceRecord\":\"e0d939d7b5ee38eafd06:00597915-v\",\"sourceSense\":\"gain knowledge or skills\",\"sourceSynset\":\"00597915-v\",\"taggedCount\":90,\"tags\":[],\"topics\":[],\"word\":\"learn\"}",
+        "{\"contextCues\":[\"gain\",\"knowledge\"],\"gloss\":\"学\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"semanticGroup\":\"pwn3:00597915-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/l/le/learn.jsonl\",\"sourceSense\":\"to acquire knowledge or ability\",\"tags\":[],\"topics\":[],\"word\":\"learn\"}",
+        "{\"contextCues\":[\"gain\",\"knowledge\"],\"gloss\":\"学习\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment\",\"reviewStatus\":\"developer-reviewed-bilingual-alignment-not-independent-language-certification\",\"semanticGroup\":\"pwn3:00597915-v\",\"sourceBilingualGloss\":\"to learn; to study\",\"sourceChineseVariant\":\"zh-Hans\",\"sourceId\":\"https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt\",\"sourceLine\":31806,\"sourceOrder\":1,\"sourceRecord\":\"b51e6ff8fd1b31bae875:00597915-v\",\"sourceSense\":\"gain knowledge or skills\",\"sourceSynset\":\"00597915-v\",\"taggedCount\":90,\"tags\":[],\"topics\":[],\"word\":\"learn\"}",
+        "{\"contextCues\":[\"gain\",\"knowledge\"],\"gloss\":\"学会\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment\",\"reviewStatus\":\"developer-reviewed-bilingual-alignment-not-independent-language-certification\",\"semanticGroup\":\"pwn3:00597915-v\",\"sourceBilingualGloss\":\"to learn; to master\",\"sourceChineseVariant\":\"zh-Hans\",\"sourceId\":\"https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt\",\"sourceLine\":31773,\"sourceOrder\":1,\"sourceRecord\":\"9dc4dae1e9b21c3da72b:00597915-v\",\"sourceSense\":\"gain knowledge or skills\",\"sourceSynset\":\"00597915-v\",\"taggedCount\":90,\"tags\":[],\"topics\":[],\"word\":\"learn\"}",
+        "{\"contextCues\":[\"gain\",\"knowledge\"],\"gloss\":\"学习\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:00597915-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/l/le/learn.jsonl\",\"sourceOrder\":36,\"sourceRecord\":\"a91b01ef10a6c7da8fef\",\"sourceSense\":\"to acquire knowledge or ability\",\"tags\":[],\"topics\":[],\"word\":\"learn\"}",
+        "{\"contextCues\":[\"gain\",\"knowledge\"],\"gloss\":\"学\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:00597915-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/l/le/learn.jsonl\",\"sourceOrder\":37,\"sourceRecord\":\"181874631d396f001683\",\"sourceSense\":\"to acquire knowledge or ability\",\"tags\":[],\"topics\":[],\"word\":\"learn\"}"
+      ],
+      "reading": {
+        "status": "uncertain"
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "ccf525a436650ee49873b4523370a8950159040d03faf5843706fd31be8ac09d",
+      "source": "f5e33539252f24afcffcf203230c0a9bdac8d82674f98f8e77c57ac4ba9bf210",
+      "links": "fb4309babdd81d8bcef1183f5998f5ace1ea71746fdd9f913f75992d2e20ed46",
+      "ipa": "955d0feafc43ae558a7f24992140f7e2f9ec9cc30b6e823f7a7e0c5e383e20bb",
+      "manual": "保留手寫",
+      "neutral": "65b86c360aa751316c45f5f95d83c56ebc4aaae334728532c5d5c5b3167f0ec4"
+    },
+    {
+      "id": "17",
+      "word": "bank",
+      "kind": "display",
+      "evidence": "bank-river",
+      "sentence": "The boat was tied to a tree on the river bank.",
+      "outcome": "correct-display-only",
+      "display": "岸；河边",
+      "pos": "noun",
+      "sourceIdentities": [
+        "{\"gloss\":\"岸；河边\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:09213565-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"sloping land (especially the slope beside a body of water)\",\"sourceSynset\":\"09213565-n\",\"sourceTerms\":[\"岸\",\"河边\"],\"taggedCount\":25,\"tags\":[],\"topics\":[],\"word\":\"bank\"}",
+        "{\"gloss\":\"河边, 岸\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:09213565-n\",\"sourceGloss\":\"河边, 岸\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:bank:noun:1\",\"sourceSense\":\"sloping land (especially the slope beside a body of water)\",\"tags\":[],\"topics\":[],\"word\":\"bank\"}"
+      ],
+      "reading": null,
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "5decc0d7908a6175580038ac04f2d2542ec530305604ea05cdb918a2c52ebb02",
+      "source": "c7e92c8fc3e6e2c45d5b3d7b2805fb7d0c95b48698af05a697801c8ea527abbc",
+      "links": "afdb799c0fad968363f87b282044e1b560a75f85cbe6805d661a1d1b2b9f0456",
+      "ipa": "532118d3ced04f6bfb6647a9ed646e28882901a27d798c4f1e5371be739dcd50",
+      "manual": "保留手寫",
+      "neutral": "3cd506feda54efce84847be7d02b3cfe474c4a801c602b691a1479ac1de3e1c9"
+    },
+    {
+      "id": "18",
+      "word": "hold",
+      "kind": "sense",
+      "evidence": "hold-hand",
+      "sentence": "Hold the handle in your left hand.",
+      "outcome": "insufficient-evidence",
+      "display": "使保持某状态；保持；维持",
+      "pos": "verb",
+      "sourceIdentities": [
+        "{\"contextCues\":[\"activity\",\"clean\",\"keep\"],\"gloss\":\"使保持某状态, 维持, 保持\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02681795-v\",\"sourceGloss\":\"使保持某状态, 维持, 保持\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:hold:verb:1\",\"sourceSense\":\"keep in a certain state, position, or activity; e.g., \\\"keep clean\\\"\",\"tags\":[],\"topics\":[],\"word\":\"hold\"}",
+        "{\"contextCues\":[\"activity\",\"clean\",\"keep\"],\"gloss\":\"使保持某状态；保持；维持\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02681795-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"keep in a certain state, position, or activity; e.g., \\\"keep clean\\\"\",\"sourceSynset\":\"02681795-v\",\"sourceTerms\":[\"使保持某状态\",\"保持\",\"维持\"],\"taggedCount\":79,\"tags\":[],\"topics\":[],\"word\":\"hold\"}"
+      ],
+      "reading": null,
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "d798643faae7c6dfce35c506afc5c5979e55e6167135b179077c4df5c8038aec",
+      "source": "f798b8ad555530bada4b70e18c3295108879a0c13e1daca82fa09c0a33f5d696",
+      "links": "f219b0a13a6232923c307c724ddc696d30e8af1c1e668b913f2188c903cd2b3d",
+      "ipa": "e18f84c9ce2220480ebf8cd7f9a48aae3057718dc06f4e6387dca154b0f98e16",
+      "manual": "保留手寫",
+      "neutral": "25abf0de7d5e15547cb8bd8c47ccdf2c397277504f667a055a702d71624de545"
+    },
+    {
+      "id": "19",
+      "word": "She",
+      "kind": "display",
+      "evidence": "she-capital",
+      "sentence": "She handed the notebook to her younger brother.",
+      "outcome": "correct-display-only",
+      "display": "她。",
+      "pos": "pron",
+      "sourceIdentities": [
+        "{\"gloss\":\"她。\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"pron\",\"sourceId\":\"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\",\"tags\":[],\"topics\":[],\"word\":\"she\"}"
+      ],
+      "reading": null,
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "7b2daf037bc5ca8c62103dbcd1c3b43717c25450d0ad7d1ea3e5c6a2d5e86717",
+      "source": "37999d935b301323fd04bef0785817dae5aa8c173d82becee98f8cc0b6808dff",
+      "links": "0ed1ced862e5fb31ecb7c7ff1524dce83abf34a15152b4c82a7f86d9d7a76b2a",
+      "ipa": "d5856944e33e440f44ad150234af3db0f042738c9203dfa7fe9ce09be81c8cbb",
+      "manual": "保留手寫",
+      "neutral": "63d81be3c0b7108a85b55e46603eb4f7e5c05fffd8894148fcba3dccc2de872b"
+    },
+    {
+      "id": "20",
+      "word": "him",
+      "kind": "display",
+      "evidence": "him-object",
+      "sentence": "The teacher asked him to wait outside.",
+      "outcome": "correct-display-only",
+      "display": "他（he 的宾格）",
+      "pos": "pron",
+      "sourceIdentities": [
+        "{\"gloss\":\"他（he 的宾格）\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"pron\",\"reviewStatus\":\"developer-verified-grammatical-derivation-not-independent-certification\",\"sourceDerivation\":{\"kind\":\"objective-reference\",\"references\":[{\"license\":\"CC-BY-SA-4.0\",\"original\":\"*[[he]] 的賓格\",\"revision\":8446218,\"sha256\":\"0c0b110931dc20c64e5b2b5121ee8beab7028c9f8fe13b6dfd217ad0a18a36ae\",\"url\":\"https://zh.wiktionary.org/w/index.php?title=him&oldid=8446218\"},{\"license\":\"CC-BY-SA-4.0\",\"line\":6191,\"original\":\"他 他 [ta1] /(third-person singular) (since the early 20th century, usu. male) he; him; his/(bound form) other; another; some other (as in 他日[ta1 ri4] and 他人[ta1 ren2])/\",\"sha256\":\"d6572b2e9fde1df72b032786a20fa23fad7901b5dda4cbc27baf9d721a445259\",\"url\":\"https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt\"}],\"root\":\"he\"},\"sourceId\":\"https://zh.wiktionary.org/w/index.php?title=him&oldid=8446218\",\"sourceOrder\":0,\"sourceRecord\":\"0c0b110931dc20c64e5b2b5121ee8beab7028c9f8fe13b6dfd217ad0a18a36ae:d6572b2e9fde1df72b032786a20fa23fad7901b5dda4cbc27baf9d721a445259:objective-reference\",\"sourceSense\":\"*[[he]] 的賓格\",\"tags\":[],\"topics\":[],\"word\":\"him\"}"
+      ],
+      "reading": null,
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "9d5a19800ce4f438da96c23bb7976023e133e1f3b55fc03a50f2facf5d53e097",
+      "source": "756bf34abed13e93be01a9519dd72be6fa7b37a0b42ccad17fea3fb0437a7423",
+      "links": "c1f48ce0e2a949754d6d505a1ffb8e205c932abea580633dfea7435ed9e0a93f",
+      "ipa": "502b912a47c2a0b093eb021b837556dd88dc49ce817589dc57072c9963cd0097",
+      "manual": "保留手寫",
+      "neutral": "c7332b599d96999068ee6609f77ec09458dcebfe2b9e0bddf53d93193dc153d9"
+    },
+    {
+      "id": "21",
+      "word": "read",
+      "kind": "candidate",
+      "evidence": "read-ambiguous",
+      "sentence": "They read before dinner.",
+      "outcome": "retained-candidate",
+      "display": "看；读；阅读",
+      "pos": "verb",
+      "sourceIdentities": [
+        "{\"gloss\":\"看；读；阅读\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:00625119-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"interpret something that is written or printed\",\"sourceSynset\":\"00625119-v\",\"sourceTerms\":[\"看\",\"读\",\"阅读\"],\"taggedCount\":115,\"tags\":[],\"topics\":[],\"word\":\"read\"}",
+        "{\"gloss\":\"阅读, 读, 看\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:00625119-v\",\"sourceGloss\":\"阅读, 读, 看\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:read:verb:1\",\"sourceSense\":\"interpret something that is written or printed\",\"tags\":[],\"topics\":[],\"word\":\"read\"}"
+      ],
+      "reading": {
+        "status": "uncertain"
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "6527a6f5a491d0dfbf64b5086acca83af89f91fd18461992165f8d9274674084",
+      "source": "c42aa7d7c77d995215aa4030f1753cad51a3fe93c34b0e230a03cff2bbd6e584",
+      "links": "8aba1470a2f1bacb50dcfe84cf100db3bfd7032d83620e8311618fa18b93765a",
+      "ipa": "617d57807a004bf1d0fd81caaf0083a748ec4db1562bec97a5738eeef23d2845",
+      "manual": "保留手寫",
+      "neutral": "52afd903d581286faf5c8cf77c44edfd02c7b42bd4a8018b5b8ad3accfdb63bf"
+    },
+    {
+      "id": "22",
+      "word": "lead",
+      "kind": "candidate",
+      "evidence": "lead-pos-alone",
+      "sentence": "The lead was missing.",
+      "outcome": "retained-candidate",
+      "display": "领先",
+      "pos": "noun",
+      "sourceIdentities": [
+        "{\"gloss\":\"领先\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:05157143-n\",\"sourceGloss\":\"领先\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:lead:noun:1\",\"sourceSense\":\"an advantage held by a competitor in a race\",\"tags\":[],\"topics\":[],\"word\":\"lead\"}",
+        "{\"gloss\":\"领先\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:05157143-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"an advantage held by a competitor in a race\",\"sourceSynset\":\"05157143-n\",\"sourceTerms\":[\"领先\"],\"taggedCount\":7,\"tags\":[],\"topics\":[],\"word\":\"lead\"}"
+      ],
+      "reading": {
+        "status": "uncertain"
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "789db6a422abb560458e93231ec01563f7c38dc51a6953124c73a1a851be220f",
+      "source": "ff9c26f6769db3cfb30bfe3820f2f2a49be4948aae80fd3b8637cbd28b97a11c",
+      "links": "3044e5d1eef18f5480fd66def069e7052a3e2c7cb4c47b0592af80f87426d8ab",
+      "ipa": "9654093d00971d8688697bf3e9fefaee5b5c38966afc262d95e6d3f53b75f3e5",
+      "manual": "保留手寫",
+      "neutral": "4e8928178417dd2574c3519ffc28bae36eac57bcbc4b16b4f1a8fa87c2de950f"
+    },
+    {
+      "id": "23",
+      "word": "wind",
+      "kind": "candidate",
+      "evidence": "wind-unspecified",
+      "sentence": "Wind the final section.",
+      "outcome": "retained-candidate",
+      "display": "气流；风",
+      "pos": "noun",
+      "sourceIdentities": [
+        "{\"gloss\":\"气流, 风\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:11525955-n\",\"sourceGloss\":\"气流, 风\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:wind:noun:1\",\"sourceSense\":\"air moving (sometimes with considerable force) from an area of high pressure to an area of low pressure\",\"tags\":[],\"topics\":[],\"word\":\"wind\"}",
+        "{\"gloss\":\"气流；风\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:11525955-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"air moving (sometimes with considerable force) from an area of high pressure to an area of low pressure\",\"sourceSynset\":\"11525955-n\",\"sourceTerms\":[\"气流\",\"风\"],\"taggedCount\":28,\"tags\":[],\"topics\":[],\"word\":\"wind\"}"
+      ],
+      "reading": {
+        "status": "uncertain"
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "9d1a6fe2031b2aa2f53abde04d98c38b13ff23e7dda6073ef5b624955be42ada",
+      "source": "d1a5efb7a7f3fc3a76b64d94467bd56aeb19633994dec187627b4a7dc16a4ff7",
+      "links": "a9e81b685eae64e3a0d8c2c7fb0c6c68fc8315a5b779629419094d3f760515e9",
+      "ipa": "0402b6035e5911c2ce519dd95eb54e0ff2ccf53ccd478e663fcd0b6f49fe63cf",
+      "manual": "保留手寫",
+      "neutral": "ebf9696bd16a2831d0ca8c023a13694652e126b97406d29a9d2ff28f5c3d97f3"
+    },
+    {
+      "id": "24",
+      "word": "read",
+      "kind": "candidate",
+      "evidence": "read-repeated",
+      "sentence": "We will read is the name of the workshop.",
+      "outcome": "retained-candidate",
+      "display": "看；读；阅读",
+      "pos": "verb",
+      "sourceIdentities": [
+        "{\"gloss\":\"看；读；阅读\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:00625119-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"interpret something that is written or printed\",\"sourceSynset\":\"00625119-v\",\"sourceTerms\":[\"看\",\"读\",\"阅读\"],\"taggedCount\":115,\"tags\":[],\"topics\":[],\"word\":\"read\"}",
+        "{\"gloss\":\"阅读, 读, 看\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:00625119-v\",\"sourceGloss\":\"阅读, 读, 看\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:read:verb:1\",\"sourceSense\":\"interpret something that is written or printed\",\"tags\":[],\"topics\":[],\"word\":\"read\"}"
+      ],
+      "reading": {
+        "status": "uncertain"
+      },
+      "phonemes": {
+        "us": null,
+        "gb": null
+      },
+      "raw": "6527a6f5a491d0dfbf64b5086acca83af89f91fd18461992165f8d9274674084",
+      "source": "c42aa7d7c77d995215aa4030f1753cad51a3fe93c34b0e230a03cff2bbd6e584",
+      "links": "8aba1470a2f1bacb50dcfe84cf100db3bfd7032d83620e8311618fa18b93765a",
+      "ipa": "617d57807a004bf1d0fd81caaf0083a748ec4db1562bec97a5738eeef23d2845",
+      "manual": "保留手寫",
+      "neutral": "52afd903d581286faf5c8cf77c44edfd02c7b42bd4a8018b5b8ad3accfdb63bf"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "stopped": [
+    {
+      "pid": 15983,
+      "fixture": "continuous/v0335"
+    },
+    {
+      "pid": 40638,
+      "fixture": "continuous/v0336"
+    },
+    {
+      "pid": 53743,
+      "fixture": "continuous/v0337"
+    }
+  ],
+  "ports": {
+    "continuous/v0335/before": {
+      "port": 55226,
+      "closed": true
+    },
+    "continuous/v0335/after": {
+      "port": 55227,
+      "closed": true
+    },
+    "continuous/v0336/before": {
+      "port": 64943,
+      "closed": true
+    },
+    "continuous/v0336/after": {
+      "port": 64944,
+      "closed": true
+    },
+    "continuous/v0337/before": {
+      "port": 51386,
+      "closed": true
+    },
+    "continuous/v0337/after": {
+      "port": 51387,
+      "closed": true
+    }
+  },
+  "scope": "Only exact task-owned serve_v0322_speech.py processes for v0335/36/37. No other services or browsers modified."
+}

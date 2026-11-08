@@ -1,0 +1,54 @@
+
+> sentence-dock@0.3.37-2 test
+> vitest run tests/v0337-2-meaning-scope.test.jsx
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0337-2-meaning-scope.test.jsx (10 tests | 2 failed) 326ms
+   × does not attach a dictionary scope label to a manual-only full card with no dictionary candidates 16ms
+   × continues to disclose unconfirmed meaning when a source sentence exceeds the inference length budget 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0337-2-meaning-scope.test.jsx > does not attach a dictionary scope label to a manual-only full card with no dictionary candidates
+AssertionError: expected <small class="knowledge-note"></small> to be null
+
+- Expected:
+null
+
++ Received:
+<small
+  class="knowledge-note"
+>
+  词典常见义 · 当前句义尚未确定
+</small>
+
+ ❯ tests/v0337-2-meaning-scope.test.jsx:48:49
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/v0337-2-meaning-scope.test.jsx > continues to disclose unconfirmed meaning when a source sentence exceeds the inference length budget
+AssertionError: expected '' to be '词典常见义 · 当前句义尚未确定' // Object.is equality
+
+- Expected
++ Received
+
+- 词典常见义 · 当前句义尚未确定
+
+ ❯ tests/v0337-2-meaning-scope.test.jsx:54:34
+     52|  const view=buildWordPresentation(f.raw,f.detail,sentence);
+     53|  expect(view.contextMatch?.senseMatched).not.toBe(true);
+     54|  expect(view.meaningContextNote).toBe('词典常见义 · 当前句义尚未确定');
+       |                                  ^
+     55| });
+     56|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  21:24:08
+   Duration  2.16s (transform 291ms, setup 0ms, import 1.34s, tests 326ms, environment 376ms)

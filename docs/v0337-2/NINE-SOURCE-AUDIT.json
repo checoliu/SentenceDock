@@ -1,0 +1,3456 @@
+{
+  "schemaVersion": "v0337-2-nine-source-audit-1",
+  "createdAtUTC": "2026-11-08T13:17:29.578292+00:00",
+  "baselineCommit": "0cacc1bb4f04b9575bfac97d052d72665dc55f07",
+  "reviewer": "Independent development-assistant source audit; not independent human language certification.",
+  "scope": "Only the nine latest after-holdout rows where firstMeaningFit is strictly false. No docs/v0338 Gold read; no Gold, production, tests or raw dictionaries edited.",
+  "population": {
+    "holdoutRows": 36,
+    "latestReviewRunId": "final-snapshot-f85938b1907b",
+    "snapshotSha256": "f85938b1907b0b87c04214931ef884625a0ff49ae0e4783744b851eb617b4ec5",
+    "holdoutSha256": "11a34cd046dcd69ec80532b11a1de1633bf4c3d52662e426680ec078d337e7ca",
+    "selectionExpression": "reviewRuns[finalRunId].entries.filter(entry => entry.after.firstMeaningFit === false)",
+    "selectedCount": 9,
+    "selectedIDs": [
+      "H02",
+      "H04",
+      "H06",
+      "H07",
+      "H09",
+      "H12",
+      "H15",
+      "H20",
+      "H22"
+    ],
+    "latestFullDenominatorFirstMeaningFit": {
+      "true": 24,
+      "false": 9,
+      "uncertain": 3
+    }
+  },
+  "categoryDefinitions": {
+    "A": "中文译文本身与其自带英文定义矛盾；不把另一合法义不合当前句误报成源译错。",
+    "B": "来源记录/语义身份被错误关联、合并或借用；必须指出实际错绑证据。",
+    "C": "合法上下文候选已有，但默认首义/展示层级未选中该候选。",
+    "D": "当前句需要的 POS 与默认首 POS 不符；POS候选正确不等同句义正确。",
+    "E": "应有词形关系缺失或还原错误；已存在但未被后续使用归入证据/排序。",
+    "F": "上下文证据到精确来源的绑定覆盖或门槛缺口；另标是否证实身份腐坏。",
+    "G": "系统未声明 senseMatched，却将不合句义的普通首义突出呈现。",
+    "H": "目标或审核结论存在实质争议，不能作为唯一清楚错误认证。"
+  },
+  "summary": {
+    "rowsWithLicensedChineseTargetCandidates": 9,
+    "semanticCertainClaims": 0,
+    "matchedContextualReadings": 0,
+    "matchedPOSClaims": 1,
+    "matchedPOSClaimIDs": [
+      "H20"
+    ],
+    "firstPOSMismatchIDs": [
+      "H07",
+      "H22"
+    ],
+    "missingOrWrongInflectionRelationshipsDemonstrated": 0,
+    "currentDefaultMistranslationsDemonstrated": 0,
+    "currentDefaultSourceIdentityCorruptionDemonstrated": 0,
+    "preexistingQuarantinedMistranslationRecordsInH12Sources": 2,
+    "defaultFirstMeaningMismatchIDs": [
+      "H02",
+      "H04",
+      "H06",
+      "H07",
+      "H09",
+      "H12",
+      "H15",
+      "H20",
+      "H22"
+    ],
+    "allNineStandaloneSpeechRouteByStaticCode": true,
+    "notAReportedSemanticImprovement": "这是诊断，不是修复或新增通过率；0/9 senseMatched不等于9/9展示正确。"
+  },
+  "legacyComparison": {
+    "oldPopulation": 24,
+    "oldProblemIDs": [
+      "03",
+      "04",
+      "05",
+      "07",
+      "10",
+      "13",
+      "15",
+      "16",
+      "18"
+    ],
+    "oldUniqueTargetDisputed": 1,
+    "newPopulation": 36,
+    "newProblemIDs": [
+      "H02",
+      "H04",
+      "H06",
+      "H07",
+      "H09",
+      "H12",
+      "H15",
+      "H20",
+      "H22"
+    ],
+    "sameSentences": false,
+    "sameTargetSenseFamilies": [
+      {
+        "newID": "H02",
+        "oldIDs": [
+          "15"
+        ]
+      },
+      {
+        "newID": "H04",
+        "oldIDs": [
+          "16"
+        ]
+      },
+      {
+        "newID": "H06",
+        "oldIDs": [
+          "18"
+        ]
+      },
+      {
+        "newID": "H09",
+        "oldIDs": [
+          "05"
+        ]
+      },
+      {
+        "newID": "H15",
+        "oldIDs": [
+          "10"
+        ]
+      },
+      {
+        "newID": "H20",
+        "oldIDs": [
+          "07"
+        ]
+      }
+    ],
+    "sameSpellingDifferentTarget": {
+      "newID": "H12",
+      "oldID": "04"
+    },
+    "newTargetsAbsentFromOldNine": [
+      "H07",
+      "H22"
+    ],
+    "oldFailuresNotInNewNine": [
+      "03",
+      "13"
+    ],
+    "taxonomyWarning": "legacy-nine-review classifications use older labels; do not reinterpret its B/E/G as this audit A-H categories."
+  },
+  "rootCauses": [
+    {
+      "id": "R1",
+      "finding": "未确定句义时仍沿用普通顺序，把错误普通首义突出。",
+      "affectedIDs": [
+        "H02",
+        "H04",
+        "H06",
+        "H07",
+        "H09",
+        "H12",
+        "H15",
+        "H20",
+        "H22"
+      ],
+      "safeDirection": "使不确定状态、候选和语境选中义的展示契约明确；保留完整候选，不以默认频次冒充句义。"
+    },
+    {
+      "id": "R2",
+      "finding": "已验证词形没有完整传递到词性/精确来源上下文关联。",
+      "affectedIDs": [
+        "H06",
+        "H07",
+        "H22"
+      ],
+      "safeDirection": "在保留真实同形词的前提下传递词形证据；不篡改原始sourceRecords。"
+    },
+    {
+      "id": "R3",
+      "finding": "精确来源绑定存在，但可接受句法frame过窄，或只按原形query键检索。",
+      "affectedIDs": [
+        "H06",
+        "H07",
+        "H09",
+        "H15",
+        "H20"
+      ],
+      "safeDirection": "基于论元和可核查语法事实扩展证据覆盖，使用独立正反例和弃答机制；不是加入holdout词表或句子字串。"
+    },
+    {
+      "id": "R4",
+      "finding": "普通语法槽对倒装、插入关系从句、名词主语、完成态副词缺少覆盖。",
+      "affectedIDs": [
+        "H02",
+        "H04",
+        "H07",
+        "H22"
+      ],
+      "safeDirection": "受限语法识别与语义匹配分开；POS提升永远不能直接变为senseMatched或matched IPA。"
+    },
+    {
+      "id": "R5",
+      "finding": "冻结参考中文缺口被误读为当前源数据缺中文的风险。",
+      "affectedIDs": [
+        "H12"
+      ],
+      "safeDirection": "保留冻结Gold；以后用实际合法source identity建立关联证据，不生成译文或篡改历史分母。"
+    }
+  ],
+  "codeEvidence": [
+    {
+      "file": "src/contextual-match.ts",
+      "line": 110,
+      "fact": "lexical rule keys use clicked spelling; exact identity checked only after frame match."
+    },
+    {
+      "file": "src/contextual-match.ts",
+      "line": 132,
+      "fact": "grammatical POS fallback and participle evidence remain independent from senseMatched."
+    },
+    {
+      "file": "src/word-presentation.ts",
+      "line": 108,
+      "fact": "general perfect candidate needs adjacent have/has/had + clicked spelling."
+    },
+    {
+      "file": "src/speech/contextual-phonemes.ts",
+      "line": 21,
+      "fact": "only status=matched and exact clicked-spelling reading identity may yield phonemes."
+    },
+    {
+      "file": "src/components/AccentPronunciation.tsx",
+      "line": 49,
+      "fact": "no phonemes means prepareOnly or ordinary isolated-word playback; voice from existing settings."
+    },
+    {
+      "file": "src/components/AccentPronunciation.tsx",
+      "line": 62,
+      "fact": "uncertain context suppresses ordinary citation fallback, unlike absent context."
+    },
+    {
+      "file": "src/components/WordEditor.tsx",
+      "line": 216,
+      "fact": "core candidate rendering is independent of senseMatched; other common targets may remain collapsed."
+    },
+    {
+      "file": "src/components/MiniWordCard.tsx",
+      "line": 52,
+      "fact": "candidate uncertainty message is limited to non-reading, non-compact, uncollected floating cards."
+    }
+  ],
+  "inputs": [
+    {
+      "path": "docs/v0337-1/holdout-review.json",
+      "sha256": "e27b29459fdcd1b5df850fedc699611c88e2825fd6fe8ce98c8fdfa19ef1aa0d",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "docs/v0337-1/holdout.json",
+      "sha256": "11a34cd046dcd69ec80532b11a1de1633bf4c3d52662e426680ec078d337e7ca",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "docs/v0337-1/regressions.json.gz",
+      "sha256": "f85938b1907b0b87c04214931ef884625a0ff49ae0e4783744b851eb617b4ec5",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "docs/v0337-1/legacy-nine-review.json",
+      "sha256": "d7ca67eab5e646b828f352accc93efd7ef28593eeee6c3bbb531711c367a3467",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "src/contextual-match.ts",
+      "sha256": "45ff957f8b7a7655fd44f028585ef1d92cd184db1a7e042397450b0044b9b044",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "src/contextual-bindings.json",
+      "sha256": "ee6fe864692a5391a5a4a26f1ae8c82df687b34758b95254cc632df676f513f0",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "src/context-ranking.ts",
+      "sha256": "b430d634456c85c7459da76606ada93d081ffbd379b7f3f30c31dad38739c6f1",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "src/context-ranking-reviews.json",
+      "sha256": "9608c460cdb95645ad10c4fa715dbe4ef6db558195260bd19139005843b8398c",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "src/word-presentation.ts",
+      "sha256": "e375f804506c124bd64534bf4dafc4156b5cb824bacc0a3492458809660084e7",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07",
+      "workingTreeSha256AtDocumentCreation": "676c6f06b88bc94f8572ede2f4af3ffa3ee8fedb278bbc8b9a5a51d864281089",
+      "provenanceNote": "A parallel task edited this working-tree file before audit document creation. The cited original code and lines were re-read from baseline git object; sha256 here identifies the baseline, not the parallel edit."
+    },
+    {
+      "path": "src/meaning-policy.ts",
+      "sha256": "4ba59fd91d65502c6b0e796dda0913f00a5019e46a1b03342d74616cfede1c03",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "src/meaning-ranking.ts",
+      "sha256": "072ccc901fea69758aa79606dc10e77d612296f3bf8c528311d1fff41598027b",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "src/semantic-evidence.ts",
+      "sha256": "65781df14fe341c2240f8b452f63bae6cfe4598d38a531df4316f6d6b6199794",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "src/sense-corrections.ts",
+      "sha256": "49b9a42dd09b7eb3aaad3795258e4bb18988cb74edfcdd3deb8917c5e9f92f10",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "src/definition-translation-reviews.json",
+      "sha256": "a7fdfff1a7193858491753a1dd1fa35b277bfe2c63441e76a77badbd9f0e0650",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "src/speech/contextual-phonemes.ts",
+      "sha256": "4fd1b1bd1eaadc79575b24ddd864eb2368cfabab3262eb460a7f89a69855e616",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "src/speech/contextual-phonemes.json",
+      "sha256": "0d8fe987beb1f4eab42a55306111ac3fd83d8273d3d02025cc1c35713cba7521",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "src/speech/model.ts",
+      "sha256": "848b01ca16df670c18c4b81a89635debaf47aa170ad36462b66b23677985bc04",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "src/components/AccentPronunciation.tsx",
+      "sha256": "074873e547be7207febac3dfe7400dd6b5538a4877f2a286c13fdfbbbb138d03",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "src/components/LocalSpeechPreparation.tsx",
+      "sha256": "a831cd08f2b6c9d28aba658afea92a3c48d7e7e896b8656fba6eef2e8538cecd",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07"
+    },
+    {
+      "path": "src/components/WordEditor.tsx",
+      "sha256": "01c565d8a96e94a5e34485be6f165032196cba525fa54c96231f90a78bd63f44",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07",
+      "workingTreeSha256AtDocumentCreation": "2168889418df8a10df74d0b09e77093de6f0253114b17ca1dac096f68d0511a1",
+      "provenanceNote": "A parallel task edited this working-tree file before audit document creation. The cited original code and lines were re-read from baseline git object; sha256 here identifies the baseline, not the parallel edit."
+    },
+    {
+      "path": "src/components/MiniWordCard.tsx",
+      "sha256": "b0933f193f38208fafd42dc3d95bde45760573dd22b0a7f8cab1519315bafffa",
+      "evidenceRevision": "0cacc1bb4f04b9575bfac97d052d72665dc55f07",
+      "workingTreeSha256AtDocumentCreation": "d7110d21f73239c22b4f5d2f1712e9737071be69a89c1e95647b67628a9ee67a",
+      "provenanceNote": "A parallel task edited this working-tree file before audit document creation. The cited original code and lines were re-read from baseline git object; sha256 here identifies the baseline, not the parallel edit."
+    }
+  ],
+  "validation": {
+    "selectedNineMatchesLatestReview": true,
+    "snapshotHashMatchesLatestReview": true,
+    "holdoutHashMatchesLatestReview": true,
+    "everyFirstSourceIdentityExistsInCapturedSourceRecords": true,
+    "everyCandidateCopiedFromCapturedSourceRecords": true,
+    "audioOrModelInvoked": false,
+    "browserInvoked": false,
+    "fullTestsOrBuildRunByThisAudit": false,
+    "limitations": [
+      "No browser render, actual phoneme inference, audio generation/playback or human listening judgment.",
+      "For absent contextReading, the snapshot does not contain the exact ordinary dictionary citation chosen by the UI; no such IPA value is invented.",
+      "Source identities and licensed glosses are captured evidence; this developer audit does not grant new data licensing or independent human linguistic certification."
+    ],
+    "inputHashesRevalidatedAgainstBaselineGitObjects": true,
+    "parallelWorkingTreeChangesExcludedFromBaselineAnalysis": [
+      "src/word-presentation.ts",
+      "src/components/WordEditor.tsx",
+      "src/components/MiniWordCard.tsx"
+    ]
+  },
+  "rows": [
+    {
+      "id": "H02",
+      "sentence": "The sisters run a tiny repair shop that opens only after the market stalls close, and they share every decision about its staff and prices.",
+      "target": {
+        "word": "run",
+        "surface": "run",
+        "expectedLemmaFromFrozenHoldout": "run",
+        "observedVerifiedFormRoots": [],
+        "observedForms": [],
+        "note": "expectedLemma是冻结目标，observedForms才是实际捕获关系；此文未声称抓取了保存词卡lemma。"
+      },
+      "provenance": {
+        "reviewRunId": "final-snapshot-f85938b1907b",
+        "reviewFirstMeaningFit": false,
+        "reviewClassification": "insufficient-evidence",
+        "snapshotPointer": "/sets/after/holdout/1",
+        "sourceRecordsCount": 91,
+        "sourceRecordsCanonicalSha256": "01e4a0054352b5b3d212da8e44cf6a7c78169375d34a7520c6c9b5de7d330daa",
+        "capturedInvariants": {
+          "raw": "e5f37aed6426fe8a421de635fa2261d19c98fac34531924cae797a3e54960b26",
+          "details": "89dfadc5713ca50370fca0c6021ae1c4fd1c52d7e7e2942d3ebe390154a98646",
+          "source": "81ece2ae67fba3f6770c97d55ec4d66faf08aeba5fc28be8a4857b72182dad8e",
+          "links": "f5679b48ca79d0698c6b0bd4c9697cfb9cf244061fbfdff185bf74fad8de6389",
+          "ipa": "577af1f943138fddbdbe911f4e7986d8127b140a80b823f5e76065db040de156",
+          "members": "a789684cda8ea600ee48974b0dd899950c63770276719eb83b3d950bf825e7d9"
+        }
+      },
+      "firstMeaning": {
+        "pos": "verb",
+        "id": "verb|pwn3:01926311-v",
+        "text": "奔跑；跑；跑步",
+        "sourceFacts": [
+          {
+            "gloss": "奔跑",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "pwn3:01926311-v",
+            "sourceSense": "to move quickly on two feet",
+            "sourceRecord": "1808f04aa6e7eabe1f85",
+            "sourceOrder": 50,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextCues": [
+              "fast",
+              "feet",
+              "foot",
+              "given",
+              "ground",
+              "move",
+              "using"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "run",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"fast\",\"feet\",\"foot\",\"given\",\"ground\",\"move\",\"using\"],\"gloss\":\"奔跑\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01926311-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl\",\"sourceOrder\":50,\"sourceRecord\":\"1808f04aa6e7eabe1f85\",\"sourceSense\":\"to move quickly on two feet\",\"tags\":[],\"topics\":[],\"word\":\"run\"}"
+          },
+          {
+            "gloss": "奔跑",
+            "tags": [],
+            "topics": [],
+            "sourceSense": "to move quickly on two feet",
+            "semanticGroup": "pwn3:01926311-v",
+            "contextCues": [
+              "fast",
+              "feet",
+              "foot",
+              "given",
+              "ground",
+              "move",
+              "using"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "run",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"fast\",\"feet\",\"foot\",\"given\",\"ground\",\"move\",\"using\"],\"gloss\":\"奔跑\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"semanticGroup\":\"pwn3:01926311-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl\",\"sourceSense\":\"to move quickly on two feet\",\"tags\":[],\"topics\":[],\"word\":\"run\"}"
+          },
+          {
+            "gloss": "奔跑, 跑, 跑步",
+            "sourceSense": "move fast by using one's feet, with one foot off the ground at any given time",
+            "tags": [],
+            "topics": [],
+            "sourceOrder": 1,
+            "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:run:verb:1",
+            "sourceGloss": "奔跑, 跑, 跑步",
+            "semanticGroup": "pwn3:01926311-v",
+            "contextCues": [
+              "fast",
+              "feet",
+              "foot",
+              "given",
+              "ground",
+              "move",
+              "using"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+            "word": "run",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"fast\",\"feet\",\"foot\",\"given\",\"ground\",\"move\",\"using\"],\"gloss\":\"奔跑, 跑, 跑步\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01926311-v\",\"sourceGloss\":\"奔跑, 跑, 跑步\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:run:verb:1\",\"sourceSense\":\"move fast by using one's feet, with one foot off the ground at any given time\",\"tags\":[],\"topics\":[],\"word\":\"run\"}"
+          },
+          {
+            "gloss": "奔跑；跑；跑步",
+            "sourceTerms": [
+              "奔跑",
+              "跑",
+              "跑步"
+            ],
+            "tags": [],
+            "topics": [],
+            "sourceSense": "move fast by using one's feet, with one foot off the ground at any given time",
+            "sourceSynset": "01926311-v",
+            "sourceOrder": 1,
+            "taggedCount": 106,
+            "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextCues": [
+              "fast",
+              "feet",
+              "foot",
+              "given",
+              "ground",
+              "move",
+              "using"
+            ],
+            "semanticGroup": "pwn3:01926311-v",
+            "contextPreferred": false,
+            "sourceId": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3",
+            "word": "run",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"fast\",\"feet\",\"foot\",\"given\",\"ground\",\"move\",\"using\"],\"gloss\":\"奔跑；跑；跑步\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01926311-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"move fast by using one's feet, with one foot off the ground at any given time\",\"sourceSynset\":\"01926311-v\",\"sourceTerms\":[\"奔跑\",\"跑\",\"跑步\"],\"taggedCount\":106,\"tags\":[],\"topics\":[],\"word\":\"run\"}"
+          },
+          {
+            "gloss": "跑",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "pwn3:01926311-v",
+            "sourceSense": "to move quickly on two feet",
+            "sourceRecord": "11c5923ee9abd6e2a855",
+            "sourceOrder": 49,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextCues": [
+              "fast",
+              "feet",
+              "foot",
+              "given",
+              "ground",
+              "move",
+              "using"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "run",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"fast\",\"feet\",\"foot\",\"given\",\"ground\",\"move\",\"using\"],\"gloss\":\"跑\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01926311-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl\",\"sourceOrder\":49,\"sourceRecord\":\"11c5923ee9abd6e2a855\",\"sourceSense\":\"to move quickly on two feet\",\"tags\":[],\"topics\":[],\"word\":\"run\"}"
+          },
+          {
+            "gloss": "跑",
+            "tags": [],
+            "topics": [],
+            "sourceSense": "to move quickly on two feet",
+            "semanticGroup": "pwn3:01926311-v",
+            "contextCues": [
+              "fast",
+              "feet",
+              "foot",
+              "given",
+              "ground",
+              "move",
+              "using"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "run",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"fast\",\"feet\",\"foot\",\"given\",\"ground\",\"move\",\"using\"],\"gloss\":\"跑\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"semanticGroup\":\"pwn3:01926311-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl\",\"sourceSense\":\"to move quickly on two feet\",\"tags\":[],\"topics\":[],\"word\":\"run\"}"
+          }
+        ]
+      },
+      "contextMatch": null,
+      "candidatePOS": null,
+      "reviewPOSAssessment": {
+        "status": "unresolved",
+        "gold": [
+          "verb"
+        ],
+        "firstPOS": "verb",
+        "firstPOSCorrect": true,
+        "candidatePOS": null,
+        "candidatePOSCorrect": "uncertain",
+        "matchedPOS": null,
+        "matchedPOSCorrect": "uncertain",
+        "certainClaim": false
+      },
+      "legalChineseCandidates": [
+        {
+          "sourcePointer": "/sets/after/holdout/1/sourceRecords/8",
+          "sourceIdentitySha256": "81247e07b54f960095cd8cd798b38afa3da255c4a639d643b197cda85f3bdcb1",
+          "record": {
+            "gloss": "操作, 管理",
+            "sourceSense": "direct or control; projects, businesses, etc.",
+            "tags": [],
+            "topics": [],
+            "sourceOrder": 4,
+            "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:run:verb:4",
+            "sourceGloss": "操作, 管理",
+            "semanticGroup": "pwn3:02443849-v",
+            "contextCues": [
+              "control"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+            "word": "run",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"control\"],\"gloss\":\"操作, 管理\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02443849-v\",\"sourceGloss\":\"操作, 管理\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":4,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:run:verb:4\",\"sourceSense\":\"direct or control; projects, businesses, etc.\",\"tags\":[],\"topics\":[],\"word\":\"run\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "verb",
+              "id": "verb|pwn3:02443849-v",
+              "text": "操作；管理"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/1/sourceRecords/9",
+          "sourceIdentitySha256": "cba916e52cb6e883bd481a4e0f978597d209f2c5819afd7a863705fa16d53855",
+          "record": {
+            "gloss": "操作；管理",
+            "sourceTerms": [
+              "操作",
+              "管理"
+            ],
+            "tags": [],
+            "topics": [],
+            "sourceSense": "direct or control; projects, businesses, etc.",
+            "sourceSynset": "02443849-v",
+            "sourceOrder": 4,
+            "taggedCount": 20,
+            "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextCues": [
+              "control"
+            ],
+            "semanticGroup": "pwn3:02443849-v",
+            "contextPreferred": false,
+            "sourceId": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3",
+            "word": "run",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"control\"],\"gloss\":\"操作；管理\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02443849-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":4,\"sourceSense\":\"direct or control; projects, businesses, etc.\",\"sourceSynset\":\"02443849-v\",\"sourceTerms\":[\"操作\",\"管理\"],\"taggedCount\":20,\"tags\":[],\"topics\":[],\"word\":\"run\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "verb",
+              "id": "verb|pwn3:02443849-v",
+              "text": "操作；管理"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/1/sourceRecords/10",
+          "sourceIdentitySha256": "842a3d507cc3b790a69afefb22c690836d99e4e9bdedf329721de72338c58b58",
+          "record": {
+            "gloss": "管理",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "pwn3:02443849-v",
+            "sourceSense": "to be in charge of",
+            "sourceRecord": "58cacd12832bb3957e0d",
+            "sourceOrder": 300,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextCues": [
+              "control"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "run",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"control\"],\"gloss\":\"管理\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02443849-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl\",\"sourceOrder\":300,\"sourceRecord\":\"58cacd12832bb3957e0d\",\"sourceSense\":\"to be in charge of\",\"tags\":[],\"topics\":[],\"word\":\"run\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "verb",
+              "id": "verb|pwn3:02443849-v",
+              "text": "操作；管理"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/1/sourceRecords/11",
+          "sourceIdentitySha256": "bce646bdc5bef80146ab04be7d9374c3dcdbd976bd4ece03855813f7a37d0e7c",
+          "record": {
+            "gloss": "管理",
+            "tags": [],
+            "topics": [],
+            "sourceSense": "to be in charge of",
+            "semanticGroup": "pwn3:02443849-v",
+            "contextCues": [
+              "control"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "run",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"control\"],\"gloss\":\"管理\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"semanticGroup\":\"pwn3:02443849-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl\",\"sourceSense\":\"to be in charge of\",\"tags\":[],\"topics\":[],\"word\":\"run\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "verb",
+              "id": "verb|pwn3:02443849-v",
+              "text": "操作；管理"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/1/sourceRecords/12",
+          "sourceIdentitySha256": "19817074d145c8ae4364d400414e713c1ca873823150ac9010acd8d91928cfbb",
+          "record": {
+            "gloss": "经营",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "pwn3:02443849-v",
+            "sourceSynset": "02443849-v",
+            "sourceSense": "direct or control; projects, businesses, etc.",
+            "sourceBilingualGloss": "to engage in (business etc); to run; to operate",
+            "sourceChineseVariant": "zh-Hans",
+            "sourceRecord": "15612673639c9f3d82d9:02443849-v",
+            "sourceLine": 86153,
+            "reviewStatus": "developer-reviewed-bilingual-alignment-not-independent-language-certification",
+            "isPhrase": false,
+            "rankingBasis": "PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment",
+            "sourceOrder": 4,
+            "taggedCount": 20,
+            "contextCues": [
+              "control"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt",
+            "license": "CC-BY-SA-4.0 + WordNet-PWN3",
+            "word": "run",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"control\"],\"gloss\":\"经营\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment\",\"reviewStatus\":\"developer-reviewed-bilingual-alignment-not-independent-language-certification\",\"semanticGroup\":\"pwn3:02443849-v\",\"sourceBilingualGloss\":\"to engage in (business etc); to run; to operate\",\"sourceChineseVariant\":\"zh-Hans\",\"sourceId\":\"https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt\",\"sourceLine\":86153,\"sourceOrder\":4,\"sourceRecord\":\"15612673639c9f3d82d9:02443849-v\",\"sourceSense\":\"direct or control; projects, businesses, etc.\",\"sourceSynset\":\"02443849-v\",\"taggedCount\":20,\"tags\":[],\"topics\":[],\"word\":\"run\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "verb",
+              "id": "verb|pwn3:02443849-v",
+              "text": "操作；管理"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/1/sourceRecords/13",
+          "sourceIdentitySha256": "3154762dac3ad3698e164d75c399a6e875f4294273733d420c71d3ac142cf3f2",
+          "record": {
+            "gloss": "经营",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "pwn3:02443849-v",
+            "sourceSense": "to be in charge of",
+            "sourceRecord": "a4c6ed9ed36803738aef",
+            "sourceOrder": 299,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextCues": [
+              "control"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "run",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"control\"],\"gloss\":\"经营\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02443849-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl\",\"sourceOrder\":299,\"sourceRecord\":\"a4c6ed9ed36803738aef\",\"sourceSense\":\"to be in charge of\",\"tags\":[],\"topics\":[],\"word\":\"run\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "verb",
+              "id": "verb|pwn3:02443849-v",
+              "text": "操作；管理"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/1/sourceRecords/14",
+          "sourceIdentitySha256": "4d5890cfa7d83fe71a2d8e839043c6f3627091d851767cb910ef85742aad1c34",
+          "record": {
+            "gloss": "经营",
+            "tags": [],
+            "topics": [],
+            "sourceSense": "to be in charge of",
+            "semanticGroup": "pwn3:02443849-v",
+            "contextCues": [
+              "control"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "run",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"control\"],\"gloss\":\"经营\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"semanticGroup\":\"pwn3:02443849-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/r/ru/run.jsonl\",\"sourceSense\":\"to be in charge of\",\"tags\":[],\"topics\":[],\"word\":\"run\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "verb",
+              "id": "verb|pwn3:02443849-v",
+              "text": "操作；管理"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        }
+      ],
+      "sourceCandidateConclusion": "已有合法中文目标候选；未授权生成新译文，未修改Gold，也不按单句硬编码答案。",
+      "findings": {
+        "A": {
+          "status": "not-observed-in-current-default",
+          "reason": "当前首来源的中文与自身英文含义未见明显冲突；错误在与当前句目标不合。"
+        },
+        "B": {
+          "status": "not-demonstrated",
+          "reason": "未见当前首义或所列目标候选借用了另一来源身份；候选存在不等于跨来源关联已被认证。"
+        },
+        "C": {
+          "status": "confirmed-display-mismatch",
+          "reason": "repair shop 的经营决策、员工和价格指管理业务；首来源定义却是用双脚快速移动。"
+        },
+        "D": {
+          "status": "not-observed",
+          "reason": "首 POS verb 与目标一致；candidatePOS=null 不表示判成名词。"
+        },
+        "E": {
+          "status": "not-observed",
+          "reason": "原形 run，不需要屈折还原。"
+        },
+        "F": {
+          "status": "coverage-gap",
+          "corruptSourceIdentityDemonstrated": false,
+          "reason": "run 没有已审的该义项 contextual-bindings 或 context-ranking 规则。普通义项/频次顺序保留了奔跑；不应仅添加 shop/hotel 答案词表。"
+        },
+        "G": {
+          "status": "confirmed-static-presentation-risk",
+          "senseMatched": false,
+          "reason": "snapshot首义不合当前句；WordEditor将core照常展示，只有senseMatched为true时才显示匹配提示。非compact浮窗有候选提示，阅读/compact与完整卡并未统一覆盖此状态；这是未确定状态的展示风险，不是wrong-certain。"
+        },
+        "H": {
+          "status": "no-material-target-dispute-established",
+          "reason": "依完整新句与实际来源定义，同意最新firstMeaningFit=false；这仍是开发助手源证据核对，不是真人语言认证。"
+        }
+      },
+      "independentReason": "repair shop 的经营决策、员工和价格指管理业务；首来源定义却是用双脚快速移动。",
+      "bindingGateAnalysis": "run 没有已审的该义项 contextual-bindings 或 context-ranking 规则。普通义项/频次顺序保留了奔跑；不应仅添加 shop/hotel 答案词表。",
+      "safeGeneralization": "以合法管理来源为候选证据，保持经营与奔跑两概念独立；只有可验证的论元/用法证据足够时才提升句义。",
+      "oldNineComparison": {
+        "oldIDs": [
+          "15"
+        ],
+        "relationship": "相同经营义家族；新句为复数名词主语与长关系从句，不是旧句重用。"
+      },
+      "speech": {
+        "analysisMethod": "只读现有代码及已捕获snapshot；没有调用发音函数、模型或浏览器。",
+        "buttonWordArgument": "run",
+        "preferredPOSArgument": null,
+        "contextReadingArgument": null,
+        "contextualIPASelected": false,
+        "selectedContextualIPA": {},
+        "frozenPronunciationReferenceStatus": "not_scored_no_reliable_frozen_IPA",
+        "frozenPronunciationCandidatesNotRuntimeSelection": {},
+        "contextualPhonemesUS": null,
+        "contextualPhonemesGB": null,
+        "hasModelPinnedBindingForClickedSpelling": false,
+        "dataSpeechModeAfterLoading": "standalone",
+        "kokoroRouting": "when enabled and ready: playSpeech(clickedWord, chosenAccentVoice), no phonemes option; when preparation is required: playSpeech(clickedWord, chosenAccentVoice, {prepareOnly:true}). This is isolated-word synthesis, not original-sentence synthesis.",
+        "actualAudioGenerated": false,
+        "actualAudioPlayed": false,
+        "humanHearingJudgment": null,
+        "topButtonIPA": "contextReading is absent; ordinary dictionary citation fallback may be displayed, filtered by preferredPOS where present. Exact ordinary citation IPA is not captured in this snapshot and was not reproduced in a browser; no contextual IPA claim."
+      }
+    },
+    {
+      "id": "H04",
+      "sentence": "Only after the last customer had left and the shutters had been lowered did Mara learn that the village fair had moved indoors because of rain.",
+      "target": {
+        "word": "learn",
+        "surface": "learn",
+        "expectedLemmaFromFrozenHoldout": "learn",
+        "observedVerifiedFormRoots": [],
+        "observedForms": [],
+        "note": "expectedLemma是冻结目标，observedForms才是实际捕获关系；此文未声称抓取了保存词卡lemma。"
+      },
+      "provenance": {
+        "reviewRunId": "final-snapshot-f85938b1907b",
+        "reviewFirstMeaningFit": false,
+        "reviewClassification": "insufficient-evidence",
+        "snapshotPointer": "/sets/after/holdout/3",
+        "sourceRecordsCount": 30,
+        "sourceRecordsCanonicalSha256": "b5ea73ce85f5fe0526edab1b2bbe127561b88f71ad563fa8316ae8fbfd505577",
+        "capturedInvariants": {
+          "raw": "7a2d387c830001dfec2db2ca5e2f49e9b471ff1ed6856cc4aa5b01c919bbb8cb",
+          "details": "f79d4926aa26329c6973dde241b9503b21346743b45918d6605e05608a06c0f5",
+          "source": "b4561c235f85e32c4e1ee7b9a85ac83856f55a9cf0666ecbbcb5e70c53ddbb51",
+          "links": "9f5cbda8c0e5ffcecf3db74d692fbaa19d02a55b83ae77c5a91457670c651a7c",
+          "ipa": "e114f368ffc52945f15f67e099ea027cc65aeabf472b940feeea9061603430f2",
+          "members": "3877a7ac6a205492a09eb0404ea98be11669c3eb35fa33cd94fd286c6d0f75bb"
+        }
+      },
+      "firstMeaning": {
+        "pos": "verb",
+        "id": "verb|pwn3:00597915-v",
+        "text": "习得",
+        "sourceFacts": [
+          {
+            "gloss": "习得",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "pwn3:00597915-v",
+            "sourceSynset": "00597915-v",
+            "sourceSense": "gain knowledge or skills",
+            "sourceBilingualGloss": "to acquire (some skill through practice)",
+            "sourceChineseVariant": "zh-Hans",
+            "sourceRecord": "e0d939d7b5ee38eafd06:00597915-v",
+            "sourceLine": 88429,
+            "reviewStatus": "developer-reviewed-bilingual-alignment-not-independent-language-certification",
+            "isPhrase": false,
+            "rankingBasis": "PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment",
+            "sourceOrder": 1,
+            "taggedCount": 90,
+            "contextCues": [
+              "gain",
+              "knowledge"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt",
+            "license": "CC-BY-SA-4.0 + WordNet-PWN3",
+            "word": "learn",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"gain\",\"knowledge\"],\"gloss\":\"习得\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment\",\"reviewStatus\":\"developer-reviewed-bilingual-alignment-not-independent-language-certification\",\"semanticGroup\":\"pwn3:00597915-v\",\"sourceBilingualGloss\":\"to acquire (some skill through practice)\",\"sourceChineseVariant\":\"zh-Hans\",\"sourceId\":\"https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt\",\"sourceLine\":88429,\"sourceOrder\":1,\"sourceRecord\":\"e0d939d7b5ee38eafd06:00597915-v\",\"sourceSense\":\"gain knowledge or skills\",\"sourceSynset\":\"00597915-v\",\"taggedCount\":90,\"tags\":[],\"topics\":[],\"word\":\"learn\"}"
+          },
+          {
+            "gloss": "学",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "pwn3:00597915-v",
+            "sourceSense": "to acquire knowledge or ability",
+            "sourceRecord": "181874631d396f001683",
+            "sourceOrder": 37,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextCues": [
+              "gain",
+              "knowledge"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/l/le/learn.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "learn",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"gain\",\"knowledge\"],\"gloss\":\"学\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:00597915-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/l/le/learn.jsonl\",\"sourceOrder\":37,\"sourceRecord\":\"181874631d396f001683\",\"sourceSense\":\"to acquire knowledge or ability\",\"tags\":[],\"topics\":[],\"word\":\"learn\"}"
+          },
+          {
+            "gloss": "学",
+            "tags": [],
+            "topics": [],
+            "sourceSense": "to acquire knowledge or ability",
+            "semanticGroup": "pwn3:00597915-v",
+            "contextCues": [
+              "gain",
+              "knowledge"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/l/le/learn.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "learn",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"gain\",\"knowledge\"],\"gloss\":\"学\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"semanticGroup\":\"pwn3:00597915-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/l/le/learn.jsonl\",\"sourceSense\":\"to acquire knowledge or ability\",\"tags\":[],\"topics\":[],\"word\":\"learn\"}"
+          },
+          {
+            "gloss": "学习",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "pwn3:00597915-v",
+            "sourceSynset": "00597915-v",
+            "sourceSense": "gain knowledge or skills",
+            "sourceBilingualGloss": "to learn; to study",
+            "sourceChineseVariant": "zh-Hans",
+            "sourceRecord": "b51e6ff8fd1b31bae875:00597915-v",
+            "sourceLine": 31806,
+            "reviewStatus": "developer-reviewed-bilingual-alignment-not-independent-language-certification",
+            "isPhrase": false,
+            "rankingBasis": "PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment",
+            "sourceOrder": 1,
+            "taggedCount": 90,
+            "contextCues": [
+              "gain",
+              "knowledge"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt",
+            "license": "CC-BY-SA-4.0 + WordNet-PWN3",
+            "word": "learn",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"gain\",\"knowledge\"],\"gloss\":\"学习\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment\",\"reviewStatus\":\"developer-reviewed-bilingual-alignment-not-independent-language-certification\",\"semanticGroup\":\"pwn3:00597915-v\",\"sourceBilingualGloss\":\"to learn; to study\",\"sourceChineseVariant\":\"zh-Hans\",\"sourceId\":\"https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt\",\"sourceLine\":31806,\"sourceOrder\":1,\"sourceRecord\":\"b51e6ff8fd1b31bae875:00597915-v\",\"sourceSense\":\"gain knowledge or skills\",\"sourceSynset\":\"00597915-v\",\"taggedCount\":90,\"tags\":[],\"topics\":[],\"word\":\"learn\"}"
+          },
+          {
+            "gloss": "学习",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "pwn3:00597915-v",
+            "sourceSense": "to acquire knowledge or ability",
+            "sourceRecord": "a91b01ef10a6c7da8fef",
+            "sourceOrder": 36,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextCues": [
+              "gain",
+              "knowledge"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/l/le/learn.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "learn",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"gain\",\"knowledge\"],\"gloss\":\"学习\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:00597915-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/l/le/learn.jsonl\",\"sourceOrder\":36,\"sourceRecord\":\"a91b01ef10a6c7da8fef\",\"sourceSense\":\"to acquire knowledge or ability\",\"tags\":[],\"topics\":[],\"word\":\"learn\"}"
+          },
+          {
+            "gloss": "学习",
+            "tags": [],
+            "topics": [],
+            "sourceSense": "to acquire knowledge or ability",
+            "semanticGroup": "pwn3:00597915-v",
+            "contextCues": [
+              "gain",
+              "knowledge"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/l/le/learn.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "learn",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"gain\",\"knowledge\"],\"gloss\":\"学习\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"semanticGroup\":\"pwn3:00597915-v\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/l/le/learn.jsonl\",\"sourceSense\":\"to acquire knowledge or ability\",\"tags\":[],\"topics\":[],\"word\":\"learn\"}"
+          },
+          {
+            "gloss": "学会",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "pwn3:00597915-v",
+            "sourceSynset": "00597915-v",
+            "sourceSense": "gain knowledge or skills",
+            "sourceBilingualGloss": "to learn; to master",
+            "sourceChineseVariant": "zh-Hans",
+            "sourceRecord": "9dc4dae1e9b21c3da72b:00597915-v",
+            "sourceLine": 31773,
+            "reviewStatus": "developer-reviewed-bilingual-alignment-not-independent-language-certification",
+            "isPhrase": false,
+            "rankingBasis": "PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment",
+            "sourceOrder": 1,
+            "taggedCount": 90,
+            "contextCues": [
+              "gain",
+              "knowledge"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt",
+            "license": "CC-BY-SA-4.0 + WordNet-PWN3",
+            "word": "learn",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"gain\",\"knowledge\"],\"gloss\":\"学会\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment\",\"reviewStatus\":\"developer-reviewed-bilingual-alignment-not-independent-language-certification\",\"semanticGroup\":\"pwn3:00597915-v\",\"sourceBilingualGloss\":\"to learn; to master\",\"sourceChineseVariant\":\"zh-Hans\",\"sourceId\":\"https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt\",\"sourceLine\":31773,\"sourceOrder\":1,\"sourceRecord\":\"9dc4dae1e9b21c3da72b:00597915-v\",\"sourceSense\":\"gain knowledge or skills\",\"sourceSynset\":\"00597915-v\",\"taggedCount\":90,\"tags\":[],\"topics\":[],\"word\":\"learn\"}"
+          }
+        ]
+      },
+      "contextMatch": null,
+      "candidatePOS": "verb",
+      "reviewPOSAssessment": {
+        "status": "compatible-candidate",
+        "gold": [
+          "verb"
+        ],
+        "firstPOS": "verb",
+        "firstPOSCorrect": true,
+        "candidatePOS": "verb",
+        "candidatePOSCorrect": true,
+        "matchedPOS": null,
+        "matchedPOSCorrect": "uncertain",
+        "certainClaim": false
+      },
+      "legalChineseCandidates": [
+        {
+          "sourcePointer": "/sets/after/holdout/3/sourceRecords/8",
+          "sourceIdentitySha256": "ba3a0215de0c746b3f1cc26dfc03fce57dffb44891ae7ff59f7f8af4ce6101ea",
+          "record": {
+            "gloss": "得知",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "pwn3:00598954-v",
+            "sourceSynset": "00598954-v",
+            "sourceSense": "get to know or become aware of, usually accidentally",
+            "sourceBilingualGloss": "to find out",
+            "sourceChineseVariant": "zh-Hans",
+            "sourceRecord": "609f4189814f7538b60b:00598954-v",
+            "sourceLine": 40331,
+            "reviewStatus": "developer-reviewed-bilingual-alignment-not-independent-language-certification",
+            "isPhrase": false,
+            "rankingBasis": "PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment",
+            "sourceOrder": 2,
+            "taggedCount": 53,
+            "contextCues": [
+              "get",
+              "know"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt",
+            "license": "CC-BY-SA-4.0 + WordNet-PWN3",
+            "word": "learn",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"get\",\"know\"],\"gloss\":\"得知\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment\",\"reviewStatus\":\"developer-reviewed-bilingual-alignment-not-independent-language-certification\",\"semanticGroup\":\"pwn3:00598954-v\",\"sourceBilingualGloss\":\"to find out\",\"sourceChineseVariant\":\"zh-Hans\",\"sourceId\":\"https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt\",\"sourceLine\":40331,\"sourceOrder\":2,\"sourceRecord\":\"609f4189814f7538b60b:00598954-v\",\"sourceSense\":\"get to know or become aware of, usually accidentally\",\"sourceSynset\":\"00598954-v\",\"taggedCount\":53,\"tags\":[],\"topics\":[],\"word\":\"learn\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "verb",
+              "id": "verb|pwn3:00598954-v",
+              "text": "得知"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/3/sourceRecords/9",
+          "sourceIdentitySha256": "7f441f89aba68158ddf9163c9c47b6c9222cbbafbec2f7eaad4a1e35dcc2b1c1",
+          "record": {
+            "gloss": "意识到",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "pwn3:00598954-v",
+            "sourceSynset": "00598954-v",
+            "sourceSense": "get to know or become aware of, usually accidentally",
+            "sourceBilingualGloss": "to be aware of; to realize",
+            "sourceChineseVariant": "zh-Hans",
+            "sourceRecord": "46ed32b211e19f105bd0:00598954-v",
+            "sourceLine": 42731,
+            "reviewStatus": "developer-reviewed-bilingual-alignment-not-independent-language-certification",
+            "isPhrase": false,
+            "rankingBasis": "PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment",
+            "sourceOrder": 2,
+            "taggedCount": 53,
+            "contextCues": [
+              "get",
+              "know"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt",
+            "license": "CC-BY-SA-4.0 + WordNet-PWN3",
+            "word": "learn",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"get\",\"know\"],\"gloss\":\"意识到\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment\",\"reviewStatus\":\"developer-reviewed-bilingual-alignment-not-independent-language-certification\",\"semanticGroup\":\"pwn3:00598954-v\",\"sourceBilingualGloss\":\"to be aware of; to realize\",\"sourceChineseVariant\":\"zh-Hans\",\"sourceId\":\"https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt\",\"sourceLine\":42731,\"sourceOrder\":2,\"sourceRecord\":\"46ed32b211e19f105bd0:00598954-v\",\"sourceSense\":\"get to know or become aware of, usually accidentally\",\"sourceSynset\":\"00598954-v\",\"taggedCount\":53,\"tags\":[],\"topics\":[],\"word\":\"learn\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "verb",
+              "id": "verb|pwn3:00598954-v",
+              "text": "得知"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/3/sourceRecords/10",
+          "sourceIdentitySha256": "d3b80f95fb4a74ef8256e904a4515436d48e7d24c13e08b6df7b998cabd39b96",
+          "record": {
+            "gloss": "获悉",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "pwn3:00598954-v",
+            "sourceSynset": "00598954-v",
+            "sourceSense": "get to know or become aware of, usually accidentally",
+            "sourceBilingualGloss": "to find out",
+            "sourceChineseVariant": "zh-Hans",
+            "sourceRecord": "c977ed2ce22def637dfb:00598954-v",
+            "sourceLine": 72843,
+            "reviewStatus": "developer-reviewed-bilingual-alignment-not-independent-language-certification",
+            "isPhrase": false,
+            "rankingBasis": "PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment",
+            "sourceOrder": 2,
+            "taggedCount": 53,
+            "contextCues": [
+              "get",
+              "know"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt",
+            "license": "CC-BY-SA-4.0 + WordNet-PWN3",
+            "word": "learn",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"get\",\"know\"],\"gloss\":\"获悉\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"PWN3 lexical sense order and original Count; exact CC-CEDICT concept alignment\",\"reviewStatus\":\"developer-reviewed-bilingual-alignment-not-independent-language-certification\",\"semanticGroup\":\"pwn3:00598954-v\",\"sourceBilingualGloss\":\"to find out\",\"sourceChineseVariant\":\"zh-Hans\",\"sourceId\":\"https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt\",\"sourceLine\":72843,\"sourceOrder\":2,\"sourceRecord\":\"c977ed2ce22def637dfb:00598954-v\",\"sourceSense\":\"get to know or become aware of, usually accidentally\",\"sourceSynset\":\"00598954-v\",\"taggedCount\":53,\"tags\":[],\"topics\":[],\"word\":\"learn\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "verb",
+              "id": "verb|pwn3:00598954-v",
+              "text": "得知"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        }
+      ],
+      "sourceCandidateConclusion": "已有合法中文目标候选；未授权生成新译文，未修改Gold，也不按单句硬编码答案。",
+      "findings": {
+        "A": {
+          "status": "not-observed-in-current-default",
+          "reason": "当前首来源的中文与自身英文含义未见明显冲突；错误在与当前句目标不合。"
+        },
+        "B": {
+          "status": "not-demonstrated",
+          "reason": "未见当前首义或所列目标候选借用了另一来源身份；候选存在不等于跨来源关联已被认证。"
+        },
+        "C": {
+          "status": "confirmed-display-mismatch",
+          "reason": "learn that 后接集市迁移这一新获知事实；首显示习得及 acquire knowledge/skills 概念未表达得知该事实。"
+        },
+        "D": {
+          "status": "not-observed",
+          "reason": "首 POS 与 candidatePOS 都为 verb；无 matched POS 声明。"
+        },
+        "E": {
+          "status": "not-observed",
+          "reason": "词面为 learn 原形；旧 learned 的词形问题不能套用到此条。"
+        },
+        "F": {
+          "status": "coverage-gap",
+          "corruptSourceIdentityDemonstrated": false,
+          "reason": "已有 verb 候选，但没有 learn 的目标义精确上下文绑定；did Mara 的倒装主语也不在简单代词邻接语法槽中。"
+        },
+        "G": {
+          "status": "confirmed-static-presentation-risk",
+          "senseMatched": false,
+          "reason": "snapshot首义不合当前句；WordEditor将core照常展示，只有senseMatched为true时才显示匹配提示。非compact浮窗有候选提示，阅读/compact与完整卡并未统一覆盖此状态；这是未确定状态的展示风险，不是wrong-certain。"
+        },
+        "H": {
+          "status": "no-material-target-dispute-established",
+          "reason": "依完整新句与实际来源定义，同意最新firstMeaningFit=false；这仍是开发助手源证据核对，不是真人语言认证。"
+        }
+      },
+      "independentReason": "learn that 后接集市迁移这一新获知事实；首显示习得及 acquire knowledge/skills 概念未表达得知该事实。",
+      "bindingGateAnalysis": "已有 verb 候选，但没有 learn 的目标义精确上下文绑定；did Mara 的倒装主语也不在简单代词邻接语法槽中。",
+      "safeGeneralization": "只关联已存在的 得知/获悉/意识到 来源，不改 CC-CEDICT/PWN 定义，不把所有 learn+that 无条件认证为唯一义。",
+      "oldNineComparison": {
+        "oldIDs": [
+          "16"
+        ],
+        "relationship": "相同得知义家族；旧词面 learned，新词面 learn。"
+      },
+      "speech": {
+        "analysisMethod": "只读现有代码及已捕获snapshot；没有调用发音函数、模型或浏览器。",
+        "buttonWordArgument": "learn",
+        "preferredPOSArgument": "verb",
+        "contextReadingArgument": null,
+        "contextualIPASelected": false,
+        "selectedContextualIPA": {},
+        "frozenPronunciationReferenceStatus": "not_scored_no_reliable_frozen_IPA",
+        "frozenPronunciationCandidatesNotRuntimeSelection": {},
+        "contextualPhonemesUS": null,
+        "contextualPhonemesGB": null,
+        "hasModelPinnedBindingForClickedSpelling": false,
+        "dataSpeechModeAfterLoading": "standalone",
+        "kokoroRouting": "when enabled and ready: playSpeech(clickedWord, chosenAccentVoice), no phonemes option; when preparation is required: playSpeech(clickedWord, chosenAccentVoice, {prepareOnly:true}). This is isolated-word synthesis, not original-sentence synthesis.",
+        "actualAudioGenerated": false,
+        "actualAudioPlayed": false,
+        "humanHearingJudgment": null,
+        "topButtonIPA": "contextReading is absent; ordinary dictionary citation fallback may be displayed, filtered by preferredPOS where present. Exact ordinary citation IPA is not captured in this snapshot and was not reproduced in a browser; no contextual IPA claim."
+      }
+    },
+    {
+      "id": "H06",
+      "sentence": "He held the glass by its stem while the technician adjusted the lamp.",
+      "target": {
+        "word": "held",
+        "surface": "held",
+        "expectedLemmaFromFrozenHoldout": "hold",
+        "observedVerifiedFormRoots": [
+          "hold"
+        ],
+        "observedForms": [
+          {
+            "root": "hold",
+            "pos": "verb",
+            "tags": [
+              "past"
+            ]
+          },
+          {
+            "root": "hold",
+            "pos": "verb",
+            "tags": [
+              "past",
+              "participle"
+            ]
+          }
+        ],
+        "note": "expectedLemma是冻结目标，observedForms才是实际捕获关系；此文未声称抓取了保存词卡lemma。"
+      },
+      "provenance": {
+        "reviewRunId": "final-snapshot-f85938b1907b",
+        "reviewFirstMeaningFit": false,
+        "reviewClassification": "insufficient-evidence",
+        "snapshotPointer": "/sets/after/holdout/5",
+        "sourceRecordsCount": 82,
+        "sourceRecordsCanonicalSha256": "b13fc37c00500ae653cde89058a7513a52cc5122f2ea2866273877d3713b9818",
+        "capturedInvariants": {
+          "raw": "1d77ec67ebfa7acc6d9294ef90344fc8427508f7b88945d1a253bf7178ea3419",
+          "details": "71e0958ea67058622b8e4a3e416bc63e34f80f9ff08ba00fbe39e7c3b431140a",
+          "source": "267e1788dd17ae70fcda505c27de39ec5a615133b2b376560bf447161b34c22a",
+          "links": "44ca7a188f4548c676bb726498f5802771e33e24615be2429a2d5d4f88b6688e",
+          "ipa": "b5f77f069e02138da0b1fa15f4268e2454a729bac3b556e75691491490e16a15",
+          "members": "0200f9c54c32b9633892c65fe5c2ccb9f12d6cdb1c294f6bd881a01cdf9f69fe"
+        }
+      },
+      "firstMeaning": {
+        "pos": "verb",
+        "id": "verb|pwn3:02681795-v",
+        "text": "使保持某状态；保持；维持",
+        "sourceFacts": [
+          {
+            "gloss": "使保持某状态, 维持, 保持",
+            "sourceSense": "keep in a certain state, position, or activity; e.g., \"keep clean\"",
+            "tags": [],
+            "topics": [],
+            "sourceOrder": 1,
+            "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:hold:verb:1",
+            "sourceGloss": "使保持某状态, 维持, 保持",
+            "semanticGroup": "pwn3:02681795-v",
+            "contextCues": [
+              "activity",
+              "clean",
+              "keep"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+            "word": "hold",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"activity\",\"clean\",\"keep\"],\"gloss\":\"使保持某状态, 维持, 保持\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02681795-v\",\"sourceGloss\":\"使保持某状态, 维持, 保持\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:hold:verb:1\",\"sourceSense\":\"keep in a certain state, position, or activity; e.g., \\\"keep clean\\\"\",\"tags\":[],\"topics\":[],\"word\":\"hold\"}"
+          },
+          {
+            "gloss": "使保持某状态；保持；维持",
+            "sourceTerms": [
+              "使保持某状态",
+              "保持",
+              "维持"
+            ],
+            "tags": [],
+            "topics": [],
+            "sourceSense": "keep in a certain state, position, or activity; e.g., \"keep clean\"",
+            "sourceSynset": "02681795-v",
+            "sourceOrder": 1,
+            "taggedCount": 79,
+            "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextCues": [
+              "activity",
+              "clean",
+              "keep"
+            ],
+            "semanticGroup": "pwn3:02681795-v",
+            "contextPreferred": false,
+            "sourceId": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3",
+            "word": "hold",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"activity\",\"clean\",\"keep\"],\"gloss\":\"使保持某状态；保持；维持\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02681795-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"keep in a certain state, position, or activity; e.g., \\\"keep clean\\\"\",\"sourceSynset\":\"02681795-v\",\"sourceTerms\":[\"使保持某状态\",\"保持\",\"维持\"],\"taggedCount\":79,\"tags\":[],\"topics\":[],\"word\":\"hold\"}"
+          }
+        ]
+      },
+      "contextMatch": null,
+      "candidatePOS": "verb",
+      "reviewPOSAssessment": {
+        "status": "compatible-candidate",
+        "gold": [
+          "verb"
+        ],
+        "firstPOS": "verb",
+        "firstPOSCorrect": true,
+        "candidatePOS": "verb",
+        "candidatePOSCorrect": true,
+        "matchedPOS": null,
+        "matchedPOSCorrect": "uncertain",
+        "certainClaim": false
+      },
+      "legalChineseCandidates": [
+        {
+          "sourcePointer": "/sets/after/holdout/5/sourceRecords/56",
+          "sourceIdentitySha256": "a5e2282995a80f1c6a1a5100fcb01dfda781dbbf8d381e65f79909e2bb5da659",
+          "record": {
+            "gloss": "把",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "wikt:c61e1393d470d54463c9",
+            "sourceSense": "to grasp",
+            "sourceRecord": "76035a21b05234b1ce1c",
+            "sourceOrder": 29,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/h/ho/hold.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "hold",
+            "pos": "verb",
+            "identity": "{\"gloss\":\"把\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"wikt:c61e1393d470d54463c9\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/h/ho/hold.jsonl\",\"sourceOrder\":29,\"sourceRecord\":\"76035a21b05234b1ce1c\",\"sourceSense\":\"to grasp\",\"tags\":[],\"topics\":[],\"word\":\"hold\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "common",
+              "pos": "verb",
+              "id": "verb|wikt:c61e1393d470d54463c9",
+              "text": "拿"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/5/sourceRecords/58",
+          "sourceIdentitySha256": "c90303648fa8ffa230d343e886ddca87404ad77581413a53991941501f6f78ac",
+          "record": {
+            "gloss": "抓，拿，持",
+            "tags": [
+              "transitive"
+            ],
+            "topics": [],
+            "semanticGroup": "zh-wikt:zh-hold-en-verb-AWd76Mja",
+            "sourceRecord": "zh-hold-en-verb-AWd76Mja",
+            "sourceOrder": 0,
+            "sourceSensePath": [
+              "抓，拿，持"
+            ],
+            "rankingBasis": "Chinese Wiktionary explicit sense order; no generated frequency",
+            "reviewStatus": "source-linked-not-independent-language-certification",
+            "isPhrase": false,
+            "contextPreferred": false,
+            "sourceId": "https://zh.wiktionary.org/wiki/hold",
+            "license": "CC-BY-SA-4.0",
+            "word": "hold",
+            "pos": "verb",
+            "identity": "{\"gloss\":\"抓，拿，持\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"Chinese Wiktionary explicit sense order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independent-language-certification\",\"semanticGroup\":\"zh-wikt:zh-hold-en-verb-AWd76Mja\",\"sourceId\":\"https://zh.wiktionary.org/wiki/hold\",\"sourceOrder\":0,\"sourceRecord\":\"zh-hold-en-verb-AWd76Mja\",\"sourceSensePath\":[\"抓，拿，持\"],\"tags\":[\"transitive\"],\"topics\":[],\"word\":\"hold\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "common",
+              "pos": "verb",
+              "id": "verb|zh-wikt:zh-hold-en-verb-AWd76Mja",
+              "text": "抓，拿，持"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "来源中文直接候选；缺英文定义，不能编造英文或推定与另一来源等价"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/5/sourceRecords/63",
+          "sourceIdentitySha256": "2469a5bafa9db32d02ef8eb51740ec7841e63eebf44b034397455fd79a468ba1",
+          "record": {
+            "gloss": "拿",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "wikt:c61e1393d470d54463c9",
+            "sourceSense": "to grasp",
+            "sourceRecord": "5f1d7c8a5bdcabee8548",
+            "sourceOrder": 27,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/h/ho/hold.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "hold",
+            "pos": "verb",
+            "identity": "{\"gloss\":\"拿\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"wikt:c61e1393d470d54463c9\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/h/ho/hold.jsonl\",\"sourceOrder\":27,\"sourceRecord\":\"5f1d7c8a5bdcabee8548\",\"sourceSense\":\"to grasp\",\"tags\":[],\"topics\":[],\"word\":\"hold\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "common",
+              "pos": "verb",
+              "id": "verb|wikt:c61e1393d470d54463c9",
+              "text": "拿"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/5/sourceRecords/65",
+          "sourceIdentitySha256": "65cdec3061389ad0919f5148a7620fd6c30e1d7d5a7aedc139e52144b091cc78",
+          "record": {
+            "gloss": "持",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "wikt:c61e1393d470d54463c9",
+            "sourceSense": "to grasp",
+            "sourceRecord": "55fe8ae1a3bd6ac8c447",
+            "sourceOrder": 28,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/h/ho/hold.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "hold",
+            "pos": "verb",
+            "identity": "{\"gloss\":\"持\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"wikt:c61e1393d470d54463c9\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/h/ho/hold.jsonl\",\"sourceOrder\":28,\"sourceRecord\":\"55fe8ae1a3bd6ac8c447\",\"sourceSense\":\"to grasp\",\"tags\":[],\"topics\":[],\"word\":\"hold\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "common",
+              "pos": "verb",
+              "id": "verb|wikt:c61e1393d470d54463c9",
+              "text": "拿"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        }
+      ],
+      "sourceCandidateConclusion": "已有合法中文目标候选；未授权生成新译文，未修改Gold，也不按单句硬编码答案。",
+      "findings": {
+        "A": {
+          "status": "not-observed-in-current-default",
+          "reason": "当前首来源的中文与自身英文含义未见明显冲突；错误在与当前句目标不合。"
+        },
+        "B": {
+          "status": "not-demonstrated",
+          "reason": "未见当前首义或所列目标候选借用了另一来源身份；候选存在不等于跨来源关联已被认证。"
+        },
+        "C": {
+          "status": "confirmed-display-mismatch",
+          "reason": "held the glass by its stem 明确以实体握持为中心；默认来源说明保持某状态/位置/活动，不能凭包含 position 就替代具体抓持义。"
+        },
+        "D": {
+          "status": "not-observed",
+          "reason": "首 POS 与 candidatePOS 都为 verb；问题在同 POS 内义项排序。"
+        },
+        "E": {
+          "status": "not-observed",
+          "reason": "snapshot forms 已有 hold+verb+past 以及 hold+verb+past/participle，未发现还原丢失。"
+        },
+        "F": {
+          "status": "coverage-gap",
+          "corruptSourceIdentityDemonstrated": false,
+          "reason": "context-ranking 现有 hold 精确身份仍在 sourceRecords，但规则以查询词 hold 为键，不经已验证 held→hold 携带；原规则还限 book/pen/bowl/cup + in possessive hand，未覆盖本句。"
+        },
+        "G": {
+          "status": "confirmed-static-presentation-risk",
+          "senseMatched": false,
+          "reason": "snapshot首义不合当前句；WordEditor将core照常展示，只有senseMatched为true时才显示匹配提示。非compact浮窗有候选提示，阅读/compact与完整卡并未统一覆盖此状态；这是未确定状态的展示风险，不是wrong-certain。"
+        },
+        "H": {
+          "status": "no-material-target-dispute-established",
+          "reason": "依完整新句与实际来源定义，同意最新firstMeaningFit=false；这仍是开发助手源证据核对，不是真人语言认证。"
+        }
+      },
+      "independentReason": "held the glass by its stem 明确以实体握持为中心；默认来源说明保持某状态/位置/活动，不能凭包含 position 就替代具体抓持义。",
+      "bindingGateAnalysis": "context-ranking 现有 hold 精确身份仍在 sourceRecords，但规则以查询词 hold 为键，不经已验证 held→hold 携带；原规则还限 book/pen/bowl/cup + in possessive hand，未覆盖本句。",
+      "safeGeneralization": "研究把已验证词形关系携带到精确来源绑定，并保留对实际论元与歧义的检查；不能仅将 glass/stem 填入旧有限列表。",
+      "oldNineComparison": {
+        "oldIDs": [
+          "18"
+        ],
+        "relationship": "相同抓持义家族；新句 held 已被识别为 hold 的过去式/过去分词。"
+      },
+      "speech": {
+        "analysisMethod": "只读现有代码及已捕获snapshot；没有调用发音函数、模型或浏览器。",
+        "buttonWordArgument": "held",
+        "preferredPOSArgument": "verb",
+        "contextReadingArgument": null,
+        "contextualIPASelected": false,
+        "selectedContextualIPA": {},
+        "frozenPronunciationReferenceStatus": "not_scored_no_reliable_frozen_IPA",
+        "frozenPronunciationCandidatesNotRuntimeSelection": {},
+        "contextualPhonemesUS": null,
+        "contextualPhonemesGB": null,
+        "hasModelPinnedBindingForClickedSpelling": false,
+        "dataSpeechModeAfterLoading": "standalone",
+        "kokoroRouting": "when enabled and ready: playSpeech(clickedWord, chosenAccentVoice), no phonemes option; when preparation is required: playSpeech(clickedWord, chosenAccentVoice, {prepareOnly:true}). This is isolated-word synthesis, not original-sentence synthesis.",
+        "actualAudioGenerated": false,
+        "actualAudioPlayed": false,
+        "humanHearingJudgment": null,
+        "topButtonIPA": "contextReading is absent; ordinary dictionary citation fallback may be displayed, filtered by preferredPOS where present. Exact ordinary citation IPA is not captured in this snapshot and was not reproduced in a browser; no contextual IPA claim."
+      },
+      "existingLegacyHoldBinding": {
+        "ruleId": "v03181-hold",
+        "sourcePointer": "/sets/after/holdout/5/sourceRecords/59",
+        "record": {
+          "gloss": "抓，拿，持",
+          "tags": [
+            "transitive"
+          ],
+          "topics": [],
+          "contextPreferred": false,
+          "sourceId": "https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)",
+          "license": "CC-BY-SA-4.0",
+          "word": "hold",
+          "pos": "verb",
+          "identity": "{\"gloss\":\"抓，拿，持\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"sourceId\":\"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\",\"tags\":[\"transitive\"],\"topics\":[],\"word\":\"hold\"}"
+        },
+        "bindingStillExact": true,
+        "gate": "规则键是hold，clicked词是held；此外原宾语和hand框架亦不匹配。"
+      }
+    },
+    {
+      "id": "H07",
+      "sentence": "The apprentice, who knew every bend in the abandoned tunnel and carried the only working lamp, led us past the flooded stairs into the courtyard.",
+      "target": {
+        "word": "led",
+        "surface": "led",
+        "expectedLemmaFromFrozenHoldout": "lead",
+        "observedVerifiedFormRoots": [
+          "lead"
+        ],
+        "observedForms": [
+          {
+            "root": "lead",
+            "pos": "verb",
+            "tags": [
+              "past"
+            ]
+          },
+          {
+            "root": "lead",
+            "pos": "verb",
+            "tags": [
+              "past",
+              "participle"
+            ]
+          }
+        ],
+        "note": "expectedLemma是冻结目标，observedForms才是实际捕获关系；此文未声称抓取了保存词卡lemma。"
+      },
+      "provenance": {
+        "reviewRunId": "final-snapshot-f85938b1907b",
+        "reviewFirstMeaningFit": false,
+        "reviewClassification": "insufficient-evidence",
+        "snapshotPointer": "/sets/after/holdout/6",
+        "sourceRecordsCount": 78,
+        "sourceRecordsCanonicalSha256": "8782b2664d67ae06a99299e908ab45c38941b40d8e33112cd3e84bff618b8e3e",
+        "capturedInvariants": {
+          "raw": "c9618cfb2c4131b89906664bb9b090dd05f83635c711e973f6473fb012ab4b93",
+          "details": "babd5d003830c030aab0116e406190b44bc79af3022be8f8a24a16b879705881",
+          "source": "b4b8580bf4930f8d98bd79df2ac60cae7930173326390c26e790cc513208673c",
+          "links": "ae3576176b417dd6e56a7dc46b3e272d42ce1753e0835e729da2c2d6bb727d0b",
+          "ipa": "41fd7159de092c8eaa015cc1d10454a427bc86433b33df38dc79f08bbbcea24c",
+          "members": "13d4f10e05a8bcc37e406109a6c64aab018e8da4c6b93d9719f56e16e0a5faa4"
+        }
+      },
+      "firstMeaning": {
+        "pos": "noun",
+        "id": "noun|pwn3:03666362-n",
+        "text": "发光二极管",
+        "sourceFacts": [
+          {
+            "gloss": "发光二极管",
+            "sourceSense": "diode such that light emitted at a p-n junction is proportional to the bias current; color depends on the material used",
+            "tags": [],
+            "topics": [],
+            "sourceOrder": 1,
+            "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:led:noun:1",
+            "sourceGloss": "发光二极管",
+            "semanticGroup": "pwn3:03666362-n",
+            "contextPreferred": false,
+            "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+            "word": "led",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"发光二极管\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:03666362-n\",\"sourceGloss\":\"发光二极管\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:led:noun:1\",\"sourceSense\":\"diode such that light emitted at a p-n junction is proportional to the bias current; color depends on the material used\",\"tags\":[],\"topics\":[],\"word\":\"led\"}"
+          }
+        ]
+      },
+      "contextMatch": null,
+      "candidatePOS": null,
+      "reviewPOSAssessment": {
+        "status": "unresolved",
+        "gold": [
+          "verb"
+        ],
+        "firstPOS": "noun",
+        "firstPOSCorrect": false,
+        "candidatePOS": null,
+        "candidatePOSCorrect": "uncertain",
+        "matchedPOS": null,
+        "matchedPOSCorrect": "uncertain",
+        "certainClaim": false
+      },
+      "legalChineseCandidates": [
+        {
+          "sourcePointer": "/sets/after/holdout/6/sourceRecords/11",
+          "sourceIdentitySha256": "ef04f352d0a04bcaebe15be16ffa138c8af3b6cc93103250bcfc6a2776518766",
+          "record": {
+            "gloss": "带领；引导；引路",
+            "sourceTerms": [
+              "带领",
+              "引导",
+              "引路"
+            ],
+            "tags": [],
+            "topics": [],
+            "sourceSense": "take somebody somewhere",
+            "sourceSynset": "01999798-v",
+            "sourceOrder": 1,
+            "taggedCount": 40,
+            "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextCues": [
+              "somebody",
+              "somewhere",
+              "take"
+            ],
+            "semanticGroup": "pwn3:01999798-v",
+            "contextPreferred": false,
+            "sourceId": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3",
+            "word": "lead",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"somebody\",\"somewhere\",\"take\"],\"gloss\":\"带领；引导；引路\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01999798-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"take somebody somewhere\",\"sourceSynset\":\"01999798-v\",\"sourceTerms\":[\"带领\",\"引导\",\"引路\"],\"taggedCount\":40,\"tags\":[],\"topics\":[],\"word\":\"lead\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "verb",
+              "id": "verb|pwn3:01999798-v",
+              "text": "带领；引导；引路"
+            }
+          ],
+          "existingExactBindings": [
+            {
+              "system": "contextual-bindings",
+              "ruleWord": "lead",
+              "rulePOS": "verb",
+              "before": "",
+              "after": "^\\s+(?:the |our |their )?(?:group|visitors|tourists|team)\\s+(?:to|through|into|out of)\\b",
+              "frame": "base"
+            }
+          ],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/6/sourceRecords/12",
+          "sourceIdentitySha256": "22039ecfa40c4d8716ece8b3a1c59833db2dbba470457a1f7147abc03b840db1",
+          "record": {
+            "gloss": "引路, 引导, 带领",
+            "sourceSense": "take somebody somewhere",
+            "tags": [],
+            "topics": [],
+            "sourceOrder": 1,
+            "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:lead:verb:1",
+            "sourceGloss": "引路, 引导, 带领",
+            "semanticGroup": "pwn3:01999798-v",
+            "contextCues": [
+              "somebody",
+              "somewhere",
+              "take"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+            "word": "lead",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"somebody\",\"somewhere\",\"take\"],\"gloss\":\"引路, 引导, 带领\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01999798-v\",\"sourceGloss\":\"引路, 引导, 带领\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:lead:verb:1\",\"sourceSense\":\"take somebody somewhere\",\"tags\":[],\"topics\":[],\"word\":\"lead\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "verb",
+              "id": "verb|pwn3:01999798-v",
+              "text": "带领；引导；引路"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        }
+      ],
+      "sourceCandidateConclusion": "已有合法中文目标候选；未授权生成新译文，未修改Gold，也不按单句硬编码答案。",
+      "findings": {
+        "A": {
+          "status": "not-observed-in-current-default",
+          "reason": "当前首来源的中文与自身英文含义未见明显冲突；错误在与当前句目标不合。"
+        },
+        "B": {
+          "status": "not-demonstrated",
+          "reason": "未见当前首义或所列目标候选借用了另一来源身份；候选存在不等于跨来源关联已被认证。"
+        },
+        "C": {
+          "status": "confirmed-display-mismatch",
+          "reason": "apprentice 主语被关系从句隔开，led us ... into 表示过去引导行动；默认 LED 发光二极管为独立名词。"
+        },
+        "D": {
+          "status": "confirmed-first-POS-mismatch",
+          "reason": "firstPOS=noun 错于目标 verb；candidatePOS=null，matchedPOS=null。"
+        },
+        "E": {
+          "status": "not-observed",
+          "reason": "led→lead 的 verb past 与 past participle 两条均存在；这是已识别词形未参与 POS/语义选择，不是还原失败。"
+        },
+        "F": {
+          "status": "coverage-gap",
+          "corruptSourceIdentityDemonstrated": false,
+          "reason": "sourceRecords 已有 lead 的精确引导来源及过去式关系；contextualMatch 按 clicked word=led 精确过滤，现有 lead 规则不适用；一般语法候选仅看邻接代词等，未解析中断主语。"
+        },
+        "G": {
+          "status": "confirmed-static-presentation-risk",
+          "senseMatched": false,
+          "reason": "snapshot首义不合当前句；WordEditor将core照常展示，只有senseMatched为true时才显示匹配提示。非compact浮窗有候选提示，阅读/compact与完整卡并未统一覆盖此状态；这是未确定状态的展示风险，不是wrong-certain。"
+        },
+        "H": {
+          "status": "no-material-target-dispute-established",
+          "reason": "依完整新句与实际来源定义，同意最新firstMeaningFit=false；这仍是开发助手源证据核对，不是真人语言认证。"
+        }
+      },
+      "independentReason": "apprentice 主语被关系从句隔开，led us ... into 表示过去引导行动；默认 LED 发光二极管为独立名词。",
+      "bindingGateAnalysis": "sourceRecords 已有 lead 的精确引导来源及过去式关系；contextualMatch 按 clicked word=led 精确过滤，现有 lead 规则不适用；一般语法候选仅看邻接代词等，未解析中断主语。",
+      "safeGeneralization": "先建立有边界的词形与词性证据传递；保留真实 LED 名词，不能全局把 led 改成 lead 或删除 LED。",
+      "oldNineComparison": {
+        "oldIDs": [],
+        "relationship": "新9条新增的 led 引导用法；旧9没有此目标。"
+      },
+      "speech": {
+        "analysisMethod": "只读现有代码及已捕获snapshot；没有调用发音函数、模型或浏览器。",
+        "buttonWordArgument": "led",
+        "preferredPOSArgument": null,
+        "contextReadingArgument": null,
+        "contextualIPASelected": false,
+        "selectedContextualIPA": {},
+        "frozenPronunciationReferenceStatus": "not_scored_no_reliable_frozen_IPA",
+        "frozenPronunciationCandidatesNotRuntimeSelection": {},
+        "contextualPhonemesUS": null,
+        "contextualPhonemesGB": null,
+        "hasModelPinnedBindingForClickedSpelling": false,
+        "dataSpeechModeAfterLoading": "standalone",
+        "kokoroRouting": "when enabled and ready: playSpeech(clickedWord, chosenAccentVoice), no phonemes option; when preparation is required: playSpeech(clickedWord, chosenAccentVoice, {prepareOnly:true}). This is isolated-word synthesis, not original-sentence synthesis.",
+        "actualAudioGenerated": false,
+        "actualAudioPlayed": false,
+        "humanHearingJudgment": null,
+        "topButtonIPA": "contextReading is absent; ordinary dictionary citation fallback may be displayed, filtered by preferredPOS where present. Exact ordinary citation IPA is not captured in this snapshot and was not reproduced in a browser; no contextual IPA claim."
+      }
+    },
+    {
+      "id": "H09",
+      "sentence": "The laboratory warned that the old red pigment contained lead.",
+      "target": {
+        "word": "lead",
+        "surface": "lead",
+        "expectedLemmaFromFrozenHoldout": "lead",
+        "observedVerifiedFormRoots": [],
+        "observedForms": [],
+        "note": "expectedLemma是冻结目标，observedForms才是实际捕获关系；此文未声称抓取了保存词卡lemma。"
+      },
+      "provenance": {
+        "reviewRunId": "final-snapshot-f85938b1907b",
+        "reviewFirstMeaningFit": false,
+        "reviewClassification": "insufficient-evidence",
+        "snapshotPointer": "/sets/after/holdout/8",
+        "sourceRecordsCount": 142,
+        "sourceRecordsCanonicalSha256": "271dd2e36e43707f2a15608fc291118fd62de46cf9fc1ac496cdbacbfd4a27d8",
+        "capturedInvariants": {
+          "raw": "789db6a422abb560458e93231ec01563f7c38dc51a6953124c73a1a851be220f",
+          "details": "2a755998bb94198870d24cc5983a01644af3a60447c1616bec6012330e13c134",
+          "source": "ff9c26f6769db3cfb30bfe3820f2f2a49be4948aae80fd3b8637cbd28b97a11c",
+          "links": "3044e5d1eef18f5480fd66def069e7052a3e2c7cb4c47b0592af80f87426d8ab",
+          "ipa": "9654093d00971d8688697bf3e9fefaee5b5c38966afc262d95e6d3f53b75f3e5",
+          "members": "7c835dbf348ac5032fe3a14ba143bcc6f3746bdfab28583f8802b1a4465e5e6c"
+        }
+      },
+      "firstMeaning": {
+        "pos": "noun",
+        "id": "noun|pwn3:05157143-n",
+        "text": "领先",
+        "sourceFacts": [
+          {
+            "gloss": "领先",
+            "sourceSense": "an advantage held by a competitor in a race",
+            "tags": [],
+            "topics": [],
+            "sourceOrder": 1,
+            "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:lead:noun:1",
+            "sourceGloss": "领先",
+            "semanticGroup": "pwn3:05157143-n",
+            "contextPreferred": false,
+            "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+            "word": "lead",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"领先\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:05157143-n\",\"sourceGloss\":\"领先\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:lead:noun:1\",\"sourceSense\":\"an advantage held by a competitor in a race\",\"tags\":[],\"topics\":[],\"word\":\"lead\"}"
+          },
+          {
+            "gloss": "领先",
+            "sourceTerms": [
+              "领先"
+            ],
+            "tags": [],
+            "topics": [],
+            "sourceSense": "an advantage held by a competitor in a race",
+            "sourceSynset": "05157143-n",
+            "sourceOrder": 1,
+            "taggedCount": 7,
+            "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "semanticGroup": "pwn3:05157143-n",
+            "contextPreferred": false,
+            "sourceId": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3",
+            "word": "lead",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"领先\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:05157143-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"an advantage held by a competitor in a race\",\"sourceSynset\":\"05157143-n\",\"sourceTerms\":[\"领先\"],\"taggedCount\":7,\"tags\":[],\"topics\":[],\"word\":\"lead\"}"
+          }
+        ]
+      },
+      "contextMatch": {
+        "reading": {
+          "status": "uncertain"
+        },
+        "senseMatched": false
+      },
+      "candidatePOS": null,
+      "reviewPOSAssessment": {
+        "status": "unresolved",
+        "gold": [
+          "noun"
+        ],
+        "firstPOS": "noun",
+        "firstPOSCorrect": true,
+        "candidatePOS": null,
+        "candidatePOSCorrect": "uncertain",
+        "matchedPOS": null,
+        "matchedPOSCorrect": "uncertain",
+        "certainClaim": false
+      },
+      "legalChineseCandidates": [
+        {
+          "sourcePointer": "/sets/after/holdout/8/sourceRecords/104",
+          "sourceIdentitySha256": "ea811ea11f6f74f051ac3cb7f4c5ed6b9710e523ca1466b8006499cffdadfd5b",
+          "record": {
+            "gloss": "铅",
+            "sourceSense": "a soft heavy toxic malleable metallic element; bluish white when freshly cut but tarnishes readily to dull grey",
+            "tags": [],
+            "topics": [],
+            "sourceOrder": 2,
+            "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:lead:noun:2",
+            "sourceGloss": "铅",
+            "semanticGroup": "pwn3:14643467-n",
+            "contextPreferred": false,
+            "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+            "word": "lead",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"铅\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:14643467-n\",\"sourceGloss\":\"铅\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":2,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:lead:noun:2\",\"sourceSense\":\"a soft heavy toxic malleable metallic element; bluish white when freshly cut but tarnishes readily to dull grey\",\"tags\":[],\"topics\":[],\"word\":\"lead\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "noun",
+              "id": "noun|pwn3:14643467-n",
+              "text": "铅"
+            }
+          ],
+          "existingExactBindings": [
+            {
+              "system": "contextual-bindings",
+              "ruleWord": "lead",
+              "rulePOS": "noun",
+              "before": "\\bmade\\s+(?:entirely\\s+)?of\\s+$",
+              "after": "^\\s*$"
+            }
+          ],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/8/sourceRecords/106",
+          "sourceIdentitySha256": "9a6c35765f6060c2e1a3ef7d8af83841c3802a069d81c83e3fcc6cab3d9318a1",
+          "record": {
+            "gloss": "铅",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "wikt:0293d8f39d48646cd5a1",
+            "sourceSense": "chemical element",
+            "sourceRecord": "627ee1950e6b24032b94",
+            "sourceOrder": 34,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/l/le/lead.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "lead",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"铅\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"noun\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"wikt:0293d8f39d48646cd5a1\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/l/le/lead.jsonl\",\"sourceOrder\":34,\"sourceRecord\":\"627ee1950e6b24032b94\",\"sourceSense\":\"chemical element\",\"tags\":[],\"topics\":[],\"word\":\"lead\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "common",
+              "pos": "noun",
+              "id": "noun|wikt:0293d8f39d48646cd5a1",
+              "text": "铅"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/8/sourceRecords/107",
+          "sourceIdentitySha256": "1c1d6320eb298d384ffee4ba9301032dbedc95c71a1d7d888dfe053e4d6cfc54",
+          "record": {
+            "gloss": "铅",
+            "sourceTerms": [
+              "铅"
+            ],
+            "tags": [],
+            "topics": [],
+            "sourceSense": "a soft heavy toxic malleable metallic element; bluish white when freshly cut but tarnishes readily to dull grey",
+            "sourceSynset": "14643467-n",
+            "sourceOrder": 2,
+            "taggedCount": 6,
+            "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "semanticGroup": "pwn3:14643467-n",
+            "contextPreferred": false,
+            "sourceId": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3",
+            "word": "lead",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"铅\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:14643467-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":2,\"sourceSense\":\"a soft heavy toxic malleable metallic element; bluish white when freshly cut but tarnishes readily to dull grey\",\"sourceSynset\":\"14643467-n\",\"sourceTerms\":[\"铅\"],\"taggedCount\":6,\"tags\":[],\"topics\":[],\"word\":\"lead\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "noun",
+              "id": "noun|pwn3:14643467-n",
+              "text": "铅"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/8/sourceRecords/110",
+          "sourceIdentitySha256": "83b4d72c5fb41dcbd103b758f73e2b9d701bd3bcfc24ab18f09407156b671219",
+          "record": {
+            "gloss": "铅(化学元素，原子序为82，化学符号为Pb)",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "zh-wikt:zh-lead-en-noun-QyiHTP8R",
+            "sourceRecord": "zh-lead-en-noun-QyiHTP8R",
+            "sourceOrder": 0,
+            "sourceSensePath": [
+              "铅(化學元素，原子序為82，化學符號為Pb)"
+            ],
+            "rankingBasis": "Chinese Wiktionary explicit sense order; no generated frequency",
+            "reviewStatus": "source-linked-not-independent-language-certification",
+            "isPhrase": false,
+            "contextPreferred": false,
+            "sourceId": "https://zh.wiktionary.org/wiki/lead",
+            "license": "CC-BY-SA-4.0",
+            "word": "lead",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"铅(化学元素，原子序为82，化学符号为Pb)\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"noun\",\"rankingBasis\":\"Chinese Wiktionary explicit sense order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independent-language-certification\",\"semanticGroup\":\"zh-wikt:zh-lead-en-noun-QyiHTP8R\",\"sourceId\":\"https://zh.wiktionary.org/wiki/lead\",\"sourceOrder\":0,\"sourceRecord\":\"zh-lead-en-noun-QyiHTP8R\",\"sourceSensePath\":[\"铅(化學元素，原子序為82，化學符號為Pb)\"],\"tags\":[],\"topics\":[],\"word\":\"lead\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "common",
+              "pos": "noun",
+              "id": "noun|zh-wikt:zh-lead-en-noun-QyiHTP8R",
+              "text": "铅(化学元素，原子序为82，化学符号为Pb)"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "来源中文直接候选；缺英文定义，不能编造英文或推定与另一来源等价"
+        }
+      ],
+      "sourceCandidateConclusion": "已有合法中文目标候选；未授权生成新译文，未修改Gold，也不按单句硬编码答案。",
+      "findings": {
+        "A": {
+          "status": "not-observed-in-current-default",
+          "reason": "当前首来源的中文与自身英文含义未见明显冲突；错误在与当前句目标不合。"
+        },
+        "B": {
+          "status": "not-demonstrated",
+          "reason": "未见当前首义或所列目标候选借用了另一来源身份；候选存在不等于跨来源关联已被认证。"
+        },
+        "C": {
+          "status": "confirmed-display-mismatch",
+          "reason": "pigment contained lead 是元素铅；首来源为比赛中的领先优势，noun 相同并不证明义项相同。"
+        },
+        "D": {
+          "status": "not-observed",
+          "reason": "首 POS noun 正确；尚无 candidate/matched POS。"
+        },
+        "E": {
+          "status": "not-observed",
+          "reason": "原形 lead，无屈折还原需求。"
+        },
+        "F": {
+          "status": "coverage-gap",
+          "corruptSourceIdentityDemonstrated": false,
+          "reason": "金属来源的完整 sourceIdentity 在 sourceRecords 中且有 contextual-binding；但只接受 made (entirely) of + lead 且句尾的窄 frame，本句不命中。没有发现精确身份损坏。"
+        },
+        "G": {
+          "status": "confirmed-static-presentation-risk",
+          "senseMatched": false,
+          "reason": "snapshot首义不合当前句；WordEditor将core照常展示，只有senseMatched为true时才显示匹配提示。非compact浮窗有候选提示，阅读/compact与完整卡并未统一覆盖此状态；这是未确定状态的展示风险，不是wrong-certain。"
+        },
+        "H": {
+          "status": "no-material-target-dispute-established",
+          "reason": "依完整新句与实际来源定义，同意最新firstMeaningFit=false；这仍是开发助手源证据核对，不是真人语言认证。"
+        }
+      },
+      "independentReason": "pigment contained lead 是元素铅；首来源为比赛中的领先优势，noun 相同并不证明义项相同。",
+      "bindingGateAnalysis": "金属来源的完整 sourceIdentity 在 sourceRecords 中且有 contextual-binding；但只接受 made (entirely) of + lead 且句尾的窄 frame，本句不命中。没有发现精确身份损坏。",
+      "safeGeneralization": "将元素来源与有证据的物质论元关系关联；只有同词性或中文同字不能把比赛优势义与金属义、读音合并。",
+      "oldNineComparison": {
+        "oldIDs": [
+          "05"
+        ],
+        "relationship": "相同金属铅义家族；新句为颜料含铅而非金属管含铅。"
+      },
+      "speech": {
+        "analysisMethod": "只读现有代码及已捕获snapshot；没有调用发音函数、模型或浏览器。",
+        "buttonWordArgument": "lead",
+        "preferredPOSArgument": null,
+        "contextReadingArgument": {
+          "status": "uncertain"
+        },
+        "contextualIPASelected": false,
+        "selectedContextualIPA": {},
+        "frozenPronunciationReferenceStatus": "resolved",
+        "frozenPronunciationCandidatesNotRuntimeSelection": {
+          "us": [
+            "/lɛd/"
+          ],
+          "gb": [
+            "/lɛd/"
+          ]
+        },
+        "contextualPhonemesUS": null,
+        "contextualPhonemesGB": null,
+        "hasModelPinnedBindingForClickedSpelling": true,
+        "dataSpeechModeAfterLoading": "standalone",
+        "kokoroRouting": "when enabled and ready: playSpeech(clickedWord, chosenAccentVoice), no phonemes option; when preparation is required: playSpeech(clickedWord, chosenAccentVoice, {prepareOnly:true}). This is isolated-word synthesis, not original-sentence synthesis.",
+        "actualAudioGenerated": false,
+        "actualAudioPlayed": false,
+        "humanHearingJudgment": null,
+        "topButtonIPA": "contextReading exists with status=uncertain and no us/gb; no contextual fallback citation is displayed; code shows 读音待确认."
+      }
+    },
+    {
+      "id": "H12",
+      "sentence": "The clerk found a paper record of every parcel that had crossed the border.",
+      "target": {
+        "word": "record",
+        "surface": "record",
+        "expectedLemmaFromFrozenHoldout": "record",
+        "observedVerifiedFormRoots": [],
+        "observedForms": [],
+        "note": "expectedLemma是冻结目标，observedForms才是实际捕获关系；此文未声称抓取了保存词卡lemma。"
+      },
+      "provenance": {
+        "reviewRunId": "final-snapshot-f85938b1907b",
+        "reviewFirstMeaningFit": false,
+        "reviewClassification": "insufficient-evidence",
+        "snapshotPointer": "/sets/after/holdout/11",
+        "sourceRecordsCount": 66,
+        "sourceRecordsCanonicalSha256": "955af00d24cc0936ab4d069fa6075d9f773b66c79c4143d0d3335a90acc0ef2e",
+        "capturedInvariants": {
+          "raw": "d129218c850b4472c2490424cedb77b5857e11b35cb5f7d619033e9b103ebda2",
+          "details": "d3ae169d138280227c27207e18ae22834650dccd59ea87972a0b2296a4b5720e",
+          "source": "d71da7a0d99ff8b34812bf5e97259c4c254b4d01b85d28a326e42c314ba47baf",
+          "links": "b091f880d4ce71c42bb749848e73d15f7cfc869fec52853301328c65952e63c3",
+          "ipa": "8cc6eca950850d28ddf6e34fb8a28ca7434f834354e6d242e0da3307dd82ff2f",
+          "members": "2a6043fc763df42c578abf3634d9cc8e87fe02393c2a1135d28fb403fd434e4a"
+        }
+      },
+      "firstMeaning": {
+        "pos": "noun",
+        "id": "noun|pwn3:00063014-n",
+        "text": "最高纪录",
+        "sourceFacts": [
+          {
+            "gloss": "最高纪录",
+            "sourceSense": "an extreme attainment; the best (or worst) performance ever attested (as in a sport)",
+            "tags": [],
+            "topics": [],
+            "sourceOrder": 2,
+            "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:2",
+            "sourceGloss": "最高纪录",
+            "semanticGroup": "pwn3:00063014-n",
+            "contextPreferred": false,
+            "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+            "word": "record",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"最高纪录\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:00063014-n\",\"sourceGloss\":\"最高纪录\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":2,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:2\",\"sourceSense\":\"an extreme attainment; the best (or worst) performance ever attested (as in a sport)\",\"tags\":[],\"topics\":[],\"word\":\"record\"}"
+          },
+          {
+            "gloss": "最高纪录",
+            "sourceTerms": [
+              "最高纪录"
+            ],
+            "tags": [],
+            "topics": [],
+            "sourceSense": "an extreme attainment; the best (or worst) performance ever attested (as in a sport)",
+            "sourceSynset": "00063014-n",
+            "sourceOrder": 6,
+            "taggedCount": 3,
+            "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "semanticGroup": "pwn3:00063014-n",
+            "contextPreferred": false,
+            "sourceId": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3",
+            "word": "record",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"最高纪录\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:00063014-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":6,\"sourceSense\":\"an extreme attainment; the best (or worst) performance ever attested (as in a sport)\",\"sourceSynset\":\"00063014-n\",\"sourceTerms\":[\"最高纪录\"],\"taggedCount\":3,\"tags\":[],\"topics\":[],\"word\":\"record\"}"
+          }
+        ]
+      },
+      "contextMatch": {
+        "reading": {
+          "status": "uncertain"
+        },
+        "senseMatched": false
+      },
+      "candidatePOS": null,
+      "reviewPOSAssessment": {
+        "status": "unresolved",
+        "gold": [
+          "noun"
+        ],
+        "firstPOS": "noun",
+        "firstPOSCorrect": true,
+        "candidatePOS": null,
+        "candidatePOSCorrect": "uncertain",
+        "matchedPOS": null,
+        "matchedPOSCorrect": "uncertain",
+        "certainClaim": false
+      },
+      "legalChineseCandidates": [
+        {
+          "sourcePointer": "/sets/after/holdout/11/sourceRecords/35",
+          "sourceIdentitySha256": "9606209744fcbc8e57d428cd44d5a525ef258e4524ad21096ad3fc6416a4b3f0",
+          "record": {
+            "gloss": "纪录",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "wikt:88b5ff924ffb071e718f",
+            "sourceSense": "information put into a lasting physical medium",
+            "sourceRecord": "a3635fb43cdf5cd3580f",
+            "sourceOrder": 14,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/r/re/record.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "record",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"纪录\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"noun\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"wikt:88b5ff924ffb071e718f\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/r/re/record.jsonl\",\"sourceOrder\":14,\"sourceRecord\":\"a3635fb43cdf5cd3580f\",\"sourceSense\":\"information put into a lasting physical medium\",\"tags\":[],\"topics\":[],\"word\":\"record\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "common",
+              "pos": "noun",
+              "id": "noun|wikt:88b5ff924ffb071e718f",
+              "text": "纪录"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/11/sourceRecords/41",
+          "sourceIdentitySha256": "611e9e0c52edd2d5126d0bf3f918c7bd8afac7e3d8ded01b2bdfd201c41a86e7",
+          "record": {
+            "gloss": "纪录, 记录",
+            "sourceSense": "An item of information put into a temporary or permanent physical medium.",
+            "tags": [],
+            "topics": [],
+            "sourceOrder": 4,
+            "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:4",
+            "sourceGloss": "紀錄 /纪录, 記錄 /记录",
+            "contextPreferred": false,
+            "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+            "word": "record",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"纪录, 记录\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"紀錄 /纪录, 記錄 /记录\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":4,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:4\",\"sourceSense\":\"An item of information put into a temporary or permanent physical medium.\",\"tags\":[],\"topics\":[],\"word\":\"record\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "common",
+              "pos": "noun",
+              "id": "noun|unlinked:{\"gloss\":\"纪录, 记录\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"紀錄 /纪录, 記錄 /记录\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":4,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:4\",\"sourceSense\":\"An item of information put into a temporary or permanent physical medium.\",\"tags\":[],\"topics\":[],\"word\":\"record\"}",
+              "text": "纪录, 记录"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/11/sourceRecords/46",
+          "sourceIdentitySha256": "6b646712981d08f1f5acb82d9d5facb4dfa2aa5afd535c267ed1885e56753ac4",
+          "record": {
+            "gloss": "记录",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "zh-wikt:zh-record-en-noun-rmKMVNuD",
+            "sourceRecord": "zh-record-en-noun-rmKMVNuD",
+            "sourceOrder": 0,
+            "sourceSensePath": [
+              "記錄"
+            ],
+            "rankingBasis": "Chinese Wiktionary explicit sense order; no generated frequency",
+            "reviewStatus": "source-linked-not-independent-language-certification",
+            "isPhrase": false,
+            "contextPreferred": false,
+            "sourceId": "https://zh.wiktionary.org/wiki/record",
+            "license": "CC-BY-SA-4.0",
+            "word": "record",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"记录\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"noun\",\"rankingBasis\":\"Chinese Wiktionary explicit sense order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independent-language-certification\",\"semanticGroup\":\"zh-wikt:zh-record-en-noun-rmKMVNuD\",\"sourceId\":\"https://zh.wiktionary.org/wiki/record\",\"sourceOrder\":0,\"sourceRecord\":\"zh-record-en-noun-rmKMVNuD\",\"sourceSensePath\":[\"記錄\"],\"tags\":[],\"topics\":[],\"word\":\"record\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "common",
+              "pos": "noun",
+              "id": "noun|zh-wikt:zh-record-en-noun-rmKMVNuD",
+              "text": "记录"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "来源中文直接候选；缺英文定义，不能编造英文或推定与另一来源等价"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/11/sourceRecords/47",
+          "sourceIdentitySha256": "6e81f977f4fe989a8f4441bb9e224c2c0fb716f62a7a7af3c02f49f5017b3e8e",
+          "record": {
+            "gloss": "记录",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "wikt:88b5ff924ffb071e718f",
+            "sourceSense": "information put into a lasting physical medium",
+            "sourceRecord": "a088fcda775043a9a72c",
+            "sourceOrder": 15,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/r/re/record.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "record",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"记录\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"noun\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"wikt:88b5ff924ffb071e718f\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/r/re/record.jsonl\",\"sourceOrder\":15,\"sourceRecord\":\"a088fcda775043a9a72c\",\"sourceSense\":\"information put into a lasting physical medium\",\"tags\":[],\"topics\":[],\"word\":\"record\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "common",
+              "pos": "noun",
+              "id": "noun|wikt:88b5ff924ffb071e718f",
+              "text": "纪录"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        }
+      ],
+      "sourceCandidateConclusion": "已有合法中文目标候选；未授权生成新译文，未修改Gold，也不按单句硬编码答案。",
+      "findings": {
+        "A": {
+          "status": "not-observed-in-current-default",
+          "reason": "当前首来源的中文与自身英文含义未见明显冲突；错误在与当前句目标不合。",
+          "historicalIssueStillPreservedAndQuarantined": [
+            {
+              "correctionId": "v0337-1-record-team-results-quarantine",
+              "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+              "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:1",
+              "sourceSynset": null,
+              "sourceDefinition": "the number of wins versus losses and ties a team has had",
+              "originalMeaning": "最高纪录",
+              "displayTier": "review"
+            },
+            {
+              "correctionId": "v0337-1-record-team-results-cow-quarantine",
+              "sourceId": "https://omwn.org/omw1.html",
+              "sourceRecord": null,
+              "sourceSynset": "13596986-n",
+              "sourceDefinition": "the number of wins versus losses and ties a team has had",
+              "originalMeaning": "最高纪录",
+              "displayTier": "review"
+            }
+          ]
+        },
+        "B": {
+          "status": "not-demonstrated",
+          "reason": "未见当前首义或所列目标候选借用了另一来源身份；候选存在不等于跨来源关联已被认证。"
+        },
+        "C": {
+          "status": "confirmed-display-mismatch",
+          "reason": "paper record of every parcel 表示将信息保存到介质；最新首义是最高成绩，英文为 best/worst performance ever attested，仍非资料记录。"
+        },
+        "D": {
+          "status": "not-observed",
+          "reason": "首 POS noun 正确；没有语义/读音确定声明。"
+        },
+        "E": {
+          "status": "not-observed",
+          "reason": "原形 record，无屈折还原需求。"
+        },
+        "F": {
+          "status": "coverage-gap",
+          "corruptSourceIdentityDemonstrated": false,
+          "reason": "目标来源存在于 common 层，但没有该义的已审上下文绑定。冻结参考 missingChineseGloss/sourceCoverageGap 是该参考的缺口，不是当前 sourceRecords 无中文。"
+        },
+        "G": {
+          "status": "confirmed-static-presentation-risk",
+          "senseMatched": false,
+          "reason": "snapshot首义不合当前句；WordEditor将core照常展示，只有senseMatched为true时才显示匹配提示。非compact浮窗有候选提示，阅读/compact与完整卡并未统一覆盖此状态；这是未确定状态的展示风险，不是wrong-certain。"
+        },
+        "H": {
+          "status": "no-material-target-dispute-established",
+          "reason": "依完整新句与实际来源定义，同意最新firstMeaningFit=false；这仍是开发助手源证据核对，不是真人语言认证。"
+        }
+      },
+      "independentReason": "paper record of every parcel 表示将信息保存到介质；最新首义是最高成绩，英文为 best/worst performance ever attested，仍非资料记录。",
+      "bindingGateAnalysis": "目标来源存在于 common 层，但没有该义的已审上下文绑定。冻结参考 missingChineseGloss/sourceCoverageGap 是该参考的缺口，不是当前 sourceRecords 无中文。",
+      "safeGeneralization": "从真实记录来源建立新的可审关联，保留最高成绩合法义；球队胜负定义配最高纪录的两条已隔离资料继续保持隔离，不能隔离全部最高纪录或改冻结Gold。",
+      "oldNineComparison": {
+        "oldIDs": [
+          "04"
+        ],
+        "relationship": "只共享 record 词头；旧04购买唱片/资料记录的唯一目标有争议，新H12纸面资料记录清楚，不能视作同一答案。"
+      },
+      "speech": {
+        "analysisMethod": "只读现有代码及已捕获snapshot；没有调用发音函数、模型或浏览器。",
+        "buttonWordArgument": "record",
+        "preferredPOSArgument": null,
+        "contextReadingArgument": {
+          "status": "uncertain"
+        },
+        "contextualIPASelected": false,
+        "selectedContextualIPA": {},
+        "frozenPronunciationReferenceStatus": "resolved",
+        "frozenPronunciationCandidatesNotRuntimeSelection": {
+          "us": [
+            "/ˈɹɛk.ɚd/"
+          ],
+          "gb": [
+            "/ˈɹɛk.ɔːd/"
+          ]
+        },
+        "contextualPhonemesUS": null,
+        "contextualPhonemesGB": null,
+        "hasModelPinnedBindingForClickedSpelling": true,
+        "dataSpeechModeAfterLoading": "standalone",
+        "kokoroRouting": "when enabled and ready: playSpeech(clickedWord, chosenAccentVoice), no phonemes option; when preparation is required: playSpeech(clickedWord, chosenAccentVoice, {prepareOnly:true}). This is isolated-word synthesis, not original-sentence synthesis.",
+        "actualAudioGenerated": false,
+        "actualAudioPlayed": false,
+        "humanHearingJudgment": null,
+        "topButtonIPA": "contextReading exists with status=uncertain and no us/gb; no contextual fallback citation is displayed; code shows 读音待确认."
+      }
+    },
+    {
+      "id": "H15",
+      "sentence": "Her aunt tucked the present beneath the striped scarf.",
+      "target": {
+        "word": "present",
+        "surface": "present",
+        "expectedLemmaFromFrozenHoldout": "present",
+        "observedVerifiedFormRoots": [],
+        "observedForms": [],
+        "note": "expectedLemma是冻结目标，observedForms才是实际捕获关系；此文未声称抓取了保存词卡lemma。"
+      },
+      "provenance": {
+        "reviewRunId": "final-snapshot-f85938b1907b",
+        "reviewFirstMeaningFit": false,
+        "reviewClassification": "insufficient-evidence",
+        "snapshotPointer": "/sets/after/holdout/14",
+        "sourceRecordsCount": 48,
+        "sourceRecordsCanonicalSha256": "02d4ec79d095c1762595c4a7e98bfc201c836114e608f20bd6965ba571cb7e26",
+        "capturedInvariants": {
+          "raw": "8fc6f6dbefa69615bd26af648c943b0ffe6a0ea94f24ea89734c49ebba927648",
+          "details": "5d6c25ba14024a0755839382502e9e53a02cd0fec88f2c6a522dc8980b29ab5f",
+          "source": "2a3073026a305db57b41d3f8f473b1d5e2146c17df08c7cbb1aacd222dbe3a8f",
+          "links": "130ffcd78d7acea4dd082306adb8605e6410f633e75f9daaa4cc1542e9c801af",
+          "ipa": "5c8226fb77c5d6f42e5261c764cbd304a2d25e88ccdd815cbce51c933994609f",
+          "members": "269cbcf755026ca71ce84ab3c63169f94b77a57c5da112a9285b0a2f1e8248e5"
+        }
+      },
+      "firstMeaning": {
+        "pos": "noun",
+        "id": "noun|pwn3:15119536-n",
+        "text": "当今；现在；目前",
+        "sourceFacts": [
+          {
+            "gloss": "当今；现在；目前",
+            "sourceTerms": [
+              "当今",
+              "现在",
+              "目前"
+            ],
+            "tags": [],
+            "topics": [],
+            "sourceSense": "the period of time that is happening now; any continuous stretch of time including the moment of speech",
+            "sourceSynset": "15119536-n",
+            "sourceOrder": 1,
+            "taggedCount": 17,
+            "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "semanticGroup": "pwn3:15119536-n",
+            "contextPreferred": false,
+            "sourceId": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3",
+            "word": "present",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"当今；现在；目前\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:15119536-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"the period of time that is happening now; any continuous stretch of time including the moment of speech\",\"sourceSynset\":\"15119536-n\",\"sourceTerms\":[\"当今\",\"现在\",\"目前\"],\"taggedCount\":17,\"tags\":[],\"topics\":[],\"word\":\"present\"}"
+          },
+          {
+            "gloss": "现在, 当今, 目前",
+            "sourceSense": "the period of time that is happening now; any continuous stretch of time including the moment of speech",
+            "tags": [],
+            "topics": [],
+            "sourceOrder": 1,
+            "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:present:noun:1",
+            "sourceGloss": "现在, 当今, 目前",
+            "semanticGroup": "pwn3:15119536-n",
+            "contextPreferred": false,
+            "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+            "word": "present",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"现在, 当今, 目前\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:15119536-n\",\"sourceGloss\":\"现在, 当今, 目前\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:present:noun:1\",\"sourceSense\":\"the period of time that is happening now; any continuous stretch of time including the moment of speech\",\"tags\":[],\"topics\":[],\"word\":\"present\"}"
+          }
+        ]
+      },
+      "contextMatch": {
+        "reading": {
+          "status": "uncertain"
+        },
+        "senseMatched": false
+      },
+      "candidatePOS": null,
+      "reviewPOSAssessment": {
+        "status": "unresolved",
+        "gold": [
+          "noun"
+        ],
+        "firstPOS": "noun",
+        "firstPOSCorrect": true,
+        "candidatePOS": null,
+        "candidatePOSCorrect": "uncertain",
+        "matchedPOS": null,
+        "matchedPOSCorrect": "uncertain",
+        "certainClaim": false
+      },
+      "legalChineseCandidates": [
+        {
+          "sourcePointer": "/sets/after/holdout/14/sourceRecords/42",
+          "sourceIdentitySha256": "a12f3abe695b0d83320913359d42bcab1e7f06c0cb5c3fc2e80e69e5427933ed",
+          "record": {
+            "gloss": "礼物",
+            "sourceSense": "something presented as a gift",
+            "tags": [],
+            "topics": [],
+            "sourceOrder": 2,
+            "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:present:noun:2",
+            "sourceGloss": "礼物",
+            "semanticGroup": "pwn3:13268842-n",
+            "contextPreferred": false,
+            "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+            "word": "present",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"礼物\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:13268842-n\",\"sourceGloss\":\"礼物\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":2,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:present:noun:2\",\"sourceSense\":\"something presented as a gift\",\"tags\":[],\"topics\":[],\"word\":\"present\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "noun",
+              "id": "noun|pwn3:13268842-n",
+              "text": "礼物"
+            }
+          ],
+          "existingExactBindings": [
+            {
+              "system": "contextual-bindings",
+              "ruleWord": "present",
+              "rulePOS": "noun",
+              "before": "\\bbirthday\\s+$",
+              "after": "^(?:\\s*(?:$|,)|\\s+for\\b)",
+              "lexicalEvidence": {
+                "source": "simple",
+                "id": "simple:present:noun:0",
+                "definition": "A present is a gift; something that someone gives to someone else."
+              }
+            }
+          ],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/14/sourceRecords/43",
+          "sourceIdentitySha256": "c7a932a397914074e5a0f0380b35631c63bcd36e1173d8f0c68dbdbdd224bdab",
+          "record": {
+            "gloss": "礼物",
+            "sourceTerms": [
+              "礼物"
+            ],
+            "tags": [],
+            "topics": [],
+            "sourceSense": "something presented as a gift",
+            "sourceSynset": "13268842-n",
+            "sourceOrder": 2,
+            "taggedCount": 4,
+            "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "semanticGroup": "pwn3:13268842-n",
+            "contextPreferred": false,
+            "sourceId": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3",
+            "word": "present",
+            "pos": "noun",
+            "identity": "{\"gloss\":\"礼物\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:13268842-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":2,\"sourceSense\":\"something presented as a gift\",\"sourceSynset\":\"13268842-n\",\"sourceTerms\":[\"礼物\"],\"taggedCount\":4,\"tags\":[],\"topics\":[],\"word\":\"present\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "noun",
+              "id": "noun|pwn3:13268842-n",
+              "text": "礼物"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        }
+      ],
+      "sourceCandidateConclusion": "已有合法中文目标候选；未授权生成新译文，未修改Gold，也不按单句硬编码答案。",
+      "findings": {
+        "A": {
+          "status": "not-observed-in-current-default",
+          "reason": "当前首来源的中文与自身英文含义未见明显冲突；错误在与当前句目标不合。"
+        },
+        "B": {
+          "status": "not-demonstrated",
+          "reason": "未见当前首义或所列目标候选借用了另一来源身份；候选存在不等于跨来源关联已被认证。"
+        },
+        "C": {
+          "status": "confirmed-display-mismatch",
+          "reason": "可放在围巾下的实体为礼物；首来源定义现在这段时间，两者是不同名词义。"
+        },
+        "D": {
+          "status": "not-observed",
+          "reason": "firstPOS=noun 正确；candidatePOS=null。"
+        },
+        "E": {
+          "status": "not-observed",
+          "reason": "原形 present，无屈折还原需求。"
+        },
+        "F": {
+          "status": "coverage-gap",
+          "corruptSourceIdentityDemonstrated": false,
+          "reason": "礼物精确来源已绑定并仍在 sourceRecords，但框架要求前邻 birthday，当前前缀为 Her aunt tucked the，无法命中；不能用 noun 或共同重音替代语义证据。"
+        },
+        "G": {
+          "status": "confirmed-static-presentation-risk",
+          "senseMatched": false,
+          "reason": "snapshot首义不合当前句；WordEditor将core照常展示，只有senseMatched为true时才显示匹配提示。非compact浮窗有候选提示，阅读/compact与完整卡并未统一覆盖此状态；这是未确定状态的展示风险，不是wrong-certain。"
+        },
+        "H": {
+          "status": "no-material-target-dispute-established",
+          "reason": "依完整新句与实际来源定义，同意最新firstMeaningFit=false；这仍是开发助手源证据核对，不是真人语言认证。"
+        }
+      },
+      "independentReason": "可放在围巾下的实体为礼物；首来源定义现在这段时间，两者是不同名词义。",
+      "bindingGateAnalysis": "礼物精确来源已绑定并仍在 sourceRecords，但框架要求前邻 birthday，当前前缀为 Her aunt tucked the，无法命中；不能用 noun 或共同重音替代语义证据。",
+      "safeGeneralization": "保留礼物来源与其英文定义，以实体事件证据研究关联；不按 scarf/wrapped 等当前答案关键词添加特例。",
+      "oldNineComparison": {
+        "oldIDs": [
+          "10"
+        ],
+        "relationship": "相同礼物义家族；新句 tucked ... beneath scarf，旧句 wrapped in paper。"
+      },
+      "speech": {
+        "analysisMethod": "只读现有代码及已捕获snapshot；没有调用发音函数、模型或浏览器。",
+        "buttonWordArgument": "present",
+        "preferredPOSArgument": null,
+        "contextReadingArgument": {
+          "status": "uncertain"
+        },
+        "contextualIPASelected": false,
+        "selectedContextualIPA": {},
+        "frozenPronunciationReferenceStatus": "not_scored_no_reliable_frozen_IPA",
+        "frozenPronunciationCandidatesNotRuntimeSelection": {},
+        "contextualPhonemesUS": null,
+        "contextualPhonemesGB": null,
+        "hasModelPinnedBindingForClickedSpelling": true,
+        "dataSpeechModeAfterLoading": "standalone",
+        "kokoroRouting": "when enabled and ready: playSpeech(clickedWord, chosenAccentVoice), no phonemes option; when preparation is required: playSpeech(clickedWord, chosenAccentVoice, {prepareOnly:true}). This is isolated-word synthesis, not original-sentence synthesis.",
+        "actualAudioGenerated": false,
+        "actualAudioPlayed": false,
+        "humanHearingJudgment": null,
+        "topButtonIPA": "contextReading exists with status=uncertain and no us/gb; no contextual fallback citation is displayed; code shows 读音待确认."
+      }
+    },
+    {
+      "id": "H20",
+      "sentence": "Please wind the little mantel clock before the guests go upstairs.",
+      "target": {
+        "word": "wind",
+        "surface": "wind",
+        "expectedLemmaFromFrozenHoldout": "wind",
+        "observedVerifiedFormRoots": [],
+        "observedForms": [],
+        "note": "expectedLemma是冻结目标，observedForms才是实际捕获关系；此文未声称抓取了保存词卡lemma。"
+      },
+      "provenance": {
+        "reviewRunId": "final-snapshot-f85938b1907b",
+        "reviewFirstMeaningFit": false,
+        "reviewClassification": "insufficient-evidence",
+        "snapshotPointer": "/sets/after/holdout/19",
+        "sourceRecordsCount": 32,
+        "sourceRecordsCanonicalSha256": "2f57ce458eba5ef8b2a8ed88d401877a42b2ac18db3564e10636caaf0ad6e2c8",
+        "capturedInvariants": {
+          "raw": "9d1a6fe2031b2aa2f53abde04d98c38b13ff23e7dda6073ef5b624955be42ada",
+          "details": "4ff25eb11f99a05a911288d8f83ea325bc14a0d77693b09f21599382d177253e",
+          "source": "d1a5efb7a7f3fc3a76b64d94467bd56aeb19633994dec187627b4a7dc16a4ff7",
+          "links": "a9e81b685eae64e3a0d8c2c7fb0c6c68fc8315a5b779629419094d3f760515e9",
+          "ipa": "0402b6035e5911c2ce519dd95eb54e0ff2ccf53ccd478e663fcd0b6f49fe63cf",
+          "members": "3b264890daa6feacf55161ecd4d27161b467c8880e78a64c20071068d7e54310"
+        }
+      },
+      "firstMeaning": {
+        "pos": "verb",
+        "id": "verb|pwn3:02738701-v",
+        "text": "卷绕；弯曲；盘绕",
+        "sourceFacts": [
+          {
+            "gloss": "卷绕, 盘绕, 弯曲",
+            "sourceSense": "extend in curves and turns",
+            "tags": [],
+            "topics": [],
+            "sourceOrder": 1,
+            "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:wind:verb:1",
+            "sourceGloss": "卷绕, 盘绕, 弯曲",
+            "semanticGroup": "pwn3:02738701-v",
+            "contextPreferred": false,
+            "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+            "word": "wind",
+            "pos": "verb",
+            "identity": "{\"gloss\":\"卷绕, 盘绕, 弯曲\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02738701-v\",\"sourceGloss\":\"卷绕, 盘绕, 弯曲\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:wind:verb:1\",\"sourceSense\":\"extend in curves and turns\",\"tags\":[],\"topics\":[],\"word\":\"wind\"}"
+          },
+          {
+            "gloss": "卷绕；弯曲；盘绕",
+            "sourceTerms": [
+              "卷绕",
+              "弯曲",
+              "盘绕"
+            ],
+            "tags": [],
+            "topics": [],
+            "sourceSense": "extend in curves and turns",
+            "sourceSynset": "02738701-v",
+            "sourceOrder": 2,
+            "taggedCount": 2,
+            "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "semanticGroup": "pwn3:02738701-v",
+            "contextPreferred": false,
+            "sourceId": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3",
+            "word": "wind",
+            "pos": "verb",
+            "identity": "{\"gloss\":\"卷绕；弯曲；盘绕\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02738701-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":2,\"sourceSense\":\"extend in curves and turns\",\"sourceSynset\":\"02738701-v\",\"sourceTerms\":[\"卷绕\",\"弯曲\",\"盘绕\"],\"taggedCount\":2,\"tags\":[],\"topics\":[],\"word\":\"wind\"}"
+          }
+        ]
+      },
+      "contextMatch": {
+        "pos": "verb",
+        "reading": {
+          "status": "uncertain"
+        },
+        "senseMatched": false
+      },
+      "candidatePOS": "verb",
+      "reviewPOSAssessment": {
+        "status": "matched-correct",
+        "gold": [
+          "verb"
+        ],
+        "firstPOS": "verb",
+        "firstPOSCorrect": true,
+        "candidatePOS": "verb",
+        "candidatePOSCorrect": true,
+        "matchedPOS": "verb",
+        "matchedPOSCorrect": true,
+        "certainClaim": true
+      },
+      "legalChineseCandidates": [
+        {
+          "sourcePointer": "/sets/after/holdout/19/sourceRecords/2",
+          "sourceIdentitySha256": "bc954f65aad2f41f54fa516008193056f821bfc0264f13ce688d9dbca8de2491",
+          "record": {
+            "gloss": "上发条",
+            "sourceSense": "coil the spring of (some mechanical device) by turning a stem",
+            "tags": [],
+            "topics": [],
+            "sourceOrder": 3,
+            "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:wind:verb:3",
+            "sourceGloss": "上发条",
+            "semanticGroup": "pwn3:01522052-v",
+            "contextCues": [
+              "coil",
+              "device",
+              "spring",
+              "stem",
+              "turning"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+            "word": "wind",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"coil\",\"device\",\"spring\",\"stem\",\"turning\"],\"gloss\":\"上发条\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01522052-v\",\"sourceGloss\":\"上发条\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":3,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:wind:verb:3\",\"sourceSense\":\"coil the spring of (some mechanical device) by turning a stem\",\"tags\":[],\"topics\":[],\"word\":\"wind\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "common",
+              "pos": "verb",
+              "id": "verb|pwn3:01522052-v",
+              "text": "上发条"
+            }
+          ],
+          "existingExactBindings": [
+            {
+              "system": "contextual-bindings",
+              "ruleWord": "wind",
+              "rulePOS": "verb",
+              "before": "",
+              "after": "^\\s+(?:the |a |my |your )(?:(?:old|mechanical) )?(?:clock|watch)\\s*$",
+              "frame": "base",
+              "instructionAfter": "^\\s+(?:the |a |my |your )(?:(?:old|mechanical) )?(?:clock|watch)(?:\\s+(?:before|after)\\s+(?:bedtime|breakfast|lunch|dinner|midnight|noon))?\\s*$"
+            }
+          ],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/19/sourceRecords/3",
+          "sourceIdentitySha256": "a3b6215ae551a166b5b17bd80dfa938325e96de4473fab06190a3f92fd832bdf",
+          "record": {
+            "gloss": "上发条",
+            "sourceTerms": [
+              "上发条"
+            ],
+            "tags": [],
+            "topics": [],
+            "sourceSense": "coil the spring of (some mechanical device) by turning a stem",
+            "sourceSynset": "01522052-v",
+            "sourceOrder": 5,
+            "taggedCount": 0,
+            "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextCues": [
+              "coil",
+              "device",
+              "spring",
+              "stem",
+              "turning"
+            ],
+            "semanticGroup": "pwn3:01522052-v",
+            "contextPreferred": false,
+            "sourceId": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3",
+            "word": "wind",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"coil\",\"device\",\"spring\",\"stem\",\"turning\"],\"gloss\":\"上发条\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01522052-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":5,\"sourceSense\":\"coil the spring of (some mechanical device) by turning a stem\",\"sourceSynset\":\"01522052-v\",\"sourceTerms\":[\"上发条\"],\"taggedCount\":0,\"tags\":[],\"topics\":[],\"word\":\"wind\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "common",
+              "pos": "verb",
+              "id": "verb|pwn3:01522052-v",
+              "text": "上发条"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        }
+      ],
+      "sourceCandidateConclusion": "已有合法中文目标候选；未授权生成新译文，未修改Gold，也不按单句硬编码答案。",
+      "findings": {
+        "A": {
+          "status": "not-observed-in-current-default",
+          "reason": "当前首来源的中文与自身英文含义未见明显冲突；错误在与当前句目标不合。"
+        },
+        "B": {
+          "status": "not-demonstrated",
+          "reason": "未见当前首义或所列目标候选借用了另一来源身份；候选存在不等于跨来源关联已被认证。"
+        },
+        "C": {
+          "status": "confirmed-display-mismatch",
+          "reason": "mantel clock 的操作为给机械装置弹簧上发条；首义来源 extend in curves and turns 仅说明弯曲延展。"
+        },
+        "D": {
+          "status": "not-observed",
+          "reason": "matchedPOS=verb 且正确；不能因义项仍错把它统计为 POS 错。"
+        },
+        "E": {
+          "status": "not-observed",
+          "reason": "原形 wind，无屈折还原需求。"
+        },
+        "F": {
+          "status": "coverage-gap",
+          "corruptSourceIdentityDemonstrated": false,
+          "reason": "完整 sourceIdentity 已绑定，但词义 frame 只允许 old/mechanical + clock/watch，以及有限的 before/after 餐时尾语；little mantel 与 before the guests go upstairs 不匹配。通用 Please 框架仅提升 verb POS。"
+        },
+        "G": {
+          "status": "confirmed-static-presentation-risk",
+          "senseMatched": false,
+          "reason": "snapshot首义不合当前句；WordEditor将core照常展示，只有senseMatched为true时才显示匹配提示。非compact浮窗有候选提示，阅读/compact与完整卡并未统一覆盖此状态；这是未确定状态的展示风险，不是wrong-certain。"
+        },
+        "H": {
+          "status": "no-material-target-dispute-established",
+          "reason": "依完整新句与实际来源定义，同意最新firstMeaningFit=false；这仍是开发助手源证据核对，不是真人语言认证。"
+        }
+      },
+      "independentReason": "mantel clock 的操作为给机械装置弹簧上发条；首义来源 extend in curves and turns 仅说明弯曲延展。",
+      "bindingGateAnalysis": "完整 sourceIdentity 已绑定，但词义 frame 只允许 old/mechanical + clock/watch，以及有限的 before/after 餐时尾语；little mantel 与 before the guests go upstairs 不匹配。通用 Please 框架仅提升 verb POS。",
+      "safeGeneralization": "让有证据的通用句法与独立义项论元结合；不把 little/mantel/guests 逐个加入测试专用答案列表，不把 POS 认证提升成 senseMatched。",
+      "oldNineComparison": {
+        "oldIDs": [
+          "07"
+        ],
+        "relationship": "相同上发条目标，但旧07是裸命令 Wind...，新H20有 Please；新句的 verb POS 已正确。"
+      },
+      "speech": {
+        "analysisMethod": "只读现有代码及已捕获snapshot；没有调用发音函数、模型或浏览器。",
+        "buttonWordArgument": "wind",
+        "preferredPOSArgument": "verb",
+        "contextReadingArgument": {
+          "status": "uncertain"
+        },
+        "contextualIPASelected": false,
+        "selectedContextualIPA": {},
+        "frozenPronunciationReferenceStatus": "resolved",
+        "frozenPronunciationCandidatesNotRuntimeSelection": {
+          "unscoped": [
+            "/waɪnd/"
+          ]
+        },
+        "contextualPhonemesUS": null,
+        "contextualPhonemesGB": null,
+        "hasModelPinnedBindingForClickedSpelling": true,
+        "dataSpeechModeAfterLoading": "standalone",
+        "kokoroRouting": "when enabled and ready: playSpeech(clickedWord, chosenAccentVoice), no phonemes option; when preparation is required: playSpeech(clickedWord, chosenAccentVoice, {prepareOnly:true}). This is isolated-word synthesis, not original-sentence synthesis.",
+        "actualAudioGenerated": false,
+        "actualAudioPlayed": false,
+        "humanHearingJudgment": null,
+        "topButtonIPA": "contextReading exists with status=uncertain and no us/gb; no contextual fallback citation is displayed; code shows 读音待确认."
+      }
+    },
+    {
+      "id": "H22",
+      "sentence": "When the bell rang, the porter had already closed both shutters.",
+      "target": {
+        "word": "closed",
+        "surface": "closed",
+        "expectedLemmaFromFrozenHoldout": "close",
+        "observedVerifiedFormRoots": [
+          "close"
+        ],
+        "observedForms": [
+          {
+            "root": "close",
+            "pos": "verb",
+            "tags": [
+              "past"
+            ]
+          },
+          {
+            "root": "close",
+            "pos": "verb",
+            "tags": [
+              "past",
+              "participle"
+            ]
+          }
+        ],
+        "note": "expectedLemma是冻结目标，observedForms才是实际捕获关系；此文未声称抓取了保存词卡lemma。"
+      },
+      "provenance": {
+        "reviewRunId": "final-snapshot-f85938b1907b",
+        "reviewFirstMeaningFit": false,
+        "reviewClassification": "insufficient-evidence",
+        "snapshotPointer": "/sets/after/holdout/21",
+        "sourceRecordsCount": 53,
+        "sourceRecordsCanonicalSha256": "e77e56cb26737910a801260c0c46fa0dddd03ac9f7dd8862dab54697719071ec",
+        "capturedInvariants": {
+          "raw": "fc2f645dbd80d64e22572c8f1e41970841af571760f4d112586f92c15a345925",
+          "details": "12c2690afdaa9f1f104308f5e1351b05be6fe77e8a2799b0418410e312efb32f",
+          "source": "b59c5cf1f75006b3d7411e92191958cac4cf9144811d96379adbdf53fe35a7c8",
+          "links": "71f5bd6a62befaf7444f8eeeafac14d2e48a15346e6992803da7f32301837413",
+          "ipa": "355a118b81d1ae301b0c811c85616d8a542c9c44378c3935f28fe5517a8b12b6",
+          "members": "8ae95acc7a6f6ead1ed899f1dfd805949fd0fa561e3736cc5cfd9d0a80875588"
+        }
+      },
+      "firstMeaning": {
+        "pos": "adj",
+        "id": "adj|pwn3:01652782-a",
+        "text": "关；关着的；关闭的；闭合的",
+        "sourceFacts": [
+          {
+            "gloss": "关, 关着的, 关闭的, 闭合的",
+            "sourceSense": "not open",
+            "tags": [],
+            "topics": [],
+            "sourceOrder": 1,
+            "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:closed:adj:1",
+            "sourceGloss": "关, 关着+的, 关闭+的, 闭合+的",
+            "semanticGroup": "pwn3:01652782-a",
+            "contextPreferred": false,
+            "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+            "word": "closed",
+            "pos": "adj",
+            "identity": "{\"gloss\":\"关, 关着的, 关闭的, 闭合的\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"adj\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01652782-a\",\"sourceGloss\":\"关, 关着+的, 关闭+的, 闭合+的\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:closed:adj:1\",\"sourceSense\":\"not open\",\"tags\":[],\"topics\":[],\"word\":\"closed\"}"
+          },
+          {
+            "gloss": "关着 /关",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "pwn3:01652782-a",
+            "sourceSense": "not open",
+            "sourceRecord": "fe9beec6134db88e686b",
+            "sourceOrder": 22,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/c/cl/closed.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "closed",
+            "pos": "adj",
+            "identity": "{\"gloss\":\"关着 /关\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"adj\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01652782-a\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/c/cl/closed.jsonl\",\"sourceOrder\":22,\"sourceRecord\":\"fe9beec6134db88e686b\",\"sourceSense\":\"not open\",\"tags\":[],\"topics\":[],\"word\":\"closed\"}"
+          },
+          {
+            "gloss": "关；关着的；关闭的；闭合的",
+            "sourceTerms": [
+              "关",
+              "关着+的",
+              "关闭+的",
+              "闭合+的"
+            ],
+            "tags": [],
+            "topics": [],
+            "sourceSense": "not open",
+            "sourceSynset": "01652782-a",
+            "sourceOrder": 3,
+            "taggedCount": 6,
+            "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "semanticGroup": "pwn3:01652782-a",
+            "contextPreferred": false,
+            "sourceId": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3",
+            "word": "closed",
+            "pos": "adj",
+            "identity": "{\"gloss\":\"关；关着的；关闭的；闭合的\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"adj\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01652782-a\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":3,\"sourceSense\":\"not open\",\"sourceSynset\":\"01652782-a\",\"sourceTerms\":[\"关\",\"关着+的\",\"关闭+的\",\"闭合+的\"],\"taggedCount\":6,\"tags\":[],\"topics\":[],\"word\":\"closed\"}"
+          }
+        ]
+      },
+      "contextMatch": null,
+      "candidatePOS": null,
+      "reviewPOSAssessment": {
+        "status": "unresolved",
+        "gold": [
+          "verb"
+        ],
+        "firstPOS": "adj",
+        "firstPOSCorrect": false,
+        "candidatePOS": null,
+        "candidatePOSCorrect": "uncertain",
+        "matchedPOS": null,
+        "matchedPOSCorrect": "uncertain",
+        "certainClaim": false
+      },
+      "legalChineseCandidates": [
+        {
+          "sourcePointer": "/sets/after/holdout/21/sourceRecords/11",
+          "sourceIdentitySha256": "dd0ed48a20a1676e4748af512d2f40fb9cb26cd49b99ed8c5c79516dd390ebc4",
+          "record": {
+            "gloss": "关上, 闭, 关, 关闭",
+            "sourceSense": "move so that an opening or passage is obstructed; make shut",
+            "tags": [],
+            "topics": [],
+            "sourceOrder": 1,
+            "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:close:verb:1",
+            "sourceGloss": "关上, 闭, 关, 关闭",
+            "semanticGroup": "pwn3:01345109-v",
+            "contextCues": [
+              "make",
+              "move",
+              "opening",
+              "passage"
+            ],
+            "contextPreferred": false,
+            "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+            "word": "close",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"make\",\"move\",\"opening\",\"passage\"],\"gloss\":\"关上, 闭, 关, 关闭\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01345109-v\",\"sourceGloss\":\"关上, 闭, 关, 关闭\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:close:verb:1\",\"sourceSense\":\"move so that an opening or passage is obstructed; make shut\",\"tags\":[],\"topics\":[],\"word\":\"close\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "verb",
+              "id": "verb|pwn3:01345109-v",
+              "text": "关；关上；关闭；闭"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/21/sourceRecords/12",
+          "sourceIdentitySha256": "6898467a11404d444388f30eecd3396ef174c6cd4c8a67a80a0aba4cb27bae81",
+          "record": {
+            "gloss": "关；关上；关闭；闭",
+            "sourceTerms": [
+              "关",
+              "关上",
+              "关闭",
+              "闭"
+            ],
+            "tags": [],
+            "topics": [],
+            "sourceSense": "move so that an opening or passage is obstructed; make shut",
+            "sourceSynset": "01345109-v",
+            "sourceOrder": 1,
+            "taggedCount": 32,
+            "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextCues": [
+              "make",
+              "move",
+              "opening",
+              "passage"
+            ],
+            "semanticGroup": "pwn3:01345109-v",
+            "contextPreferred": false,
+            "sourceId": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3",
+            "word": "close",
+            "pos": "verb",
+            "identity": "{\"contextCues\":[\"make\",\"move\",\"opening\",\"passage\"],\"gloss\":\"关；关上；关闭；闭\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01345109-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"move so that an opening or passage is obstructed; make shut\",\"sourceSynset\":\"01345109-v\",\"sourceTerms\":[\"关\",\"关上\",\"关闭\",\"闭\"],\"taggedCount\":32,\"tags\":[],\"topics\":[],\"word\":\"close\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "core",
+              "pos": "verb",
+              "id": "verb|pwn3:01345109-v",
+              "text": "关；关上；关闭；闭"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/21/sourceRecords/22",
+          "sourceIdentitySha256": "e13e6256685d7f557bd2fdb3efda3585b005f85880fe3a9bbe89d3a9cddefccd",
+          "record": {
+            "gloss": "关",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "wikt:66bdff4ed043c60af09c",
+            "sourceSense": "move (a door)",
+            "sourceRecord": "929cf5afeb02ea29cbb4",
+            "sourceOrder": 16,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/c/cl/close.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "close",
+            "pos": "verb",
+            "identity": "{\"gloss\":\"关\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"wikt:66bdff4ed043c60af09c\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/c/cl/close.jsonl\",\"sourceOrder\":16,\"sourceRecord\":\"929cf5afeb02ea29cbb4\",\"sourceSense\":\"move (a door)\",\"tags\":[],\"topics\":[],\"word\":\"close\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "common",
+              "pos": "verb",
+              "id": "verb|wikt:66bdff4ed043c60af09c",
+              "text": "关"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/21/sourceRecords/28",
+          "sourceIdentitySha256": "b9f5350fbec1166e5992461e5e16cb044f6ea15d963a08861fb7dd33ef901e9b",
+          "record": {
+            "gloss": "关上",
+            "tags": [
+              "completive"
+            ],
+            "topics": [],
+            "semanticGroup": "wikt:66bdff4ed043c60af09c",
+            "sourceSense": "move (a door)",
+            "sourceRecord": "289f685e0c74dc328102",
+            "sourceOrder": 17,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/c/cl/close.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "close",
+            "pos": "verb",
+            "identity": "{\"gloss\":\"关上\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"wikt:66bdff4ed043c60af09c\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/c/cl/close.jsonl\",\"sourceOrder\":17,\"sourceRecord\":\"289f685e0c74dc328102\",\"sourceSense\":\"move (a door)\",\"tags\":[\"completive\"],\"topics\":[],\"word\":\"close\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "common",
+              "pos": "verb",
+              "id": "verb|wikt:66bdff4ed043c60af09c",
+              "text": "关"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/21/sourceRecords/33",
+          "sourceIdentitySha256": "2e6cfddf654cefc222420fe298f943c77601dd3e2d3cfd18564c707d0e863048",
+          "record": {
+            "gloss": "关闭",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "wikt:66bdff4ed043c60af09c",
+            "sourceSense": "move (a door)",
+            "sourceRecord": "ddcfccff469f8b4be55a",
+            "sourceOrder": 19,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/c/cl/close.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "close",
+            "pos": "verb",
+            "identity": "{\"gloss\":\"关闭\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"wikt:66bdff4ed043c60af09c\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/c/cl/close.jsonl\",\"sourceOrder\":19,\"sourceRecord\":\"ddcfccff469f8b4be55a\",\"sourceSense\":\"move (a door)\",\"tags\":[],\"topics\":[],\"word\":\"close\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "common",
+              "pos": "verb",
+              "id": "verb|wikt:66bdff4ed043c60af09c",
+              "text": "关"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        },
+        {
+          "sourcePointer": "/sets/after/holdout/21/sourceRecords/44",
+          "sourceIdentitySha256": "7cedb121551eafa4c8c3f50b477c27bfbc15cda1a0999a7dfd7ec22c4b9002e3",
+          "record": {
+            "gloss": "闭",
+            "tags": [],
+            "topics": [],
+            "semanticGroup": "wikt:66bdff4ed043c60af09c",
+            "sourceSense": "move (a door)",
+            "sourceRecord": "369794d30b56505c846e",
+            "sourceOrder": 18,
+            "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+            "reviewStatus": "source-linked-not-independently-reviewed",
+            "isPhrase": false,
+            "contextPreferred": false,
+            "sourceId": "https://kaikki.org/dictionary/English/meaning/c/cl/close.jsonl",
+            "license": "CC-BY-SA-4.0",
+            "word": "close",
+            "pos": "verb",
+            "identity": "{\"gloss\":\"闭\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"wikt:66bdff4ed043c60af09c\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/c/cl/close.jsonl\",\"sourceOrder\":18,\"sourceRecord\":\"369794d30b56505c846e\",\"sourceSense\":\"move (a door)\",\"tags\":[],\"topics\":[],\"word\":\"close\"}"
+          },
+          "observedDisplayConcepts": [
+            {
+              "tier": "common",
+              "pos": "verb",
+              "id": "verb|wikt:66bdff4ed043c60af09c",
+              "text": "关"
+            }
+          ],
+          "existingExactBindings": [],
+          "evaluation": "英文定义直接支持目标义"
+        }
+      ],
+      "sourceCandidateConclusion": "已有合法中文目标候选；未授权生成新译文，未修改Gold，也不按单句硬编码答案。",
+      "findings": {
+        "A": {
+          "status": "not-observed-in-current-default",
+          "reason": "当前首来源的中文与自身英文含义未见明显冲突；错误在与当前句目标不合。"
+        },
+        "B": {
+          "status": "not-demonstrated",
+          "reason": "未见当前首义或所列目标候选借用了另一来源身份；候选存在不等于跨来源关联已被认证。"
+        },
+        "C": {
+          "status": "confirmed-display-mismatch",
+          "reason": "had already closed both shutters 是已完成的关闭动作；默认 adj not open 是状态，相关中文词不能替代动词动作来源。"
+        },
+        "D": {
+          "status": "confirmed-first-POS-mismatch",
+          "reason": "firstPOS=adj 错于目标 verb；candidatePOS=null，matchedPOS=null。"
+        },
+        "E": {
+          "status": "not-observed",
+          "reason": "closed→close 的 verb past 及 past participle 两条均存在；没有还原失败证据。"
+        },
+        "F": {
+          "status": "coverage-gap",
+          "corruptSourceIdentityDemonstrated": false,
+          "reason": "一般 candidate perfect 正则要求 have/has/had 紧邻 closed，因此 already 使其失配；contextual-match perfect 另要求整个 before 是代词+助动词+副词，When从句和the porter亦使其失配。形式与合法动词来源都存在。"
+        },
+        "G": {
+          "status": "confirmed-static-presentation-risk",
+          "senseMatched": false,
+          "reason": "snapshot首义不合当前句；WordEditor将core照常展示，只有senseMatched为true时才显示匹配提示。非compact浮窗有候选提示，阅读/compact与完整卡并未统一覆盖此状态；这是未确定状态的展示风险，不是wrong-certain。"
+        },
+        "H": {
+          "status": "no-material-target-dispute-established",
+          "reason": "依完整新句与实际来源定义，同意最新firstMeaningFit=false；这仍是开发助手源证据核对，不是真人语言认证。"
+        }
+      },
+      "independentReason": "had already closed both shutters 是已完成的关闭动作；默认 adj not open 是状态，相关中文词不能替代动词动作来源。",
+      "bindingGateAnalysis": "一般 candidate perfect 正则要求 have/has/had 紧邻 closed，因此 already 使其失配；contextual-match perfect 另要求整个 before 是代词+助动词+副词，When从句和the porter亦使其失配。形式与合法动词来源都存在。",
+      "safeGeneralization": "用既有分词关系支持受限完成态 POS 识别，分开动作与形容词状态；不能全局把所有 closed 变成动词。",
+      "oldNineComparison": {
+        "oldIDs": [],
+        "relationship": "新9条新增的 closed 完成态动词用法；旧9没有此目标。"
+      },
+      "speech": {
+        "analysisMethod": "只读现有代码及已捕获snapshot；没有调用发音函数、模型或浏览器。",
+        "buttonWordArgument": "closed",
+        "preferredPOSArgument": null,
+        "contextReadingArgument": null,
+        "contextualIPASelected": false,
+        "selectedContextualIPA": {},
+        "frozenPronunciationReferenceStatus": "resolved",
+        "frozenPronunciationCandidatesNotRuntimeSelection": {
+          "us": [
+            "/kloʊzd/"
+          ],
+          "gb": [
+            "/kləʊzd/"
+          ]
+        },
+        "contextualPhonemesUS": null,
+        "contextualPhonemesGB": null,
+        "hasModelPinnedBindingForClickedSpelling": false,
+        "dataSpeechModeAfterLoading": "standalone",
+        "kokoroRouting": "when enabled and ready: playSpeech(clickedWord, chosenAccentVoice), no phonemes option; when preparation is required: playSpeech(clickedWord, chosenAccentVoice, {prepareOnly:true}). This is isolated-word synthesis, not original-sentence synthesis.",
+        "actualAudioGenerated": false,
+        "actualAudioPlayed": false,
+        "humanHearingJudgment": null,
+        "topButtonIPA": "contextReading is absent; ordinary dictionary citation fallback may be displayed, filtered by preferredPOS where present. Exact ordinary citation IPA is not captured in this snapshot and was not reproduced in a browser; no contextual IPA claim."
+      }
+    }
+  ]
+}

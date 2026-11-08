@@ -1,0 +1,20 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 03 neutral
++ actual - expected
+
++ 'f126c595925fb6f04f2156c321227f8a2238a534520bdd8074fb5e7a19466b1f'
+- '94c93f258007a7ff2c39be61cf766cd6a124d64bb4170e648a9e72d54044af48'
+
+    at file:///Users/liuqinan/Documents/SentenceDock/scripts/audit_v0330_context.mjs:69:16 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'f126c595925fb6f04f2156c321227f8a2238a534520bdd8074fb5e7a19466b1f',
+  expected: '94c93f258007a7ff2c39be61cf766cd6a124d64bb4170e648a9e72d54044af48',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

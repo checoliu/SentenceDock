@@ -1,0 +1,77 @@
+
+> sentence-dock@0.3.37 test
+> vitest run tests/speech-player.test.ts
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/speech-player.test.ts (56 tests | 5 failed) 3697ms
+   × does not warm merely because download consent exists without an explicit idle-preparation choice 9ms
+   × releases the resident runtime when idle preparation is disabled but preserves ready audio 3ms
+   × can stop an idle initialization and ignores errors from its disposed worker after reopening 55ms
+   × releases model residency when access changes: {"consent":false} 56ms
+   × releases model residency when access changes: {"engine":"system"} 54ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/speech-player.test.ts > does not warm merely because download consent exists without an explicit idle-preparation choice
+AssertionError: expected [ { data: { id: 1, …(4) }, …(1) } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/speech-player.test.ts:719:17
+    717|  const player=await import('../src/speech/player'),warm=player.warmSpe…
+    718|  await settle();if(frames.length)complete(0);await warm;
+    719|  expect(frames).toHaveLength(0);
+       |                 ^
+    720| });
+    721| it('releases the resident runtime when idle preparation is disabled bu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/speech-player.test.ts > releases the resident runtime when idle preparation is disabled but preserves ready audio
+AssertionError: expected "vi.fn()" to be called once, but got 0 times
+ ❯ tests/speech-player.test.ts:726:29
+    724|  const previous=frames[0].worker;
+    725|  player.setSpeechPreferences({preload:false});
+    726|  expect(previous.terminate).toHaveBeenCalledOnce();
+       |                             ^
+    727|  expect(player.speechReadiness('preserve','af_heart')).toBe(true);
+    728|  await player.playSpeech('preserve','af_heart');expect(frames).toHaveL…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/speech-player.test.ts > can stop an idle initialization and ignores errors from its disposed worker after reopening
+AssertionError: expected "vi.fn()" to be called once, but got 0 times
+ ❯ tests/speech-player.test.ts:738:40
+    736|  player.setSpeechPreferences({preload:false});
+    737|  if(!previous.terminate.mock.calls.length)complete(0);
+    738|  await warm;expect(previous.terminate).toHaveBeenCalledOnce();
+       |                                        ^
+    739|  player.setSpeechPreferences({preload:true});
+    740|  const next=player.warmSpeechModel();await vi.waitFor(()=>expect(frame…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/speech-player.test.ts > releases model residency when access changes: {"consent":false}
+ FAIL  tests/speech-player.test.ts > releases model residency when access changes: {"engine":"system"}
+AssertionError: expected "vi.fn()" to be called once, but got 0 times
+ ❯ tests/speech-player.test.ts:749:37
+    747|  const warm=player.warmSpeechModel();await vi.waitFor(()=>expect(frame…
+    748|  player.setSpeechPreferences(update);
+    749|  expect(frames[0].worker.terminate).toHaveBeenCalledOnce();expect(star…
+       |                                     ^
+    750| });
+    751|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 51 passed (56)
+   Start at  21:35:52
+   Duration  4.10s (transform 91ms, setup 0ms, import 55ms, tests 3.70s, environment 285ms)

@@ -1,0 +1,36 @@
+
+> sentence-dock@0.3.37-1 test
+> vitest run tests/v0337-1-context.test.js
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0337-1-context.test.js (23 tests | 1 failed) 60ms
+   × quarantines the exact team-results mistranslation without removing its raw source or valid record senses 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0337-1-context.test.js > quarantines the exact team-results mistranslation without removing its raw source or valid record senses
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/v0337-1-context.test.js:64:79
+     62|  expect(raw.sourceSense).toBe('the number of wins versus losses and ti…
+     63|  expect(raw.gloss).toBe('最高纪录');
+     64|  expect(view.precision.review.some(c=>c.senses.some(s=>s.sourceRecord=…
+       |                                                                               ^
+     65|  expect(view.precision.core.some(g=>g.concepts.some(c=>c.senses.some(s…
+     66|  expect(view.precision.core[0].concepts[0].text).toBe('记录');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  22:05:13
+   Duration  235ms (transform 85ms, setup 0ms, import 113ms, tests 60ms, environment 0ms)

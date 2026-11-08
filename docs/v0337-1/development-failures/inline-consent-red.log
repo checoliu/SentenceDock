@@ -1,0 +1,27 @@
+
+> sentence-dock@0.3.37-1 test
+> vitest run tests/v03101-preparation-ui.test.tsx
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v03101-preparation-ui.test.tsx (9 tests | 1 failed) 166ms
+   × opening a fresh word cannot download, but explicit inline permission can 67ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v03101-preparation-ui.test.tsx > opening a fresh word cannot download, but explicit inline permission can
+AssertionError: expected "vi.fn()" to be called with arguments: [ { preload: true } ]
+
+Number of calls: 0
+
+ ❯ tests/v03101-preparation-ui.test.tsx:13:233
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  21:40:48
+   Duration  868ms (transform 53ms, setup 0ms, import 489ms, tests 166ms, environment 159ms)

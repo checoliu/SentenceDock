@@ -4,19 +4,19 @@ import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
 import {LocalSpeechPreparation} from '../src/components/LocalSpeechPreparation';
 import {DEFAULT_SPEECH} from '../src/speech/preferences';
 import {PREPARATION_PERMISSION_KEY} from '../src/speech/automatic-preparation';
-const player=vi.hoisted(()=>({useSpeech:vi.fn(),useAudioReady:vi.fn(),refreshModelCache:vi.fn(async()=>false),enableKokoro:vi.fn(async()=>{}),cancelModelDownload:vi.fn(),stopSpeech:vi.fn()}));
+const player=vi.hoisted(()=>({useSpeech:vi.fn(),useAudioReady:vi.fn(),refreshModelCache:vi.fn(async()=>false),enableKokoro:vi.fn(async()=>{}),cancelModelDownload:vi.fn(),setSpeechPreferences:vi.fn(),stopSpeech:vi.fn()}));
 vi.mock('../src/speech/player',()=>player);
 let state:Record<string,unknown>;
 beforeEach(()=>{localStorage.clear();vi.clearAllMocks();Object.defineProperty(navigator,'onLine',{configurable:true,value:true});state={preferences:{...DEFAULT_SPEECH},phase:'idle',cached:false,progress:0};player.useSpeech.mockImplementation(()=>state);player.useAudioReady.mockReturnValue(false);});
 afterEach(cleanup);
 it('opening a fresh word cannot download, but explicit inline permission can',async()=>{
- render(<LocalSpeechPreparation word="word"/>);await screen.findByText(/92.4 MB/);expect(player.enableKokoro).not.toHaveBeenCalled();fireEvent.click(screen.getByRole('button',{name:'允许下载并自动准备'}));expect(player.enableKokoro).toHaveBeenCalledOnce();expect(localStorage.getItem(PREPARATION_PERMISSION_KEY)).toBe('allow');
+ render(<LocalSpeechPreparation word="word"/>);await screen.findByText(/92.4 MB/);expect(player.enableKokoro).not.toHaveBeenCalled();fireEvent.click(screen.getByRole('button',{name:'允许下载并自动准备'}));expect(player.setSpeechPreferences).toHaveBeenCalledWith({preload:true});expect(player.enableKokoro).toHaveBeenCalledOnce();expect(localStorage.getItem(PREPARATION_PERMISSION_KEY)).toBe('allow');
 });
 it('persists a refusal and does not retry when another word opens',async()=>{
  const view=render(<LocalSpeechPreparation word="one"/>);fireEvent.click(screen.getByRole('button',{name:'暂不启用'}));view.rerender(<LocalSpeechPreparation word="two"/>);await waitFor(()=>expect(player.refreshModelCache).toHaveBeenCalled());expect(localStorage.getItem(PREPARATION_PERMISSION_KEY)).toBe('deny');expect(player.enableKokoro).not.toHaveBeenCalled();expect(screen.getByRole('button',{name:'启用本地发音'})).toBeTruthy();
 });
 it('only prepares a missing model automatically after separate download and engine consent',async()=>{
- localStorage.setItem(PREPARATION_PERMISSION_KEY,'allow');state.preferences={...DEFAULT_SPEECH,consent:true};render(<LocalSpeechPreparation word="word"/>);await waitFor(()=>expect(player.enableKokoro).toHaveBeenCalledWith({background:true}));
+ localStorage.setItem(PREPARATION_PERMISSION_KEY,'allow');state.preferences={...DEFAULT_SPEECH,consent:true,preload:true};render(<LocalSpeechPreparation word="word"/>);await waitFor(()=>expect(player.enableKokoro).toHaveBeenCalledWith({background:true}));
 });
 it('does not switch a chosen system engine or claim ready from model cache alone',async()=>{
  localStorage.setItem(PREPARATION_PERMISSION_KEY,'allow');state.preferences={...DEFAULT_SPEECH,consent:true,engine:'system'};const view=render(<LocalSpeechPreparation word="word"/>);await waitFor(()=>expect(player.refreshModelCache).toHaveBeenCalled());expect(player.enableKokoro).not.toHaveBeenCalled();state.preferences={...DEFAULT_SPEECH,consent:true};state.cached=true;view.rerender(<LocalSpeechPreparation word="word"/>);expect(screen.queryByText('本地发音已就绪')).toBeNull();player.useAudioReady.mockReturnValue(true);view.rerender(<LocalSpeechPreparation word="word"/>);expect(screen.getByText('本地发音已就绪')).toBeTruthy();

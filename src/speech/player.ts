@@ -102,6 +102,9 @@ let consentRevision=0;
 export function setSpeechPreferences(update: Partial<SpeechPreferences>) {
   if(update.engine!==undefined||update.consent!==undefined)consentRevision++;
   stopSpeech();
+  // Explicitly relinquishing optional preparation also releases its resident
+  // ONNX runtime. Keep downloaded files and all playable audio caches intact.
+  if(update.preload===false||update.consent===false||update.engine==='system')releaseWorker();
   const raw = { ...state.preferences, ...update };
   if (update.voice) {
     const picked = VOICES.find((v) => v.id === update.voice);
@@ -327,7 +330,8 @@ function generate(
       if (e.data.error) current.reject(new Error(e.data.error));
       else {modelReady=true;current.resolve(e.data);}
     };
-    worker.onerror = () => releaseWorker();
+    const owner=worker;
+    worker.onerror = () => {if(worker===owner)releaseWorker();};
   }
   return new Promise((resolve, reject) => {
     const id = ++requestId,started=performance.now();

@@ -755,7 +755,7 @@ async function checkRealWorld(){
  const expected=JSON.parse(await readFile(process.env.SD_QA_REAL_CONTEXT));
  assert.equal(fixture.contextSamples.length,24);assert.equal(new Set(fixture.contextSamples.map(row=>row.id)).size,24);
  assert.deepEqual(fixture.contextSamples.map(({id,word,kind,evidence,sentence})=>({id,word,kind,evidence,sentence})),expected.rows.map(({id,word,kind,evidence,sentence})=>({id,word,kind,evidence,sentence})));
- report.real={article:[],contexts:[],audio:[],evaluationScope:'Functional UI/audio/data assertions only; not linguistic or human-listening certification.',semanticQualityGate:'not-passed: developer review documents 9 unsuitable contextual first meanings in the 24-case set',humanListening:'pending'};
+ report.real={article:[],contexts:[],audio:[],evaluationScope:'Functional UI/audio/data assertions only; not linguistic or human-listening certification.',semanticQualityGate:process.env.SD_QA_REMEDIATION?'not-certified: remediation semantic review is reported separately from these functional assertions':'not-passed: developer review documents 9 unsuitable contextual first meanings in the 24-case set',humanListening:'pending'};
  await page.goto(base+'/ocr-benchmark.html');
  await page.locator('#source-title').fill(fixture.article.title);
  await page.locator('#source-text').fill(fixture.article.text);
@@ -844,6 +844,7 @@ async function checkRealWorld(){
   }
   if(reference.reading?.status==='matched')assert.deepEqual(view.ipa,['us','gb'].map(accent=>reference.reading[accent]?.ipa).filter(Boolean),sample.id+' selected IPA');
   report.real.contexts.push({...sample,...view,baselineEvidenceClass:reference.outcome,manualPriority:sample.word==='bank'});
+  if(process.env.SD_QA_REMEDIATION&&['03','05','10','13'].includes(sample.id))await page.screenshot({path:out+'/'+phase+'-'+sample.id+'-'+sample.word+'.png'});
   if(index<4){
    for(const [accent,voice] of accents){
     const control=page.getByRole('button',{name:new RegExp(sample.word+' 的'+accent+'$')});

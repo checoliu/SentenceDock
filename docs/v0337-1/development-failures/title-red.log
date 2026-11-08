@@ -1,0 +1,35 @@
+
+> sentence-dock@0.3.37-1 test
+> vitest run tests/v0337-1-context.test.js
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0337-1-context.test.js (16 tests | 4 failed) 47ms
+   × does not turn titles, repetitions or missing context into a confirmed reading: 03 3ms
+   × does not turn titles, repetitions or missing context into a confirmed reading: 03 2ms
+   × does not turn titles, repetitions or missing context into a confirmed reading: 03 2ms
+   × does not turn titles, repetitions or missing context into a confirmed reading: 13 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0337-1-context.test.js > does not turn titles, repetitions or missing context into a confirmed reading: 03
+ FAIL  tests/v0337-1-context.test.js > does not turn titles, repetitions or missing context into a confirmed reading: 03
+ FAIL  tests/v0337-1-context.test.js > does not turn titles, repetitions or missing context into a confirmed reading: 03
+ FAIL  tests/v0337-1-context.test.js > does not turn titles, repetitions or missing context into a confirmed reading: 13
+AssertionError: expected 'matched' not to be 'matched' // Object.is equality
+ ❯ tests/v0337-1-context.test.js:48:49
+     46|  const view=project(id,sentence);
+     47|  expect(view.contextMatch?.senseMatched).not.toBe(true);
+     48|  expect(view.contextMatch?.reading?.status).not.toBe('matched');
+       |                                                 ^
+     49|  expect(contextualPhonemes(view.query,view.contextMatch?.reading,'gb')…
+     50| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 12 passed (16)
+   Start at  21:47:01
+   Duration  208ms (transform 75ms, setup 0ms, import 101ms, tests 47ms, environment 0ms)

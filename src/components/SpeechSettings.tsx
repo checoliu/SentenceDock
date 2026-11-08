@@ -157,6 +157,7 @@ export function SpeechSettings() {
           <option value={0}>关闭</option><option value={16}>16 MB</option><option value={64}>64 MB</option><option value={128}>128 MB</option>
         </select></label>
         <label className="check-label"><input type="checkbox" checked={prefs.preload} onChange={event=>setSpeechPreferences({preload:event.target.checked})}/>空闲准备选中词双口音、当前句子及一个邻词（不播放、不下载）</label>
+        <small>可选功能，会提前占用模型内存；关闭可释放语音模型，已缓存音频保留。</small>
         <label className="check-label"><input type="checkbox" checked={prefs.trimSilence} onChange={event=>setSpeechPreferences({trimSilence:event.target.checked})}/>跳过开头近静音（最多250ms，保留起音保护段，可关闭对比）</label>
         <p role="status">{cacheInfo}</p>
         <button type="button" className="text-button" onClick={()=>void refreshAudioCache()}>查看缓存占用</button>

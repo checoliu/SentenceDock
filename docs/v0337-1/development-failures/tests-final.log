@@ -1,0 +1,287 @@
+
+> sentence-dock@0.3.37-1 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+Not implemented: Window's scrollTo() method
+ ❯ tests/v0320-3-function-word-final.test.jsx (41 tests | 1 failed) 476ms
+   × record retains the complete reviewed presentation and readings 103ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0320-3-function-word-final.test.jsx > record retains the complete reviewed presentation and readings
+AssertionError: expected { core: [ …(2) ], …(3) } to deeply equal { core: [ …(2) ], …(3) }
+
+- Expected
++ Received
+
+@@ -1170,10 +1170,11 @@
+            "text": "最高纪录",
+            "tier": "common",
+          },
+          {
+            "associationStatus": "unresolved",
++           "definition": undefined,
+            "id": "noun|zh-wikt:zh-record-en-noun-rmKMVNuD",
+            "label": "其他来源，语境待核对",
+            "order": 10,
+            "reason": "常规来源义，无专门范围限定；同译文独立来源义，收纳至展开层，不合并概念",
+            "senses": [
+@@ -2811,10 +2812,11 @@
+            "text": "录",
+            "tier": "common",
+          },
+          {
+            "associationStatus": "unresolved",
++           "definition": undefined,
+            "id": "verb|unlinked:{\"gloss\":\"记录\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"sourceId\":\"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\",\"tags\":[],\"topics\":[],\"word\":\"record\"}",
+            "label": "其他来源，语境待核对",
+            "order": 10,
+            "reason": "常规来源义，无专门范围限定；同译文独立来源义，收纳至展开层，不合并概念",
+            "senses": [
+@@ -2864,10 +2866,11 @@
+            "text": "记录",
+            "tier": "common",
+          },
+          {
+            "associationStatus": "unresolved",
++           "definition": undefined,
+            "id": "verb|zh-wikt:zh-record-en-verb-rmKMVNuD",
+            "label": "其他来源，语境待核对",
+            "order": 10,
+            "reason": "常规来源义，无专门范围限定；同译文独立来源义，收纳至展开层，不合并概念",
+            "senses": [
+@@ -3774,48 +3777,17 @@
+    ],
+    "core": [
+      {
+        "concepts": [
+          {
+-           "associationStatus": "mixed",
++           "associationStatus": "confirmed",
+            "definition": "the number of wins versus losses and ties a team has had",
+            "id": "noun|pwn3:13596986-n",
+            "label": "",
+            "order": 10,
+            "reason": "常规来源义，无专门范围限定",
+            "senses": [
+-             {
+-               "basicLanguage": false,
+-               "contextPreferred": false,
+-               "gloss": "最高纪录",
+-               "isPhrase": false,
+-               "provenance": [
+-                 {
+-                   "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+-                   "pos": "noun",
+-                   "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+-                   "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:1",
+-                   "sourceSense": "the number of wins versus losses and ties a team has had",
+-                   "word": "record",
+-                 },
+-               ],
+-               "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+-               "reliability": "current",
+-               "reviewStatus": "source-linked-not-independently-reviewed",
+-               "semanticGroup": "pwn3:13596986-n",
+-               "sourceDisplayOrder": 0,
+-               "sourceGloss": "最高纪录",
+-               "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+-               "sourceIdentity": "{\"gloss\":\"最高纪录\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:13596986-n\",\"sourceGloss\":\"最高纪录\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:1\",\"sourceSense\":\"the number of wins versus losses and ties a team has had\",\"tags\":[],\"topics\":[],\"word\":\"record\"}",
+-               "sourceLicense": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+-               "sourceOrder": 1,
+-               "sourcePos": "noun",
+-               "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:1",
+-               "sourceSense": "the number of wins versus losses and ties a team has had",
+-               "tags": [],
+-               "topics": [],
+-             },
+              {
+                "basicLanguage": false,
+                "contextPreferred": false,
+                "gloss": "最高纪录",
+                "isPhrase": false,
+@@ -3852,10 +3824,11 @@
+            "text": "最高纪录",
+            "tier": "core",
+          },
+          {
+            "associationStatus": "unresolved",
++           "definition": undefined,
+            "id": "noun|unlinked:{\"gloss\":\"记录\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"noun\",\"sourceId\":\"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\",\"tags\":[],\"topics\":[],\"word\":\"record\"}",
+            "label": "",
+            "order": 10,
+            "reason": "常规来源义，无专门范围限定",
+            "senses": [
+@@ -3907,42 +3880,11 @@
+          },
+        ],
+        "label": "n.",
+        "pos": "noun",
+        "senses": [
+-         {
+-           "basicLanguage": false,
+-           "contextPreferred": false,
+-           "gloss": "最高纪录",
+-           "isPhrase": false,
+-           "provenance": [
+          {
+-               "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+-               "pos": "noun",
+-               "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+-               "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:1",
+-               "sourceSense": "the number of wins versus losses and ties a team has had",
+-               "word": "record",
+-             },
+-           ],
+-           "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+-           "reliability": "current",
+-           "reviewStatus": "source-linked-not-independently-reviewed",
+-           "semanticGroup": "pwn3:13596986-n",
+-           "sourceDisplayOrder": 0,
+-           "sourceGloss": "最高纪录",
+-           "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+-           "sourceIdentity": "{\"gloss\":\"最高纪录\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:13596986-n\",\"sourceGloss\":\"最高纪录\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:1\",\"sourceSense\":\"the number of wins versus losses and ties a team has had\",\"tags\":[],\"topics\":[],\"word\":\"record\"}",
+-           "sourceLicense": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+-           "sourceOrder": 1,
+-           "sourcePos": "noun",
+-           "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:1",
+-           "sourceSense": "the number of wins versus losses and ties a team has had",
+-           "tags": [],
+-           "topics": [],
+-         },
+-         {
+            "basicLanguage": false,
+            "contextPreferred": false,
+            "gloss": "最高纪录",
+            "isPhrase": false,
+            "provenance": [
+@@ -4181,16 +4123,97 @@
+          },
+        ],
+        "word": "record",
+      },
+    ],
+-   "review": [],
++   "review": [
++     {
++       "associationStatus": "unresolved",
++       "definition": "the number of wins versus losses and ties a team has had",
++       "id": "review:quarantine:v0337-1:record-team-results",
++       "label": "源译与定义不符，待审",
++       "order": 10,
++       "reason": "英文描述球队的胜负战绩，并非最高成绩；源中文与定义不符。仅隔离展示，保留原文待校订，不生成新译文。",
++       "senses": [
++         {
++           "basicLanguage": false,
++           "contextPreferred": false,
++           "gloss": "最高纪录",
++           "isPhrase": false,
++           "provenance": [
++             {
++               "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
++               "pos": "noun",
++               "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
++               "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:1",
++               "sourceSense": "the number of wins versus losses and ties a team has had",
++               "word": "record",
++             },
++           ],
++           "rankingBasis": "licensed compilation source sense order, not a frequency claim",
++           "reliability": "current",
++           "reviewStatus": "source-linked-not-independently-reviewed",
++           "semanticGroup": "pwn3:13596986-n",
++           "sourceCorrection": {
++             "correctedMeaning": "最高纪录",
++             "correctionReason": "英文描述球队的胜负战绩，并非最高成绩；源中文与定义不符。仅隔离展示，保留原文待校订，不生成新译文。",
++             "displayConcept": "review:quarantine:v0337-1:record-team-results",
++             "displayLabel": "源译与定义不符，待审",
++             "displayTier": "review",
++             "evidence": [
++               {
++                 "chineseMeaning": "最高纪录",
++                 "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
++                 "semanticGroup": "pwn3:13596986-n",
++                 "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
++                 "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:1",
++                 "sourceSense": "the number of wins versus losses and ties a team has had",
++                 "sourceSynset": null,
++                 "status": "original-translation-retained-for-review-not-endorsed",
++               },
++             ],
++             "id": "v0337-1-record-team-results-quarantine",
++             "originalMeaning": "最高纪录",
++             "partOfSpeech": "noun",
++             "referenceUrls": [
++               "https://github.com/DanielGregorini/koreader-dicts/releases",
++               "https://omwn.org/omw1.html",
++             ],
++             "reviewMethod": "quarantined-definition-mismatch",
++             "semanticGroup": "pwn3:13596986-n",
++             "sourceDefinition": "the number of wins versus losses and ties a team has had",
++             "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
++             "sourceRecordId": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:1",
++             "sourceSynset": null,
++             "topics": [],
++             "usageTags": [],
++             "verificationStatus": "developer-source-definition-check-not-human-certification",
++             "word": "record",
++           },
++           "sourceDisplayOrder": 0,
++           "sourceGloss": "最高纪录",
++           "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
++           "sourceIdentity": "{\"gloss\":\"最高纪录\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:13596986-n\",\"sourceGloss\":\"最高纪录\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:1\",\"sourceSense\":\"the number of wins versus losses and ties a team has had\",\"tags\":[],\"topics\":[],\"word\":\"record\"}",
++           "sourceLicense": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
++           "sourceOrder": 1,
++           "sourcePos": "noun",
++           "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:1",
++           "sourceSense": "the number of wins versus losses and ties a team has had",
++           "tags": [],
++           "topics": [],
++         },
++       ],
++       "text": "最高纪录",
++       "tier": "review",
++     },
++   ],
+    "special": [
+      {
+        "concepts": [
+          {
+            "associationStatus": "unresolved",
++           "definition": undefined,
+            "id": "name|unlinked:{\"gloss\":\"理科德（姓氏）。\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"name\",\"sourceId\":\"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\",\"tags\":[],\"topics\":[],\"word\":\"Record\"}",
+            "label": "专名",
+            "order": 10,
+            "reason": "来源明确历史、专名或领域限定",
+            "senses": [
+@@ -4219,10 +4242,11 @@
+            "text": "理科德（姓氏）。",
+            "tier": "special",
+          },
+          {
+            "associationStatus": "unresolved",
++           "definition": undefined,
+            "id": "name|zh-wikt:zh-Record-en-name-8IzIO25f",
+            "label": "专名",
+            "order": 10,
+            "reason": "来源明确历史、专名或领域限定",
+            "senses": [
+
+ ❯ tests/v0320-3-function-word-final.test.jsx:61:29
+     59| });
+     60| it.each(['She','she','SHE','beside','besides','whom','English','Americ…
+     61|  expect(model(w).precision).toEqual(rows[w].precision);
+       |                             ^
+     62|  expect(dictionaryPronunciations(rows[w].details,w)).toEqual(rows[w].r…
+     63| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 135 passed (136)
+      Tests  1 failed | 1215 passed (1216)
+   Start at  22:07:15
+   Duration  17.49s (transform 3.61s, setup 0ms, import 60.84s, tests 59.27s, environment 20.10s)

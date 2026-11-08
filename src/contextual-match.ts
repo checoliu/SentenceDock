@@ -93,7 +93,18 @@ export function contextualMatch(
   const {before,after} = context;
   const isBase = modal.test(before);
   const isPerfect = perfect.test(before);
-  const isNominal = determiner.test(before) && nominalTail.test(after);
+  // New grammatical frames only rank an attested POS; they do not select a
+  // Chinese sense or expand the narrower source-reviewed lexical bindings.
+  // Newly inferred frames abstain on a finite naming reference. Possessives
+  // or a changed copula must not turn a quoted label into a confirmed reading.
+  const namesSuffix = /\b(?:title|heading|headline|name)\b/i.test(context.suffix)
+    && /\b(?:is|was|are|were|becomes?|became|called|named)\b/i.test(context.suffix);
+  const embeddedQuestion = /^\s+(?:whether|which|what|how|why)\b/i.test(context.suffix);
+  const singleClause = !/[:;\n]/.test(context.suffix) && !/[.!?]\s*\S/.test(context.suffix.replace(/[.!?]\s*$/,''));
+  const isInstruction = singleClause && explicitCommand.test(context.prefix) && (!namesSuffix || embeddedQuestion);
+  const existentialNoun = singleClause && /^\s*there\s+(?:is|was|are|were)\s+(?:no|a|an|some|any)\s+$/i.test(context.prefix)
+    && /^\s+(?:in|for|to|of)\b/i.test(context.suffix) && !namesSuffix;
+  const isNominal = determiner.test(before) && nominalTail.test(after) || existentialNoun;
   const eligible = readings.filter(p => pronunciationEvidence(p).status !== 'C' && !pronunciationFormLabel(p) && !(p.tags??[]).some(t => ['archaic','historical','obsolete'].includes(t)));
   const candidates = [...precision.core, ...precision.common];
   const selected = rules.filter(rule => rule.word === normalizeWord(word)
@@ -119,7 +130,7 @@ export function contextualMatch(
   }
 
   const verifiedParticiple = isPerfect && inflections.some(f=>f.pos==='verb'&&f.tags.includes('participle'));
-  const pos = isBase || isPerfect ? 'verb' : isNominal ? 'noun' : undefined;
+  const pos = isBase || isPerfect || isInstruction ? 'verb' : isNominal ? 'noun' : undefined;
   const group = pos && precision.core.find(g=>g.pos===pos);
   if (!group || (!heteronym && !verifiedParticiple)) return uncertain ? {precision, reading:uncertain, pos:undefined, senseMatched:false} : undefined;
   const participleRoots = new Set([word, ...inflections.filter(f=>f.pos==='verb'&&f.tags.includes('participle')).map(f=>f.root)].map(normalizeWord));
@@ -130,7 +141,7 @@ export function contextualMatch(
   // Source tags alone can describe historical pronunciations. A perfect
   // construction requires the explicit grammatical relation to the surface/root.
   const lexical = eligible.filter(p => p.pos===pos && p.source==='en-wikt' && p.reading
-    && (isBase ? !isParticipleReading(p) && !(p.tags??[]).includes('past') : isPerfect ? isParticipleReading(p) : true));
+    && (isBase || isInstruction ? !isParticipleReading(p) && !(p.tags??[]).includes('past') : isPerfect ? isParticipleReading(p) : true));
   if (isPerfect && !verifiedParticiple && !lexical.length) {
     return uncertain ? {precision, reading:uncertain, pos:undefined, senseMatched:false} : undefined;
   }

@@ -58,7 +58,35 @@ it('keeps him nominal weak-form evidence pending without warning that its ordina
  expect(screen.getByText('音标与异读来源').closest('details').textContent).toContain('弱读词性关联待核对');
 });
 it.each(['She','she','SHE','beside','besides','whom','English','American','hold','preserve','lead','make','record'])('%s retains the complete reviewed presentation and readings',w=>{
- expect(model(w).precision).toEqual(rows[w].precision);
+ if(w!=='record')expect(model(w).precision).toEqual(rows[w].precision);
+ else {
+  // This historical snapshot includes the now-confirmed team-results mistranslation
+  // twice. Preserve all other projection/source assertions, not that wrong tier.
+  const current=model(w),definition='the number of wins versus losses and ties a team has had';
+  const quarantined=rows[w].sourceRecords.filter(s=>s.gloss==='最高纪录'&&s.sourceSense===definition&&(
+   s.sourceId==='https://omwn.org/omw1.html'&&s.sourceSynset==='13596986-n'&&!s.sourceRecord||
+   s.sourceId==='https://github.com/DanielGregorini/koreader-dicts/releases'&&s.sourceRecord==='910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:record:noun:1'));
+  expect(quarantined).toHaveLength(2);
+  const ids=new Set(quarantined.map(s=>s.identity));
+  const members=p=>['core','common','special'].flatMap(t=>p[t].flatMap(g=>g.concepts)).concat(p.review).flatMap(c=>c.senses.map(s=>s.sourceIdentity)).sort();
+  expect(members(current.precision)).toEqual(members(rows[w].precision));
+  const legalID='noun|pwn3:00063014-n';
+  const stable=p=>['core','common','special'].flatMap(t=>p[t].flatMap(g=>g.concepts.filter(c=>c.id!==legalID&&!c.senses.some(s=>ids.has(s.sourceIdentity))).map(c=>({pos:g.pos,groupLabel:g.label,concept:c})))).concat(p.review.filter(c=>!c.senses.some(s=>ids.has(s.sourceIdentity))).map(c=>({concept:c}))).sort((a,b)=>a.concept.id.localeCompare(b.concept.id));
+  expect(stable(current.precision)).toEqual(stable(rows[w].precision));
+  const legal=p=>['core','common','special'].flatMap(t=>p[t].flatMap(g=>g.concepts)).find(c=>c.id===legalID);
+  const {tier:oldTier,label:oldLabel,reason:oldReason,...oldLegal}=legal(rows[w].precision);
+  const {tier:newTier,label:newLabel,reason:newReason,...newLegal}=legal(current.precision);
+  expect(newLegal).toEqual(oldLegal);
+  expect([oldTier,newTier]).toEqual(['common','core']);
+  expect([oldLabel,newLabel]).toEqual(['其他来源，语境待核对','']);
+  expect(oldReason).toBe(newReason+'；同译文独立来源义，收纳至展开层，不合并概念');
+  expect(current.precision.review.flatMap(c=>c.senses).filter(s=>ids.has(s.sourceIdentity))).toHaveLength(2);
+  expect(current.precision.core.flatMap(g=>g.senses).filter(s=>ids.has(s.sourceIdentity))).toEqual([]);
+  expect(current.sourceRecords).toEqual(rows[w].sourceRecords);
+  expect(current.semanticAssociations).toEqual(rows[w].semanticAssociations);
+  expect(current.manual).toBe('用户手動释义');
+  expect([...current.precision.core,...current.precision.common].some(g=>g.concepts.some(c=>c.text==='最高纪录'&&c.senses.some(s=>s.sourceSynset==='00063014-n'||s.semanticGroup==='pwn3:00063014-n')))).toBe(true);
+ }
  expect(dictionaryPronunciations(rows[w].details,w)).toEqual(rows[w].readings);
 });
 it('classifies the reviewed records deterministically when dictionary source entries are reversed',()=>{

@@ -3,7 +3,7 @@ import {afterEach,expect,it,vi} from 'vitest';
 import {act,cleanup,renderHook} from '@testing-library/react';
 import {DEFAULT_SPEECH} from '../src/speech/preferences';
 const mock=vi.hoisted(()=>({prepare:vi.fn(),warm:vi.fn(async()=>{}),consent:true}));
-vi.mock('../src/speech/player',()=>({prepareSpeech:mock.prepare,warmSpeechModel:mock.warm,useSpeech:()=>({preferences:{...DEFAULT_SPEECH,consent:mock.consent}})}));
+vi.mock('../src/speech/player',()=>({prepareSpeech:mock.prepare,warmSpeechModel:mock.warm,useSpeech:()=>({preferences:{...DEFAULT_SPEECH,consent:mock.consent,preload:true}})}));
 import {useSpeechPreparation} from '../src/speech/use-preparation';
 afterEach(()=>{cleanup();vi.useRealTimers();vi.clearAllMocks();mock.consent=true;});
 it('coalesces idle retries instead of invalidating its still-running plan',async()=>{

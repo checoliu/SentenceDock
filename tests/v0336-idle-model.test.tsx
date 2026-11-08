@@ -6,7 +6,7 @@ const mock=vi.hoisted(()=>({prepare:vi.fn(async(_texts:string[],_options:{signal
 vi.mock('../src/speech/player',()=>({prepareSpeech:mock.prepare,warmSpeechModel:mock.warm,useSpeech:()=>mock.state}));
 import {useSpeechPreparation} from '../src/speech/use-preparation';
 afterEach(()=>{cleanup();vi.useRealTimers();vi.clearAllMocks();});
-function start(){vi.useFakeTimers();mock.state={preferences:{...DEFAULT_SPEECH,consent:true},cached:false,modelPreparing:false};}
+function start(){vi.useFakeTimers();mock.state={preferences:{...DEFAULT_SPEECH,consent:true,preload:true},cached:false,modelPreparing:false};}
 it('initializes an authorized cached model during idle before any material is opened without generating speech',async()=>{
  start();mock.state.cached=true;
  renderHook(()=>useSpeechPreparation([]));

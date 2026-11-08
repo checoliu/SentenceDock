@@ -1,0 +1,86 @@
+
+> sentence-dock@0.3.37 test
+> vitest run tests/v0337-1-context.test.js
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0337-1-context.test.js (12 tests | 5 failed) 39ms
+   × uses an explicit polite imperative to prioritize the attested verb without inventing a unique sense 15ms
+   × recognizes the noun slot after an existential determiner instead of showing a verb first 3ms
+   × generalizes the grammatical slot while retaining all source evidence: 03 3ms
+   × generalizes the grammatical slot while retaining all source evidence: 03 4ms
+   × generalizes the grammatical slot while retaining all source evidence: 13 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0337-1-context.test.js > uses an explicit polite imperative to prioritize the attested verb without inventing a unique sense
+AssertionError: expected 'noun' to be 'verb' // Object.is equality
+
+Expected: "verb"
+Received: "noun"
+
+ ❯ tests/v0337-1-context.test.js:10:37
+      8| it('uses an explicit polite imperative to prioritize the attested verb…
+      9|  const view=project('03');
+     10|  expect(view.precision.core[0].pos).toBe('verb');
+       |                                     ^
+     11|  expect(view.precision.core[0].concepts[0].text).toBe('记录');
+     12|  expect(view.contextMatch?.senseMatched).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/v0337-1-context.test.js > recognizes the noun slot after an existential determiner instead of showing a verb first
+AssertionError: expected 'verb' to be 'noun' // Object.is equality
+
+Expected: "noun"
+Received: "verb"
+
+ ❯ tests/v0337-1-context.test.js:17:37
+     15| it('recognizes the noun slot after an existential determiner instead o…
+     16|  const view=project('13');
+     17|  expect(view.precision.core[0].pos).toBe('noun');
+       |                                     ^
+     18|  expect(view.precision.core[0].concepts[0].text).toBe('作用；功能；机能');
+     19|  expect(view.contextMatch?.senseMatched).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/v0337-1-context.test.js > generalizes the grammatical slot while retaining all source evidence: 03
+ FAIL  tests/v0337-1-context.test.js > generalizes the grammatical slot while retaining all source evidence: 03
+AssertionError: expected 'noun' to be 'verb' // Object.is equality
+
+Expected: "verb"
+Received: "noun"
+
+ ❯ tests/v0337-1-context.test.js:27:40
+     25| ])('generalizes the grammatical slot while retaining all source eviden…
+     26|  const current=project(id,sentence),neutral=project(id,'');
+     27|  expect(current.precision.core[0].pos).toBe(id==='13'?'noun':'verb');
+       |                                        ^
+     28|  expect(current.sourceRecords).toEqual(neutral.sourceRecords);
+     29|  expect(current.semanticAssociations).toEqual(neutral.semanticAssociat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/v0337-1-context.test.js > generalizes the grammatical slot while retaining all source evidence: 13
+AssertionError: expected 'verb' to be 'noun' // Object.is equality
+
+Expected: "noun"
+Received: "verb"
+
+ ❯ tests/v0337-1-context.test.js:27:40
+     25| ])('generalizes the grammatical slot while retaining all source eviden…
+     26|  const current=project(id,sentence),neutral=project(id,'');
+     27|  expect(current.precision.core[0].pos).toBe(id==='13'?'noun':'verb');
+       |                                        ^
+     28|  expect(current.sourceRecords).toEqual(neutral.sourceRecords);
+     29|  expect(current.semanticAssociations).toEqual(neutral.semanticAssociat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 7 passed (12)
+   Start at  21:32:36
+   Duration  221ms (transform 87ms, setup 0ms, import 116ms, tests 39ms, environment 0ms)

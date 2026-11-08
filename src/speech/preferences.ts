@@ -32,7 +32,7 @@ export const DEFAULT_SPEECH: SpeechPreferences = {
   systemVoice: "",
   consent: false,
   cacheMB: 64,
-  preload: true,
+  preload: false,
   trimSilence:true,
 };
 export function parseSpeechPreferences(raw: string | null): SpeechPreferences {
@@ -60,7 +60,7 @@ export function parseSpeechPreferences(raw: string | null): SpeechPreferences {
         typeof v.systemVoice === "string" ? v.systemVoice.slice(0, 300) : "",
       consent: v.consent === true,
       cacheMB: [0,16,64,128].includes(v.cacheMB) ? v.cacheMB : 64,
-      preload: v.preload !== false,
+      preload: v.preload === true,
       trimSilence:v.trimSilence!==false,
     };
   } catch {

@@ -41,7 +41,7 @@ beforeEach(() => {
   starts = 0;
   localStorage.setItem(
     "sentence-dock.speech.v1",
-    JSON.stringify({ consent: true }),
+    JSON.stringify({ consent: true, preload: true }),
   );
   model.modelCached.mockResolvedValue(true);
   vi.stubGlobal("AudioBuffer",class{copyToChannel=vi.fn();});
@@ -711,4 +711,40 @@ it('defers model-only idle initialization while OCR capture is active',async()=>
  await vi.waitFor(()=>expect(frames).toHaveLength(1));
  complete(0);await warm;
  expect(starts).toBe(0);
+});
+it('does not warm merely because download consent exists without an explicit idle-preparation choice',async()=>{
+ localStorage.setItem('sentence-dock.speech.v1',JSON.stringify({consent:true}));
+ const player=await import('../src/speech/player'),warm=player.warmSpeechModel();
+ await settle();if(frames.length)complete(0);await warm;
+ expect(frames).toHaveLength(0);
+});
+it('releases the resident runtime when idle preparation is disabled but preserves ready audio',async()=>{
+ const player=await import('../src/speech/player');
+ const first=player.playSpeech('preserve');await settle();complete(0);await first;
+ const previous=frames[0].worker;
+ player.setSpeechPreferences({preload:false});
+ expect(previous.terminate).toHaveBeenCalledOnce();
+ expect(player.speechReadiness('preserve','af_heart')).toBe(true);
+ await player.playSpeech('preserve','af_heart');expect(frames).toHaveLength(1);expect(starts).toBe(2);
+ const next=player.playSpeech('different word');await settle();expect(frames[1].worker).not.toBe(previous);complete(1);await next;
+ expect(starts).toBe(3);
+});
+it('can stop an idle initialization and ignores errors from its disposed worker after reopening',async()=>{
+ const player=await import('../src/speech/player');player.setSpeechPreferences({preload:true});
+ const warm=player.warmSpeechModel();await vi.waitFor(()=>expect(frames).toHaveLength(1));
+ const previous=frames[0].worker;
+ player.setSpeechPreferences({preload:false});
+ if(!previous.terminate.mock.calls.length)complete(0);
+ await warm;expect(previous.terminate).toHaveBeenCalledOnce();
+ player.setSpeechPreferences({preload:true});
+ const next=player.warmSpeechModel();await vi.waitFor(()=>expect(frames).toHaveLength(2));
+ previous.onerror?.();complete(0);
+ expect(frames[1].worker.terminate).not.toHaveBeenCalled();complete(1);await next;
+ expect(starts).toBe(0);
+});
+it.each([{consent:false},{engine:'system' as const}])('releases model residency when access changes: %j',async update=>{
+ const player=await import('../src/speech/player');player.setSpeechPreferences({preload:true});
+ const warm=player.warmSpeechModel();await vi.waitFor(()=>expect(frames).toHaveLength(1));complete(0);await warm;
+ player.setSpeechPreferences(update);
+ expect(frames[0].worker.terminate).toHaveBeenCalledOnce();expect(starts).toBe(0);
 });

@@ -1,0 +1,231 @@
+{
+  "pass": true,
+  "codeSha256": {
+    "src/contextual-frame.ts": "06ef713ad4c73f9e2c448541bdd2a1587bb95804be4c44cd7121506d1f157ebf",
+    "src/contextual-match.ts": "d32a34900776eacd095fafc9a8e17ad443cfbf9c928dec1252638aaaa0b77465",
+    "src/word-presentation.ts": "52bd1b8a3b29d35485f2c9b9b829720b6ce2160542481bacf73b9332ec8a4ba4"
+  },
+  "cases": [
+    {
+      "sentence": "I hear that she is ready.",
+      "word": "hear",
+      "expectedSense": true,
+      "senseMatched": true,
+      "matchedPOS": "verb",
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "The phrase 'I hear that she is ready' was copied onto the board.",
+      "word": "hear",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "The phrase ‘I hear that she is ready’ was copied onto the board.",
+      "word": "hear",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "The phrase `I hear that she is ready` was copied onto the board.",
+      "word": "hear",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "Did she underline hear that the editor had marked?",
+      "word": "hear",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "May the word hear that he is ready be written here?",
+      "word": "hear",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "I hear that she is a.",
+      "word": "hear",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "I hear that she is not a.",
+      "word": "hear",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "I hear that she has the.",
+      "word": "hear",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "I hear that she is ready is false.",
+      "word": "hear",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": "verb",
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "The closed door blocked the hall.",
+      "word": "closed",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "The porter had already closed both shutters.",
+      "word": "closed",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": "verb",
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "The label ‘led us into the room’ was printed.",
+      "word": "led",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "She led the visitors to the gallery.",
+      "word": "led",
+      "expectedSense": true,
+      "senseMatched": true,
+      "matchedPOS": "verb",
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "The LED was broken.",
+      "word": "led",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "Did the word hear that the editor had marked look correct?",
+      "word": "hear",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "I hear that she is ready is its name.",
+      "word": "hear",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "I hear that she is ready becomes its name.",
+      "word": "hear",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "The phrase ('I hear that she is ready') was copied onto the board.",
+      "word": "hear",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "I hear that she is ready and.",
+      "word": "hear",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "I hear that she had moved because.",
+      "word": "hear",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    },
+    {
+      "sentence": "The label ('led us into the room') was printed.",
+      "word": "led",
+      "expectedSense": false,
+      "senseMatched": false,
+      "matchedPOS": null,
+      "pass": true,
+      "sourceUnchanged": true
+    }
+  ],
+  "sourceDriftPass": true,
+  "sourceOrderChecks": [
+    {
+      "word": "learn",
+      "precisionEqual": true,
+      "contextEqual": true
+    },
+    {
+      "word": "hear",
+      "precisionEqual": true,
+      "contextEqual": true
+    }
+  ],
+  "surfaceChecks": {
+    "heldReadingRemainsUnclaimed": true,
+    "heldUSFallback": "/hɛld/",
+    "heldUSWord": "held",
+    "heldUSSource": "cmudict",
+    "heldContextualPhonemesUndefined": true,
+    "ledNoBorrowedRegionalReading": true,
+    "ledNoBorrowedPhonemes": true
+  },
+  "scope": "Prior review cases only; no independent-76 Gold read, no browser/model/audio invoked"
+}

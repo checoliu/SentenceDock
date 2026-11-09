@@ -128,7 +128,7 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  if(pronounCaseCollision&&valid.some(e=>normalizeWord(e.word)===key&&e.word!==key))baselinePrecision.core.sort((a,b)=>Number(b.pos==='pron')-Number(a.pos==='pron'));
  const match=contextualMatch(baselinePrecision,query,sentence,cleaned,inflections);
  const precision=match?.precision??baselinePrecision;
- const contextMatch=match?{pos:match.pos,reading:match.reading,senseMatched:match.senseMatched}:
+ const contextMatch=match?{pos:match.pos,reading:match.reading,senseMatched:match.senseMatched,...('evidence' in match?{evidence:match.evidence}:{})}:
   reviewed?.confirmed?{pos:reviewed.pos,reading:undefined,senseMatched:true}:undefined;
  const meaningContextNote=key&&sentence.trim()&&normalizeWord(sentence)!==key?contextMatch?.senseMatched?'首项已匹配本句':'词典常见义 · 当前句义尚未确定':'';
  const grammarNotes=[...new Set(evidenceGroups.flatMap(g=>g.senses.filter(s=>s.categoryHeading||s.usageDescription).map(usageNoteText)))];

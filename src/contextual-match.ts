@@ -1,4 +1,5 @@
 import bindings from './contextual-bindings.json';
+import {contextualFrame,quotedContext} from './contextual-frame';
 import { normalizeWord } from './domain';
 import { hasContextualReadings, pronunciationEvidence, pronunciationFormLabel, regionalAccentLabel, type RegionalPronunciation } from './ipa';
 import type { DisplayConcept, DisplayGroup, MeaningPrecision } from './meaning-policy';
@@ -105,10 +106,19 @@ export function contextualMatch(
   const existentialNoun = singleClause && /^\s*there\s+(?:is|was|are|were)\s+(?:no|a|an|some|any)\s+$/i.test(context.prefix)
     && /^\s+(?:in|for|to|of)\b/i.test(context.suffix) && !namesSuffix;
   const isNominal = determiner.test(before) && nominalTail.test(after) || existentialNoun;
+  const verifiedPast=inflections.some(f=>f.pos==='verb'&&f.tags.includes('past')&&!f.tags.includes('alternative')&&!f.tags.includes('alt-of'));
+  const newClause=singleClause&&!namesSuffix&&!quotedContext(context.prefix+context.suffix)&&!/[;:\n]/.test(context.prefix);
+  const directObject=/^\s+(?:a|an|the|this|that|these|those|both|all|each|my|your|his|her|our|their)\s+[a-z]/i.test(context.suffix);
+  const pronounSubject=new RegExp('^\\s*'+subject+'\\s+$','i').test(context.prefix);
+  const directedObject=/^\s+(?:me|you|him|her|us|them)\s+(?:to|into|through|past|out of)\s+[a-z]/i.test(context.suffix);
+  const pastObject=verifiedPast&&newClause&&(pronounSubject&&directObject||directedObject);
+  const extendedPerfect=verifiedPast&&newClause&&directObject&&/\b(?:have|has|had)\s+(?:(?:already|just|never|ever)\s+)?$/i.test(context.prefix);
+  const roots=new Set(inflections.filter(f=>f.pos==='verb'&&f.tags.includes('past')&&!f.tags.includes('alternative')&&!f.tags.includes('alt-of')).map(f=>normalizeWord(f.root)));
+
   const eligible = readings.filter(p => pronunciationEvidence(p).status !== 'C' && !pronunciationFormLabel(p) && !(p.tags??[]).some(t => ['archaic','historical','obsolete'].includes(t)));
   const candidates = [...precision.core, ...precision.common];
-  const selected = rules.filter(rule => rule.word === normalizeWord(word)
-    && (((!rule.frame || isBase) && rule.before.test(before) && rule.after.test(after))
+  const selected = rules.filter(rule => (rule.word === normalizeWord(word) || rule.pos==='verb'&&pastObject&&roots.has(rule.word))
+    && (((!rule.frame || isBase || pastObject) && rule.before.test(before) && rule.after.test(after))
       // An explicit instruction must cover the whole sentence. Local fragments
       // can hide a title prefix or a suffix that changes the interpretation.
       || (rule.instructionAfter && explicitCommand.test(context.prefix)
@@ -129,10 +139,13 @@ export function contextualMatch(
     }
   }
 
-  const verifiedParticiple = isPerfect && inflections.some(f=>f.pos==='verb'&&f.tags.includes('participle'));
-  const pos = isBase || isPerfect || isInstruction ? 'verb' : isNominal ? 'noun' : undefined;
+  const frame=contextualFrame(precision,word,context.prefix,context.suffix,details,inflections);
+  if(frame)return{precision:rankFirst(precision,frame.group,frame.concept),reading:uncertain,pos:'verb',senseMatched:frame.certain,evidence:frame.evidence};
+
+  const verifiedParticiple = (isPerfect||extendedPerfect) && inflections.some(f=>f.pos==='verb'&&f.tags.includes('participle'));
+  const pos = isBase || isPerfect || isInstruction || pastObject || extendedPerfect ? 'verb' : isNominal ? 'noun' : undefined;
   const group = pos && precision.core.find(g=>g.pos===pos);
-  if (!group || (!heteronym && !verifiedParticiple)) return uncertain ? {precision, reading:uncertain, pos:undefined, senseMatched:false} : undefined;
+  if (!group || (!heteronym && !verifiedParticiple && !pastObject)) return uncertain ? {precision, reading:uncertain, pos:undefined, senseMatched:false} : undefined;
   const participleRoots = new Set([word, ...inflections.filter(f=>f.pos==='verb'&&f.tags.includes('participle')).map(f=>f.root)].map(normalizeWord));
   const isParticipleReading = (p: RegionalPronunciation) => {
     const root = /^(?:simple past and )?past participle of ([a-z'-]+)$/i.exec(p.reading??'')?.[1];
@@ -147,6 +160,10 @@ export function contextualMatch(
   }
   const family = new Set(lexical.map(p=>p.reading));
   const bound = family.size===1 ? lexical : [];
-  const reading = heteronym || bound.length ? attestReadings(bound) : undefined;
+  // A newly inferred POS alone must not hide an already reliable regional
+  // citation behind extra, regionless evidence for an unambiguous spelling.
+  const newPOSOnly=!isBase&&!isPerfect&&!isInstruction&&(pastObject||extendedPerfect);
+  const regionlessOnly=newPOSOnly&&!heteronym&&!bound.some(p=>p.accent==='us'||p.accent==='gb');
+  const reading = !regionlessOnly&&(heteronym || bound.length) ? attestReadings(bound) : undefined;
   return {precision:rankFirst(precision,group), reading, pos, senseMatched:false};
 }

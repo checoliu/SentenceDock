@@ -1,0 +1,309 @@
+{
+  "browser": "156.0.8078.48",
+  "conditions": "Same local static handler, Chrome and samples. Cold is the first lookup in a fresh browser context. Hot is the same word and sentence with a warm result cache. OS cache is retained. No audio or OCR work overlaps the benchmark.",
+  "ids": [
+    "lead-metal",
+    "record-verb",
+    "present-gift",
+    "object-verb",
+    "read-perfect",
+    "wind-clock",
+    "live-verb",
+    "use-noun",
+    "bank-deposit",
+    "recorded-perfect"
+  ],
+  "errors": [],
+  "external": [],
+  "modes": {
+    "contextual": {
+      "before": {
+        "cold": {
+          "n": 10,
+          "p50": 76.24500000476837,
+          "p95": 78.86000001430511,
+          "max": 78.86000001430511
+        },
+        "hot": {
+          "n": 50,
+          "p50": 1.1399999856948853,
+          "p95": 3.3000000715255737,
+          "max": 3.7450000047683716
+        },
+        "gcHeapBytes": 20974568,
+        "resources": [
+          {
+            "count": 35,
+            "transferBytes": 3589087,
+            "lastEndMs": 123.26499998569489
+          },
+          {
+            "count": 34,
+            "transferBytes": 3504635,
+            "lastEndMs": 104.91999995708466
+          },
+          {
+            "count": 34,
+            "transferBytes": 3487130,
+            "lastEndMs": 119.29500007629395
+          },
+          {
+            "count": 27,
+            "transferBytes": 2562107,
+            "lastEndMs": 114.56500005722046
+          },
+          {
+            "count": 35,
+            "transferBytes": 3635569,
+            "lastEndMs": 99.82499992847443
+          },
+          {
+            "count": 35,
+            "transferBytes": 3568735,
+            "lastEndMs": 105.0550000667572
+          },
+          {
+            "count": 35,
+            "transferBytes": 3527786,
+            "lastEndMs": 99.38499999046326
+          },
+          {
+            "count": 35,
+            "transferBytes": 3538073,
+            "lastEndMs": 103.9300000667572
+          },
+          {
+            "count": 35,
+            "transferBytes": 3657099,
+            "lastEndMs": 100.87999999523163
+          },
+          {
+            "count": 137,
+            "transferBytes": 15897515,
+            "lastEndMs": 556.0949999094009
+          }
+        ],
+        "longTasks": {
+          "n": 0,
+          "max": 0
+        }
+      },
+      "after": {
+        "cold": {
+          "n": 10,
+          "p50": 75.54999995231628,
+          "p95": 83.23500001430511,
+          "max": 83.23500001430511
+        },
+        "hot": {
+          "n": 50,
+          "p50": 1.1899999380111694,
+          "p95": 3.2799999713897705,
+          "max": 3.75
+        },
+        "gcHeapBytes": 21943980,
+        "resources": [
+          {
+            "count": 35,
+            "transferBytes": 3824084,
+            "lastEndMs": 110.72500002384186
+          },
+          {
+            "count": 34,
+            "transferBytes": 3739632,
+            "lastEndMs": 99.11000001430511
+          },
+          {
+            "count": 34,
+            "transferBytes": 3722127,
+            "lastEndMs": 107.99000000953674
+          },
+          {
+            "count": 27,
+            "transferBytes": 2797104,
+            "lastEndMs": 101.7150000333786
+          },
+          {
+            "count": 35,
+            "transferBytes": 3870566,
+            "lastEndMs": 98.04999995231628
+          },
+          {
+            "count": 35,
+            "transferBytes": 3803732,
+            "lastEndMs": 105.73000001907349
+          },
+          {
+            "count": 35,
+            "transferBytes": 3762783,
+            "lastEndMs": 104.33499991893768
+          },
+          {
+            "count": 35,
+            "transferBytes": 3773070,
+            "lastEndMs": 103.92499995231628
+          },
+          {
+            "count": 35,
+            "transferBytes": 3892096,
+            "lastEndMs": 105.41499996185303
+          },
+          {
+            "count": 137,
+            "transferBytes": 16132512,
+            "lastEndMs": 556.0099999904633
+          }
+        ],
+        "longTasks": {
+          "n": 0,
+          "max": 0
+        }
+      }
+    },
+    "neutral": {
+      "before": {
+        "cold": {
+          "n": 10,
+          "p50": 73.36000001430511,
+          "p95": 77.44500005245209,
+          "max": 77.44500005245209
+        },
+        "hot": {
+          "n": 50,
+          "p50": 0.9199999570846558,
+          "p95": 3.115000009536743,
+          "max": 3.4200000762939453
+        },
+        "gcHeapBytes": 20786932,
+        "resources": [
+          {
+            "count": 35,
+            "transferBytes": 3589087,
+            "lastEndMs": 110.125
+          },
+          {
+            "count": 34,
+            "transferBytes": 3504635,
+            "lastEndMs": 105.96000003814697
+          },
+          {
+            "count": 34,
+            "transferBytes": 3487130,
+            "lastEndMs": 105.57499992847443
+          },
+          {
+            "count": 27,
+            "transferBytes": 2562107,
+            "lastEndMs": 94.00999999046326
+          },
+          {
+            "count": 35,
+            "transferBytes": 3635569,
+            "lastEndMs": 103.94500005245209
+          },
+          {
+            "count": 35,
+            "transferBytes": 3568735,
+            "lastEndMs": 105.06000006198883
+          },
+          {
+            "count": 35,
+            "transferBytes": 3527786,
+            "lastEndMs": 104.53999996185303
+          },
+          {
+            "count": 35,
+            "transferBytes": 3538073,
+            "lastEndMs": 105.14999997615814
+          },
+          {
+            "count": 35,
+            "transferBytes": 3657099,
+            "lastEndMs": 102.42500007152557
+          },
+          {
+            "count": 137,
+            "transferBytes": 15897515,
+            "lastEndMs": 555.2000000476837
+          }
+        ],
+        "longTasks": {
+          "n": 0,
+          "max": 0
+        }
+      },
+      "after": {
+        "cold": {
+          "n": 10,
+          "p50": 74.5,
+          "p95": 87.50999999046326,
+          "max": 87.50999999046326
+        },
+        "hot": {
+          "n": 50,
+          "p50": 0.9800000190734863,
+          "p95": 3.409999966621399,
+          "max": 3.7450000047683716
+        },
+        "gcHeapBytes": 21701696,
+        "resources": [
+          {
+            "count": 35,
+            "transferBytes": 3824084,
+            "lastEndMs": 125.25
+          },
+          {
+            "count": 34,
+            "transferBytes": 3739632,
+            "lastEndMs": 104.4449999332428
+          },
+          {
+            "count": 34,
+            "transferBytes": 3722127,
+            "lastEndMs": 101.07500004768372
+          },
+          {
+            "count": 27,
+            "transferBytes": 2797104,
+            "lastEndMs": 93.14499998092651
+          },
+          {
+            "count": 35,
+            "transferBytes": 3870566,
+            "lastEndMs": 104.2299998998642
+          },
+          {
+            "count": 35,
+            "transferBytes": 3803732,
+            "lastEndMs": 103.34499990940094
+          },
+          {
+            "count": 35,
+            "transferBytes": 3762783,
+            "lastEndMs": 107.11000001430511
+          },
+          {
+            "count": 35,
+            "transferBytes": 3773070,
+            "lastEndMs": 104.04000008106232
+          },
+          {
+            "count": 35,
+            "transferBytes": 3892096,
+            "lastEndMs": 103.02999997138977
+          },
+          {
+            "count": 137,
+            "transferBytes": 16132512,
+            "lastEndMs": 548.3849999904633
+          }
+        ],
+        "longTasks": {
+          "n": 0,
+          "max": 0
+        }
+      }
+    }
+  },
+  "pass": true
+}

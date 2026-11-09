@@ -1,5 +1,7 @@
 import bindings from './contextual-bindings.json';
 import {contextualFrame,quotedContext} from './contextual-frame';
+import {boundedSyntax,attestedNounPhrase} from './contextual-syntax';
+import type {DictionaryEntry} from './dictionary';
 import { normalizeWord } from './domain';
 import { hasContextualReadings, pronunciationEvidence, pronunciationFormLabel, regionalAccentLabel, type RegionalPronunciation } from './ipa';
 import type { DisplayConcept, DisplayGroup, MeaningPrecision } from './meaning-policy';
@@ -83,6 +85,8 @@ export function contextualMatch(
   sentence: string,
   details: WordDetails | null,
   inflections: {root:string; pos:string; tags:string[]}[],
+  phrases:DictionaryEntry[]=[],
+  reviewedSense=false,
 ) {
   if (!details || !canMatchContext(word, sentence)) return undefined;
   const readings = dictionaryPronunciations(details, word);
@@ -139,13 +143,21 @@ export function contextualMatch(
     }
   }
 
+  const phrase=attestedNounPhrase(precision,word,context.prefix,context.suffix,phrases,details,inflections);
+  if(phrase)return {precision:rankFirst(precision,phrase.group,phrase.concept),reading:uncertain,pos:'noun',senseMatched:true,evidence:phrase.evidence};
+
   const frame=contextualFrame(precision,word,context.prefix,context.suffix,details,inflections);
   if(frame)return{precision:rankFirst(precision,frame.group,frame.concept),reading:uncertain,pos:'verb',senseMatched:frame.certain,evidence:frame.evidence};
 
   const verifiedParticiple = (isPerfect||extendedPerfect) && inflections.some(f=>f.pos==='verb'&&f.tags.includes('participle'));
   const pos = isBase || isPerfect || isInstruction || pastObject || extendedPerfect ? 'verb' : isNominal ? 'noun' : undefined;
   const group = pos && precision.core.find(g=>g.pos===pos);
-  if (!group || (!heteronym && !verifiedParticiple && !pastObject)) return uncertain ? {precision, reading:uncertain, pos:undefined, senseMatched:false} : undefined;
+  if (!group || (!heteronym && !verifiedParticiple && !pastObject)) {
+    const syntax=reviewedSense?undefined:boundedSyntax(word,context.prefix,context.suffix,inflections);
+    const candidate=syntax&&candidates.find(g=>g.pos===syntax.pos);
+    if(candidate?.concepts.length)return {precision:rankFirst(precision,candidate,candidate.concepts[0]),reading:uncertain,pos:syntax!.pos,senseMatched:false,evidence:syntax!.evidence};
+    return uncertain ? {precision, reading:uncertain, pos:undefined, senseMatched:false} : undefined;
+  }
   const participleRoots = new Set([word, ...inflections.filter(f=>f.pos==='verb'&&f.tags.includes('participle')).map(f=>f.root)].map(normalizeWord));
   const isParticipleReading = (p: RegionalPronunciation) => {
     const root = /^(?:simple past and )?past participle of ([a-z'-]+)$/i.exec(p.reading??'')?.[1];

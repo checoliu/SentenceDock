@@ -173,3 +173,10 @@ V0.3.14 同时处理中文维基英语子集 `senses.glosses` 与英文维基 `s
 `src/function-word-references.json` 是两条显式标注的宾格派生：沿用既有中文 Wiktionary 修订 him（8446218）、whom（6014418）的原文语法关系，以及已固定 CC-CEDICT / MDBG 版本的“他”“谁”中文原词。不是 AI 翻译，不伪称目标词条原文已有组合中文；源修订、原行、SHA-256、作者归属和派生方法随记录保留。数据及其适应性修改按 CC BY-SA 4.0 保留署名、原许可与适用共享要求，代码许可证不变。
 
 `node scripts/prepare_v0320_2_references.mjs --check` 可用已有源缓存验证重建一致性；原始词库和 IPA 分片未修改。其余修复采用精确来源身份的展示审核，不反写原始义项。详见 `docs/V0320-2-FUNCTION-WORD-QUALITY.md`。
+
+
+## V0.3.41 有界句法元数据
+
+`src/contextual-lexicon.json` 仅包含现有离线资料的词性与显式屈折词形位标记，不含新译义或音标。由 `python3 scripts/build_contextual_lexicon.py` 从既有 Simple English Wiktionary（CC BY-SA 4.0）及 Open English WordNet（CC BY 4.0，保留 WordNet notice）分片确定性生成。来源文件逐项 SHA、记录数、版本与归属见 `docs/v0341/LEXICON-SOURCES.json`；原始许可文件继续保留，派生词性元数据按 CC BY-SA 4.0 保留署名和适用共享要求，代码许可证不变。
+
+它仅支持保守的词性偏好；词性不是细义或读音证明。字面名词搭配只有已有 PWN 来源 ID、完整英文定义、词性与 EWN 同义表达均一致时，才可优先现有中文义。原始记录、来源身份及未决关联不反写。

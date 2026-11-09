@@ -1,0 +1,122 @@
+import lexicon from './contextual-lexicon.json';
+import {normalizeWord} from './domain';
+import {quotedContext} from './contextual-frame';
+import type {DictionaryEntry} from './dictionary';
+import type {MeaningPrecision} from './meaning-policy';
+import type {WordDetails} from './word-details';
+const rows=lexicon.rows as Record<string,number>;
+const N=1,A=4,R=8,BASE=16,PAST=32,THIRD=256,PLURAL=512;
+const pronouns=new Set('i you he she it we they'.split(' '));
+const objects=new Set('me you him her it us them'.split(' '));
+const determiners=new Set('a an the this that these those my your his her its our their some any no each every which what whose'.split(' '));
+const modals=new Set('will would can could must shall should may might'.split(' '));
+const be=new Set('am is are was were be been being'.split(' '));
+const have=new Set('have has had'.split(' '));
+const negatives=new Set('not never'.split(' '));
+const preps=new Set('in on at by for from with of into onto through past beside between near under over around until'.split(' '));
+const frontPreps=new Set('at during before after on in by for'.split(' '));
+const clauseWords=new Set('that which who whom whose when while since because although if unless whether'.split(' '));
+const countWords=new Set('one two three four five six seven eight nine ten hundred thousand both all several'.split(' '));
+const fact=(w:string)=>rows[normalizeWord(w)]??0;
+const tokens=(s:string)=>s.match(/[a-z]+(?:['’-][a-z]+)*|\d+(?:\.\d+)?/gi)??[];
+const finite=(w:string)=>be.has(w)||have.has(w)||modals.has(w)||['do','does','did'].includes(w)||(fact(w)&(PAST|THIRD))!==0;
+const adverb=(w:string)=>negatives.has(w)||(fact(w)&R)!==0;
+const atom=(w:string)=>/^\d/.test(w)||countWords.has(w);
+
+export function safeSyntaxContext(prefix:string,suffix:string){
+ const text=prefix+suffix;
+ return !quotedContext(text)&&!/[;:\n]/.test(prefix)&&!/[.!?]\s*\S/.test(suffix.replace(/[.!?]\s*$/,''))
+  &&!/[.]{2}|…/.test(text)
+  &&!(/\b(?:words?|phrases?|terms?|labels?|titles?|headings?|headlines?|instructions?|names?)\b/i.test(prefix)
+   ||/\b(?:is|was|are|were|becomes?|became|called|named)\s+(?:(?:the|a|an|my|his|her|our)\s+)?(?:words?|phrases?|terms?|labels?|titles?|headings?|headlines?|instructions?|names?)\b/i.test(suffix));
+}
+// This is a finite grammar sketch, not a general parser. Unknown vocabulary,
+// subordinate clauses and competing shapes must not create sense/IPA certainty.
+function nounPhrase(ws:string[],allowUnknown=false){
+ if(!ws.length||ws.length>6)return false;
+ if(ws.length===1&&pronouns.has(ws[0]))return true;
+ let body=ws;if(determiners.has(body[0]))body=body.slice(1);
+ if(!body.length||body.some(w=>modals.has(w)||be.has(w)||have.has(w)||clauseWords.has(w)||preps.has(w)||['and','or','but','to'].includes(w)))return false;
+ const head=body.at(-1)!;
+ if(!(fact(head)&N)&&!(allowUnknown&&!fact(head)))return false;
+ return body.slice(0,-1).every(w=>atom(w)||(fact(w)&A)!==0||((fact(w)&N)!==0&&(fact(w)&PLURAL)===0));
+}
+function localPrefix(prefix:string){
+ const parts=prefix.split(',');
+ if(parts.length===1)return tokens(prefix).map(normalizeWord);
+ if(parts.length!==2)return null;
+ const front=tokens(parts[0]).map(normalizeWord),rest=tokens(parts[1]).map(normalizeWord);
+ const simplePP=front.length<=6&&frontPreps.has(front[0])&&front.length>1&&!front.slice(1).some(w=>be.has(w)||have.has(w)||modals.has(w)||(fact(w)&(PAST|THIRD))!==0);
+ const temporal=front.length===1&&(fact(front[0])&R)!==0;
+ return simplePP||temporal?rest:null;
+}
+function verbRemainder(ws:string[]){
+ if(!ws.length)return false;
+ const stop=ws.findIndex(w=>['when','while','before','after','because','as','until','if'].includes(w));
+ const body=stop<0?ws:ws.slice(0,stop);
+ if(!body.length)return false;
+ // A second finite predicate before a clause boundary suggests an NP/mention,
+ // rather than the simple predicate role being considered here.
+ if(body.some(w=>be.has(w)||have.has(w)||modals.has(w)))return false;
+ const rest=[...body];while(rest.length&&adverb(rest[0]))rest.shift();
+ return !!rest.length&&(determiners.has(rest[0])||objects.has(rest[0])||atom(rest[0])||preps.has(rest[0])||rest[0]==='to');
+}
+export function boundedSyntax(word:string,prefix:string,suffix:string,forms:{root:string;pos:string;tags:string[]}[]){
+ if(!safeSyntaxContext(prefix,suffix))return undefined;
+ const before=localPrefix(prefix);if(!before||before.length>12)return undefined;
+ const after=tokens(suffix).map(normalizeWord),key=normalizeWord(word),bits=fact(key);
+ const form=(tag:string)=>forms.some(f=>f.pos==='verb'&&f.tags.includes(tag)&&!f.tags.includes('alternative')&&!f.tags.includes('alt-of'));
+ const proof=(pos:string,slot:string)=>({pos,evidence:{kind:'bounded-syntax' as const,slot,lexicon:lexicon.sourceManifestSHA256,limitation:'POS preference only; sense and pronunciation remain unconfirmed'}});
+ // A nominal head requires an actual grammatical right boundary, not simply
+ // an article somewhere to the left. Modifiers use licensed POS metadata.
+ let d=-1;for(let i=0;i<before.length;i++)if(determiners.has(before[i]))d=i;
+ const competingPredicate=((bits&(PAST|THIRD))!==0||form('past')||form('third-person'))&&d>=0&&nounPhrase(before.slice(d),true);
+ const rightNominal=!after.length||/^\s*[,.;!?]/.test(suffix)||['of','for','in','on','with','by'].includes(after[0])||(['do','does','did'].includes(after[0])||(finite(after[0])&&(fact(after[0])&N)===0));
+ if(d>=0&&!competingPredicate&&rightNominal&&nounPhrase([...before.slice(d),key],true))return proof('noun','determiner-and-modifiers-head');
+ // Auxiliaries can follow a complete NP, including intervening adverbs.
+ let start=before.length;while(start>0&&adverb(before[start-1]))start--;
+ const aux=before[start-1],subject=before.slice(0,start-1);
+ if(aux&&nounPhrase(subject,true)){
+  if(have.has(aux)&&form('participle'))return proof('verb','attested-perfect');
+  if(modals.has(aux)&&((bits&BASE)!==0||forms.length===0))return proof('verb','modal-predicate');
+ }
+ // be + base adjective is distinct from be + ambiguous participle.
+ const last=before.at(-1);
+ if(last&&be.has(last)&&!form('participle')){
+  let subject=before.slice(0,-1);if(modals.has(subject.at(-1)??''))subject=subject.slice(0,-1);
+  const tail=after[0];if(nounPhrase(subject,true)&&(!tail||preps.has(tail)||['when','while','that'].includes(tail)))return proof('adj','copular-predicate');
+ }
+ // A bare command needs its object; bare fragments remain untouched.
+ if(!before.length&&((bits&BASE)!==0||forms.length===0)&&verbRemainder(after)&&after.length>0&&(determiners.has(after[0])||objects.has(after[0])||atom(after[0]))&&!modals.has(key))return proof('verb','bare-object-command');
+ // Only explicitly attested finite forms may follow a lexical NP subject.
+ if(nounPhrase(before,true)&&verbRemainder(after)&&((bits&(PAST|THIRD))!==0||form('past')||form('third-person')))return proof('verb','attested-finite-NP-predicate');
+ return undefined;
+}
+
+export function attestedNounPhrase(precision:MeaningPrecision,word:string,prefix:string,suffix:string,phrases:DictionaryEntry[],details:WordDetails,forms:{root:string;pos:string;tags:string[]}[]){
+ if(!safeSyntaxContext(prefix,suffix)||/\b(?:named|called|titled|dubbed)\b/i.test(prefix))return undefined;
+ const key=normalizeWord(word),roots=new Set([key,...forms.filter(f=>f.pos==='noun'&&f.tags.includes('plural')).map(f=>normalizeWord(f.root))]);
+ // Only phrase heads, never an arbitrary substring such as record in record store.
+ const next=tokens(suffix).map(normalizeWord)[0];if(next&&!/^\s*[,.;!?]/.test(suffix)&&!(finite(next)&&(fact(next)&N)===0)&&!['of','for','in','on','with','by'].includes(next))return undefined;
+ const hits=[];
+ for(const phrase of phrases){
+  const ws=tokens(phrase.word).map(normalizeWord);if(phrase.pos!=='noun'||ws.length<2||ws.length>5||!roots.has(ws.at(-1)!))continue;
+  // A literal contiguous phrase cannot cross punctuation erased by tokenization.
+  const preceding=tokens(prefix.slice(-150));
+  if(preceding.slice(-(ws.length-1)).map(normalizeWord).join(' ')!==ws.slice(0,-1).join(' '))continue;
+  const literal=new RegExp('(?:^|\\s)'+ws.slice(0,-1).join('\\s+')+'\\s+$','i');
+  if(!literal.test(prefix))continue;
+  for(const sense of phrase.senses){
+   if(!sense.sourceSynset||!/^\d{8}-n$/.test(sense.sourceSynset)||!sense.sourceSense||!phrase.license?.includes('WordNet'))continue;
+   const sourceDefinition=sense.sourceSense.trim();
+   const lexical=details.entries.some(e=>e.source==='ewn'&&e.pos==='noun'&&roots.has(normalizeWord(e.word))&&e.senses.some(s=>s.definition===sourceDefinition&&s.synonyms.some(syn=>normalizeWord(syn)===normalizeWord(phrase.word))));
+   if(!lexical)continue;
+   for(const group of [...precision.core,...precision.common])if(group.pos==='noun')for(const concept of group.concepts){
+    const source=concept.senses.find(s=>s.sourceSynset===sense.sourceSynset&&s.sourceSense===sourceDefinition&&s.sourceLicense?.includes('WordNet'));
+    if(source)hits.push({group,concept,source,synset:sense.sourceSynset,phrase:phrase.word});
+   }
+  }
+ }
+ if(new Set(hits.map(h=>h.synset)).size!==1)return undefined;
+ const h=hits[0];return h&&{...h,evidence:{kind:'attested-noun-phrase' as const,phrase:h.phrase,sourceSynset:h.synset,sourceIdentity:h.source.sourceIdentity,definition:h.source.sourceSense}};
+}

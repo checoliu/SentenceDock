@@ -126,7 +126,7 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  // With attested lowercase pronoun + capitalized collision, do not let a
  // nominal use or chemical/name entry displace the ordinary pronoun.
  if(pronounCaseCollision&&valid.some(e=>normalizeWord(e.word)===key&&e.word!==key))baselinePrecision.core.sort((a,b)=>Number(b.pos==='pron')-Number(a.pos==='pron'));
- const match=contextualMatch(baselinePrecision,query,sentence,cleaned,inflections);
+ const match=contextualMatch(baselinePrecision,query,sentence,cleaned,inflections,result?.phrases,reviewed?.confirmed);
  const precision=match?.precision??baselinePrecision;
  const contextMatch=match?{pos:match.pos,reading:match.reading,senseMatched:match.senseMatched,...('evidence' in match?{evidence:match.evidence}:{})}:
   reviewed?.confirmed?{pos:reviewed.pos,reading:undefined,senseMatched:true}:undefined;
@@ -152,6 +152,11 @@ export function dictionaryCitation(result:DictionaryResult,details:WordDetails|n
 // noun/adjective can coexist with a verb form; do not silently rewrite it.
 export function suggestedLemma(model:ReturnType<typeof buildWordPresentation>){
  if(model.repeatedQuery)return undefined;
+ // A grammar-only POS preference cannot choose between a current canonical
+ // verb (wound/saw/etc.) and a different verb's inflection with that spelling.
+ if(model.contextMatch?.evidence?.kind==='bounded-syntax'&&model.contextMatch.pos==='verb'&&!model.contextMatch.senseMatched
+  &&model.details?.entries.some(e=>e.source==='ewn'&&e.pos==='verb'&&normalizeWord(e.word)===normalizeWord(model.query))
+  &&model.inflections.some(f=>f.pos==='verb'&&normalizeWord(f.root)!==normalizeWord(model.query)))return undefined;
  const references=[...new Set(model.groups.map(g=>g.mappedFrom).filter((root):root is string=>!!root))];
  if(!model.inflections.length&&model.groups.length&&model.groups.every(g=>g.mappedFrom)&&references.length===1)return references[0];
  const forms=model.inflections.filter(f=>!f.tags.includes('alt-of')&&!f.tags.includes('alternative')&&(!model.candidatePos||f.pos===model.candidatePos));

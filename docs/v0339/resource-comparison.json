@@ -1,0 +1,35 @@
+{
+  "originalAssertionUnchanged": true,
+  "notes": "after CLI mode on before origin keeps identical assertions; 2500ms failures are retained, repeat success is not a fix claim. Resource core/worker identical; final pagination-focus UI path is not activated in this probe.",
+  "runs": {
+    "before": {
+      "origin": "http://127.0.0.1:65488",
+      "baseline": "cb233dee8dc36791f63192f4defba3aa86828482",
+      "pass": false,
+      "n": 24,
+      "followup": {
+        "limitMs": 10000,
+        "waitMs": 505,
+        "closed": true,
+        "originalFailureRetained": true
+      },
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///Users/liuqinan/Documents/SentenceDock/scripts/check_v0337_1_resources.mjs:365:29"
+    },
+    "afterInitial": {
+      "origin": "http://127.0.0.1:65489",
+      "baseline": "V0339 UI-only; identical speech/OCR source",
+      "pass": false,
+      "n": 24,
+      "followup": null,
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///Users/liuqinan/Documents/SentenceDock/scripts/check_v0337_1_resources.mjs:365:29"
+    },
+    "afterRepeat": {
+      "origin": "http://127.0.0.1:65489",
+      "baseline": "V0339 UI-only; identical speech/OCR source",
+      "pass": true,
+      "n": 24,
+      "followup": null,
+      "failure": null
+    }
+  }
+}

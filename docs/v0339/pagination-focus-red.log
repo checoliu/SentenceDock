@@ -1,0 +1,37 @@
+
+> sentence-dock@0.3.39 test
+> vitest run tests/v0339-candidate-access.test.jsx
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0339-candidate-access.test.jsx (5 tests | 1 failed) 292ms
+   × keeps keyboard pagination in the existing meaning scroller instead of moving the outer reading page 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0339-candidate-access.test.jsx > keeps keyboard pagination in the existing meaning scroller instead of moving the outer reading page
+AssertionError: expected +0 to be 80 // Object.is equality
+
+- Expected
++ Received
+
+- 80
++ 0
+
+ ❯ tests/v0339-candidate-access.test.jsx:65:25
+     63|  area.getBoundingClientRect=()=>({top:100,bottom:200});more.getBoundin…
+     64|  const outer=document.documentElement.scrollTop;more.focus();fireEvent…
+     65|  expect(area.scrollTop).toBe(80);expect(document.documentElement.scrol…
+       |                         ^
+     66| });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  12:56:02
+   Duration  1.61s (transform 158ms, setup 0ms, import 992ms, tests 292ms, environment 270ms)
+

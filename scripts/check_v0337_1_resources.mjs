@@ -384,6 +384,14 @@ try {
   report.pass = false;report.failure = error.stack;process.exitCode = 1;
   if (active?.page && !active.page.isClosed()) {
     try {await snapshot('failure');await screenshot('failure');} catch {}
+    // Diagnostic only: retain the original failing 2500ms assertion above.
+    // Worker.terminate(), Chrome close events and RSS reclamation are separate.
+    if(process.env.SD_QA_RELEASE_FOLLOWUP==='1'){
+      const from=Date.now();
+      while(active.page.workers().some(w=>w.url().includes('kokoro.worker'))&&Date.now()-from<10000)await active.page.waitForTimeout(250);
+      report.releaseFollowup={limitMs:10000,waitMs:Date.now()-from,closed:!active.page.workers().some(w=>w.url().includes('kokoro.worker')),originalFailureRetained:true};
+      await snapshot('after-failure-close-observation');
+    }
   }
 } finally {
   await closeCondition().catch(error => {report.cleanupFailure = error.message;report.pass = false;process.exitCode = 1;});

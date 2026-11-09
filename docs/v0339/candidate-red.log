@@ -1,0 +1,1073 @@
+
+> sentence-dock@0.3.38 test
+> vitest run tests/v0339-candidate-access.test.jsx
+
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0339-candidate-access.test.jsx (4 tests | 3 failed) 3205ms
+   × makes the real metal meaning reachable inside PiP while leaving default meaning and uncertainty intact 1051ms
+   × keeps candidate rendering bounded and lets the user reach further real meanings without losing button focus 1027ms
+   × closes and resets candidate disclosure on a word change instead of retaining old lead meanings 1031ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0339-candidate-access.test.jsx > makes the real metal meaning reachable inside PiP while leaving default meaning and uncertainty intact
+TestingLibraryElementError: Unable to find an element with the text: 其他词典候选. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"悬浮窗词卡"[39m
+      [33mclass[39m=[32m"mini-word-card"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"mini-word-heading"[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0mlead[0m
+        [36m</h2>[39m
+        [36m<button[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"收藏单词"[39m
+          [33mclass[39m=[32m"icon-button mini-collect"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m""[39m
+            [33mcolor[39m=[32m"currentColor"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mfocusable[39m=[32m"false"[39m
+            [33mheight[39m=[32m"18"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-width[39m=[32m"1.6"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"18"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M13.7276 3.44418L15.4874 6.99288C15.7274 7.48687 16.3673 7.9607 16.9073 8.05143L20.0969 8.58575C22.1367 8.92853 22.6167 10.4206 21.1468 11.8925L18.6671 14.3927C18.2471 14.8161 18.0172 15.6327 18.1471 16.2175L18.8571 19.3125C19.417 21.7623 18.1271 22.71 15.9774 21.4296L12.9877 19.6452C12.4478 19.3226 11.5579 19.3226 11.0079 19.6452L8.01827 21.4296C5.8785 22.71 4.57865 21.7522 5.13859 19.3125L5.84851 16.2175C5.97849 15.6327 5.74852 14.8161 5.32856 14.3927L2.84884 11.8925C1.389 10.4206 1.85895 8.92853 3.89872 8.58575L7.08837 8.05143C7.61831 7.9607 8.25824 7.48687 8.49821 6.99288L10.258 3.44418C11.2179 1.51861 12.7777 1.51861 13.7276 3.44418Z"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mini-meaning-body"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"knowledge-note"[39m
+        [36m>[39m
+          [0m词典常见义 · 当前句义尚未确定[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0mn.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m领先[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0mv.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m带领；引导；引路[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0madj.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m领先的[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<details[39m
+          [33mclass[39m=[32m"stored-meaning"[39m
+        [36m>[39m
+          [36m<summary[39m
+            [33mclass[39m=[32m"disclosure-summary "[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"disclosure-label"[39m
+            [36m>[39m
+              [0m词性待核对的补充[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"disclosure-chevron"[39m
+              [33mcolor[39m=[32m"currentColor"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"16"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"16"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</summary>[39m
+          [36m<p>[39m
+            [0m引脚[0m
+          [36m</p>[39m
+        [36m</details>[39m
+        [36m<details[39m
+          [33mclass[39m=[32m"mini-audio"[39m
+        [36m>[39m
+          [36m<summary[39m
+            [33mclass[39m=[32m"disclosure-summary "[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"disclosure-label"[39m
+            [36m>[39m
+              [0m发音[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"disclosure-chevron"[39m
+              [33mcolor[39m=[32m"currentColor"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"16"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"16"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</summary>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"美音与英音"[39m
+            [33mclass[39m=[32m"accent-pronunciation"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"accent-pair"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-busy[39m=[32m"false"[39m
+                [33maria-label[39m=[32m"启用本地发音 lead 的美音"[39m
+                [33mclass[39m=[32m"accent-play...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"悬浮窗词卡"[39m
+      [33mclass[39m=[32m"mini-word-card"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"mini-word-heading"[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0mlead[0m
+        [36m</h2>[39m
+        [36m<button[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"收藏单词"[39m
+          [33mclass[39m=[32m"icon-button mini-collect"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m""[39m
+            [33mcolor[39m=[32m"currentColor"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mfocusable[39m=[32m"false"[39m
+            [33mheight[39m=[32m"18"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-width[39m=[32m"1.6"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"18"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M13.7276 3.44418L15.4874 6.99288C15.7274 7.48687 16.3673 7.9607 16.9073 8.05143L20.0969 8.58575C22.1367 8.92853 22.6167 10.4206 21.1468 11.8925L18.6671 14.3927C18.2471 14.8161 18.0172 15.6327 18.1471 16.2175L18.8571 19.3125C19.417 21.7623 18.1271 22.71 15.9774 21.4296L12.9877 19.6452C12.4478 19.3226 11.5579 19.3226 11.0079 19.6452L8.01827 21.4296C5.8785 22.71 4.57865 21.7522 5.13859 19.3125L5.84851 16.2175C5.97849 15.6327 5.74852 14.8161 5.32856 14.3927L2.84884 11.8925C1.389 10.4206 1.85895 8.92853 3.89872 8.58575L7.08837 8.05143C7.61831 7.9607 8.25824 7.48687 8.49821 6.99288L10.258 3.44418C11.2179 1.51861 12.7777 1.51861 13.7276 3.44418Z"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mini-meaning-body"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"knowledge-note"[39m
+        [36m>[39m
+          [0m词典常见义 · 当前句义尚未确定[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0mn.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m领先[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0mv.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m带领；引导；引路[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0madj.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m领先的[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<details[39m
+          [33mclass[39m=[32m"stored-meaning"[39m
+        [36m>[39m
+          [36m<summary[39m
+            [33mclass[39m=[32m"disclosure-summary "[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"disclosure-label"[39m
+            [36m>[39m
+              [0m词性待核对的补充[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"disclosure-chevron"[39m
+              [33mcolor[39m=[32m"currentColor"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"16"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"16"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</summary>[39m
+          [36m<p>[39m
+            [0m引脚[0m
+          [36m</p>[39m
+        [36m</details>[39m
+        [36m<details[39m
+          [33mclass[39m=[32m"mini-audio"[39m
+        [36m>[39m
+          [36m<summary[39m
+            [33mclass[39m=[32m"disclosure-summary "[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"disclosure-label"[39m
+            [36m>[39m
+              [0m发音[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"disclosure-chevron"[39m
+              [33mcolor[39m=[32m"currentColor"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"16"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"16"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</summary>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"美音与英音"[39m
+            [33mclass[39m=[32m"accent-pronunciation"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"accent-pair"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-busy[39m=[32m"false"[39m
+                [33maria-label[39m=[32m"启用本地发音 lead 的美音"[39m
+                [33mclass[39m=[32m"accent-play...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openCandidates tests/v0339-candidate-access.test.jsx:16:29
+     14| const props={selection,busy:false,onSave:vi.fn(async()=>true),onReturn…
+     15| async function openCandidates(){
+     16|  const summary=await screen.findByText('其他词典候选');
+       |                             ^
+     17|  const details=summary.closest('details');expect(details.open).toBe(fa…
+     18|  fireEvent.click(summary);await waitFor(()=>expect(details.open).toBe(…
+ ❯ tests/v0339-candidate-access.test.jsx:23:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/v0339-candidate-access.test.jsx > keeps candidate rendering bounded and lets the user reach further real meanings without losing button focus
+TestingLibraryElementError: Unable to find an element with the text: 其他词典候选. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"悬浮窗词卡"[39m
+      [33mclass[39m=[32m"mini-word-card"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"mini-word-heading"[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0mlead[0m
+        [36m</h2>[39m
+        [36m<button[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"收藏单词"[39m
+          [33mclass[39m=[32m"icon-button mini-collect"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m""[39m
+            [33mcolor[39m=[32m"currentColor"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mfocusable[39m=[32m"false"[39m
+            [33mheight[39m=[32m"18"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-width[39m=[32m"1.6"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"18"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M13.7276 3.44418L15.4874 6.99288C15.7274 7.48687 16.3673 7.9607 16.9073 8.05143L20.0969 8.58575C22.1367 8.92853 22.6167 10.4206 21.1468 11.8925L18.6671 14.3927C18.2471 14.8161 18.0172 15.6327 18.1471 16.2175L18.8571 19.3125C19.417 21.7623 18.1271 22.71 15.9774 21.4296L12.9877 19.6452C12.4478 19.3226 11.5579 19.3226 11.0079 19.6452L8.01827 21.4296C5.8785 22.71 4.57865 21.7522 5.13859 19.3125L5.84851 16.2175C5.97849 15.6327 5.74852 14.8161 5.32856 14.3927L2.84884 11.8925C1.389 10.4206 1.85895 8.92853 3.89872 8.58575L7.08837 8.05143C7.61831 7.9607 8.25824 7.48687 8.49821 6.99288L10.258 3.44418C11.2179 1.51861 12.7777 1.51861 13.7276 3.44418Z"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mini-meaning-body"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"knowledge-note"[39m
+        [36m>[39m
+          [0m词典常见义 · 当前句义尚未确定[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0mn.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m领先[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0mv.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m带领；引导；引路[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0madj.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m领先的[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<details[39m
+          [33mclass[39m=[32m"stored-meaning"[39m
+        [36m>[39m
+          [36m<summary[39m
+            [33mclass[39m=[32m"disclosure-summary "[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"disclosure-label"[39m
+            [36m>[39m
+              [0m词性待核对的补充[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"disclosure-chevron"[39m
+              [33mcolor[39m=[32m"currentColor"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"16"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"16"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</summary>[39m
+          [36m<p>[39m
+            [0m引脚[0m
+          [36m</p>[39m
+        [36m</details>[39m
+        [36m<details[39m
+          [33mclass[39m=[32m"mini-audio"[39m
+        [36m>[39m
+          [36m<summary[39m
+            [33mclass[39m=[32m"disclosure-summary "[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"disclosure-label"[39m
+            [36m>[39m
+              [0m发音[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"disclosure-chevron"[39m
+              [33mcolor[39m=[32m"currentColor"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"16"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"16"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</summary>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"美音与英音"[39m
+            [33mclass[39m=[32m"accent-pronunciation"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"accent-pair"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-busy[39m=[32m"false"[39m
+                [33maria-label[39m=[32m"启用本地发音 lead 的美音"[39m
+                [33mclass[39m=[32m"accent-play...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"悬浮窗词卡"[39m
+      [33mclass[39m=[32m"mini-word-card"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"mini-word-heading"[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0mlead[0m
+        [36m</h2>[39m
+        [36m<button[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"收藏单词"[39m
+          [33mclass[39m=[32m"icon-button mini-collect"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m""[39m
+            [33mcolor[39m=[32m"currentColor"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mfocusable[39m=[32m"false"[39m
+            [33mheight[39m=[32m"18"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-width[39m=[32m"1.6"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"18"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M13.7276 3.44418L15.4874 6.99288C15.7274 7.48687 16.3673 7.9607 16.9073 8.05143L20.0969 8.58575C22.1367 8.92853 22.6167 10.4206 21.1468 11.8925L18.6671 14.3927C18.2471 14.8161 18.0172 15.6327 18.1471 16.2175L18.8571 19.3125C19.417 21.7623 18.1271 22.71 15.9774 21.4296L12.9877 19.6452C12.4478 19.3226 11.5579 19.3226 11.0079 19.6452L8.01827 21.4296C5.8785 22.71 4.57865 21.7522 5.13859 19.3125L5.84851 16.2175C5.97849 15.6327 5.74852 14.8161 5.32856 14.3927L2.84884 11.8925C1.389 10.4206 1.85895 8.92853 3.89872 8.58575L7.08837 8.05143C7.61831 7.9607 8.25824 7.48687 8.49821 6.99288L10.258 3.44418C11.2179 1.51861 12.7777 1.51861 13.7276 3.44418Z"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mini-meaning-body"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"knowledge-note"[39m
+        [36m>[39m
+          [0m词典常见义 · 当前句义尚未确定[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0mn.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m领先[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0mv.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m带领；引导；引路[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0madj.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m领先的[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<details[39m
+          [33mclass[39m=[32m"stored-meaning"[39m
+        [36m>[39m
+          [36m<summary[39m
+            [33mclass[39m=[32m"disclosure-summary "[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"disclosure-label"[39m
+            [36m>[39m
+              [0m词性待核对的补充[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"disclosure-chevron"[39m
+              [33mcolor[39m=[32m"currentColor"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"16"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"16"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</summary>[39m
+          [36m<p>[39m
+            [0m引脚[0m
+          [36m</p>[39m
+        [36m</details>[39m
+        [36m<details[39m
+          [33mclass[39m=[32m"mini-audio"[39m
+        [36m>[39m
+          [36m<summary[39m
+            [33mclass[39m=[32m"disclosure-summary "[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"disclosure-label"[39m
+            [36m>[39m
+              [0m发音[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"disclosure-chevron"[39m
+              [33mcolor[39m=[32m"currentColor"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"16"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"16"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</summary>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"美音与英音"[39m
+            [33mclass[39m=[32m"accent-pronunciation"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"accent-pair"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-busy[39m=[32m"false"[39m
+                [33maria-label[39m=[32m"启用本地发音 lead 的美音"[39m
+                [33mclass[39m=[32m"accent-play...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openCandidates tests/v0339-candidate-access.test.jsx:16:29
+     14| const props={selection,busy:false,onSave:vi.fn(async()=>true),onReturn…
+     15| async function openCandidates(){
+     16|  const summary=await screen.findByText('其他词典候选');
+       |                             ^
+     17|  const details=summary.closest('details');expect(details.open).toBe(fa…
+     18|  fireEvent.click(summary);await waitFor(()=>expect(details.open).toBe(…
+ ❯ tests/v0339-candidate-access.test.jsx:30:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/v0339-candidate-access.test.jsx > closes and resets candidate disclosure on a word change instead of retaining old lead meanings
+TestingLibraryElementError: Unable to find an element with the text: 其他词典候选. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"悬浮窗词卡"[39m
+      [33mclass[39m=[32m"mini-word-card"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"mini-word-heading"[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0mlead[0m
+        [36m</h2>[39m
+        [36m<button[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"收藏单词"[39m
+          [33mclass[39m=[32m"icon-button mini-collect"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m""[39m
+            [33mcolor[39m=[32m"currentColor"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mfocusable[39m=[32m"false"[39m
+            [33mheight[39m=[32m"18"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-width[39m=[32m"1.6"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"18"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M13.7276 3.44418L15.4874 6.99288C15.7274 7.48687 16.3673 7.9607 16.9073 8.05143L20.0969 8.58575C22.1367 8.92853 22.6167 10.4206 21.1468 11.8925L18.6671 14.3927C18.2471 14.8161 18.0172 15.6327 18.1471 16.2175L18.8571 19.3125C19.417 21.7623 18.1271 22.71 15.9774 21.4296L12.9877 19.6452C12.4478 19.3226 11.5579 19.3226 11.0079 19.6452L8.01827 21.4296C5.8785 22.71 4.57865 21.7522 5.13859 19.3125L5.84851 16.2175C5.97849 15.6327 5.74852 14.8161 5.32856 14.3927L2.84884 11.8925C1.389 10.4206 1.85895 8.92853 3.89872 8.58575L7.08837 8.05143C7.61831 7.9607 8.25824 7.48687 8.49821 6.99288L10.258 3.44418C11.2179 1.51861 12.7777 1.51861 13.7276 3.44418Z"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mini-meaning-body"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"knowledge-note"[39m
+        [36m>[39m
+          [0m词典常见义 · 当前句义尚未确定[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0mn.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m领先[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0mv.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m带领；引导；引路[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0madj.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m领先的[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<details[39m
+          [33mclass[39m=[32m"stored-meaning"[39m
+        [36m>[39m
+          [36m<summary[39m
+            [33mclass[39m=[32m"disclosure-summary "[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"disclosure-label"[39m
+            [36m>[39m
+              [0m词性待核对的补充[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"disclosure-chevron"[39m
+              [33mcolor[39m=[32m"currentColor"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"16"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"16"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</summary>[39m
+          [36m<p>[39m
+            [0m引脚[0m
+          [36m</p>[39m
+        [36m</details>[39m
+        [36m<details[39m
+          [33mclass[39m=[32m"mini-audio"[39m
+        [36m>[39m
+          [36m<summary[39m
+            [33mclass[39m=[32m"disclosure-summary "[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"disclosure-label"[39m
+            [36m>[39m
+              [0m发音[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"disclosure-chevron"[39m
+              [33mcolor[39m=[32m"currentColor"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"16"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"16"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</summary>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"美音与英音"[39m
+            [33mclass[39m=[32m"accent-pronunciation"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"accent-pair"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-busy[39m=[32m"false"[39m
+                [33maria-label[39m=[32m"启用本地发音 lead 的美音"[39m
+                [33mclass[39m=[32m"accent-play...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"悬浮窗词卡"[39m
+      [33mclass[39m=[32m"mini-word-card"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"mini-word-heading"[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0mlead[0m
+        [36m</h2>[39m
+        [36m<button[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"收藏单词"[39m
+          [33mclass[39m=[32m"icon-button mini-collect"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m""[39m
+            [33mcolor[39m=[32m"currentColor"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mfocusable[39m=[32m"false"[39m
+            [33mheight[39m=[32m"18"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-width[39m=[32m"1.6"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"18"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M13.7276 3.44418L15.4874 6.99288C15.7274 7.48687 16.3673 7.9607 16.9073 8.05143L20.0969 8.58575C22.1367 8.92853 22.6167 10.4206 21.1468 11.8925L18.6671 14.3927C18.2471 14.8161 18.0172 15.6327 18.1471 16.2175L18.8571 19.3125C19.417 21.7623 18.1271 22.71 15.9774 21.4296L12.9877 19.6452C12.4478 19.3226 11.5579 19.3226 11.0079 19.6452L8.01827 21.4296C5.8785 22.71 4.57865 21.7522 5.13859 19.3125L5.84851 16.2175C5.97849 15.6327 5.74852 14.8161 5.32856 14.3927L2.84884 11.8925C1.389 10.4206 1.85895 8.92853 3.89872 8.58575L7.08837 8.05143C7.61831 7.9607 8.25824 7.48687 8.49821 6.99288L10.258 3.44418C11.2179 1.51861 12.7777 1.51861 13.7276 3.44418Z"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mini-meaning-body"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"knowledge-note"[39m
+        [36m>[39m
+          [0m词典常见义 · 当前句义尚未确定[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0mn.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m领先[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0mv.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m带领；引导；引路[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mini-meaning"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"pos-badge"[39m
+          [36m>[39m
+            [0madj.[0m
+          [36m</span>[39m
+          [36m<p>[39m
+            [0m领先的[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<details[39m
+          [33mclass[39m=[32m"stored-meaning"[39m
+        [36m>[39m
+          [36m<summary[39m
+            [33mclass[39m=[32m"disclosure-summary "[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"disclosure-label"[39m
+            [36m>[39m
+              [0m词性待核对的补充[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"disclosure-chevron"[39m
+              [33mcolor[39m=[32m"currentColor"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"16"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"16"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</summary>[39m
+          [36m<p>[39m
+            [0m引脚[0m
+          [36m</p>[39m
+        [36m</details>[39m
+        [36m<details[39m
+          [33mclass[39m=[32m"mini-audio"[39m
+        [36m>[39m
+          [36m<summary[39m
+            [33mclass[39m=[32m"disclosure-summary "[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"disclosure-label"[39m
+            [36m>[39m
+              [0m发音[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"disclosure-chevron"[39m
+              [33mcolor[39m=[32m"currentColor"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"16"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"16"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</summary>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"美音与英音"[39m
+            [33mclass[39m=[32m"accent-pronunciation"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"accent-pair"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-busy[39m=[32m"false"[39m
+                [33maria-label[39m=[32m"启用本地发音 lead 的美音"[39m
+                [33mclass[39m=[32m"accent-play...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openCandidates tests/v0339-candidate-access.test.jsx:16:29
+     14| const props={selection,busy:false,onSave:vi.fn(async()=>true),onReturn…
+     15| async function openCandidates(){
+     16|  const summary=await screen.findByText('其他词典候选');
+       |                             ^
+     17|  const details=summary.closest('details');expect(details.open).toBe(fa…
+     18|  fireEvent.click(summary);await waitFor(()=>expect(details.open).toBe(…
+ ❯ tests/v0339-candidate-access.test.jsx:42:99
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  12:34:14
+   Duration  4.00s (transform 139ms, setup 0ms, import 589ms, tests 3.20s, environment 155ms)
+

@@ -147,11 +147,18 @@ function wav(pcm,rate,offset) {
 }
 async function play(p,control,{id,word,voice,clip=false,child=false}){
   const before=await p.evaluate(()=>({starts:window.__speechQA.starts.length,jobs:window.__speechQA.requests.length,replies:window.__speechQA.replies.length,resumes:window.__speechQA.resumes.length,cacheOps:window.__speechQA.cacheOps.length}));
-  const prepare=/^准备 /.test(await control.getAttribute('aria-label')??'');
-  if(child)await p.evaluate(()=>window.__speechQA.clicks.push(performance.now()));
+  const controlLabel=await control.getAttribute('aria-label')??'';
+  const prepare=/^准备 /.test(controlLabel);
+  if(child)await p.evaluate(()=>{
+    const doc=window.documentPictureInPicture?.window?.document;
+    if(!doc)throw Error('Owned PiP document unavailable');
+    if(doc.__speechQAClicks)return;doc.__speechQAClicks=true;
+    doc.addEventListener('click',event=>{const el=event.target.closest?.('button');if(el?.matches('.accent-play, .pronunciation .speech-actions button[aria-label]'))window.__speechQA.clicks.push(performance.now());},true);
+  });
   await control.click();
   if(prepare){
-    await p.waitForFunction(()=>[...document.querySelectorAll('.accent-play')].some(el=>el.getAttribute('data-audio-ready')==='true'&&el.getAttribute('aria-label')?.startsWith('播放 ')));
+    const label=controlLabel.replace(/^准备 /,'');
+    await control.page().waitForFunction(label=>[...document.querySelectorAll('.accent-play')].some(el=>el.getAttribute('data-audio-ready')==='true'&&el.getAttribute('aria-label')==='播放 '+label),label,{timeout:90000});
     await control.click();
   }
   await p.waitForFunction(n=>window.__speechQA.starts.length>n,before.starts,{timeout:90000});
@@ -176,7 +183,7 @@ async function play(p,control,{id,word,voice,clip=false,child=false}){
     assert.ok(Number.isFinite(onnxStart)&&Number.isFinite(onnxEnd),id+' measured ONNX boundaries');
     assert.ok(onnxStart>=actual.jobs[0].at-0.5&&onnxEnd>=onnxStart&&onnxEnd<=actual.replies[0].at+0.5,id+' ONNX chronology');
   }
-  const rec={id,word,voice,digest,measurement:child?'harness-dispatch-to-start':'click-event-to-start',samples:actual.frames,peak:actual.peak,sampleRate:actual.start.sampleRate,
+  const rec={id,word,voice,digest,measurement:child?'pip-click-event-to-start':'click-event-to-start',samples:actual.frames,peak:actual.peak,sampleRate:actual.start.sampleRate,
     playbackOffsetSeconds:actual.start.offset,clickToStartMs:actual.start.at-actual.firstClick,firstClickToStartMs:actual.start.at-(prepare?actual.preparationClick:actual.firstClick),
     timeline:{clickAt:prepare?actual.preparationClick:actual.firstClick,workerRequestAt:actual.jobs[0]?.at,
       onnxStartAt:onnxStart,onnxEndAt:onnxEnd,pcmReplyAt:actual.replies[0]?.at,scheduledAt:actual.start.at,audioContextRunningAt:actual.start.running.at,
@@ -925,7 +932,10 @@ async function checkRealWorld(){
 try {
   await mkdir(out+'/audio',{recursive:true});
   await seedModel();
-  if(process.env.SD_QA_REAL_CONTEXT){
+  if(process.env.SD_QA_V0339){
+    const {checkExperience}=await import('./lib/v0339-experience.mjs');
+    await checkExperience({page,context,base,report,out,button,play,phase});
+  }else if(process.env.SD_QA_REAL_CONTEXT){
     await checkRealWorld();
   }else if(process.env.SD_QA_STARTUP_PROFILE){
     await checkStartupProfile();

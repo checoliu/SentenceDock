@@ -20,8 +20,10 @@ Spec: 当前用户附件d63d190b的V03372→V0339任务全文。
 - [x] V0338证据改进：以9条与开发集真实源英文/中文/词形/句法为据，先失败测试，再复用精确来源匹配与保守局部结构；不按句子答案、中文长度或来源数量排序，不猜synset。无法证实则保留缺口。
 - [x] V0338验证：独立60+在代码冻结后解封，五类与首义适合分别审核，全部历史语境及中立/raw/IPA/来源/手写逐项对照。全量工程/browser，报告V0338-SEMANTIC-EVIDENCE，本地提交。
 - [x] V0339真实流程：新文章/字幕/PiP，候选发现、语义/普通义区分、收藏复习/备份刷新/热离线、44PCM、全部视口，资源/3残留OCR不美化。写人工待审清单、报告、全量测试并独立提交。
-- [ ] 最终报告V0339-CONTINUOUS-SEMANTIC-QUALITY：完整SHA与真实分母、改善/未改善与局限，清理本任务回环服务，文档提交并确认工作区干净。
+- [x] 最终报告V0339-CONTINUOUS-SEMANTIC-QUALITY：完整SHA与真实分母、改善/未改善与局限，清理本任务回环服务，文档提交并确认工作区干净。
 
 Ruling: 用户明确连续自主执行及逐版本地提交，已审定边界，不因技能计划交接再次请求确认。沿用正式当前分支，不创建工作树/新项目。不把安全UI区分统计为语义选择成功。
 
 Verification note: safe scope/status/association/compact-candidate work completed. Semantic gate is NOT universally passed: old36 improves3 first senses; frozen76 unchanged, exploratory article5 unsuitable firsts. Final summary task remains unchecked until local phase39 and documentation commits/owned-service cleanup.
+
+Final: V0339 code3ed1a483fa79232b9539d5ddf1fd2d656c28845e. Six owned ports verified closed. Final summary explicitly retains unmet semantic/OCR/Worker-close gates; only safe scope completed, not general language certification.

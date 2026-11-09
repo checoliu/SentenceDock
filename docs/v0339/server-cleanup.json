@@ -1,0 +1,53 @@
+{
+  "scope": "Only three task-owned loopback fixture servers; no other ports/processes touched",
+  "servers": [
+    {
+      "pid": 1636,
+      "testRoot": "v0339",
+      "cwdVerified": true,
+      "commandVerified": true,
+      "ports": {
+        "before": {
+          "port": 65488,
+          "closed": true
+        },
+        "after": {
+          "port": 65489,
+          "closed": true
+        }
+      }
+    },
+    {
+      "pid": 60086,
+      "testRoot": "v03372",
+      "cwdVerified": true,
+      "commandVerified": true,
+      "ports": {
+        "before": {
+          "port": 60797,
+          "closed": true
+        },
+        "after": {
+          "port": 60798,
+          "closed": true
+        }
+      }
+    },
+    {
+      "pid": 86802,
+      "testRoot": "v0338",
+      "cwdVerified": true,
+      "commandVerified": true,
+      "ports": {
+        "before": {
+          "port": 61402,
+          "closed": true
+        },
+        "after": {
+          "port": 61403,
+          "closed": true
+        }
+      }
+    }
+  ]
+}

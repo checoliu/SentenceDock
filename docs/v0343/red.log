@@ -1,0 +1,55 @@
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0343-regressions.test.js (11 tests | 5 failed) 32ms
+   × prioritizes railway noun in the actual failed reading/PiP sentence 13ms
+   × does not treat a comma-separated adjective as a completed noun phrase 4ms
+   × accepts a complete finite predicate after noun subject train 0ms
+   × accepts a complete finite predicate after noun subject plant 0ms
+   × accepts a complete finite predicate after noun subject watch 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0343-regressions.test.js > prioritizes railway noun in the actual failed reading/PiP sentence
+AssertionError: expected 'verb' to be 'noun' // Object.is equality
+
+Expected: "noun"
+Received: "verb"
+
+ ❯ tests/v0343-regressions.test.js:6:132
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/v0343-regressions.test.js > does not treat a comma-separated adjective as a completed noun phrase
+AssertionError: expected 'noun' to be 'adj' // Object.is equality
+
+Expected: "adj"
+Received: "noun"
+
+ ❯ tests/v0343-regressions.test.js:7:135
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/v0343-regressions.test.js > accepts a complete finite predicate after noun subject train
+ FAIL  tests/v0343-regressions.test.js > accepts a complete finite predicate after noun subject plant
+ FAIL  tests/v0343-regressions.test.js > accepts a complete finite predicate after noun subject watch
+AssertionError: expected undefined to be 'noun' // Object.is equality
+
+- Expected:
+"noun"
+
++ Received:
+undefined
+
+ ❯ tests/v0343-regressions.test.js:8:168
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 6 passed (11)
+   Start at  00:16:24
+   Duration  216ms (transform 89ms, setup 0ms, import 118ms, tests 32ms, environment 0ms)

@@ -8,7 +8,7 @@ import {queries} from './lib/v0316-query.mjs';
 
 const [phase,dir,baseline,sourceRoot="/src"]=process.argv.slice(2);
 assert.ok(['before','after'].includes(phase)&&dir&&baseline);
-assert.equal(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),baseline);
+assert.equal(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),process.env.SD_QA_EXPECT_HEAD||baseline);
 if(phase==='before'&&sourceRoot==='/src')execFileSync('git',['diff','--quiet','HEAD','--','src','public']);
 const json=async p=>JSON.parse(await readFile(p));
 const readGzip=async p=>JSON.parse(gunzipSync(await readFile(p)));

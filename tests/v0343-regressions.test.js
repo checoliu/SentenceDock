@@ -1,0 +1,12 @@
+import{it,expect}from'vitest';
+import{readFileSync}from'node:fs';import{gunzipSync}from'node:zlib';
+import{boundedSyntax}from'../src/contextual-syntax';import{buildWordPresentation}from'../src/word-presentation';
+const fixtures=JSON.parse(gunzipSync(readFileSync('tests/fixtures/v0343-context.json.gz')));
+const model=(id,s=fixtures[id].sentence)=>{const f=fixtures[id];return buildWordPresentation(f.raw,f.detail,s,'人工保留原義');};
+it('prioritizes railway noun in the actual failed reading/PiP sentence',()=>{const p=model('N019');expect(p.precision.core[0].pos).toBe('noun');expect(p.precision.core[0].concepts[0].definition).toContain('railway cars');expect(p.contextMatch?.senseMatched).not.toBe(true);});
+it('does not treat a comma-separated adjective as a completed noun phrase',()=>{const p=model('N046');expect(p.precision.core[0].pos).toBe('adj');expect(p.precision.core[0].concepts[0].text).not.toContain('浅箱');});
+it.each([['train',' leaves from the station.'],['plant',' stands in the greenhouse.'],['watch',' stops at noon.']])('accepts an attested finite predicate after noun subject %s',(w,tail)=>{expect(boundedSyntax(w,'Our ',tail,[])?.pos).toBe('noun');});
+it.each(['stores sell jazz albums.','labels sell jazz albums.','covers were torn.'])('does not reinterpret a nominal continuation as a predicate %s',tail=>{expect(boundedSyntax('record','The criminal ',' '+tail,[])?.pos).not.toBe('noun');});
+it('preserves a verb train command',()=>{const p=model('N020','Train the new recruits before the rescue.');expect(p.precision.core[0].pos).toBe('verb');});
+it('preserves a flat noun with an explicit nominal boundary',()=>{expect(model('N046','The flat was filled with seedlings.').precision.core[0].pos).toBe('noun');});
+it('keeps source identities, IPA inventory, alternatives and user text intact',()=>{for(const id of Object.keys(fixtures)){const a=model(id),b=model(id,'');expect(a.sourceRecords).toEqual(b.sourceRecords);expect(a.semanticAssociations).toEqual(b.semanticAssociations);expect(a.details).toEqual(b.details);expect(a.manual).toBe('人工保留原義');const members=p=>['core','common','special'].flatMap(t=>p.precision[t].flatMap(g=>g.concepts.flatMap(c=>c.senses.map(s=>s.sourceIdentity)))).sort();expect(members(a)).toEqual(members(b));}});

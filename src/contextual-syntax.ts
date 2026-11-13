@@ -71,7 +71,15 @@ export function boundedSyntax(word:string,prefix:string,suffix:string,forms:{roo
  // an article somewhere to the left. Modifiers use licensed POS metadata.
  let d=-1;for(let i=0;i<before.length;i++)if(determiners.has(before[i]))d=i;
  const competingPredicate=((bits&(PAST|THIRD))!==0||form('past')||form('third-person'))&&d>=0&&nounPhrase(before.slice(d),true);
- const rightNominal=!after.length||/^\s*[,.;!?]/.test(suffix)||['of','for','in','on','with','by'].includes(after[0])||(['do','does','did'].includes(after[0])||(finite(after[0])&&(fact(after[0])&N)===0));
+ // An inflected noun/verb homograph can be the following predicate when
+ // it has a bounded PP complement. A second predicate keeps noun-compound
+ // readings (record stores sell...) unresolved. A comma alone is not an NP end.
+ const boundedPP=after.length>=3&&after.length<=8&&preps.has(after[1])
+  &&nounPhrase(after.slice(2),true)&&!after.slice(2).some(finite);
+ const followingPredicate=after.length>0&&finite(after[0])&&((fact(after[0])&N)===0||boundedPP);
+ const commaPredicate=after.findIndex(finite);
+ const commaClause=/^\s*,/.test(suffix)&&determiners.has(after[0])&&commaPredicate>0&&nounPhrase(after.slice(0,commaPredicate),true);
+ const rightNominal=!after.length||commaClause||/^\s*[.;!?]/.test(suffix)||['of','for','in','on','with','by'].includes(after[0])||['do','does','did'].includes(after[0])||followingPredicate;
  if(d>=0&&!competingPredicate&&rightNominal&&nounPhrase([...before.slice(d),key],true))return proof('noun','determiner-and-modifiers-head');
  // Auxiliaries can follow a complete NP, including intervening adverbs.
  let start=before.length;while(start>0&&adverb(before[start-1]))start--;

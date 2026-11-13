@@ -932,7 +932,10 @@ async function checkRealWorld(){
 try {
   await mkdir(out+'/audio',{recursive:true});
   await seedModel();
-  if(process.env.SD_QA_V0342){
+  if(process.env.SD_QA_V0346){
+    const {checkFinalExperience}=await import('./lib/v0346-experience.mjs');
+    await checkFinalExperience({page,context,base,report,out,button,play,phase});
+  }else if(process.env.SD_QA_V0342){
     const {checkIndependentExperience}=await import('./lib/v0342-experience.mjs');
     await checkIndependentExperience({page,context,base,report,out,button,play,phase});
   }else if(process.env.SD_QA_V0339){

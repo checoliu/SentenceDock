@@ -1,0 +1,58 @@
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0344-syntax.test.js (10 tests | 5 failed) 24ms
+   × uses a reliable following predicate without pretending to correct an unknown OCR modifier 11ms
+   × identifies an embedded modal before an attested base verb 4ms
+   × supports modal syntax across the closed grammatical class can 0ms
+   × supports modal syntax across the closed grammatical class may 0ms
+   × supports modal syntax across the closed grammatical class might 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0344-syntax.test.js > uses a reliable following predicate without pretending to correct an unknown OCR modifier
+AssertionError: expected 'verb' to be 'noun' // Object.is equality
+
+Expected: "noun"
+Received: "verb"
+
+ ❯ tests/v0344-syntax.test.js:5:152
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/v0344-syntax.test.js > identifies an embedded modal before an attested base verb
+AssertionError: expected undefined to be 'verb' // Object.is equality
+
+- Expected:
+"verb"
+
++ Received:
+undefined
+
+ ❯ tests/v0344-syntax.test.js:6:114
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/v0344-syntax.test.js > supports modal syntax across the closed grammatical class can
+ FAIL  tests/v0344-syntax.test.js > supports modal syntax across the closed grammatical class may
+ FAIL  tests/v0344-syntax.test.js > supports modal syntax across the closed grammatical class might
+AssertionError: expected undefined to be 'verb' // Object.is equality
+
+- Expected:
+"verb"
+
++ Received:
+undefined
+
+ ❯ tests/v0344-syntax.test.js:7:244
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 5 passed (10)
+   Start at  00:38:31
+   Duration  217ms (transform 100ms, setup 0ms, import 131ms, tests 24ms, environment 0ms)

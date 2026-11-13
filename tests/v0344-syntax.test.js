@@ -1,0 +1,9 @@
+import{it,expect}from'vitest';import{readFileSync}from'node:fs';import{gunzipSync}from'node:zlib';
+import{buildWordPresentation}from'../src/word-presentation';import{boundedSyntax}from'../src/contextual-syntax';
+const f=JSON.parse(gunzipSync(readFileSync('tests/fixtures/v0344-context.json.gz')));
+const p=(w,s=f[w].sentence)=>buildWordPresentation(f[w].raw,f[w].detail,s);
+it('uses a reliable following predicate without pretending to correct an unknown OCR modifier',()=>{const x=p('train');expect(x.precision.core[0].pos).toBe('noun');expect(x.precision.core[0].concepts[0].definition).toContain('railway cars');expect(x.contextMatch?.senseMatched).toBe(false);});
+it('identifies an embedded modal before an attested base verb',()=>{const x=p('can');expect(x.contextMatch?.pos).toBe('verb');expect(x.precision.core[0].pos).toBe('verb');expect(x.contextMatch?.senseMatched).toBe(false);});
+it.each([['can','Visitors ',' enter the garden.'],['may','The visitor ',' enter the garden.'],['might','We ',' enter the garden.']])('supports modal syntax across the closed grammatical class %s',(w,a,b)=>{expect(boundedSyntax(w,a,b,[])?.pos).toBe('verb');});
+it.each([['can','The metal ',' opener is broken.'],['May','We saw ',' enter the garden.'],['may','','...'],['train','Please ',' the recruits.']])('does not force a modal or nominal parse for a competing shape %s',(w,a,b)=>{expect(boundedSyntax(w,a,b,[])?.evidence?.slot??'').not.toMatch(/modal-target|unknown-modifier/);});
+it('does not add readings or lose source/lemma facts for syntax-only preferences',()=>{for(const w of ['train','can']){const x=p(w),n=p(w,'');expect(x.sourceRecords).toEqual(n.sourceRecords);expect(x.semanticAssociations).toEqual(n.semanticAssociations);expect(x.inflections).toEqual(n.inflections);expect(x.details).toEqual(n.details);expect(x.contextMatch?.reading?.status).not.toBe('matched');}});

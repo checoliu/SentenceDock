@@ -81,6 +81,17 @@ export function boundedSyntax(word:string,prefix:string,suffix:string,forms:{roo
  const commaClause=/^\s*,/.test(suffix)&&determiners.has(after[0])&&commaPredicate>0&&nounPhrase(after.slice(0,commaPredicate),true);
  const rightNominal=!after.length||commaClause||/^\s*[.;!?]/.test(suffix)||['of','for','in','on','with','by'].includes(after[0])||['do','does','did'].includes(after[0])||followingPredicate;
  if(d>=0&&!competingPredicate&&rightNominal&&nounPhrase([...before.slice(d),key],true))return proof('noun','determiner-and-modifiers-head');
+ // Unknown OCR/name modifiers are not rewritten. An attested noun followed
+ // by an unambiguous finite predicate still supports an NP head preference.
+ if(before.length===1&&!fact(before[0])&&/^\s*[A-Z][a-zA-Z]+\s+$/.test(prefix)
+  &&(bits&N)!==0&&followingPredicate&&(fact(after[0])&N)===0)return proof('noun','unknown-modifier-finite-head');
+ // A modal target followed by an attested base form is grammatical evidence,
+ // not a choice between permission, ability and probability senses.
+ const lastSubject=before.at(-1)??'',reportVerb=before.at(-2)??'';
+ const embeddedSubject=before.length>=2&&(fact(lastSubject)&PLURAL)!==0&&(fact(reportVerb)&(BASE|PAST|THIRD))!==0;
+ if(modals.has(key)&&after.length>0&&(fact(after[0])&BASE)!==0
+  &&(nounPhrase(before,true)||embeddedSubject))return proof('verb','modal-target-base-complement');
+
  // Auxiliaries can follow a complete NP, including intervening adverbs.
  let start=before.length;while(start>0&&adverb(before[start-1]))start--;
  const aux=before[start-1],subject=before.slice(0,start-1);

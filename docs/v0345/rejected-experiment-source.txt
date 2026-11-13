@@ -1,0 +1,37 @@
+import{normalizeWord}from'./domain';
+import{boundedSyntax,contextualObjectHead,safeSyntaxContext}from'./contextual-syntax';
+import type{MeaningPrecision}from'./meaning-policy';
+import type{WordDetails}from'./word-details';
+const sources=new Set(['https://omwn.org/omw1.html','https://github.com/DanielGregorini/koreader-dicts/releases','https://github.com/rhcarvalho/cedict/blob/0b813dce9ed4392c6b7262c7affdea2c8efe10d6/cedict_1_0_ts_utf-8_mdbg.txt']);
+const definitionKey=(x:string)=>x.trim().replace(/\s+/g,' ').toLowerCase();
+export function contextualObject(precision:MeaningPrecision,word:string,prefix:string,suffix:string,details:WordDetails,forms:{root:string;pos:string;tags:string[]}[]){
+ if(!safeSyntaxContext(prefix,suffix))return undefined;
+ const grammar=boundedSyntax(word,prefix,suffix,forms);
+ // Uninflected plural-person present predicates have the source base form.
+ const pluralSubject=/^\s*(?:i|you|we|they)\s+$/i.test(prefix);
+ if(grammar?.pos!=='verb'&&!pluralSubject)return undefined;
+ const head=contextualObjectHead(suffix);if(!head)return undefined;
+ const roots=new Set([word,...forms.filter(f=>f.pos==='verb'&&!f.tags.includes('alternative')&&!f.tags.includes('alt-of')).map(f=>f.root)].map(normalizeWord));
+ const definitions=new Map<string,string[]>();
+ for(const e of details.entries)if(e.source==='ewn'&&e.pos==='verb'&&roots.has(normalizeWord(e.word)))for(const sense of e.senses){
+  if(sense.tags.some(t=>['archaic','obsolete','historical'].includes(t)))continue;
+  const lexical=/^([a-z]+)\b(.*)$/i.exec(sense.definition);if(!lexical)continue;
+  const aliases=new Set([e.word,...sense.synonyms].map(normalizeWord));
+  if(!aliases.has(normalizeWord(lexical[1]))||contextualObjectHead(lexical[2],true)!==head)continue;
+  const k=definitionKey(sense.definition),ids=definitions.get(k)??[];ids.push(sense.id);definitions.set(k,ids);
+ }
+ if(!definitions.size)return undefined;
+ const hits=[];
+ for(const[definition,ids]of definitions){
+  const matching=[];
+  for(const group of [...precision.core,...precision.common])if(group.pos==='verb'&&roots.has(normalizeWord(group.word)))for(const concept of group.concepts){
+   const source=concept.senses.find(s=>s.sourceSynset&&/^\d{8}-v$/.test(s.sourceSynset)&&sources.has(s.sourceId)&&s.sourceLicense?.includes('WordNet')&&definitionKey(s.sourceSense??'')===definition);
+   if(source)matching.push({group,concept,source,ids});
+  }
+  // Never select from only the conveniently translated part of a conflict.
+  if(!matching.length)return undefined;
+  hits.push(...matching);
+ }
+ if(new Set(hits.map(h=>h.source.sourceSynset)).size!==1)return undefined;
+ const h=hits[0];return h&&{...h,evidence:{kind:'source-defined-object' as const,objectHead:head,sourceIdentity:h.source.sourceIdentity,sourceSynset:h.source.sourceSynset,lexicalSenseIds:h.ids,definition:h.source.sourceSense}};
+}

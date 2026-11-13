@@ -1,0 +1,48 @@
+{
+  "scope": "Only task-owned serve_v0322_speech.py processes with matching project cwd",
+  "stages": [
+    {
+      "stage": "v0340",
+      "ports": {
+        "before": 54726,
+        "after": 54727
+      },
+      "processes": [],
+      "listeningAfter": {
+        "54726": "",
+        "54727": ""
+      }
+    },
+    {
+      "stage": "v0341",
+      "ports": {
+        "before": 57677,
+        "after": 57678
+      },
+      "processes": [],
+      "listeningAfter": {
+        "57677": "",
+        "57678": ""
+      }
+    },
+    {
+      "stage": "v0342",
+      "ports": {
+        "before": 53927,
+        "after": 53928
+      },
+      "processes": [
+        {
+          "pid": 94408,
+          "command": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python scripts/serve_v0322_speech.py v0342",
+          "matchingCwd": true,
+          "stopped": true
+        }
+      ],
+      "listeningAfter": {
+        "53927": "",
+        "53928": ""
+      }
+    }
+  ]
+}

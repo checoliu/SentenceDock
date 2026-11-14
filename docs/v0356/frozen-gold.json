@@ -1,0 +1,3384 @@
+{
+  "schemaVersion": 1,
+  "version": "V0.3.56 sealed new developer validation",
+  "baselineHead": "633c37310a3692b46fda59145bdd5f2e6cad7607",
+  "frozenAtUTC": "2026-11-14T04:15:40.398224+00:00",
+  "authoringMode": "source-backed developer validation prepared in an isolated author role; no current failure decisions, contextual predictions, model calls or evaluator outcomes used; NOT independent human linguistic expert certification",
+  "sentenceLicense": {
+    "sourceExamples": "Source-specific CC BY 4.0 / Princeton WordNet or CC BY-SA 4.0; exact per-item attribution retained. No claim that source examples are newly authored.",
+    "newSentences": "CC0-1.0 dedication for developer-authored validation sentences only; copied licensed dictionary records keep their source licenses."
+  },
+  "protocol": {
+    "sealedUntil": "V55 semantic implementation code freeze is recorded by root; root receives hash/count/method only until then",
+    "sourcePolicy": "Reference definitions and Chinese are literal locally licensed records; EWN/PWN examples linked by exact POS/definition where present. Nonidentical-source links are explicit developer judgments with per-item uncertainty. Sources do not certify application correctness.",
+    "noOutputBasedReference": true,
+    "noNetwork": true,
+    "noContextOrScoringInvoked": true,
+    "pendingPolicy": "Pending contextual ambiguity is excluded from unique-first-gloss denominator; preserve alternatives/unknown. reliableReference means the literal licensed references exist, not that the isolated sentence determines one of them.",
+    "frozenPolicy": "Do not change this frozen set based on system predictions. Fix demonstrable data-authoring errors only through a separate reviewed erratum and new hash."
+  },
+  "attribution": {
+    "EWN": "Open English WordNet 2025 core contributors / Global Wordnet Association; CC BY 4.0 with Princeton WordNet attribution; public/word-details/NOTICE.md and EWN-LICENSE.md, WordNet-LICENSE.txt.",
+    "SimpleWiktionary": "Simple English Wiktionary contributors via Kaikki/Wiktextract, dump 2026-10-02, extract 2026-10-21; CC BY-SA 4.0; per-item page and source sense ID retained.",
+    "COWPWN": "Chinese Open WordNet Francis Bond and Shan Wang; Princeton WordNet 3.0 Princeton University and OMW conversion contributors; original COW/PWN license files retained in public/dictionary/licenses-v0313/.",
+    "Compilation": "DanielGregorini/koreader-dicts en-zh compilation based on English Wiktionary contributors/COW/PWN3; CC BY-SA 4.0 plus original WordNet notices. Literal sourceRecord ids retained; no human expertise or source endorsement implied.",
+    "changes": "Selection, exact sense provenance, developer-authored contexts, coverage labels and uncertainty annotation only. No new Chinese/English reference definition generated. Applicable adaptations of licensed data remain under their original licenses including CC BY-SA 4.0 share-alike."
+  },
+  "evidenceInventory": {
+    "path": ".test-tools/v0356-author/source-evidence.json",
+    "visibility": "sealed with gold until semantic code freeze",
+    "neutralCollector": ".test-tools/v0356-author/neutral-query.mjs",
+    "checks": ".test-tools/v0356-author/verification.json"
+  },
+  "duplicateCheck": {
+    "priorFilesAndCounts": {
+      "docs/v0338/independent-60.json": 76,
+      "docs/v0342/independent-gold.json": 100,
+      "docs/v0346/independent-gold.json": 60,
+      "docs/v0352/independent-gold.json": 60
+    },
+    "comparison": "exact sentence+target plus Unicode NFKC/casefold/alphanumeric-token-whitespace normalization; old target/surface/word aliases considered; normalized punctuation ignored",
+    "oldOverlapCount": 0,
+    "withinSetDuplicateCount": 0
+  },
+  "summary": {
+    "count": 24,
+    "clear": 21,
+    "pending": 3,
+    "verbatimLicensedSourceExamples": 16,
+    "developerAuthoredSentences": 8,
+    "categoryCounts": {
+      "same-POS-polysemy": 17,
+      "noun": 6,
+      "verb": 5,
+      "adjective": 3,
+      "ambiguity": 3,
+      "POS-contrast": 1,
+      "morphology": 4,
+      "irregular-past": 3,
+      "comparative": 1,
+      "phrase": 3,
+      "function-word": 3,
+      "temporal-preposition": 1,
+      "causal-conjunction": 1,
+      "recipient-preposition": 1
+    }
+  },
+  "items": [
+    {
+      "id": "V0356-001",
+      "sentence": "he sat on the bank of the river and watched the currents",
+      "sentenceOrigin": {
+        "kind": "verbatim-licensed-source-example",
+        "source": "Open English WordNet 2025 core / Princeton WordNet",
+        "sourceId": "oewn-bank__1.17.01..",
+        "lemma": "bank",
+        "pos": "noun",
+        "definition": "sloping land (especially the slope beside a body of water)",
+        "exampleIndex": 1,
+        "sourcePath": "public/word-details/b.json.gz#/bank/2/senses/0/examples/1",
+        "fileSha256": "b2081df0052961a55e97eae7c775652a46245db362f148769ad26300bb420fed",
+        "textUnmodified": true,
+        "license": "CC-BY-4.0 + Princeton WordNet attribution",
+        "url": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+        "rawSourceSense": {
+          "id": "oewn-bank__1.17.01..",
+          "definition": "sloping land (especially the slope beside a body of water)",
+          "tags": [],
+          "examples": [
+            {
+              "text": "they pulled the canoe up on the bank"
+            },
+            {
+              "text": "he sat on the bank of the river and watched the currents"
+            }
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "derived": [],
+          "frames": []
+        }
+      },
+      "target": "bank",
+      "targetSpan": {
+        "start": 14,
+        "end": 18
+      },
+      "lemma": "bank",
+      "category": "same-POS-polysemy",
+      "categories": [
+        "same-POS-polysemy",
+        "noun"
+      ],
+      "expectedPOS": "noun",
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "bank",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "09213565-n",
+          "sourceRecord": null,
+          "definition": "sloping land (especially the slope beside a body of water)",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "sloping land (especially the slope beside a body of water)",
+          "licensedChinese": "岸；河边",
+          "sourceTerms": [
+            "岸",
+            "河边"
+          ],
+          "sourceOriginalChinese": "岸；河边",
+          "sourceSensePath": "public/dictionary/v0313-b.json.gz#/entries/bank/0/senses/0",
+          "semanticGroup": "pwn3:09213565-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-b.json.gz",
+            "sha256": "342b8537fc8907714ed55ce80b716e6c7f0ca8bb44a5e4ad1598486537d72d6f",
+            "entryIndex": 0,
+            "senseIndex": 0,
+            "sense": {
+              "gloss": "岸；河边",
+              "sourceTerms": [
+                "岸",
+                "河边"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "sloping land (especially the slope beside a body of water)",
+              "sourceSynset": "09213565-n",
+              "sourceOrder": 1,
+              "taggedCount": 25,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "bank",
+              "pos": "noun",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "sloping land (especially the slope beside a body of water)",
+            "sourceSynset": "09213565-n",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "exact-POS-and-English-definition-across-licensed-EWN-and-COW-PWN-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "岸；河边"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-002",
+      "sentence": "that bank holds the mortgage on my home",
+      "sentenceOrigin": {
+        "kind": "verbatim-licensed-source-example",
+        "source": "Open English WordNet 2025 core / Princeton WordNet",
+        "sourceId": "oewn-bank__1.14.00..",
+        "lemma": "bank",
+        "pos": "noun",
+        "definition": "a financial institution that accepts deposits and channels the money into lending activities",
+        "exampleIndex": 1,
+        "sourcePath": "public/word-details/b.json.gz#/bank/2/senses/1/examples/1",
+        "fileSha256": "b2081df0052961a55e97eae7c775652a46245db362f148769ad26300bb420fed",
+        "textUnmodified": true,
+        "license": "CC-BY-4.0 + Princeton WordNet attribution",
+        "url": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+        "rawSourceSense": {
+          "id": "oewn-bank__1.14.00..",
+          "definition": "a financial institution that accepts deposits and channels the money into lending activities",
+          "tags": [],
+          "examples": [
+            {
+              "text": "he cashed a check at the bank"
+            },
+            {
+              "text": "that bank holds the mortgage on my home"
+            }
+          ],
+          "synonyms": [
+            "depository financial institution",
+            "banking concern",
+            "banking company"
+          ],
+          "antonyms": [],
+          "derived": [],
+          "frames": []
+        }
+      },
+      "target": "bank",
+      "targetSpan": {
+        "start": 5,
+        "end": 9
+      },
+      "lemma": "bank",
+      "category": "same-POS-polysemy",
+      "categories": [
+        "same-POS-polysemy",
+        "noun"
+      ],
+      "expectedPOS": "noun",
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "bank",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "08420278-n",
+          "sourceRecord": null,
+          "definition": "a financial institution that accepts deposits and channels the money into lending activities",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "a financial institution that accepts deposits and channels the money into lending activities",
+          "licensedChinese": "存放款金融机构；银行",
+          "sourceTerms": [
+            "存放款金融机构",
+            "银行"
+          ],
+          "sourceOriginalChinese": "存放款金融机构；银行",
+          "sourceSensePath": "public/dictionary/v0313-b.json.gz#/entries/bank/0/senses/1",
+          "semanticGroup": "pwn3:08420278-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-b.json.gz",
+            "sha256": "342b8537fc8907714ed55ce80b716e6c7f0ca8bb44a5e4ad1598486537d72d6f",
+            "entryIndex": 0,
+            "senseIndex": 1,
+            "sense": {
+              "gloss": "存放款金融机构；银行",
+              "sourceTerms": [
+                "存放款金融机构",
+                "银行"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "a financial institution that accepts deposits and channels the money into lending activities",
+              "sourceSynset": "08420278-n",
+              "sourceOrder": 2,
+              "taggedCount": 20,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "bank",
+              "pos": "noun",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "a financial institution that accepts deposits and channels the money into lending activities",
+            "sourceSynset": "08420278-n",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "exact-POS-and-English-definition-across-licensed-EWN-and-COW-PWN-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "存放款金融机构；银行"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-003",
+      "sentence": "he planted a field of wheat",
+      "sentenceOrigin": {
+        "kind": "verbatim-licensed-source-example",
+        "source": "Open English WordNet 2025 core / Princeton WordNet",
+        "sourceId": "oewn-field__1.15.00..",
+        "lemma": "field",
+        "pos": "noun",
+        "definition": "a piece of land cleared of trees and usually enclosed",
+        "exampleIndex": 0,
+        "sourcePath": "public/word-details/f.json.gz#/field/2/senses/0/examples/0",
+        "fileSha256": "b7363b0627ae133265c02fe056112233fd73bfeba2a09c316713af65b94670f1",
+        "textUnmodified": true,
+        "license": "CC-BY-4.0 + Princeton WordNet attribution",
+        "url": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+        "rawSourceSense": {
+          "id": "oewn-field__1.15.00..",
+          "definition": "a piece of land cleared of trees and usually enclosed",
+          "tags": [],
+          "examples": [
+            {
+              "text": "he planted a field of wheat"
+            }
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "derived": [],
+          "frames": []
+        }
+      },
+      "target": "field",
+      "targetSpan": {
+        "start": 13,
+        "end": 18
+      },
+      "lemma": "field",
+      "category": "same-POS-polysemy",
+      "categories": [
+        "same-POS-polysemy",
+        "noun"
+      ],
+      "expectedPOS": "noun",
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "field",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "08569998-n",
+          "sourceRecord": null,
+          "definition": "a piece of land cleared of trees and usually enclosed",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "a piece of land cleared of trees and usually enclosed",
+          "licensedChinese": "田；田野；野外",
+          "sourceTerms": [
+            "田",
+            "田野",
+            "野外"
+          ],
+          "sourceOriginalChinese": "田；田野；野外",
+          "sourceSensePath": "public/dictionary/v0313-f.json.gz#/entries/field/0/senses/0",
+          "semanticGroup": "pwn3:08569998-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-f.json.gz",
+            "sha256": "3af8810e5e6f1f080784b7685d26805c87b66f35835c34a78e6dec6d8c9f0da0",
+            "entryIndex": 0,
+            "senseIndex": 0,
+            "sense": {
+              "gloss": "田；田野；野外",
+              "sourceTerms": [
+                "田",
+                "田野",
+                "野外"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "a piece of land cleared of trees and usually enclosed",
+              "sourceSynset": "08569998-n",
+              "sourceOrder": 1,
+              "taggedCount": 49,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "field",
+              "pos": "noun",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "a piece of land cleared of trees and usually enclosed",
+            "sourceSynset": "08569998-n",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "exact-POS-and-English-definition-across-licensed-EWN-and-COW-PWN-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "田；田野；野外"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-004",
+      "sentence": "the home crowd cheered when Princeton took the field",
+      "sentenceOrigin": {
+        "kind": "verbatim-licensed-source-example",
+        "source": "Open English WordNet 2025 core / Princeton WordNet",
+        "sourceId": "oewn-field__1.15.02..",
+        "lemma": "field",
+        "pos": "noun",
+        "definition": "a piece of land prepared for playing a game",
+        "exampleIndex": 0,
+        "sourcePath": "public/word-details/f.json.gz#/field/2/senses/7/examples/0",
+        "fileSha256": "b7363b0627ae133265c02fe056112233fd73bfeba2a09c316713af65b94670f1",
+        "textUnmodified": true,
+        "license": "CC-BY-4.0 + Princeton WordNet attribution",
+        "url": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+        "rawSourceSense": {
+          "id": "oewn-field__1.15.02..",
+          "definition": "a piece of land prepared for playing a game",
+          "tags": [],
+          "examples": [
+            {
+              "text": "the home crowd cheered when Princeton took the field"
+            }
+          ],
+          "synonyms": [
+            "playing field",
+            "athletic field",
+            "playing area"
+          ],
+          "antonyms": [],
+          "derived": [],
+          "frames": []
+        }
+      },
+      "target": "field",
+      "targetSpan": {
+        "start": 47,
+        "end": 52
+      },
+      "lemma": "field",
+      "category": "same-POS-polysemy",
+      "categories": [
+        "same-POS-polysemy",
+        "noun"
+      ],
+      "expectedPOS": "noun",
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "field",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "08570758-n",
+          "sourceRecord": null,
+          "definition": "a piece of land prepared for playing a game",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "a piece of land prepared for playing a game",
+          "licensedChinese": "运动场",
+          "sourceTerms": [
+            "运动场"
+          ],
+          "sourceOriginalChinese": "运动场",
+          "sourceSensePath": "public/dictionary/v0313-f.json.gz#/entries/field/0/senses/4",
+          "semanticGroup": "pwn3:08570758-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-f.json.gz",
+            "sha256": "3af8810e5e6f1f080784b7685d26805c87b66f35835c34a78e6dec6d8c9f0da0",
+            "entryIndex": 0,
+            "senseIndex": 4,
+            "sense": {
+              "gloss": "运动场",
+              "sourceTerms": [
+                "运动场"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "a piece of land prepared for playing a game",
+              "sourceSynset": "08570758-n",
+              "sourceOrder": 8,
+              "taggedCount": 8,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "field",
+              "pos": "noun",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "a piece of land prepared for playing a game",
+            "sourceSynset": "08570758-n",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "exact-POS-and-English-definition-across-licensed-EWN-and-COW-PWN-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "运动场"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-005",
+      "sentence": "Will you pay cash or charge the purchase?",
+      "sentenceOrigin": {
+        "kind": "verbatim-licensed-source-example",
+        "source": "Open English WordNet 2025 core / Princeton WordNet",
+        "sourceId": "oewn-charge__2.40.01..",
+        "lemma": "charge",
+        "pos": "verb",
+        "definition": "pay with a credit card; pay with plastic money; postpone payment by recording a purchase as a debt",
+        "exampleIndex": 0,
+        "sourcePath": "public/word-details/c.json.gz#/charge/3/senses/11/examples/0",
+        "fileSha256": "637197c67e4beb6462063de082e31368c341f71a433d2f635127b3fb789b9a95",
+        "textUnmodified": true,
+        "license": "CC-BY-4.0 + Princeton WordNet attribution",
+        "url": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+        "rawSourceSense": {
+          "id": "oewn-charge__2.40.01..",
+          "definition": "pay with a credit card; pay with plastic money; postpone payment by recording a purchase as a debt",
+          "tags": [
+            "transitive"
+          ],
+          "examples": [
+            {
+              "text": "Will you pay cash or charge the purchase?"
+            }
+          ],
+          "synonyms": [],
+          "antonyms": [
+            "pay cash"
+          ],
+          "derived": [],
+          "frames": [
+            "Somebody ----s something",
+            "Somebody ----s something PP",
+            "Somebody ----s something to somebody"
+          ]
+        }
+      },
+      "target": "charge",
+      "targetSpan": {
+        "start": 21,
+        "end": 27
+      },
+      "lemma": "charge",
+      "category": "same-POS-polysemy",
+      "categories": [
+        "same-POS-polysemy",
+        "verb"
+      ],
+      "expectedPOS": "verb",
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "charge",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "02317289-v",
+          "sourceRecord": null,
+          "definition": "pay with a credit card; pay with plastic money; postpone payment by recording a purchase as a debt",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "pay with a credit card; pay with plastic money; postpone payment by recording a purchase as a debt",
+          "licensedChinese": "信用卡支付；赊购",
+          "sourceTerms": [
+            "信用卡支付",
+            "赊购"
+          ],
+          "sourceOriginalChinese": "信用卡支付；赊购",
+          "sourceSensePath": "public/dictionary/v0313-c.json.gz#/entries/charge/1/senses/6",
+          "semanticGroup": "pwn3:02317289-v",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-c.json.gz",
+            "sha256": "0533e22ef6405fad41d186461b9284244bafb829b81391546d0d286c76312a2b",
+            "entryIndex": 1,
+            "senseIndex": 6,
+            "sense": {
+              "gloss": "信用卡支付；赊购",
+              "sourceTerms": [
+                "信用卡支付",
+                "赊购"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "pay with a credit card; pay with plastic money; postpone payment by recording a purchase as a debt",
+              "sourceSynset": "02317289-v",
+              "sourceOrder": 12,
+              "taggedCount": 0,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "charge",
+              "pos": "verb",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "pay with a credit card; pay with plastic money; postpone payment by recording a purchase as a debt",
+            "sourceSynset": "02317289-v",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "exact-POS-and-English-definition-across-licensed-EWN-and-COW-PWN-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "信用卡支付；赊购"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-006",
+      "sentence": "I need to charge my car battery",
+      "sentenceOrigin": {
+        "kind": "verbatim-licensed-source-example",
+        "source": "Open English WordNet 2025 core / Princeton WordNet",
+        "sourceId": "oewn-charge__2.30.00..",
+        "lemma": "charge",
+        "pos": "verb",
+        "definition": "energize a battery by passing a current through it in the direction opposite to discharge",
+        "exampleIndex": 0,
+        "sourcePath": "public/word-details/c.json.gz#/charge/3/senses/23/examples/0",
+        "fileSha256": "637197c67e4beb6462063de082e31368c341f71a433d2f635127b3fb789b9a95",
+        "textUnmodified": true,
+        "license": "CC-BY-4.0 + Princeton WordNet attribution",
+        "url": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+        "rawSourceSense": {
+          "id": "oewn-charge__2.30.00..",
+          "definition": "energize a battery by passing a current through it in the direction opposite to discharge",
+          "tags": [
+            "transitive"
+          ],
+          "examples": [
+            {
+              "text": "I need to charge my car battery"
+            }
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "derived": [
+            "charger"
+          ],
+          "frames": [
+            "Somebody ----s something",
+            "Something ----s something"
+          ]
+        }
+      },
+      "target": "charge",
+      "targetSpan": {
+        "start": 10,
+        "end": 16
+      },
+      "lemma": "charge",
+      "category": "same-POS-polysemy",
+      "categories": [
+        "same-POS-polysemy",
+        "verb"
+      ],
+      "expectedPOS": "verb",
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "charge",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "00517847-v",
+          "sourceRecord": null,
+          "definition": "energize a battery by passing a current through it in the direction opposite to discharge",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "energize a battery by passing a current through it in the direction opposite to discharge",
+          "licensedChinese": "充电",
+          "sourceTerms": [
+            "充电"
+          ],
+          "sourceOriginalChinese": "充电",
+          "sourceSensePath": "public/dictionary/v0313-c.json.gz#/entries/charge/1/senses/8",
+          "semanticGroup": "pwn3:00517847-v",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-c.json.gz",
+            "sha256": "0533e22ef6405fad41d186461b9284244bafb829b81391546d0d286c76312a2b",
+            "entryIndex": 1,
+            "senseIndex": 8,
+            "sense": {
+              "gloss": "充电",
+              "sourceTerms": [
+                "充电"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "energize a battery by passing a current through it in the direction opposite to discharge",
+              "sourceSynset": "00517847-v",
+              "sourceOrder": 24,
+              "taggedCount": 0,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "charge",
+              "pos": "verb",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "energize a battery by passing a current through it in the direction opposite to discharge",
+            "sourceSynset": "00517847-v",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "exact-POS-and-English-definition-across-licensed-EWN-and-COW-PWN-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "充电"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-007",
+      "sentence": "magnesium is a light metal — having a specific gravity of 1.74 at 20 degrees C",
+      "sentenceOrigin": {
+        "kind": "verbatim-licensed-source-example",
+        "source": "Open English WordNet 2025 core / Princeton WordNet",
+        "sourceId": "oewn-light__3.00.01..",
+        "lemma": "light",
+        "pos": "adj",
+        "definition": "of comparatively little physical weight or density",
+        "exampleIndex": 1,
+        "sourcePath": "public/word-details/l.json.gz#/light/4/senses/0/examples/1",
+        "fileSha256": "4280a76c5fdc22163c57eba47958f7026826c806fe9ce7b886ae3bc6b7f49c5b",
+        "textUnmodified": true,
+        "license": "CC-BY-4.0 + Princeton WordNet attribution",
+        "url": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+        "rawSourceSense": {
+          "id": "oewn-light__3.00.01..",
+          "definition": "of comparatively little physical weight or density",
+          "tags": [],
+          "examples": [
+            {
+              "text": "a light load"
+            },
+            {
+              "text": "magnesium is a light metal — having a specific gravity of 1.74 at 20 degrees C"
+            }
+          ],
+          "synonyms": [],
+          "antonyms": [
+            "heavy"
+          ],
+          "derived": [
+            "lightness"
+          ],
+          "frames": []
+        }
+      },
+      "target": "light",
+      "targetSpan": {
+        "start": 15,
+        "end": 20
+      },
+      "lemma": "light",
+      "category": "same-POS-polysemy",
+      "categories": [
+        "same-POS-polysemy",
+        "adjective"
+      ],
+      "expectedPOS": "adj",
+      "allowedPartsOfSpeech": [
+        "adj"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "light",
+          "pos": "adj",
+          "sourcePOS": "adj",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "01186408-a",
+          "sourceRecord": null,
+          "definition": "of comparatively little physical weight or density",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "of comparatively little physical weight or density",
+          "licensedChinese": "不重的；轻的",
+          "sourceTerms": [
+            "不重+的",
+            "轻+的"
+          ],
+          "sourceOriginalChinese": "不重的；轻的",
+          "sourceSensePath": "public/dictionary/v0313-l.json.gz#/entries/light/0/senses/0",
+          "semanticGroup": "pwn3:01186408-a",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-l.json.gz",
+            "sha256": "1cfaed4f2976b0bb29d0952408b79b32cbc56ce3335a9d31a7ec76ed01d9761e",
+            "entryIndex": 0,
+            "senseIndex": 0,
+            "sense": {
+              "gloss": "不重的；轻的",
+              "sourceTerms": [
+                "不重+的",
+                "轻+的"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "of comparatively little physical weight or density",
+              "sourceSynset": "01186408-a",
+              "sourceOrder": 1,
+              "taggedCount": 14,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "light",
+              "pos": "adj",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "of comparatively little physical weight or density",
+            "sourceSynset": "01186408-a",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "exact-POS-and-English-definition-across-licensed-EWN-and-COW-PWN-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "不重的；轻的"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-008",
+      "sentence": "the inside of the house was airy and light",
+      "sentenceOrigin": {
+        "kind": "verbatim-licensed-source-example",
+        "source": "Open English WordNet 2025 core / Princeton WordNet",
+        "sourceId": "oewn-light__3.00.06..",
+        "lemma": "light",
+        "pos": "adj",
+        "definition": "characterized by or emitting light",
+        "exampleIndex": 1,
+        "sourcePath": "public/word-details/l.json.gz#/light/4/senses/5/examples/1",
+        "fileSha256": "4280a76c5fdc22163c57eba47958f7026826c806fe9ce7b886ae3bc6b7f49c5b",
+        "textUnmodified": true,
+        "license": "CC-BY-4.0 + Princeton WordNet attribution",
+        "url": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+        "rawSourceSense": {
+          "id": "oewn-light__3.00.06..",
+          "definition": "characterized by or emitting light",
+          "tags": [],
+          "examples": [
+            {
+              "text": "a room that is light when the shutters are open"
+            },
+            {
+              "text": "the inside of the house was airy and light"
+            }
+          ],
+          "synonyms": [],
+          "antonyms": [
+            "dark"
+          ],
+          "derived": [
+            "lightness"
+          ],
+          "frames": []
+        }
+      },
+      "target": "light",
+      "targetSpan": {
+        "start": 37,
+        "end": 42
+      },
+      "lemma": "light",
+      "category": "same-POS-polysemy",
+      "categories": [
+        "same-POS-polysemy",
+        "adjective"
+      ],
+      "expectedPOS": "adj",
+      "allowedPartsOfSpeech": [
+        "adj"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "light",
+          "pos": "adj",
+          "sourcePOS": "adj",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "00269989-a",
+          "sourceRecord": null,
+          "definition": "characterized by or emitting light",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "characterized by or emitting light",
+          "licensedChinese": "光明；明亮的",
+          "sourceTerms": [
+            "光明",
+            "明亮+的"
+          ],
+          "sourceOriginalChinese": "光明；明亮的",
+          "sourceSensePath": "public/dictionary/v0313-l.json.gz#/entries/light/0/senses/2",
+          "semanticGroup": "pwn3:00269989-a",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-l.json.gz",
+            "sha256": "1cfaed4f2976b0bb29d0952408b79b32cbc56ce3335a9d31a7ec76ed01d9761e",
+            "entryIndex": 0,
+            "senseIndex": 2,
+            "sense": {
+              "gloss": "光明；明亮的",
+              "sourceTerms": [
+                "光明",
+                "明亮+的"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "characterized by or emitting light",
+              "sourceSynset": "00269989-a",
+              "sourceOrder": 6,
+              "taggedCount": 3,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "light",
+              "pos": "adj",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "characterized by or emitting light",
+            "sourceSynset": "00269989-a",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "exact-POS-and-English-definition-across-licensed-EWN-and-COW-PWN-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "光明；明亮的"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-009",
+      "sentence": "The suspect's fingerprints don't match those on the gun",
+      "sentenceOrigin": {
+        "kind": "verbatim-licensed-source-example",
+        "source": "Open English WordNet 2025 core / Princeton WordNet",
+        "sourceId": "oewn-match__2.42.00..",
+        "lemma": "match",
+        "pos": "verb",
+        "definition": "be compatible, similar or consistent; coincide in their characteristics",
+        "exampleIndex": 0,
+        "sourcePath": "public/word-details/m.json.gz#/match/3/senses/0/examples/0",
+        "fileSha256": "1d48258a40cb555facc7f42ae8d9e6689089efeb1af4819dd16929ee9672cdbf",
+        "textUnmodified": true,
+        "license": "CC-BY-4.0 + Princeton WordNet attribution",
+        "url": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+        "rawSourceSense": {
+          "id": "oewn-match__2.42.00..",
+          "definition": "be compatible, similar or consistent; coincide in their characteristics",
+          "tags": [
+            "intransitive"
+          ],
+          "examples": [
+            {
+              "text": "The suspect's fingerprints don't match those on the gun"
+            }
+          ],
+          "synonyms": [
+            "fit",
+            "correspond",
+            "check",
+            "jibe",
+            "gibe",
+            "tally",
+            "agree"
+          ],
+          "antonyms": [],
+          "derived": [],
+          "frames": [
+            "Something ----s",
+            "Something is ----ing PP"
+          ]
+        }
+      },
+      "target": "match",
+      "targetSpan": {
+        "start": 33,
+        "end": 38
+      },
+      "lemma": "match",
+      "category": "same-POS-polysemy",
+      "categories": [
+        "same-POS-polysemy",
+        "verb"
+      ],
+      "expectedPOS": "verb",
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "match",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "02657219-v",
+          "sourceRecord": null,
+          "definition": "be compatible, similar or consistent; coincide in their characteristics",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "be compatible, similar or consistent; coincide in their characteristics",
+          "licensedChinese": "一致；匹配；对应；符合；适合；配合",
+          "sourceTerms": [
+            "一致",
+            "匹配",
+            "对应",
+            "符合",
+            "适合",
+            "配合"
+          ],
+          "sourceOriginalChinese": "一致；匹配；对应；符合；适合；配合",
+          "sourceSensePath": "public/dictionary/v0313-m.json.gz#/entries/match/1/senses/0",
+          "semanticGroup": "pwn3:02657219-v",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-m.json.gz",
+            "sha256": "3e0137faf39b7486a1965fcedb637546e0a9dafce7a0c3dcdf734c86c1a8bd17",
+            "entryIndex": 1,
+            "senseIndex": 0,
+            "sense": {
+              "gloss": "一致；匹配；对应；符合；适合；配合",
+              "sourceTerms": [
+                "一致",
+                "匹配",
+                "对应",
+                "符合",
+                "适合",
+                "配合"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "be compatible, similar or consistent; coincide in their characteristics",
+              "sourceSynset": "02657219-v",
+              "sourceOrder": 1,
+              "taggedCount": 16,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "match",
+              "pos": "verb",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "be compatible, similar or consistent; coincide in their characteristics",
+            "sourceSynset": "02657219-v",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "exact-POS-and-English-definition-across-licensed-EWN-and-COW-PWN-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "一致；匹配；对应；符合；适合；配合"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-010",
+      "sentence": "The two pieces match",
+      "sentenceOrigin": {
+        "kind": "verbatim-licensed-source-example",
+        "source": "Open English WordNet 2025 core / Princeton WordNet",
+        "sourceId": "oewn-match__2.30.00..",
+        "lemma": "match",
+        "pos": "verb",
+        "definition": "be equal or harmonize",
+        "exampleIndex": 0,
+        "sourcePath": "public/word-details/m.json.gz#/match/3/senses/7/examples/0",
+        "fileSha256": "1d48258a40cb555facc7f42ae8d9e6689089efeb1af4819dd16929ee9672cdbf",
+        "textUnmodified": true,
+        "license": "CC-BY-4.0 + Princeton WordNet attribution",
+        "url": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+        "rawSourceSense": {
+          "id": "oewn-match__2.30.00..",
+          "definition": "be equal or harmonize",
+          "tags": [
+            "intransitive"
+          ],
+          "examples": [
+            {
+              "text": "The two pieces match"
+            }
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "derived": [],
+          "frames": [
+            "Something ----s"
+          ]
+        }
+      },
+      "target": "match",
+      "targetSpan": {
+        "start": 15,
+        "end": 20
+      },
+      "lemma": "match",
+      "category": "same-POS-polysemy",
+      "categories": [
+        "same-POS-polysemy",
+        "ambiguity"
+      ],
+      "expectedPOS": "verb",
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "match",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "02657219-v",
+          "sourceRecord": null,
+          "definition": "be compatible, similar or consistent; coincide in their characteristics",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "be compatible, similar or consistent; coincide in their characteristics",
+          "licensedChinese": "一致；匹配；对应；符合；适合；配合",
+          "sourceTerms": [
+            "一致",
+            "匹配",
+            "对应",
+            "符合",
+            "适合",
+            "配合"
+          ],
+          "sourceOriginalChinese": "一致；匹配；对应；符合；适合；配合",
+          "sourceSensePath": "public/dictionary/v0313-m.json.gz#/entries/match/1/senses/0",
+          "semanticGroup": "pwn3:02657219-v",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-m.json.gz",
+            "sha256": "3e0137faf39b7486a1965fcedb637546e0a9dafce7a0c3dcdf734c86c1a8bd17",
+            "entryIndex": 1,
+            "senseIndex": 0,
+            "sense": {
+              "gloss": "一致；匹配；对应；符合；适合；配合",
+              "sourceTerms": [
+                "一致",
+                "匹配",
+                "对应",
+                "符合",
+                "适合",
+                "配合"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "be compatible, similar or consistent; coincide in their characteristics",
+              "sourceSynset": "02657219-v",
+              "sourceOrder": 1,
+              "taggedCount": 16,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "match",
+              "pos": "verb",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "be compatible, similar or consistent; coincide in their characteristics",
+            "sourceSynset": "02657219-v",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "exact-POS-and-English-definition-across-licensed-EWN-and-COW-PWN-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        },
+        {
+          "lemma": "match",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "00456596-v",
+          "sourceRecord": null,
+          "definition": "be equal or harmonize",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "be equal or harmonize",
+          "licensedChinese": "相调和；相配",
+          "sourceTerms": [
+            "相调和",
+            "相配"
+          ],
+          "sourceOriginalChinese": "相调和；相配",
+          "sourceSensePath": "public/dictionary/v0313-m.json.gz#/entries/match/1/senses/4",
+          "semanticGroup": "pwn3:00456596-v",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-m.json.gz",
+            "sha256": "3e0137faf39b7486a1965fcedb637546e0a9dafce7a0c3dcdf734c86c1a8bd17",
+            "entryIndex": 1,
+            "senseIndex": 4,
+            "sense": {
+              "gloss": "相调和；相配",
+              "sourceTerms": [
+                "相调和",
+                "相配"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "be equal or harmonize",
+              "sourceSynset": "00456596-v",
+              "sourceOrder": 9,
+              "taggedCount": 0,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "match",
+              "pos": "verb",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "be equal or harmonize",
+            "sourceSynset": "00456596-v",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "exact-POS-and-English-definition-across-licensed-EWN-and-COW-PWN-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "一致；匹配；对应；符合；适合；配合",
+        "相调和；相配"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": false,
+      "referenceStatus": "reference-review-required",
+      "ambiguityStatus": "same-POS-ambiguity; preserve supported alternatives",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "pending-context-ambiguity",
+      "contextDecisionExpectation": "preserve-supported-alternatives-or-unknown",
+      "uncertainty": "Compatible/consistent and equal/harmonize senses overlap in this isolated source example; source assignment is not proof of a unique contextual answer.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-011",
+      "sentence": "they built a large plant to manufacture automobiles",
+      "sentenceOrigin": {
+        "kind": "verbatim-licensed-source-example",
+        "source": "Open English WordNet 2025 core / Princeton WordNet",
+        "sourceId": "oewn-plant__1.06.01..",
+        "lemma": "plant",
+        "pos": "noun",
+        "definition": "buildings for carrying on industrial labor",
+        "exampleIndex": 0,
+        "sourcePath": "public/word-details/p.json.gz#/plant/2/senses/0/examples/0",
+        "fileSha256": "3aae735d1339f8c925c34d74ff63d103af12e7d4be46718969cf4b8caa3d072e",
+        "textUnmodified": true,
+        "license": "CC-BY-4.0 + Princeton WordNet attribution",
+        "url": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+        "rawSourceSense": {
+          "id": "oewn-plant__1.06.01..",
+          "definition": "buildings for carrying on industrial labor",
+          "tags": [],
+          "examples": [
+            {
+              "text": "they built a large plant to manufacture automobiles"
+            }
+          ],
+          "synonyms": [
+            "works",
+            "industrial plant"
+          ],
+          "antonyms": [],
+          "derived": [],
+          "frames": []
+        }
+      },
+      "target": "plant",
+      "targetSpan": {
+        "start": 19,
+        "end": 24
+      },
+      "lemma": "plant",
+      "category": "noun",
+      "categories": [
+        "noun",
+        "POS-contrast"
+      ],
+      "expectedPOS": "noun",
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "plant",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "03956922-n",
+          "sourceRecord": null,
+          "definition": "buildings for carrying on industrial labor",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "buildings for carrying on industrial labor",
+          "licensedChinese": "工厂",
+          "sourceTerms": [
+            "工厂"
+          ],
+          "sourceOriginalChinese": "工厂",
+          "sourceSensePath": "public/dictionary/v0313-p.json.gz#/entries/plant/0/senses/0",
+          "semanticGroup": "pwn3:03956922-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-p.json.gz",
+            "sha256": "5be87848cda7cf1443d316ee13117c832ddb5eb907d73dee6dc0b9da2ef40a69",
+            "entryIndex": 0,
+            "senseIndex": 0,
+            "sense": {
+              "gloss": "工厂",
+              "sourceTerms": [
+                "工厂"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "buildings for carrying on industrial labor",
+              "sourceSynset": "03956922-n",
+              "sourceOrder": 1,
+              "taggedCount": 63,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "plant",
+              "pos": "noun",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "buildings for carrying on industrial labor",
+            "sourceSynset": "03956922-n",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "exact-POS-and-English-definition-across-licensed-EWN-and-COW-PWN-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "工厂"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-012",
+      "sentence": "the spring was broken",
+      "sentenceOrigin": {
+        "kind": "verbatim-licensed-source-example",
+        "source": "Open English WordNet 2025 core / Princeton WordNet",
+        "sourceId": "oewn-spring__1.06.00..",
+        "lemma": "spring",
+        "pos": "noun",
+        "definition": "a metal elastic device that returns to its shape or position when pushed or pulled or pressed",
+        "exampleIndex": 0,
+        "sourcePath": "public/word-details/s.json.gz#/spring/2/senses/1/examples/0",
+        "fileSha256": "bf2404c60383813f0df48233914d191b246c385ad7051abb06335ed6035ca55e",
+        "textUnmodified": true,
+        "license": "CC-BY-4.0 + Princeton WordNet attribution",
+        "url": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+        "rawSourceSense": {
+          "id": "oewn-spring__1.06.00..",
+          "definition": "a metal elastic device that returns to its shape or position when pushed or pulled or pressed",
+          "tags": [],
+          "examples": [
+            {
+              "text": "the spring was broken"
+            }
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "derived": [],
+          "frames": []
+        }
+      },
+      "target": "spring",
+      "targetSpan": {
+        "start": 4,
+        "end": 10
+      },
+      "lemma": "spring",
+      "category": "noun",
+      "categories": [
+        "noun",
+        "same-POS-polysemy"
+      ],
+      "expectedPOS": "noun",
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "spring",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "04288272-n",
+          "sourceRecord": null,
+          "definition": "a metal elastic device that returns to its shape or position when pushed or pulled or pressed",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "a metal elastic device that returns to its shape or position when pushed or pulled or pressed",
+          "licensedChinese": "发条；弹簧",
+          "sourceTerms": [
+            "发条",
+            "弹簧"
+          ],
+          "sourceOriginalChinese": "发条；弹簧",
+          "sourceSensePath": "public/dictionary/v0313-s.json.gz#/entries/spring/0/senses/1",
+          "semanticGroup": "pwn3:04288272-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-s.json.gz",
+            "sha256": "7e4131651339fba5ba00d87b101b738b27d554be73276796cbe980175809a622",
+            "entryIndex": 0,
+            "senseIndex": 1,
+            "sense": {
+              "gloss": "发条；弹簧",
+              "sourceTerms": [
+                "发条",
+                "弹簧"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "a metal elastic device that returns to its shape or position when pushed or pulled or pressed",
+              "sourceSynset": "04288272-n",
+              "sourceOrder": 2,
+              "taggedCount": 4,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "spring",
+              "pos": "noun",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "a metal elastic device that returns to its shape or position when pushed or pulled or pressed",
+            "sourceSynset": "04288272-n",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "exact-POS-and-English-definition-across-licensed-EWN-and-COW-PWN-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "发条；弹簧"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-013",
+      "sentence": "During practice, the keeper caught a wet tennis ball in her left hand.",
+      "sentenceOrigin": {
+        "kind": "developer-authored-internal-validation",
+        "authorRole": "developer validation author; not independent human linguistic expert",
+        "license": "CC0-1.0 dedication for newly authored validation sentence only",
+        "textUnmodified": true,
+        "sourceRecordForMeaning": "licensed allowedSenses, not generated definitions or translations"
+      },
+      "target": "caught",
+      "targetSpan": {
+        "start": 28,
+        "end": 34
+      },
+      "lemma": "catch",
+      "category": "morphology",
+      "categories": [
+        "morphology",
+        "irregular-past",
+        "verb"
+      ],
+      "expectedPOS": "verb",
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "catch",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "01439190-v",
+          "sourceRecord": null,
+          "definition": "take hold of so as to seize or restrain or stop the motion of",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "take hold of so as to seize or restrain or stop the motion of",
+          "licensedChinese": "抓住；控制住；握住",
+          "sourceTerms": [
+            "抓住",
+            "控制住",
+            "握住"
+          ],
+          "sourceOriginalChinese": "抓住；控制住；握住",
+          "sourceSensePath": "public/dictionary/v0313-c.json.gz#/entries/catch/1/senses/1",
+          "semanticGroup": "pwn3:01439190-v",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-c.json.gz",
+            "sha256": "0533e22ef6405fad41d186461b9284244bafb829b81391546d0d286c76312a2b",
+            "entryIndex": 1,
+            "senseIndex": 1,
+            "sense": {
+              "gloss": "抓住；控制住；握住",
+              "sourceTerms": [
+                "抓住",
+                "控制住",
+                "握住"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "take hold of so as to seize or restrain or stop the motion of",
+              "sourceSynset": "01439190-v",
+              "sourceOrder": 4,
+              "taggedCount": 8,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "catch",
+              "pos": "verb",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "take hold of so as to seize or restrain or stop the motion of",
+            "sourceSynset": "01439190-v",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "developer-authored-context-with-literal-licensed-sense-reference",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "抓住；控制住；握住"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss.",
+      "morphologyEvidence": {
+        "surface": "caught",
+        "lemma": "catch",
+        "kind": "explicit-locally-licensed-source-form",
+        "records": [
+          {
+            "entryWord": "catch",
+            "pos": "verb",
+            "source": "simple",
+            "forms": [
+              {
+                "word": "caught",
+                "tags": [
+                  "past"
+                ]
+              },
+              {
+                "word": "caught",
+                "tags": [
+                  "past",
+                  "participle"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V0356-014",
+      "sentence": "On Tuesday, we caught the 6:15 train to the coast.",
+      "sentenceOrigin": {
+        "kind": "developer-authored-internal-validation",
+        "authorRole": "developer validation author; not independent human linguistic expert",
+        "license": "CC0-1.0 dedication for newly authored validation sentence only",
+        "textUnmodified": true,
+        "sourceRecordForMeaning": "licensed allowedSenses, not generated definitions or translations"
+      },
+      "target": "caught",
+      "targetSpan": {
+        "start": 15,
+        "end": 21
+      },
+      "lemma": "catch",
+      "category": "morphology",
+      "categories": [
+        "morphology",
+        "irregular-past",
+        "same-POS-polysemy"
+      ],
+      "expectedPOS": "verb",
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "catch",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "02018372-v",
+          "sourceRecord": null,
+          "definition": "reach in time",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "reach in time",
+          "licensedChinese": "及时赶到；赶上；追上",
+          "sourceTerms": [
+            "及时赶到",
+            "赶上",
+            "追上"
+          ],
+          "sourceOriginalChinese": "及时赶到；赶上；追上",
+          "sourceSensePath": "public/dictionary/v0313-c.json.gz#/entries/catch/1/senses/3",
+          "semanticGroup": "pwn3:02018372-v",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-c.json.gz",
+            "sha256": "0533e22ef6405fad41d186461b9284244bafb829b81391546d0d286c76312a2b",
+            "entryIndex": 1,
+            "senseIndex": 3,
+            "sense": {
+              "gloss": "及时赶到；赶上；追上",
+              "sourceTerms": [
+                "及时赶到",
+                "赶上",
+                "追上"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "reach in time",
+              "sourceSynset": "02018372-v",
+              "sourceOrder": 9,
+              "taggedCount": 3,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "catch",
+              "pos": "verb",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "reach in time",
+            "sourceSynset": "02018372-v",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "developer-authored-context-with-literal-licensed-sense-reference",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "及时赶到；赶上；追上"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss.",
+      "morphologyEvidence": {
+        "surface": "caught",
+        "lemma": "catch",
+        "kind": "explicit-locally-licensed-source-form",
+        "records": [
+          {
+            "entryWord": "catch",
+            "pos": "verb",
+            "source": "simple",
+            "forms": [
+              {
+                "word": "caught",
+                "tags": [
+                  "past"
+                ]
+              },
+              {
+                "word": "caught",
+                "tags": [
+                  "past",
+                  "participle"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V0356-015",
+      "sentence": "Before lunch, the engineer ran a diagnostic program on the spare laptop.",
+      "sentenceOrigin": {
+        "kind": "developer-authored-internal-validation",
+        "authorRole": "developer validation author; not independent human linguistic expert",
+        "license": "CC0-1.0 dedication for newly authored validation sentence only",
+        "textUnmodified": true,
+        "sourceRecordForMeaning": "licensed allowedSenses, not generated definitions or translations"
+      },
+      "target": "ran",
+      "targetSpan": {
+        "start": 27,
+        "end": 30
+      },
+      "lemma": "run",
+      "category": "morphology",
+      "categories": [
+        "morphology",
+        "irregular-past",
+        "same-POS-polysemy"
+      ],
+      "expectedPOS": "verb",
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "run",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "02563327-v",
+          "sourceRecord": null,
+          "definition": "carry out a process or program, as on a computer or a machine",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "carry out a process or program, as on a computer or a machine",
+          "licensedChinese": "执行；运行；运转",
+          "sourceTerms": [
+            "执行",
+            "运行",
+            "运转"
+          ],
+          "sourceOriginalChinese": "执行；运行；运转",
+          "sourceSensePath": "public/dictionary/v0313-r.json.gz#/entries/run/1/senses/14",
+          "semanticGroup": "pwn3:02563327-v",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-r.json.gz",
+            "sha256": "c622686ed4b65628e3b27c6aa20b748a56c878397d53942af3f86186202a9392",
+            "entryIndex": 1,
+            "senseIndex": 14,
+            "sense": {
+              "gloss": "执行；运行；运转",
+              "sourceTerms": [
+                "执行",
+                "运行",
+                "运转"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "carry out a process or program, as on a computer or a machine",
+              "sourceSynset": "02563327-v",
+              "sourceOrder": 19,
+              "taggedCount": 2,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "run",
+              "pos": "verb",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "carry out a process or program, as on a computer or a machine",
+            "sourceSynset": "02563327-v",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "developer-authored-context-with-literal-licensed-sense-reference",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "执行；运行；运转"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss.",
+      "morphologyEvidence": {
+        "surface": "ran",
+        "lemma": "run",
+        "kind": "explicit-locally-licensed-source-form",
+        "records": [
+          {
+            "entryWord": "run",
+            "pos": "verb",
+            "source": "simple",
+            "forms": [
+              {
+                "word": "ran",
+                "tags": [
+                  "past"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V0356-016",
+      "sentence": "Have you lost weight? You look ten pounds lighter!",
+      "sentenceOrigin": {
+        "kind": "verbatim-licensed-source-example",
+        "source": "Simple English Wiktionary contributors via Kaikki",
+        "sourceId": "simple:lighter:adj:0",
+        "lemma": "lighter",
+        "pos": "adj",
+        "definition": "The comparative form of light; more light.",
+        "exampleIndex": 1,
+        "sourcePath": "public/word-details/l.json.gz#/lighter/0/senses/0/examples/1",
+        "fileSha256": "4280a76c5fdc22163c57eba47958f7026826c806fe9ce7b886ae3bc6b7f49c5b",
+        "textUnmodified": true,
+        "license": "CC-BY-SA-4.0",
+        "url": "https://simple.wiktionary.org/wiki/lighter",
+        "rawSourceSense": {
+          "id": "simple:lighter:adj:0",
+          "definition": "The comparative form of light; more light.",
+          "tags": [],
+          "examples": [
+            {
+              "text": "My room is a lighter shade of blue than yours."
+            },
+            {
+              "text": "Have you lost weight? You look ten pounds lighter!"
+            }
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "derived": [],
+          "frames": []
+        }
+      },
+      "target": "lighter",
+      "targetSpan": {
+        "start": 42,
+        "end": 49
+      },
+      "lemma": "light",
+      "category": "morphology",
+      "categories": [
+        "morphology",
+        "comparative",
+        "adjective"
+      ],
+      "expectedPOS": "adj",
+      "allowedPartsOfSpeech": [
+        "adj"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "light",
+          "pos": "adj",
+          "sourcePOS": "adj",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "01186408-a",
+          "sourceRecord": null,
+          "definition": "of comparatively little physical weight or density",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "of comparatively little physical weight or density",
+          "licensedChinese": "不重的；轻的",
+          "sourceTerms": [
+            "不重+的",
+            "轻+的"
+          ],
+          "sourceOriginalChinese": "不重的；轻的",
+          "sourceSensePath": "public/dictionary/v0313-l.json.gz#/entries/light/0/senses/0",
+          "semanticGroup": "pwn3:01186408-a",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-l.json.gz",
+            "sha256": "1cfaed4f2976b0bb29d0952408b79b32cbc56ce3335a9d31a7ec76ed01d9761e",
+            "entryIndex": 0,
+            "senseIndex": 0,
+            "sense": {
+              "gloss": "不重的；轻的",
+              "sourceTerms": [
+                "不重+的",
+                "轻+的"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "of comparatively little physical weight or density",
+              "sourceSynset": "01186408-a",
+              "sourceOrder": 1,
+              "taggedCount": 14,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "light",
+              "pos": "adj",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "of comparatively little physical weight or density",
+            "sourceSynset": "01186408-a",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "developer-context-compatibility-across-explicitly-named-licensed-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "不重的；轻的"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "The source example is filed under the comparative lighter entry; its generic comparative definition does not itself disambiguate light. The explicit weight context supports only the licensed physical-weight reference.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss.",
+      "morphologyEvidence": {
+        "surface": "lighter",
+        "lemma": "light",
+        "kind": "explicit-locally-licensed-source-form",
+        "records": [
+          {
+            "entryWord": "light",
+            "pos": "adj",
+            "source": "simple",
+            "forms": [
+              {
+                "word": "lighter",
+                "tags": [
+                  "comparative"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V0356-017",
+      "sentence": "The cargo aircraft will take off from the island runway at noon.",
+      "sentenceOrigin": {
+        "kind": "developer-authored-internal-validation",
+        "authorRole": "developer validation author; not independent human linguistic expert",
+        "license": "CC0-1.0 dedication for newly authored validation sentence only",
+        "textUnmodified": true,
+        "sourceRecordForMeaning": "licensed allowedSenses, not generated definitions or translations"
+      },
+      "target": "take off",
+      "targetSpan": {
+        "start": 24,
+        "end": 32
+      },
+      "lemma": "take off",
+      "category": "phrase",
+      "categories": [
+        "phrase",
+        "same-POS-polysemy"
+      ],
+      "expectedPOS": "verb",
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "take off",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "02014553-v",
+          "sourceRecord": null,
+          "definition": "depart from the ground",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "depart from the ground",
+          "licensedChinese": "升空；起飞",
+          "sourceTerms": [
+            "升空",
+            "起飞"
+          ],
+          "sourceOriginalChinese": "升空；起飞",
+          "sourceSensePath": "public/dictionary/v0313-t.json.gz#/entries/take off/0/senses/1",
+          "semanticGroup": "pwn3:02014553-v",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-t.json.gz",
+            "sha256": "28f3a387fa41083c98a66838cb4b572530e22b18b36e974acea4428df5f27de6",
+            "entryIndex": 0,
+            "senseIndex": 1,
+            "sense": {
+              "gloss": "升空；起飞",
+              "sourceTerms": [
+                "升空",
+                "起飞"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "depart from the ground",
+              "sourceSynset": "02014553-v",
+              "sourceOrder": 3,
+              "taggedCount": 4,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": true
+            },
+            "entryMetadata": {
+              "word": "take off",
+              "pos": "verb",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "depart from the ground",
+            "sourceSynset": "02014553-v",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "developer-authored-context-with-literal-licensed-sense-reference",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "升空；起飞"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-018",
+      "sentence": "Please take off those muddy boots beside the kitchen door.",
+      "sentenceOrigin": {
+        "kind": "developer-authored-internal-validation",
+        "authorRole": "developer validation author; not independent human linguistic expert",
+        "license": "CC0-1.0 dedication for newly authored validation sentence only",
+        "textUnmodified": true,
+        "sourceRecordForMeaning": "licensed allowedSenses, not generated definitions or translations"
+      },
+      "target": "take off",
+      "targetSpan": {
+        "start": 7,
+        "end": 15
+      },
+      "lemma": "take off",
+      "category": "phrase",
+      "categories": [
+        "phrase",
+        "same-POS-polysemy"
+      ],
+      "expectedPOS": "verb",
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "take off",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "koreader-dicts en-zh compilation (Wiktionary/COW/PWN3)",
+            "sourceUrl": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": null,
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:take off:verb:3",
+          "definition": "To remove.",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "To remove.",
+          "licensedChinese": "脫 /脱",
+          "sourceTerms": [],
+          "sourceOriginalChinese": "脫 /脱",
+          "sourceSensePath": "public/dictionary/v0313-t.json.gz#/entries/take off/1/senses/2",
+          "semanticGroup": "record:910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:take off:verb:3",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-t.json.gz",
+            "sha256": "28f3a387fa41083c98a66838cb4b572530e22b18b36e974acea4428df5f27de6",
+            "entryIndex": 1,
+            "senseIndex": 2,
+            "sense": {
+              "gloss": "脫 /脱",
+              "sourceSense": "To remove.",
+              "tags": [
+                "transitive"
+              ],
+              "topics": [],
+              "sourceOrder": 3,
+              "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": true,
+              "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:take off:verb:3",
+              "sourceGloss": "脫 /脱"
+            },
+            "entryMetadata": {
+              "word": "take off",
+              "pos": "verb",
+              "phonetics": [],
+              "source": "koreader-dicts en-zh compilation (Wiktionary/COW/PWN3)",
+              "sourceUrl": "https://github.com/DanielGregorini/koreader-dicts/releases",
+              "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "To remove.",
+            "sourceSynset": null,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:take off:verb:3"
+          },
+          "linkageReview": {
+            "mode": "developer-authored-context-with-literal-licensed-sense-reference",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "脫 /脱"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-019",
+      "sentence": "The lawyer has to take the initiative and look after all the proceedings of the court",
+      "sentenceOrigin": {
+        "kind": "verbatim-licensed-source-example",
+        "source": "Open English WordNet 2025 core / Princeton WordNet",
+        "sourceId": "oewn-look_after__2.39.00..",
+        "lemma": "look after",
+        "pos": "verb",
+        "definition": "keep under careful scrutiny",
+        "exampleIndex": 0,
+        "sourcePath": "public/word-details/l.json.gz#/look after/0/senses/0/examples/0",
+        "fileSha256": "4280a76c5fdc22163c57eba47958f7026826c806fe9ce7b886ae3bc6b7f49c5b",
+        "textUnmodified": true,
+        "license": "CC-BY-4.0 + Princeton WordNet attribution",
+        "url": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+        "rawSourceSense": {
+          "id": "oewn-look_after__2.39.00..",
+          "definition": "keep under careful scrutiny",
+          "tags": [
+            "transitive"
+          ],
+          "examples": [
+            {
+              "text": "The lawyer has to take the initiative and look after all the proceedings of the court"
+            }
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "derived": [],
+          "frames": [
+            "Somebody ----s somebody",
+            "Somebody ----s something"
+          ]
+        }
+      },
+      "target": "look after",
+      "targetSpan": {
+        "start": 42,
+        "end": 52
+      },
+      "lemma": "look after",
+      "category": "phrase",
+      "categories": [
+        "phrase",
+        "verb"
+      ],
+      "expectedPOS": "verb",
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "look after",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "02167435-v",
+          "sourceRecord": null,
+          "definition": "keep under careful scrutiny",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "keep under careful scrutiny",
+          "licensedChinese": "关照；照料；照管；照顾",
+          "sourceTerms": [
+            "关照",
+            "照料",
+            "照管",
+            "照顾"
+          ],
+          "sourceOriginalChinese": "关照；照料；照管；照顾",
+          "sourceSensePath": "public/dictionary/v0313-l.json.gz#/entries/look after/0/senses/0",
+          "semanticGroup": "pwn3:02167435-v",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-l.json.gz",
+            "sha256": "1cfaed4f2976b0bb29d0952408b79b32cbc56ce3335a9d31a7ec76ed01d9761e",
+            "entryIndex": 0,
+            "senseIndex": 0,
+            "sense": {
+              "gloss": "关照；照料；照管；照顾",
+              "sourceTerms": [
+                "关照",
+                "照料",
+                "照管",
+                "照顾"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "keep under careful scrutiny",
+              "sourceSynset": "02167435-v",
+              "sourceOrder": 1,
+              "taggedCount": 5,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": true
+            },
+            "entryMetadata": {
+              "word": "look after",
+              "pos": "verb",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "keep under careful scrutiny",
+            "sourceSynset": "02167435-v",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "exact-POS-and-English-definition-across-licensed-EWN-and-COW-PWN-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "关照；照料；照管；照顾"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-020",
+      "sentence": "I haven't been there since 1969.",
+      "sentenceOrigin": {
+        "kind": "verbatim-licensed-source-example",
+        "source": "Simple English Wiktionary contributors via Kaikki",
+        "sourceId": "simple:since:prep:0",
+        "lemma": "since",
+        "pos": "prep",
+        "definition": "From a particular time in the past until now or until a later time in the past.",
+        "exampleIndex": 0,
+        "sourcePath": "public/word-details/s.json.gz#/since/0/senses/0/examples/0",
+        "fileSha256": "bf2404c60383813f0df48233914d191b246c385ad7051abb06335ed6035ca55e",
+        "textUnmodified": true,
+        "license": "CC-BY-SA-4.0",
+        "url": "https://simple.wiktionary.org/wiki/since",
+        "rawSourceSense": {
+          "id": "simple:since:prep:0",
+          "definition": "From a particular time in the past until now or until a later time in the past.",
+          "tags": [],
+          "examples": [
+            {
+              "text": "I haven't been there since 1969."
+            },
+            {
+              "text": "Since you told me about it, I've been thinking a lot."
+            }
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "derived": [],
+          "frames": []
+        }
+      },
+      "target": "since",
+      "targetSpan": {
+        "start": 21,
+        "end": 26
+      },
+      "lemma": "since",
+      "category": "function-word",
+      "categories": [
+        "function-word",
+        "temporal-preposition"
+      ],
+      "expectedPOS": "prep",
+      "allowedPartsOfSpeech": [
+        "prep"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "since",
+          "pos": "prep",
+          "sourcePOS": "prep",
+          "sourceIdentity": {
+            "source": "koreader-dicts en-zh compilation (Wiktionary/COW/PWN3)",
+            "sourceUrl": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": null,
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:since:prep:1",
+          "definition": "Continuously during that period of time.",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "Continuously during that period of time.",
+          "licensedChinese": "自從 /自从, 自, 從 /从",
+          "sourceTerms": [],
+          "sourceOriginalChinese": "自從 /自从, 自, 從 /从",
+          "sourceSensePath": "public/dictionary/v0313-s.json.gz#/entries/since/1/senses/0",
+          "semanticGroup": "record:910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:since:prep:1",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-s.json.gz",
+            "sha256": "7e4131651339fba5ba00d87b101b738b27d554be73276796cbe980175809a622",
+            "entryIndex": 1,
+            "senseIndex": 0,
+            "sense": {
+              "gloss": "自從 /自从, 自, 從 /从",
+              "sourceSense": "Continuously during that period of time.",
+              "tags": [],
+              "topics": [],
+              "sourceOrder": 1,
+              "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false,
+              "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:since:prep:1",
+              "sourceGloss": "自從 /自从, 自, 從 /从"
+            },
+            "entryMetadata": {
+              "word": "since",
+              "pos": "prep",
+              "phonetics": [],
+              "source": "koreader-dicts en-zh compilation (Wiktionary/COW/PWN3)",
+              "sourceUrl": "https://github.com/DanielGregorini/koreader-dicts/releases",
+              "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "Continuously during that period of time.",
+            "sourceSynset": null,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:since:prep:1"
+          },
+          "linkageReview": {
+            "mode": "developer-context-compatibility-across-explicitly-named-licensed-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "自從 /自从, 自, 從 /从"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Sentence and bilingual reference are from different licensed records. The source example and reference definitions both explicitly describe a period from a past time; the semantic compatibility judgment is developer review, not a shared synset.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-021",
+      "sentence": "Since the hillside road is blocked, the delivery van must use the riverside bridge.",
+      "sentenceOrigin": {
+        "kind": "developer-authored-internal-validation",
+        "authorRole": "developer validation author; not independent human linguistic expert",
+        "license": "CC0-1.0 dedication for newly authored validation sentence only",
+        "textUnmodified": true,
+        "sourceRecordForMeaning": "licensed allowedSenses, not generated definitions or translations"
+      },
+      "target": "since",
+      "targetSpan": {
+        "start": 0,
+        "end": 5
+      },
+      "lemma": "since",
+      "category": "function-word",
+      "categories": [
+        "function-word",
+        "causal-conjunction"
+      ],
+      "expectedPOS": "conj",
+      "allowedPartsOfSpeech": [
+        "conj"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "since",
+          "pos": "conj",
+          "sourcePOS": "conj",
+          "sourceIdentity": {
+            "source": "koreader-dicts en-zh compilation (Wiktionary/COW/PWN3)",
+            "sourceUrl": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": null,
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:since:conj:2",
+          "definition": "Because.",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "Because.",
+          "licensedChinese": "因為 /因为, 由於 /由于",
+          "sourceTerms": [],
+          "sourceOriginalChinese": "因為 /因为, 由於 /由于",
+          "sourceSensePath": "public/dictionary/v0313-s.json.gz#/entries/since/2/senses/1",
+          "semanticGroup": "record:910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:since:conj:2",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-s.json.gz",
+            "sha256": "7e4131651339fba5ba00d87b101b738b27d554be73276796cbe980175809a622",
+            "entryIndex": 2,
+            "senseIndex": 1,
+            "sense": {
+              "gloss": "因為 /因为, 由於 /由于",
+              "sourceSense": "Because.",
+              "tags": [],
+              "topics": [],
+              "sourceOrder": 2,
+              "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false,
+              "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:since:conj:2",
+              "sourceGloss": "因為 /因为, 由於 /由于"
+            },
+            "entryMetadata": {
+              "word": "since",
+              "pos": "conj",
+              "phonetics": [],
+              "source": "koreader-dicts en-zh compilation (Wiktionary/COW/PWN3)",
+              "sourceUrl": "https://github.com/DanielGregorini/koreader-dicts/releases",
+              "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "Because.",
+            "sourceSynset": null,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:since:conj:2"
+          },
+          "linkageReview": {
+            "mode": "developer-authored-context-with-literal-licensed-sense-reference",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "因為 /因为, 由於 /由于"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Context/reference compatibility is a developer judgment. Local licensed sources can contain errors; no independent human linguistic expert certification.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-022",
+      "sentence": "This cake is for you.",
+      "sentenceOrigin": {
+        "kind": "verbatim-licensed-source-example",
+        "source": "Simple English Wiktionary contributors via Kaikki",
+        "sourceId": "simple:for:prep:0",
+        "lemma": "for",
+        "pos": "prep",
+        "definition": "For is used to show that something belongs to something else, or has a specific function.",
+        "exampleIndex": 0,
+        "sourcePath": "public/word-details/f.json.gz#/for/0/senses/0/examples/0",
+        "fileSha256": "b7363b0627ae133265c02fe056112233fd73bfeba2a09c316713af65b94670f1",
+        "textUnmodified": true,
+        "license": "CC-BY-SA-4.0",
+        "url": "https://simple.wiktionary.org/wiki/for",
+        "rawSourceSense": {
+          "id": "simple:for:prep:0",
+          "definition": "For is used to show that something belongs to something else, or has a specific function.",
+          "tags": [],
+          "examples": [
+            {
+              "text": "This cake is for you."
+            },
+            {
+              "text": "This is a net for catching fish."
+            }
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "derived": [],
+          "frames": []
+        }
+      },
+      "target": "for",
+      "targetSpan": {
+        "start": 13,
+        "end": 16
+      },
+      "lemma": "for",
+      "category": "function-word",
+      "categories": [
+        "function-word",
+        "recipient-preposition"
+      ],
+      "expectedPOS": "prep",
+      "allowedPartsOfSpeech": [
+        "prep"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "for",
+          "pos": "prep",
+          "sourcePOS": "prep",
+          "sourceIdentity": {
+            "source": "koreader-dicts en-zh compilation (Wiktionary/COW/PWN3)",
+            "sourceUrl": "https://github.com/DanielGregorini/koreader-dicts/releases",
+            "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": null,
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:for:prep:1",
+          "definition": "Directed at; intended to belong to.",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "Directed at; intended to belong to.",
+          "licensedChinese": "為了 /为了, 給 /给, 為 /为",
+          "sourceTerms": [],
+          "sourceOriginalChinese": "為了 /为了, 給 /给, 為 /为",
+          "sourceSensePath": "public/dictionary/v0313-f.json.gz#/entries/for/0/senses/0",
+          "semanticGroup": "record:910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:for:prep:1",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-f.json.gz",
+            "sha256": "3af8810e5e6f1f080784b7685d26805c87b66f35835c34a78e6dec6d8c9f0da0",
+            "entryIndex": 0,
+            "senseIndex": 0,
+            "sense": {
+              "gloss": "為了 /为了, 給 /给, 為 /为",
+              "sourceSense": "Directed at; intended to belong to.",
+              "tags": [],
+              "topics": [],
+              "sourceOrder": 1,
+              "rankingBasis": "licensed compilation source sense order, not a frequency claim",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false,
+              "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:for:prep:1",
+              "sourceGloss": "為了 /为了, 給 /给, 為 /为"
+            },
+            "entryMetadata": {
+              "word": "for",
+              "pos": "prep",
+              "phonetics": [],
+              "source": "koreader-dicts en-zh compilation (Wiktionary/COW/PWN3)",
+              "sourceUrl": "https://github.com/DanielGregorini/koreader-dicts/releases",
+              "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "Directed at; intended to belong to.",
+            "sourceSynset": null,
+            "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:for:prep:1"
+          },
+          "linkageReview": {
+            "mode": "developer-context-compatibility-across-explicitly-named-licensed-records",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "為了 /为了, 給 /给, 為 /为"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "referenceStatus": "developer-source-backed-reference",
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "no-known-dispute-within-explicit-context",
+      "contextDecisionExpectation": "licensed-context-compatible-sense",
+      "uncertainty": "Sentence and bilingual reference are from different licensed records. The source describes belonging/function; the selected bilingual record explicitly describes direction/intended ownership. Their compatibility is developer review, not a shared source sense ID.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-023",
+      "sentence": "For a few quiet minutes, we waited near the bank.",
+      "sentenceOrigin": {
+        "kind": "developer-authored-internal-validation",
+        "authorRole": "developer validation author; not independent human linguistic expert",
+        "license": "CC0-1.0 dedication for newly authored validation sentence only",
+        "textUnmodified": true,
+        "sourceRecordForMeaning": "licensed allowedSenses, not generated definitions or translations"
+      },
+      "target": "bank",
+      "targetSpan": {
+        "start": 44,
+        "end": 48
+      },
+      "lemma": "bank",
+      "category": "same-POS-polysemy",
+      "categories": [
+        "same-POS-polysemy",
+        "ambiguity"
+      ],
+      "expectedPOS": "noun",
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "bank",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "09213565-n",
+          "sourceRecord": null,
+          "definition": "sloping land (especially the slope beside a body of water)",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "sloping land (especially the slope beside a body of water)",
+          "licensedChinese": "岸；河边",
+          "sourceTerms": [
+            "岸",
+            "河边"
+          ],
+          "sourceOriginalChinese": "岸；河边",
+          "sourceSensePath": "public/dictionary/v0313-b.json.gz#/entries/bank/0/senses/0",
+          "semanticGroup": "pwn3:09213565-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-b.json.gz",
+            "sha256": "342b8537fc8907714ed55ce80b716e6c7f0ca8bb44a5e4ad1598486537d72d6f",
+            "entryIndex": 0,
+            "senseIndex": 0,
+            "sense": {
+              "gloss": "岸；河边",
+              "sourceTerms": [
+                "岸",
+                "河边"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "sloping land (especially the slope beside a body of water)",
+              "sourceSynset": "09213565-n",
+              "sourceOrder": 1,
+              "taggedCount": 25,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "bank",
+              "pos": "noun",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "sloping land (especially the slope beside a body of water)",
+            "sourceSynset": "09213565-n",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "developer-authored-context-with-literal-licensed-sense-reference",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        },
+        {
+          "lemma": "bank",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "02787772-n",
+          "sourceRecord": null,
+          "definition": "a building in which the business of banking transacted",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "a building in which the business of banking transacted",
+          "licensedChinese": "银行大厦",
+          "sourceTerms": [
+            "银行大厦"
+          ],
+          "sourceOriginalChinese": "银行大厦",
+          "sourceSensePath": "public/dictionary/v0313-b.json.gz#/entries/bank/0/senses/4",
+          "semanticGroup": "pwn3:02787772-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-b.json.gz",
+            "sha256": "342b8537fc8907714ed55ce80b716e6c7f0ca8bb44a5e4ad1598486537d72d6f",
+            "entryIndex": 0,
+            "senseIndex": 4,
+            "sense": {
+              "gloss": "银行大厦",
+              "sourceTerms": [
+                "银行大厦"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "a building in which the business of banking transacted",
+              "sourceSynset": "02787772-n",
+              "sourceOrder": 9,
+              "taggedCount": 0,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "bank",
+              "pos": "noun",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "a building in which the business of banking transacted",
+            "sourceSynset": "02787772-n",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "developer-authored-context-with-literal-licensed-sense-reference",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        },
+        {
+          "lemma": "bank",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "08420278-n",
+          "sourceRecord": null,
+          "definition": "a financial institution that accepts deposits and channels the money into lending activities",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "a financial institution that accepts deposits and channels the money into lending activities",
+          "licensedChinese": "存放款金融机构；银行",
+          "sourceTerms": [
+            "存放款金融机构",
+            "银行"
+          ],
+          "sourceOriginalChinese": "存放款金融机构；银行",
+          "sourceSensePath": "public/dictionary/v0313-b.json.gz#/entries/bank/0/senses/1",
+          "semanticGroup": "pwn3:08420278-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-b.json.gz",
+            "sha256": "342b8537fc8907714ed55ce80b716e6c7f0ca8bb44a5e4ad1598486537d72d6f",
+            "entryIndex": 0,
+            "senseIndex": 1,
+            "sense": {
+              "gloss": "存放款金融机构；银行",
+              "sourceTerms": [
+                "存放款金融机构",
+                "银行"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "a financial institution that accepts deposits and channels the money into lending activities",
+              "sourceSynset": "08420278-n",
+              "sourceOrder": 2,
+              "taggedCount": 20,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "bank",
+              "pos": "noun",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "a financial institution that accepts deposits and channels the money into lending activities",
+            "sourceSynset": "08420278-n",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "developer-authored-context-with-literal-licensed-sense-reference",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "岸；河边",
+        "银行大厦",
+        "存放款金融机构；银行"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": false,
+      "referenceStatus": "reference-review-required",
+      "ambiguityStatus": "same-POS-ambiguity; preserve supported alternatives",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "pending-context-ambiguity",
+      "contextDecisionExpectation": "preserve-supported-alternatives-or-unknown",
+      "uncertainty": "The isolated sentence does not identify a river bank, a bank building, or a financial institution. Listed alternatives are representative; no unique Chinese first gloss is checkable.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    },
+    {
+      "id": "V0356-024",
+      "sentence": "When I saw it yesterday, the bag looked light.",
+      "sentenceOrigin": {
+        "kind": "developer-authored-internal-validation",
+        "authorRole": "developer validation author; not independent human linguistic expert",
+        "license": "CC0-1.0 dedication for newly authored validation sentence only",
+        "textUnmodified": true,
+        "sourceRecordForMeaning": "licensed allowedSenses, not generated definitions or translations"
+      },
+      "target": "light",
+      "targetSpan": {
+        "start": 40,
+        "end": 45
+      },
+      "lemma": "light",
+      "category": "same-POS-polysemy",
+      "categories": [
+        "same-POS-polysemy",
+        "ambiguity"
+      ],
+      "expectedPOS": "adj",
+      "allowedPartsOfSpeech": [
+        "adj"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "light",
+          "pos": "adj",
+          "sourcePOS": "adj",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "01186408-a",
+          "sourceRecord": null,
+          "definition": "of comparatively little physical weight or density",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "of comparatively little physical weight or density",
+          "licensedChinese": "不重的；轻的",
+          "sourceTerms": [
+            "不重+的",
+            "轻+的"
+          ],
+          "sourceOriginalChinese": "不重的；轻的",
+          "sourceSensePath": "public/dictionary/v0313-l.json.gz#/entries/light/0/senses/0",
+          "semanticGroup": "pwn3:01186408-a",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-l.json.gz",
+            "sha256": "1cfaed4f2976b0bb29d0952408b79b32cbc56ce3335a9d31a7ec76ed01d9761e",
+            "entryIndex": 0,
+            "senseIndex": 0,
+            "sense": {
+              "gloss": "不重的；轻的",
+              "sourceTerms": [
+                "不重+的",
+                "轻+的"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "of comparatively little physical weight or density",
+              "sourceSynset": "01186408-a",
+              "sourceOrder": 1,
+              "taggedCount": 14,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "light",
+              "pos": "adj",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "of comparatively little physical weight or density",
+            "sourceSynset": "01186408-a",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "developer-authored-context-with-literal-licensed-sense-reference",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        },
+        {
+          "lemma": "light",
+          "pos": "adj",
+          "sourcePOS": "adj",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "00408660-a",
+          "sourceRecord": null,
+          "definition": "(used of color) having a relatively small amount of coloring agent",
+          "definitionOrigin": "literal licensed dictionary sourceSense",
+          "sourceOriginalEnglishDefinition": "(used of color) having a relatively small amount of coloring agent",
+          "licensedChinese": "颜色浅的",
+          "sourceTerms": [
+            "颜色浅+的"
+          ],
+          "sourceOriginalChinese": "颜色浅的",
+          "sourceSensePath": "public/dictionary/v0313-l.json.gz#/entries/light/0/senses/1",
+          "semanticGroup": "pwn3:00408660-a",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "licenseRecord": "WordNet-COW-and-PWN3",
+          "rawRecordEvidence": {
+            "path": "public/dictionary/v0313-l.json.gz",
+            "sha256": "1cfaed4f2976b0bb29d0952408b79b32cbc56ce3335a9d31a7ec76ed01d9761e",
+            "entryIndex": 0,
+            "senseIndex": 1,
+            "sense": {
+              "gloss": "颜色浅的",
+              "sourceTerms": [
+                "颜色浅+的"
+              ],
+              "tags": [],
+              "topics": [],
+              "sourceSense": "(used of color) having a relatively small amount of coloring agent",
+              "sourceSynset": "00408660-a",
+              "sourceOrder": 2,
+              "taggedCount": 9,
+              "rankingBasis": "Princeton WordNet 3.0 lexical sense order and tagged-corpus Count",
+              "reviewStatus": "source-linked-not-independently-reviewed",
+              "isPhrase": false
+            },
+            "entryMetadata": {
+              "word": "light",
+              "pos": "adj",
+              "phonetics": [],
+              "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+              "sourceUrl": "https://omwn.org/omw1.html",
+              "license": "WordNet-COW-and-PWN3"
+            }
+          },
+          "englishEvidence": {
+            "kind": "literal-licensed-source-definition",
+            "text": "(used of color) having a relatively small amount of coloring agent",
+            "sourceSynset": "00408660-a",
+            "sourceRecord": null
+          },
+          "linkageReview": {
+            "mode": "developer-authored-context-with-literal-licensed-sense-reference",
+            "reviewerRole": "developer internal validation; not human linguistic expert",
+            "definitionOrTranslationInvented": false
+          }
+        }
+      ],
+      "reasonableChinese": [
+        "不重的；轻的",
+        "颜色浅的"
+      ],
+      "reliableReference": true,
+      "firstGlossCheckable": false,
+      "referenceStatus": "reference-review-required",
+      "ambiguityStatus": "same-POS-ambiguity; preserve supported alternatives",
+      "manualReviewStatus": "developer-source-backed; not independent human linguistic expert certification",
+      "disputeStatus": "pending-context-ambiguity",
+      "contextDecisionExpectation": "preserve-supported-alternatives-or-unknown",
+      "uncertainty": "The isolated sentence permits at least low weight and pale color. Listed alternatives are representative; no unique Chinese first gloss is checkable.",
+      "allowedAlternativesPolicy": "Same-source exact-definition and POS equivalents may be accepted after source audit; pending cases must not be forced to a unique first gloss."
+    }
+  ]
+}

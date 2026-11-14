@@ -1,0 +1,66 @@
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0349-source-quality.test.js (9 tests | 4 failed) 49ms
+   × moves attested lateral flat morphology out of ordinary core without losing it 8ms
+   × quarantines only the sharp-object / musical-sign mismatch and preserves the actual musical sense 4ms
+   × separates environment atmosphere from physical air mass while retaining both concepts 1ms
+   × keeps sudden perception distinct from physical capture for the inflected caught lookup 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0349-source-quality.test.js > moves attested lateral flat morphology out of ordinary core without losing it
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/v0349-source-quality.test.js:4:290
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/v0349-source-quality.test.js > quarantines only the sharp-object / musical-sign mismatch and preserves the actual musical sense
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/v0349-source-quality.test.js:5:232
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/v0349-source-quality.test.js > separates environment atmosphere from physical air mass while retaining both concepts
+AssertionError: expected '周围环境；大气；大气圈；大气层；气氛' to be '周围环境；气氛' // Object.is equality
+
+Expected: "周围环境；气氛"
+Received: "周围环境；大气；大气圈；大气层；气氛"
+
+ ❯ tests/v0349-source-quality.test.js:6:225
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/v0349-source-quality.test.js > keeps sudden perception distinct from physical capture for the inflected caught lookup
+AssertionError: expected '了解；发觉；抓住' to be '发觉；察觉到' // Object.is equality
+
+Expected: "发觉；察觉到"
+Received: "了解；发觉；抓住"
+
+ ❯ tests/v0349-source-quality.test.js:7:231
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 5 passed (9)
+   Start at  10:12:38
+   Duration  222ms (transform 86ms, setup 0ms, import 114ms, tests 49ms, environment 0ms)

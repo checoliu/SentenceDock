@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {createServer} from 'vite';
 import {queries} from './lib/v0316-query.mjs';
 const root=process.argv[2];assert.ok(root);
+const reviewChanges=new Set((process.env.SD_QA_REVIEW_CHANGES??'').split(',').filter(Boolean));
 const old60=JSON.parse(await readFile('docs/v0346/independent-gold.json')).items;
 const fresh=JSON.parse(await readFile('docs/v0342/independent-gold.json')).items;
 const gold=JSON.parse(await readFile('docs/v0338/independent-60.json')).rows;
@@ -28,7 +29,7 @@ try{
   }
  }
  for(const set of Object.keys(sets))for(const[i,r]of out.sets.after[set].entries()){
-  const b=out.sets.before[set][i];assert.equal(r.id,b.id);assert.deepEqual(r.invariants,b.invariants,set+' '+r.id+' immutable facts');
+  const b=out.sets.before[set][i];assert.equal(r.id,b.id);const aFacts={...r.invariants},bFacts={...b.invariants};if(reviewChanges.has(r.word)){delete aFacts.review;delete bFacts.review;}assert.deepEqual(aFacts,bFacts,set+' '+r.id+' immutable facts');
   if(b.match?.senseMatched)assert.ok(r.match?.senseMatched&&r.first.id===b.first.id,set+' '+r.id+' existing confirmed sense');
   if(b.match?.reading?.status==='matched')assert.deepEqual(r.match?.reading,b.match.reading,set+' '+r.id+' confirmed reading');
   assert.deepEqual(r.routes,b.routes,set+' '+r.id+' original phoneme route');

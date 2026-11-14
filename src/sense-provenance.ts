@@ -27,7 +27,7 @@ export function senseProvenance(records:SourceRecord[],surfaceForm:string,projec
    sourceEntryId:null,sourceSenseId:null,extractedRecordId:record.sourceRecord??null,sourceRecordIdentity:record.identity,sourceReference:record.sourceId,
    englishDefinition:record.sourceSense??null,englishDefinitionSource:record.sourceSense?contentProvenance:null,chineseMeaningSource:contentProvenance,contentProvenance,verificationReference,
    usageRestriction:{tags:record.tags,topics:record.topics},region:record.tags.filter(t=>['US','UK','GB','British','American','Australia','Canada'].includes(t)),
-   verificationStatus:{identity,partOfSpeech:mismatch?'conflicting' as const:'unverified' as const,translation:correction?'partiallyVerified' as const:'unverified' as const,ipa:'unverified' as const,context:'unverified' as const},
+   verificationStatus:{identity,partOfSpeech:mismatch?'conflicting' as const:'unverified' as const,translation:correction?.displayTier==='review'?'conflicting' as const:correction?'partiallyVerified' as const:'unverified' as const,ipa:'unverified' as const,context:'unverified' as const},
    licenseStatus:sourceLicenseStatus(record.sourceId,record.license),contextEvidence:[],displayMeaning:sense?.gloss??record.gloss,
    editorialDerivation:correction?{id:correction.id,reason:correction.correctionReason,originalMeaning:correction.originalMeaning}:null};
  });

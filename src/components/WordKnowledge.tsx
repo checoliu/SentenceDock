@@ -1,3 +1,4 @@
+import{dictionaryReferences}from'../dictionary-references';
 import {useId,useRef,useState} from 'react';
 import {Icon} from './Icon';
 import {DisclosureSummary} from './DisclosureSummary';
@@ -271,7 +272,7 @@ export function ExtendedLearning({ details,onPhrase,showProvenance=true,inline=f
   );
 }
 export function DictionarySources({ word }: { word: string }) {
-  const encoded = encodeURIComponent(word);
+  const encoded = encodeURIComponent(word),references=dictionaryReferences(word);
   return (
     <details className="knowledge-section dictionary-sources">
       <DisclosureSummary>词典出处与版权</DisclosureSummary>
@@ -289,35 +290,36 @@ export function DictionarySources({ word }: { word: string }) {
       <a href="/dictionary/reliable-zh-v0353.json" target="_blank" rel="noreferrer">原文中文补充、版本与逐条归属（CC BY-SA 4.0）</a>
       {word.trim()&&<div className="dictionary-links">
         <a
-          href={`https://zh.wiktionary.org/wiki/${encoded}`}
+          href={`https://zh.wiktionary.org/wiki/Special:Search?search=${encoded}`}
           target="_blank"
           rel="noreferrer"
         >
-          维基词典
+          维基词典检索
         </a>
         <a
-          href={`https://simple.wiktionary.org/wiki/${encoded}`}
+          href={`https://simple.wiktionary.org/wiki/Special:Search?search=${encoded}`}
           target="_blank"
           rel="noreferrer"
         >
-          Simple Wiktionary
+          Simple Wiktionary 检索
         </a>
         <a
-          href={`https://www.oxfordlearnersdictionaries.com/definition/english/${encoded}`}
+          href="https://www.oxfordlearnersdictionaries.com/"
           target="_blank"
           rel="noreferrer"
         >
-          牛津官方查询 <Icon name="arrow" size={13}/>
+          牛津查询首页（需联网） <Icon name="arrow" size={13}/>
         </a>
         <a
-          href={`https://dictionary.cambridge.org/dictionary/english/${encoded}`}
+          href={references.cambridge.url}
           target="_blank"
           rel="noreferrer"
         >
-          剑桥官方查询 <Icon name="arrow" size={13}/>
+          剑桥查询入口（需联网） <Icon name="arrow" size={13}/>
         </a>
+        <a href={references.youdao.url} target="_blank" rel="noreferrer">有道查询首页（需联网） <Icon name="arrow" size={13}/></a>
       </div>}
-      <p>IPA 地区与来源随各词条保存；相同音标不表示共用声线。外部查询仅在点击后联网；不读取商业词典正文或音频。</p>
+      <p>IPA 地区与来源随各词条保存；相同音标不表示共用声线。外部入口仅在点击后联网。未核实具体词条时打开查询首页，需手动输入单词；不读取或缓存商业词典正文和音频。</p>
     </details>
   );
 }

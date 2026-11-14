@@ -254,7 +254,7 @@ export function WordEditor({
             <label className="field-label" htmlFor="mastery">掌握状态</label><select id="mastery" value={status} onChange={e=>setStatus(e.target.value as Mastery)}>{Object.entries(STATUS_LABELS).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select>
             {differentSource&&<label className="source-adoption"><input type="checkbox" checked={adoptSource} onChange={e=>setAdoptSource(e.target.checked)}/>将收藏来源更新为当前句子</label>}
           </details>
-          <button type="button" className="text-button sources-entry" onClick={()=>openLearningSources({selection,citation:dictionarySource,dictionaryReview:result?{result,precision:model.precision}:undefined,unscopedIPA:[...new Set(result?.entries.filter(e=>normalizeWord(e.word)===normalizeWord(selection.word)).flatMap(e=>e.phonetics)??[])],details:learningDetails,savedSentence:existing?.sentence,savedTitle:existing?.sourceTitle})}><Icon name="info" size={15}/>查看资料与来源</button>
+          <button type="button" className="text-button sources-entry" onClick={()=>openLearningSources({selection,citation:dictionarySource,dictionaryReview:result?{result,precision:model.precision,evidence:model.senseEvidence,selection:model.contextSelection}:undefined,unscopedIPA:[...new Set(result?.entries.filter(e=>normalizeWord(e.word)===normalizeWord(selection.word)).flatMap(e=>e.phonetics)??[])],details:learningDetails,savedSentence:existing?.sentence,savedTitle:existing?.sourceTitle})}><Icon name="info" size={15}/>查看资料与来源</button>
           </div>
         </details>
       </div>

@@ -1,0 +1,472 @@
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0351-provenance-ui.test.jsx (4 tests | 3 failed) 148ms
+   × uses the verified generic query entry rather than inventing a commercial word page for unknown forms 80ms
+   × retains an actually indexed Cambridge entry with an explicit network-only label 15ms
+   × shows actual content origin separately from limited editorial verification 45ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0351-provenance-ui.test.jsx > uses the verified generic query entry rather than inventing a commercial word page for unknown forms
+AssertionError: expected 'https://dictionary.cambridge.org/dict…' to be 'https://dictionary.cambridge.org/zhs/' // Object.is equality
+
+Expected: "https://dictionary.cambridge.org/zhs/"
+Received: "https://dictionary.cambridge.org/dictionary/english/neververifiedword's"
+
+ ❯ tests/v0351-provenance-ui.test.jsx:4:218
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/v0351-provenance-ui.test.jsx > retains an actually indexed Cambridge entry with an explicit network-only label
+AssertionError: expected '剑桥官方查询 ' to contain '需联网'
+
+Expected: "需联网"
+Received: "剑桥官方查询 "
+
+ ❯ tests/v0351-provenance-ui.test.jsx:5:279
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/v0351-provenance-ui.test.jsx > shows actual content origin separately from limited editorial verification
+TestingLibraryElementError: Unable to find an element with the role "region" and name "当前首项证据"
+
+Here are the available roles:
+
+  article:
+
+  Name "资料与来源":
+  [36m<article[39m
+    [33maria-label[39m=[32m"资料与来源"[39m
+    [33mclass[39m=[32m"data-card learning-sources"[39m
+    [33mid[39m=[32m"learning-sources"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "资料与来源":
+  [36m<h2 />[39m
+
+  Name "atmosphere":
+  [36m<h3 />[39m
+
+  Name "项目校对译文":
+  [36m<h4 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mlang[39m=[32m"en"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mlang[39m=[32m"en"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "当前词条来源":
+  [36m<section[39m
+    [33maria-label[39m=[32m"当前词条来源"[39m
+  [36m/>[39m
+
+  Name "项目校对译文":
+  [36m<section[39m
+    [33maria-label[39m=[32m"项目校对译文"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  [36m<details[39m
+    [33mclass[39m=[32m"source-meaning-records"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<details />[39m
+
+  Name "":
+  [36m<details[39m
+    [33mclass[39m=[32m"knowledge-section dictionary-sources"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ul />[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "词义来源":
+  [36m<a[39m
+    [33mhref[39m=[32m"https://github.com/DanielGregorini/koreader-dicts/releases"[39m
+    [33mrel[39m=[32m"noreferrer"[39m
+    [33mtarget[39m=[32m"_blank"[39m
+  [36m/>[39m
+
+  Name "词义来源":
+  [36m<a[39m
+    [33mhref[39m=[32m"https://omwn.org/omw1.html"[39m
+    [33mrel[39m=[32m"noreferrer"[39m
+    [33mtarget[39m=[32m"_blank"[39m
+  [36m/>[39m
+
+  Name "扩展词库许可与来源":
+  [36m<a[39m
+    [33mhref[39m=[32m"/word-details/NOTICE.md"[39m
+    [33mrel[39m=[32m"noreferrer"[39m
+    [33mtarget[39m=[32m"_blank"[39m
+  [36m/>[39m
+
+  Name "中文词库许可与来源":
+  [36m<a[39m
+    [33mhref[39m=[32m"/dictionary/NOTICE.md"[39m
+    [33mrel[39m=[32m"noreferrer"[39m
+    [33mtarget[39m=[32m"_blank"[39m
+  [36m/>[39m
+
+  Name "原文中文补充、版本与逐条归属（CC BY-SA 4.0）":
+  [36m<a[39m
+    [33mhref[39m=[32m"/dictionary/reliable-zh-v0353.json"[39m
+    [33mrel[39m=[32m"noreferrer"[39m
+    [33mtarget[39m=[32m"_blank"[39m
+  [36m/>[39m
+
+  Name "维基词典":
+  [36m<a[39m
+    [33mhref[39m=[32m"https://zh.wiktionary.org/wiki/atmosphere"[39m
+    [33mrel[39m=[32m"noreferrer"[39m
+    [33mtarget[39m=[32m"_blank"[39m
+  [36m/>[39m
+
+  Name "Simple Wiktionary":
+  [36m<a[39m
+    [33mhref[39m=[32m"https://simple.wiktionary.org/wiki/atmosphere"[39m
+    [33mrel[39m=[32m"noreferrer"[39m
+    [33mtarget[39m=[32m"_blank"[39m
+  [36m/>[39m
+
+  Name "牛津官方查询":
+  [36m<a[39m
+    [33mhref[39m=[32m"https://www.oxfordlearnersdictionaries.com/definition/english/atmosphere"[39m
+    [33mrel[39m=[32m"noreferrer"[39m
+    [33mtarget[39m=[32m"_blank"[39m
+  [36m/>[39m
+
+  Name "剑桥官方查询":
+  [36m<a[39m
+    [33mhref[39m=[32m"https://dictionary.cambridge.org/dictionary/english/atmosphere"[39m
+    [33mrel[39m=[32m"noreferrer"[39m
+    [33mtarget[39m=[32m"_blank"[39m
+  [36m/>[39m
+
+  Name "中文索引版本":
+  [36m<a[39m
+    [33mhref[39m=[32m"/dictionary/manifest.json"[39m
+    [33mrel[39m=[32m"noreferrer"[39m
+    [33mtarget[39m=[32m"_blank"[39m
+  [36m/>[39m
+
+  Name "扩展索引版本":
+  [36m<a[39m
+    [33mhref[39m=[32m"/word-details/manifest.json"[39m
+    [33mrel[39m=[32m"noreferrer"[39m
+    [33mtarget[39m=[32m"_blank"[39m
+  [36m/>[39m
+
+  Name "React 许可":
+  [36m<a[39m
+    [33mhref[39m=[32m"/licenses/hugeicons-react-MIT.txt"[39m
+    [33mrel[39m=[32m"noreferrer"[39m
+    [33mtarget[39m=[32m"_blank"[39m
+  [36m/>[39m
+
+  Name "图标许可":
+  [36m<a[39m
+    [33mhref[39m=[32m"/licenses/hugeicons-core-free-icons-MIT.txt"[39m
+    [33mrel[39m=[32m"noreferrer"[39m
+    [33mtarget[39m=[32m"_blank"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<article[39m
+      [33maria-label[39m=[32m"资料与来源"[39m
+      [33mclass[39m=[32m"data-card learning-sources"[39m
+      [33mid[39m=[32m"learning-sources"[39m
+      [33mtabindex[39m=[32m"-1"[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0m资料与来源[0m
+      [36m</h2>[39m
+      [36m<p>[39m
+        [0m中文、英文释义和音标使用本机词库，手动笔记独立保存。商业词典仅提供官方查询入口。[0m
+      [36m</p>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"当前词条来源"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0matmosphere[0m
+        [36m</h3>[39m
+        [36m<dl>[39m
+          [36m<dt>[39m
+            [0m来源标题[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0m测试[0m
+          [36m</dd>[39m
+          [36m<dt>[39m
+            [0m来源句子[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mThe satellite measured the atmosphere.[0m
+          [36m</dd>[39m
+          [36m<dt>[39m
+            [0m中文词典记录[0m
+          [36m</dt>[39m
+          [36m<dd />[39m
+        [36m</dl>[39m
+        [36m<details[39m
+          [33mclass[39m=[32m"source-meaning-records"[39m
+        [36m>[39m
+          [36m<summary[39m
+            [33mclass[39m=[32m"disclosure-summary "[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"disclosure-label"[39m
+            [36m>[39m
+              [0m中文源义与审核记录[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"disclosure-chevron"[39m
+              [33mcolor[39m=[32m"currentColor"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"16"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-width[39m=[32m"1.6"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"16"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</summary>[39m
+          [36m<p>[39m
+            [0m以下为查询来源资料，不等同已确认的常用释义。未核实部分不进入默认释义；原始标签仅供核对。[0m
+          [36m</p>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"项目校对译文"[39m
+          [36m>[39m
+            [36m<h4>[39m
+              [0m项目校对译文[0m
+            [36m</h4>[39m
+            [36m<p>[39m
+              [0m译文依据下列英文定义。原始中文和数据许可仍可核对。[0m
+            [36m</p>[39m
+            [36m<ul>[39m
+              [36m<li>[39m
+                [36m<p>[39m
+                  [0m周围环境；气氛[0m
+                [36m</p>[39m
+                [36m<p[39m
+                  [33mlang[39m=[32m"en"[39m
+                [36m>[39m
+                  [0ma particular environment or surrounding influence[0m
+                [36m</p>[39m
+                [36m<p>[39m
+                  [0m原译 [0m
+                  [0m周围环境, 大气圈, 大气层, 气氛, 大气[0m
+                  [0m · [0m
+                  [36m<a[39m
+                    [33mhref[39m=[32m"https://github.com/DanielGregorini/koreader-dicts/releases"[39m
+                    [33mrel[39m=[32m"noreferrer"[39m
+                    [33mtarget[39m=[32m"_blank"[39m
+                  [36m>[39m
+                    [0m词义来源[0m
+                  [36m</a>[39m
+                [36m</p>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<p>[39m
+                  [0m周围环境；气氛[0m
+                [36m</p>[39m
+                [36m<p[39m
+                  [33mlang[39m=[32m"en"[39m
+                [36m>[39m
+                  [0ma particular environment or surrounding influence[0m
+                [36m</p>[39m
+                [36m<p>[39m
+                  [0m原译 [0m
+                  [0m周围环境；大气；大气圈；大气层；气氛[0m
+                  [0m · [0m
+                  [36m<a[39m
+                    [33mhref[39m=[32m"https://omwn.org/omw1.html"[39m
+                    [33mrel[39m=[32m"noreferrer"[39m
+                    [33mtarget[39m=[32m"_blank"[39m
+                  [36m>[39m
+                    [0m词义来源[0m
+                  [36m</a>[39m
+                [36m</p>[39m
+              [36m</li>[39m
+            [36m</ul>[39m
+          [36m</section>[39m
+          [36m<details>[39m
+            [36m<summary[39m
+              [33mclass[39m=[32m"disclosure-summary "[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"disclosure-label"[39m
+              [36m>[39m
+                [0m全部中文查询记录（含来源）[0m
+              [36m</span>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"disclosure-chevron"[39m
+                [33mcolor[39m=[32m"currentColor"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mfocusable[39m=[32m"false"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-width[39m=[32m"1.6"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"1.6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</summary>[39m
+            [36m<pre[39m
+              [33mstyle[39m=[32m"white-space: pre-wrap; overflow-wrap: anywhere;"[39m
+            [36m>[39m
+              [0m[
+  {
+    "word": "atmosphere",
+    "pos": "noun",
+    "phonetics": [],
+    "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+    "sourceUrl": "https://omwn.org/omw1.html",
+    "license": "WordNet-COW-and-PWN3",
+    "senses": [
+      {
+        "gloss": "周围环境；大气；大气圈；大气层；气氛",
+        "sourceTerms": [
+          "周围环境",
+          "大气",
+          "大气圈",
+          "大气层",
+          "气氛"
+        ],
+        "tags": [],
+        "topics": [],
+        "sourceSense": "a particular environment or surrounding influence",
+        "sourceSynset": "14524849-n",
+        "sourceOrder": 1,
+       ...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/v0351-provenance-ui.test.jsx:6:527
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  10:45:31
+   Duration  952ms (transform 144ms, setup 0ms, import 602ms, tests 148ms, environment 152ms)

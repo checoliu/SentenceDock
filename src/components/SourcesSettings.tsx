@@ -5,6 +5,9 @@ import type {SenseCorrection} from '../sense-corrections';
 import type {LearningSourcesContext} from '../learning-sources';
 export function SourcesSettings({context}:{context:LearningSourcesContext|null}){
  const precision=context?.dictionaryReview?.precision;
+ const firstIdentities=new Set(precision?.core[0]?.concepts[0]?.senses.map(s=>s.sourceIdentity));
+ const firstEvidence=context?.dictionaryReview?.evidence?.filter(e=>firstIdentities.has(e.sourceRecordIdentity))??[];
+ const statusLabel={verified:'已核验',partiallyVerified:'部分核验',unverified:'未核验',conflicting:'来源冲突',unresolved:'关联待核对',notLicensed:'未获授权'};
  const corrections=new Map<string,Extract<SenseCorrection,{reviewMethod:string}>>();
  if(precision)for(const group of [...precision.core,...precision.common,...precision.special])for(const sense of group.senses){
   const correction=sense.sourceCorrection;
@@ -15,6 +18,8 @@ export function SourcesSettings({context}:{context:LearningSourcesContext|null})
   <p>中文、英文释义和音标使用本机词库，手动笔记独立保存。商业词典仅提供官方查询入口。</p>
   {context&&<section aria-label="当前词条来源"><h3>{context.selection.word}</h3><dl><dt>来源标题</dt><dd>{context.selection.sourceTitle||'未填写'}</dd><dt>来源句子</dt><dd>{context.selection.sentence||'未填写'}</dd>{context.savedSentence!==undefined&&(context.savedSentence!==context.selection.sentence||context.savedTitle!==context.selection.sourceTitle)&&<><dt>收藏关联</dt><dd>{context.savedTitle}<blockquote>{context.savedSentence}</blockquote></dd></>}<dt>中文词典记录</dt><dd>{context.citation}</dd></dl>
    {context.dictionaryReview&&<details className="source-meaning-records"><DisclosureSummary>中文源义与审核记录</DisclosureSummary><p>以下为查询来源资料，不等同已确认的常用释义。未核实部分不进入默认释义；原始标签仅供核对。</p>
+    {context.dictionaryReview.selection&&<p>本句选义：{({confirmed:'来源支持的确认',candidate:'候选，未确定唯一义',insufficientEvidence:'证据不足',sourceConflict:'来源冲突，待核对',missingSense:'暂无可用中文候选'})[context.dictionaryReview.selection.status]}</p>}
+    {firstEvidence.length>0&&<section aria-label="当前首项证据"><h4>当前首项证据</h4><p>内容来源与项目核验分别记录；英美音标须分别核对。默认首义不等于已确认本句词义。</p><ul>{firstEvidence.map(e=><li key={e.sourceRecordIdentity}><p>内容来源：<a href={e.contentProvenance.source} target="_blank" rel="noreferrer">原始词典记录</a> · {e.contentProvenance.license}</p><p>中文：{e.displayMeaning} · {statusLabel[e.verificationStatus.translation]}</p>{e.englishDefinition&&<p lang="en">{e.englishDefinition}</p>}{e.senseKey.kind==='synset'&&<small>PWN3 概念：{e.senseKey.value}（不是外部词典细义 ID）</small>}{e.editorialDerivation&&<p>项目定义校对：{e.editorialDerivation.reason}</p>}{e.verificationReference.length>0&&<p>核验参考：{e.verificationReference.map((r,i)=><a key={r.url+String(i)} href={r.url} target="_blank" rel="noreferrer">原定义核对{String(i+1)} </a>)}（仅对应本条范围，不代表整词认证）</p>}</li>)}</ul></section>}
     {context.dictionaryReview.precision.review.length>0&&<section aria-label="待核对词义"><h4>待核对（不作为确认释义）</h4>{context.dictionaryReview.precision.review.map(c=><div key={c.id}><p>{c.text}</p><small>{c.reason}</small></div>)}</section>}
     {corrections.size>0&&<section aria-label="项目校对译文"><h4>项目校对译文</h4><p>译文依据下列英文定义。原始中文和数据许可仍可核对。</p>
       <ul>{[...corrections.values()].map(c=><li key={c.id}><p>{c.correctedMeaning}</p><p lang="en">{c.sourceDefinition}</p><p>原译 {c.originalMeaning} · <a href={c.sourceId} target="_blank" rel="noreferrer">词义来源</a></p></li>)}</ul>

@@ -108,7 +108,7 @@ export function boundedSyntax(word:string,prefix:string,suffix:string,forms:{roo
   const tail=after[0];if(nounPhrase(subject,true)&&(!tail||preps.has(tail)||['when','while','that'].includes(tail)))return proof('adj','copular-predicate');
  }
  // A bare command needs its object; bare fragments remain untouched.
- if(!before.length&&((bits&BASE)!==0||forms.length===0)&&verbRemainder(after)&&after.length>0&&(determiners.has(after[0])||objects.has(after[0])||atom(after[0]))&&!modals.has(key))return proof('verb','bare-object-command');
+ if((!before.length||before.length===1&&before[0]==='please'&&!/[;:\n]/.test(suffix))&&((bits&BASE)!==0||forms.length===0)&&verbRemainder(after)&&after.length>0&&(determiners.has(after[0])||objects.has(after[0])||atom(after[0]))&&!modals.has(key))return proof('verb',before.length?'polite-object-command':'bare-object-command');
  // Only explicitly attested finite forms may follow a lexical NP subject.
  if(nounPhrase(before,true)&&verbRemainder(after)&&((bits&(PAST|THIRD))!==0||form('past')||form('third-person')))return proof('verb','attested-finite-NP-predicate');
  return undefined;

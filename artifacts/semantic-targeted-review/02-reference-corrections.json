@@ -1,0 +1,764 @@
+{
+  "roleCorrection": "Legacy expected is an application snapshot, not semantic gold. New exports explicitly normalize applicationSnapshot/semanticReference/legacyVerdict. Old audit and reviewer verdicts remain untouched.",
+  "suspectedMisreports": 7,
+  "proposals": [
+    {
+      "caseId": "6ca3f36cfd7529ae29668c6e90cd3ae15fc07fd4e047b6d28cf8187499748df1",
+      "referenceCaseIds": [
+        "I070"
+      ],
+      "finding": "Ability wording can be acceptable Chinese for permitted access; permission specificity/source granularity still requires review.",
+      "recommendedAction": "Separate lexical adequacy from strict source-sense fit; NEEDS_HUMAN_REVIEW, do not flip historical verdict",
+      "evidence": [
+        {
+          "file": "docs/v0338/independent-60.json",
+          "arrayIndex": 69,
+          "reference": {
+            "id": "I070",
+            "sentence": "The written rules say visitors can enter the garden after sunrise.",
+            "word": "can",
+            "surface": "can",
+            "expectedPOS": "verb",
+            "expectedSense": {
+              "status": "specified",
+              "meaningEnglish": "Express permission to do something.",
+              "acceptableSources": [
+                "can-permission"
+              ]
+            },
+            "sourceEvidence": [
+              {
+                "kind": "licensed-english-definition",
+                "localEvidence": "public/word-details/c.json.gz",
+                "entryIndex": 0,
+                "word": "can",
+                "pos": "verb",
+                "sourceId": "https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz",
+                "license": "CC-BY-SA-4.0",
+                "sourceArchiveSha256": "4c76a65a1b2573a2552462922b19143d14696034cca7c54aa1afcea4cdece361",
+                "sourceRecord": "simple:can:verb:1",
+                "definition": "If someone can do something, they are allowed to do it.",
+                "licensedChinese": null,
+                "chineseStatus": "missing",
+                "tags": [
+                  "modal",
+                  "intransitive"
+                ],
+                "pronunciations": [
+                  {
+                    "ipa": "/kæn/",
+                    "accent": "unknown",
+                    "source": "simple",
+                    "tags": [
+                      "stressed"
+                    ]
+                  },
+                  {
+                    "ipa": "/kən/",
+                    "accent": "unknown",
+                    "source": "simple",
+                    "tags": [
+                      "unstressed"
+                    ]
+                  }
+                ],
+                "evidenceKey": "can-permission"
+              }
+            ],
+            "ambiguity": {
+              "status": "none"
+            },
+            "coverage": [
+              "modal",
+              "polysemy",
+              "function-word"
+            ],
+            "rationale": "Written rules granting entrance establish permission rather than physical ability.",
+            "expectedIPA": {
+              "status": "uncertain",
+              "pronunciations": [
+                {
+                  "ipa": "/kæn/",
+                  "accent": "unknown",
+                  "source": "simple",
+                  "tags": [
+                    "stressed"
+                  ],
+                  "localEvidence": "public/word-details/c.json.gz",
+                  "entryIndex": 0,
+                  "sourceId": "https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz",
+                  "license": "CC-BY-SA-4.0"
+                },
+                {
+                  "ipa": "/kən/",
+                  "accent": "unknown",
+                  "source": "simple",
+                  "tags": [
+                    "unstressed"
+                  ],
+                  "localEvidence": "public/word-details/c.json.gz",
+                  "entryIndex": 0,
+                  "sourceId": "https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz",
+                  "license": "CC-BY-SA-4.0"
+                },
+                {
+                  "ipa": "/kæn/",
+                  "accent": "unknown",
+                  "source": "simple",
+                  "tags": [
+                    "stressed"
+                  ],
+                  "localEvidence": "public/word-details/c.json.gz",
+                  "entryIndex": 1,
+                  "sourceId": "https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz",
+                  "license": "CC-BY-SA-4.0"
+                },
+                {
+                  "ipa": "/kən/",
+                  "accent": "unknown",
+                  "source": "simple",
+                  "tags": [
+                    "unstressed"
+                  ],
+                  "localEvidence": "public/word-details/c.json.gz",
+                  "entryIndex": 1,
+                  "sourceId": "https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz",
+                  "license": "CC-BY-SA-4.0"
+                }
+              ],
+              "reason": "Stress and connected-speech realization are not fixed by written context; sourced strong and weak variants are candidates."
+            }
+          }
+        }
+      ],
+      "verification": "DEVELOPER_PROVISIONAL",
+      "historicalVerdictChanged": false
+    },
+    {
+      "caseId": "b14a6d1ffc6e30e5e80ee11a46a05babe48052c1643df26b26aea47b9d2e8c4f",
+      "referenceCaseIds": [
+        "N036"
+      ],
+      "finding": "Driving a van is compatible with the displayed driving/travel wording; strict source granularity remains provisional.",
+      "recommendedAction": "Separate lexical adequacy from strict source-sense fit; NEEDS_HUMAN_REVIEW, do not flip historical verdict",
+      "evidence": [
+        {
+          "file": "docs/v0342/independent-gold.json",
+          "arrayIndex": 35,
+          "reference": {
+            "id": "N036",
+            "sentence": "She has driven the delivery van along this route for three years.",
+            "sentenceOrigin": "Original sentence authored by independent developer subagent for this frozen set; not a quoted corpus example.",
+            "target": "driven",
+            "targetSpan": {
+              "start": 8,
+              "end": 14
+            },
+            "lemma": "drive",
+            "category": "past-participle",
+            "categories": [
+              "past-participle"
+            ],
+            "expectedPOS": "verb",
+            "allowedPartsOfSpeech": [
+              "verb"
+            ],
+            "reasonableChinese": [
+              "开车",
+              "驾驶",
+              "驾驭"
+            ],
+            "allowedSenses": [
+              {
+                "lemma": "drive",
+                "pos": "verb",
+                "sourceIdentity": {
+                  "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                  "sourceUrl": "https://omwn.org/omw1.html",
+                  "license": "WordNet-COW-and-PWN3"
+                },
+                "sourceRecord": null,
+                "sourceSynset": "02056971-v",
+                "definition": "cause someone or something to move by driving",
+                "definitionOrigin": "same-source-record",
+                "licensedChinese": "开车；用车送；驾驭；驾驶",
+                "sourceTerms": [
+                  "开车",
+                  "用车送",
+                  "驾驭",
+                  "驾驶"
+                ],
+                "sourceSensePath": null,
+                "semanticGroup": "pwn3:02056971-v",
+                "sourceReviewStatus": "source-linked-not-independently-reviewed",
+                "relatedChineseAtSameDefinition": [
+                  {
+                    "sourceIdentity": {
+                      "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                      "sourceUrl": "https://omwn.org/omw1.html",
+                      "license": "WordNet-COW-and-PWN3"
+                    },
+                    "sourceRecord": null,
+                    "sourceSynset": "02056971-v",
+                    "definition": "cause someone or something to move by driving",
+                    "licensedChinese": "开车；用车送；驾驭；驾驶",
+                    "sourceTerms": [
+                      "开车",
+                      "用车送",
+                      "驾驭",
+                      "驾驶"
+                    ],
+                    "sourceSensePath": null
+                  }
+                ],
+                "englishEvidence": null,
+                "linkageReview": "The selected record explicitly carries both English definition and Chinese terms; developer checked their consistency.",
+                "licenseRecord": "WordNet-COW-and-PWN3"
+              }
+            ],
+            "grammarEvidence": "Has plus past participle with vehicle object denotes operating the vehicle.",
+            "morphologyEvidence": [
+              {
+                "source": "simple",
+                "lemma": "drive",
+                "pos": "verb",
+                "form": "driven",
+                "tags": [
+                  "past",
+                  "participle"
+                ],
+                "sourceRecord": "simple:drive:verb:0"
+              },
+              {
+                "source": "simple",
+                "lemma": "driven",
+                "pos": "verb",
+                "form": "driven",
+                "tags": [
+                  "past",
+                  "participle"
+                ],
+                "sourceRecord": "simple:driven:verb:0"
+              },
+              {
+                "source": "simple",
+                "lemma": "drive",
+                "pos": "verb",
+                "form": "driven",
+                "tags": [
+                  "past",
+                  "participle"
+                ],
+                "sourceRecord": "simple:drive:verb:0"
+              }
+            ],
+            "ambiguityStatus": "unambiguous-within-authored-context",
+            "disputeStatus": "no-conflict-found-by-developer",
+            "referenceStatus": "developer-source-backed-reference",
+            "manualReviewStatus": "developer-reviewed-not-independent-human-language-expert",
+            "reliableReference": true,
+            "firstGlossCheckable": true,
+            "contextDecisionExpectation": "if context is confirmed, its displayed sense must agree with the allowed meaning; uncertainty is recorded separately from first-gloss fitness",
+            "ocrNoise": null
+          }
+        }
+      ],
+      "verification": "DEVELOPER_PROVISIONAL",
+      "historicalVerdictChanged": false
+    },
+    {
+      "caseId": "cd4a6abd5d9cca443b02d34e661f32ff7fdcafbda236dea6260237e47e2dda01",
+      "referenceCaseIds": [
+        "N066"
+      ],
+      "finding": "Do not give up is compatible with the displayed abandon/give-up wording; prior narrow source criterion needs separate review.",
+      "recommendedAction": "Separate lexical adequacy from strict source-sense fit; NEEDS_HUMAN_REVIEW, do not flip historical verdict",
+      "evidence": [
+        {
+          "file": "docs/v0342/independent-gold.json",
+          "arrayIndex": 65,
+          "reference": {
+            "id": "N066",
+            "sentence": "Do not give up after one mistake.",
+            "sentenceOrigin": "Original sentence authored by independent developer subagent for this frozen set; not a quoted corpus example.",
+            "target": "give up",
+            "targetSpan": {
+              "start": 7,
+              "end": 14
+            },
+            "lemma": "give up",
+            "category": "fixed-expression",
+            "categories": [
+              "fixed-expression",
+              "short-caption"
+            ],
+            "expectedPOS": "verb",
+            "allowedPartsOfSpeech": [
+              "verb"
+            ],
+            "reasonableChinese": [
+              "放弃",
+              "退出"
+            ],
+            "allowedSenses": [
+              {
+                "lemma": "give up",
+                "pos": "verb",
+                "sourceIdentity": {
+                  "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                  "sourceUrl": "https://omwn.org/omw1.html",
+                  "license": "WordNet-COW-and-PWN3"
+                },
+                "sourceRecord": null,
+                "sourceSynset": "01083044-v",
+                "definition": "give up in the face of defeat of lacking hope; admit defeat",
+                "definitionOrigin": "same-source-record",
+                "licensedChinese": "中途退出比赛；放弃；辍学；退出",
+                "sourceTerms": [
+                  "中途退出比赛",
+                  "放弃",
+                  "辍学",
+                  "退出"
+                ],
+                "sourceSensePath": null,
+                "semanticGroup": null,
+                "sourceReviewStatus": "source-linked-not-independently-reviewed",
+                "relatedChineseAtSameDefinition": [
+                  {
+                    "sourceIdentity": {
+                      "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                      "sourceUrl": "https://omwn.org/omw1.html",
+                      "license": "WordNet-COW-and-PWN3"
+                    },
+                    "sourceRecord": null,
+                    "sourceSynset": "01083044-v",
+                    "definition": "give up in the face of defeat of lacking hope; admit defeat",
+                    "licensedChinese": "中途退出比赛；放弃；辍学；退出",
+                    "sourceTerms": [
+                      "中途退出比赛",
+                      "放弃",
+                      "辍学",
+                      "退出"
+                    ],
+                    "sourceSensePath": null
+                  }
+                ],
+                "englishEvidence": null,
+                "linkageReview": "The selected record explicitly carries both English definition and Chinese terms; developer checked their consistency.",
+                "licenseRecord": "WordNet-COW-and-PWN3"
+              }
+            ],
+            "grammarEvidence": "Negative imperative and discouraging setback select abandoning an effort.",
+            "morphologyEvidence": [],
+            "ambiguityStatus": "unambiguous-within-authored-context",
+            "disputeStatus": "no-conflict-found-by-developer",
+            "referenceStatus": "developer-source-backed-reference",
+            "manualReviewStatus": "developer-reviewed-not-independent-human-language-expert",
+            "reliableReference": true,
+            "firstGlossCheckable": true,
+            "contextDecisionExpectation": "if context is confirmed, its displayed sense must agree with the allowed meaning; uncertainty is recorded separately from first-gloss fitness",
+            "ocrNoise": null
+          }
+        }
+      ],
+      "verification": "DEVELOPER_PROVISIONAL",
+      "historicalVerdictChanged": false
+    },
+    {
+      "caseId": "093758593b1a0e82db0f3506132fd6beec56991882df0981dc76371445647a19",
+      "referenceCaseIds": [
+        "I035"
+      ],
+      "finding": "Lead a committee is compatible with leading/guiding in Chinese; travel-vs-authority source identity is not resolved by lexical similarity.",
+      "recommendedAction": "Separate lexical adequacy from strict source-sense fit; NEEDS_HUMAN_REVIEW, do not flip historical verdict",
+      "evidence": [
+        {
+          "file": "docs/v0338/independent-60.json",
+          "arrayIndex": 34,
+          "reference": {
+            "id": "I035",
+            "sentence": "During the merger, Reva led the committee that negotiated with both suppliers.",
+            "word": "lead",
+            "surface": "led",
+            "expectedPOS": "verb",
+            "expectedSense": {
+              "status": "specified",
+              "meaningEnglish": "Be in charge of a group.",
+              "acceptableSources": [
+                "lead-manage"
+              ]
+            },
+            "sourceEvidence": [
+              {
+                "kind": "licensed-source-record",
+                "localEvidence": "docs/v0337-1/before.json.gz",
+                "rowId": "05",
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "word": "lead",
+                "pos": "verb",
+                "definition": "be in charge of",
+                "licensedChinese": "主导；带领；引导；率领",
+                "sourceRecord": null,
+                "sourceSynset": "02440244-v",
+                "semanticGroup": "pwn3:02440244-v",
+                "sourceIdentity": "{\"contextCues\":[\"charge\"],\"gloss\":\"主导；带领；引导；率领\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02440244-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":7,\"sourceSense\":\"be in charge of\",\"sourceSynset\":\"02440244-v\",\"sourceTerms\":[\"主导\",\"带领\",\"引导\",\"率领\"],\"taggedCount\":13,\"tags\":[],\"topics\":[],\"word\":\"lead\"}",
+                "reviewStatus": "source-linked-not-independently-reviewed",
+                "definitionMissing": false,
+                "evidenceKey": "lead-manage"
+              }
+            ],
+            "ambiguity": {
+              "status": "none"
+            },
+            "coverage": [
+              "irregular",
+              "polysemy"
+            ],
+            "rationale": "Committee leadership and negotiation responsibility identify being in charge, rather than walking in front.",
+            "expectedIPA": {
+              "status": "missing",
+              "reason": "No checked pronunciation source for this inflected surface; do not substitute the lemma pronunciation."
+            }
+          }
+        }
+      ],
+      "verification": "DEVELOPER_PROVISIONAL",
+      "historicalVerdictChanged": false
+    },
+    {
+      "caseId": "93476f96a0c895a82b5422dc07f8cae09e6e4bd4e9cd527d7814a369d1b6d8e1",
+      "referenceCaseIds": [
+        "V346-011"
+      ],
+      "finding": "The displayed meaning/signify wording can describe the diagram; logical entailment and symbolic reference need source-level distinction.",
+      "recommendedAction": "Separate lexical adequacy from strict source-sense fit; NEEDS_HUMAN_REVIEW, do not flip historical verdict",
+      "evidence": [
+        {
+          "file": "docs/v0346/independent-gold.json",
+          "arrayIndex": 10,
+          "reference": {
+            "id": "V346-011",
+            "sentence": "On this wiring diagram, the dotted lines mean that the connection is optional.",
+            "sentenceOrigin": "Original context authored by an independent developer subagent before implementation; not a source/corpus quotation.",
+            "target": "mean",
+            "targetSpan": {
+              "start": 41,
+              "end": 45
+            },
+            "lemma": "mean",
+            "category": "pos-contrast",
+            "categories": [
+              "pos-contrast",
+              "verb"
+            ],
+            "expectedPOS": "verb",
+            "allowedPartsOfSpeech": [
+              "verb"
+            ],
+            "reasonableChinese": [
+              "意味着；意思是；意指",
+              "意味"
+            ],
+            "allowedSenses": [
+              {
+                "lemma": "mean",
+                "pos": "verb",
+                "sourcePOS": "verb",
+                "sourceIdentity": {
+                  "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                  "sourceUrl": "https://omwn.org/omw1.html",
+                  "license": "WordNet-COW-and-PWN3"
+                },
+                "sourceSynset": "00931852-v",
+                "sourceRecord": null,
+                "definition": "denote or connote",
+                "definitionOrigin": "same-source-record",
+                "sourceOriginalEnglishDefinition": "denote or connote",
+                "licensedChinese": "意味着；意思是；意指",
+                "chineseAvailability": "literal licensed source gloss; existing neutral Simplified Chinese projection",
+                "sourceTerms": [
+                  "意味着",
+                  "意思是",
+                  "意指"
+                ],
+                "sourceSensePath": null,
+                "semanticGroup": "pwn3:00931852-v",
+                "sourceReviewStatus": "source-linked-not-independently-reviewed",
+                "englishEvidence": null,
+                "relatedChineseAtSameDefinition": [
+                  {
+                    "sourceIdentity": {
+                      "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                      "sourceUrl": "https://omwn.org/omw1.html",
+                      "license": "WordNet-COW-and-PWN3"
+                    },
+                    "sourceSynset": "00931852-v",
+                    "sourceRecord": null,
+                    "definition": "denote or connote",
+                    "licensedChinese": "意味着；意思是；意指",
+                    "sourceTerms": [
+                      "意味着",
+                      "意思是",
+                      "意指"
+                    ],
+                    "sourceSensePath": null
+                  }
+                ],
+                "linkageReview": "Selected record explicitly carries English anchor and Chinese text; developer checked agreement in the authored context.",
+                "licenseRecord": "WordNet-COW-and-PWN3"
+              },
+              {
+                "lemma": "mean",
+                "pos": "verb",
+                "sourcePOS": "verb",
+                "sourceIdentity": {
+                  "source": "English Wiktionary contributors via Kaikki",
+                  "sourceUrl": "https://kaikki.org/dictionary/English/meaning/m/me/mean.jsonl",
+                  "license": "CC-BY-SA-4.0"
+                },
+                "sourceSynset": null,
+                "sourceRecord": "e3edb6aed379f6229cea",
+                "definition": "to convey, indicate",
+                "definitionOrigin": "same-source-record",
+                "sourceOriginalEnglishDefinition": "to convey, indicate",
+                "licensedChinese": "意味",
+                "chineseAvailability": "literal licensed source gloss; existing neutral Simplified Chinese projection",
+                "sourceTerms": null,
+                "sourceSensePath": null,
+                "semanticGroup": "wikt:e6c1728e39013f6e6bce",
+                "sourceReviewStatus": "source-linked-not-independently-reviewed",
+                "englishEvidence": null,
+                "relatedChineseAtSameDefinition": [
+                  {
+                    "sourceIdentity": {
+                      "source": "English Wiktionary contributors via Kaikki",
+                      "sourceUrl": "https://kaikki.org/dictionary/English/meaning/m/me/mean.jsonl",
+                      "license": "CC-BY-SA-4.0"
+                    },
+                    "sourceSynset": null,
+                    "sourceRecord": "e3edb6aed379f6229cea",
+                    "definition": "to convey, indicate",
+                    "licensedChinese": "意味",
+                    "sourceTerms": null,
+                    "sourceSensePath": null
+                  },
+                  {
+                    "sourceIdentity": {
+                      "source": "English Wiktionary contributors via Kaikki",
+                      "sourceUrl": "https://kaikki.org/dictionary/English/meaning/m/me/mean.jsonl",
+                      "license": "CC-BY-SA-4.0"
+                    },
+                    "sourceSynset": null,
+                    "sourceRecord": "b2e48cc7b7acaacb71c3",
+                    "definition": "to convey, indicate",
+                    "licensedChinese": "是……的意思",
+                    "sourceTerms": null,
+                    "sourceSensePath": null
+                  }
+                ],
+                "linkageReview": "Selected record explicitly carries English anchor and Chinese text; developer checked agreement in the authored context.",
+                "licenseRecord": "CC-BY-SA-4.0"
+              }
+            ],
+            "grammarEvidence": "The plural subject lines and that-clause express what a symbol signifies.",
+            "morphologyEvidence": [],
+            "ambiguityStatus": "unambiguous-within-authored-context",
+            "disputeStatus": "no-conflict-found-by-developer",
+            "referenceStatus": "developer-source-backed-reference",
+            "manualReviewStatus": "developer-authored-and-reviewed; not independent human linguistic expert certification",
+            "reliableReference": true,
+            "firstGlossCheckable": true,
+            "contextDecisionExpectation": "If a context decision is confirmed, its displayed definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness are assessed separately.",
+            "allowedAlternativesPolicy": "Listed source records explicitly anchor compatible meanings. Equivalent licensed records may be accepted only by written grading review; an ID mismatch alone is not a semantic error. Shared Chinese wording alone is not evidence of identity."
+          }
+        }
+      ],
+      "verification": "DEVELOPER_PROVISIONAL",
+      "historicalVerdictChanged": false
+    },
+    {
+      "caseId": "31cf523c89e6ffe304191084816b486f732e31a0d5c472b8580cd8774fad8dea",
+      "referenceCaseIds": [
+        "I016"
+      ],
+      "finding": "Record a temperature can use the displayed recording wording; the Simple/PWN sense link remains distinct.",
+      "recommendedAction": "Separate lexical adequacy from strict source-sense fit; NEEDS_HUMAN_REVIEW, do not flip historical verdict",
+      "evidence": [
+        {
+          "file": "docs/v0338/independent-60.json",
+          "arrayIndex": 15,
+          "reference": {
+            "id": "I016",
+            "sentence": "At noon, record the freezer temperature in the paper log beside the door.",
+            "word": "record",
+            "surface": "record",
+            "expectedPOS": "verb",
+            "expectedSense": {
+              "status": "specified",
+              "meaningEnglish": "Make a written record of information.",
+              "acceptableSources": [
+                "record-write"
+              ]
+            },
+            "sourceEvidence": [
+              {
+                "kind": "licensed-english-definition",
+                "localEvidence": "public/word-details/r.json.gz",
+                "entryIndex": 1,
+                "word": "record",
+                "pos": "verb",
+                "sourceId": "https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz",
+                "license": "CC-BY-SA-4.0",
+                "sourceArchiveSha256": "4c76a65a1b2573a2552462922b19143d14696034cca7c54aa1afcea4cdece361",
+                "sourceRecord": "simple:record:verb:0",
+                "definition": "To make a written record about something.",
+                "licensedChinese": null,
+                "chineseStatus": "missing",
+                "tags": [],
+                "pronunciations": [
+                  {
+                    "ipa": "/rɨˈkɔːd/",
+                    "accent": "gb",
+                    "source": "simple",
+                    "tags": [
+                      "UK"
+                    ]
+                  },
+                  {
+                    "ipa": "/rɪˈkɔrd/",
+                    "accent": "us",
+                    "source": "simple",
+                    "tags": [
+                      "US"
+                    ]
+                  }
+                ],
+                "evidenceKey": "record-write"
+              }
+            ],
+            "ambiguity": {
+              "status": "none"
+            },
+            "coverage": [
+              "noun-verb",
+              "writing-versus-audio"
+            ],
+            "rationale": "Paper log specifies written documentation, so an exclusively sound-recording paraphrase is too narrow.",
+            "expectedIPA": {
+              "status": "sourced",
+              "pronunciations": [
+                {
+                  "ipa": "/rɨˈkɔːd/",
+                  "accent": "gb",
+                  "source": "simple",
+                  "tags": [
+                    "UK"
+                  ],
+                  "localEvidence": "public/word-details/r.json.gz",
+                  "entryIndex": 1,
+                  "sourceId": "https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz",
+                  "license": "CC-BY-SA-4.0"
+                },
+                {
+                  "ipa": "/rɪˈkɔrd/",
+                  "accent": "us",
+                  "source": "simple",
+                  "tags": [
+                    "US"
+                  ],
+                  "localEvidence": "public/word-details/r.json.gz",
+                  "entryIndex": 1,
+                  "sourceId": "https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz",
+                  "license": "CC-BY-SA-4.0"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "verification": "DEVELOPER_PROVISIONAL",
+      "historicalVerdictChanged": false
+    },
+    {
+      "caseId": "0509fe382b2452dc4fd12849d89962a77f530e4dc3c4716232a79c3d3ab4792b",
+      "referenceCaseIds": [
+        "I054"
+      ],
+      "finding": "Winding cable around a reel is compatible with winding/coiling; cross-source mapping is still unresolved.",
+      "recommendedAction": "Separate lexical adequacy from strict source-sense fit; NEEDS_HUMAN_REVIEW, do not flip historical verdict",
+      "evidence": [
+        {
+          "file": "docs/v0338/independent-60.json",
+          "arrayIndex": 53,
+          "reference": {
+            "id": "I054",
+            "sentence": "Wind the loose cable around the empty reel, keeping each loop flat.",
+            "word": "wind",
+            "surface": "Wind",
+            "expectedPOS": "verb",
+            "expectedSense": {
+              "status": "specified",
+              "meaningEnglish": "Wrap something around another object.",
+              "acceptableSources": [
+                "wind-wrap"
+              ]
+            },
+            "sourceEvidence": [
+              {
+                "kind": "licensed-english-definition",
+                "localEvidence": "public/word-details/w.json.gz",
+                "entryIndex": 1,
+                "word": "wind",
+                "pos": "verb",
+                "sourceId": "https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz",
+                "license": "CC-BY-SA-4.0",
+                "sourceArchiveSha256": "4c76a65a1b2573a2552462922b19143d14696034cca7c54aa1afcea4cdece361",
+                "sourceRecord": "simple:wind:verb:0",
+                "definition": "If you wind something you wrap it around and make it tight.",
+                "licensedChinese": null,
+                "chineseStatus": "missing",
+                "tags": [],
+                "pronunciations": [
+                  {
+                    "ipa": "/waɪnd/",
+                    "accent": "unknown",
+                    "source": "simple",
+                    "tags": []
+                  }
+                ],
+                "evidenceKey": "wind-wrap"
+              }
+            ],
+            "ambiguity": {
+              "status": "none"
+            },
+            "coverage": [
+              "imperative",
+              "homograph"
+            ],
+            "rationale": "Cable, reel and loops explicitly describe wrapping.",
+            "expectedIPA": {
+              "status": "sourced",
+              "pronunciations": [
+                {
+                  "ipa": "/waɪnd/",
+                  "accent": "unknown",
+                  "source": "simple",
+                  "tags": [],
+                  "localEvidence": "public/word-details/w.json.gz",
+                  "entryIndex": 1,
+                  "sourceId": "https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz",
+                  "license": "CC-BY-SA-4.0"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "verification": "DEVELOPER_PROVISIONAL",
+      "historicalVerdictChanged": false
+    }
+  ],
+  "automaticVerdictFlips": 0
+}

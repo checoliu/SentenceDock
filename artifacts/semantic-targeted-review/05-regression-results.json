@@ -1,0 +1,128 @@
+{
+  "baseline": "5341e5e8cf47bce1655586b2fdf3501cfefd23f6",
+  "targetedRed": {
+    "failed": 3,
+    "passed": 6
+  },
+  "counterexampleRed": {
+    "failed": 1,
+    "passed": 9
+  },
+  "targetedFinal": {
+    "passed": 10,
+    "failed": 0
+  },
+  "fullTests": {
+    "passed": 1387,
+    "failed": 0,
+    "files": 150
+  },
+  "typecheck": "PASS main and speech",
+  "build": "PASS, existing chunk size warning",
+  "contextRegression": {
+    "cases": 619,
+    "rawSourceLinksIPAManualChanges": 0,
+    "firstConceptChanges": 3,
+    "historicalFailureChanges": 2,
+    "newConfirmed": 0,
+    "existingConfirmedPreserved": true,
+    "stateChanges": [
+      {
+        "word": "book",
+        "sentence": "Please book two window seats on the overnight coach before they sell out.",
+        "before": "insufficientEvidence",
+        "after": "candidate"
+      },
+      {
+        "word": "seal",
+        "sentence": "Please seal the jam jar before putting it in the cupboard.",
+        "before": "insufficientEvidence",
+        "after": "candidate"
+      },
+      {
+        "word": "address",
+        "sentence": "Please address the parcel to the museum curator.",
+        "before": "insufficientEvidence",
+        "after": "candidate"
+      },
+      {
+        "word": "book",
+        "sentence": "Please book two seats before departure.",
+        "before": "insufficientEvidence",
+        "after": "candidate"
+      }
+    ]
+  },
+  "browser": {
+    "errors": [],
+    "external": [],
+    "rows": [
+      {
+        "phase": "before",
+        "word": "address",
+        "first": "计算机地址",
+        "definitions": "中文释义\n词典常见义 · 当前句义尚未确定\nn.\n计算机地址\n住址；地址\n演说；致词；讲话\nv.\n写地址；寄至\n提出\n其他常见义与搭配"
+      },
+      {
+        "phase": "before",
+        "word": "book",
+        "first": "书；书籍",
+        "definitions": "中文释义\n词典常见义 · 当前句义尚未确定\nn.\n书；书籍\n书, 书本, 书籍, 卷, 簿\nv.\n登记, 预订, 控告\n其他常见义与搭配"
+      },
+      {
+        "phase": "after",
+        "word": "address",
+        "first": "写地址；寄至",
+        "definitions": "中文释义\n词典常见义 · 当前句义尚未确定\nv.\n写地址；寄至\n提出\nn.\n计算机地址\n住址；地址\n演说；致词；讲话\n其他常见义与搭配"
+      },
+      {
+        "phase": "after",
+        "word": "book",
+        "first": "登记, 预订, 控告",
+        "definitions": "中文释义\n词典常见义 · 当前句义尚未确定\nv.\n登记, 预订, 控告\nn.\n书；书籍\n书, 书本, 书籍, 卷, 簿\n其他常见义与搭配"
+      }
+    ],
+    "pass": true
+  },
+  "quality": {
+    "historicalLabelsChanged": 0,
+    "suspectedReferenceMisreports": 7,
+    "POSRepairs": 2,
+    "clearFirstMeaningImproved": 1,
+    "bookPending": 1,
+    "frozen279Original": {
+      "suitable": 159,
+      "unsuitable": 120
+    },
+    "developerAssessmentAfter279": {
+      "suitable": 160,
+      "unsuitable": 118,
+      "pending": 1
+    },
+    "beforeRuntime279": {
+      "candidate": 144,
+      "insufficientEvidence": 134,
+      "confirmed": 1
+    },
+    "afterRuntime279": {
+      "candidate": 147,
+      "insufficientEvidence": 131,
+      "confirmed": 1
+    },
+    "humanExpertOrIndependentGeneralization": "NOT_PERFORMED",
+    "newWrongConfirmed": 0,
+    "reasonableCandidatesSemanticRegrade": "Not independently re-reviewed; runtime candidate count is not semantic correctness."
+  },
+  "notRun": [
+    "full word scan",
+    "full sentence census",
+    "OCR image benchmark",
+    "44 PCM regeneration",
+    "unrelated performance benchmark",
+    "browser200%/PiP/persistence not separately repeated"
+  ],
+  "servicesClosed": {
+    "before": 61556,
+    "after": 61557
+  }
+}

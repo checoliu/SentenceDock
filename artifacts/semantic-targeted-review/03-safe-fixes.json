@@ -1,0 +1,114 @@
+{
+  "mechanism": "Optional initial Please in an already source-backed bare object command. Colon/semicolon/newline in the new suffix reject the preference. POS only, no fine-sense confirmation.",
+  "changes": [
+    {
+      "word": "book",
+      "sentence": "Please book two window seats on the overnight coach before they sell out.",
+      "beforePOS": "noun",
+      "afterPOS": "verb",
+      "beforeMeaning": "书；书籍",
+      "afterMeaning": "登记, 预订, 控告",
+      "confirmedBefore": false,
+      "confirmedAfter": false
+    },
+    {
+      "word": "address",
+      "sentence": "Please address the parcel to the museum curator.",
+      "beforePOS": "noun",
+      "afterPOS": "verb",
+      "beforeMeaning": "计算机地址",
+      "afterMeaning": "写地址；寄至",
+      "confirmedBefore": false,
+      "confirmedAfter": false
+    },
+    {
+      "word": "book",
+      "sentence": "Please book two seats before departure.",
+      "beforePOS": "noun",
+      "afterPOS": "verb",
+      "beforeMeaning": "书；书籍",
+      "afterMeaning": "登记, 预订, 控告",
+      "confirmedBefore": false,
+      "confirmedAfter": false
+    }
+  ],
+  "historicalFailuresProductChanged": 2,
+  "fixedCases": [
+    {
+      "caseId": "b278be3f4144cce4b7a81d04f848fdb2bb9522e91d11ba2cb4b18e7439f40597",
+      "originalRow": "2189",
+      "sentence": "Please address the parcel to the museum curator.",
+      "targetWord": "address",
+      "actualPOS": "noun",
+      "actualMeaning": "计算机地址",
+      "referenceMeaning": "[\"写地址\", \"寄至\"]",
+      "sourceIdentity": "[\"26f19ad057799ab454c9f96eb0d6cef3ca247c45cee694b5c8e387a40721785c\", \"eb359b30c882580aedcc2ad34469c6a162f767177fc3fddf67bf002591d30430\"]",
+      "originalReviewStatus": "FIRST_MEANING_UNSUITABLE",
+      "reviewFinding": "A",
+      "findingReason": "Displayed POS disagrees with explicit frozen POS; a source-backed candidate of the requested POS exists. This is a structural finding, not a translation certification.",
+      "evidenceStatus": "STRUCTURAL_POS_EVIDENCE",
+      "recommendedAction": "Bounded polite command POS repair applied",
+      "sourceCandidateIdentityFound": "True",
+      "referencePOS": "[\"verb\"]",
+      "afterPOS": "verb",
+      "afterMeaning": "写地址；寄至",
+      "historicalLabelChanged": "False",
+      "displayConceptId": "noun|pwn3:06356515-n",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:address:noun:1\", \"sourceSynset\": null, \"pos\": \"noun\", \"sourceSense\": \"(computer science) the code that identifies where a piece of information is stored\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}, {\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"06356515-n\", \"pos\": \"noun\", \"sourceSense\": \"(computer science) the code that identifies where a piece of information is stored\", \"license\": \"WordNet-COW-and-PWN3\"}]",
+      "originalFile": "04-sentences.csv"
+    },
+    {
+      "caseId": "100750df0cf69800a687d35a5763315dbf5a2b647709d06c96f2e1be7998dd40",
+      "originalRow": "15788",
+      "sentence": "Please book two window seats on the overnight coach before they sell out.",
+      "targetWord": "book",
+      "actualPOS": "noun",
+      "actualMeaning": "书；书籍",
+      "referenceMeaning": "[\"预定；预约；预订\", \"预订\"]",
+      "sourceIdentity": "[\"c62ffca34ee45eb23e2d0feb177f739dbc227c151704d69a7c9676cf45797121\", \"74d62676fd47a2d0f6cf9dea233ee88422511497bfcdac328502639f9c90b70c\"]",
+      "originalReviewStatus": "FIRST_MEANING_UNSUITABLE",
+      "reviewFinding": "A",
+      "findingReason": "Displayed POS disagrees with explicit frozen POS; a source-backed candidate of the requested POS exists. This is a structural finding, not a translation certification.",
+      "evidenceStatus": "STRUCTURAL_POS_EVIDENCE",
+      "recommendedAction": "Bounded polite command POS repair applied",
+      "sourceCandidateIdentityFound": "True",
+      "referencePOS": "[\"verb\"]",
+      "afterPOS": "verb",
+      "afterMeaning": "登记, 预订, 控告",
+      "historicalLabelChanged": "False",
+      "displayConceptId": "noun|pwn3:06410904-n",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:book:noun:1\", \"sourceSynset\": null, \"pos\": \"noun\", \"sourceSense\": \"a written work or composition that has been published (printed on pages bound together)\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}, {\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"06410904-n\", \"pos\": \"noun\", \"sourceSense\": \"a written work or composition that has been published (printed on pages bound together)\", \"license\": \"WordNet-COW-and-PWN3\"}]",
+      "originalFile": "04-sentences.csv"
+    }
+  ],
+  "newFineSenseRules": 0,
+  "candidateStateChanges": [
+    {
+      "word": "book",
+      "sentence": "Please book two window seats on the overnight coach before they sell out.",
+      "before": "insufficientEvidence",
+      "after": "candidate"
+    },
+    {
+      "word": "seal",
+      "sentence": "Please seal the jam jar before putting it in the cupboard.",
+      "before": "insufficientEvidence",
+      "after": "candidate"
+    },
+    {
+      "word": "address",
+      "sentence": "Please address the parcel to the museum curator.",
+      "before": "insufficientEvidence",
+      "after": "candidate"
+    },
+    {
+      "word": "book",
+      "sentence": "Please book two seats before departure.",
+      "before": "insufficientEvidence",
+      "after": "candidate"
+    }
+  ],
+  "newConfirmed": 0,
+  "bookLimitation": "POS repaired; mixed Chinese includes accusation and lacks first English definition. Fine sense remains pending.",
+  "addressEvidence": "put an address on (an envelope) matches parcel addressing; one developer source-backed first-meaning improvement."
+}

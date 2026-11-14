@@ -1,0 +1,2 @@
+// Legacy expected is a captured application output, never a semantic gold target.
+export function normalizeAuditReference(legacy,semanticReference=null){return{applicationSnapshot:legacy.applicationSnapshot??legacy.expected??null,semanticReference,applicationSnapshotIsGold:false,legacyVerdict:{firstFit:legacy.firstFit??null,pending:legacy.pending??null,status:legacy.status??null},verification:'DEVELOPER_PROVISIONAL'};}

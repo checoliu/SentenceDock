@@ -49,7 +49,34 @@
           "id": "simple:cup:noun:0",
           "definition": "A cup is deep round container open at the top, normally used to drink out of."
         }
-      ]
+      ],
+      "inflectedHandEvidence": {
+        "lemma": "hold",
+        "partOfSpeech": "verb",
+        "sourceEntryId": null,
+        "sourceSenseId": null,
+        "englishDefinitionReference": {
+          "source": "simple",
+          "pos": "verb",
+          "id": "simple:hold:verb:0",
+          "definition": "When you hold something, you put it in your hand and keep it there.",
+          "tags": [
+            "transitive"
+          ]
+        },
+        "chineseMeaningReference": {
+          "identity": "{\"gloss\":\"抓，拿，持\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"sourceId\":\"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\",\"tags\":[\"transitive\"],\"topics\":[],\"word\":\"hold\"}",
+          "meaning": "抓，拿，持"
+        },
+        "sourceLicense": "CC-BY-SA-4.0; original source notices retained",
+        "usageConstraint": "Verified past form, finite NP predicate, source-attested physical object and explicit hand argument; no new lexical-object guessing",
+        "verifiedContextPattern": {
+          "status": "pending-implementation-tests",
+          "description": "licensed adjective modifiers + source-attested object head + in possessive hands or with both hands"
+        },
+        "counterexamplePattern": "No hand argument, state/capacity meanings, unverified forms, quotation/naming, second clause, unknown or nominal modifier",
+        "verificationStatus": "source-chain-checked-pattern-not-yet-enabled"
+      }
     },
     {
       "id": "v03181-preserve",

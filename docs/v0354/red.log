@@ -1,0 +1,42 @@
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0354-evidence.test.js (5 tests | 2 failed) 33ms
+   × keeps the look up literal-use template as usage evidence rather than a translation 13ms
+   × quarantines an adverb mistranslated as a round time-interval noun without inventing replacement Chinese 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0354-evidence.test.js > keeps the look up literal-use template as usage evidence rather than a translation
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/v0354-evidence.test.js:3:168
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/v0354-evidence.test.js > quarantines an adverb mistranslated as a round time-interval noun without inventing replacement Chinese
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/v0354-evidence.test.js:4:182
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  14:34:12
+   Duration  247ms (transform 108ms, setup 0ms, import 145ms, tests 33ms, environment 0ms)

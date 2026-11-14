@@ -1,0 +1,38 @@
+{
+  "method": "Exact source data review; no new authoritative translation; not expert certification",
+  "lookUpUsageIdentities": [
+    "{\"gloss\":\"仅按字面意思，并无比喻或俗语义；参见look、up。\",\"isPhrase\":true,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"Chinese Wiktionary explicit sense order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independent-language-certification\",\"semanticGroup\":\"zh-wikt:zh-look_up-en-verb-PYTawzvb\",\"sourceId\":\"https://zh.wiktionary.org/wiki/look%20up\",\"sourceOrder\":3,\"sourceRecord\":\"zh-look_up-en-verb-PYTawzvb\",\"sourceSensePath\":[\"仅按字面意思，并无比喻或俗语义；参见look、up。\"],\"tags\":[],\"topics\":[],\"word\":\"look up\"}",
+    "{\"gloss\":\"仅按字面意思，并无比喻或俗语义；参见look、up。\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"sourceId\":\"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\",\"tags\":[],\"topics\":[],\"word\":\"look up\"}"
+  ],
+  "roundQuarantinedIdentities": [
+    "{\"gloss\":\"循环地\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:15287830-n\",\"sourceGloss\":\"循环地\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:round:noun:1\",\"sourceSense\":\"an interval during which a recurring sequence of events occurs\",\"tags\":[],\"topics\":[],\"word\":\"round\"}",
+    "{\"gloss\":\"循环地\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:15287830-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":2,\"sourceSense\":\"an interval during which a recurring sequence of events occurs\",\"sourceSynset\":\"15287830-n\",\"sourceTerms\":[\"循环地\"],\"taggedCount\":2,\"tags\":[],\"topics\":[],\"word\":\"round\"}"
+  ],
+  "handEvidence": {
+    "lemma": "hold",
+    "partOfSpeech": "verb",
+    "sourceEntryId": null,
+    "sourceSenseId": null,
+    "englishDefinitionReference": {
+      "source": "simple",
+      "pos": "verb",
+      "id": "simple:hold:verb:0",
+      "definition": "When you hold something, you put it in your hand and keep it there.",
+      "tags": [
+        "transitive"
+      ]
+    },
+    "chineseMeaningReference": {
+      "identity": "{\"gloss\":\"抓，拿，持\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"sourceId\":\"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\",\"tags\":[\"transitive\"],\"topics\":[],\"word\":\"hold\"}",
+      "meaning": "抓，拿，持"
+    },
+    "sourceLicense": "CC-BY-SA-4.0; original source notices retained",
+    "usageConstraint": "Verified past form, finite NP predicate, source-attested physical object and explicit hand argument; no new lexical-object guessing",
+    "verifiedContextPattern": {
+      "status": "pending-implementation-tests",
+      "description": "licensed adjective modifiers + source-attested object head + in possessive hands or with both hands"
+    },
+    "counterexamplePattern": "No hand argument, state/capacity meanings, unverified forms, quotation/naming, second clause, unknown or nominal modifier",
+    "verificationStatus": "source-chain-checked-pattern-not-yet-enabled"
+  }
+}

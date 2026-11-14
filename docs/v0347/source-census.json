@@ -1,0 +1,1170 @@
+{
+  "method": "Physical canonical asset census, excludes derived lexicon-v0315 duplicate index; counts are records, not correctness/unique senses/runtime usage. Explicit concept ID is not validation. Duplicate count includes repeated supplement storage. Chinese text collisions and conflicting English strings are suspicion counts only.",
+  "families": {
+    "cc-cedict": {
+      "entries": 46703,
+      "senses": 87290,
+      "chineseSenses": 87290,
+      "englishDefinitions": 87290,
+      "sourceRecordOrExtractedId": 87290,
+      "explicitConceptId": 18196,
+      "noConceptId": 69094,
+      "noIndependentRecordId": 0,
+      "exactStorageDuplicates": 0,
+      "uniqueHeadwordSpellings": 40203
+    },
+    "cow-pwn3": {
+      "entries": 63666,
+      "senses": 77235,
+      "chineseSenses": 77235,
+      "englishDefinitions": 77235,
+      "sourceRecordOrExtractedId": 0,
+      "explicitConceptId": 77235,
+      "noConceptId": 0,
+      "noIndependentRecordId": 77235,
+      "exactStorageDuplicates": 0,
+      "uniqueHeadwordSpellings": 61162
+    },
+    "en-wiktionary": {
+      "entries": 8908,
+      "senses": 25337,
+      "chineseSenses": 25337,
+      "englishDefinitions": 25337,
+      "sourceRecordOrExtractedId": 23723,
+      "explicitConceptId": 23723,
+      "noConceptId": 1614,
+      "noIndependentRecordId": 1614,
+      "exactStorageDuplicates": 209,
+      "uniqueHeadwordSpellings": 6425
+    },
+    "ewn": {
+      "entries": 130410,
+      "ipaRecords": 41718,
+      "senses": 177853,
+      "chineseSenses": 0,
+      "englishDefinitions": 177853,
+      "sourceRecordOrExtractedId": 177853,
+      "explicitConceptId": 0,
+      "noConceptId": 177853,
+      "noIndependentRecordId": 0,
+      "exactStorageDuplicates": 0,
+      "uniqueHeadwordSpellings": 122706
+    },
+    "koreader-compilation": {
+      "entries": 99346,
+      "senses": 132480,
+      "chineseSenses": 132480,
+      "englishDefinitions": 132363,
+      "sourceRecordOrExtractedId": 132480,
+      "explicitConceptId": 0,
+      "noConceptId": 132480,
+      "noIndependentRecordId": 0,
+      "exactStorageDuplicates": 0,
+      "uniqueHeadwordSpellings": 94670
+    },
+    "simple-wiktionary": {
+      "entries": 59069,
+      "ipaRecords": 33976,
+      "senses": 70066,
+      "chineseSenses": 0,
+      "englishDefinitions": 70047,
+      "sourceRecordOrExtractedId": 70066,
+      "explicitConceptId": 0,
+      "noConceptId": 70066,
+      "noIndependentRecordId": 0,
+      "exactStorageDuplicates": 9,
+      "uniqueHeadwordSpellings": 51673
+    },
+    "zh-wiktionary-legacy": {
+      "entries": 180097,
+      "ipaRecords": 28271,
+      "senses": 238978,
+      "chineseSenses": 238978,
+      "englishDefinitions": 7,
+      "sourceRecordOrExtractedId": 120892,
+      "explicitConceptId": 120878,
+      "noConceptId": 118100,
+      "noIndependentRecordId": 118086,
+      "exactStorageDuplicates": 230,
+      "uniqueHeadwordSpellings": 85915
+    }
+  },
+  "sameChineseMultipleIdentityBuckets": 160816,
+  "sameConceptMultipleDefinitionBuckets": 0,
+  "files": [
+    {
+      "file": "public/dictionary/a.json",
+      "sha256": "2c53d8c9fcea0c8c680817b58385b9897d1b0c6e0d309df1aca57f63fb28e1ce",
+      "entriesInspected": 6932
+    },
+    {
+      "file": "public/dictionary/b.json",
+      "sha256": "37f3a3f32da8b678159a546a2acff65902b9eb39d10e5279f1711fd219907427",
+      "entriesInspected": 4007
+    },
+    {
+      "file": "public/dictionary/c.json",
+      "sha256": "2dd4787a80c450ad51e17ace69aeefbf86ad3ffcdbb905716ca1fada563503bb",
+      "entriesInspected": 11563
+    },
+    {
+      "file": "public/dictionary/d.json",
+      "sha256": "2d7cdb03a975788955ae984c0a18cdbe65445db3082692b88a89882173f62234",
+      "entriesInspected": 6386
+    },
+    {
+      "file": "public/dictionary/e.json",
+      "sha256": "00157514fc659f0beae063984af3388f5ba417b83586740a1a4e6a1602526fc4",
+      "entriesInspected": 1
+    },
+    {
+      "file": "public/dictionary/f.json",
+      "sha256": "dd1ef8502b49509d21bd244feaff5269e39b503c1ea3ce7aec53108ac9080c28",
+      "entriesInspected": 4751
+    },
+    {
+      "file": "public/dictionary/g.json",
+      "sha256": "801e34213bab7a4ad9cb05f2cd1d3ad2b3e17373bc92bb50752320c21b7c98b9",
+      "entriesInspected": 4410
+    },
+    {
+      "file": "public/dictionary/h.json",
+      "sha256": "d8af829b8d7a80ba1bfc9b80b368fd9a80499409449fa24225d4afb0f8337304",
+      "entriesInspected": 5848
+    },
+    {
+      "file": "public/dictionary/i.json",
+      "sha256": "12808c0ea34cdb76585d49bdf0e28fae4a73f26401f1010b402b93471c78637b",
+      "entriesInspected": 5031
+    },
+    {
+      "file": "public/dictionary/j.json",
+      "sha256": "2d404f080fd30a31b4208a017ea23589ba50fd26703945dc90d17935c4fbc3fd",
+      "entriesInspected": 637
+    },
+    {
+      "file": "public/dictionary/k.json",
+      "sha256": "7585f35f268ff8ffd6fde1c9bcfd863a5856dee57e82f20551aa34c7d6ccaac9",
+      "entriesInspected": 1183
+    },
+    {
+      "file": "public/dictionary/l.json",
+      "sha256": "56e5f6e7a8f203efa96d785f1e98e10ead4139e4977cdaaa964be2c4dc813439",
+      "entriesInspected": 2219
+    },
+    {
+      "file": "public/dictionary/m.json",
+      "sha256": "2db8e6214249d664b85972d92be0ccb01aff0095d15a3ddf27aedf1193c47881",
+      "entriesInspected": 4060
+    },
+    {
+      "file": "public/dictionary/n.json",
+      "sha256": "7706db27e59003a48291aa38a030b26b5ee318bc1dcbef329f74fe412bf10d48",
+      "entriesInspected": 1557
+    },
+    {
+      "file": "public/dictionary/o.json",
+      "sha256": "52b710da51d3712d590c326bc5be16473d5a5fdcd14b9e17411527cbfafa764a",
+      "entriesInspected": 1627
+    },
+    {
+      "file": "public/dictionary/p.json",
+      "sha256": "1df9c4b88d4408989d2cd9ddc2a72870937cb66a7b98935f7283070e7048006a",
+      "entriesInspected": 5107
+    },
+    {
+      "file": "public/dictionary/q.json",
+      "sha256": "50cc775e4663b024ffa62972137dbe681f2dfa7ec31f513ee99c3dee540e337f",
+      "entriesInspected": 327
+    },
+    {
+      "file": "public/dictionary/r.json",
+      "sha256": "8baf98a019ba80008cd4c4be9e432d32b5423fa2bec882a39da600e8be731bf5",
+      "entriesInspected": 3026
+    },
+    {
+      "file": "public/dictionary/reliable-zh-v0353.json",
+      "sha256": "ce5b687ec9bbd1d3c0a95816ef6e7aa9404095ee65ab70e4c490b3496ec061e3",
+      "entriesInspected": 14
+    },
+    {
+      "file": "public/dictionary/s.json",
+      "sha256": "d2bbd2cf3abb1dc01dad45efe2c25c27362a9eeb72d3f1d088522b1d5ed4e3c9",
+      "entriesInspected": 7709
+    },
+    {
+      "file": "public/dictionary/t.json",
+      "sha256": "e44f6aa11dbb01f26e76a92a1054251d0bc9b683dd3f78944e391f9fcda550b2",
+      "entriesInspected": 3566
+    },
+    {
+      "file": "public/dictionary/u.json",
+      "sha256": "e1ff09b9bfa4e6959d8d12271380216b8e434fb792d9ada7dc04e21b9bad9b35",
+      "entriesInspected": 2831
+    },
+    {
+      "file": "public/dictionary/v.json",
+      "sha256": "1f42a6e2e68fc299113c47ffe9423064440b3360915ac4249a561aa62ddaf4fe",
+      "entriesInspected": 2247
+    },
+    {
+      "file": "public/dictionary/v03-a.json",
+      "sha256": "8b06ba98340333f07b5cdec8c3dedbea3580045f997a001b5f707f75cf1427c6",
+      "entriesInspected": 30
+    },
+    {
+      "file": "public/dictionary/v03-b.json",
+      "sha256": "1a5618955abf6351d7663cec3b73f7f48a10c7c34c9de08f02005c69cd5e9fce",
+      "entriesInspected": 9
+    },
+    {
+      "file": "public/dictionary/v03-c.json",
+      "sha256": "55caeece2c18c0a303463ebad825a5fc346f066e1419db759364af8ec36309c9",
+      "entriesInspected": 31
+    },
+    {
+      "file": "public/dictionary/v03-d.json",
+      "sha256": "9d7917d16b7764f41623de9988771651f9a52d2d3fdf1e9d6f319a59d5b2db84",
+      "entriesInspected": 25
+    },
+    {
+      "file": "public/dictionary/v03-e.json",
+      "sha256": "e90c1244539fef44341f59619ee480e6bc181f37f2dc80de556c71cb74c0534e",
+      "entriesInspected": 30
+    },
+    {
+      "file": "public/dictionary/v03-f.json",
+      "sha256": "23cd9b18f2e7ba7814fe4bce0b3011227b05e252930b54a53b5f9d09b206fca7",
+      "entriesInspected": 9
+    },
+    {
+      "file": "public/dictionary/v03-g.json",
+      "sha256": "6b381e27c010429fbb520712af831333784d1f75dd0408143a66555c3509a6bf",
+      "entriesInspected": 5
+    },
+    {
+      "file": "public/dictionary/v03-h.json",
+      "sha256": "d488ceaa4d766c5ddaa200ce437791df7d0959d636ceb7894f80f2aa889eecf6",
+      "entriesInspected": 10
+    },
+    {
+      "file": "public/dictionary/v03-i.json",
+      "sha256": "caaf4bda3472558ad19baf25cea25996caf26f164ef8db11cd4207286f8d0a0b",
+      "entriesInspected": 19
+    },
+    {
+      "file": "public/dictionary/v03-j.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "entriesInspected": 0
+    },
+    {
+      "file": "public/dictionary/v03-k.json",
+      "sha256": "2d6fa62052e692060b3bbeeedb3f1dea8efb64dbe8f1aec49811fcff7e20b457",
+      "entriesInspected": 1
+    },
+    {
+      "file": "public/dictionary/v03-l.json",
+      "sha256": "41e9dd1b217448f23a7a14788b2f2712cb1983e4d22efaaa954356e6ef1b9112",
+      "entriesInspected": 20
+    },
+    {
+      "file": "public/dictionary/v03-m.json",
+      "sha256": "57c82e1ab4b48b163ab8f58fd13ebc03757ee84d9ea646ee44812ff3eefcb48a",
+      "entriesInspected": 7
+    },
+    {
+      "file": "public/dictionary/v03-n.json",
+      "sha256": "7de46cb65c56e84ed8237775e351100beec284fea94cbfb57abf5892f88e05ce",
+      "entriesInspected": 6
+    },
+    {
+      "file": "public/dictionary/v03-o.json",
+      "sha256": "c7d155ad0c7347694eb8c6439a28d3a7eaab1fc529949ed83d68fcb12103e035",
+      "entriesInspected": 21
+    },
+    {
+      "file": "public/dictionary/v03-p.json",
+      "sha256": "4baa08dc37d30b676bad1e0b1bb2c590a0a7e8a2f4af9e391455aa8765dee051",
+      "entriesInspected": 27
+    },
+    {
+      "file": "public/dictionary/v03-q.json",
+      "sha256": "d094c5f010d913b2cfe908b26af9d0dabc8e83bb7caa3c0540be4333aafe4aa2",
+      "entriesInspected": 2
+    },
+    {
+      "file": "public/dictionary/v03-r.json",
+      "sha256": "8857e08e5f676e426a8e637797d36c76669317a2e7a2105121e23695018ce49b",
+      "entriesInspected": 29
+    },
+    {
+      "file": "public/dictionary/v03-s.json",
+      "sha256": "bd51b9d61134a9fbd2c2ee37ed85ef3e362c35824200690fac041eee0525ae33",
+      "entriesInspected": 8
+    },
+    {
+      "file": "public/dictionary/v03-t.json",
+      "sha256": "88d13809007e19e618a3646bf87522fab9b9b9d4801aa046be340c55626e9558",
+      "entriesInspected": 14
+    },
+    {
+      "file": "public/dictionary/v03-u.json",
+      "sha256": "11302561b3d2b84e582d2d5f561859eac5e906008c897b7d0cac6ae2bab492c9",
+      "entriesInspected": 8
+    },
+    {
+      "file": "public/dictionary/v03-v.json",
+      "sha256": "b5df51c9cb3b00f68b12efa84074f38279e8808c53b9250d7ca3f18a46a80327",
+      "entriesInspected": 5
+    },
+    {
+      "file": "public/dictionary/v03-w.json",
+      "sha256": "260095cf033c86744e509d8eb37cc4bd105555e9c68399b01b99d2727671165e",
+      "entriesInspected": 12
+    },
+    {
+      "file": "public/dictionary/v03-x.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "entriesInspected": 0
+    },
+    {
+      "file": "public/dictionary/v03-y.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "entriesInspected": 0
+    },
+    {
+      "file": "public/dictionary/v03-z.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "entriesInspected": 0
+    },
+    {
+      "file": "public/dictionary/v0311-a.json",
+      "sha256": "74c7ab3de9a36973a5a3b7487ecaaf2bd9ef17fbbf905e30b0a74b709d5f1f4a",
+      "entriesInspected": 17
+    },
+    {
+      "file": "public/dictionary/v0311-b.json",
+      "sha256": "130c383c2fe1e517775ab3f3aefbbf73d688eee09044a21403ca70a86a247a39",
+      "entriesInspected": 17
+    },
+    {
+      "file": "public/dictionary/v0311-c.json",
+      "sha256": "964fb7a79676533affa1fd29f332e6a44a2d6126e9dc68cdc3cba7da781a08d3",
+      "entriesInspected": 10
+    },
+    {
+      "file": "public/dictionary/v0311-d.json",
+      "sha256": "158a888f62de0cc2cdf8c68337c0e186d00044a581aa57539f67810ccaa35e6d",
+      "entriesInspected": 2
+    },
+    {
+      "file": "public/dictionary/v0311-e.json",
+      "sha256": "6b88353acb0e4569711c01e7c80e79d3fb198ed44940f41a6f425fc6262c2e1a",
+      "entriesInspected": 5
+    },
+    {
+      "file": "public/dictionary/v0311-f.json",
+      "sha256": "c04aaeb5de092c841dec57650c032d9a0db530913ade766a9e85c352cfdf201b",
+      "entriesInspected": 5
+    },
+    {
+      "file": "public/dictionary/v0311-g.json",
+      "sha256": "d88cd79b22c843f46ef139fe52df5760118aa2ccb77a77d1de28a9b53dbf841e",
+      "entriesInspected": 12
+    },
+    {
+      "file": "public/dictionary/v0311-h.json",
+      "sha256": "a9d11a57cf8f6cc77fa2d8224dc7cd6defbc81a5c55edfe5ba36ba5f753504e3",
+      "entriesInspected": 5
+    },
+    {
+      "file": "public/dictionary/v0311-i.json",
+      "sha256": "14d1c6d4a36c91e462067b9e286502ddf41c9ec968bd795282924e0a916f3dd5",
+      "entriesInspected": 9
+    },
+    {
+      "file": "public/dictionary/v0311-j.json",
+      "sha256": "7f3951c63b0e5008858f73527874ebf5558585457b16c25fa82397ebb3d52d66",
+      "entriesInspected": 3
+    },
+    {
+      "file": "public/dictionary/v0311-k.json",
+      "sha256": "519502f34e524552d936d575e00dd1711a28f65ffface87b643d580435f7fa55",
+      "entriesInspected": 2
+    },
+    {
+      "file": "public/dictionary/v0311-l.json",
+      "sha256": "2c2e28d35099673ea1313842f194d7d6102afe5725e3a8b5e1e1d7f34ca9c2aa",
+      "entriesInspected": 20
+    },
+    {
+      "file": "public/dictionary/v0311-m.json",
+      "sha256": "221a19cf1ab4a7e67fc9a7db8b8dfd91e81df8a95baa47129e127db6a0c5d9fe",
+      "entriesInspected": 7
+    },
+    {
+      "file": "public/dictionary/v0311-n.json",
+      "sha256": "d364bbf47344758dd184617041b7d9be9e65ae605bd7d82f3ed104c7c606994b",
+      "entriesInspected": 3
+    },
+    {
+      "file": "public/dictionary/v0311-o.json",
+      "sha256": "897bc0219d0041deb1ad453c0452780eeff7301076ee15bb3b5acf0c0a6e45b7",
+      "entriesInspected": 7
+    },
+    {
+      "file": "public/dictionary/v0311-p.json",
+      "sha256": "3e6e0347cd024b970d25989b3872e723547da84d9f20619b03a78cba6030cb61",
+      "entriesInspected": 12
+    },
+    {
+      "file": "public/dictionary/v0311-q.json",
+      "sha256": "94994e88fd15fe9953ea9cf05800849314721b48b3bb550a2bf51a2e85632ab2",
+      "entriesInspected": 3
+    },
+    {
+      "file": "public/dictionary/v0311-r.json",
+      "sha256": "f3ef363dda6cce6d955265d890a6aa30a4b7a39c51121cd5a006bb2bb6cc6272",
+      "entriesInspected": 16
+    },
+    {
+      "file": "public/dictionary/v0311-s.json",
+      "sha256": "e53f06a205e5fb88480f21be156f14555dc6516df636b5c032b4fb73c8739af4",
+      "entriesInspected": 13
+    },
+    {
+      "file": "public/dictionary/v0311-t.json",
+      "sha256": "4ccb8de647cc7854134fce8e1c9d4db640b1dce3a7b8173cd96320d60e37e9de",
+      "entriesInspected": 6
+    },
+    {
+      "file": "public/dictionary/v0311-u.json",
+      "sha256": "5bcdbdbe2e416ba3a8ed56ab1f3a8d657c22acb88b64dedaff1bf390b3d52dbc",
+      "entriesInspected": 2
+    },
+    {
+      "file": "public/dictionary/v0311-v.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "entriesInspected": 0
+    },
+    {
+      "file": "public/dictionary/v0311-w.json",
+      "sha256": "f20e7389520121005b06d5a30f4e3e10c0d8c19f9f1817134de6b46c7f365275",
+      "entriesInspected": 19
+    },
+    {
+      "file": "public/dictionary/v0311-x.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "entriesInspected": 0
+    },
+    {
+      "file": "public/dictionary/v0311-y.json",
+      "sha256": "21ba281da459d4148bb85a256dafeaf063acae644793f3ca1ec893094581689c",
+      "entriesInspected": 2
+    },
+    {
+      "file": "public/dictionary/v0311-z.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "entriesInspected": 0
+    },
+    {
+      "file": "public/dictionary/v0313-a.json.gz",
+      "sha256": "6c143d96ad4b7d4dce304e2ce7762df2457eb5aa2856723a1e673d10cb61ea02",
+      "entriesInspected": 18382
+    },
+    {
+      "file": "public/dictionary/v0313-b.json.gz",
+      "sha256": "342b8537fc8907714ed55ce80b716e6c7f0ca8bb44a5e4ad1598486537d72d6f",
+      "entriesInspected": 11707
+    },
+    {
+      "file": "public/dictionary/v0313-c.json.gz",
+      "sha256": "0533e22ef6405fad41d186461b9284244bafb829b81391546d0d286c76312a2b",
+      "entriesInspected": 18825
+    },
+    {
+      "file": "public/dictionary/v0313-d.json.gz",
+      "sha256": "dc83bff694138e771b7c7b852b911644a8f691d08419ad8292ccc854ec58a7de",
+      "entriesInspected": 9484
+    },
+    {
+      "file": "public/dictionary/v0313-e.json.gz",
+      "sha256": "eb05383b5832a516e7df366fe51bfb8bc4a85fea314b7ce58e6b2209abf161e8",
+      "entriesInspected": 6734
+    },
+    {
+      "file": "public/dictionary/v0313-f.json.gz",
+      "sha256": "3af8810e5e6f1f080784b7685d26805c87b66f35835c34a78e6dec6d8c9f0da0",
+      "entriesInspected": 9450
+    },
+    {
+      "file": "public/dictionary/v0313-g.json.gz",
+      "sha256": "7de2068ba2535319391ecc36b776fd6d00272de427127e81fd5bff2c52a3543e",
+      "entriesInspected": 10504
+    },
+    {
+      "file": "public/dictionary/v0313-h.json.gz",
+      "sha256": "289dfbf39d06076745272e3585de9913e78c6c47a890bf4d72ae3ecc69a6b181",
+      "entriesInspected": 7698
+    },
+    {
+      "file": "public/dictionary/v0313-i.json.gz",
+      "sha256": "20b6567bd2b48fb819fffb964f42b4124fe39ac4f17b5751f01c335cfc9ebdb9",
+      "entriesInspected": 5873
+    },
+    {
+      "file": "public/dictionary/v0313-j.json.gz",
+      "sha256": "9b1fb5f26412da3df88be60aa3fce6097682ee7241dc4c3bf69095a58091e1da",
+      "entriesInspected": 1730
+    },
+    {
+      "file": "public/dictionary/v0313-k.json.gz",
+      "sha256": "a4782605dc3219b1b0dbdea5203cd6815d716f7ff5779934689206e096284c7e",
+      "entriesInspected": 2129
+    },
+    {
+      "file": "public/dictionary/v0313-l.json.gz",
+      "sha256": "1cfaed4f2976b0bb29d0952408b79b32cbc56ce3335a9d31a7ec76ed01d9761e",
+      "entriesInspected": 7329
+    },
+    {
+      "file": "public/dictionary/v0313-m.json.gz",
+      "sha256": "3e0137faf39b7486a1965fcedb637546e0a9dafce7a0c3dcdf734c86c1a8bd17",
+      "entriesInspected": 10307
+    },
+    {
+      "file": "public/dictionary/v0313-n.json.gz",
+      "sha256": "3e435250ccc5b5959773f8e02dd00978739c53dd3ca48b7f4f3a12a4a68e3819",
+      "entriesInspected": 4158
+    },
+    {
+      "file": "public/dictionary/v0313-o.json.gz",
+      "sha256": "2461990fcc6c8cd82fe5bf6695b9fdad667f0c6ecff0f9c03b5e2db2013e0a33",
+      "entriesInspected": 4495
+    },
+    {
+      "file": "public/dictionary/v0313-p.json.gz",
+      "sha256": "5be87848cda7cf1443d316ee13117c832ddb5eb907d73dee6dc0b9da2ef40a69",
+      "entriesInspected": 14106
+    },
+    {
+      "file": "public/dictionary/v0313-q.json.gz",
+      "sha256": "f2de96b49cae6ce26c18afa1ec86a645033b6cbbc02dfea7238f36b05e5ed91f",
+      "entriesInspected": 780
+    },
+    {
+      "file": "public/dictionary/v0313-r.json.gz",
+      "sha256": "c622686ed4b65628e3b27c6aa20b748a56c878397d53942af3f86186202a9392",
+      "entriesInspected": 7552
+    },
+    {
+      "file": "public/dictionary/v0313-s.json.gz",
+      "sha256": "7e4131651339fba5ba00d87b101b738b27d554be73276796cbe980175809a622",
+      "entriesInspected": 19180
+    },
+    {
+      "file": "public/dictionary/v0313-t.json.gz",
+      "sha256": "28f3a387fa41083c98a66838cb4b572530e22b18b36e974acea4428df5f27de6",
+      "entriesInspected": 9151
+    },
+    {
+      "file": "public/dictionary/v0313-u.json.gz",
+      "sha256": "d9d25828a6831491783fd2ad0126926622863eb94b24cd9d5d6db17b52ad3027",
+      "entriesInspected": 3310
+    },
+    {
+      "file": "public/dictionary/v0313-v.json.gz",
+      "sha256": "b94e944a3729c75d8b8af4569ae131523cc13506e17e68b1f6c09591eeb1ee2a",
+      "entriesInspected": 2532
+    },
+    {
+      "file": "public/dictionary/v0313-w.json.gz",
+      "sha256": "7bfb0d4268dbe14517c7bc2fe13a02ac0c2a9efc56e4eef1ab731993ecd5468e",
+      "entriesInspected": 4516
+    },
+    {
+      "file": "public/dictionary/v0313-x.json.gz",
+      "sha256": "732ee102a511f3e380c8022c638592e5cbb0c7dbffb6607b212d4c1c03db830d",
+      "entriesInspected": 459
+    },
+    {
+      "file": "public/dictionary/v0313-y.json.gz",
+      "sha256": "ed29cf6f63f2884b9205c385ade14bdfe1e52ff2f4377a9e3fee11cf6e888f42",
+      "entriesInspected": 842
+    },
+    {
+      "file": "public/dictionary/v0313-z.json.gz",
+      "sha256": "7dee7aa22624311e55a85d24c34478dea2e15bd17ce5552ff860014a2594d40b",
+      "entriesInspected": 584
+    },
+    {
+      "file": "public/dictionary/v0314-a.json.gz",
+      "sha256": "c3ab469503ff1b05060b18a93072e936d81d4f12ef841a9799af7e0d2102696c",
+      "entriesInspected": 8038
+    },
+    {
+      "file": "public/dictionary/v0314-b.json.gz",
+      "sha256": "670bd1c4ac69517a487731cc76ecbf3d1d928250282b533019896b148364689c",
+      "entriesInspected": 6768
+    },
+    {
+      "file": "public/dictionary/v0314-c.json.gz",
+      "sha256": "62932c750cd04e8d06b20ed7cdcc9da1398328ec45c936ad634f6405935dd0eb",
+      "entriesInspected": 13685
+    },
+    {
+      "file": "public/dictionary/v0314-d.json.gz",
+      "sha256": "c82e217de7965c2525e74cb2d4828bbb416ce94e1512c6d646bf7b07e6a4d8f3",
+      "entriesInspected": 7698
+    },
+    {
+      "file": "public/dictionary/v0314-e.json.gz",
+      "sha256": "e87ad4cc66ddb4451d137d29d716a2a3bc79ed98fcdb7f323ee540a0122ac03b",
+      "entriesInspected": 5857
+    },
+    {
+      "file": "public/dictionary/v0314-f.json.gz",
+      "sha256": "6c61aa2a0b4774cefca5242fd84cb5fbc04d5d22eccf31aec0d6a9bd767cfdd1",
+      "entriesInspected": 5906
+    },
+    {
+      "file": "public/dictionary/v0314-g.json.gz",
+      "sha256": "a6375fc2e834fb1dffb72ba79460440b3b9be530687f65cfe166ab1a1676796f",
+      "entriesInspected": 5725
+    },
+    {
+      "file": "public/dictionary/v0314-h.json.gz",
+      "sha256": "f8fb9547ae59c659d78969efbe6cff02d05021e00b69bf020bc3a4c4442ef3fb",
+      "entriesInspected": 6974
+    },
+    {
+      "file": "public/dictionary/v0314-i.json.gz",
+      "sha256": "ce6bd1b267e4e5dfff36c0d3039790fc6f6ee5207683856c666dc226f8faae54",
+      "entriesInspected": 5519
+    },
+    {
+      "file": "public/dictionary/v0314-j.json.gz",
+      "sha256": "3aeb120ff2305d0333e30e15ebc0a5611809df7194cfc20520d69e7c7d60c42d",
+      "entriesInspected": 848
+    },
+    {
+      "file": "public/dictionary/v0314-k.json.gz",
+      "sha256": "77d16125774818acc95af3f7127bbca8dd69e3a84363f3b8e4701fb5f7d66b9b",
+      "entriesInspected": 1469
+    },
+    {
+      "file": "public/dictionary/v0314-l.json.gz",
+      "sha256": "9e1d2553a02fad4dc76feed0c48a197d75eeb1f9626815ffe3554f41e55eeb76",
+      "entriesInspected": 3410
+    },
+    {
+      "file": "public/dictionary/v0314-m.json.gz",
+      "sha256": "221936ec61cce3853469e6b3c87c4ea796eebba065251f4b76472179a63bec1a",
+      "entriesInspected": 5255
+    },
+    {
+      "file": "public/dictionary/v0314-n.json.gz",
+      "sha256": "2c65f3f5fdf3e8349f933a6bab0ab1d57d9d56483dd4a65107ed3f83050b4f58",
+      "entriesInspected": 1718
+    },
+    {
+      "file": "public/dictionary/v0314-o.json.gz",
+      "sha256": "9aa1ba81d9817fc281406c140e33696098b268cdbcb6a175b19d4e7bf3e666bc",
+      "entriesInspected": 1985
+    },
+    {
+      "file": "public/dictionary/v0314-p.json.gz",
+      "sha256": "0e8d367fc369c043795e578963bea603b402cf73d8098f9fd9cefadf46513ebe",
+      "entriesInspected": 6850
+    },
+    {
+      "file": "public/dictionary/v0314-q.json.gz",
+      "sha256": "19447a02ff437d1ee59a667b2fb6da5f9b09a4c0a5de27905d08d37e082c66ef",
+      "entriesInspected": 372
+    },
+    {
+      "file": "public/dictionary/v0314-r.json.gz",
+      "sha256": "50bf7c3972010cac2479f056e534b41b3e8fba3d69e6ed00db898536f40ee1b4",
+      "entriesInspected": 4535
+    },
+    {
+      "file": "public/dictionary/v0314-s.json.gz",
+      "sha256": "d10cdc4f6f43f0c47e7a91dea9922a1703e714ec6528997a3929aabd56af0b00",
+      "entriesInspected": 10375
+    },
+    {
+      "file": "public/dictionary/v0314-t.json.gz",
+      "sha256": "9a23488c9d9eee4a2c52256e8196cd8d60ef69fce018685939d8189090401af9",
+      "entriesInspected": 5058
+    },
+    {
+      "file": "public/dictionary/v0314-u.json.gz",
+      "sha256": "67feb0a320b7bdd2bd3c1523c4fbaa513bf8782d262cd9f7de7c606c5307e770",
+      "entriesInspected": 3017
+    },
+    {
+      "file": "public/dictionary/v0314-v.json.gz",
+      "sha256": "20600effd4e10781b8bbf9b014aab4b93be8fa9734ad544bf8181bda9487b1c7",
+      "entriesInspected": 2464
+    },
+    {
+      "file": "public/dictionary/v0314-w.json.gz",
+      "sha256": "b64fd823be4bb207ff45ee63f00ee8aff08cc7bd6f4ac23c5a35317bcad38b75",
+      "entriesInspected": 2979
+    },
+    {
+      "file": "public/dictionary/v0314-x.json.gz",
+      "sha256": "92436cd26844c56bcf4996c020f80d954fc5e27c13b1ffa3d54cf1f8cb0970c0",
+      "entriesInspected": 231
+    },
+    {
+      "file": "public/dictionary/v0314-y.json.gz",
+      "sha256": "e1f5e060b7ace26844b2ee7fb079f27d42762e3cda05fd497098aeaf29183cb8",
+      "entriesInspected": 589
+    },
+    {
+      "file": "public/dictionary/v0314-z.json.gz",
+      "sha256": "a0c8edcf99e1e4a8e421aaab14da25c9eac55a298e444f328fc61ebdf16aa44d",
+      "entriesInspected": 504
+    },
+    {
+      "file": "public/dictionary/w.json",
+      "sha256": "f5a7ebcb3ca862cc27fabe63aa75fa7474d66ab05f3ebe9bb9b2a8861a86050c",
+      "entriesInspected": 2227
+    },
+    {
+      "file": "public/dictionary/x.json",
+      "sha256": "ec49e925df8b044bfbb1f2a842f4bff8aa62a94c1f9d9eedd2912afd112426bc",
+      "entriesInspected": 230
+    },
+    {
+      "file": "public/dictionary/y.json",
+      "sha256": "420cc1ad2f07338c1f3dde3efa58fbfa4ab89e3328ff17eab391f7cef476ee02",
+      "entriesInspected": 545
+    },
+    {
+      "file": "public/dictionary/z.json",
+      "sha256": "048300df0c23d9bd3b910d9d4c4ed10c9b26facd11d561d5ea169a1050aad609",
+      "entriesInspected": 508
+    },
+    {
+      "file": "public/word-details/a.json.gz",
+      "sha256": "eff645fb921de454b0354e31a06e4f64b4c899639d5aceaaa909a14bb84c5ecf",
+      "entriesInspected": 13286
+    },
+    {
+      "file": "public/word-details/b.json.gz",
+      "sha256": "b2081df0052961a55e97eae7c775652a46245db362f148769ad26300bb420fed",
+      "entriesInspected": 12040
+    },
+    {
+      "file": "public/word-details/c.json.gz",
+      "sha256": "637197c67e4beb6462063de082e31368c341f71a433d2f635127b3fb789b9a95",
+      "entriesInspected": 19738
+    },
+    {
+      "file": "public/word-details/d.json.gz",
+      "sha256": "b2d8056ded0bbef0c02fe3f96b055f28c17e6175cf1162227ca3598d1d42a1bc",
+      "entriesInspected": 10983
+    },
+    {
+      "file": "public/word-details/e.json.gz",
+      "sha256": "ea6bb43130fc1148f50c6e1ca1fc94de9e1547315c62364d00fcedde2bc3eac5",
+      "entriesInspected": 1
+    },
+    {
+      "file": "public/word-details/f.json.gz",
+      "sha256": "b7363b0627ae133265c02fe056112233fd73bfeba2a09c316713af65b94670f1",
+      "entriesInspected": 8440
+    },
+    {
+      "file": "public/word-details/g.json.gz",
+      "sha256": "6ca0895375e0d0cbf7b259597bfce1e5d24312bec9c00f099b2647704f031a10",
+      "entriesInspected": 6584
+    },
+    {
+      "file": "public/word-details/h.json.gz",
+      "sha256": "fa2c1c7a5e5740a71999689b03fc80475baaefc76c9fd73b583f1bfed119699d",
+      "entriesInspected": 7303
+    },
+    {
+      "file": "public/word-details/i.json.gz",
+      "sha256": "c8c1e3334e4ae37f78735ee0bc2241547880641cacd3d945fb290e8f530d2ce7",
+      "entriesInspected": 6588
+    },
+    {
+      "file": "public/word-details/j.json.gz",
+      "sha256": "211e7a0284d9c25b64284d402cc5a4844e74132c35e3b14ffe2e6f5bffb65f4e",
+      "entriesInspected": 1880
+    },
+    {
+      "file": "public/word-details/k.json.gz",
+      "sha256": "95f015274ae66ac47ae81c9396582378dd58cc5f05edcba9091fc6c92346d383",
+      "entriesInspected": 1848
+    },
+    {
+      "file": "public/word-details/l.json.gz",
+      "sha256": "4280a76c5fdc22163c57eba47958f7026826c806fe9ce7b886ae3bc6b7f49c5b",
+      "entriesInspected": 6801
+    },
+    {
+      "file": "public/word-details/m.json.gz",
+      "sha256": "1d48258a40cb555facc7f42ae8d9e6689089efeb1af4819dd16929ee9672cdbf",
+      "entriesInspected": 10700
+    },
+    {
+      "file": "public/word-details/n.json.gz",
+      "sha256": "0ee8b3b9f982c131eb9627426935b634dd53b7de3e194e33f96bd1fc4e0c1369",
+      "entriesInspected": 4412
+    },
+    {
+      "file": "public/word-details/o.json.gz",
+      "sha256": "5cea9dc4be360b3164ca9502ea0e398184423fafa73ef94ab3954b51a2ac8f14",
+      "entriesInspected": 5183
+    },
+    {
+      "file": "public/word-details/p.json.gz",
+      "sha256": "3aae735d1339f8c925c34d74ff63d103af12e7d4be46718969cf4b8caa3d072e",
+      "entriesInspected": 15624
+    },
+    {
+      "file": "public/word-details/q.json.gz",
+      "sha256": "8df03ae3618f75a32094a4f7b9725db99af0d81527101e3ba9d2b98c78f6e9de",
+      "entriesInspected": 922
+    },
+    {
+      "file": "public/word-details/r.json.gz",
+      "sha256": "cfa104c5ae7c02772a904f241e355d20779159cd3632877f6c2b477cb0d8fc8e",
+      "entriesInspected": 10904
+    },
+    {
+      "file": "public/word-details/s.json.gz",
+      "sha256": "bf2404c60383813f0df48233914d191b246c385ad7051abb06335ed6035ca55e",
+      "entriesInspected": 22105
+    },
+    {
+      "file": "public/word-details/t.json.gz",
+      "sha256": "0e5992cdc6f201800ca5bdfd5e71a0d9a74226e07df503acd64ac666840eabd5",
+      "entriesInspected": 9949
+    },
+    {
+      "file": "public/word-details/u.json.gz",
+      "sha256": "018c3f910144e6d16d7dd64d232c10d833876dd043747ee13eea21d7ac765fa5",
+      "entriesInspected": 4569
+    },
+    {
+      "file": "public/word-details/v.json.gz",
+      "sha256": "e5d99b16d5a41fc64dc6880b13967a9b69ea8e8312c729dee47ae09c8681356f",
+      "entriesInspected": 3045
+    },
+    {
+      "file": "public/word-details/w.json.gz",
+      "sha256": "866243c8939ce8644289f6342dc56cad0ccdc2df27d9de12d1531d4f6a9f07e9",
+      "entriesInspected": 5162
+    },
+    {
+      "file": "public/word-details/x.json.gz",
+      "sha256": "e442982b285fee96519e0d049ea41a55cc67b60020c07ae73f535ca3330db472",
+      "entriesInspected": 218
+    },
+    {
+      "file": "public/word-details/y.json.gz",
+      "sha256": "bd5a6fe7f665962f7a7dfaa0ddf63719ef7a3d5139548b72c77bc944b5fa9ed8",
+      "entriesInspected": 684
+    },
+    {
+      "file": "public/word-details/z.json.gz",
+      "sha256": "e86eda0e92f67cfe8ef1c2496565cdcac5dad794b7ac67a62aef1ffb6157c310",
+      "entriesInspected": 510
+    }
+  ],
+  "standaloneIPA": [
+    {
+      "bySource": {
+        "en-wikt": 4977,
+        "zh-wikt": 3406,
+        "cmudict": 7443
+      },
+      "file": "public/word-details/v0314-a.json.gz",
+      "shape": "dict",
+      "records": 15826,
+      "sha256": "acf1a5cf4318dcc837003243a0da5d7dd6adfa0e74ee2c365b963a82e1fee353"
+    },
+    {
+      "bySource": {
+        "en-wikt": 6514,
+        "zh-wikt": 1715,
+        "cmudict": 9779
+      },
+      "file": "public/word-details/v0314-b.json.gz",
+      "shape": "dict",
+      "records": 18008,
+      "sha256": "118038453d763a6a851baa232060b46a0980bb39b5d3367962edf337fbd01f65"
+    },
+    {
+      "bySource": {
+        "en-wikt": 8146,
+        "cmudict": 10822,
+        "zh-wikt": 2912
+      },
+      "file": "public/word-details/v0314-c.json.gz",
+      "shape": "dict",
+      "records": 21880,
+      "sha256": "df7cb814fc29fbeb5ed0cce25b794eecf761b25e970700b62bbc562a844aaac2"
+    },
+    {
+      "bySource": {
+        "en-wikt": 4049,
+        "zh-wikt": 1766,
+        "cmudict": 7790
+      },
+      "file": "public/word-details/v0314-d.json.gz",
+      "shape": "dict",
+      "records": 13605,
+      "sha256": "43dbdca9393b1d60188b57a7a69a86c641ed926927404f313f09d18e68f6a3dd"
+    },
+    {
+      "bySource": {
+        "en-wikt": 2588,
+        "zh-wikt": 1148,
+        "cmudict": 4803
+      },
+      "file": "public/word-details/v0314-e.json.gz",
+      "shape": "dict",
+      "records": 8539,
+      "sha256": "6c1364a064fec998a083d740e3d878ddfad762da405bf8deb4302320abdb7fbd"
+    },
+    {
+      "bySource": {
+        "en-wikt": 4456,
+        "cmudict": 5264,
+        "zh-wikt": 1357
+      },
+      "file": "public/word-details/v0314-f.json.gz",
+      "shape": "dict",
+      "records": 11077,
+      "sha256": "bb964cbe6465dd0083e3db64263d6ee40afa68c1091ed7078700eec2017963ca"
+    },
+    {
+      "bySource": {
+        "en-wikt": 2513,
+        "zh-wikt": 994,
+        "cmudict": 5750
+      },
+      "file": "public/word-details/v0314-g.json.gz",
+      "shape": "dict",
+      "records": 9257,
+      "sha256": "5992664e9d3470908ed33383e5ee351982be3c9007581eaf08590f573178dc18"
+    },
+    {
+      "bySource": {
+        "en-wikt": 3179,
+        "zh-wikt": 1165,
+        "cmudict": 6478
+      },
+      "file": "public/word-details/v0314-h.json.gz",
+      "shape": "dict",
+      "records": 10822,
+      "sha256": "0ef9e40ffbf7aec8bc636e46b433f406710a0800356ad0a589681c6e022ae788"
+    },
+    {
+      "bySource": {
+        "en-wikt": 1888,
+        "zh-wikt": 916,
+        "cmudict": 3467
+      },
+      "file": "public/word-details/v0314-i.json.gz",
+      "shape": "dict",
+      "records": 6271,
+      "sha256": "f91f9ef438b2126d207f29cc8a20cea9650a123eabc7820def73e2966cdbea18"
+    },
+    {
+      "bySource": {
+        "en-wikt": 1164,
+        "zh-wikt": 251,
+        "cmudict": 1682
+      },
+      "file": "public/word-details/v0314-j.json.gz",
+      "shape": "dict",
+      "records": 3097,
+      "sha256": "53fe1734fbac2f4c17030ec8c370eb57b94496dc12bd4b58a9947f26a36c0168"
+    },
+    {
+      "bySource": {
+        "en-wikt": 723,
+        "zh-wikt": 402,
+        "cmudict": 4189
+      },
+      "file": "public/word-details/v0314-k.json.gz",
+      "shape": "dict",
+      "records": 5314,
+      "sha256": "3355abd56ace98ac3853e327f24aad61e7eb95ef74dd47e32133872d4c9cc3f7"
+    },
+    {
+      "bySource": {
+        "en-wikt": 3059,
+        "cmudict": 5534,
+        "zh-wikt": 1054
+      },
+      "file": "public/word-details/v0314-l.json.gz",
+      "shape": "dict",
+      "records": 9647,
+      "sha256": "fc07ecf975383f29788bb5ad866833ed082b7525a87ec2894af133524b6a0583"
+    },
+    {
+      "bySource": {
+        "en-wikt": 3591,
+        "zh-wikt": 1567,
+        "cmudict": 9594
+      },
+      "file": "public/word-details/v0314-m.json.gz",
+      "shape": "dict",
+      "records": 14752,
+      "sha256": "bc3a6738832bdfce132bfcd2e5d62ffa88eed13d3d55e68e8d3b5da3087b4823"
+    },
+    {
+      "bySource": {
+        "en-wikt": 1755,
+        "zh-wikt": 715,
+        "cmudict": 3229
+      },
+      "file": "public/word-details/v0314-n.json.gz",
+      "shape": "dict",
+      "records": 5699,
+      "sha256": "003cae6c7324ff1bfdfb435f351fedbda9ec32706358700768989108f837e927"
+    },
+    {
+      "bySource": {
+        "en-wikt": 2126,
+        "zh-wikt": 784,
+        "cmudict": 3002
+      },
+      "file": "public/word-details/v0314-o.json.gz",
+      "shape": "dict",
+      "records": 5912,
+      "sha256": "4c260f78dbd3d7f8c86a68a6de1997c653b3532c17b2e45fdb492971519db160"
+    },
+    {
+      "bySource": {
+        "en-wikt": 6201,
+        "zh-wikt": 2573,
+        "cmudict": 8331
+      },
+      "file": "public/word-details/v0314-p.json.gz",
+      "shape": "dict",
+      "records": 17105,
+      "sha256": "856459d5e3125a16e00ba4ce941aa0949ca082343433a02ca1b9c90ecd352bfb"
+    },
+    {
+      "bySource": {
+        "en-wikt": 312,
+        "zh-wikt": 185,
+        "cmudict": 468
+      },
+      "file": "public/word-details/v0314-q.json.gz",
+      "shape": "dict",
+      "records": 965,
+      "sha256": "36ccb7543e7c1e0e95ac1e0e79c73da1ba68d53f2ee5508431c9e77f4aba4024"
+    },
+    {
+      "bySource": {
+        "en-wikt": 4168,
+        "zh-wikt": 1197,
+        "cmudict": 7357
+      },
+      "file": "public/word-details/v0314-r.json.gz",
+      "shape": "dict",
+      "records": 12722,
+      "sha256": "ab459723766a7338cb4acfafa254cc9b02c24814c359761c0baae2eda49cc325"
+    },
+    {
+      "bySource": {
+        "en-wikt": 8574,
+        "zh-wikt": 3604,
+        "cmudict": 14087
+      },
+      "file": "public/word-details/v0314-s.json.gz",
+      "shape": "dict",
+      "records": 26265,
+      "sha256": "0506a8d9bcad6bf546ade1683c6762d6629e8b18628891b5ee7cffc3a5cb37fc"
+    },
+    {
+      "bySource": {
+        "en-wikt": 4695,
+        "zh-wikt": 1874,
+        "cmudict": 5711
+      },
+      "file": "public/word-details/v0314-t.json.gz",
+      "shape": "dict",
+      "records": 12280,
+      "sha256": "622561ab5eecb83a26d27919da392a7b9c3a86e6645c66309b1be2dc04d6bdef"
+    },
+    {
+      "bySource": {
+        "en-wikt": 842,
+        "zh-wikt": 392,
+        "cmudict": 1825
+      },
+      "file": "public/word-details/v0314-u.json.gz",
+      "shape": "dict",
+      "records": 3059,
+      "sha256": "f0cd39f427c2b2550f3dcd49a7852ec6906019c4373085b9e880b3202548bcf4"
+    },
+    {
+      "bySource": {
+        "en-wikt": 1000,
+        "cmudict": 2366,
+        "zh-wikt": 476
+      },
+      "file": "public/word-details/v0314-v.json.gz",
+      "shape": "dict",
+      "records": 3842,
+      "sha256": "cefad457db74df7b683aa879695536046ffef8707aaa11d3fe17bc04defed725"
+    },
+    {
+      "bySource": {
+        "en-wikt": 3150,
+        "zh-wikt": 881,
+        "cmudict": 4429
+      },
+      "file": "public/word-details/v0314-w.json.gz",
+      "shape": "dict",
+      "records": 8460,
+      "sha256": "712cce81e2e20a797e6c7d1a75c807b870e67db5a94d3255952bac354a002068"
+    },
+    {
+      "bySource": {
+        "en-wikt": 169,
+        "cmudict": 82,
+        "zh-wikt": 47
+      },
+      "file": "public/word-details/v0314-x.json.gz",
+      "shape": "dict",
+      "records": 298,
+      "sha256": "9f0d5fa1c18ca4f41ff3d48aa45d3d66805e4cc1175bc5ceb21d197ad993aa46"
+    },
+    {
+      "bySource": {
+        "en-wikt": 567,
+        "zh-wikt": 245,
+        "cmudict": 732
+      },
+      "file": "public/word-details/v0314-y.json.gz",
+      "shape": "dict",
+      "records": 1544,
+      "sha256": "bcb207afe0ed98bbc3d2a2e22bbb07150d4d99527f4d71a5cec71e9998fdaa17"
+    },
+    {
+      "bySource": {
+        "en-wikt": 94,
+        "cmudict": 929,
+        "zh-wikt": 123
+      },
+      "file": "public/word-details/v0314-z.json.gz",
+      "shape": "dict",
+      "records": 1146,
+      "sha256": "933262e62889127d777cf4f92f440d7d23fc633690baa9e83cb8973d134633a5"
+    }
+  ],
+  "sourceRights": "Existing notices/manifest and official external-source status reviewed separately in V0347-SOURCE-AUDIT.md"
+}

@@ -123,7 +123,7 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  const evidenceSemanticGroups=semanticSenseGroups(evidenceGroups);
  const semanticGroups=semanticSenseGroups(groups);
  const neutralPrecision=precisionMeanings(query,evidenceGroups);
- const reviewed=rankReviewedContext(neutralPrecision,query,sentence,sourceFacts.sourceRecords,cleaned);
+ const reviewed=rankReviewedContext(neutralPrecision,query,sentence,sourceFacts.sourceRecords,cleaned,inflections);
  const baselinePrecision=reviewed?.precision??neutralPrecision;
  // With attested lowercase pronoun + capitalized collision, do not let a
  // nominal use or chemical/name entry displace the ordinary pronoun.

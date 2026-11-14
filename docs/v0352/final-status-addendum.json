@@ -1,0 +1,570 @@
+{
+  "schemaVersion": "sentence-dock-final-status-addendum-v1",
+  "version": "0.3.52",
+  "scope": "Read-only comparison of original and final captures after the metadata-only special-tier candidate-count fix. No semantic grades are recalculated.",
+  "reviewer": "Developer/source review comparison; not human linguistic expert certification.",
+  "protocol": {
+    "noRuntimeOrGoldEdits": true,
+    "noNetworkRequests": true,
+    "noTuning": true,
+    "noSemanticRegrade": true,
+    "preserveOriginalReviews": true,
+    "comparison": "Per original ID, compare complete first concept (including source metadata), IPA arrays, pronunciation routes, invariants, legacy match object, candidatePOS, concept arrays, word and sentence in both before and after capture phases. The oldmatch requested by root is captured as the match field.",
+    "selectionComparison": "Every differing selection object must be identical except candidateCount. Source identities, evidence, reason, partOfSpeech and status are compared unchanged.",
+    "interpretation": "Candidate-count increases account for already-present valid special-tier concepts. The concept arrays and order are unchanged. More counted candidates are not new contextual semantic matches or accuracy gains.",
+    "limits": "This addendum does not inspect runtime code, exercise browser citation links, verify UI rendering, replay tests or judge IPA/audio accuracy. Root-reported test counts are not claimed as tests run by this reviewer."
+  },
+  "originalGold": {
+    "path": "docs/v0352/independent-gold.json",
+    "sha256": "517734a3b488866517843a1028af0b7c79c0101c07f18a9f415ee1a4c6f40f68",
+    "unchanged": true
+  },
+  "splits": [
+    {
+      "split": "v0350-check",
+      "total": 20,
+      "clearReferenceDenominator": 18,
+      "pendingReferenceDenominator": 2,
+      "inputs": {
+        "originalCapture": {
+          "path": ".test-tools/v0350/check-output.json.gz",
+          "sha256": "6ee3736e3f9f4d6ef64d2e22cb33a1c3b7b0104043cfde6c70d97961ea39578f"
+        },
+        "finalCapture": {
+          "path": ".test-tools/v0352/check-final-output.json.gz",
+          "sha256": "cda520da78a2a31b14f37c329c43cb7a93e58eb17d3a53d7d8cb616b2522875d"
+        },
+        "preservedSemanticReview": {
+          "path": "docs/v0350/check-review.json",
+          "sha256": "911e9fa2fb8272a4b6eb6356d3455a4ee318e61450e056fcb4c9cff67cd3834a"
+        },
+        "gold": {
+          "path": "docs/v0350/check-gold.json",
+          "sha256": "c76a108c5b4166eb77f19996cc7bd1e787e4d4f9787fd5da43a11fa127c3af9f"
+        }
+      },
+      "phases": {
+        "before": {
+          "rowsCompared": 20,
+          "protectedFieldDifferences": {
+            "first": 0,
+            "ipa": 0,
+            "routes": 0,
+            "invariants": 0,
+            "match": 0,
+            "candidatePOS": 0,
+            "concepts": 0,
+            "word": 0,
+            "sentence": 0
+          },
+          "oldmatchField": "match",
+          "selectionChanges": [],
+          "statusChanges": 0,
+          "categoryChanges": 0,
+          "candidateCountChanges": 0,
+          "originalStatusCounts": {
+            "no-shared-selection": 20
+          },
+          "finalStatusCounts": {
+            "no-shared-selection": 20
+          }
+        },
+        "after": {
+          "rowsCompared": 20,
+          "protectedFieldDifferences": {
+            "first": 0,
+            "ipa": 0,
+            "routes": 0,
+            "invariants": 0,
+            "match": 0,
+            "candidatePOS": 0,
+            "concepts": 0,
+            "word": 0,
+            "sentence": 0
+          },
+          "oldmatchField": "match",
+          "selectionChanges": [
+            {
+              "id": "V352-005",
+              "originalCandidateCount": 33,
+              "finalCandidateCount": 34,
+              "delta": 1,
+              "status": "insufficientEvidence",
+              "originalSelection": {
+                "status": "insufficientEvidence",
+                "candidateCount": 33,
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "no-specific-sense-evidence"
+              },
+              "finalSelection": {
+                "status": "insufficientEvidence",
+                "candidateCount": 34,
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "no-specific-sense-evidence"
+              },
+              "categoryBefore": "insufficient-evidence",
+              "categoryFinal": "insufficient-evidence",
+              "categoryChanged": false
+            },
+            {
+              "id": "V352-006",
+              "originalCandidateCount": 33,
+              "finalCandidateCount": 34,
+              "delta": 1,
+              "status": "candidate",
+              "originalSelection": {
+                "status": "candidate",
+                "candidateCount": 33,
+                "partOfSpeech": "noun",
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "POS-candidates-not-unique-sense"
+              },
+              "finalSelection": {
+                "status": "candidate",
+                "candidateCount": 34,
+                "partOfSpeech": "noun",
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "POS-candidates-not-unique-sense"
+              },
+              "categoryBefore": "reasonable-candidates",
+              "categoryFinal": "reasonable-candidates",
+              "categoryChanged": false
+            },
+            {
+              "id": "V352-013",
+              "originalCandidateCount": 21,
+              "finalCandidateCount": 25,
+              "delta": 4,
+              "status": "insufficientEvidence",
+              "originalSelection": {
+                "status": "insufficientEvidence",
+                "candidateCount": 21,
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "no-specific-sense-evidence"
+              },
+              "finalSelection": {
+                "status": "insufficientEvidence",
+                "candidateCount": 25,
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "no-specific-sense-evidence"
+              },
+              "categoryBefore": "insufficient-evidence",
+              "categoryFinal": "insufficient-evidence",
+              "categoryChanged": false
+            },
+            {
+              "id": "V352-014",
+              "originalCandidateCount": 21,
+              "finalCandidateCount": 25,
+              "delta": 4,
+              "status": "insufficientEvidence",
+              "originalSelection": {
+                "status": "insufficientEvidence",
+                "candidateCount": 21,
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "no-specific-sense-evidence"
+              },
+              "finalSelection": {
+                "status": "insufficientEvidence",
+                "candidateCount": 25,
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "no-specific-sense-evidence"
+              },
+              "categoryBefore": "insufficient-evidence",
+              "categoryFinal": "insufficient-evidence",
+              "categoryChanged": false
+            },
+            {
+              "id": "V352-031",
+              "originalCandidateCount": 51,
+              "finalCandidateCount": 53,
+              "delta": 2,
+              "status": "candidate",
+              "originalSelection": {
+                "status": "candidate",
+                "candidateCount": 51,
+                "partOfSpeech": "verb",
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "POS-candidates-not-unique-sense"
+              },
+              "finalSelection": {
+                "status": "candidate",
+                "candidateCount": 53,
+                "partOfSpeech": "verb",
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "POS-candidates-not-unique-sense"
+              },
+              "categoryBefore": "reasonable-candidates",
+              "categoryFinal": "reasonable-candidates",
+              "categoryChanged": false
+            },
+            {
+              "id": "V352-037",
+              "originalCandidateCount": 11,
+              "finalCandidateCount": 27,
+              "delta": 16,
+              "status": "insufficientEvidence",
+              "originalSelection": {
+                "status": "insufficientEvidence",
+                "candidateCount": 11,
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "no-specific-sense-evidence"
+              },
+              "finalSelection": {
+                "status": "insufficientEvidence",
+                "candidateCount": 27,
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "no-specific-sense-evidence"
+              },
+              "categoryBefore": "insufficient-evidence",
+              "categoryFinal": "insufficient-evidence",
+              "categoryChanged": false
+            },
+            {
+              "id": "V352-041",
+              "originalCandidateCount": 6,
+              "finalCandidateCount": 10,
+              "delta": 4,
+              "status": "candidate",
+              "originalSelection": {
+                "status": "candidate",
+                "candidateCount": 6,
+                "partOfSpeech": "noun",
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "POS-candidates-not-unique-sense"
+              },
+              "finalSelection": {
+                "status": "candidate",
+                "candidateCount": 10,
+                "partOfSpeech": "noun",
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "POS-candidates-not-unique-sense"
+              },
+              "categoryBefore": "reasonable-candidates",
+              "categoryFinal": "reasonable-candidates",
+              "categoryChanged": false
+            }
+          ],
+          "statusChanges": 0,
+          "categoryChanges": 0,
+          "candidateCountChanges": 7,
+          "originalStatusCounts": {
+            "candidate": 10,
+            "insufficientEvidence": 10
+          },
+          "finalStatusCounts": {
+            "candidate": 10,
+            "insufficientEvidence": 10
+          }
+        }
+      },
+      "finalDecisionCategories": {
+        "reasonable-candidates": 10,
+        "insufficient-evidence": 10
+      },
+      "semanticReviewPreservedWithoutRegrading": true
+    },
+    {
+      "split": "v0352-blind",
+      "total": 40,
+      "clearReferenceDenominator": 36,
+      "pendingReferenceDenominator": 4,
+      "inputs": {
+        "originalCapture": {
+          "path": ".test-tools/v0352/blind-output.json.gz",
+          "sha256": "16e46c2f09d5ff2839564b73dd12b67149dd8cf40d4e3a9677d587490d9d51dd"
+        },
+        "finalCapture": {
+          "path": ".test-tools/v0352/blind-final-output.json.gz",
+          "sha256": "5f1e4aed778481bd0d6574ea30df00d50a9cf4a3c240bef18c5aaa36d7cafbb1"
+        },
+        "preservedSemanticReview": {
+          "path": "docs/v0352/blind-review.json",
+          "sha256": "c889e5420112cdb4ca2a28723e0a4e50104e44e4df0f6430ccf0a0b70b953b71"
+        },
+        "gold": {
+          "path": "docs/v0352/blind-gold.json",
+          "sha256": "6e28a6706ff934405e38256a4f5d42e6bb235083894e83bebd40e128b9d1d0e4"
+        }
+      },
+      "phases": {
+        "before": {
+          "rowsCompared": 40,
+          "protectedFieldDifferences": {
+            "first": 0,
+            "ipa": 0,
+            "routes": 0,
+            "invariants": 0,
+            "match": 0,
+            "candidatePOS": 0,
+            "concepts": 0,
+            "word": 0,
+            "sentence": 0
+          },
+          "oldmatchField": "match",
+          "selectionChanges": [],
+          "statusChanges": 0,
+          "categoryChanges": 0,
+          "candidateCountChanges": 0,
+          "originalStatusCounts": {
+            "no-shared-selection": 40
+          },
+          "finalStatusCounts": {
+            "no-shared-selection": 40
+          }
+        },
+        "after": {
+          "rowsCompared": 40,
+          "protectedFieldDifferences": {
+            "first": 0,
+            "ipa": 0,
+            "routes": 0,
+            "invariants": 0,
+            "match": 0,
+            "candidatePOS": 0,
+            "concepts": 0,
+            "word": 0,
+            "sentence": 0
+          },
+          "oldmatchField": "match",
+          "selectionChanges": [
+            {
+              "id": "V352-015",
+              "originalCandidateCount": 35,
+              "finalCandidateCount": 36,
+              "delta": 1,
+              "status": "candidate",
+              "originalSelection": {
+                "status": "candidate",
+                "candidateCount": 35,
+                "partOfSpeech": "noun",
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "POS-candidates-not-unique-sense"
+              },
+              "finalSelection": {
+                "status": "candidate",
+                "candidateCount": 36,
+                "partOfSpeech": "noun",
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "POS-candidates-not-unique-sense"
+              },
+              "categoryBefore": "reasonable-candidates",
+              "categoryFinal": "reasonable-candidates",
+              "categoryChanged": false
+            },
+            {
+              "id": "V352-016",
+              "originalCandidateCount": 35,
+              "finalCandidateCount": 36,
+              "delta": 1,
+              "status": "candidate",
+              "originalSelection": {
+                "status": "candidate",
+                "candidateCount": 35,
+                "partOfSpeech": "adj",
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "POS-candidates-not-unique-sense"
+              },
+              "finalSelection": {
+                "status": "candidate",
+                "candidateCount": 36,
+                "partOfSpeech": "adj",
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "POS-candidates-not-unique-sense"
+              },
+              "categoryBefore": "reasonable-candidates",
+              "categoryFinal": "reasonable-candidates",
+              "categoryChanged": false
+            },
+            {
+              "id": "V352-028",
+              "originalCandidateCount": 58,
+              "finalCandidateCount": 60,
+              "delta": 2,
+              "status": "candidate",
+              "originalSelection": {
+                "status": "candidate",
+                "candidateCount": 58,
+                "partOfSpeech": "verb",
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "POS-candidates-not-unique-sense"
+              },
+              "finalSelection": {
+                "status": "candidate",
+                "candidateCount": 60,
+                "partOfSpeech": "verb",
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "POS-candidates-not-unique-sense"
+              },
+              "categoryBefore": "reasonable-candidates",
+              "categoryFinal": "reasonable-candidates",
+              "categoryChanged": false
+            },
+            {
+              "id": "V352-029",
+              "originalCandidateCount": 47,
+              "finalCandidateCount": 52,
+              "delta": 5,
+              "status": "candidate",
+              "originalSelection": {
+                "status": "candidate",
+                "candidateCount": 47,
+                "partOfSpeech": "verb",
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "POS-candidates-not-unique-sense"
+              },
+              "finalSelection": {
+                "status": "candidate",
+                "candidateCount": 52,
+                "partOfSpeech": "verb",
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "POS-candidates-not-unique-sense"
+              },
+              "categoryBefore": "reasonable-candidates",
+              "categoryFinal": "reasonable-candidates",
+              "categoryChanged": false
+            },
+            {
+              "id": "V352-040",
+              "originalCandidateCount": 24,
+              "finalCandidateCount": 28,
+              "delta": 4,
+              "status": "candidate",
+              "originalSelection": {
+                "status": "candidate",
+                "candidateCount": 24,
+                "partOfSpeech": "noun",
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "POS-candidates-not-unique-sense"
+              },
+              "finalSelection": {
+                "status": "candidate",
+                "candidateCount": 28,
+                "partOfSpeech": "noun",
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "POS-candidates-not-unique-sense"
+              },
+              "categoryBefore": "reasonable-candidates",
+              "categoryFinal": "reasonable-candidates",
+              "categoryChanged": false
+            },
+            {
+              "id": "V352-054",
+              "originalCandidateCount": 130,
+              "finalCandidateCount": 144,
+              "delta": 14,
+              "status": "insufficientEvidence",
+              "originalSelection": {
+                "status": "insufficientEvidence",
+                "candidateCount": 130,
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "no-specific-sense-evidence"
+              },
+              "finalSelection": {
+                "status": "insufficientEvidence",
+                "candidateCount": 144,
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "no-specific-sense-evidence"
+              },
+              "categoryBefore": "insufficient-evidence",
+              "categoryFinal": "insufficient-evidence",
+              "categoryChanged": false
+            },
+            {
+              "id": "V352-056",
+              "originalCandidateCount": 33,
+              "finalCandidateCount": 34,
+              "delta": 1,
+              "status": "insufficientEvidence",
+              "originalSelection": {
+                "status": "insufficientEvidence",
+                "candidateCount": 33,
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "no-specific-sense-evidence"
+              },
+              "finalSelection": {
+                "status": "insufficientEvidence",
+                "candidateCount": 34,
+                "selectedSourceIdentities": [],
+                "evidence": [],
+                "reason": "no-specific-sense-evidence"
+              },
+              "categoryBefore": "insufficient-evidence",
+              "categoryFinal": "insufficient-evidence",
+              "categoryChanged": false
+            }
+          ],
+          "statusChanges": 0,
+          "categoryChanges": 0,
+          "candidateCountChanges": 7,
+          "originalStatusCounts": {
+            "insufficientEvidence": 26,
+            "candidate": 14
+          },
+          "finalStatusCounts": {
+            "insufficientEvidence": 26,
+            "candidate": 14
+          }
+        }
+      },
+      "finalDecisionCategories": {
+        "insufficient-evidence": 26,
+        "reasonable-candidates": 14
+      },
+      "semanticReviewPreservedWithoutRegrading": true
+    }
+  ],
+  "summary": {
+    "total": 60,
+    "clearReferenceDenominator": 54,
+    "pendingReferenceDenominator": 6,
+    "originalVsFinalFirstConceptChanges": 0,
+    "ipaChanges": 0,
+    "routesChanges": 0,
+    "invariantsChanges": 0,
+    "oldmatchChanges": 0,
+    "candidatePOSChanges": 0,
+    "conceptArrayChanges": 0,
+    "beforePhaseSelectionChanges": 0,
+    "afterPhaseCandidateCountChanges": 14,
+    "afterPhaseStatusChanges": 0,
+    "reviewCategoryChanges": 0,
+    "finalDecisionCategories": {
+      "correct-confirmed": 0,
+      "wrong-confirmed": 0,
+      "reasonable-candidates": 24,
+      "insufficient-evidence": 36,
+      "missing-source": 0,
+      "source-conflict": 0
+    },
+    "semanticAccuracyImprovementEstablished": false,
+    "priorSemantics": "All written semantic and Chinese-quality judgments remain in the original 20-case and 40-case reviews, with their clear/pending denominators unchanged."
+  }
+}

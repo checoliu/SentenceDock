@@ -1,0 +1,95 @@
+{
+  "baseline": "d73b9ac4c1808d2af1aad3971bff9e83a8dd6526",
+  "sets": {
+    "old60": 60,
+    "known100": 100,
+    "development": 76,
+    "historical": 262,
+    "holdout": 36
+  },
+  "source": ".test-tools/v0350/comparison.json.gz",
+  "sha256": "175a8b4e65af1407c2812eeada2d505398a249eeb500854e9fa1322966ded81a",
+  "changes": [
+    {
+      "set": "known100",
+      "id": "N033",
+      "word": "caught",
+      "sentence": "The goalkeeper caught the ball with both hands.",
+      "before": {
+        "tier": "core",
+        "pos": "verb",
+        "id": "verb|pwn3:02117955-v",
+        "text": "了解；发觉；抓住",
+        "definition": "perceive with the senses quickly, suddenly, or momentarily"
+      },
+      "after": {
+        "tier": "core",
+        "pos": "verb",
+        "id": "review:v0349:caught:pwn3:02117955-v",
+        "text": "发觉；察觉到",
+        "definition": "perceive with the senses quickly, suddenly, or momentarily"
+      }
+    },
+    {
+      "set": "known100",
+      "id": "N046",
+      "word": "flat",
+      "sentence": "The surveyor placed the instrument on a flat, horizontal surface.",
+      "before": {
+        "tier": "core",
+        "pos": "adj",
+        "id": "adj|pwn3:02413037-s",
+        "text": "平坦的, 扁平的",
+        "definition": "flattened laterally along the whole length (e.g., certain leafstalks or flatfishes)"
+      },
+      "after": {
+        "tier": "core",
+        "pos": "adj",
+        "id": "adj|pwn3:01233020-a",
+        "text": "平的；平坦的；平放的；无坡度的；水平的",
+        "definition": "horizontally level"
+      }
+    },
+    {
+      "set": "known100",
+      "id": "N083",
+      "word": "atmosphere",
+      "sentence": "The satellite measured changes in the atmosphere above the ocean while the researchers compared those readings with observations from weather stations on the coast.",
+      "before": {
+        "tier": "core",
+        "pos": "noun",
+        "id": "noun|pwn3:14524849-n",
+        "text": "周围环境；大气；大气圈；大气层；气氛",
+        "definition": "a particular environment or surrounding influence"
+      },
+      "after": {
+        "tier": "core",
+        "pos": "noun",
+        "id": "review:v0349:atmosphere:pwn3:14524849-n",
+        "text": "周围环境；气氛",
+        "definition": "a particular environment or surrounding influence"
+      }
+    },
+    {
+      "set": "known100",
+      "id": "N092",
+      "word": "sharp",
+      "sentence": "Use a sharp knife to cut the rope cleanly.",
+      "before": {
+        "tier": "core",
+        "pos": "noun",
+        "id": "noun|unlinked:{\"gloss\":\"升号\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"升號 /升号\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:sharp:noun:1\",\"sourceSense\":\"A sharp object; any item pointed enough to injure human skin.\",\"tags\":[\"plural-normally\"],\"topics\":[],\"word\":\"sharp\"}",
+        "text": "升号",
+        "definition": "A sharp object; any item pointed enough to injure human skin."
+      },
+      "after": {
+        "tier": "core",
+        "pos": "noun",
+        "id": "noun|wikt:2a2a8c6073cbe6153415",
+        "text": "升号",
+        "definition": "sign for a sharp note on the staff"
+      }
+    }
+  ],
+  "immutableFacts": "raw/details/source identities/associations/member records/IPA/manual and phoneme routes equal; sharp review quarantine explicitly allowed and tested"
+}

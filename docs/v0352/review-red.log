@@ -1,0 +1,46 @@
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0350-context-status.test.js (9 tests | 1 failed) 6ms
+   × retains special-only licensed Chinese as uncertain candidates rather than missing data 3ms
+ ❯ tests/v0351-provenance-ui.test.jsx (8 tests | 1 failed) 128ms
+   × does not navigate a citation string as if it were an upstream record URL 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0350-context-status.test.js > retains special-only licensed Chinese as uncertain candidates rather than missing data
+AssertionError: expected 'missingSense' to be 'insufficientEvidence' // Object.is equality
+
+Expected: "insufficientEvidence"
+Received: "missingSense"
+
+ ❯ tests/v0350-context-status.test.js:13:236
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/v0351-provenance-ui.test.jsx > does not navigate a citation string as if it were an upstream record URL
+AssertionError: expected <a …(3)></a> to be null
+
+- Expected:
+null
+
++ Received:
+<a
+  href="https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)"
+  rel="noreferrer"
+  target="_blank"
+>
+  原始词典记录
+</a>
+
+ ❯ tests/v0351-provenance-ui.test.jsx:10:668
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 15 passed (17)
+   Start at  11:07:23
+   Duration  1.28s (transform 152ms, setup 0ms, import 855ms, tests 133ms, environment 264ms)

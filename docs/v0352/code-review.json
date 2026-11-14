@@ -1,0 +1,23 @@
+{
+  "reviewer": "Separate developer code reviewer; not language expert",
+  "base": "d73b9ac4c1808d2af1aad3971bff9e83a8dd6526",
+  "findings": [
+    {
+      "severity": "P2",
+      "issue": "Citation suffix used as source-record href",
+      "repro": "Existing hold-hand source identifier contains parenthesized license/date, parsed as a nonexistent URL path",
+      "fix": "Reject whitespace/non-HTTPS as links, retain literal attribution and label valid URLs as source materials",
+      "regression": "v0351 citation test and actual 320px hold source inspector"
+    },
+    {
+      "severity": "P2",
+      "issue": "Special-only Chinese falsely reported missingSense",
+      "fix": "Count all three valid layers; source inspector follows core/common/special fallback",
+      "regression": "v0350 special-only input"
+    }
+  ],
+  "red": "2 failed /15 passed",
+  "green": "17 passed",
+  "finalReview": "Both P2 fixed; no remaining material issue found in targeted static re-review",
+  "independentHumanCertification": false
+}

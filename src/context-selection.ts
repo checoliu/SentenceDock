@@ -5,7 +5,7 @@ type Evidence=ReturnType<typeof senseProvenance>;
 export type ContextSelectionStatus='confirmed'|'candidate'|'insufficientEvidence'|'sourceConflict'|'missingSense';
 export function contextSelection({query,sentence,precision,evidence,match,candidatePOS}:{query:string;sentence:string;precision:MeaningPrecision;evidence:Evidence;match?:{senseMatched:boolean;pos?:string};candidatePOS?:string}){
  if(!sentence.trim()||normalizeWord(sentence)===normalizeWord(query))return undefined;
- const candidates=[...precision.core,...precision.common].flatMap(g=>g.concepts),first=candidates[0];
+ const candidates=[...precision.core,...precision.common,...precision.special].flatMap(g=>g.concepts),first=candidates[0];
  const identities=new Set(first?.senses.map(s=>s.sourceIdentity).filter(Boolean)),proofs=evidence.filter(e=>identities.has(e.sourceRecordIdentity));
  let status:ContextSelectionStatus='insufficientEvidence';
  if(!candidates.length)status=precision.review.some(c=>c.senses.some(s=>evidence.some(e=>e.sourceRecordIdentity===s.sourceIdentity&&e.verificationStatus.translation==='conflicting')))?'sourceConflict':'missingSense';

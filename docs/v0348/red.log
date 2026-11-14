@@ -1,0 +1,76 @@
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0348-provenance.test.js (8 tests | 8 failed) 7ms
+   × adds an evidence projection without claiming that a concept ID validates translation 4ms
+   × keeps actual Chinese/English content attribution separate from verification references 1ms
+   × does not manufacture an external sense ID from a project record hash 0ms
+   × flags explicit POS/synset disagreement without rewriting the source association 1ms
+   × does not grant commercial content rights because a supplied license string says CC BY-SA 0ms
+   × preserves unresolved unknown sources and missing definitions 0ms
+   × retains usage and region raw tags with independent IPA verification state 0ms
+   × does not mutate raw facts, manual notes, records or memberships 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0348-provenance.test.js > adds an evidence projection without claiming that a concept ID validates translation
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ tests/v0348-provenance.test.js:4:127
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/v0348-provenance.test.js > keeps actual Chinese/English content attribution separate from verification references
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ tests/v0348-provenance.test.js:5:125
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/v0348-provenance.test.js > does not manufacture an external sense ID from a project record hash
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ tests/v0348-provenance.test.js:6:173
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/v0348-provenance.test.js > flags explicit POS/synset disagreement without rewriting the source association
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ tests/v0348-provenance.test.js:7:170
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/v0348-provenance.test.js > does not grant commercial content rights because a supplied license string says CC BY-SA
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ tests/v0348-provenance.test.js:8:232
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/v0348-provenance.test.js > preserves unresolved unknown sources and missing definitions
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ tests/v0348-provenance.test.js:9:229
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/v0348-provenance.test.js > retains usage and region raw tags with independent IPA verification state
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ tests/v0348-provenance.test.js:10:168
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/v0348-provenance.test.js > does not mutate raw facts, manual notes, records or memberships
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ tests/v0348-provenance.test.js:11:218
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  09:54:24
+   Duration  190ms (transform 89ms, setup 0ms, import 116ms, tests 7ms, environment 0ms)

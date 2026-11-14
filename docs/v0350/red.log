@@ -1,0 +1,22 @@
+
+ RUN  v4.1.12 /Users/liuqinan/Documents/SentenceDock
+
+ ❯ tests/v0350-context-status.test.js (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v0350-context-status.test.js [ tests/v0350-context-status.test.js ]
+Error: Cannot find module '../src/context-selection' imported from /Users/liuqinan/Documents/SentenceDock/tests/v0350-context-status.test.js
+ ❯ tests/v0350-context-status.test.js:1:59
+      1| import{it,expect}from'vitest';import{contextSelection}from'../src/cont…
+       |                                                           ^
+      2| const sense={sourceIdentity:'exact-record'},concept={id:'noun|pwn3:000…
+      3| const proof={sourceRecordIdentity:'exact-record',licenseStatus:'licens…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  10:30:07
+   Duration  64ms (transform 7ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)

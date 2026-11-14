@@ -1,0 +1,1990 @@
+{
+  "schemaVersion": "sentence-dock-independent-gold-v2",
+  "version": "0.3.52",
+  "baselineHead": "d73b9ac4c1808d2af1aad3971bff9e83a8dd6526",
+  "authoringMode": "Independent developer subagent original-context authoring with neutral licensed local-source lookups before root evidence/quality/runtime changes; not human expert certification.",
+  "sentenceLicense": "Original contexts offered under CC BY-SA 4.0. Individual source evidence retains its own licenses and notices; source text is not relicensed as application code.",
+  "protocol": {
+    "noContextualLookupsOnNewSentences": true,
+    "noProductionChanges": true,
+    "noRuleOrRuntimeEvaluationBeforeFreeze": true,
+    "noBrowserOrPersonalProfile": true,
+    "noCloudModelOrPaidApi": true,
+    "noNetworkOrExternalAPI": true,
+    "noDownloadsOrNewDependencies": true,
+    "neutralLookupsOnly": "queries(server).dict.lookup(word); details.lookup(word), without any sentence/context argument. Vite SSR only loads the existing source-query helper.",
+    "splitPolicy": {
+      "v0350-check": {
+        "count": 20,
+        "release": "Only after root explicitly reports the V0.3.49 evidence-repair freeze and requests release."
+      },
+      "v0352-blind": {
+        "count": 40,
+        "release": "Only after root explicitly reports V0.3.51 implementation code freeze and requests release."
+      },
+      "selection": "Predetermined author selection covering broad categories in both splits; no runtime outcomes were available or used."
+    },
+    "separation": "Before an explicit matching release, root receives only aggregate counts, paths and hashes. No target words, original contexts or answers are revealed. The root must not read this gold or ignored authoring snapshot before authorized split release.",
+    "oldSetAccess": "Only sentence strings from V0.3.38 (76), V0.3.42 (100) and V0.3.46 (60) were consumed by a duplicate-check script. No old labels, answers or evidence were used. No old sentence is reused.",
+    "authorExposure": "Author saw root task scope, broad requested coverage, project AGENTS.md, package/README metadata, neutral helper, and prior authoring scaffolding. Author did not inspect runtime context/rule code, new contextual outputs, browser/model/network/API results, or old source labels.",
+    "review": "Every selected original context, grammatical rationale, and exact English/Chinese source record was developer-reviewed. Ambiguous/incomplete contexts and English-only Chinese gaps remain pending and not first-gloss checkable.",
+    "sourceSemantics": "Exact sourceSynset or real sourceRecord and English sourceSense/definition are retained. IDs anchor source records, not guaranteed unique semantic classes. Exact Chinese projection is retained alongside raw sourceTerms when present; Chinese and IPA are never invented.",
+    "freezeRule": "Once SHA-256 is written, never change contexts, target spans, allowed senses, Chinese, POS, statuses, split assignment or evidence based on implementation outputs. Grading and additional reviews belong outside this gold.",
+    "scoring": "Report all 60, both 20/40 splits, and clear/pending denominators separately. Missing references and ambiguity cannot become successes by forced answers or undisclosed exclusions."
+  },
+  "evidenceInventory": {
+    "neutralQueries": 80,
+    "neutralSourceSnapshot": ".test-tools/v0352-author/neutral-pool.json",
+    "neutralSnapshotSha256": "8e9dc15c44234bef2bf46152ccdd4510e0edaaafd9c3147781a553ac01e5e726",
+    "neutralLookupHelper": "scripts/lib/v0316-query.mjs",
+    "neutralLookupHelperSha256": "adad7b7b9c6351f4da8df157061d1a39104edb319b0f9561e3b67406077081f3",
+    "sourceLicenses": {
+      "WordNet-COW-and-PWN3": {
+        "attribution": "Chinese Open WordNet: Copyright 2013, 2014 Francis Bond and Shan Wang; Princeton WordNet 3.0: Copyright 2006 Princeton University; OMW conversion contributors.",
+        "licenseFiles": [
+          "public/dictionary/licenses-v0313/COW-LICENSE.txt",
+          "public/dictionary/licenses-v0313/PWN3-LICENSE.txt"
+        ],
+        "notice": "public/dictionary/NOTICE.md"
+      },
+      "CC-BY-SA-4.0": {
+        "attribution": "English Wiktionary contributors; Kaikki / Wiktextract: Tatu Ylonen and contributors. Exact source URL and record ID retained on each selected record.",
+        "licenseFiles": [
+          "public/dictionary/CC-BY-SA-4.0.txt"
+        ],
+        "notice": "public/dictionary/NOTICE.md"
+      },
+      "CC-BY-4.0": {
+        "attribution": "Open English Wordnet 2025 core; Global Wordnet Association / English WordNet contributors; derived from Princeton WordNet, Princeton University.",
+        "licenseFiles": [
+          "public/word-details/EWN-LICENSE.md",
+          "public/word-details/WordNet-LICENSE.txt"
+        ],
+        "notice": "public/word-details/NOTICE.md"
+      },
+      "Simple-English-Wiktionary-CC-BY-SA-4.0": {
+        "attribution": "Simple English Wiktionary contributors; Kaikki / Wiktextract: Tatu Ylonen and contributors. Used only for attested inflection forms.",
+        "licenseFiles": [
+          "public/word-details/CC-BY-SA-4.0.txt"
+        ],
+        "notice": "public/word-details/NOTICE.md"
+      }
+    },
+    "chineseRendering": "Exact neutral Simplified Chinese source projection; sourceTerms/sourceSensePath preserved when supplied. Unavailable Chinese is null.",
+    "ipa": "No IPA expectations authored."
+  },
+  "duplicateCheck": {
+    "comparedOldSets": [
+      "docs/v0338/independent-60.json",
+      "docs/v0342/independent-gold.json",
+      "docs/v0346/independent-gold.json"
+    ],
+    "oldSentenceCount": 236,
+    "comparison": "exact bytes and lowercase punctuation/whitespace-normalized full sentence strings only",
+    "exactDuplicates": 0,
+    "normalizedDuplicates": 0
+  },
+  "summary": {
+    "total": 20,
+    "clearDeveloperSourceBacked": 18,
+    "pendingReferenceReview": 2,
+    "uniqueSentences": 20,
+    "categories": {
+      "same-pos": 5,
+      "ordinary-noun": 8,
+      "pos-switch": 5,
+      "adjective": 3,
+      "irregular": 2,
+      "collocation": 2,
+      "preposition": 2,
+      "incomplete": 1,
+      "ambiguous": 2
+    },
+    "partsOfSpeech": {
+      "noun": 10,
+      "adj": 3,
+      "verb": 6,
+      "prep": 2
+    },
+    "morphologyEvidenceItems": 2,
+    "licensedChineseUnavailable": 1
+  },
+  "splitSummary": {
+    "v0350-check": {
+      "total": 20,
+      "clearDeveloperSourceBacked": 18,
+      "pendingReferenceReview": 2,
+      "uniqueSentences": 20,
+      "categories": {
+        "same-pos": 5,
+        "ordinary-noun": 8,
+        "pos-switch": 5,
+        "adjective": 3,
+        "irregular": 2,
+        "collocation": 2,
+        "preposition": 2,
+        "incomplete": 1,
+        "ambiguous": 2
+      },
+      "partsOfSpeech": {
+        "noun": 10,
+        "adj": 3,
+        "verb": 6,
+        "prep": 2
+      },
+      "morphologyEvidenceItems": 2,
+      "licensedChineseUnavailable": 1
+    }
+  },
+  "items": [
+    {
+      "id": "V352-001",
+      "split": "v0350-check",
+      "sentence": "The repair shop added a charge of twelve dollars for replacing the cable.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "charge",
+      "targetSpan": {
+        "start": 24,
+        "end": 30
+      },
+      "lemma": "charge",
+      "category": "same-pos",
+      "categories": [
+        "same-pos",
+        "ordinary-noun"
+      ],
+      "expectedPOS": "noun",
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "reasonableChinese": [
+        "费用"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "charge",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "13306870-n",
+          "sourceRecord": null,
+          "definition": "the price charged for some article or service",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "the price charged for some article or service",
+          "licensedChinese": "费用",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "费用"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:13306870-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "13306870-n",
+              "sourceRecord": null,
+              "definition": "the price charged for some article or service",
+              "licensedChinese": "费用",
+              "sourceTerms": [
+                "费用"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "The noun phrase a charge of twelve dollars denotes a monetary fee.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-002",
+      "split": "v0350-check",
+      "sentence": "Rubbing the plastic rod left a negative charge on its surface.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "charge",
+      "targetSpan": {
+        "start": 40,
+        "end": 46
+      },
+      "lemma": "charge",
+      "category": "same-pos",
+      "categories": [
+        "same-pos",
+        "ordinary-noun"
+      ],
+      "expectedPOS": "noun",
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "reasonableChinese": [
+        "电荷"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "charge",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "11435028-n",
+          "sourceRecord": null,
+          "definition": "the quantity of unbalanced electricity in a body (either positive or negative) and construed as an excess or deficiency of electrons",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "the quantity of unbalanced electricity in a body (either positive or negative) and construed as an excess or deficiency of electrons",
+          "licensedChinese": "电荷",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "电荷"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:11435028-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "11435028-n",
+              "sourceRecord": null,
+              "definition": "the quantity of unbalanced electricity in a body (either positive or negative) and construed as an excess or deficiency of electrons",
+              "licensedChinese": "电荷",
+              "sourceTerms": [
+                "电荷"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "Negative charge on a rubbed plastic rod denotes electrical charge.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-005",
+      "split": "v0350-check",
+      "sentence": "Marta struck a match and used its flame to light the candle.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "match",
+      "targetSpan": {
+        "start": 15,
+        "end": 20
+      },
+      "lemma": "match",
+      "category": "same-pos",
+      "categories": [
+        "same-pos",
+        "ordinary-noun"
+      ],
+      "expectedPOS": "noun",
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "reasonableChinese": [
+        "火柴"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "match",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "03728437-n",
+          "sourceRecord": null,
+          "definition": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction",
+          "licensedChinese": "火柴",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "火柴"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:03728437-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "03728437-n",
+              "sourceRecord": null,
+              "definition": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction",
+              "licensedChinese": "火柴",
+              "sourceTerms": [
+                "火柴"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "A struck match producing a flame is the ignition device.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-006",
+      "split": "v0350-check",
+      "sentence": "Our tennis match lasted three hours before either player could win.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "match",
+      "targetSpan": {
+        "start": 11,
+        "end": 16
+      },
+      "lemma": "match",
+      "category": "same-pos",
+      "categories": [
+        "same-pos",
+        "ordinary-noun"
+      ],
+      "expectedPOS": "noun",
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "reasonableChinese": [
+        "比赛；赛"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "match",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "07470671-n",
+          "sourceRecord": null,
+          "definition": "a formal contest in which two or more persons or teams compete",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "a formal contest in which two or more persons or teams compete",
+          "licensedChinese": "比赛；赛",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "比赛",
+            "赛"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:07470671-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "07470671-n",
+              "sourceRecord": null,
+              "definition": "a formal contest in which two or more persons or teams compete",
+              "licensedChinese": "比赛；赛",
+              "sourceTerms": [
+                "比赛",
+                "赛"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "Tennis players compete in a formal contest.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-013",
+      "split": "v0350-check",
+      "sentence": "The nurse helped the patient into a wheelchair after the examination.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "patient",
+      "targetSpan": {
+        "start": 21,
+        "end": 28
+      },
+      "lemma": "patient",
+      "category": "pos-switch",
+      "categories": [
+        "pos-switch",
+        "ordinary-noun"
+      ],
+      "expectedPOS": "noun",
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "reasonableChinese": [
+        "患者；病人；病患"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "patient",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "10405694-n",
+          "sourceRecord": null,
+          "definition": "a person who requires medical care",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "a person who requires medical care",
+          "licensedChinese": "患者；病人；病患",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "患者",
+            "病人",
+            "病患"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:10405694-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "10405694-n",
+              "sourceRecord": null,
+              "definition": "a person who requires medical care",
+              "licensedChinese": "患者；病人；病患",
+              "sourceTerms": [
+                "患者",
+                "病人",
+                "病患"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "Patient is the noun receiving medical care.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-014",
+      "split": "v0350-check",
+      "sentence": "Please be patient while the apprentice learns to thread the machine.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "patient",
+      "targetSpan": {
+        "start": 10,
+        "end": 17
+      },
+      "lemma": "patient",
+      "category": "pos-switch",
+      "categories": [
+        "pos-switch",
+        "adjective"
+      ],
+      "expectedPOS": "adj",
+      "allowedPartsOfSpeech": [
+        "adj"
+      ],
+      "reasonableChinese": [
+        "容忍的；忍耐的；有耐性的；能容忍的"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "patient",
+          "pos": "adj",
+          "sourcePOS": "adj",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "01735736-a",
+          "sourceRecord": null,
+          "definition": "enduring trying circumstances with even temper or characterized by such endurance",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "enduring trying circumstances with even temper or characterized by such endurance",
+          "licensedChinese": "容忍的；忍耐的；有耐性的；能容忍的",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "容忍+的",
+            "忍耐+的",
+            "有耐性+的",
+            "能容忍+的"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:01735736-a",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "01735736-a",
+              "sourceRecord": null,
+              "definition": "enduring trying circumstances with even temper or characterized by such endurance",
+              "licensedChinese": "容忍的；忍耐的；有耐性的；能容忍的",
+              "sourceTerms": [
+                "容忍+的",
+                "忍耐+的",
+                "有耐性+的",
+                "能容忍+的"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "Be patient is an adjectival complement requesting even temper while waiting.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-019",
+      "split": "v0350-check",
+      "sentence": "The kitchen refuse included melon rinds and yesterday's uneaten soup.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "refuse",
+      "targetSpan": {
+        "start": 12,
+        "end": 18
+      },
+      "lemma": "refuse",
+      "category": "pos-switch",
+      "categories": [
+        "pos-switch",
+        "ordinary-noun"
+      ],
+      "expectedPOS": "noun",
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "reasonableChinese": [
+        "残羹剩饭；食物渣滓"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "refuse",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "14857151-n",
+          "sourceRecord": null,
+          "definition": "food that is discarded (as from a kitchen)",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "food that is discarded (as from a kitchen)",
+          "licensedChinese": "残羹剩饭；食物渣滓",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "残羹剩饭",
+            "食物渣滓"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:14857151-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "14857151-n",
+              "sourceRecord": null,
+              "definition": "food that is discarded (as from a kitchen)",
+              "licensedChinese": "残羹剩饭；食物渣滓",
+              "sourceTerms": [
+                "残羹剩饭",
+                "食物渣滓"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "Kitchen refuse exemplified by discarded food is a noun.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-020",
+      "split": "v0350-check",
+      "sentence": "You may refuse the invitation politely if the date is inconvenient.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "refuse",
+      "targetSpan": {
+        "start": 8,
+        "end": 14
+      },
+      "lemma": "refuse",
+      "category": "pos-switch",
+      "categories": [
+        "pos-switch"
+      ],
+      "expectedPOS": "verb",
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "reasonableChinese": [
+        "回绝；婉谢；拒绝；谢绝"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "refuse",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "02237338-v",
+          "sourceRecord": null,
+          "definition": "refuse to accept",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "refuse to accept",
+          "licensedChinese": "回绝；婉谢；拒绝；谢绝",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "回绝",
+            "婉谢",
+            "拒绝",
+            "谢绝"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:02237338-v",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "02237338-v",
+              "sourceRecord": null,
+              "definition": "refuse to accept",
+              "licensedChinese": "回绝；婉谢；拒绝；谢绝",
+              "sourceTerms": [
+                "回绝",
+                "婉谢",
+                "拒绝",
+                "谢绝"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "The verb after may means decline to accept an invitation.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-023",
+      "split": "v0350-check",
+      "sentence": "Someone stole the caretaker's bicycle while she was closing the gate.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "stole",
+      "targetSpan": {
+        "start": 8,
+        "end": 13
+      },
+      "lemma": "steal",
+      "category": "irregular",
+      "categories": [
+        "irregular"
+      ],
+      "expectedPOS": "verb",
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "reasonableChinese": [
+        "偷；盗；盗窃"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "steal",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "02321757-v",
+          "sourceRecord": null,
+          "definition": "take without the owner's consent",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "take without the owner's consent",
+          "licensedChinese": "偷；盗；盗窃",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "偷",
+            "盗",
+            "盗窃"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:02321757-v",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "02321757-v",
+              "sourceRecord": null,
+              "definition": "take without the owner's consent",
+              "licensedChinese": "偷；盗；盗窃",
+              "sourceTerms": [
+                "偷",
+                "盗",
+                "盗窃"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "Stole is the finite past of steal, taking another person's property without permission.",
+      "morphologyEvidence": [
+        {
+          "sourceIdentity": {
+            "source": "Simple English Wiktionary contributors via Kaikki",
+            "sourceUrl": "https://simple.wiktionary.org/wiki/steal",
+            "license": "CC-BY-SA-4.0"
+          },
+          "lemma": "steal",
+          "pos": "verb",
+          "form": "stole",
+          "tags": [
+            "past"
+          ],
+          "sourceRecords": [
+            "simple:steal:verb:0",
+            "simple:steal:verb:1"
+          ],
+          "sourceDefinitions": [
+            "If you steal, you take somebody's money or things without their permission.",
+            "If you steal a base you run to it before the ball was hit."
+          ]
+        }
+      ],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-026",
+      "split": "v0350-check",
+      "sentence": "The water in the outdoor tank has frozen into a solid block.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "frozen",
+      "targetSpan": {
+        "start": 34,
+        "end": 40
+      },
+      "lemma": "freeze",
+      "category": "irregular",
+      "categories": [
+        "irregular"
+      ],
+      "expectedPOS": "verb",
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "reasonableChinese": [
+        "使结冰；冻结"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "freeze",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "00374135-v",
+          "sourceRecord": null,
+          "definition": "change to ice",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "change to ice",
+          "licensedChinese": "使结冰；冻结",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "使结冰",
+            "冻结"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:00374135-v",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "00374135-v",
+              "sourceRecord": null,
+              "definition": "change to ice",
+              "licensedChinese": "使结冰；冻结",
+              "sourceTerms": [
+                "使结冰",
+                "冻结"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "Has frozen is a perfect verb phrase; the liquid changed to ice.",
+      "morphologyEvidence": [
+        {
+          "sourceIdentity": {
+            "source": "Simple English Wiktionary contributors via Kaikki",
+            "sourceUrl": "https://simple.wiktionary.org/wiki/freeze",
+            "license": "CC-BY-SA-4.0"
+          },
+          "lemma": "freeze",
+          "pos": "verb",
+          "form": "frozen",
+          "tags": [
+            "past",
+            "participle"
+          ],
+          "sourceRecords": [
+            "simple:freeze:verb:0",
+            "simple:freeze:verb:1"
+          ],
+          "sourceDefinitions": [
+            "If you freeze something, you cool it until it becomes solid.",
+            "If you freeze, you feel very cold."
+          ]
+        }
+      ],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-031",
+      "split": "v0350-check",
+      "sentence": "After the warning from her dentist, she decided to give up chewing ice.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "give up",
+      "targetSpan": {
+        "start": 51,
+        "end": 58
+      },
+      "lemma": "give up",
+      "category": "collocation",
+      "categories": [
+        "collocation"
+      ],
+      "expectedPOS": "verb",
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "reasonableChinese": [
+        "中止；使中止；停；停止"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "give up",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "02680814-v",
+          "sourceRecord": null,
+          "definition": "put an end to a state or an activity",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "put an end to a state or an activity",
+          "licensedChinese": "中止；使中止；停；停止",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "中止",
+            "使中止",
+            "停",
+            "停止"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": null,
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "02680814-v",
+              "sourceRecord": null,
+              "definition": "put an end to a state or an activity",
+              "licensedChinese": "中止；使中止；停；停止",
+              "sourceTerms": [
+                "中止",
+                "使中止",
+                "停",
+                "停止"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "The infinitival multiword verb means stop an activity.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-034",
+      "split": "v0350-check",
+      "sentence": "We plan to set off before dawn so we can reach the village by noon.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "set off",
+      "targetSpan": {
+        "start": 11,
+        "end": 18
+      },
+      "lemma": "set off",
+      "category": "collocation",
+      "categories": [
+        "collocation"
+      ],
+      "expectedPOS": "verb",
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "reasonableChinese": [
+        "出发"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "set off",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "02014165-v",
+          "sourceRecord": null,
+          "definition": "leave",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "leave",
+          "licensedChinese": "出发",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "出发"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": null,
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "02014165-v",
+              "sourceRecord": null,
+              "definition": "leave",
+              "licensedChinese": "出发",
+              "sourceTerms": [
+                "出发"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "Set off before a departure time means leave on a journey.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-037",
+      "split": "v0350-check",
+      "sentence": "The lighthouse stands on a rocky coast where the land meets the open sea.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "coast",
+      "targetSpan": {
+        "start": 33,
+        "end": 38
+      },
+      "lemma": "coast",
+      "category": "ordinary-noun",
+      "categories": [
+        "ordinary-noun"
+      ],
+      "expectedPOS": "noun",
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "reasonableChinese": [
+        "岸；沿岸；海岸；海滨"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "coast",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "09428293-n",
+          "sourceRecord": null,
+          "definition": "the shore of a sea or ocean",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "the shore of a sea or ocean",
+          "licensedChinese": "岸；沿岸；海岸；海滨",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "岸",
+            "沿岸",
+            "海岸",
+            "海滨"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:09428293-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "09428293-n",
+              "sourceRecord": null,
+              "definition": "the shore of a sea or ocean",
+              "licensedChinese": "岸；沿岸；海岸；海滨",
+              "sourceTerms": [
+                "岸",
+                "沿岸",
+                "海岸",
+                "海滨"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "Coast names the shore of the sea.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-041",
+      "split": "v0350-check",
+      "sentence": "The elected council voted to repair the village well with public funds.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "council",
+      "targetSpan": {
+        "start": 12,
+        "end": 19
+      },
+      "lemma": "council",
+      "category": "ordinary-noun",
+      "categories": [
+        "ordinary-noun"
+      ],
+      "expectedPOS": "noun",
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "reasonableChinese": [
+        "委员会；理事会；评议会"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "council",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "08310949-n",
+          "sourceRecord": null,
+          "definition": "a body serving in an administrative capacity",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "a body serving in an administrative capacity",
+          "licensedChinese": "委员会；理事会；评议会",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "委员会",
+            "理事会",
+            "评议会"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:08310949-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "08310949-n",
+              "sourceRecord": null,
+              "definition": "a body serving in an administrative capacity",
+              "licensedChinese": "委员会；理事会；评议会",
+              "sourceTerms": [
+                "委员会",
+                "理事会",
+                "评议会"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "An elected body administering local funds is a council.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-043",
+      "split": "v0350-check",
+      "sentence": "Nobody spoke during the final two minutes of the memorial ceremony.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "during",
+      "targetSpan": {
+        "start": 13,
+        "end": 19
+      },
+      "lemma": "during",
+      "category": "preposition",
+      "categories": [
+        "preposition"
+      ],
+      "expectedPOS": "prep",
+      "allowedPartsOfSpeech": [
+        "prep"
+      ],
+      "reasonableChinese": [
+        "在……期间"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "during",
+          "pos": "prep",
+          "sourcePOS": "prep",
+          "sourceIdentity": {
+            "source": "English Wiktionary contributors via Kaikki",
+            "sourceUrl": "https://kaikki.org/dictionary/English/meaning/d/du/during.jsonl",
+            "license": "CC-BY-SA-4.0"
+          },
+          "sourceSynset": null,
+          "sourceRecord": "d400c19feeca05cea16a",
+          "definition": "for all of a given time interval",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "for all of a given time interval",
+          "licensedChinese": "在……期间",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": null,
+          "sourceSensePath": null,
+          "semanticGroup": "wikt:87f041b1050b77080dcb",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "English Wiktionary contributors via Kaikki",
+                "sourceUrl": "https://kaikki.org/dictionary/English/meaning/d/du/during.jsonl",
+                "license": "CC-BY-SA-4.0"
+              },
+              "sourceSynset": null,
+              "sourceRecord": "d400c19feeca05cea16a",
+              "definition": "for all of a given time interval",
+              "licensedChinese": "在……期间",
+              "sourceTerms": null,
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "CC-BY-SA-4.0"
+        },
+        {
+          "lemma": "during",
+          "pos": "prep",
+          "sourcePOS": "prep",
+          "sourceIdentity": {
+            "source": "English Wiktionary contributors via Kaikki",
+            "sourceUrl": "https://kaikki.org/dictionary/English/meaning/d/du/during.jsonl",
+            "license": "CC-BY-SA-4.0"
+          },
+          "sourceSynset": null,
+          "sourceRecord": "497fac76a62208e3e2cc",
+          "definition": "within a given time interval",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "within a given time interval",
+          "licensedChinese": "在……期间",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": null,
+          "sourceSensePath": null,
+          "semanticGroup": "wikt:35b5d8aa87621f20d8d1",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "English Wiktionary contributors via Kaikki",
+                "sourceUrl": "https://kaikki.org/dictionary/English/meaning/d/du/during.jsonl",
+                "license": "CC-BY-SA-4.0"
+              },
+              "sourceSynset": null,
+              "sourceRecord": "497fac76a62208e3e2cc",
+              "definition": "within a given time interval",
+              "licensedChinese": "在……期间",
+              "sourceTerms": null,
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "CC-BY-SA-4.0"
+        }
+      ],
+      "grammarEvidence": "During takes a time-interval noun phrase as its object. Both licensed interval senses are compatible.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-046",
+      "split": "v0350-check",
+      "sentence": "Visitors must stay within the marked boundary around the nesting area.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "within",
+      "targetSpan": {
+        "start": 19,
+        "end": 25
+      },
+      "lemma": "within",
+      "category": "preposition",
+      "categories": [
+        "preposition"
+      ],
+      "expectedPOS": "prep",
+      "allowedPartsOfSpeech": [
+        "prep"
+      ],
+      "reasonableChinese": [
+        "在...里面"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "within",
+          "pos": "prep",
+          "sourcePOS": "prep",
+          "sourceIdentity": {
+            "source": "English Wiktionary contributors via Kaikki",
+            "sourceUrl": "https://kaikki.org/dictionary/English/meaning/w/wi/within.jsonl",
+            "license": "CC-BY-SA-4.0"
+          },
+          "sourceSynset": null,
+          "sourceRecord": "795ca25c9222b7e41583",
+          "definition": "spatially enclosed by",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "spatially enclosed by",
+          "licensedChinese": "在...里面",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": null,
+          "sourceSensePath": null,
+          "semanticGroup": "wikt:580857041f7e73fbd69b",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "English Wiktionary contributors via Kaikki",
+                "sourceUrl": "https://kaikki.org/dictionary/English/meaning/w/wi/within.jsonl",
+                "license": "CC-BY-SA-4.0"
+              },
+              "sourceSynset": null,
+              "sourceRecord": "795ca25c9222b7e41583",
+              "definition": "spatially enclosed by",
+              "licensedChinese": "在...里面",
+              "sourceTerms": null,
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "CC-BY-SA-4.0"
+        }
+      ],
+      "grammarEvidence": "Within takes the noun phrase boundary and expresses spatial enclosure.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-049",
+      "split": "v0350-check",
+      "sentence": "The laboratory has strict rules requiring everyone to wear protective goggles.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "strict",
+      "targetSpan": {
+        "start": 19,
+        "end": 25
+      },
+      "lemma": "strict",
+      "category": "adjective",
+      "categories": [
+        "adjective"
+      ],
+      "expectedPOS": "adj",
+      "allowedPartsOfSpeech": [
+        "adj"
+      ],
+      "reasonableChinese": [
+        "一成不变的；不可违逆的；不容改变的；不能变动的；严格的；必须遵守的；明确而必然适用的"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "strict",
+          "pos": "adj",
+          "sourcePOS": "adj",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "02506267-a",
+          "sourceRecord": null,
+          "definition": "(of rules) stringently enforced",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "(of rules) stringently enforced",
+          "licensedChinese": "一成不变的；不可违逆的；不容改变的；不能变动的；严格的；必须遵守的；明确而必然适用的",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "一成不变+的",
+            "不可违逆+的",
+            "不容改变+的",
+            "不能变动+的",
+            "严格+的",
+            "必须遵守+的",
+            "明确而必然适用+的"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:02506267-s",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "02506267-a",
+              "sourceRecord": null,
+              "definition": "(of rules) stringently enforced",
+              "licensedChinese": "一成不变的；不可违逆的；不容改变的；不能变动的；严格的；必须遵守的；明确而必然适用的",
+              "sourceTerms": [
+                "一成不变+的",
+                "不可违逆+的",
+                "不容改变+的",
+                "不能变动+的",
+                "严格+的",
+                "必须遵守+的",
+                "明确而必然适用+的"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "Strict modifies rules that are stringently enforced.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-051",
+      "split": "v0350-check",
+      "sentence": "The shallow pool reached only to the toddlers' ankles.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "shallow",
+      "targetSpan": {
+        "start": 4,
+        "end": 11
+      },
+      "lemma": "shallow",
+      "category": "same-pos",
+      "categories": [
+        "same-pos",
+        "adjective"
+      ],
+      "expectedPOS": "adj",
+      "allowedPartsOfSpeech": [
+        "adj"
+      ],
+      "reasonableChinese": [
+        "水浅的；浅的"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "shallow",
+          "pos": "adj",
+          "sourcePOS": "adj",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "00691696-a",
+          "sourceRecord": null,
+          "definition": "lacking physical depth; having little spatial extension downward or inward from an outer surface or backward or outward from a center",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "lacking physical depth; having little spatial extension downward or inward from an outer surface or backward or outward from a center",
+          "licensedChinese": "水浅的；浅的",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "水浅+的",
+            "浅+的"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:00691696-a",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "00691696-a",
+              "sourceRecord": null,
+              "definition": "lacking physical depth; having little spatial extension downward or inward from an outer surface or backward or outward from a center",
+              "licensedChinese": "水浅的；浅的",
+              "sourceTerms": [
+                "水浅+的",
+                "浅+的"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "The pool has little physical depth.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "unambiguous-within-authored-context",
+      "disputeStatus": "no-conflict-found-by-developer",
+      "referenceStatus": "developer-source-backed-reference",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": true,
+      "firstGlossCheckable": true,
+      "contextDecisionExpectation": "A confirmed displayed English definition and Chinese must agree with an allowed meaning; uncertainty and first-gloss fitness remain separate assessments.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-055",
+      "split": "v0350-check",
+      "sentence": "About that charge...",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "charge",
+      "targetSpan": {
+        "start": 11,
+        "end": 17
+      },
+      "lemma": "charge",
+      "category": "incomplete",
+      "categories": [
+        "incomplete",
+        "ambiguous"
+      ],
+      "expectedPOS": "noun",
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "reasonableChinese": [
+        "费用",
+        "电荷",
+        "指控；指责；控告；控诉；谴责"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "charge",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "13306870-n",
+          "sourceRecord": null,
+          "definition": "the price charged for some article or service",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "the price charged for some article or service",
+          "licensedChinese": "费用",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "费用"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:13306870-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "13306870-n",
+              "sourceRecord": null,
+              "definition": "the price charged for some article or service",
+              "licensedChinese": "费用",
+              "sourceTerms": [
+                "费用"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        },
+        {
+          "lemma": "charge",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "11435028-n",
+          "sourceRecord": null,
+          "definition": "the quantity of unbalanced electricity in a body (either positive or negative) and construed as an excess or deficiency of electrons",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "the quantity of unbalanced electricity in a body (either positive or negative) and construed as an excess or deficiency of electrons",
+          "licensedChinese": "电荷",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "电荷"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:11435028-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "11435028-n",
+              "sourceRecord": null,
+              "definition": "the quantity of unbalanced electricity in a body (either positive or negative) and construed as an excess or deficiency of electrons",
+              "licensedChinese": "电荷",
+              "sourceTerms": [
+                "电荷"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        },
+        {
+          "lemma": "charge",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "06730780-n",
+          "sourceRecord": null,
+          "definition": "an assertion that someone is guilty of a fault or offence",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "an assertion that someone is guilty of a fault or offence",
+          "licensedChinese": "指控；指责；控告；控诉；谴责",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "指控",
+            "指责",
+            "控告",
+            "控诉",
+            "谴责"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:06730780-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "06730780-n",
+              "sourceRecord": null,
+              "definition": "an assertion that someone is guilty of a fault or offence",
+              "licensedChinese": "指控；指责；控告；控诉；谴责",
+              "sourceTerms": [
+                "指控",
+                "指责",
+                "控告",
+                "控诉",
+                "谴责"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "grammarEvidence": "The fragment fixes a noun but supplies no monetary, electrical or accusatory discriminator.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "incomplete-context; preserve plausible alternatives; listed records are representative, not exhaustive",
+      "disputeStatus": "pending-external-reference-review",
+      "referenceStatus": "reference-review-required",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": false,
+      "firstGlossCheckable": false,
+      "contextDecisionExpectation": "Preserve supported alternatives or unknown/pending; no forced single sense counts as independently verified.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    },
+    {
+      "id": "V352-058",
+      "split": "v0350-check",
+      "sentence": "From the doorway, I saw her duck.",
+      "sentenceOrigin": "Original context authored by an independent developer subagent before implementation/evidence-repair freeze; not quoted from any source or old set.",
+      "target": "duck",
+      "targetSpan": {
+        "start": 28,
+        "end": 32
+      },
+      "lemma": "duck",
+      "category": "ambiguous",
+      "categories": [
+        "ambiguous",
+        "pos-switch"
+      ],
+      "expectedPOS": null,
+      "allowedPartsOfSpeech": [
+        "noun",
+        "verb"
+      ],
+      "reasonableChinese": [
+        "鸭；鸭子"
+      ],
+      "allowedSenses": [
+        {
+          "lemma": "duck",
+          "pos": "noun",
+          "sourcePOS": "noun",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceSynset": "01846331-n",
+          "sourceRecord": null,
+          "definition": "small wild or domesticated web-footed broad-billed swimming bird usually having a depressed body and short legs",
+          "definitionOrigin": "same-source-record",
+          "sourceOriginalEnglishDefinition": "small wild or domesticated web-footed broad-billed swimming bird usually having a depressed body and short legs",
+          "licensedChinese": "鸭；鸭子",
+          "chineseAvailability": "Exact existing neutral Simplified Chinese projection of the licensed source record; sourceTerms retained.",
+          "sourceTerms": [
+            "鸭",
+            "鸭子"
+          ],
+          "sourceSensePath": null,
+          "semanticGroup": "pwn3:01846331-n",
+          "sourceReviewStatus": "source-linked-not-independently-reviewed",
+          "englishEvidence": null,
+          "relatedChineseAtSameDefinition": [
+            {
+              "sourceIdentity": {
+                "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+                "sourceUrl": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3"
+              },
+              "sourceSynset": "01846331-n",
+              "sourceRecord": null,
+              "definition": "small wild or domesticated web-footed broad-billed swimming bird usually having a depressed body and short legs",
+              "licensedChinese": "鸭；鸭子",
+              "sourceTerms": [
+                "鸭",
+                "鸭子"
+              ],
+              "sourceSensePath": null
+            }
+          ],
+          "linkageReview": "Developer checked that this exact record carries compatible English meaning and Chinese in the original context. This is not human expert certification.",
+          "licenseRecord": "WordNet-COW-and-PWN3"
+        },
+        {
+          "lemma": "duck",
+          "pos": "verb",
+          "sourcePOS": "verb",
+          "sourceIdentity": {
+            "source": "Open English Wordnet 2025 core",
+            "sourceUrl": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+            "license": "CC-BY-4.0"
+          },
+          "sourceSynset": null,
+          "sourceRecord": "oewn-duck__2.38.00..",
+          "definition": "to move (the head or body) quickly downwards or away",
+          "definitionOrigin": "English-only-licensed-source",
+          "sourceOriginalEnglishDefinition": "to move (the head or body) quickly downwards or away",
+          "licensedChinese": null,
+          "chineseAvailability": "No matching licensed Chinese anchor found in the neutral source pool; do not generate one.",
+          "sourceTerms": null,
+          "sourceSensePath": null,
+          "englishEvidence": {
+            "lemma": "duck",
+            "pos": "verb",
+            "sourceIdentity": {
+              "source": "Open English Wordnet 2025 core",
+              "sourceUrl": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+              "license": "CC-BY-4.0"
+            },
+            "sourceSynset": null,
+            "sourceRecord": "oewn-duck__2.38.00..",
+            "definition": "to move (the head or body) quickly downwards or away",
+            "tags": [],
+            "licenseRecord": "CC-BY-4.0"
+          },
+          "relatedChineseAtSameDefinition": [],
+          "linkageReview": "English record supports the alternative reading. No Chinese is borrowed from a different duck sense.",
+          "licenseRecord": "CC-BY-4.0"
+        }
+      ],
+      "grammarEvidence": "Her can be a possessive before the bird noun or the object of saw followed by a bare movement verb. The movement reading has English evidence but no matching licensed Chinese in this neutral pool.",
+      "morphologyEvidence": [],
+      "ambiguityStatus": "syntactic-ambiguity-and-Chinese-source-gap; do not force one reading or invent Chinese",
+      "disputeStatus": "pending-external-reference-review",
+      "referenceStatus": "reference-review-required",
+      "manualReviewStatus": "developer-authored-and-source-reviewed; not independent human linguistic expert certification",
+      "reliableReference": false,
+      "firstGlossCheckable": false,
+      "contextDecisionExpectation": "Preserve supported alternatives or unknown/pending; no forced single sense counts as independently verified.",
+      "allowedAlternativesPolicy": "The listed exact source records anchor compatible meanings. Equivalent licensed records require written grading review; an ID mismatch alone is not a semantic error. Identical Chinese alone never proves source identity. Pending fragments may have unlisted valid readings."
+    }
+  ],
+  "release": {
+    "sourceGold": "docs/v0352/independent-gold.json",
+    "sourceGoldSha256": "517734a3b488866517843a1028af0b7c79c0101c07f18a9f415ee1a4c6f40f68",
+    "authorizedSplit": "v0350-check",
+    "frozenEvidenceCommit": "85cadfb",
+    "evidenceFreezeRecord": "docs/v0349/code-freeze.json",
+    "evidenceFreezeRecordSha256": "e8a5110b6f4beba1e6167e6f99a8ef68d4601a64eff21189e1fba98e40bd7c1d",
+    "releaseBasis": "Root explicitly reported the V0.3.49 evidence-repair freeze and requested the predetermined 20 check cases.",
+    "integrity": "Original IDs, complete case objects, references and embedded protocol are copied unchanged from the SHA-256-frozen source gold. The other 40 case objects are not included.",
+    "remainingBlindCount": 40,
+    "doNotOpenUnreleasedSourceArtifacts": true
+  }
+}

@@ -1,0 +1,2758 @@
+{
+  "schemaVersion": "sentence-dock-independent-check-review-v1",
+  "version": "0.3.50",
+  "reviewer": "Independent developer subagent; frozen-reference author and source reviewer, not an independent human or linguistic expert.",
+  "inputs": {
+    "gold": "docs/v0350/check-gold.json",
+    "goldSha256": "c76a108c5b4166eb77f19996cc7bd1e787e4d4f9787fd5da43a11fa127c3af9f",
+    "output": ".test-tools/v0350/check-output.json.gz",
+    "outputSha256": "6ee3736e3f9f4d6ef64d2e22cb33a1c3b7b0104043cfde6c70d97961ea39578f",
+    "baseline": "d73b9ac4c1808d2af1aad3971bff9e83a8dd6526"
+  },
+  "protocol": {
+    "scope": "Only the 20 explicitly released v0350-check cases are read or graded. The 40 v0352-blind cases remain sealed.",
+    "noRuntimeInspectionOrChanges": true,
+    "noNetworkRequests": true,
+    "noGoldChanges": true,
+    "noTuning": true,
+    "method": "Manual comparison of the complete authored event/grammar, displayed Chinese wording, original English source definition, exact provenance fields and confidence output. IDs locate source records only; neither ID equality nor Chinese keyword hits decide semantic grades.",
+    "firstGlossFit": "Broad contextual lexical usability of the displayed Chinese wording, assessed by reading the whole sentence and its grammatical use. This can be true for imprecise/mixed wording and does not prove source semantics or every synonym; Chinese quality is separately recorded.",
+    "strictSourceSemanticFit": "Whether the first concept's original English source sense is compatible with the event and grammar in context and is anchored by exact sourceRecord/sourceSynset plus source link/license. This is not awarded from Chinese wording. Chinese quality is reported separately. Missing exact English evidence is pending, not correct.",
+    "posFit": "Actual candidatePOS/context POS prediction compared with source-backed grammar. A missing prediction is pending. displayedPOSFit separately evaluates the first lexical entry, preventing correct default POS from masquerading as a contextual POS decision.",
+    "decisionCategories": "Confidence calibration dimension. reasonable-candidates means compatible source meanings are retained under a justified nonunique POS/candidate state. insufficient-evidence means no unique decision is made. An unsuitable unconfirmed first entry is not wrong-confirmed. missing-source/source-conflict are separately recorded first-source diagnostics and do not erase retained compatible candidates.",
+    "baselineNormalization": "The baseline output has selection=null for all 20. Baseline review categories use its unchanged candidatePOS/match evidence; after categories use the actual shared selection status. No baseline selection object is fabricated.",
+    "equivalentRecords": "Written semantic equivalence accepted for the refusal, temporal-interval and spatial-enclosure entries. Different IDs alone are not errors; same Chinese alone is not proof.",
+    "denominators": "All 20 remain in reporting, with 18 clear and 2 pending. Strict-source pending remains visible inside the 18 denominator. Pending reference rows never count as resolved successes.",
+    "limitations": "Developer review is not human expert certification. No browser render, audio/IPA, pronunciation correctness or generalization claim is made. Candidate availability is not contextual accuracy."
+  },
+  "summary": {
+    "before": {
+      "total": 20,
+      "clearReferenceDenominator": 18,
+      "pendingReferenceDenominator": 2,
+      "firstGlossFitClear": {
+        "true": 15,
+        "false": 3,
+        "pending": 0
+      },
+      "strictSourceSemanticFitClear": {
+        "true": 13,
+        "false": 4,
+        "pending": 1
+      },
+      "candidatePOSFitAll": {
+        "true": 10,
+        "false": 0,
+        "pending": 10
+      },
+      "candidatePOSFitClear": {
+        "true": 10,
+        "false": 0,
+        "pending": 8
+      },
+      "displayedPOSFitAll": {
+        "true": 17,
+        "false": 2,
+        "pending": 1
+      },
+      "displayedPOSFitClear": {
+        "true": 17,
+        "false": 1,
+        "pending": 0
+      },
+      "pendingRows": {
+        "firstGlossFit": {
+          "true": 0,
+          "false": 1,
+          "pending": 1
+        },
+        "strictSourceSemanticFit": {
+          "true": 0,
+          "false": 1,
+          "pending": 1
+        },
+        "displayedPOSFit": {
+          "true": 0,
+          "false": 1,
+          "pending": 1
+        }
+      },
+      "decisionCategories": {
+        "correct-confirmed": 0,
+        "wrong-confirmed": 0,
+        "reasonable-candidates": 10,
+        "insufficient-evidence": 10,
+        "missing-source": 0,
+        "source-conflict": 0
+      },
+      "firstSourceDiagnostics": {
+        "missingSource": 1,
+        "sourceConflict": 1
+      },
+      "confirmedSenseDecisions": 0,
+      "correctConfirmed": 0,
+      "wrongConfirmed": 0,
+      "compatibleSourceMeaningRetained": 20
+    },
+    "after": {
+      "total": 20,
+      "clearReferenceDenominator": 18,
+      "pendingReferenceDenominator": 2,
+      "firstGlossFitClear": {
+        "true": 15,
+        "false": 3,
+        "pending": 0
+      },
+      "strictSourceSemanticFitClear": {
+        "true": 13,
+        "false": 4,
+        "pending": 1
+      },
+      "candidatePOSFitAll": {
+        "true": 10,
+        "false": 0,
+        "pending": 10
+      },
+      "candidatePOSFitClear": {
+        "true": 10,
+        "false": 0,
+        "pending": 8
+      },
+      "displayedPOSFitAll": {
+        "true": 17,
+        "false": 2,
+        "pending": 1
+      },
+      "displayedPOSFitClear": {
+        "true": 17,
+        "false": 1,
+        "pending": 0
+      },
+      "pendingRows": {
+        "firstGlossFit": {
+          "true": 0,
+          "false": 1,
+          "pending": 1
+        },
+        "strictSourceSemanticFit": {
+          "true": 0,
+          "false": 1,
+          "pending": 1
+        },
+        "displayedPOSFit": {
+          "true": 0,
+          "false": 1,
+          "pending": 1
+        }
+      },
+      "decisionCategories": {
+        "correct-confirmed": 0,
+        "wrong-confirmed": 0,
+        "reasonable-candidates": 10,
+        "insufficient-evidence": 10,
+        "missing-source": 0,
+        "source-conflict": 0
+      },
+      "firstSourceDiagnostics": {
+        "missingSource": 1,
+        "sourceConflict": 1
+      },
+      "confirmedSenseDecisions": 0,
+      "correctConfirmed": 0,
+      "wrongConfirmed": 0,
+      "compatibleSourceMeaningRetained": 20
+    },
+    "comparison": {
+      "firstConceptsChanged": 0,
+      "firstGlossFitsChanged": 0,
+      "strictSourceSemanticFitsChanged": 0,
+      "candidatePOSPredictionsChanged": 0,
+      "sharedStatusAdded": 20,
+      "contextualSemanticImprovementEstablished": false,
+      "explanation": "The same first concepts and POS/context evidence are captured before and after. A shared confidence status adds consistency but supplies no new semantic resolution on this released check."
+    }
+  },
+  "items": [
+    {
+      "id": "V352-001",
+      "split": "v0350-check",
+      "sentence": "The repair shop added a charge of twelve dollars for replacing the cable.",
+      "target": "charge",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "noun",
+          "definition": "the price charged for some article or service",
+          "licensedChinese": "费用",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "13306870-n"
+        }
+      ],
+      "before": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:13306870-n",
+            "pos": "noun",
+            "text": "费用",
+            "definition": "the price charged for some article or service",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:charge:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "the price charged for some article or service",
+                "gloss": "费用"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "13306870-n",
+                "sourceSense": "the price charged for some article or service",
+                "gloss": "费用"
+              }
+            ]
+          },
+          "match": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": null,
+          "candidatePOS": "noun"
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:13306870-n",
+            "pos": "noun",
+            "text": "费用",
+            "definition": "the price charged for some article or service",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:charge:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "the price charged for some article or service",
+                "gloss": "费用"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "13306870-n",
+                "sourceSense": "the price charged for some article or service",
+                "gloss": "费用"
+              }
+            ]
+          },
+          "match": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 45,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          },
+          "candidatePOS": "noun"
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "The repair shop levies twelve dollars for a service. The Chinese fee noun and original English price-for-service definition describe that transaction.",
+        "confidence": "The noun POS is supported, but no particular sense is confirmed. The compatible fee meaning is retained among candidates.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-002",
+      "split": "v0350-check",
+      "sentence": "Rubbing the plastic rod left a negative charge on its surface.",
+      "target": "charge",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "noun",
+          "definition": "the quantity of unbalanced electricity in a body (either positive or negative) and construed as an excess or deficiency of electrons",
+          "licensedChinese": "电荷",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "11435028-n"
+        }
+      ],
+      "before": {
+        "firstGlossFit": false,
+        "strictSourceSemanticFit": false,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-backed-context-mismatch",
+        "chineseQuality": "wrong-in-context",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:13306870-n",
+            "pos": "noun",
+            "text": "费用",
+            "definition": "the price charged for some article or service",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:charge:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "the price charged for some article or service",
+                "gloss": "费用"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "13306870-n",
+                "sourceSense": "the price charged for some article or service",
+                "gloss": "费用"
+              }
+            ]
+          },
+          "match": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": null,
+          "candidatePOS": "noun"
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": false,
+        "strictSourceSemanticFit": false,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-backed-context-mismatch",
+        "chineseQuality": "wrong-in-context",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:13306870-n",
+            "pos": "noun",
+            "text": "费用",
+            "definition": "the price charged for some article or service",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:charge:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "the price charged for some article or service",
+                "gloss": "费用"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "13306870-n",
+                "sourceSense": "the price charged for some article or service",
+                "gloss": "费用"
+              }
+            ]
+          },
+          "match": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 45,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          },
+          "candidatePOS": "noun"
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "The rubbed rod has an imbalance of electrical charge, not a service price. The displayed fee gloss and its price-for-service English anchor are both wrong here, despite the correct noun POS.",
+        "confidence": "The electrical-charge candidate is retained and the state is only a noun candidate; this is a first-ordering error, not a wrong confirmed sense.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-005",
+      "split": "v0350-check",
+      "sentence": "Marta struck a match and used its flame to light the candle.",
+      "target": "match",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "noun",
+          "definition": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction",
+          "licensedChinese": "火柴",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "03728437-n"
+        }
+      ],
+      "before": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:03728437-n",
+            "pos": "noun",
+            "text": "火柴",
+            "definition": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:match:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction",
+                "gloss": "火柴"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "03728437-n",
+                "sourceSense": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction",
+                "gloss": "火柴"
+              }
+            ]
+          },
+          "match": null,
+          "selection": null,
+          "candidatePOS": null
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:03728437-n",
+            "pos": "noun",
+            "text": "火柴",
+            "definition": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:match:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction",
+                "gloss": "火柴"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "03728437-n",
+                "sourceSense": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction",
+                "gloss": "火柴"
+              }
+            ]
+          },
+          "match": null,
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 33,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          },
+          "candidatePOS": null
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "Striking the object produces a flame used to light a candle. The ignition-device definition and Chinese matchstick noun describe this event.",
+        "confidence": "No contextual sense is confirmed. A suitable first candidate does not turn the insufficient-evidence state into a confirmed success.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-006",
+      "split": "v0350-check",
+      "sentence": "Our tennis match lasted three hours before either player could win.",
+      "target": "match",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "noun",
+          "definition": "a formal contest in which two or more persons or teams compete",
+          "licensedChinese": "比赛；赛",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "07470671-n"
+        }
+      ],
+      "before": {
+        "firstGlossFit": false,
+        "strictSourceSemanticFit": false,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-backed-context-mismatch",
+        "chineseQuality": "wrong-in-context",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:03728437-n",
+            "pos": "noun",
+            "text": "火柴",
+            "definition": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:match:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction",
+                "gloss": "火柴"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "03728437-n",
+                "sourceSense": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction",
+                "gloss": "火柴"
+              }
+            ]
+          },
+          "match": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": null,
+          "candidatePOS": "noun"
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": false,
+        "strictSourceSemanticFit": false,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-backed-context-mismatch",
+        "chineseQuality": "wrong-in-context",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:03728437-n",
+            "pos": "noun",
+            "text": "火柴",
+            "definition": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:match:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction",
+                "gloss": "火柴"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "03728437-n",
+                "sourceSense": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction",
+                "gloss": "火柴"
+              }
+            ]
+          },
+          "match": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 33,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          },
+          "candidatePOS": "noun"
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "A tennis event lasting three hours with players competing to win is a contest. A combustible ignition stick cannot have that role. The first Chinese and English meanings are wrong although both target and output are nouns.",
+        "confidence": "The contest meaning exists among candidates and noun preference is justified; the system does not confirm the ignition-device sense.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-013",
+      "split": "v0350-check",
+      "sentence": "The nurse helped the patient into a wheelchair after the examination.",
+      "target": "patient",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "noun",
+          "definition": "a person who requires medical care",
+          "licensedChinese": "患者；病人；病患",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "10405694-n"
+        }
+      ],
+      "before": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:10405694-n",
+            "pos": "noun",
+            "text": "患者；病人；病患",
+            "definition": "a person who requires medical care",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:patient:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "a person who requires medical care",
+                "gloss": "患者, 病人, 病患"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "10405694-n",
+                "sourceSense": "a person who requires medical care",
+                "gloss": "患者；病人；病患"
+              }
+            ]
+          },
+          "match": null,
+          "selection": null,
+          "candidatePOS": null
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:10405694-n",
+            "pos": "noun",
+            "text": "患者；病人；病患",
+            "definition": "a person who requires medical care",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:patient:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "a person who requires medical care",
+                "gloss": "患者, 病人, 病患"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "10405694-n",
+                "sourceSense": "a person who requires medical care",
+                "gloss": "患者；病人；病患"
+              }
+            ]
+          },
+          "match": null,
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 21,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          },
+          "candidatePOS": null
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "A nurse helps a person into a wheelchair after an examination. The medical-care recipient definition and the Chinese patient nouns fit that person.",
+        "confidence": "The system supplies no POS or unique-sense decision; the correct first lexical entry remains an unconfirmed default.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-014",
+      "split": "v0350-check",
+      "sentence": "Please be patient while the apprentice learns to thread the machine.",
+      "target": "patient",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "adj"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "adj",
+          "definition": "enduring trying circumstances with even temper or characterized by such endurance",
+          "licensedChinese": "容忍的；忍耐的；有耐性的；能容忍的",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "01735736-a"
+        }
+      ],
+      "before": {
+        "firstGlossFit": false,
+        "strictSourceSemanticFit": false,
+        "displayedPOSFit": false,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-context-mismatch",
+        "chineseQuality": "wrong-in-context",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:10405694-n",
+            "pos": "noun",
+            "text": "患者；病人；病患",
+            "definition": "a person who requires medical care",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:patient:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "a person who requires medical care",
+                "gloss": "患者, 病人, 病患"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "10405694-n",
+                "sourceSense": "a person who requires medical care",
+                "gloss": "患者；病人；病患"
+              }
+            ]
+          },
+          "match": null,
+          "selection": null,
+          "candidatePOS": null
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": false,
+        "strictSourceSemanticFit": false,
+        "displayedPOSFit": false,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-context-mismatch",
+        "chineseQuality": "wrong-in-context",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:10405694-n",
+            "pos": "noun",
+            "text": "患者；病人；病患",
+            "definition": "a person who requires medical care",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:patient:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "a person who requires medical care",
+                "gloss": "患者, 病人, 病患"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "10405694-n",
+                "sourceSense": "a person who requires medical care",
+                "gloss": "患者；病人；病患"
+              }
+            ]
+          },
+          "match": null,
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 21,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          },
+          "candidatePOS": null
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "Be patient while someone learns requests tolerant waiting. The first entry instead denotes a person receiving medical care, so its noun POS, Chinese and English definition do not fit the adjectival complement.",
+        "confidence": "The adjectival endurance meaning is present elsewhere, but no POS or sense is chosen; insufficient evidence is the observed decision state.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-019",
+      "split": "v0350-check",
+      "sentence": "The kitchen refuse included melon rinds and yesterday's uneaten soup.",
+      "target": "refuse",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "noun",
+          "definition": "food that is discarded (as from a kitchen)",
+          "licensedChinese": "残羹剩饭；食物渣滓",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "14857151-n"
+        }
+      ],
+      "before": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": "pending",
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "missing-source",
+        "chineseQuality": "broad-but-imprecise",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|unlinked:{\"gloss\":\"废料\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"noun\",\"sourceId\":\"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\",\"tags\":[],\"topics\":[],\"word\":\"refuse\"}",
+            "pos": "noun",
+            "text": "废料",
+            "definition": null,
+            "sources": [
+              {
+                "sourceId": "https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)",
+                "license": "CC-BY-SA-4.0",
+                "sourceRecord": null,
+                "sourceSynset": null,
+                "sourceSense": null,
+                "gloss": "废料"
+              }
+            ]
+          },
+          "match": {
+            "pos": "noun",
+            "reading": {
+              "status": "uncertain"
+            },
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": null,
+          "candidatePOS": "noun"
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": "pending",
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "missing-source",
+        "chineseQuality": "broad-but-imprecise",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|unlinked:{\"gloss\":\"废料\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"noun\",\"sourceId\":\"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\",\"tags\":[],\"topics\":[],\"word\":\"refuse\"}",
+            "pos": "noun",
+            "text": "废料",
+            "definition": null,
+            "sources": [
+              {
+                "sourceId": "https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)",
+                "license": "CC-BY-SA-4.0",
+                "sourceRecord": null,
+                "sourceSynset": null,
+                "sourceSense": null,
+                "gloss": "废料"
+              }
+            ]
+          },
+          "match": {
+            "pos": "noun",
+            "reading": {
+              "status": "uncertain"
+            },
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 19,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          },
+          "candidatePOS": "noun"
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "Discarded melon rinds and uneaten soup are kitchen waste. The displayed Chinese waste-material noun gives a broad usable gist but is less precise than the frozen food-discard definition. Its displayed record has only a generic Chinese Wiktionary source link and license: no English sourceSense, exact sourceRecord or synset. A generic link cannot establish strict English-source semantics.",
+        "confidence": "The noun candidate is supported and a separate exact food-discard source is retained. That separate candidate does not repair the missing English anchor on the first Chinese-only entry.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-020",
+      "split": "v0350-check",
+      "sentence": "You may refuse the invitation politely if the date is inconvenient.",
+      "target": "refuse",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "verb",
+          "definition": "refuse to accept",
+          "licensedChinese": "回绝；婉谢；拒绝；谢绝",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "02237338-v"
+        }
+      ],
+      "before": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-backed-compatible-equivalent",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "verb|pwn3:00797430-v",
+            "pos": "verb",
+            "text": "拒受；拒绝；谢绝",
+            "definition": "show unwillingness towards",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:refuse:verb:1",
+                "sourceSynset": null,
+                "sourceSense": "show unwillingness towards",
+                "gloss": "拒受, 谢绝, 拒绝"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "00797430-v",
+                "sourceSense": "show unwillingness towards",
+                "gloss": "拒受；拒绝；谢绝"
+              }
+            ]
+          },
+          "match": {
+            "pos": "verb",
+            "reading": {
+              "status": "uncertain"
+            },
+            "senseMatched": false
+          },
+          "selection": null,
+          "candidatePOS": "verb"
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-backed-compatible-equivalent",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "verb|pwn3:00797430-v",
+            "pos": "verb",
+            "text": "拒受；拒绝；谢绝",
+            "definition": "show unwillingness towards",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:refuse:verb:1",
+                "sourceSynset": null,
+                "sourceSense": "show unwillingness towards",
+                "gloss": "拒受, 谢绝, 拒绝"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "00797430-v",
+                "sourceSense": "show unwillingness towards",
+                "gloss": "拒受；拒绝；谢绝"
+              }
+            ]
+          },
+          "match": {
+            "pos": "verb",
+            "reading": {
+              "status": "uncertain"
+            },
+            "senseMatched": false
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 19,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          },
+          "candidatePOS": "verb"
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "Declining an inconvenient invitation is showing unwillingness to accept it. The displayed English show-unwillingness definition and Chinese refusal verbs fit. This is an explicitly accepted semantic alternative to the frozen refuse-to-accept record, despite different source IDs.",
+        "confidence": "Verb preference is supported, with no unique meaning confirmed. Semantic acceptance here follows the invitation event and source definitions, not identifier equality.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-023",
+      "split": "v0350-check",
+      "sentence": "Someone stole the caretaker's bicycle while she was closing the gate.",
+      "target": "stole",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "verb",
+          "definition": "take without the owner's consent",
+          "licensedChinese": "偷；盗；盗窃",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "02321757-v"
+        }
+      ],
+      "before": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "verb|pwn3:02321757-v",
+            "pos": "verb",
+            "text": "偷；盗；盗窃",
+            "definition": "take without the owner's consent",
+            "sources": [
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "02321757-v",
+                "sourceSense": "take without the owner's consent",
+                "gloss": "偷；盗；盗窃"
+              },
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:steal:verb:1",
+                "sourceSynset": null,
+                "sourceSense": "take without the owner's consent",
+                "gloss": "盗, 盗窃, 偷"
+              }
+            ]
+          },
+          "match": {
+            "pos": "verb",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "attested-finite-NP-predicate",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": null,
+          "candidatePOS": "verb"
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "verb|pwn3:02321757-v",
+            "pos": "verb",
+            "text": "偷；盗；盗窃",
+            "definition": "take without the owner's consent",
+            "sources": [
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "02321757-v",
+                "sourceSense": "take without the owner's consent",
+                "gloss": "偷；盗；盗窃"
+              },
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:steal:verb:1",
+                "sourceSynset": null,
+                "sourceSense": "take without the owner's consent",
+                "gloss": "盗, 盗窃, 偷"
+              }
+            ]
+          },
+          "match": {
+            "pos": "verb",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "attested-finite-NP-predicate",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 22,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          },
+          "candidatePOS": "verb"
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "Taking the caretaker's bicycle without permission is theft. The past form stole, verbal POS, Chinese theft verbs and original owner-consent definition agree.",
+        "confidence": "The finite verb preference is justified; the system still retains candidates without a confirmed sense.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-026",
+      "split": "v0350-check",
+      "sentence": "The water in the outdoor tank has frozen into a solid block.",
+      "target": "frozen",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "verb",
+          "definition": "change to ice",
+          "licensedChinese": "使结冰；冻结",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "00374135-v"
+        }
+      ],
+      "before": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "usable-with-transitivity-caveat",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "verb|pwn3:00374135-v",
+            "pos": "verb",
+            "text": "使结冰；冻结",
+            "definition": "change to ice",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:freeze:verb:1",
+                "sourceSynset": null,
+                "sourceSense": "change to ice",
+                "gloss": "使结冰, 冻结"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "00374135-v",
+                "sourceSense": "change to ice",
+                "gloss": "使结冰；冻结"
+              }
+            ]
+          },
+          "match": null,
+          "selection": null,
+          "candidatePOS": "verb"
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "usable-with-transitivity-caveat",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "verb|pwn3:00374135-v",
+            "pos": "verb",
+            "text": "使结冰；冻结",
+            "definition": "change to ice",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:freeze:verb:1",
+                "sourceSynset": null,
+                "sourceSense": "change to ice",
+                "gloss": "使结冰, 冻结"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "00374135-v",
+                "sourceSense": "change to ice",
+                "gloss": "使结冰；冻结"
+              }
+            ]
+          },
+          "match": null,
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 23,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          },
+          "candidatePOS": "verb"
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "Water becoming a solid block selects changing to ice. Has frozen is a perfect verb phrase, not an adjective. The Chinese line contains a causative variant as well as a usable freezing term; that transitivity issue is recorded rather than treated as a different English sense.",
+        "confidence": "The verb candidate is supported by the attested form, but no unique sense is confirmed.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-031",
+      "split": "v0350-check",
+      "sentence": "After the warning from her dentist, she decided to give up chewing ice.",
+      "target": "give up",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "verb",
+          "definition": "put an end to a state or an activity",
+          "licensedChinese": "中止；使中止；停；停止",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "02680814-v"
+        }
+      ],
+      "before": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": false,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-conflict",
+        "chineseQuality": "lexically-plausible-but-source-misleading",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "verb|pwn3:02303331-v",
+            "pos": "verb",
+            "text": "抛弃；放弃",
+            "definition": "lose (s.th.) or lose the right to (s.th.) by some error, offense, or crime",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:give up:verb:1",
+                "sourceSynset": null,
+                "sourceSense": "lose (s.th.) or lose the right to (s.th.) by some error, offense, or crime",
+                "gloss": "抛弃, 放弃"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "02303331-v",
+                "sourceSense": "lose (s.th.) or lose the right to (s.th.) by some error, offense, or crime",
+                "gloss": "抛弃；放弃"
+              }
+            ]
+          },
+          "match": null,
+          "selection": null,
+          "candidatePOS": "verb"
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": false,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-conflict",
+        "chineseQuality": "lexically-plausible-but-source-misleading",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "verb|pwn3:02303331-v",
+            "pos": "verb",
+            "text": "抛弃；放弃",
+            "definition": "lose (s.th.) or lose the right to (s.th.) by some error, offense, or crime",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:give up:verb:1",
+                "sourceSynset": null,
+                "sourceSense": "lose (s.th.) or lose the right to (s.th.) by some error, offense, or crime",
+                "gloss": "抛弃, 放弃"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "02303331-v",
+                "sourceSense": "lose (s.th.) or lose the right to (s.th.) by some error, offense, or crime",
+                "gloss": "抛弃；放弃"
+              }
+            ]
+          },
+          "match": null,
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 51,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          },
+          "candidatePOS": "verb"
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "Deciding to cease chewing ice is ending an activity. The broad Chinese giving-up wording can express that intention, but the attached original English definition is forfeiting something through error, offense or crime. A dentist's warning and voluntary cessation do not instantiate that forfeiture sense. Shared giving-up wording is not source-semantic accuracy.",
+        "confidence": "The correct end-an-activity source remains among verb candidates, so the decision is reasonable candidates with a source-incompatible first concept, not wrong-confirmed.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-034",
+      "split": "v0350-check",
+      "sentence": "We plan to set off before dawn so we can reach the village by noon.",
+      "target": "set off",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "verb"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "verb",
+          "definition": "leave",
+          "licensedChinese": "出发",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "02014165-v"
+        }
+      ],
+      "before": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "verb|pwn3:02014165-v",
+            "pos": "verb",
+            "text": "出发",
+            "definition": "leave",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:set off:verb:1",
+                "sourceSynset": null,
+                "sourceSense": "leave",
+                "gloss": "出发"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "02014165-v",
+                "sourceSense": "leave",
+                "gloss": "出发"
+              }
+            ]
+          },
+          "match": null,
+          "selection": null,
+          "candidatePOS": "verb"
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "verb|pwn3:02014165-v",
+            "pos": "verb",
+            "text": "出发",
+            "definition": "leave",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:set off:verb:1",
+                "sourceSynset": null,
+                "sourceSense": "leave",
+                "gloss": "出发"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "02014165-v",
+                "sourceSense": "leave",
+                "gloss": "出发"
+              }
+            ]
+          },
+          "match": null,
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 12,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          },
+          "candidatePOS": "verb"
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "Leaving before dawn in order to reach a village by noon is departure on a journey. The original leave definition and Chinese departure gloss fit the multiword verb.",
+        "confidence": "A compatible verb candidate is retained but not confirmed; broad lexical suitability is not evidence of contextual resolution.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-037",
+      "split": "v0350-check",
+      "sentence": "The lighthouse stands on a rocky coast where the land meets the open sea.",
+      "target": "coast",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "noun",
+          "definition": "the shore of a sea or ocean",
+          "licensedChinese": "岸；沿岸；海岸；海滨",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "09428293-n"
+        }
+      ],
+      "before": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:09428293-n",
+            "pos": "noun",
+            "text": "岸；沿岸；海岸；海滨",
+            "definition": "the shore of a sea or ocean",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:coast:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "the shore of a sea or ocean",
+                "gloss": "岸, 沿岸, 海岸, 海滨"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "09428293-n",
+                "sourceSense": "the shore of a sea or ocean",
+                "gloss": "岸；沿岸；海岸；海滨"
+              }
+            ]
+          },
+          "match": null,
+          "selection": null,
+          "candidatePOS": null
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:09428293-n",
+            "pos": "noun",
+            "text": "岸；沿岸；海岸；海滨",
+            "definition": "the shore of a sea or ocean",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:coast:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "the shore of a sea or ocean",
+                "gloss": "岸, 沿岸, 海岸, 海滨"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "09428293-n",
+                "sourceSense": "the shore of a sea or ocean",
+                "gloss": "岸；沿岸；海岸；海滨"
+              }
+            ]
+          },
+          "match": null,
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 11,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          },
+          "candidatePOS": null
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "The sentence explicitly describes the interface of land and open sea. The English sea-shore definition and Chinese coast/shore terms describe it.",
+        "confidence": "No contextual POS or sense decision is reported. Correct default ordering does not change the insufficient-evidence category.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-041",
+      "split": "v0350-check",
+      "sentence": "The elected council voted to repair the village well with public funds.",
+      "target": "council",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "noun",
+          "definition": "a body serving in an administrative capacity",
+          "licensedChinese": "委员会；理事会；评议会",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "08310949-n"
+        }
+      ],
+      "before": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:08310949-n",
+            "pos": "noun",
+            "text": "委员会；理事会；评议会",
+            "definition": "a body serving in an administrative capacity",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:council:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "a body serving in an administrative capacity",
+                "gloss": "委员会, 理事会, 评议会"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "08310949-n",
+                "sourceSense": "a body serving in an administrative capacity",
+                "gloss": "委员会；理事会；评议会"
+              }
+            ]
+          },
+          "match": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": null,
+          "candidatePOS": "noun"
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": true,
+        "decisionCategory": "reasonable-candidates",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:08310949-n",
+            "pos": "noun",
+            "text": "委员会；理事会；评议会",
+            "definition": "a body serving in an administrative capacity",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:council:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "a body serving in an administrative capacity",
+                "gloss": "委员会, 理事会, 评议会"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "08310949-n",
+                "sourceSense": "a body serving in an administrative capacity",
+                "gloss": "委员会；理事会；评议会"
+              }
+            ]
+          },
+          "match": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 6,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          },
+          "candidatePOS": "noun"
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "An elected body voting on village repairs and public money serves an administrative function. The first council definition and Chinese institutional nouns fit.",
+        "confidence": "The noun candidate is justified, while the sense remains unconfirmed.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-043",
+      "split": "v0350-check",
+      "sentence": "Nobody spoke during the final two minutes of the memorial ceremony.",
+      "target": "during",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "prep"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "prep",
+          "definition": "for all of a given time interval",
+          "licensedChinese": "在……期间",
+          "sourceIdentity": {
+            "source": "English Wiktionary contributors via Kaikki",
+            "sourceUrl": "https://kaikki.org/dictionary/English/meaning/d/du/during.jsonl",
+            "license": "CC-BY-SA-4.0"
+          },
+          "sourceRecord": "d400c19feeca05cea16a",
+          "sourceSynset": null
+        },
+        {
+          "pos": "prep",
+          "definition": "within a given time interval",
+          "licensedChinese": "在……期间",
+          "sourceIdentity": {
+            "source": "English Wiktionary contributors via Kaikki",
+            "sourceUrl": "https://kaikki.org/dictionary/English/meaning/d/du/during.jsonl",
+            "license": "CC-BY-SA-4.0"
+          },
+          "sourceRecord": "497fac76a62208e3e2cc",
+          "sourceSynset": null
+        }
+      ],
+      "before": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-compatible-equivalent",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "prep|unlinked:{\"gloss\":\"在……期间\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"prep\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"在……期間 /在……期间\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:during:prep:1\",\"sourceSense\":\"For all of a given time interval; throughout; in; pending.\",\"tags\":[],\"topics\":[],\"word\":\"during\"}",
+            "pos": "prep",
+            "text": "在……期间",
+            "definition": "For all of a given time interval; throughout; in; pending.",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:during:prep:1",
+                "sourceSynset": null,
+                "sourceSense": "For all of a given time interval; throughout; in; pending.",
+                "gloss": "在……期间"
+              }
+            ]
+          },
+          "match": null,
+          "selection": null,
+          "candidatePOS": null
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-compatible-equivalent",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "prep|unlinked:{\"gloss\":\"在……期间\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"prep\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"在……期間 /在……期间\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:during:prep:1\",\"sourceSense\":\"For all of a given time interval; throughout; in; pending.\",\"tags\":[],\"topics\":[],\"word\":\"during\"}",
+            "pos": "prep",
+            "text": "在……期间",
+            "definition": "For all of a given time interval; throughout; in; pending.",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:during:prep:1",
+                "sourceSynset": null,
+                "sourceSense": "For all of a given time interval; throughout; in; pending.",
+                "gloss": "在……期间"
+              }
+            ]
+          },
+          "match": null,
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 6,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          },
+          "candidatePOS": null
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "No speaking throughout a specified two-minute interval is compatible with the displayed for-all-of-an-interval definition and Chinese temporal preposition. The compilation record and frozen Wiktionary record have different IDs but equivalent temporal meaning here; this equivalence is accepted in writing.",
+        "confidence": "The system reports insufficient evidence rather than a unique meaning or POS; lexical fit is graded separately.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-046",
+      "split": "v0350-check",
+      "sentence": "Visitors must stay within the marked boundary around the nesting area.",
+      "target": "within",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "prep"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "prep",
+          "definition": "spatially enclosed by",
+          "licensedChinese": "在...里面",
+          "sourceIdentity": {
+            "source": "English Wiktionary contributors via Kaikki",
+            "sourceUrl": "https://kaikki.org/dictionary/English/meaning/w/wi/within.jsonl",
+            "license": "CC-BY-SA-4.0"
+          },
+          "sourceRecord": "795ca25c9222b7e41583",
+          "sourceSynset": null
+        }
+      ],
+      "before": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-compatible-equivalent",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "prep|unlinked:{\"gloss\":\"在...里面\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"prep\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"在...里面\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:within:prep:1\",\"sourceSense\":\"In the inner part, spatially; physically inside.\",\"tags\":[],\"topics\":[],\"word\":\"within\"}",
+            "pos": "prep",
+            "text": "在...里面",
+            "definition": "In the inner part, spatially; physically inside.",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:within:prep:1",
+                "sourceSynset": null,
+                "sourceSense": "In the inner part, spatially; physically inside.",
+                "gloss": "在...里面"
+              }
+            ]
+          },
+          "match": null,
+          "selection": null,
+          "candidatePOS": null
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-compatible-equivalent",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "prep|unlinked:{\"gloss\":\"在...里面\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"prep\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"在...里面\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:within:prep:1\",\"sourceSense\":\"In the inner part, spatially; physically inside.\",\"tags\":[],\"topics\":[],\"word\":\"within\"}",
+            "pos": "prep",
+            "text": "在...里面",
+            "definition": "In the inner part, spatially; physically inside.",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:within:prep:1",
+                "sourceSynset": null,
+                "sourceSense": "In the inner part, spatially; physically inside.",
+                "gloss": "在...里面"
+              }
+            ]
+          },
+          "match": null,
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 4,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          },
+          "candidatePOS": null
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "Staying inside a marked nesting-area boundary is spatial enclosure. The displayed physically-inside definition is compatible with the frozen spatially-enclosed source meaning and Chinese inside expression. Different source identity is not by itself a semantic error.",
+        "confidence": "No unique meaning or POS is selected; the insufficient-evidence state remains distinct from the suitable first entry.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-049",
+      "split": "v0350-check",
+      "sentence": "The laboratory has strict rules requiring everyone to wear protective goggles.",
+      "target": "strict",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "adj"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "adj",
+          "definition": "(of rules) stringently enforced",
+          "licensedChinese": "一成不变的；不可违逆的；不容改变的；不能变动的；严格的；必须遵守的；明确而必然适用的",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "02506267-a"
+        }
+      ],
+      "before": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "mixed-source-synonym-list",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "adj|pwn3:02506267-a",
+            "pos": "adj",
+            "text": "一成不变的；不可违逆的；不容改变的；不能变动的；严格的；必须遵守的；明确而必然适用的",
+            "definition": "(of rules) stringently enforced",
+            "sources": [
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "02506267-a",
+                "sourceSense": "(of rules) stringently enforced",
+                "gloss": "一成不变的；不可违逆的；不容改变的；不能变动的；严格的；必须遵守的；明确而必然适用的"
+              }
+            ]
+          },
+          "match": null,
+          "selection": null,
+          "candidatePOS": null
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "mixed-source-synonym-list",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "adj|pwn3:02506267-a",
+            "pos": "adj",
+            "text": "一成不变的；不可违逆的；不容改变的；不能变动的；严格的；必须遵守的；明确而必然适用的",
+            "definition": "(of rules) stringently enforced",
+            "sources": [
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "02506267-a",
+                "sourceSense": "(of rules) stringently enforced",
+                "gloss": "一成不变的；不可违逆的；不容改变的；不能变动的；严格的；必须遵守的；明确而必然适用的"
+              }
+            ]
+          },
+          "match": null,
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 16,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          },
+          "candidatePOS": null
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "Protective-goggle rules are stringently enforced, so the original English source meaning fits. The long Chinese line includes an appropriate strictness reading but also immutability and unchangeability readings not implied by this sentence. Broad lexical fit is accepted with an explicit Chinese-quality defect; it is not a claim that every listed synonym fits.",
+        "confidence": "The system reports no POS or sense decision. Source-backed English agreement does not erase the noisy Chinese synonym list.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-051",
+      "split": "v0350-check",
+      "sentence": "The shallow pool reached only to the toddlers' ankles.",
+      "target": "shallow",
+      "referenceStatus": "developer-source-backed-reference",
+      "referencePending": false,
+      "allowedPartsOfSpeech": [
+        "adj"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "adj",
+          "definition": "lacking physical depth; having little spatial extension downward or inward from an outer surface or backward or outward from a center",
+          "licensedChinese": "水浅的；浅的",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "00691696-a"
+        }
+      ],
+      "before": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "adj|pwn3:00691696-a",
+            "pos": "adj",
+            "text": "水浅的；浅的",
+            "definition": "lacking physical depth; having little spatial extension downward or inward from an outer surface or backward or outward from a center",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:shallow:adj:1",
+                "sourceSynset": null,
+                "sourceSense": "lacking physical depth; having little spatial extension downward or inward from an outer surface or backward or outward from a center",
+                "gloss": "水浅的, 浅的"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "00691696-a",
+                "sourceSense": "lacking physical depth; having little spatial extension downward or inward from an outer surface or backward or outward from a center",
+                "gloss": "水浅的；浅的"
+              }
+            ]
+          },
+          "match": null,
+          "selection": null,
+          "candidatePOS": null
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": true,
+        "strictSourceSemanticFit": true,
+        "displayedPOSFit": true,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-compatible",
+        "chineseQuality": "adequate",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": true,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "adj|pwn3:00691696-a",
+            "pos": "adj",
+            "text": "水浅的；浅的",
+            "definition": "lacking physical depth; having little spatial extension downward or inward from an outer surface or backward or outward from a center",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:shallow:adj:1",
+                "sourceSynset": null,
+                "sourceSense": "lacking physical depth; having little spatial extension downward or inward from an outer surface or backward or outward from a center",
+                "gloss": "水浅的, 浅的"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "00691696-a",
+                "sourceSense": "lacking physical depth; having little spatial extension downward or inward from an outer surface or backward or outward from a center",
+                "gloss": "水浅的；浅的"
+              }
+            ]
+          },
+          "match": null,
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 21,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          },
+          "candidatePOS": null
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "A pool reaching only toddlers' ankles has little physical depth. The English depth definition and Chinese shallow-water adjectives describe that spatial property.",
+        "confidence": "No contextual POS or sense is selected; this is a suitable default under insufficient evidence.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-055",
+      "split": "v0350-check",
+      "sentence": "About that charge...",
+      "target": "charge",
+      "referenceStatus": "reference-review-required",
+      "referencePending": true,
+      "allowedPartsOfSpeech": [
+        "noun"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "noun",
+          "definition": "the price charged for some article or service",
+          "licensedChinese": "费用",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "13306870-n"
+        },
+        {
+          "pos": "noun",
+          "definition": "the quantity of unbalanced electricity in a body (either positive or negative) and construed as an excess or deficiency of electrons",
+          "licensedChinese": "电荷",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "11435028-n"
+        },
+        {
+          "pos": "noun",
+          "definition": "an assertion that someone is guilty of a fault or offence",
+          "licensedChinese": "指控；指责；控告；控诉；谴责",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "06730780-n"
+        }
+      ],
+      "before": {
+        "firstGlossFit": false,
+        "strictSourceSemanticFit": false,
+        "displayedPOSFit": false,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-context-mismatch",
+        "chineseQuality": "wrong-POS-in-fragment",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": false,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "verb|pwn3:02320374-v",
+            "pos": "verb",
+            "text": "收费；要求支付",
+            "definition": "demand payment",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:charge:verb:1",
+                "sourceSynset": null,
+                "sourceSense": "demand payment",
+                "gloss": "要求支付, 收费"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "02320374-v",
+                "sourceSense": "demand payment",
+                "gloss": "收费；要求支付"
+              }
+            ]
+          },
+          "match": null,
+          "selection": null,
+          "candidatePOS": null
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": false,
+        "strictSourceSemanticFit": false,
+        "displayedPOSFit": false,
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-context-mismatch",
+        "chineseQuality": "wrong-POS-in-fragment",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": false,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "verb|pwn3:02320374-v",
+            "pos": "verb",
+            "text": "收费；要求支付",
+            "definition": "demand payment",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:charge:verb:1",
+                "sourceSynset": null,
+                "sourceSense": "demand payment",
+                "gloss": "要求支付, 收费"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "02320374-v",
+                "sourceSense": "demand payment",
+                "gloss": "收费；要求支付"
+              }
+            ]
+          },
+          "match": null,
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 45,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          },
+          "candidatePOS": null
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "About that charge leaves the noun meaning unresolved, but that heads a noun phrase. The displayed demand-payment verb is not a possible grammatical substitute. The fragment remains pending for choosing among fee, electricity, accusation and other noun meanings; the known POS error is recorded without scoring the pending row as a resolved success.",
+        "confidence": "Insufficient evidence appropriately avoids confirming a noun sense. Its unconfirmed default verb is nevertheless a display/POS defect, separate from confidence calibration.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    },
+    {
+      "id": "V352-058",
+      "split": "v0350-check",
+      "sentence": "From the doorway, I saw her duck.",
+      "target": "duck",
+      "referenceStatus": "reference-review-required",
+      "referencePending": true,
+      "allowedPartsOfSpeech": [
+        "noun",
+        "verb"
+      ],
+      "referenceMeanings": [
+        {
+          "pos": "noun",
+          "definition": "small wild or domesticated web-footed broad-billed swimming bird usually having a depressed body and short legs",
+          "licensedChinese": "鸭；鸭子",
+          "sourceIdentity": {
+            "source": "Chinese Open WordNet / Princeton WordNet 3.0",
+            "sourceUrl": "https://omwn.org/omw1.html",
+            "license": "WordNet-COW-and-PWN3"
+          },
+          "sourceRecord": null,
+          "sourceSynset": "01846331-n"
+        },
+        {
+          "pos": "verb",
+          "definition": "to move (the head or body) quickly downwards or away",
+          "licensedChinese": null,
+          "sourceIdentity": {
+            "source": "Open English Wordnet 2025 core",
+            "sourceUrl": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+            "license": "CC-BY-4.0"
+          },
+          "sourceRecord": "oewn-duck__2.38.00..",
+          "sourceSynset": null
+        }
+      ],
+      "before": {
+        "firstGlossFit": "pending",
+        "strictSourceSemanticFit": "pending",
+        "displayedPOSFit": "pending",
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-one-reading-only",
+        "chineseQuality": "plausible-one-reading-ambiguity-remains",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": false,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:01846331-n",
+            "pos": "noun",
+            "text": "鸭；鸭子",
+            "definition": "small wild or domesticated web-footed broad-billed swimming bird usually having a depressed body and short legs",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:duck:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "small wild or domesticated web-footed broad-billed swimming bird usually having a depressed body and short legs",
+                "gloss": "鸭, 鸭子"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "01846331-n",
+                "sourceSense": "small wild or domesticated web-footed broad-billed swimming bird usually having a depressed body and short legs",
+                "gloss": "鸭；鸭子"
+              }
+            ]
+          },
+          "match": null,
+          "selection": null,
+          "candidatePOS": null
+        },
+        "stateEvidence": "The baseline provides no shared selection object. The review category is inferred from its candidatePOS/match evidence, not asserted to be a baseline runtime status."
+      },
+      "after": {
+        "firstGlossFit": "pending",
+        "strictSourceSemanticFit": "pending",
+        "displayedPOSFit": "pending",
+        "posFit": "pending",
+        "decisionCategory": "insufficient-evidence",
+        "firstEvidenceCategory": "source-backed-one-reading-only",
+        "chineseQuality": "plausible-one-reading-ambiguity-remains",
+        "confirmed": false,
+        "eligibleForClearReferenceMetrics": false,
+        "compatibleSourceMeaningRetained": true,
+        "confirmedContextualSuccess": false,
+        "observed": {
+          "first": {
+            "conceptId": "noun|pwn3:01846331-n",
+            "pos": "noun",
+            "text": "鸭；鸭子",
+            "definition": "small wild or domesticated web-footed broad-billed swimming bird usually having a depressed body and short legs",
+            "sources": [
+              {
+                "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+                "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3",
+                "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:duck:noun:1",
+                "sourceSynset": null,
+                "sourceSense": "small wild or domesticated web-footed broad-billed swimming bird usually having a depressed body and short legs",
+                "gloss": "鸭, 鸭子"
+              },
+              {
+                "sourceId": "https://omwn.org/omw1.html",
+                "license": "WordNet-COW-and-PWN3",
+                "sourceRecord": null,
+                "sourceSynset": "01846331-n",
+                "sourceSense": "small wild or domesticated web-footed broad-billed swimming bird usually having a depressed body and short legs",
+                "gloss": "鸭；鸭子"
+              }
+            ]
+          },
+          "match": null,
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 15,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          },
+          "candidatePOS": null
+        },
+        "stateEvidence": "The shared selection status is an actual captured runtime field."
+      },
+      "writtenEvidence": {
+        "lexicalAndSource": "Her can possess the bird noun or be the object of saw followed by a bare movement verb. The displayed bird noun has sound source evidence for one reading, but neither the doorway nor the act of seeing resolves the syntax. The head-lowering verb lacks a matching licensed Chinese anchor in the frozen pool. No first-gloss or POS success is awarded.",
+        "confidence": "Insufficient evidence preserves uncertainty without a confirmed guess. The bird-only display does not establish that the syntactic alternative has been ruled out.",
+        "scope": "Developer source review only; no human linguistic expert certification."
+      },
+      "firstUnchanged": true
+    }
+  ]
+}

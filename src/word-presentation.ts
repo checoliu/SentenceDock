@@ -1,3 +1,4 @@
+import{contextSelection}from'./context-selection';
 import {senseProvenance} from './sense-provenance';
 import {contextualMatch} from './contextual-match';
 import{classifySourceCategory}from'./source-category';
@@ -131,9 +132,11 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  const precision=match?.precision??baselinePrecision;
  const contextMatch=match?{pos:match.pos,reading:match.reading,senseMatched:match.senseMatched,...('evidence' in match?{evidence:match.evidence}:{})}:
   reviewed?.confirmed?{pos:reviewed.pos,reading:undefined,senseMatched:true}:undefined;
- const meaningContextNote=key&&sentence.trim()&&normalizeWord(sentence)!==key?contextMatch?.senseMatched?'首项已匹配本句':'词典常见义 · 当前句义尚未确定':'';
+ const senseEvidence=senseProvenance(sourceFacts.sourceRecords,query,evidenceGroups);
+ const selectionEvidence=contextSelection({query,sentence,precision,evidence:senseEvidence,match:contextMatch,candidatePOS:match?.pos??candidatePos});
+ const meaningContextNote=key&&sentence.trim()&&normalizeWord(sentence)!==key?selectionEvidence?.status==='confirmed'?'首项已匹配本句':'词典常见义 · 当前句义尚未确定':'';
  const grammarNotes=[...new Set(evidenceGroups.flatMap(g=>g.senses.filter(s=>s.categoryHeading||s.usageDescription).map(usageNoteText)))];
- return {meaningContextNote,grammarNotes,senseEvidence:senseProvenance(sourceFacts.sourceRecords,query,evidenceGroups),...sourceFacts,evidenceGroups,evidenceSemanticGroups,query,headword:query.trim(),groups,semanticGroups,precision,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,contextMatch,context:evidence.kind==='uncertain'?null:evidence,candidatePos:match?.pos??candidatePos};
+ return {meaningContextNote,grammarNotes,senseEvidence,contextSelection:selectionEvidence,...sourceFacts,evidenceGroups,evidenceSemanticGroups,query,headword:query.trim(),groups,semanticGroups,precision,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,contextMatch,context:evidence.kind==='uncertain'?null:evidence,candidatePos:match?.pos??candidatePos};
 }
 export function hasExtendedLearning(details:WordDetails|null){return !!details?.entries.some(e=>e.forms.length||e.related.length||e.phrases?.length||e.senses.some(s=>s.synonyms.length||s.antonyms.length||s.derived.length||s.frames.length));}
 

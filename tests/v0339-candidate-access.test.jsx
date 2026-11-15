@@ -22,7 +22,7 @@ it('makes the real metal meaning reachable inside PiP while leaving default mean
  render(<MiniWordCard {...props}/>);await screen.findByText('领先');
  expect(screen.queryByText('铅')).toBeNull();
  const details=await openCandidates();expect(await within(details).findByText('铅')).toBeTruthy();
- expect(screen.getByText('领先')).toBeTruthy();expect(screen.getByText(/当前句义尚未确定/)).toBeTruthy();
+ expect(screen.getByText('领先')).toBeTruthy();expect(screen.queryByText(/当前句义尚未确定/)).toBeNull();
  expect(screen.queryByRole('button',{name:'在主页面编辑'})).toBeNull();
  expect(screen.getByRole('button',{name:'收藏单词'})).toBeTruthy();
 });

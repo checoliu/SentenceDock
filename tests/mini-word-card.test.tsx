@@ -18,7 +18,7 @@ it('shows missing/error truthfully and permits return for manual input without r
  const returnToMain=vi.fn();render(<MiniWordCard selection={selection} busy={false} onSave={vi.fn()} onReturn={returnToMain} lookup={async()=>{throw Error('offline');}} detailsLookup={detailsLookup}/>);
  await screen.findByRole('alert');fireEvent.click(screen.getByRole('button',{name:'在主页面编辑'}));expect(returnToMain).toHaveBeenCalledOnce();
 });
-it('keeps multi-source candidates explicitly uncertain when collecting from the compact card',async()=>{
+it('keeps multi-source evidence without the repetitive scope label',async()=>{
  const onSave=vi.fn(async(_word:import('../src/domain').WordCard)=>true),r:import('../src/dictionary').DictionaryResult=await lookup();r.entries=[{...r.entries[0],sourceUrl:'https://zh.wiktionary.org/a'},{...r.entries[0],sourceUrl:'https://en.wiktionary.org/b',senses:[{gloss:'实现',tags:[],topics:[]}]}];
- render(<MiniWordCard selection={selection} busy={false} onSave={onSave} onReturn={()=>{}} lookup={async()=>r} detailsLookup={detailsLookup}/>);await screen.findByText(/当前句义尚未确定/);fireEvent.click(screen.getByRole('button',{name:'收藏单词'}));await waitFor(()=>expect(onSave).toHaveBeenCalledOnce());expect(onSave.mock.calls[0][0].dictionarySource).toContain('https://en.wiktionary.org/b');expect(onSave.mock.calls[0][0].dictionarySource).toContain('https://zh.wiktionary.org/a');
+ render(<MiniWordCard selection={selection} busy={false} onSave={onSave} onReturn={()=>{}} lookup={async()=>r} detailsLookup={detailsLookup}/>);await screen.findByText(/意识到/);expect(screen.queryByText(/当前句义尚未确定/)).toBeNull();fireEvent.click(screen.getByRole('button',{name:'收藏单词'}));await waitFor(()=>expect(onSave).toHaveBeenCalledOnce());expect(onSave.mock.calls[0][0].dictionarySource).toContain('https://en.wiktionary.org/b');expect(onSave.mock.calls[0][0].dictionarySource).toContain('https://zh.wiktionary.org/a');
 });

@@ -25,15 +25,19 @@ it('labels only the existing source-bound semantic match as confirmed',()=>{
 it('does not issue a contextual caution for a standalone dictionary lookup',()=>{
  const f=old['03'];for(const sentence of ['', 'record'])expect(buildWordPresentation(f.raw,f.detail,sentence).meaningContextNote).toBe('');
 });
-it('discloses unresolved meaning in the full card without hiding other legal senses',async()=>{
+it('omits repetitive scope text in the full card without hiding legal senses',async()=>{
  const f=old['05'];render(<WordEditor selection={{word:'lead',sentence:f.sentence,sourceTitle:'test'}} busy={false} onSave={async()=>true} lookup={async()=>f.raw} detailsLookup={async()=>f.detail}/>);
- expect(await screen.findByText('词典常见义 · 当前句义尚未确定')).toBeTruthy();
+ await screen.findAllByText(/领先/);
+ expect(screen.queryByText('词典常见义 · 当前句义尚未确定')).toBeNull();
+ expect(screen.queryByText('首项已匹配本句')).toBeNull();
  expect(screen.getAllByText('领先').length).toBeGreaterThan(0);
  expect(screen.getAllByText('铅').length).toBeGreaterThan(0);
 });
-it.each([{variant:'reading'},{compact:true,allowReturn:false},{variant:'floating'}])('discloses the same unresolved meaning in mini/PiP variants: %j',async variant=>{
+it.each([{variant:'reading'},{compact:true,allowReturn:false},{variant:'floating'}])('omits repetitive scope text in mini/PiP variants: %j',async variant=>{
  const f=old['05'];render(<MiniWordCard {...variant} selection={{word:'lead',sentence:f.sentence,sourceTitle:'test'}} busy={false} onSave={async()=>true} onReturn={()=>{}} lookup={async()=>f.raw} detailsLookup={async()=>f.detail}/>);
- expect(await screen.findByText('词典常见义 · 当前句义尚未确定')).toBeTruthy();
+ await screen.findAllByText(/领先/);
+ expect(screen.queryByText('词典常见义 · 当前句义尚未确定')).toBeNull();
+ expect(screen.queryByText('首项已匹配本句')).toBeNull();
 });
 it('keeps saved manual notes ahead of automatic candidates without a false contextual claim',async()=>{
  const f=old['05'];render(<MiniWordCard compact allowReturn={false} selection={{word:'lead',sentence:f.sentence,sourceTitle:'test'}} existing={{meaning:'我确认的原始笔记',meaningOrigin:'manual'}} busy={false} onSave={async()=>true} onReturn={()=>{}} lookup={async()=>f.raw} detailsLookup={async()=>f.detail}/>);

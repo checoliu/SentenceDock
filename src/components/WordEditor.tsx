@@ -213,7 +213,6 @@ export function WordEditor({
           <h3>中文释义</h3>
           {model.manual.trim()&&<div className="saved-chinese"><strong>我的释义</strong><p>{model.manual}</p></div>}
           {savedMeaning&&<details className="saved-chinese" aria-label="已保存的学习释义"><DisclosureSummary>已保存释义</DisclosureSummary><p>{savedMeaning}</p></details>}
-          {(primaryGroups.length>0||commonGroups.length>0||specialGroups.length>0)&&model.meaningContextNote&&<small className="knowledge-note">{model.meaningContextNote}</small>}
           <div className="core-meanings">{primaryGroups.map(renderMeaningGroup)}</div>
           {commonGroups.length>0&&<details className="other-meanings common-meanings" open={!primaryGroups.length}><DisclosureSummary>其他常见义与搭配</DisclosureSummary>{commonGroups.map(renderMeaningGroup)}</details>}
           {specialGroups.length>0&&<details className="other-meanings special-meanings" open={!primaryGroups.length&&!commonGroups.length}><DisclosureSummary>少见及专门义</DisclosureSummary>{specialGroups.map(renderMeaningGroup)}</details>}

@@ -196,3 +196,12 @@ it("compact cards wait for sentence evidence but not for citation-only words",as
   view.rerender(<MiniWordCard {...props} selection={{word:'read',sentence:'read',sourceTitle:'词库'}}/>);
   expect(accent().disabled).toBe(false);
 });
+
+it('offers an accessible retry when weights exist but background runtime preparation failed',()=>{
+ player.useSpeech.mockReturnValue({preferences:{...DEFAULT_SPEECH,consent:true},phase:'idle',cached:true,progress:99,metrics:null,message:'',activeText:'',assetStatus:'error',modelError:'运行资源下载失败'});
+ render(<SpeechSettings/>);expect(screen.getByRole('alert').textContent).toContain('运行资源下载失败');fireEvent.click(screen.getByRole('button',{name:'重新准备朗读文件'}));expect(player.enableKokoro).toHaveBeenCalledOnce();
+});
+it('keeps cancellation available while background runtime files follow already cached weights',()=>{
+ player.useSpeech.mockReturnValue({preferences:{...DEFAULT_SPEECH,consent:true},phase:'idle',cached:true,progress:99,metrics:null,message:'',activeText:'',assetStatus:'downloading',modelPreparing:true});
+ render(<SpeechSettings/>);fireEvent.click(screen.getByRole('button',{name:'取消下载'}));expect(player.cancelModelDownload).toHaveBeenCalledOnce();
+});

@@ -81,3 +81,52 @@ V0.5 Learning Experience；V0.6 Quality & Personalization；V1.0 Stable Release�
 - [feedback-1100.png](/Users/liuqinan/Documents/SentenceDock/.test-tools/daily-use-alpha/screenshots/feedback-1100.png)
 - [feedback-1440.png](/Users/liuqinan/Documents/SentenceDock/.test-tools/daily-use-alpha/screenshots/feedback-1440.png)
 - [feedback-200.png](/Users/liuqinan/Documents/SentenceDock/.test-tools/daily-use-alpha/screenshots/feedback-200.png)
+
+## Daily Use 定向优化验收（2026-11-16）
+
+基线：ui-hints-wip / 781de0d351cec7961efb4d93b1ce1e8681bce7d5。保留原有两项未跟踪上传资料，不修改词典、IPA、学习数据库、模型、声线、OCR识别或PiP生命周期。
+
+### 实际修改
+
+- 采集页移除常驻的授权/本机处理长说明，必要隐私说明放入已有设置权限信息。字幕模式去掉A/C技术字母，空状态压缩为“暂无完整句子”。
+- 字幕搜索在窄屏自适应，校正文本区取消继承的绝对定位，保留换行和草稿；390px真实复现由absolute/90px修复为static/120px，避免编辑框浮层覆盖。
+- 自动暂存由60条提升至5000条；保留30分钟/本次内存/刷新清除规则。容量满后明确告警，保留最近未暂存文本，旧记录不因容量静默淘汰；提供全部暂存JSON导出、确认清空。超过容量不能永久保存全部后续字幕，需用户导出/清理。
+- 每页最多50条，搜索覆盖全部暂存；保留原拼接、短时去重、编辑、收藏。去重先排除超过原12秒窗口的历史记录，避免对全部5000条执行昂贵文本比较。延迟候选以其原始观察时间判重；长暂停回归先失败、再修复通过。
+- 阅读句子序号改为原生按钮，点击及Enter/Space切换对应既有工具栏；不打开词卡、不自动发音、不变句子ID与分词。
+- 已授权Kokoro自动补齐13个所需文件，持久缓存不等于内存预热；未授权不下载。新增资源SHA/长度与写后回读验证，取消、离线、有界重试及联网恢复；权重已缓存但运行文件失败时仍可看到错误/重试。共享下载Promise避免StrictMode重复任务/丢失重试归属。
+- 实测发现Vite拒绝导入public目录mjs：正式静态构建可用而开发播放失败。开发模块恢复依赖路径，生产保留已验证静态路径；真实开发及生产Worker/ONNX播放均再次通过。
+
+### 实际浏览器和压力结果
+
+隔离Playwright Chromium，本地5173开发入口及仅本机正式静态构建；不访问个人Profile。合成英文字幕使用实际稳定/拼接/去重流水线，不是直接填充结果数组。
+
+|输入条数|实际保留|处理耗时|可见历史节点|
+|---:|---:|---:|---:|
+|60|60|11ms|50|
+|200|200|76ms|50|
+|1000|1000|506ms|50|
+|5000|5000|2970ms|50|
+
+5000条时观测JS已用堆约57.2MiB，1000条约36.9MiB；这些是受GC影响的快照，不是存活堆、峰值或泄漏结论。末条全库搜索9ms，导出实际5000条，清空至0。320/390/768/1100/1440px及720CSSpx+DPR2的200%等效检查通过，无横向溢出，序号工具栏、搜索、编辑、导出、收藏入口可见。未声称操作系统浏览器菜单的原生缩放已测。
+
+浏览器证据：`.test-tools/use04/browser-results.json`及history-320/390/768/1100/1440.png、article-320/390/1440.png、history-200.png、edit-before/after.png。console/pageerror及非授权外部请求未见错误。
+
+### 下载、缓存与真实音频
+
+首次隔离会话确实从固定Hugging Face版本下载config.json、tokenizer.json、tokenizer_config.json、onnx/model_quantized.onnx四文件，并下载/校验2运行文件及7既有声线；合计117,660,953 bytes。刷新不重新下载，播放前Worker数0。证据speech-results.json保留首次真实下载及其后开发路径失败，未把失败记录覆盖成成功。
+
+随后复测复用既有固定版本本地模型文件，明确不重复联网下载权重。speech-static-results.json和speech-dev-final.json均pass；实际learn美音af_heart、英音bf_emma及美音复播生成非零PCM，33000/19200/33000采样、24000Hz，调用原生Web Audio调度；序号对应原句朗读与离线缓存复播通过。并非44条PCM一致性基准，不是物理扬声器首声或人耳音质认证。
+
+受控本地运行文件503注入实际尝试3次；断网重试无新增文件请求，恢复网络后自动补齐9文件。证据download-recovery-results.json；未冒称真实运营商故障。缓存持久化仅验证独立测试Profile；用户个人浏览器需打开应用、已有授权且网络允许后自行准备。
+
+### 修改文件范围及限制
+
+实现：scripts/copy_speech_assets.mjs；src/App.tsx；components/CaptureStudio、DataSettings、Reader、SentenceHistory、SpeechSettings；sentence-history.ts；subtitle-reading.css；speech/asset-integrity.json、runtime-assets.ts、use-startup-download.ts、model.ts、player.ts、kokoro.worker.ts。
+
+测试：daily-use-history、speech-runtime-assets、speech-startup-download新增；speech-player、speech-ui、v039-history-safety定向更新。保留正确既有断言，旧60条容量断言改为新5000条合同，诊断trace仍限60条。文档仅更新本页及SPEECH.md。无新增依赖、大型审计或模型资源Git入库。
+
+限制：未重新运行全词库、18万句、44条音频或实体系统共享/PiP置顶专项；未核验物理出声延迟和真人听感。默认授权不绕过；现有模型/phonemizer许可限制继续适用。最终正式测试、类型检查、构建与Git结果见本节后续记录和提交交付。
+
+最终验证：npm test 为156个文件、1497/1497通过（19.27s）；npm run typecheck 主应用及speech均通过；npm run build 通过（Vite 3.11s）；git diff --check 无输出。既有jsdom scrollTo未实现提示与构建大分片警告仍存在，未为消除提示扩大修改。新增zoom-results.json及history-200.png记录200%等效截图，不冒称原生菜单缩放。
+
+截图最终复核补充：编辑框曾使绝对定位工具栏上移覆盖句尾，现仅编辑态工具栏回到正常流；editor-layout-results.json记录五档宽度均位于句子下方、保留空行且无横向溢出，edit-after.png已更新。修改后再次全量1497/1497通过，build（包含两套TypeScript检查）通过。

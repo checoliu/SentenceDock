@@ -194,9 +194,9 @@ export function Reader({
               <div className="sentences" ref={readingArea}>
                 {sentences.map((sentence, index) => (
                   <div className="sentence-row" data-reading-index={index} data-selected={activeSentence===index} key={index}>
-                    <span className="sentence-number">
+                    <button type="button" className="sentence-number" aria-label={"第"+(index+1)+"句操作"} aria-expanded={activeSentence===index} onClick={()=>{setActiveSentence(activeSentence===index?null:index);setFocusedSentence(sentence);}}>
                       {String(index + 1).padStart(2, "0")}
-                    </span>
+                    </button>
                     <p tabIndex={0} aria-label={"阅读句子"+(index+1)} onClick={()=>{setActiveSentence(index);setFocusedSentence(sentence);}} onKeyDown={e=>{if(e.target===e.currentTarget&&(e.key==="Enter"||e.key===" ")){e.preventDefault();setActiveSentence(index);}}} onPointerEnter={()=>setFocusedSentence(sentence)} onFocusCapture={()=>setFocusedSentence(sentence)}>
                       {tokenize(sentence).map((token, i) =>
                         token.word ? (

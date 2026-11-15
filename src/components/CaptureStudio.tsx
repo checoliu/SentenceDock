@@ -129,9 +129,6 @@ export function CaptureStudio({
             {captureStatus(state,visible)}
           </span>
         </div>
-        <p className="capture-help">
-          仅共享有权使用的画面。本机识别，不保存或上传画面。
-        </p>
         <div className="capture-actions">
           {!active ? (
             <button

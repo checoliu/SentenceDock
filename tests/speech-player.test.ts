@@ -627,7 +627,7 @@ it('completing a model download never stops or relabels newer foreground playbac
 });
 it('merges simultaneous model requests and never grants background speech consent',async()=>{
  const player=await import('../src/speech/player');player.setSpeechPreferences({consent:false});model.downloadModel.mockClear();await player.enableKokoro({background:true});expect(model.downloadModel).not.toHaveBeenCalled();
- let finish!:()=>void;model.downloadModel.mockImplementationOnce(()=>new Promise<void>(r=>{finish=r;}));const first=player.enableKokoro(),second=player.enableKokoro();await settle();expect(model.downloadModel).toHaveBeenCalledOnce();finish();await Promise.all([first,second]);
+ let finish!:()=>void;model.downloadModel.mockImplementationOnce(()=>new Promise<void>(r=>{finish=r;}));const first=player.enableKokoro(),second=player.enableKokoro();expect(first).toBe(second);await settle();expect(model.downloadModel).toHaveBeenCalledOnce();finish();await Promise.all([first,second]);
 });
 it('an old explicit download cannot re-enable an engine the user disabled during download',async()=>{
  let finish!:()=>void;model.downloadModel.mockImplementationOnce(()=>new Promise<void>(r=>{finish=r;}));const player=await import('../src/speech/player');const loading=player.enableKokoro();player.setSpeechPreferences({engine:'system',consent:false});finish();await loading;

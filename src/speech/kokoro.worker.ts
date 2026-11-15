@@ -1,6 +1,5 @@
 /// <reference types="vite/client" />
-import wasmModuleUrl from "../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.mjs?url";
-import wasmBinaryUrl from "../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.wasm?url";
+import {SPEECH_ASSET_CACHE,speechRuntimePaths} from './runtime-assets';
 import { KokoroTTS, TextSplitterStream } from "kokoro-js";
 import { env } from "@huggingface/transformers";
 import { allowsContextualPhonemes } from "./contextual-phonemes";
@@ -18,7 +17,7 @@ env.customCache = {
   match: async (key: string) => (await caches.open(MODEL_CACHE)).match(key),
   put: async () => {},
 };
-env.backends.onnx.wasm!.wasmPaths = { mjs: wasmModuleUrl, wasm: wasmBinaryUrl };
+env.backends.onnx.wasm!.wasmPaths = speechRuntimePaths(import.meta.env.DEV);
 const threads=speechThreadCount(globalThis.crossOriginIsolated,navigator.hardwareConcurrency);
 env.backends.onnx.wasm!.numThreads = threads;
 env.backends.onnx.wasm!.proxy = false;
@@ -34,14 +33,14 @@ globalThis.fetch = async (input, init) => {
     voice &&
     VOICES.some((v) => v.id === voice)
   )
-    return nativeFetch(`/speech/voices/${voice}.bin`, { credentials: "omit" });
+    return (await (await caches.open(SPEECH_ASSET_CACHE)).match(`/speech/voices/${voice}.bin`))??nativeFetch(`/speech/voices/${voice}.bin`, { credentials: "omit" });
   if (url.origin !== location.origin) throw new Error("语音推理禁止联网。");
   if (url.pathname.startsWith(MODEL_ROOT))
     return (
       (await (await caches.open(MODEL_CACHE)).match(url)) ??
       new Response(null, { status: 404 })
     );
-  return nativeFetch(input, init);
+  return (await (await caches.open(SPEECH_ASSET_CACHE)).match(url))??nativeFetch(input, init);
 };
 let model: Promise<KokoroTTS> | undefined;
 let timing:{tokenizeMs:number;inferenceMs:number;styleMs:number;inferenceStartedAt?:number;inferenceFinishedAt?:number}={tokenizeMs:0,inferenceMs:0,styleMs:0};

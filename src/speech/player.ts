@@ -1,3 +1,4 @@
+import {downloadSpeechAssets} from './runtime-assets';
 import { useEffect,useState,useSyncExternalStore } from "react";
 import {PreparationBudget} from "./preparation-budget";
 import {speechPlaybackOffset} from "./onset";
@@ -66,6 +67,7 @@ type State = {
   readyRevision?:number;
   modelPreparing?:boolean;
   modelError?:string;
+  assetStatus?:"downloading"|"ready"|"error"|"offline";
 };
 function readPreferences() {
   try {
@@ -101,6 +103,7 @@ export function useSpeech() {
 let consentRevision=0;
 export function setSpeechPreferences(update: Partial<SpeechPreferences>) {
   if(update.engine!==undefined||update.consent!==undefined)consentRevision++;
+  if(update.consent===false||update.engine==="system")cancelModelDownload();
   stopSpeech();
   // Explicitly relinquishing optional preparation also releases its resident
   // ONNX runtime. Keep downloaded files and all playable audio caches intact.
@@ -131,18 +134,27 @@ export async function refreshModelCache() {
   catch {patch({cached:false});return false;}
 }
 let download: AbortController | undefined;
-let backgroundDownload=false;
-export async function enableKokoro(options:{background?:boolean}={}) {
+let backgroundDownload=false;let backgroundPaused=false;
+let downloadTask:Promise<boolean|undefined>|undefined;
+export function enableKokoro(options:{background?:boolean}={}) {
+ if(downloadTask)return downloadTask;
+ const task=performKokoroDownload(options);
+ if(download){downloadTask=task;const done=()=>{if(downloadTask===task)downloadTask=undefined;};void task.then(done,done);}
+ return task;
+}
+async function performKokoroDownload(options:{background?:boolean}={}) {
   if (download) return;
+  if(options.background&&backgroundPaused)return;
+  if(!options.background)backgroundPaused=false;
   // Background permission never selects an engine or grants speech consent.
   const background=Boolean(options.background);
   if(background&&(!state.preferences.consent||state.preferences.engine!=="kokoro"))return;
   if(!background)stopSpeech();
   const consentAtStart=consentRevision;
   const controller=new AbortController();download=controller;backgroundDownload=background;
-  patch({modelPreparing:true,modelError:"",progress:0,...(!background?{phase:"downloading" as const,message:""}:{})});
+  patch({assetStatus:"downloading",modelPreparing:true,modelError:"",progress:0,...(!background?{phase:"downloading" as const,message:""}:{})});
   try {
-    await downloadModel(true,p=>patch({progress:p}),controller.signal);
+    await downloadModel(true,p=>patch({progress:Math.min(p,99)}),controller.signal);
     if(controller.signal.aborted)throw new DOMException("Cancelled","AbortError");
     // Completing an older model job must not stop a newer word's playback.
     if(!background&&consentRevision===consentAtStart){
@@ -151,15 +163,20 @@ export async function enableKokoro(options:{background?:boolean}={}) {
       try{localStorage.setItem(SPEECH_KEY,JSON.stringify(preferences));}catch{patch({modelError:"声音偏好暂未保存。"});}
     }
     patch({cached:true});
+    await downloadSpeechAssets(controller.signal);
+    patch({assetStatus:"ready",progress:100});return true;
   } catch(e) {
     const message=controller.signal.aborted?"已暂停下载，完整缓存文件会保留。":e instanceof Error?e.message:"模型下载失败，请重试。";
-    patch({modelError:message,...(!background?{message}: {})});
+    if(controller.signal.aborted)await refreshModelCache();
+    patch({assetStatus:typeof navigator!=="undefined"&&navigator.onLine===false?"offline":"error",modelError:message,...(!background?{message}: {})});
+    return controller.signal.aborted?undefined:false;
   } finally {
     download=undefined;backgroundDownload=false;
     patch({modelPreparing:false,...(state.phase==="downloading"?{phase:"idle" as const}:{})});
   }
 }
 export function cancelModelDownload() {
+  backgroundPaused=true;
   download?.abort();
 }
 let context: AudioContext | undefined;

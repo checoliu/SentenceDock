@@ -58,7 +58,7 @@ export function SpeechSettings() {
       <div className="speech-heading">
         <h2>自然英语发音</h2>
         <span className="status-pill">
-          {state.cached ? "模型已缓存" : "模型未下载"}
+          {state.assetStatus==="ready"?"朗读文件已就绪":state.assetStatus==="downloading"?"后台下载中":state.assetStatus==="offline"?"离线不可下载":state.assetStatus==="error"?"下载暂停或失败":state.cached?"模型已缓存":"模型未下载"}
         </span>
       </div>
       <div className="speech-controls">
@@ -142,7 +142,7 @@ export function SpeechSettings() {
             <button
               type="button"
               className="button secondary"
-              disabled={!consent}
+              disabled={!consent&&!prefs.consent}
               onClick={() => void enableKokoro()}
             >
               {state.cached ? "启用已缓存的 Kokoro" : "下载并启用 Kokoro"}
@@ -150,6 +150,10 @@ export function SpeechSettings() {
           )}
         </div>
       )}
+      {prefs.consent&&state.cached&&state.assetStatus&&state.assetStatus!=='ready'&&<div className="speech-download">
+        {state.modelPreparing?<><p role="status">正在准备朗读文件 {state.progress}%</p><button type="button" className="text-button" onClick={cancelModelDownload}>取消下载</button></>:<button type="button" className="text-button" onClick={()=>void enableKokoro()}>重新准备朗读文件</button>}
+      </div>}
+      {state.modelError&&<p role="alert" className="speech-notice">{state.modelError}</p>}
       <details className="speech-cache-settings">
         <DisclosureSummary>发音缓存与空闲准备</DisclosureSummary>
         <p>音频仅保存在本机独立缓存，不进入学习备份；关闭后清除持久音频。缓存可被浏览器回收。</p>
@@ -319,7 +323,7 @@ export function SpeechSettings() {
           {state.metrics.estimatedSignalMs!==undefined&&<> · 预计首个有效信号 {Math.round(state.metrics.estimatedSignalMs)} ms（非人耳测量；音频前段 {Math.round(state.metrics.firstSignalMs??0)} ms / 浏览器输出估计 {Math.round(state.metrics.outputLatencyMs??0)} ms / 跳过近静音 {Math.round(state.metrics.skippedLeadMs??0)} ms）</>}
         </p>
       )}
-      {state.message && (
+      {state.message && state.message!==state.modelError && (
         <p role="status" className="speech-notice">
           {state.message}
         </p>

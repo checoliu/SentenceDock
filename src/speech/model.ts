@@ -47,6 +47,7 @@ export async function downloadModel(
       completed += file.size;
       continue;
     }
+  if(typeof navigator!=="undefined"&&navigator.onLine===false)throw Error("当前离线，联网后自动继续准备朗读文件。");
     const response = await fetch(
       `https://huggingface.co/${MODEL_ID}/resolve/${MODEL_REVISION}/${file.path}`,
       {

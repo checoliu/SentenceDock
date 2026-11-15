@@ -1,3 +1,4 @@
+import {useStartupDownload} from './speech/use-startup-download';
 import {APP_VERSION} from './version';
 import{LearningActivity}from'./components/LearningActivity';
 import {OPEN_LEARNING_SOURCES,type LearningSourcesContext} from './learning-sources';
@@ -51,6 +52,7 @@ export default function App() {
   }, []);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [loading, setLoading] = useState(true);
+  useStartupDownload(!loading);
   // Session-only view state. Keep the original conditional mounts and audio cleanup.
   const readingPositions=useRef(new Map<string,number>());
   const readingPositionKey=readingTab==="articles"?"article:"+(current?.id??"empty"):readingTab;
@@ -92,7 +94,7 @@ export default function App() {
     })().finally(()=>collectingSentences.current.delete(key));collectingSentences.current.set(key,job);return job;
   }
 
-  const historyActions:HistoryActions={rows:history,draftText:draftFragment,onSplit:id=>{const ok=historyModel.current.split(id);refreshHistory();return ok;},onMerge:ids=>{const ok=historyModel.current.merge(ids);refreshHistory();return ok;},onGroup:(ids,group)=>{historyModel.current.group(ids,group);refreshHistory();},onUndo:()=>{const ok=historyModel.current.undo();refreshHistory();return ok;},onBoundary:()=>{historyModel.current.flush("scene");refreshHistory();},selectedId:historyId,onPick:id=>{setHistoryId(id);setSelection(null);},onEdit:(id,text)=>{historyModel.current.edit(id,text);setHistory(historyModel.current.list());},onDelete:id=>{historyModel.current.remove(id);setHistory(historyModel.current.list());if(historyId===id)setHistoryId(null);},onClear:()=>{historyModel.current.clear();setHistory([]);setDraftFragment("");setHistoryId(null);},onSave:collectSentence,onSelect:setSelection};
+  const historyActions:HistoryActions={capacity:historyModel.current.capacity(),rows:history,draftText:draftFragment,onSplit:id=>{const ok=historyModel.current.split(id);refreshHistory();return ok;},onMerge:ids=>{const ok=historyModel.current.merge(ids);refreshHistory();return ok;},onGroup:(ids,group)=>{historyModel.current.group(ids,group);refreshHistory();},onUndo:()=>{const ok=historyModel.current.undo();refreshHistory();return ok;},onBoundary:()=>{historyModel.current.flush("scene");refreshHistory();},selectedId:historyId,onPick:id=>{setHistoryId(id);setSelection(null);},onEdit:(id,text)=>{historyModel.current.edit(id,text);setHistory(historyModel.current.list());},onDelete:id=>{historyModel.current.remove(id);setHistory(historyModel.current.list());if(historyId===id)setHistoryId(null);},onClear:()=>{historyModel.current.clear();setHistory([]);setDraftFragment("");setHistoryId(null);},onSave:collectSentence,onSelect:setSelection};
   async function load() {
     const [w, d] = await Promise.all([
       learningStore.getWords(),

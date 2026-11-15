@@ -171,3 +171,12 @@
 .mini-word-card .mini-candidates ul{list-style:none;padding:0;margin:8px 0}
 .mini-word-card .mini-candidates li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px;font-size:16px;font-weight:400;overflow-wrap:anywhere}
 .mini-word-card .mini-candidates .pos-badge{padding:0;white-space:nowrap;word-break:normal}
+
+/* Local feedback follows the existing quiet disclosure pattern. */
+.word-feedback{margin-block:20px;font-size:14px;font-weight:400;}
+.word-feedback>label:not(.feedback-sentence){display:block;margin-block:12px 6px;}
+.word-feedback select,.word-feedback textarea{width:100%;min-width:0;box-sizing:border-box;}
+.word-feedback .feedback-sentence{display:flex;align-items:flex-start;gap:8px;margin-block:12px;}
+.word-feedback .feedback-sentence input{width:auto;flex:none;margin-top:3px;}
+.feedback-selected-sentence{overflow-wrap:anywhere;font-family:Georgia,serif;line-height:1.6;}
+.feedback-settings{margin-bottom:24px;}

@@ -1,3 +1,4 @@
+import {FeedbackSettings} from './WordFeedback';
 import {SourcesSettings} from './SourcesSettings';
 import type {LearningSourcesContext} from '../learning-sources';
 import {DisclosureSummary} from './DisclosureSummary';
@@ -69,6 +70,7 @@ export function DataSettings({
           <h1>数据与设置</h1>
         </div>
       </div>
+      <FeedbackSettings />
       <SpeechSettings />
       <LocalAISettings/>
       <SourcesSettings context={sourceContext}/>

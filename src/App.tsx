@@ -1,3 +1,4 @@
+import {APP_VERSION} from './version';
 import{LearningActivity}from'./components/LearningActivity';
 import {OPEN_LEARNING_SOURCES,type LearningSourcesContext} from './learning-sources';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -253,7 +254,7 @@ export default function App() {
             <span>数据与设置</span>
           </button>
           <div className="sidebar-version">
-            <i /> 本地优先 <span>V0.3.56</span>
+            <i /> 本地优先 <span>V{APP_VERSION}</span>
           </div>
         </div>
       </aside>

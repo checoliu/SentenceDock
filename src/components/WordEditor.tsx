@@ -1,3 +1,4 @@
+import {WordFeedback} from './WordFeedback';
 import {canMatchContext} from '../contextual-match';
 import {displayRows} from '../meaning-display';
 import {LocalSpeechPreparation} from './LocalSpeechPreparation';
@@ -222,6 +223,7 @@ export function WordEditor({
           <blockquote>{tokenize(primaryExample.text).map((token,i)=>token.word&&normalizeWord(token.text)===normalizeWord(selection.word)?<mark key={i}>{token.text}</mark>:token.text)}</blockquote>
           {primaryExample.translation&&<p lang="zh">{primaryExample.translation}</p>}
         </details>}
+        <WordFeedback sentence={selection.sentence} context={{word:selection.word,lemma:verifiedLemma??lemma,contextStatus:model.contextSelection?.status??'unavailable',...(model.manual?{manualMeaning:model.manual}:{}),meanings:primaryGroups.flatMap(group=>displayRows(group.concepts).map(concept=>({pos:group.pos,senseId:concept.id,chinese:concept.text,...(concept.definition?{english:concept.definition}:{}),sources:concept.senses.filter(s=>s.sourceIdentity).map(s=>({identity:s.sourceIdentity!,sourceId:s.sourceId??'',...(s.sourceRecord?{sourceRecord:s.sourceRecord}:{}),...(s.sourceSynset?{sourceSynset:s.sourceSynset}:{}),...(s.sourceLicense?{license:s.sourceLicense}:{})}))})))}}/>
         <details className="more-learning"><DisclosureSummary>更多学习</DisclosureSummary>
           {model.grammarNotes.length>0&&<details className="knowledge-section"><DisclosureSummary>语法与用法</DisclosureSummary><ul>{model.grammarNotes.map(note=><li key={note}>{note}</li>)}</ul></details>}
           <div className="more-learning-content">

@@ -105,10 +105,12 @@ export function boundedSyntax(word:string,prefix:string,suffix:string,forms:{roo
  const last=before.at(-1);
  if(last&&be.has(last)&&!form('participle')){
   let subject=before.slice(0,-1);if(modals.has(subject.at(-1)??''))subject=subject.slice(0,-1);
-  const tail=after[0];if(nounPhrase(subject,true)&&(!tail||preps.has(tail)||['when','while','that'].includes(tail)))return proof('adj','copular-predicate');
+  const politeCopular=last==='be'&&subject.length===1&&subject[0]==='please'&&(bits&A)!==0&&!/[;:\n]/.test(suffix);
+  const tail=after[0];if((nounPhrase(subject,true)||politeCopular)&&(!tail||preps.has(tail)||['when','while','that'].includes(tail)))return proof('adj',politeCopular?'polite-copular-adjective':'copular-predicate');
  }
  // A bare command needs its object; bare fragments remain untouched.
- if((!before.length||before.length===1&&before[0]==='please'&&!/[;:\n]/.test(suffix))&&((bits&BASE)!==0||forms.length===0)&&verbRemainder(after)&&after.length>0&&(determiners.has(after[0])||objects.has(after[0])||atom(after[0]))&&!modals.has(key))return proof('verb',before.length?'polite-object-command':'bare-object-command');
+ const negativeCommand=['do not','please do not'].includes(before.join(' '))&&!/[;:\n]/.test(suffix);
+ if((!before.length||before.length===1&&before[0]==='please'&&!/[;:\n]/.test(suffix)||negativeCommand)&&((bits&BASE)!==0||forms.length===0)&&verbRemainder(after)&&after.length>0&&(determiners.has(after[0])||objects.has(after[0])||atom(after[0]))&&!modals.has(key))return proof('verb',negativeCommand?'negative-object-command':before.length?'polite-object-command':'bare-object-command');
  // Only explicitly attested finite forms may follow a lexical NP subject.
  if(nounPhrase(before,true)&&verbRemainder(after)&&((bits&(PAST|THIRD))!==0||form('past')||form('third-person')))return proof('verb','attested-finite-NP-predicate');
  return undefined;

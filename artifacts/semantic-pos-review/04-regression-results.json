@@ -1,0 +1,133 @@
+{
+  "baseline": "7dadab8a0805b53484768730edb03687ab4ab807",
+  "originalA27": {
+    "alreadyResolvedBeforeTask": 2,
+    "unresolvedBeforeTask": 25,
+    "repairedThisTask": 2,
+    "unresolvedAfterTask": 23,
+    "rootsAll27": {
+      "A2": 22,
+      "A4": 5
+    },
+    "rootsRemaining23": {
+      "A2": 18,
+      "A4": 5
+    },
+    "A4Evidence": "Name/common-word collision pending source-aware review; not all independently established semantic errors."
+  },
+  "referenceReview": {
+    "count": 7,
+    "labelChanges": 0,
+    "status": "DEVELOPER_PROVISIONAL / NEEDS_HUMAN_REVIEW",
+    "lexicalAdequacyIsNotStrictSourceEquivalence": true
+  },
+  "frozenD84": {
+    "firstConceptsChanged": 0,
+    "rawSourceOrIPAFactsChanged": 0,
+    "confirmedFineSenseChanges": 0,
+    "note": "hold breath only gains a grammar-supported candidate state, not a new fine sense."
+  },
+  "contextRegression": {
+    "cases": 619,
+    "firstChanges": 2,
+    "invariantChanges": 0,
+    "newConfirmed": 0,
+    "existingConfirmedPreserved": true
+  },
+  "developer279": {
+    "POSBefore": {
+      "match": 252,
+      "mismatch": 27
+    },
+    "POSAfter": {
+      "match": 254,
+      "mismatch": 25
+    },
+    "firstBefore": {
+      "suitable": 160,
+      "unsuitable": 118,
+      "pending": 1
+    },
+    "firstAfter": {
+      "suitable": 162,
+      "unsuitable": 116,
+      "pending": 1
+    },
+    "runtimeBefore": {
+      "candidate": 147,
+      "insufficientEvidence": 131,
+      "confirmed": 1
+    },
+    "runtimeAfter": {
+      "candidate": 150,
+      "insufficientEvidence": 128,
+      "confirmed": 1
+    },
+    "warning": "Runtime candidate is not semantically reviewed reasonable candidate; no new expert audit or independent generalization certification. Original gold/reviewer labels unchanged.",
+    "otherPOSMismatchesOutsideOriginalA": [
+      "over",
+      "stretch"
+    ]
+  },
+  "tests": {
+    "redFailed": 4,
+    "redPassed": 26,
+    "targetedAfter": 40,
+    "fullPassed": 1417,
+    "fullFailed": 0,
+    "files": 151,
+    "typescript": "PASS main+speech",
+    "build": "PASS with existing chunk warning"
+  },
+  "browser": {
+    "errors": [],
+    "external": [],
+    "rows": [
+      {
+        "phase": "before",
+        "word": "drop",
+        "first": "小滴；液滴；滴；珠",
+        "definitions": "中文释义\n词典常见义 · 当前句义尚未确定\nn.\n小滴；液滴；滴；珠\n点滴\n滴\nv.\n掉；落下\n垂落；掉；掉下；掉落；落下\n下跌；贬值\n下沉；倒下；沉；降低\n下降；使下降\n停工；停止做；停止工作；停止执行；歇工\n丢\n其他常见义与搭配"
+      },
+      {
+        "phase": "before",
+        "word": "patient",
+        "first": "患者；病人；病患",
+        "definitions": "中文释义\n词典常见义 · 当前句义尚未确定\nn.\n患者；病人；病患\n患者，接受治疗的人或动物\n接受者，受影响者\nadj.\n容忍的；忍耐的；有耐性的；能容忍的\n有耐心的\n耐心的，坚持的，持之以恒的\n其他常见义与搭配\n少见及专门义"
+      },
+      {
+        "phase": "after",
+        "word": "drop",
+        "first": "掉；落下",
+        "definitions": "中文释义\n词典常见义 · 当前句义尚未确定\nv.\n掉；落下\n垂落；掉；掉下；掉落；落下\n下跌；贬值\n下沉；倒下；沉；降低\n下降；使下降\n停工；停止做；停止工作；停止执行；歇工\n丢\nn.\n小滴；液滴；滴；珠\n点滴\n滴\n其他常见义与搭配"
+      },
+      {
+        "phase": "after",
+        "word": "patient",
+        "first": "容忍的；忍耐的；有耐性的；能容忍的",
+        "definitions": "中文释义\n词典常见义 · 当前句义尚未确定\nadj.\n容忍的；忍耐的；有耐性的；能容忍的\n有耐心的\n耐心的，坚持的，持之以恒的\nn.\n患者；病人；病患\n患者，接受治疗的人或动物\n接受者，受影响者\n其他常见义与搭配\n少见及专门义"
+      }
+    ],
+    "pass": true
+  },
+  "viewports": [
+    320,
+    390,
+    768,
+    1100,
+    1440
+  ],
+  "servicesClosed": {
+    "before": 55225,
+    "after": 55226
+  },
+  "notExecuted": [
+    "full lexicon scan",
+    "full181979 sentence census",
+    "OCR image benchmark",
+    "Kokoro44PCM regeneration",
+    "browser200%",
+    "unrelated performance benchmarks"
+  ],
+  "originalAuditAndFourUploadFiles": "read only; preserved"
+}

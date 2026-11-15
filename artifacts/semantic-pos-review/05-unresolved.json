@@ -1,0 +1,564 @@
+{
+  "originalA27Remaining": 23,
+  "unresolvedCases": [
+    {
+      "caseId": "d0bf51047187b35b8bc8fea86f5f1563d33cc65229dae046e0c5a00b0077c35a",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "20699",
+      "sentence": "Even with her eyes closed, the trained pianist can identify that chord.",
+      "targetWord": "can",
+      "lemma": [],
+      "expectedPOS": [
+        "verb"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "听头；罐头；马口铁器",
+      "afterMeaning": "听头；罐头；马口铁器",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Fronted Even with phrase prevents a bounded subject/modal frame; no permission/ability fine sense selected.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"5853970a6c07945ab69a5bf9082696e9f6a5891152678e7b3e0f9b644fa7db06\", \"8181c8cb08b2899a855a55a1709846f81cff1f1855727f6f6da1fbd3006e92fa\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:can:noun:1\", \"sourceSynset\": null, \"pos\": \"noun\", \"sourceSense\": \"airtight sealed metal container for food or drink or paint etc.\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}, {\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"02946921-n\", \"pos\": \"noun\", \"sourceSense\": \"airtight sealed metal container for food or drink or paint etc.\", \"license\": \"WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "6c659042cd1ac16c4d81e41b62931164ae97ef36854fcfedb5869e33f5b36cfe",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "31031",
+      "sentence": "After reviewing the complaints, the panel described his conduct toward junior staff as unacceptable.",
+      "targetWord": "conduct",
+      "lemma": [],
+      "expectedPOS": [
+        "noun"
+      ],
+      "beforePOS": "verb",
+      "afterPOS": "verb",
+      "beforeMeaning": "处理；对付；管理",
+      "afterMeaning": "处理；对付；管理",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Nominal head before toward lacks the existing right-boundary proof.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"a1c0d03a3543c505ec35b7c12b19f33a670f086544abb6f0e4030d8519a727c5\", \"a3562d844a4c28ef6d5f20426ff9904b6d581d5bc235b4e4ea45407e708677a4\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"02445509-v\", \"pos\": \"verb\", \"sourceSense\": \"direct the course of; manage or control\", \"license\": \"WordNet-COW-and-PWN3\"}, {\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:conduct:verb:1\", \"sourceSynset\": null, \"pos\": \"verb\", \"sourceSense\": \"direct the course of; manage or control\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "83d211f3522bbd469045668550eac7701d9bd21c67ba20a8f8920746e3140080",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "36312",
+      "sentence": "The ammeter showed a steady current through the copper wire.",
+      "targetWord": "current",
+      "lemma": [],
+      "expectedPOS": [
+        "noun"
+      ],
+      "beforePOS": "adj",
+      "afterPOS": "adj",
+      "beforeMeaning": "当前的；最近的",
+      "afterMeaning": "当前的；最近的",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Nominal head before through is outside the existing nominal-boundary whitelist.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"8f87f6d7764d8b0e81d0c4c96e49218bf47f590366c38c72cae246240ef353d2\", \"ed82da8dc1218ad9513ced8373082718f71ced384f8111c7125a16abbd2cbe89\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:current:adj:1\", \"sourceSynset\": null, \"pos\": \"adj\", \"sourceSense\": \"occurring in or belonging to the present time\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}, {\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"00666058-a\", \"pos\": \"adj\", \"sourceSense\": \"occurring in or belonging to the present time\", \"license\": \"WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "b91ab33dd5d0a67d13ff71f177982e4e2511ec23ad1f01e7a1a61cba4e0cac4c",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "44437",
+      "sentence": "The mechanic lowered the engine down slowly until it rested on the support.",
+      "targetWord": "down",
+      "lemma": [],
+      "expectedPOS": [
+        "adv"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "绵毛",
+      "afterMeaning": "绵毛",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Adverbial use after an object is not recognized by the bounded POS sketch.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"be2cd078c31c198aa70443aee25e069e60c3a8540138443878b77e89ab442179\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\", \"sourceRecord\": null, \"sourceSynset\": null, \"pos\": \"noun\", \"sourceSense\": null, \"license\": \"CC-BY-SA-4.0\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "08cdda65856a386787af9c5d41a8ee7cee5dcb66abe4a17a819b1fa2cb5506b2",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "56310",
+      "sentence": "Despite repeated pressure from the buyers, her decision to keep the farm remained firm.",
+      "targetWord": "firm",
+      "lemma": [],
+      "expectedPOS": [
+        "adj"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "事务所；企业；商号；商行",
+      "afterMeaning": "事务所；企业；商号；商行",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Long subject with to-clause and remained copula is outside the bounded copular shape.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"198c46d943507aeaed10632c98eade13200e92cba1270fc15d574ed4a2d7cfb2\", \"03be177654c96588e28cd9a02730f4943c67fca9568360b8091a64c180e7b762\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"08059870-n\", \"pos\": \"noun\", \"sourceSense\": \"the members of a business organization that owns or operates one or more establishments\", \"license\": \"WordNet-COW-and-PWN3\"}, {\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:firm:noun:1\", \"sourceSynset\": null, \"pos\": \"noun\", \"sourceSense\": \"the members of a business organization that owns or operates one or more establishments\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "f179ec5e304702db19ac0ccd53c9f454e1fa3a0af1b71a8650546302f7522d7b",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "64374",
+      "sentence": "Grace fixed the squeaky hinge before lunch.",
+      "targetWord": "Grace",
+      "lemma": [],
+      "expectedPOS": [
+        "name"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "赦免",
+      "afterMeaning": "赦免",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A4",
+      "rootEvidence": "Proper-name/common-word collision in case-insensitive lookup; name/month/core-tier ambiguity retained.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "NEEDS_HUMAN_REVIEW",
+      "sourceIdentity": "[\"13d1a74a6dd74e8cf6555a6b6383a418411649dceede3f7ae718cd79ace21811\", \"2a48c3be98e5965231c0aeadf5485a2afd5453564aecbf7e8e9f5ba06337fa2b\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:grace:noun:1\", \"sourceSynset\": null, \"pos\": \"noun\", \"sourceSense\": \"(Christian theology) a state of sanctification by God; the state of one who is under such divine influence\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}, {\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"14458181-n\", \"pos\": \"noun\", \"sourceSense\": \"(Christian theology) a state of sanctification by God; the state of one who is under such divine influence\", \"license\": \"WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "c05d30d29677727feb13cd49a9f519c7d3a46fc04c1e4cdc6c371cc5de36d6d2",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "82742",
+      "sentence": "Have you lost weight? You look ten pounds lighter!",
+      "targetWord": "lighter",
+      "lemma": [
+        {
+          "root": "light",
+          "pos": "adj",
+          "tags": [
+            "comparative"
+          ]
+        }
+      ],
+      "expectedPOS": [
+        "adj"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "打火机",
+      "afterMeaning": "打火机",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Multi-sentence and measured comparative frame are deliberately outside the bounded sketch.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"94594a0e5996fe8af89b2df5ffad0319a88e0fb8274fa733cbf9f518f5982ff3\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:lighter:noun:1\", \"sourceSynset\": null, \"pos\": \"noun\", \"sourceSense\": \"A device used to light things, especially a reusable handheld device for creating fire to light cigarettes.\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "968afd1b6774c9bf2d167607d122879c7c393b9a30df7d0a2b68a4a19e426605",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "88024",
+      "sentence": "The suspect's fingerprints don't match those on the gun",
+      "targetWord": "match",
+      "lemma": [],
+      "expectedPOS": [
+        "verb"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "火柴",
+      "afterMeaning": "火柴",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Plural base-form predicate or contracted negation needs stronger clause structure than current finite-form sketch.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"3db99c7b23ef0898be07b996b90c5be6f156985e92f4441458a679e148cc8f4a\", \"9dc9abc519ec1f717704e415c462e86332008948eb8c96afb28aca1e931d5a2e\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:match:noun:1\", \"sourceSynset\": null, \"pos\": \"noun\", \"sourceSense\": \"lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}, {\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"03728437-n\", \"pos\": \"noun\", \"sourceSense\": \"lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction\", \"license\": \"WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "df236fb226575dc1f9651ec7601402be44c7005918cfe8581e8907435db9bd9f",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "88032",
+      "sentence": "These two fabric samples match in both texture and colour.",
+      "targetWord": "match",
+      "lemma": [],
+      "expectedPOS": [
+        "verb"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "火柴",
+      "afterMeaning": "火柴",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Plural base-form predicate or contracted negation needs stronger clause structure than current finite-form sketch.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"3db99c7b23ef0898be07b996b90c5be6f156985e92f4441458a679e148cc8f4a\", \"9dc9abc519ec1f717704e415c462e86332008948eb8c96afb28aca1e931d5a2e\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:match:noun:1\", \"sourceSynset\": null, \"pos\": \"noun\", \"sourceSense\": \"lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}, {\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"03728437-n\", \"pos\": \"noun\", \"sourceSense\": \"lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction\", \"license\": \"WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "61f6388f872d426771576627292cc6cfd23dd6145f58c92c748c72bdde31547e",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "88442",
+      "sentence": "May has already signed the guest book at the reception desk.",
+      "targetWord": "May",
+      "lemma": [],
+      "expectedPOS": [
+        "name"
+      ],
+      "beforePOS": "verb",
+      "afterPOS": "verb",
+      "beforeMeaning": "可以",
+      "afterMeaning": "可以",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A4",
+      "rootEvidence": "Proper-name/common-word collision in case-insensitive lookup; name/month/core-tier ambiguity retained.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "NEEDS_HUMAN_REVIEW",
+      "sourceIdentity": "[\"279dea77611ccaa1ed8c3a4aec0d06f691019ff4594e92e413da9d0acc717d58\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:may:verb:1\", \"sourceSynset\": null, \"pos\": \"verb\", \"sourceSense\": \"To have permission to, be allowed. Used in granting permission and in questions to make polite requests.\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "c871dc8f5023c00a36b493ad78bab56fafea2bf277e2eb05ab384df1d0feea3d",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "88444",
+      "sentence": "Our class meets again in May, after the spring examinations.",
+      "targetWord": "May",
+      "lemma": [],
+      "expectedPOS": [
+        "name",
+        "noun"
+      ],
+      "beforePOS": "verb",
+      "afterPOS": "verb",
+      "beforeMeaning": "可以",
+      "afterMeaning": "可以",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A4",
+      "rootEvidence": "Proper-name/common-word collision in case-insensitive lookup; name/month/core-tier ambiguity retained.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "NEEDS_HUMAN_REVIEW",
+      "sourceIdentity": "[\"279dea77611ccaa1ed8c3a4aec0d06f691019ff4594e92e413da9d0acc717d58\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:may:verb:1\", \"sourceSynset\": null, \"pos\": \"verb\", \"sourceSense\": \"To have permission to, be allowed. Used in granting permission and in questions to make polite requests.\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "e7c47a108dc22db4b4e08969c73d31e3d11866cb895dc4929f6d1574bdf384c5",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "88446",
+      "sentence": "May lent her neighbor a folding chair for the street party.",
+      "targetWord": "May",
+      "lemma": [],
+      "expectedPOS": [
+        "name"
+      ],
+      "beforePOS": "verb",
+      "afterPOS": "verb",
+      "beforeMeaning": "可以",
+      "afterMeaning": "可以",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A4",
+      "rootEvidence": "Proper-name/common-word collision in case-insensitive lookup; name/month/core-tier ambiguity retained.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "NEEDS_HUMAN_REVIEW",
+      "sourceIdentity": "[\"279dea77611ccaa1ed8c3a4aec0d06f691019ff4594e92e413da9d0acc717d58\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:may:verb:1\", \"sourceSynset\": null, \"pos\": \"verb\", \"sourceSense\": \"To have permission to, be allowed. Used in granting permission and in questions to make polite requests.\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "1106a7396d7187aa3fd8bbe5820c2d5a85f89d58123a1abdbfabcb5b51b78039",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "127072",
+      "sentence": "The cargo ship waited outside the port until a berth became available.",
+      "targetWord": "port",
+      "lemma": [],
+      "expectedPOS": [
+        "noun"
+      ],
+      "beforePOS": "adj",
+      "afterPOS": "adj",
+      "beforeMeaning": "左舷的, 左舷方向的",
+      "afterMeaning": "左舷的, 左舷方向的",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Nominal head before until-clause lacks a bounded right-boundary proof.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"9b6703b0df70e26848f06e6804453b73c643457538e011ca478ed1e41f7f5a09\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:port:adj:1\", \"sourceSynset\": null, \"pos\": \"adj\", \"sourceSense\": \"located on the left side of a ship or aircraft\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "d446f5224312c58bd70b0d6c8a82a15d1821df313edd42c4d53ab22bfbd31154",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "141296",
+      "sentence": "The guard found one unused round of ammunition beneath the firing bench.",
+      "targetWord": "round",
+      "lemma": [],
+      "expectedPOS": [
+        "noun"
+      ],
+      "beforePOS": "verb",
+      "afterPOS": "verb",
+      "beforeMeaning": "取整, 四舍五入",
+      "afterMeaning": "取整, 四舍五入",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "One as a nominal quantifier is not an article head selector in the current frame.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"84d105a7ed3939ec9b341e5490a22147718aba7e66bd14573313bfb4a3a50cd6\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:round:verb:1\", \"sourceSynset\": null, \"pos\": \"verb\", \"sourceSense\": \"To approximate (a number, especially a decimal number) by the closest whole number, or some other close number, especially a whole number of hundreds, thousands, etc.; see also round down, round up.\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "f2eb154dcb582a7d3bffc596dcba0d472b00f4ebbd5233b3b16a32246c805a56",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "146913",
+      "sentence": "Use a sharp knife to cut the rope cleanly.",
+      "targetWord": "sharp",
+      "lemma": [],
+      "expectedPOS": [
+        "adj"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "升号",
+      "afterMeaning": "升号",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Attributive adjective before an explicit noun head lacks a bounded proof.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"9fe60a5d3bbece4a28b2f868ba74fab791538104593923f8b06bf0b1435508e2\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://kaikki.org/dictionary/English/meaning/s/sh/sharp.jsonl\", \"sourceRecord\": \"802d11c8c82e03468936\", \"sourceSynset\": null, \"pos\": \"noun\", \"sourceSense\": \"sign for a sharp note on the staff\", \"license\": \"CC-BY-SA-4.0\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "95a92547af4b041ed92a6d49cc65266a2ccf3b3f66bdf8a78f7a8c3ba1069563",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "149170",
+      "sentence": "Since the hillside road is blocked, the delivery van must use the riverside bridge.",
+      "targetWord": "since",
+      "lemma": [],
+      "expectedPOS": [
+        "conj"
+      ],
+      "beforePOS": "prep",
+      "afterPOS": "prep",
+      "beforeMeaning": "自从",
+      "afterMeaning": "自从",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Initial finite subordinate clause lacks a conjunction POS proof; no temporal/causal sense chosen.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"be79af9b290d8528c10f2527b412e7775b06c01eedfbe2a368b0710fd4380101\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\", \"sourceRecord\": null, \"sourceSynset\": null, \"pos\": \"prep\", \"sourceSense\": null, \"license\": \"CC-BY-SA-4.0\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "d5f123ba4d98c248d73d845a960cdc43b2d93ed57d3d483d0f11070436a7730c",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "149173",
+      "sentence": "Since the bridge is unsafe, the bus will use another route.",
+      "targetWord": "Since",
+      "lemma": [],
+      "expectedPOS": [
+        "conj"
+      ],
+      "beforePOS": "prep",
+      "afterPOS": "prep",
+      "beforeMeaning": "自从",
+      "afterMeaning": "自从",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Initial finite subordinate clause lacks a conjunction POS proof; no temporal/causal sense chosen.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"be79af9b290d8528c10f2527b412e7775b06c01eedfbe2a368b0710fd4380101\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\", \"sourceRecord\": null, \"sourceSynset\": null, \"pos\": \"prep\", \"sourceSense\": null, \"license\": \"CC-BY-SA-4.0\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "cdb6e94082826884edc07ac1555c113ae342c83cace318b51863ec6c0584aca6",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "153000",
+      "sentence": "After the puncture, we fitted the spare that was stored beneath the van.",
+      "targetWord": "spare",
+      "lemma": [],
+      "expectedPOS": [
+        "noun"
+      ],
+      "beforePOS": "verb",
+      "afterPOS": "verb",
+      "beforeMeaning": "避免伤害",
+      "afterMeaning": "避免伤害",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Nominal head followed by a relative clause lacks right-boundary support.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"751341e8d1654d150925d28b8a992f71eebb3e7b9e770520a42a00b9c7f7ceac\", \"48eaf056410a45e7ce47c9d0b1835fac309a4fb1c68cdae8879371f180f56f7e\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:spare:verb:1\", \"sourceSynset\": null, \"pos\": \"verb\", \"sourceSense\": \"refrain from harming\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}, {\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"02464583-v\", \"pos\": \"verb\", \"sourceSense\": \"refrain from harming\", \"license\": \"WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "6dae13ea2ab0b9e6cb41973a51b9f28af343246fa54de704efa04f99de1d4a7a",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "156745",
+      "sentence": "The queue is still moving, although the entrance is nearly closed.",
+      "targetWord": "still",
+      "lemma": [],
+      "expectedPOS": [
+        "adv"
+      ],
+      "beforePOS": "adj",
+      "afterPOS": "adj",
+      "beforeMeaning": "一动不动的；不动的；不活动的；平静的；静止的",
+      "afterMeaning": "一动不动的；不动的；不活动的；平静的；静止的",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Adverb before a progressive predicate is outside implemented POS slots.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"9b5d4b11d31ce01d99bd1f420d321e7ef367e20def7e0ab4111b6ad23ac5452c\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"01564315-a\", \"pos\": \"adj\", \"sourceSense\": \"not in physical motion\", \"license\": \"WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "ecec9283b37a60a1e8216b627213c9d0a3bd17720b82c153a110343f8353ef02",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "173753",
+      "sentence": "She refused to be used as unpaid labour by the promoter.",
+      "targetWord": "used",
+      "lemma": [
+        {
+          "root": "use",
+          "pos": "verb",
+          "tags": [
+            "past"
+          ]
+        },
+        {
+          "root": "use",
+          "pos": "verb",
+          "tags": [
+            "past",
+            "participle"
+          ]
+        }
+      ],
+      "expectedPOS": [
+        "verb"
+      ],
+      "beforePOS": "adj",
+      "afterPOS": "adj",
+      "beforeMeaning": "使用的；应用的",
+      "afterMeaning": "使用的；应用的",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Embedded infinitival passive with participial ambiguity is not licensed by current proof.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"97ad7cc772988896e35577fd96bf2984df06d472564e6839a9356980945c8ec4\", \"cf9447fd011f4e044696e801059fe6040d2b272c033b9c894601148812cd157f\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:used:adj:1\", \"sourceSynset\": null, \"pos\": \"adj\", \"sourceSense\": \"employed in accomplishing something\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}, {\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"02494923-a\", \"pos\": \"adj\", \"sourceSense\": \"employed in accomplishing something\", \"license\": \"WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "2be6797ed5937e8e35d973c1b2a14bc10689862e2b581f909e309373c3667a7b",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "178349",
+      "sentence": "While the adhesive was drying, the restorer catalogued the remaining fragments.",
+      "targetWord": "While",
+      "lemma": [],
+      "expectedPOS": [
+        "conj"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "一下；一会儿；一段时间",
+      "afterMeaning": "一下；一会儿；一段时间",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Initial subordinate clause lacks a conjunction POS proof.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"32540ee88bde6dac9b1bbca3fce472fc33eefa29e7a56b5517132e58cfb40b1c\", \"9965a0d3489c627b3b823b031c8bf996dd8b3acb70685cee03c5a2454d5b37e6\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:while:noun:1\", \"sourceSynset\": null, \"pos\": \"noun\", \"sourceSense\": \"a period of indeterminate length (usually short) marked by some action or condition\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}, {\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"15246353-n\", \"pos\": \"noun\", \"sourceSense\": \"a period of indeterminate length (usually short) marked by some action or condition\", \"license\": \"WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "14d629bbc6a820fd070c5fd880a45b7d8595d6bd77a208bd99fadc31c07f8427",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "179166",
+      "sentence": "Will checked the luggage tags at the ferry terminal.",
+      "targetWord": "Will",
+      "lemma": [],
+      "expectedPOS": [
+        "name"
+      ],
+      "beforePOS": "verb",
+      "afterPOS": "verb",
+      "beforeMeaning": "将会",
+      "afterMeaning": "将会",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A4",
+      "rootEvidence": "Proper-name/common-word collision in case-insensitive lookup; name/month/core-tier ambiguity retained.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "NEEDS_HUMAN_REVIEW",
+      "sourceIdentity": "[\"28216b6ab64ca875e4199393fbccb117012848fa2084e3cdb87912495fc47bb7\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\", \"sourceRecord\": null, \"sourceSynset\": null, \"pos\": \"verb\", \"sourceSense\": null, \"license\": \"CC-BY-SA-4.0\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "d3e134121d74a02eeaf1c287fa8aa2858250c79be0bcebe55e4c98b162490e7a",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "181511",
+      "sentence": "These mature trees yield several baskets of apples each autumn.",
+      "targetWord": "yield",
+      "lemma": [],
+      "expectedPOS": [
+        "verb"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "付款，支付",
+      "afterMeaning": "付款，支付",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Plural lexical NP plus present base-form predicate is not a verified finite-form slot.",
+      "status": "UNRESOLVED",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"e981abfb03d543241d7c8c11b54d460b4a2cfb4a8ebe382ad8e48e67132f8f00\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\", \"sourceRecord\": null, \"sourceSynset\": null, \"pos\": \"noun\", \"sourceSense\": null, \"license\": \"CC-BY-SA-4.0\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    }
+  ],
+  "frozenDFineSenseCount": 84,
+  "all84FirstConceptsUnchanged": true,
+  "referenceReviewCount": 7,
+  "referenceLabelsChanged": 0,
+  "policy": "No new same-POS sense-selection rules; unresolved proper-name cases require evidence, not capitalization alone."
+}

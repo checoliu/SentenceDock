@@ -1,0 +1,159 @@
+{
+  "baseline": "7dadab8a0805b53484768730edb03687ab4ab807",
+  "mechanisms": [
+    "Bounded do not / please do not object commands, existing base-form and object requirements",
+    "Please be + attested non-participial adjective, existing complement boundary"
+  ],
+  "rootCountsAll27": {
+    "A2": 22,
+    "A4": 5
+  },
+  "beforeUnresolved25": {
+    "A2": 20,
+    "A4": 5
+  },
+  "remaining23": {
+    "A2": 18,
+    "A4": 5
+  },
+  "previousRepairsNotRecounted": [
+    {
+      "caseId": "b278be3f4144cce4b7a81d04f848fdb2bb9522e91d11ba2cb4b18e7439f40597",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "2189",
+      "sentence": "Please address the parcel to the museum curator.",
+      "targetWord": "address",
+      "lemma": [],
+      "expectedPOS": [
+        "verb"
+      ],
+      "beforePOS": "verb",
+      "afterPOS": "verb",
+      "beforeMeaning": "写地址；寄至",
+      "afterMeaning": "写地址；寄至",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Previously repaired Please object-command prefix.",
+      "status": "RESOLVED_PREVIOUSLY",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"26f19ad057799ab454c9f96eb0d6cef3ca247c45cee694b5c8e387a40721785c\", \"eb359b30c882580aedcc2ad34469c6a162f767177fc3fddf67bf002591d30430\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:address:noun:1\", \"sourceSynset\": null, \"pos\": \"noun\", \"sourceSense\": \"(computer science) the code that identifies where a piece of information is stored\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}, {\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"06356515-n\", \"pos\": \"noun\", \"sourceSense\": \"(computer science) the code that identifies where a piece of information is stored\", \"license\": \"WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "100750df0cf69800a687d35a5763315dbf5a2b647709d06c96f2e1be7998dd40",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "15788",
+      "sentence": "Please book two window seats on the overnight coach before they sell out.",
+      "targetWord": "book",
+      "lemma": [],
+      "expectedPOS": [
+        "verb"
+      ],
+      "beforePOS": "verb",
+      "afterPOS": "verb",
+      "beforeMeaning": "登记, 预订, 控告",
+      "afterMeaning": "登记, 预订, 控告",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Previously repaired Please object-command prefix; fine Chinese group still mixed.",
+      "status": "RESOLVED_PREVIOUSLY",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"c62ffca34ee45eb23e2d0feb177f739dbc227c151704d69a7c9676cf45797121\", \"74d62676fd47a2d0f6cf9dea233ee88422511497bfcdac328502639f9c90b70c\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:book:noun:1\", \"sourceSynset\": null, \"pos\": \"noun\", \"sourceSense\": \"a written work or composition that has been published (printed on pages bound together)\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}, {\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"06410904-n\", \"pos\": \"noun\", \"sourceSense\": \"a written work or composition that has been published (printed on pages bound together)\", \"license\": \"WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    }
+  ],
+  "newPOSRepairs": [
+    {
+      "caseId": "6d30f1e8eee9b28a5bed50241a6ad085749f24880c1c665bcfed4909038ae505",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "45812",
+      "sentence": "Do not drop that glass bowl.",
+      "targetWord": "drop",
+      "lemma": [],
+      "expectedPOS": [
+        "verb"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "verb",
+      "beforeMeaning": "小滴；液滴；滴；珠",
+      "afterMeaning": "掉；落下",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Negative object-command prefix do not was not handled.",
+      "status": "REPAIRED_THIS_TASK",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"d8a6ceec58eea8808f0dd504db4b162f43de8aa92492c003edfbf44012de183d\", \"470271c75b6bc16c61868e698bc98975a955a0a21b6de7d55a5b5d57bcfead1b\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"13901585-n\", \"pos\": \"noun\", \"sourceSense\": \"a shape that is spherical and small\", \"license\": \"WordNet-COW-and-PWN3\"}, {\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:drop:noun:1\", \"sourceSynset\": null, \"pos\": \"noun\", \"sourceSense\": \"a shape that is spherical and small\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    },
+    {
+      "caseId": "3009f8227bf746849a33a9a4e1560e5c22aee384baf62243cd6afda21914b678",
+      "originalFile": "04-sentences.csv",
+      "originalRow": "122644",
+      "sentence": "Please be patient while the apprentice learns to thread the machine.",
+      "targetWord": "patient",
+      "lemma": [],
+      "expectedPOS": [
+        "adj"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "adj",
+      "beforeMeaning": "患者；病人；病患",
+      "afterMeaning": "容忍的；忍耐的；有耐性的；能容忍的",
+      "correctCandidatePOSExists": true,
+      "rootCategory": "A2",
+      "rootEvidence": "Please be copular adjective was not recognized.",
+      "status": "REPAIRED_THIS_TASK",
+      "evidenceStatus": "SOURCE_STRUCTURE_CHECKED_NOT_EXPERT_CERTIFIED",
+      "sourceIdentity": "[\"e419f41c79e21e371e8b41f31836481fafb40c833c59902e11522c3a72f3b262\", \"b9750d76063b92b33317fe60d555ffb265c060e16b1028094d64892297d98114\"]",
+      "sourceReferences": "[{\"sourceId\": \"https://github.com/DanielGregorini/koreader-dicts/releases\", \"sourceRecord\": \"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:patient:noun:1\", \"sourceSynset\": null, \"pos\": \"noun\", \"sourceSense\": \"a person who requires medical care\", \"license\": \"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\"}, {\"sourceId\": \"https://omwn.org/omw1.html\", \"sourceRecord\": null, \"sourceSynset\": \"10405694-n\", \"pos\": \"noun\", \"sourceSense\": \"a person who requires medical care\", \"license\": \"WordNet-COW-and-PWN3\"}]",
+      "referenceStatus": "Existing developer reference, unchanged"
+    }
+  ],
+  "firstChanges": [
+    {
+      "word": "patient",
+      "sentence": "Please be patient while the apprentice learns to thread the machine.",
+      "beforePOS": "noun",
+      "afterPOS": "adj",
+      "beforeMeaning": "患者；病人；病患",
+      "afterMeaning": "容忍的；忍耐的；有耐性的；能容忍的",
+      "afterEnglishDefinition": "enduring trying circumstances with even temper or characterized by such endurance",
+      "afterSenseMatched": false
+    },
+    {
+      "word": "drop",
+      "sentence": "Do not drop that glass bowl.",
+      "beforePOS": "noun",
+      "afterPOS": "verb",
+      "beforeMeaning": "小滴；液滴；滴；珠",
+      "afterMeaning": "掉；落下",
+      "afterEnglishDefinition": "let fall to the ground",
+      "afterSenseMatched": false
+    }
+  ],
+  "runtimeStateChanges": [
+    {
+      "word": "patient",
+      "sentence": "Please be patient while the apprentice learns to thread the machine.",
+      "before": "insufficientEvidence",
+      "after": "candidate"
+    },
+    {
+      "word": "drop",
+      "sentence": "Do not drop that glass bowl.",
+      "before": "insufficientEvidence",
+      "after": "candidate"
+    },
+    {
+      "word": "hold",
+      "sentence": "Do not hold your breath while lifting the box.",
+      "before": "insufficientEvidence",
+      "after": "candidate"
+    }
+  ],
+  "newConfirmed": 0,
+  "fineSenseRulesAdded": 0
+}

@@ -1,0 +1,1867 @@
+{
+  "baseline": "fb68f7ef06cbf527574a71b37a9772776d317179",
+  "productionSourceSHA256": "aa00311d9214a18aa55a0361504bc1422534f6f4556011b54b976624d3ef2017",
+  "mechanisms": [
+    {
+      "name": "句首有限主从句",
+      "effectiveAttempts": 2,
+      "result": "POS_ONLY",
+      "guards": "明确逗号边界；有限谓语及主语证据；不补写未知词形；不确认原因／时间细义",
+      "positiveExamples": [
+        "since the bridge is unsafe, the bus will use another route.",
+        "while the glue was drying, the worker waited."
+      ],
+      "negativeExamples": [
+        "since 1969",
+        "for a while",
+        "since the bridge, the driver left.",
+        "while the glue was drying."
+      ],
+      "fixedCases": 2
+    },
+    {
+      "name": "名词中心词介词／关系从句／数量边界",
+      "effectiveAttempts": 2,
+      "result": "POS_ONLY_SCOPE_NARROWED",
+      "guards": "限定词及来源修饰语；仅已验证介词边界；有 be/分词证据的关系从句；数量词不替代定语证据",
+      "positiveExamples": [
+        "his conduct toward junior staff",
+        "a steady current through the wire",
+        "the port until a berth became available",
+        "the spare that was stored",
+        "one round of ammunition"
+      ],
+      "negativeExamples": [
+        "a sharp knife",
+        "the current plan",
+        "the man left in a hurry",
+        "one unused round (metadata missing)"
+      ],
+      "rejectedFirstAttempt": "使用全部介词边界改变果酱 preserve 首义；收窄后此变化消除，未更改旧断言。",
+      "fixedCases": 4
+    },
+    {
+      "name": "复数主语／缩略否定的来源原形谓语",
+      "effectiveAttempts": 1,
+      "result": "POS_ONLY",
+      "guards": "已有 BASE 与主语名词／复数证据；宾语或补足语；所有格词根须有来源名词；不把匹配、收益名词都改为动词",
+      "positiveExamples": [
+        "samples match in both texture and colour",
+        "trees yield several baskets",
+        "The suspect’s fingerprints don’t match those on the gun"
+      ],
+      "negativeExamples": [
+        "The match is dry",
+        "The yield increased",
+        "The samples match labels are attached",
+        "The tree yield several baskets",
+        "The glorp’s fingerprints don’t match those on the gun"
+      ],
+      "fixedCases": 3
+    }
+  ],
+  "internalEngineeringTests": {
+    "file": "tests/pos-mechanisms.test.js",
+    "newTests": 51,
+    "targetedWithPriorBoundaryTests": 122,
+    "passed": 122,
+    "failed": 0,
+    "redLogs": [
+      {
+        "phase": "clause",
+        "exitNonzeroExpected": true,
+        "sha256": "8741692cb9d441a531ecdb329b1b36de91e880ef1073c9412f68581e2eaf6374"
+      },
+      {
+        "phase": "nominal",
+        "exitNonzeroExpected": true,
+        "sha256": "1857123fe066d13df633ee33c30dfaa751a13269d5bf0db427d791f7e4005528"
+      },
+      {
+        "phase": "finite",
+        "exitNonzeroExpected": true,
+        "sha256": "0404cf68f8e7a9fde38a4ad3eb58f03d831a38c1e951c72f2334cf1b995f0d29"
+      },
+      {
+        "phase": "scope",
+        "exitNonzeroExpected": true,
+        "sha256": "5c29237f784389b2a352b9aa72ef482cc1d9f8c31ef86a5d552a8b8a92f64272"
+      }
+    ],
+    "noContextGuardWords": [
+      "current",
+      "conduct",
+      "port",
+      "spare",
+      "match",
+      "yield",
+      "since",
+      "while",
+      "sharp",
+      "lighter",
+      "May"
+    ]
+  },
+  "newFrozenSourceExamples": {
+    "count": 30,
+    "frozenBeforeImplementationSHA256": "05c9e2e95bf189a3bde6fab8e5ca59944598f6329224ea6c036454f6197e716b",
+    "source": "Existing licensed lexical examples, target POS inherited from source sense; not independently adjudicated contextual gold. Exact 619 word+sentence pairs excluded before implementation.",
+    "sourcePOSAgreementBefore": 20,
+    "sourcePOSAgreementAfter": 20,
+    "confirmedBefore": 0,
+    "confirmedAfter": 0,
+    "conclusion": "NO_DEMONSTRATED_AGGREGATE_GENERALIZATION_GAIN; one yield example agrees after repair; since source sense is tagged prep but sentence starts a finite conjunction clause. Source label preserved, not reclassified to inflate accuracy.",
+    "rows": [
+      {
+        "frozen": {
+          "word": "since",
+          "sentence": "Since you told me about it, I've been thinking a lot.",
+          "pos": "prep",
+          "source": "simple",
+          "senseId": "simple:since:prep:0",
+          "definition": "From a particular time in the past until now or until a later time in the past.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "since",
+          "sentence": "Since you told me about it, I've been thinking a lot.",
+          "pos": "prep",
+          "source": "simple",
+          "senseId": "simple:since:prep:0",
+          "definition": "From a particular time in the past until now or until a later time in the past.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "prep",
+          "actualMeaning": "自从",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 19,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "since",
+          "sentence": "Since you told me about it, I've been thinking a lot.",
+          "pos": "prep",
+          "source": "simple",
+          "senseId": "simple:since:prep:0",
+          "definition": "From a particular time in the past until now or until a later time in the past.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "conj",
+          "actualMeaning": "由于",
+          "context": {
+            "pos": "conj",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "initial-finite-subordinate-clause",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 19,
+            "partOfSpeech": "conj",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "while",
+          "sentence": "He fell asleep while sitting at his desk.",
+          "pos": "prep",
+          "source": "simple",
+          "senseId": "simple:while:prep:0",
+          "definition": "If x happens while y happens, they happen at the same time.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "while",
+          "sentence": "He fell asleep while sitting at his desk.",
+          "pos": "prep",
+          "source": "simple",
+          "senseId": "simple:while:prep:0",
+          "definition": "If x happens while y happens, they happen at the same time.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "一下；一会儿；一段时间",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 10,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "while",
+          "sentence": "He fell asleep while sitting at his desk.",
+          "pos": "prep",
+          "source": "simple",
+          "senseId": "simple:while:prep:0",
+          "definition": "If x happens while y happens, they happen at the same time.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "一下；一会儿；一段时间",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 10,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "while",
+          "sentence": "After a while I will stop working and cook food for us.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:while:noun:0",
+          "definition": "A while is a short time.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "while",
+          "sentence": "After a while I will stop working and cook food for us.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:while:noun:0",
+          "definition": "A while is a short time.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "一下；一会儿；一段时间",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 10,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "while",
+          "sentence": "After a while I will stop working and cook food for us.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:while:noun:0",
+          "definition": "A while is a short time.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "一下；一会儿；一段时间",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 10,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "while",
+          "sentence": "On Sundays, I like to while away the hours by reading.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:while:verb:0",
+          "definition": "If you while away the time, you spend it doing something not very productive.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "while",
+          "sentence": "On Sundays, I like to while away the hours by reading.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:while:verb:0",
+          "definition": "If you while away the time, you spend it doing something not very productive.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "一下；一会儿；一段时间",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 10,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "while",
+          "sentence": "On Sundays, I like to while away the hours by reading.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:while:verb:0",
+          "definition": "If you while away the time, you spend it doing something not very productive.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "一下；一会儿；一段时间",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 10,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "current",
+          "sentence": "This news is current.",
+          "pos": "adj",
+          "source": "simple",
+          "senseId": "simple:current:adj:0",
+          "definition": "Something that is current is up to date.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "current",
+          "sentence": "This news is current.",
+          "pos": "adj",
+          "source": "simple",
+          "senseId": "simple:current:adj:0",
+          "definition": "Something that is current is up to date.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "adj",
+          "actualMeaning": "当前的；最近的",
+          "context": {
+            "pos": "adj",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "copular-predicate",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 15,
+            "partOfSpeech": "adj",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        },
+        "after": {
+          "word": "current",
+          "sentence": "This news is current.",
+          "pos": "adj",
+          "source": "simple",
+          "senseId": "simple:current:adj:0",
+          "definition": "Something that is current is up to date.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "adj",
+          "actualMeaning": "当前的；最近的",
+          "context": {
+            "pos": "adj",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "copular-predicate",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 15,
+            "partOfSpeech": "adj",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "current",
+          "sentence": "There is a strong current in that water.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:current:noun:0",
+          "definition": "Current is movement in a fluid.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "current",
+          "sentence": "There is a strong current in that water.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:current:noun:0",
+          "definition": "Current is movement in a fluid.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "电流",
+          "context": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 15,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        },
+        "after": {
+          "word": "current",
+          "sentence": "There is a strong current in that water.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:current:noun:0",
+          "definition": "Current is movement in a fluid.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "电流",
+          "context": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 15,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "conduct",
+          "sentence": "The war made it very difficult to conduct business.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:conduct:verb:0",
+          "definition": "If you conduct an activity or process, you do it or carry it out.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "conduct",
+          "sentence": "The war made it very difficult to conduct business.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:conduct:verb:0",
+          "definition": "If you conduct an activity or process, you do it or carry it out.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "处理；对付；管理",
+          "context": {
+            "reading": {
+              "status": "uncertain"
+            },
+            "senseMatched": false
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 11,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        },
+        "after": {
+          "word": "conduct",
+          "sentence": "The war made it very difficult to conduct business.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:conduct:verb:0",
+          "definition": "If you conduct an activity or process, you do it or carry it out.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "处理；对付；管理",
+          "context": {
+            "reading": {
+              "status": "uncertain"
+            },
+            "senseMatched": false
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 11,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "conduct",
+          "sentence": "Killing a person, for any reason, is a criminal act and such conduct must not be allowed.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:conduct:noun:0",
+          "definition": "A person's conduct is the way they act or treat others.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "conduct",
+          "sentence": "Killing a person, for any reason, is a criminal act and such conduct must not be allowed.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:conduct:noun:0",
+          "definition": "A person's conduct is the way they act or treat others.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "处理；对付；管理",
+          "context": {
+            "reading": {
+              "status": "uncertain"
+            },
+            "senseMatched": false
+          },
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 11,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "conduct",
+          "sentence": "Killing a person, for any reason, is a criminal act and such conduct must not be allowed.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:conduct:noun:0",
+          "definition": "A person's conduct is the way they act or treat others.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "处理；对付；管理",
+          "context": {
+            "reading": {
+              "status": "uncertain"
+            },
+            "senseMatched": false
+          },
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 11,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "port",
+          "sentence": "The port was bombed by the Japanese during World War II.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:port:noun:0",
+          "definition": "A port is a place for ships to stop to trade or refuel.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "port",
+          "sentence": "The port was bombed by the Japanese during World War II.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:port:noun:0",
+          "definition": "A port is a place for ships to stop to trade or refuel.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "左舷；左舷侧",
+          "context": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 18,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        },
+        "after": {
+          "word": "port",
+          "sentence": "The port was bombed by the Japanese during World War II.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:port:noun:0",
+          "definition": "A port is a place for ships to stop to trade or refuel.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "左舷；左舷侧",
+          "context": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 18,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "port",
+          "sentence": "port the helm",
+          "pos": "verb",
+          "source": "ewn",
+          "senseId": "oewn-port__2.38.04..",
+          "definition": "put or turn on the left side, of a ship",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "port",
+          "sentence": "port the helm",
+          "pos": "verb",
+          "source": "ewn",
+          "senseId": "oewn-port__2.38.04..",
+          "definition": "put or turn on the left side, of a ship",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "左转舵；转向左",
+          "context": {
+            "pos": "verb",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "bare-object-command",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 18,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        },
+        "after": {
+          "word": "port",
+          "sentence": "port the helm",
+          "pos": "verb",
+          "source": "ewn",
+          "senseId": "oewn-port__2.38.04..",
+          "definition": "put or turn on the left side, of a ship",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "左转舵；转向左",
+          "context": {
+            "pos": "verb",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "bare-object-command",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 18,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "spare",
+          "sentence": "Excuse, me! Can you spare a few minutes to look at this?",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:spare:verb:0",
+          "definition": "If you spare (somebody) something, you make it available even though you don't have much of it.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "spare",
+          "sentence": "Excuse, me! Can you spare a few minutes to look at this?",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:spare:verb:0",
+          "definition": "If you spare (somebody) something, you make it available even though you don't have much of it.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "避免伤害",
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 17,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        },
+        "after": {
+          "word": "spare",
+          "sentence": "Excuse, me! Can you spare a few minutes to look at this?",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:spare:verb:0",
+          "definition": "If you spare (somebody) something, you make it available even though you don't have much of it.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "避免伤害",
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 17,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "spare",
+          "sentence": "The bags were in the small backseat because the spare tire filled most of the trunk.",
+          "pos": "adj",
+          "source": "simple",
+          "senseId": "simple:spare:adj:0",
+          "definition": "A spare part, room, key, etc. is an extra one, one that is not being used.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "spare",
+          "sentence": "The bags were in the small backseat because the spare tire filled most of the trunk.",
+          "pos": "adj",
+          "source": "simple",
+          "senseId": "simple:spare:adj:0",
+          "definition": "A spare part, room, key, etc. is an extra one, one that is not being used.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "避免伤害",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 17,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "spare",
+          "sentence": "The bags were in the small backseat because the spare tire filled most of the trunk.",
+          "pos": "adj",
+          "source": "simple",
+          "senseId": "simple:spare:adj:0",
+          "definition": "A spare part, room, key, etc. is an extra one, one that is not being used.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "避免伤害",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 17,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "spare",
+          "sentence": "Don't worry! I've got a spare in the back room.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:spare:noun:0",
+          "definition": "A spare is an extra thing, such as a key, just in case it is needed.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "spare",
+          "sentence": "Don't worry! I've got a spare in the back room.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:spare:noun:0",
+          "definition": "A spare is an extra thing, such as a key, just in case it is needed.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "备件",
+          "context": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 17,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        },
+        "after": {
+          "word": "spare",
+          "sentence": "Don't worry! I've got a spare in the back room.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:spare:noun:0",
+          "definition": "A spare is an extra thing, such as a key, just in case it is needed.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "备件",
+          "context": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 17,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "match",
+          "sentence": "We lost the first match, but hope to win our next two.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:match:noun:0",
+          "definition": "A match is a game of football, tennis, etc.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "match",
+          "sentence": "We lost the first match, but hope to win our next two.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:match:noun:0",
+          "definition": "A match is a game of football, tennis, etc.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "火柴",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 34,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "match",
+          "sentence": "We lost the first match, but hope to win our next two.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:match:noun:0",
+          "definition": "A match is a game of football, tennis, etc.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "火柴",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 34,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "match",
+          "sentence": "I'll ask you some questions to see how you match up to the job.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:match:verb:0",
+          "definition": "If two things match, they go together because they are similar in some way.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "match",
+          "sentence": "I'll ask you some questions to see how you match up to the job.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:match:verb:0",
+          "definition": "If two things match, they go together because they are similar in some way.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "一致；匹配；对应；符合；适合；配合",
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 34,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        },
+        "after": {
+          "word": "match",
+          "sentence": "I'll ask you some questions to see how you match up to the job.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:match:verb:0",
+          "definition": "If two things match, they go together because they are similar in some way.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "一致；匹配；对应；符合；适合；配合",
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 34,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "yield",
+          "sentence": "This year's harvest had a good yield.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:yield:noun:0",
+          "definition": "A yield is how much of a crop is grown in a year.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "yield",
+          "sentence": "This year's harvest had a good yield.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:yield:noun:0",
+          "definition": "A yield is how much of a crop is grown in a year.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "付款，支付",
+          "context": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 53,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        },
+        "after": {
+          "word": "yield",
+          "sentence": "This year's harvest had a good yield.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:yield:noun:0",
+          "definition": "A yield is how much of a crop is grown in a year.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "付款，支付",
+          "context": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 53,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "yield",
+          "sentence": "Cars yield to the walkers when the walkers are in the crosswalk.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:yield:verb:0",
+          "definition": "To yield is to give way to someone or something else",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "yield",
+          "sentence": "Cars yield to the walkers when the walkers are in the crosswalk.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:yield:verb:0",
+          "definition": "To yield is to give way to someone or something else",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "付款，支付",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 53,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "yield",
+          "sentence": "Cars yield to the walkers when the walkers are in the crosswalk.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:yield:verb:0",
+          "definition": "To yield is to give way to someone or something else",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "引起；给予",
+          "context": {
+            "pos": "verb",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "attested-base-NP-predicate",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 53,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "lighter",
+          "sentence": "My room is a lighter shade of blue than yours.",
+          "pos": "adj",
+          "source": "simple",
+          "senseId": "simple:lighter:adj:0",
+          "definition": "The comparative form of light; more light.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "lighter",
+          "sentence": "My room is a lighter shade of blue than yours.",
+          "pos": "adj",
+          "source": "simple",
+          "senseId": "simple:lighter:adj:0",
+          "definition": "The comparative form of light; more light.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "打火机",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 56,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "lighter",
+          "sentence": "My room is a lighter shade of blue than yours.",
+          "pos": "adj",
+          "source": "simple",
+          "senseId": "simple:lighter:adj:0",
+          "definition": "The comparative form of light; more light.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "打火机",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 56,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "lighter",
+          "sentence": "He used a lighter to start a fire at the campsite.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:lighter:noun:0",
+          "definition": "A lighter is a device that is used to start fires.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "lighter",
+          "sentence": "He used a lighter to start a fire at the campsite.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:lighter:noun:0",
+          "definition": "A lighter is a device that is used to start fires.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "打火机",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 56,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "lighter",
+          "sentence": "He used a lighter to start a fire at the campsite.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:lighter:noun:0",
+          "definition": "A lighter is a device that is used to start fires.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "打火机",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 56,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "firm",
+          "sentence": "John & John is a law firm.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:firm:noun:0",
+          "definition": "A firm is a group of people who work together as a business.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "firm",
+          "sentence": "John & John is a law firm.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:firm:noun:0",
+          "definition": "A firm is a group of people who work together as a business.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "事务所；企业；商号；商行",
+          "context": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 42,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        },
+        "after": {
+          "word": "firm",
+          "sentence": "John & John is a law firm.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:firm:noun:0",
+          "definition": "A firm is a group of people who work together as a business.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "事务所；企业；商号；商行",
+          "context": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 42,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "firm",
+          "sentence": "firm convictions",
+          "pos": "adj",
+          "source": "ewn",
+          "senseId": "oewn-firm__5.00.00.resolute.00",
+          "definition": "marked by firm determination or resolution; not shakable",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "firm",
+          "sentence": "firm convictions",
+          "pos": "adj",
+          "source": "ewn",
+          "senseId": "oewn-firm__5.00.00.resolute.00",
+          "definition": "marked by firm determination or resolution; not shakable",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "事务所；企业；商号；商行",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 42,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "firm",
+          "sentence": "firm convictions",
+          "pos": "adj",
+          "source": "ewn",
+          "senseId": "oewn-firm__5.00.00.resolute.00",
+          "definition": "marked by firm determination or resolution; not shakable",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "事务所；企业；商号；商行",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 42,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "firm",
+          "sentence": "you must stand firm",
+          "pos": "adv",
+          "source": "ewn",
+          "senseId": "oewn-firm__4.02.00..",
+          "definition": "with resolute determination",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "firm",
+          "sentence": "you must stand firm",
+          "pos": "adv",
+          "source": "ewn",
+          "senseId": "oewn-firm__4.02.00..",
+          "definition": "with resolute determination",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "事务所；企业；商号；商行",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 42,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "firm",
+          "sentence": "you must stand firm",
+          "pos": "adv",
+          "source": "ewn",
+          "senseId": "oewn-firm__4.02.00..",
+          "definition": "with resolute determination",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "事务所；企业；商号；商行",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 42,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "firm",
+          "sentence": "Your muscles will firm when you exercise regularly",
+          "pos": "verb",
+          "source": "ewn",
+          "senseId": "oewn-firm__2.30.00..",
+          "definition": "become taut or tauter",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "firm",
+          "sentence": "Your muscles will firm when you exercise regularly",
+          "pos": "verb",
+          "source": "ewn",
+          "senseId": "oewn-firm__2.30.00..",
+          "definition": "become taut or tauter",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "变得更紧；变紧；拉紧",
+          "context": {
+            "pos": "verb",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "modal-predicate",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 42,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        },
+        "after": {
+          "word": "firm",
+          "sentence": "Your muscles will firm when you exercise regularly",
+          "pos": "verb",
+          "source": "ewn",
+          "senseId": "oewn-firm__2.30.00..",
+          "definition": "become taut or tauter",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "变得更紧；变紧；拉紧",
+          "context": {
+            "pos": "verb",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "modal-predicate",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 42,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "used",
+          "sentence": "I used the key to enter the house.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:used:verb:0",
+          "definition": "The past tense and past participle of use.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "used",
+          "sentence": "I used the key to enter the house.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:used:verb:0",
+          "definition": "The past tense and past participle of use.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "用, 使用, 应用",
+          "context": {
+            "pos": "verb",
+            "reading": {
+              "status": "matched",
+              "us": {
+                "word": "used",
+                "pos": "verb",
+                "ipa": "/juzd/",
+                "accent": "us",
+                "source": "en-wikt",
+                "sourceUrl": "https://kaikki.org/dictionary/English/meaning/u/us/used.jsonl",
+                "license": "CC-BY-SA-4.0",
+                "tags": [
+                  "US"
+                ],
+                "sourceRecord": "f7c348690c3e52e650a3",
+                "reading": "simple past and past participle of use; In used to."
+              },
+              "gb": {
+                "word": "used",
+                "pos": "verb",
+                "ipa": "/juːzd/",
+                "accent": "gb",
+                "source": "en-wikt",
+                "sourceUrl": "https://kaikki.org/dictionary/English/meaning/u/us/used.jsonl",
+                "license": "CC-BY-SA-4.0",
+                "tags": [
+                  "Received-Pronunciation"
+                ],
+                "sourceRecord": "6922e952420e8343e16b",
+                "reading": "simple past and past participle of use; In used to."
+              }
+            },
+            "senseMatched": false
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 28,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        },
+        "after": {
+          "word": "used",
+          "sentence": "I used the key to enter the house.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:used:verb:0",
+          "definition": "The past tense and past participle of use.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "用, 使用, 应用",
+          "context": {
+            "pos": "verb",
+            "reading": {
+              "status": "matched",
+              "us": {
+                "word": "used",
+                "pos": "verb",
+                "ipa": "/juzd/",
+                "accent": "us",
+                "source": "en-wikt",
+                "sourceUrl": "https://kaikki.org/dictionary/English/meaning/u/us/used.jsonl",
+                "license": "CC-BY-SA-4.0",
+                "tags": [
+                  "US"
+                ],
+                "sourceRecord": "f7c348690c3e52e650a3",
+                "reading": "simple past and past participle of use; In used to."
+              },
+              "gb": {
+                "word": "used",
+                "pos": "verb",
+                "ipa": "/juːzd/",
+                "accent": "gb",
+                "source": "en-wikt",
+                "sourceUrl": "https://kaikki.org/dictionary/English/meaning/u/us/used.jsonl",
+                "license": "CC-BY-SA-4.0",
+                "tags": [
+                  "Received-Pronunciation"
+                ],
+                "sourceRecord": "6922e952420e8343e16b",
+                "reading": "simple past and past participle of use; In used to."
+              }
+            },
+            "senseMatched": false
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 28,
+            "partOfSpeech": "verb",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "used",
+          "sentence": "after going out of his way to help his friend get the job he felt not appreciated but used",
+          "pos": "adj",
+          "source": "ewn",
+          "senseId": "oewn-used__5.00.02.misused.00",
+          "definition": "(of persons) taken advantage of",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "used",
+          "sentence": "after going out of his way to help his friend get the job he felt not appreciated but used",
+          "pos": "adj",
+          "source": "ewn",
+          "senseId": "oewn-used__5.00.02.misused.00",
+          "definition": "(of persons) taken advantage of",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "adj",
+          "actualMeaning": "使用的；应用的",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 28,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "used",
+          "sentence": "after going out of his way to help his friend get the job he felt not appreciated but used",
+          "pos": "adj",
+          "source": "ewn",
+          "senseId": "oewn-used__5.00.02.misused.00",
+          "definition": "(of persons) taken advantage of",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "adj",
+          "actualMeaning": "使用的；应用的",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 28,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "May",
+          "sentence": "\"May I sit here?\" \"Yes, go ahead. The seat is empty.\"",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:may:verb:0",
+          "definition": "To be allowed to; to have permission to do something",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "May",
+          "sentence": "\"May I sit here?\" \"Yes, go ahead. The seat is empty.\"",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:may:verb:0",
+          "definition": "To be allowed to; to have permission to do something",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "可以",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 20,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "May",
+          "sentence": "\"May I sit here?\" \"Yes, go ahead. The seat is empty.\"",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:may:verb:0",
+          "definition": "To be allowed to; to have permission to do something",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "可以",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 20,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "May",
+          "sentence": "There are 31 days in May.",
+          "pos": "name",
+          "source": "simple",
+          "senseId": "simple:May:name:0",
+          "definition": "May is the fifth (5th) month of the year.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "May",
+          "sentence": "There are 31 days in May.",
+          "pos": "name",
+          "source": "simple",
+          "senseId": "simple:May:name:0",
+          "definition": "May is the fifth (5th) month of the year.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "可以",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 20,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "May",
+          "sentence": "There are 31 days in May.",
+          "pos": "name",
+          "source": "simple",
+          "senseId": "simple:May:name:0",
+          "definition": "May is the fifth (5th) month of the year.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "可以",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 20,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "Grace",
+          "sentence": "We were saved by the grace of God.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:grace:noun:0",
+          "definition": "Grace is free giving.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "Grace",
+          "sentence": "We were saved by the grace of God.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:grace:noun:0",
+          "definition": "Grace is free giving.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "赦免",
+          "context": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 22,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        },
+        "after": {
+          "word": "Grace",
+          "sentence": "We were saved by the grace of God.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:grace:noun:0",
+          "definition": "Grace is free giving.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "noun",
+          "actualMeaning": "赦免",
+          "context": {
+            "pos": "noun",
+            "senseMatched": false,
+            "evidence": {
+              "kind": "bounded-syntax",
+              "slot": "determiner-and-modifiers-head",
+              "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+              "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+            }
+          },
+          "selection": {
+            "status": "candidate",
+            "candidateCount": 22,
+            "partOfSpeech": "noun",
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "POS-candidates-not-unique-sense"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "Will",
+          "sentence": "Don't worry. The sun will come up again tomorrow.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:will:verb:0",
+          "definition": "You use will to say that you strongly expect something to happen in the future.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "Will",
+          "sentence": "Don't worry. The sun will come up again tomorrow.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:will:verb:0",
+          "definition": "You use will to say that you strongly expect something to happen in the future.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "将会",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 16,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "Will",
+          "sentence": "Don't worry. The sun will come up again tomorrow.",
+          "pos": "verb",
+          "source": "simple",
+          "senseId": "simple:will:verb:0",
+          "definition": "You use will to say that you strongly expect something to happen in the future.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "将会",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 16,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        }
+      },
+      {
+        "frozen": {
+          "word": "Will",
+          "sentence": "His will states that the house will be inherited by his oldest son after his death.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:will:noun:1",
+          "definition": "Will is the ability to push through difficulties.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS."
+        },
+        "before": {
+          "word": "Will",
+          "sentence": "His will states that the house will be inherited by his oldest son after his death.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:will:noun:1",
+          "definition": "Will is the ability to push through difficulties.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "将会",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 16,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        },
+        "after": {
+          "word": "Will",
+          "sentence": "His will states that the house will be inherited by his oldest son after his death.",
+          "pos": "noun",
+          "source": "simple",
+          "senseId": "simple:will:noun:1",
+          "definition": "Will is the ability to push through difficulties.",
+          "scope": "Frozen source-tagged example POS only; not independent human gold. No guarantee every occurrence in a source example has the tagged POS.",
+          "actualPOS": "verb",
+          "actualMeaning": "将会",
+          "selection": {
+            "status": "insufficientEvidence",
+            "candidateCount": 16,
+            "selectedSourceIdentities": [],
+            "evidence": [],
+            "reason": "no-specific-sense-evidence"
+          }
+        }
+      }
+    ]
+  },
+  "notImplementedMechanisms": [
+    {
+      "group": 3,
+      "name": "副词／比较级",
+      "reason": "缺少经过验证的边界／实体身份机制，保持原候选；未按词头固定词性。"
+    },
+    {
+      "group": 5,
+      "name": "系动词／被动结构",
+      "reason": "缺少经过验证的边界／实体身份机制，保持原候选；未按词头固定词性。"
+    },
+    {
+      "group": 6,
+      "name": "专名／月份冲突",
+      "reason": "缺少经过验证的边界／实体身份机制，保持原候选；未按词头固定词性。"
+    }
+  ],
+  "sharpAndFrontedCan": "Audited but deferred; positive source/grammar hints alone do not establish robust counterexample separation."
+}

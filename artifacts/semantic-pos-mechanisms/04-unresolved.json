@@ -1,0 +1,991 @@
+{
+  "remainingOriginal23": 14,
+  "remainingA2": 9,
+  "remainingA4": 5,
+  "cases": [
+    {
+      "caseId": "d0bf51047187b35b8bc8fea86f5f1563d33cc65229dae046e0c5a00b0077c35a",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 20699,
+      "group": 2,
+      "groupName": "限定动词／情态动词",
+      "rootCategory": "A2",
+      "word": "can",
+      "sentence": "Even with her eyes closed, the trained pianist can identify that chord.",
+      "expectedPOS": [
+        "verb"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "听头；罐头；马口铁器",
+      "afterMeaning": "听头；罐头；马口铁器",
+      "expectedChinese": [
+        "会",
+        "能",
+        "能够"
+      ],
+      "status": "UNRESOLVED",
+      "rootEvidence": "Even with her eyes closed 是带分词补语的前置结构，现有 localPrefix 不识别；不移除保护边界来猜测主语。",
+      "mechanism": null,
+      "firstMeaningReview": "UNCHANGED_HISTORICAL_REVIEW",
+      "firstEnglishDefinition": "airtight sealed metal container for food or drink or paint etc.",
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:can:noun:1",
+          "sourceSynset": null,
+          "pos": "noun",
+          "sourceSense": "airtight sealed metal container for food or drink or paint etc.",
+          "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        },
+        {
+          "sourceId": "https://omwn.org/omw1.html",
+          "sourceRecord": null,
+          "sourceSynset": "02946921-n",
+          "pos": "noun",
+          "sourceSense": "airtight sealed metal container for food or drink or paint etc.",
+          "license": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"gloss\":\"听头, 罐头, 马口铁器\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02946921-n\",\"sourceGloss\":\"听头, 罐头, 马口铁器\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:can:noun:1\",\"sourceSense\":\"airtight sealed metal container for food or drink or paint etc.\",\"tags\":[],\"topics\":[],\"word\":\"can\"}",
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:can:noun:1",
+          "sourceSynset": null,
+          "sourceSense": "airtight sealed metal container for food or drink or paint etc.",
+          "sourceLicense": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        },
+        {
+          "sourceIdentity": "{\"gloss\":\"听头；罐头；马口铁器\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02946921-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"airtight sealed metal container for food or drink or paint etc.\",\"sourceSynset\":\"02946921-n\",\"sourceTerms\":[\"听头\",\"罐头\",\"马口铁器\"],\"taggedCount\":2,\"tags\":[],\"topics\":[],\"word\":\"can\"}",
+          "sourceId": "https://omwn.org/omw1.html",
+          "sourceRecord": null,
+          "sourceSynset": "02946921-n",
+          "sourceSense": "airtight sealed metal container for food or drink or paint etc.",
+          "sourceLicense": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    },
+    {
+      "caseId": "b91ab33dd5d0a67d13ff71f177982e4e2511ec23ad1f01e7a1a61cba4e0cac4c",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 44437,
+      "group": 3,
+      "groupName": "副词／比较级",
+      "rootCategory": "A2",
+      "word": "down",
+      "sentence": "The mechanic lowered the engine down slowly until it rested on the support.",
+      "expectedPOS": [
+        "adv"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "绵毛",
+      "afterMeaning": "绵毛",
+      "expectedChinese": [
+        "下"
+      ],
+      "status": "UNRESOLVED",
+      "rootEvidence": "及物谓语后宾语与方向副词边界尚未建立可靠证据，单凭 slowly 不能强选词性。",
+      "mechanism": null,
+      "firstMeaningReview": "UNCHANGED_HISTORICAL_REVIEW",
+      "firstEnglishDefinition": null,
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)",
+          "sourceRecord": null,
+          "sourceSynset": null,
+          "pos": "noun",
+          "sourceSense": null,
+          "license": "CC-BY-SA-4.0"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"gloss\":\"绵毛\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"noun\",\"sourceId\":\"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\",\"tags\":[],\"topics\":[],\"word\":\"down\"}",
+          "sourceId": "https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)",
+          "sourceRecord": null,
+          "sourceSynset": null,
+          "sourceSense": null,
+          "sourceLicense": "CC-BY-SA-4.0"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    },
+    {
+      "caseId": "08cdda65856a386787af9c5d41a8ee7cee5dcb66abe4a17a819b1fa2cb5506b2",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 56310,
+      "group": 5,
+      "groupName": "系动词／被动结构",
+      "rootCategory": "A2",
+      "word": "firm",
+      "sentence": "Despite repeated pressure from the buyers, her decision to keep the farm remained firm.",
+      "expectedPOS": [
+        "adj"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "事务所；企业；商号；商行",
+      "afterMeaning": "事务所；企业；商号；商行",
+      "expectedChinese": [
+        "不动摇的；不可动摇的；坚决的；坚定的；坚定不移的",
+        "不易改变的；坚决的；坚定不移的；坚定的；肯定的",
+        "坚决"
+      ],
+      "status": "UNRESOLVED",
+      "rootEvidence": "带 to keep…的长主语和 remained 系词需独立边界证据，不能把所有过去式动词当系词。",
+      "mechanism": null,
+      "firstMeaningReview": "UNCHANGED_HISTORICAL_REVIEW",
+      "firstEnglishDefinition": "the members of a business organization that owns or operates one or more establishments",
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://omwn.org/omw1.html",
+          "sourceRecord": null,
+          "sourceSynset": "08059870-n",
+          "pos": "noun",
+          "sourceSense": "the members of a business organization that owns or operates one or more establishments",
+          "license": "WordNet-COW-and-PWN3"
+        },
+        {
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:firm:noun:1",
+          "sourceSynset": null,
+          "pos": "noun",
+          "sourceSense": "the members of a business organization that owns or operates one or more establishments",
+          "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"gloss\":\"事务所；企业；商号；商行\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:08059870-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"the members of a business organization that owns or operates one or more establishments\",\"sourceSynset\":\"08059870-n\",\"sourceTerms\":[\"事务所\",\"企业\",\"商号\",\"商行\"],\"taggedCount\":26,\"tags\":[],\"topics\":[],\"word\":\"firm\"}",
+          "sourceId": "https://omwn.org/omw1.html",
+          "sourceRecord": null,
+          "sourceSynset": "08059870-n",
+          "sourceSense": "the members of a business organization that owns or operates one or more establishments",
+          "sourceLicense": "WordNet-COW-and-PWN3"
+        },
+        {
+          "sourceIdentity": "{\"gloss\":\"企业, 商号, 商行, 事务所\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:08059870-n\",\"sourceGloss\":\"企业, 商号, 商行, 事务所\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:firm:noun:1\",\"sourceSense\":\"the members of a business organization that owns or operates one or more establishments\",\"tags\":[],\"topics\":[],\"word\":\"firm\"}",
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:firm:noun:1",
+          "sourceSynset": null,
+          "sourceSense": "the members of a business organization that owns or operates one or more establishments",
+          "sourceLicense": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    },
+    {
+      "caseId": "f179ec5e304702db19ac0ccd53c9f454e1fa3a0af1b71a8650546302f7522d7b",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 64374,
+      "group": 6,
+      "groupName": "专名／月份冲突",
+      "rootCategory": "A4",
+      "word": "Grace",
+      "sentence": "Grace fixed the squeaky hinge before lunch.",
+      "expectedPOS": [
+        "name"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "赦免",
+      "afterMeaning": "赦免",
+      "expectedChinese": [
+        "格雷丝"
+      ],
+      "status": "UNRESOLVED",
+      "rootEvidence": "有合法 name 候选但句首大小写不能证明实体身份；不生成 name ID。",
+      "mechanism": null,
+      "firstMeaningReview": "UNCHANGED_HISTORICAL_REVIEW",
+      "firstEnglishDefinition": "(Christian theology) a state of sanctification by God; the state of one who is under such divine influence",
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:grace:noun:1",
+          "sourceSynset": null,
+          "pos": "noun",
+          "sourceSense": "(Christian theology) a state of sanctification by God; the state of one who is under such divine influence",
+          "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        },
+        {
+          "sourceId": "https://omwn.org/omw1.html",
+          "sourceRecord": null,
+          "sourceSynset": "14458181-n",
+          "pos": "noun",
+          "sourceSense": "(Christian theology) a state of sanctification by God; the state of one who is under such divine influence",
+          "license": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"gloss\":\"赦免\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:14458181-n\",\"sourceGloss\":\"赦免\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:grace:noun:1\",\"sourceSense\":\"(Christian theology) a state of sanctification by God; the state of one who is under such divine influence\",\"tags\":[],\"topics\":[],\"word\":\"grace\"}",
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:grace:noun:1",
+          "sourceSynset": null,
+          "sourceSense": "(Christian theology) a state of sanctification by God; the state of one who is under such divine influence",
+          "sourceLicense": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        },
+        {
+          "sourceIdentity": "{\"gloss\":\"赦免\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:14458181-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"(Christian theology) a state of sanctification by God; the state of one who is under such divine influence\",\"sourceSynset\":\"14458181-n\",\"sourceTerms\":[\"赦免\"],\"taggedCount\":4,\"tags\":[],\"topics\":[],\"word\":\"grace\"}",
+          "sourceId": "https://omwn.org/omw1.html",
+          "sourceRecord": null,
+          "sourceSynset": "14458181-n",
+          "sourceSense": "(Christian theology) a state of sanctification by God; the state of one who is under such divine influence",
+          "sourceLicense": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    },
+    {
+      "caseId": "c05d30d29677727feb13cd49a9f519c7d3a46fc04c1e4cdc6c371cc5de36d6d2",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 82742,
+      "group": 3,
+      "groupName": "副词／比较级",
+      "rootCategory": "A2",
+      "word": "lighter",
+      "sentence": "Have you lost weight? You look ten pounds lighter!",
+      "expectedPOS": [
+        "adj"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "打火机",
+      "afterMeaning": "打火机",
+      "expectedChinese": [
+        "不重的；轻的"
+      ],
+      "status": "UNRESOLVED",
+      "rootEvidence": "已有 light comparative 词形证据，但多句原文与 ten pounds 度量补语超出现有边界；不把打火机名词统一重排。",
+      "mechanism": null,
+      "firstMeaningReview": "UNCHANGED_HISTORICAL_REVIEW",
+      "firstEnglishDefinition": "A device used to light things, especially a reusable handheld device for creating fire to light cigarettes.",
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:lighter:noun:1",
+          "sourceSynset": null,
+          "pos": "noun",
+          "sourceSense": "A device used to light things, especially a reusable handheld device for creating fire to light cigarettes.",
+          "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"gloss\":\"打火机\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"打火機 /打火机\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:lighter:noun:1\",\"sourceSense\":\"A device used to light things, especially a reusable handheld device for creating fire to light cigarettes.\",\"tags\":[],\"topics\":[],\"word\":\"lighter\"}",
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:lighter:noun:1",
+          "sourceSynset": null,
+          "sourceSense": "A device used to light things, especially a reusable handheld device for creating fire to light cigarettes.",
+          "sourceLicense": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    },
+    {
+      "caseId": "61f6388f872d426771576627292cc6cfd23dd6145f58c92c748c72bdde31547e",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 88442,
+      "group": 6,
+      "groupName": "专名／月份冲突",
+      "rootCategory": "A4",
+      "word": "May",
+      "sentence": "May has already signed the guest book at the reception desk.",
+      "expectedPOS": [
+        "name"
+      ],
+      "beforePOS": "verb",
+      "afterPOS": "verb",
+      "beforeMeaning": "可以",
+      "afterMeaning": "可以",
+      "expectedChinese": [
+        "梅"
+      ],
+      "status": "UNRESOLVED",
+      "rootEvidence": "人名与月份以及 modal 候选都需来源身份区分；三条句子保留独立案例，不统一按首字母大写确认。",
+      "mechanism": null,
+      "firstMeaningReview": "UNCHANGED_HISTORICAL_REVIEW",
+      "firstEnglishDefinition": "To have permission to, be allowed. Used in granting permission and in questions to make polite requests.",
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:may:verb:1",
+          "sourceSynset": null,
+          "pos": "verb",
+          "sourceSense": "To have permission to, be allowed. Used in granting permission and in questions to make polite requests.",
+          "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"gloss\":\"可以\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"可以\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:may:verb:1\",\"sourceSense\":\"To have permission to, be allowed. Used in granting permission and in questions to make polite requests.\",\"tags\":[\"auxiliary\",\"defective\",\"modal\"],\"topics\":[],\"word\":\"may\"}",
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:may:verb:1",
+          "sourceSynset": null,
+          "sourceSense": "To have permission to, be allowed. Used in granting permission and in questions to make polite requests.",
+          "sourceLicense": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    },
+    {
+      "caseId": "c871dc8f5023c00a36b493ad78bab56fafea2bf277e2eb05ab384df1d0feea3d",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 88444,
+      "group": 6,
+      "groupName": "专名／月份冲突",
+      "rootCategory": "A4",
+      "word": "May",
+      "sentence": "Our class meets again in May, after the spring examinations.",
+      "expectedPOS": [
+        "name",
+        "noun"
+      ],
+      "beforePOS": "verb",
+      "afterPOS": "verb",
+      "beforeMeaning": "可以",
+      "afterMeaning": "可以",
+      "expectedChinese": [
+        "五月",
+        "5月",
+        "5月份"
+      ],
+      "status": "UNRESOLVED",
+      "rootEvidence": "人名与月份以及 modal 候选都需来源身份区分；三条句子保留独立案例，不统一按首字母大写确认。",
+      "mechanism": null,
+      "firstMeaningReview": "UNCHANGED_HISTORICAL_REVIEW",
+      "firstEnglishDefinition": "To have permission to, be allowed. Used in granting permission and in questions to make polite requests.",
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:may:verb:1",
+          "sourceSynset": null,
+          "pos": "verb",
+          "sourceSense": "To have permission to, be allowed. Used in granting permission and in questions to make polite requests.",
+          "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"gloss\":\"可以\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"可以\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:may:verb:1\",\"sourceSense\":\"To have permission to, be allowed. Used in granting permission and in questions to make polite requests.\",\"tags\":[\"auxiliary\",\"defective\",\"modal\"],\"topics\":[],\"word\":\"may\"}",
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:may:verb:1",
+          "sourceSynset": null,
+          "sourceSense": "To have permission to, be allowed. Used in granting permission and in questions to make polite requests.",
+          "sourceLicense": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    },
+    {
+      "caseId": "e7c47a108dc22db4b4e08969c73d31e3d11866cb895dc4929f6d1574bdf384c5",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 88446,
+      "group": 6,
+      "groupName": "专名／月份冲突",
+      "rootCategory": "A4",
+      "word": "May",
+      "sentence": "May lent her neighbor a folding chair for the street party.",
+      "expectedPOS": [
+        "name"
+      ],
+      "beforePOS": "verb",
+      "afterPOS": "verb",
+      "beforeMeaning": "可以",
+      "afterMeaning": "可以",
+      "expectedChinese": [
+        "梅"
+      ],
+      "status": "UNRESOLVED",
+      "rootEvidence": "人名与月份以及 modal 候选都需来源身份区分；三条句子保留独立案例，不统一按首字母大写确认。",
+      "mechanism": null,
+      "firstMeaningReview": "UNCHANGED_HISTORICAL_REVIEW",
+      "firstEnglishDefinition": "To have permission to, be allowed. Used in granting permission and in questions to make polite requests.",
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:may:verb:1",
+          "sourceSynset": null,
+          "pos": "verb",
+          "sourceSense": "To have permission to, be allowed. Used in granting permission and in questions to make polite requests.",
+          "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"gloss\":\"可以\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"可以\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:may:verb:1\",\"sourceSense\":\"To have permission to, be allowed. Used in granting permission and in questions to make polite requests.\",\"tags\":[\"auxiliary\",\"defective\",\"modal\"],\"topics\":[],\"word\":\"may\"}",
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:may:verb:1",
+          "sourceSynset": null,
+          "sourceSense": "To have permission to, be allowed. Used in granting permission and in questions to make polite requests.",
+          "sourceLicense": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    },
+    {
+      "caseId": "d446f5224312c58bd70b0d6c8a82a15d1821df313edd42c4d53ab22bfbd31154",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 141296,
+      "group": 1,
+      "groupName": "名词中心词／定语形容词",
+      "rootCategory": "A2",
+      "word": "round",
+      "sentence": "The guard found one unused round of ammunition beneath the firing bench.",
+      "expectedPOS": [
+        "noun"
+      ],
+      "beforePOS": "verb",
+      "afterPOS": "verb",
+      "beforeMeaning": "取整, 四舍五入",
+      "afterMeaning": "取整, 四舍五入",
+      "expectedChinese": [
+        "发"
+      ],
+      "status": "UNRESOLVED",
+      "rootEvidence": "one 数量词已支持，但 unused 不在当前紧凑索引中；定语词性证据仍不足，不猜测。",
+      "mechanism": null,
+      "firstMeaningReview": "UNCHANGED_HISTORICAL_REVIEW",
+      "firstEnglishDefinition": "To approximate (a number, especially a decimal number) by the closest whole number, or some other close number, especially a whole number of hundreds, thousands, etc.; see also round down, round up.",
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:round:verb:1",
+          "sourceSynset": null,
+          "pos": "verb",
+          "sourceSense": "To approximate (a number, especially a decimal number) by the closest whole number, or some other close number, especially a whole number of hundreds, thousands, etc.; see also round down, round up.",
+          "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"gloss\":\"取整, 四舍五入\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"取整, 四捨五入 /四舍五入\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:round:verb:1\",\"sourceSense\":\"To approximate (a number, especially a decimal number) by the closest whole number, or some other close number, especially a whole number of hundreds, thousands, etc.; see also round down, round up.\",\"tags\":[\"intransitive\",\"transitive\"],\"topics\":[],\"word\":\"round\"}",
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:round:verb:1",
+          "sourceSynset": null,
+          "sourceSense": "To approximate (a number, especially a decimal number) by the closest whole number, or some other close number, especially a whole number of hundreds, thousands, etc.; see also round down, round up.",
+          "sourceLicense": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    },
+    {
+      "caseId": "f2eb154dcb582a7d3bffc596dcba0d472b00f4ebbd5233b3b16a32246c805a56",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 146913,
+      "group": 1,
+      "groupName": "名词中心词／定语形容词",
+      "rootCategory": "A2",
+      "word": "sharp",
+      "sentence": "Use a sharp knife to cut the rope cleanly.",
+      "expectedPOS": [
+        "adj"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "升号",
+      "afterMeaning": "升号",
+      "expectedChinese": [
+        "锋利的",
+        "锐利的"
+      ],
+      "status": "UNRESOLVED",
+      "rootEvidence": "已有 sharp knife 形容词来源例句；现有规则没有经过来源复核的定语／名词复合词区分机制，不能仅凭后接名词强制 adj（如 light switch）。本轮未接入该新机制。",
+      "mechanism": null,
+      "firstMeaningReview": "UNCHANGED_HISTORICAL_REVIEW",
+      "firstEnglishDefinition": "sign for a sharp note on the staff",
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://kaikki.org/dictionary/English/meaning/s/sh/sharp.jsonl",
+          "sourceRecord": "802d11c8c82e03468936",
+          "sourceSynset": null,
+          "pos": "noun",
+          "sourceSense": "sign for a sharp note on the staff",
+          "license": "CC-BY-SA-4.0"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"gloss\":\"升号\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"noun\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"wikt:2a2a8c6073cbe6153415\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/s/sh/sharp.jsonl\",\"sourceOrder\":2,\"sourceRecord\":\"802d11c8c82e03468936\",\"sourceSense\":\"sign for a sharp note on the staff\",\"tags\":[],\"topics\":[],\"word\":\"sharp\"}",
+          "sourceId": "https://kaikki.org/dictionary/English/meaning/s/sh/sharp.jsonl",
+          "sourceRecord": "802d11c8c82e03468936",
+          "sourceSynset": null,
+          "sourceSense": "sign for a sharp note on the staff",
+          "sourceLicense": "CC-BY-SA-4.0"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    },
+    {
+      "caseId": "6dae13ea2ab0b9e6cb41973a51b9f28af343246fa54de704efa04f99de1d4a7a",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 156745,
+      "group": 3,
+      "groupName": "副词／比较级",
+      "rootCategory": "A2",
+      "word": "still",
+      "sentence": "The queue is still moving, although the entrance is nearly closed.",
+      "expectedPOS": [
+        "adv"
+      ],
+      "beforePOS": "adj",
+      "afterPOS": "adj",
+      "beforeMeaning": "一动不动的；不动的；不活动的；平静的；静止的",
+      "afterMeaning": "一动不动的；不动的；不活动的；平静的；静止的",
+      "expectedChinese": [
+        "仍然",
+        "还",
+        "依然"
+      ],
+      "status": "UNRESOLVED",
+      "rootEvidence": "be 与进行时分词间副词槽尚未建立可靠验证；不能把所有 still 固定为 adv。",
+      "mechanism": null,
+      "firstMeaningReview": "UNCHANGED_HISTORICAL_REVIEW",
+      "firstEnglishDefinition": "not in physical motion",
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://omwn.org/omw1.html",
+          "sourceRecord": null,
+          "sourceSynset": "01564315-a",
+          "pos": "adj",
+          "sourceSense": "not in physical motion",
+          "license": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"gloss\":\"一动不动的；不动的；不活动的；平静的；静止的\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"adj\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:01564315-s\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"not in physical motion\",\"sourceSynset\":\"01564315-a\",\"sourceTerms\":[\"一动不动+的\",\"不动+的\",\"不活动+的\",\"平静+的\",\"静止+的\"],\"taggedCount\":16,\"tags\":[],\"topics\":[],\"word\":\"still\"}",
+          "sourceId": "https://omwn.org/omw1.html",
+          "sourceRecord": null,
+          "sourceSynset": "01564315-a",
+          "sourceSense": "not in physical motion",
+          "sourceLicense": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    },
+    {
+      "caseId": "ecec9283b37a60a1e8216b627213c9d0a3bd17720b82c153a110343f8353ef02",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 173753,
+      "group": 5,
+      "groupName": "系动词／被动结构",
+      "rootCategory": "A2",
+      "word": "used",
+      "sentence": "She refused to be used as unpaid labour by the promoter.",
+      "expectedPOS": [
+        "verb"
+      ],
+      "beforePOS": "adj",
+      "afterPOS": "adj",
+      "beforeMeaning": "使用的；应用的",
+      "afterMeaning": "使用的；应用的",
+      "expectedChinese": null,
+      "status": "UNRESOLVED",
+      "rootEvidence": "to be used as 被动证据与分词形容词、used to 等仍需独立判别；不无条件覆盖 adjective。",
+      "mechanism": null,
+      "firstMeaningReview": "UNCHANGED_HISTORICAL_REVIEW",
+      "firstEnglishDefinition": "employed in accomplishing something",
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:used:adj:1",
+          "sourceSynset": null,
+          "pos": "adj",
+          "sourceSense": "employed in accomplishing something",
+          "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        },
+        {
+          "sourceId": "https://omwn.org/omw1.html",
+          "sourceRecord": null,
+          "sourceSynset": "02494923-a",
+          "pos": "adj",
+          "sourceSense": "employed in accomplishing something",
+          "license": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"gloss\":\"使用的, 应用的\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"adj\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02494923-a\",\"sourceGloss\":\"使用+的, 应用+的\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:used:adj:1\",\"sourceSense\":\"employed in accomplishing something\",\"tags\":[],\"topics\":[],\"word\":\"used\"}",
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:used:adj:1",
+          "sourceSynset": null,
+          "sourceSense": "employed in accomplishing something",
+          "sourceLicense": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        },
+        {
+          "sourceIdentity": "{\"gloss\":\"使用的；应用的\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"adj\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02494923-a\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"employed in accomplishing something\",\"sourceSynset\":\"02494923-a\",\"sourceTerms\":[\"使用+的\",\"应用+的\"],\"taggedCount\":4,\"tags\":[],\"topics\":[],\"word\":\"used\"}",
+          "sourceId": "https://omwn.org/omw1.html",
+          "sourceRecord": null,
+          "sourceSynset": "02494923-a",
+          "sourceSense": "employed in accomplishing something",
+          "sourceLicense": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    },
+    {
+      "caseId": "2be6797ed5937e8e35d973c1b2a14bc10689862e2b581f909e309373c3667a7b",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 178349,
+      "group": 4,
+      "groupName": "句首有限从句",
+      "rootCategory": "A2",
+      "word": "While",
+      "sentence": "While the adhesive was drying, the restorer catalogued the remaining fragments.",
+      "expectedPOS": [
+        "conj"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "noun",
+      "beforeMeaning": "一下；一会儿；一段时间",
+      "afterMeaning": "一下；一会儿；一段时间",
+      "expectedChinese": [
+        "...的时候",
+        "当"
+      ],
+      "status": "UNRESOLVED",
+      "rootEvidence": "真实主句 catalogued 缺少紧凑索引的有限动词证据；新规则在简单已知谓语正例通过，但本句仍保留原候选。",
+      "mechanism": null,
+      "firstMeaningReview": "UNCHANGED_HISTORICAL_REVIEW",
+      "firstEnglishDefinition": "a period of indeterminate length (usually short) marked by some action or condition",
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:while:noun:1",
+          "sourceSynset": null,
+          "pos": "noun",
+          "sourceSense": "a period of indeterminate length (usually short) marked by some action or condition",
+          "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        },
+        {
+          "sourceId": "https://omwn.org/omw1.html",
+          "sourceRecord": null,
+          "sourceSynset": "15246353-n",
+          "pos": "noun",
+          "sourceSense": "a period of indeterminate length (usually short) marked by some action or condition",
+          "license": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"gloss\":\"一下, 一会儿, 一段时间\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:15246353-n\",\"sourceGloss\":\"一下, 一会儿, 一段时间\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:while:noun:1\",\"sourceSense\":\"a period of indeterminate length (usually short) marked by some action or condition\",\"tags\":[],\"topics\":[],\"word\":\"while\"}",
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:while:noun:1",
+          "sourceSynset": null,
+          "sourceSense": "a period of indeterminate length (usually short) marked by some action or condition",
+          "sourceLicense": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        },
+        {
+          "sourceIdentity": "{\"gloss\":\"一下；一会儿；一段时间\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:15246353-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"a period of indeterminate length (usually short) marked by some action or condition\",\"sourceSynset\":\"15246353-n\",\"sourceTerms\":[\"一下\",\"一会儿\",\"一段时间\"],\"taggedCount\":23,\"tags\":[],\"topics\":[],\"word\":\"while\"}",
+          "sourceId": "https://omwn.org/omw1.html",
+          "sourceRecord": null,
+          "sourceSynset": "15246353-n",
+          "sourceSense": "a period of indeterminate length (usually short) marked by some action or condition",
+          "sourceLicense": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    },
+    {
+      "caseId": "14d629bbc6a820fd070c5fd880a45b7d8595d6bd77a208bd99fadc31c07f8427",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 179166,
+      "group": 6,
+      "groupName": "专名／月份冲突",
+      "rootCategory": "A4",
+      "word": "Will",
+      "sentence": "Will checked the luggage tags at the ferry terminal.",
+      "expectedPOS": [
+        "name"
+      ],
+      "beforePOS": "verb",
+      "afterPOS": "verb",
+      "beforeMeaning": "将会",
+      "afterMeaning": "将会",
+      "expectedChinese": [
+        "威尔"
+      ],
+      "status": "UNRESOLVED",
+      "rootEvidence": "人名／情态冲突需来源身份与谓语边界联合证据；不按大写一律选 name。",
+      "mechanism": null,
+      "firstMeaningReview": "UNCHANGED_HISTORICAL_REVIEW",
+      "firstEnglishDefinition": null,
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)",
+          "sourceRecord": null,
+          "sourceSynset": null,
+          "pos": "verb",
+          "sourceSense": null,
+          "license": "CC-BY-SA-4.0"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"gloss\":\"将会\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"sourceId\":\"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\",\"tags\":[],\"topics\":[],\"word\":\"will\"}",
+          "sourceId": "https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)",
+          "sourceRecord": null,
+          "sourceSynset": null,
+          "sourceSense": null,
+          "sourceLicense": "CC-BY-SA-4.0"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    }
+  ],
+  "POSFixedButFineMeaningStillUnsuitable": [
+    {
+      "caseId": "1106a7396d7187aa3fd8bbe5820c2d5a85f89d58123a1abdbfabcb5b51b78039",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 127072,
+      "group": 1,
+      "groupName": "名词中心词／定语形容词",
+      "rootCategory": "A2",
+      "word": "port",
+      "sentence": "The cargo ship waited outside the port until a berth became available.",
+      "expectedPOS": [
+        "noun"
+      ],
+      "beforePOS": "adj",
+      "afterPOS": "noun",
+      "beforeMeaning": "左舷的, 左舷方向的",
+      "afterMeaning": "左舷；左舷侧",
+      "expectedChinese": [
+        "港口",
+        "港"
+      ],
+      "status": "POS_REPAIRED",
+      "rootEvidence": "有限边界语法遗漏；使用现有许可来源词性候选，恢复 POS 优先级，未确定同 POS 细义。",
+      "mechanism": "determiner-and-modifiers-head",
+      "firstMeaningReview": "FIRST_MEANING_UNSUITABLE",
+      "firstEnglishDefinition": "the left side of a ship or aircraft to someone who is aboard and facing the bow or nose",
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:port:adj:1",
+          "sourceSynset": null,
+          "pos": "adj",
+          "sourceSense": "located on the left side of a ship or aircraft",
+          "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"gloss\":\"左舷, 左舷侧\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:03642928-n\",\"sourceGloss\":\"左舷, 左舷侧\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:port:noun:1\",\"sourceSense\":\"the left side of a ship or aircraft to someone who is aboard and facing the bow or nose\",\"tags\":[],\"topics\":[],\"word\":\"port\"}",
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:port:noun:1",
+          "sourceSynset": null,
+          "sourceSense": "the left side of a ship or aircraft to someone who is aboard and facing the bow or nose",
+          "sourceLicense": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        },
+        {
+          "sourceIdentity": "{\"gloss\":\"左舷；左舷侧\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:03642928-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":4,\"sourceSense\":\"the left side of a ship or aircraft to someone who is aboard and facing the bow or nose\",\"sourceSynset\":\"03642928-n\",\"sourceTerms\":[\"左舷\",\"左舷侧\"],\"taggedCount\":1,\"tags\":[],\"topics\":[],\"word\":\"port\"}",
+          "sourceId": "https://omwn.org/omw1.html",
+          "sourceRecord": null,
+          "sourceSynset": "03642928-n",
+          "sourceSense": "the left side of a ship or aircraft to someone who is aboard and facing the bow or nose",
+          "sourceLicense": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    },
+    {
+      "caseId": "d3e134121d74a02eeaf1c287fa8aa2858250c79be0bcebe55e4c98b162490e7a",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 181511,
+      "group": 2,
+      "groupName": "限定动词／情态动词",
+      "rootCategory": "A2",
+      "word": "yield",
+      "sentence": "These mature trees yield several baskets of apples each autumn.",
+      "expectedPOS": [
+        "verb"
+      ],
+      "beforePOS": "noun",
+      "afterPOS": "verb",
+      "beforeMeaning": "付款，支付",
+      "afterMeaning": "引起；给予",
+      "expectedChinese": [
+        "出产",
+        "产生",
+        "带来"
+      ],
+      "status": "POS_REPAIRED",
+      "rootEvidence": "有限边界语法遗漏；使用现有许可来源词性候选，恢复 POS 优先级，未确定同 POS 细义。",
+      "mechanism": "attested-base-NP-predicate",
+      "firstMeaningReview": "FIRST_MEANING_UNSUITABLE",
+      "firstEnglishDefinition": "be the cause or source of",
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)",
+          "sourceRecord": null,
+          "sourceSynset": null,
+          "pos": "noun",
+          "sourceSense": null,
+          "license": "CC-BY-SA-4.0"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"contextCues\":[\"cause\",\"source\"],\"gloss\":\"引起, 给予\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02339171-v\",\"sourceGloss\":\"引起, 给予\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:yield:verb:1\",\"sourceSense\":\"be the cause or source of\",\"tags\":[],\"topics\":[],\"word\":\"yield\"}",
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:yield:verb:1",
+          "sourceSynset": null,
+          "sourceSense": "be the cause or source of",
+          "sourceLicense": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        },
+        {
+          "sourceIdentity": "{\"contextCues\":[\"cause\",\"source\"],\"gloss\":\"引起；给予\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:02339171-v\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":1,\"sourceSense\":\"be the cause or source of\",\"sourceSynset\":\"02339171-v\",\"sourceTerms\":[\"引起\",\"给予\"],\"taggedCount\":6,\"tags\":[],\"topics\":[],\"word\":\"yield\"}",
+          "sourceId": "https://omwn.org/omw1.html",
+          "sourceRecord": null,
+          "sourceSynset": "02339171-v",
+          "sourceSense": "be the cause or source of",
+          "sourceLicense": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    }
+  ],
+  "POSFixedButFineMeaningPending": [
+    {
+      "caseId": "cdb6e94082826884edc07ac1555c113ae342c83cace318b51863ec6c0584aca6",
+      "originalFile": "04-sentences.csv",
+      "originalRow": 153000,
+      "group": 1,
+      "groupName": "名词中心词／定语形容词",
+      "rootCategory": "A2",
+      "word": "spare",
+      "sentence": "After the puncture, we fitted the spare that was stored beneath the van.",
+      "expectedPOS": [
+        "noun"
+      ],
+      "beforePOS": "verb",
+      "afterPOS": "noun",
+      "beforeMeaning": "避免伤害",
+      "afterMeaning": "备件",
+      "expectedChinese": [
+        "备用轮"
+      ],
+      "status": "POS_REPAIRED",
+      "rootEvidence": "有限边界语法遗漏；使用现有许可来源词性候选，恢复 POS 优先级，未确定同 POS 细义。",
+      "mechanism": "determiner-and-modifiers-head",
+      "firstMeaningReview": "FIRST_MEANING_PENDING",
+      "firstEnglishDefinition": null,
+      "originalSourceReferences": [
+        {
+          "sourceId": "https://github.com/DanielGregorini/koreader-dicts/releases",
+          "sourceRecord": "910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:spare:verb:1",
+          "sourceSynset": null,
+          "pos": "verb",
+          "sourceSense": "refrain from harming",
+          "license": "CC-BY-SA-4.0 + WordNet-COW-and-PWN3"
+        },
+        {
+          "sourceId": "https://omwn.org/omw1.html",
+          "sourceRecord": null,
+          "sourceSynset": "02464583-v",
+          "pos": "verb",
+          "sourceSense": "refrain from harming",
+          "license": "WordNet-COW-and-PWN3"
+        }
+      ],
+      "afterFirstSourceEvidence": [
+        {
+          "sourceIdentity": "{\"gloss\":\"备件\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"noun\",\"sourceId\":\"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)\",\"tags\":[],\"topics\":[],\"word\":\"spare\"}",
+          "sourceId": "https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)",
+          "sourceRecord": null,
+          "sourceSynset": null,
+          "sourceSense": null,
+          "sourceLicense": "CC-BY-SA-4.0"
+        }
+      ],
+      "candidatePOSExists": true,
+      "sourceRecordsUnchanged": true,
+      "rawDetailsIPAAndManualUnchanged": true,
+      "senseMatchedAfter": false,
+      "referenceLabelsChanged": false
+    }
+  ],
+  "frozen84FineSenseProblems": 84,
+  "other279POSProblems": [
+    "over",
+    "stretch"
+  ],
+  "sevenSuspectedReferenceLabels": "Unchanged; source-linked meaning versus surface lexical adequacy still requires separate review.",
+  "newFrozenExampleSourceLabelConflict": {
+    "word": "since",
+    "sentence": "Since you told me about it, I've been thinking a lot.",
+    "sourceTag": "prep",
+    "afterPreferredPOS": "conj",
+    "status": "SOURCE_EXAMPLE_POS_IS_NOT_CONTEXT_GOLD; developer grammar review only, original reference retained"
+  },
+  "noAutoReclassification": true
+}

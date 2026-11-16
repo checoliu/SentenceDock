@@ -173,3 +173,15 @@ export function attestedNounPhrase(precision:MeaningPrecision,word:string,prefix
  if(new Set(hits.map(h=>h.synset)).size!==1)return undefined;
  const h=hits[0];return h&&{...h,evidence:{kind:'attested-noun-phrase' as const,phrase:h.phrase,sourceSynset:h.synset,sourceIdentity:h.source.sourceIdentity,definition:h.source.sourceSense}};
 }
+
+// Preview preference only: an attested adjective before an attested NP head.
+// Noun adjuncts can share this slot; never turn this into sense/IPA certainty.
+export function previewAdjectiveModifier(word:string,sentence:string){
+ const matches=[...sentence.matchAll(/[a-z]+(?:['’-][a-z]+)*/gi)];
+ const target=matches.filter(t=>normalizeWord(t[0])===normalizeWord(word));
+ if(target.length!==1||(fact(word)&A)===0)return false;
+ const t=target[0],prefix=sentence.slice(0,t.index),suffix=sentence.slice(t.index!+t[0].length);
+ if(!safeSyntaxContext(prefix,suffix)||!/(?:^|\s)(?:a|an|the|this|that|my|your|his|her|our|their)\s+$/i.test(prefix))return false;
+ const next=/^\s+([a-z]+)\b/i.exec(suffix)?.[1];
+ return !!next&&(fact(next)&N)!==0;
+}

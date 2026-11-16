@@ -16,7 +16,8 @@
     "ocr:assets": "node scripts/copy_ocr_assets.mjs",
     "predev": "npm run ocr:assets && npm run speech:assets",
     "prebuild": "npm run ocr:assets && npm run speech:assets",
-    "speech:assets": "node scripts/copy_speech_assets.mjs"
+    "speech:assets": "node scripts/copy_speech_assets.mjs",
+    "build:labs": "npm run typecheck && npm run ocr:assets && npm run speech:assets && vite build --mode labs"
   },
   "dependencies": {
     "@hugeicons/core-free-icons": "4.3.5",

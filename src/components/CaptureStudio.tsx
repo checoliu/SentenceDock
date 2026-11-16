@@ -171,14 +171,14 @@ export function CaptureStudio({
           <HelpTip label="冻结与共享说明">
             冻结只暂停识别，不暂停源视频或停止共享。请使用停止共享结束捕获。
           </HelpTip>
-          <a
+          {(import.meta.env.DEV||import.meta.env.MODE==='labs')&&<a
             className="text-button"
             href="/ocr-test.html"
             target="_blank"
             rel="noreferrer"
           >
             打开自制字幕测试页 <Icon name="arrow" size={13}/>
-          </a>
+          </a>}
         </div>
         {active&&state.source&&<p className="capture-source-check">{state.source.kind==='browser'?'标签页':state.source.kind==='window'?'窗口':state.source.kind==='monitor'?'屏幕':'共享画面'}{state.source.width>0?` · ${state.source.width} × ${state.source.height}`:''} · 请核对预览中的字幕。浏览器不保证提供网页名称。</p>}
         {active&&(surface==="window"||surface==="monitor")&&<p className="capture-help">窗口或屏幕预览可能递归，请将本页移出识别区域，必要时隐藏预览。</p>}

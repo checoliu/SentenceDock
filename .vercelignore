@@ -1,0 +1,28 @@
+# Deny by default: never upload audits, profiles, local caches or .env files.
+*
+!src/
+!src/**
+!public/
+!public/**
+!scripts/
+!scripts/copy_ocr_assets.mjs
+!scripts/copy_speech_assets.mjs
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.speech.json
+!vite.config.ts
+!index.html
+!vercel.json
+!.vercelignore
+# Rebuilt by the existing prebuild scripts from locked npm dependencies.
+public/speech/**
+public/ocr/core/**
+public/ocr/worker.min.js
+public/ocr/worker.min.js.LICENSE.txt
+public/ocr/tesseract.min.js.LICENSE.txt
+public/ocr/runtime-manifest.json
+# Keep secrets and local logs out even if placed beneath an allowed directory.
+**/.env*
+**/*.log
+**/.DS_Store

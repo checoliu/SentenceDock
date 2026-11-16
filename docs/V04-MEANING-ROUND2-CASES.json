@@ -1,0 +1,3504 @@
+{
+  "summary": {
+    "cases": 60,
+    "sourceReviewed": 43,
+    "noLocalPhraseGold": 8,
+    "ambiguousOrMention": 9,
+    "reviewer": "Development assistant; not independent human certification",
+    "before": {
+      "SUITABLE": 15,
+      "UNSUITABLE": 21,
+      "PARTIAL_OR_SOURCE_CONFLICT": 7,
+      "UNVERIFIED": 17
+    },
+    "after": {
+      "SUITABLE": 18,
+      "UNSUITABLE": 18,
+      "PARTIAL_OR_SOURCE_CONFLICT": 7,
+      "UNVERIFIED": 17
+    },
+    "posDenominator": 58,
+    "posBefore": 49,
+    "posAfter": 50,
+    "negativeRegressions": 0,
+    "previewChanges": [
+      "DQ2-011",
+      "DQ2-014",
+      "DQ2-060"
+    ],
+    "invariantsPassed": 60
+  },
+  "cases": [
+    {
+      "caseId": "DQ2-001",
+      "category": "common",
+      "word": "familiar",
+      "lemma": "familiar",
+      "sentence": "A familiar word can open the door to an unfamiliar world.",
+      "expectedPOS": "adj",
+      "targetChinese": "熟悉的",
+      "targetMeaning": "known",
+      "reference": "https://en.wiktionary.org/wiki/familiar",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "adj",
+        "text": "熟悉的；常见的",
+        "definition": "well known or easily recognized",
+        "status": "insufficientEvidence",
+        "fullFirst": "常见的；熟悉的",
+        "sourceIdentitySHA256": [
+          "391216215ee086236f6faa35673a63c22d60d0cad4981403237fe6a36aa87e7e",
+          "6f3b463867c4f8c694c80c9e73b5523569765895a86b325480497d70cf9d06c9"
+        ]
+      },
+      "after": {
+        "pos": "adj",
+        "text": "熟悉的；常见的",
+        "definition": "well known or easily recognized",
+        "status": "insufficientEvidence",
+        "fullFirst": "常见的；熟悉的",
+        "sourceIdentitySHA256": [
+          "391216215ee086236f6faa35673a63c22d60d0cad4981403237fe6a36aa87e7e",
+          "6f3b463867c4f8c694c80c9e73b5523569765895a86b325480497d70cf9d06c9"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "familiar",
+        "pos": "adj",
+        "senseId": "oewn-familiar__3.00.00..",
+        "definition": "well known or easily recognized",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[0].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "SUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-002",
+      "category": "common",
+      "word": "familiar",
+      "lemma": "familiar",
+      "sentence": "I saw a familiar face in the crowd.",
+      "expectedPOS": "adj",
+      "targetChinese": "熟悉的",
+      "targetMeaning": "known",
+      "reference": "https://en.wiktionary.org/wiki/familiar",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "adj",
+        "text": "熟悉的；常见的",
+        "definition": "well known or easily recognized",
+        "status": "insufficientEvidence",
+        "fullFirst": "常见的；熟悉的",
+        "sourceIdentitySHA256": [
+          "391216215ee086236f6faa35673a63c22d60d0cad4981403237fe6a36aa87e7e",
+          "6f3b463867c4f8c694c80c9e73b5523569765895a86b325480497d70cf9d06c9"
+        ]
+      },
+      "after": {
+        "pos": "adj",
+        "text": "熟悉的；常见的",
+        "definition": "well known or easily recognized",
+        "status": "insufficientEvidence",
+        "fullFirst": "常见的；熟悉的",
+        "sourceIdentitySHA256": [
+          "391216215ee086236f6faa35673a63c22d60d0cad4981403237fe6a36aa87e7e",
+          "6f3b463867c4f8c694c80c9e73b5523569765895a86b325480497d70cf9d06c9"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "familiar",
+        "pos": "adj",
+        "senseId": "oewn-familiar__3.00.00..",
+        "definition": "well known or easily recognized",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[1].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "SUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-003",
+      "category": "common",
+      "word": "familiar",
+      "lemma": "familiar",
+      "sentence": "She is familiar with the process.",
+      "expectedPOS": "adj",
+      "targetChinese": "熟悉；通晓",
+      "targetMeaning": "acquainted",
+      "reference": "https://en.wiktionary.org/wiki/familiar",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "adj",
+        "text": "熟悉的；常见的",
+        "definition": "well known or easily recognized",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "copular-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "常见的；熟悉的",
+        "sourceIdentitySHA256": [
+          "391216215ee086236f6faa35673a63c22d60d0cad4981403237fe6a36aa87e7e",
+          "6f3b463867c4f8c694c80c9e73b5523569765895a86b325480497d70cf9d06c9"
+        ]
+      },
+      "after": {
+        "pos": "adj",
+        "text": "熟悉的；常见的",
+        "definition": "well known or easily recognized",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "copular-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "常见的；熟悉的",
+        "sourceIdentitySHA256": [
+          "391216215ee086236f6faa35673a63c22d60d0cad4981403237fe6a36aa87e7e",
+          "6f3b463867c4f8c694c80c9e73b5523569765895a86b325480497d70cf9d06c9"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "familiar",
+        "pos": "adj",
+        "senseId": "oewn-familiar__5.00.00.informed.00",
+        "definition": "(usually followed by ‘with’) well informed about or knowing thoroughly",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[2].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "SUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-004",
+      "category": "common",
+      "word": "familiar",
+      "lemma": "familiar",
+      "sentence": "The witch summoned her familiar.",
+      "expectedPOS": "noun",
+      "targetChinese": "使魔",
+      "targetMeaning": "spirit",
+      "reference": "https://en.wiktionary.org/wiki/familiar",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "使魔",
+        "definition": "An attendant spirit, often in animal or demon form.",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "使魔",
+        "sourceIdentitySHA256": [
+          "6551d8235ed184e070487c27b3ffc2ca36ca27aca228f657764dac12195a48e8"
+        ]
+      },
+      "after": {
+        "pos": "noun",
+        "text": "使魔",
+        "definition": "An attendant spirit, often in animal or demon form.",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "使魔",
+        "sourceIdentitySHA256": [
+          "6551d8235ed184e070487c27b3ffc2ca36ca27aca228f657764dac12195a48e8"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "familiar",
+        "pos": "noun",
+        "senseId": "simple:familiar:noun:0",
+        "definition": "A familiar is the magical pet of a witch, often a cat.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[3].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "SUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-005",
+      "category": "common",
+      "word": "record",
+      "lemma": "record",
+      "sentence": "I played a record on the turntable.",
+      "expectedPOS": "noun",
+      "targetChinese": "唱片",
+      "targetMeaning": "sound recording",
+      "reference": "https://en.wiktionary.org/wiki/record",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "最高纪录",
+        "definition": "an extreme attainment; the best (or worst) performance ever attested (as in a sport)",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "最高纪录",
+        "sourceIdentitySHA256": [
+          "fde37a5cfa9526988da877c7690b1ce466433e72fd42c95859ac56a207370d8f",
+          "658e6544c068bbec71861a25c5eb3af9e51492cf0f8e8df03154d88031085442"
+        ]
+      },
+      "after": {
+        "pos": "noun",
+        "text": "最高纪录",
+        "definition": "an extreme attainment; the best (or worst) performance ever attested (as in a sport)",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "最高纪录",
+        "sourceIdentitySHA256": [
+          "fde37a5cfa9526988da877c7690b1ce466433e72fd42c95859ac56a207370d8f",
+          "658e6544c068bbec71861a25c5eb3af9e51492cf0f8e8df03154d88031085442"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "record",
+        "pos": "noun",
+        "senseId": "simple:record:noun:1",
+        "definition": "A record is a big round black plastic thing with music or other sounds on it.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[4].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-006",
+      "category": "common",
+      "word": "record",
+      "lemma": "record",
+      "sentence": "Keep a record of every payment.",
+      "expectedPOS": "noun",
+      "targetChinese": "记录",
+      "targetMeaning": "evidence",
+      "reference": "https://en.wiktionary.org/wiki/record",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "最高纪录",
+        "definition": "an extreme attainment; the best (or worst) performance ever attested (as in a sport)",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "最高纪录",
+        "sourceIdentitySHA256": [
+          "fde37a5cfa9526988da877c7690b1ce466433e72fd42c95859ac56a207370d8f",
+          "658e6544c068bbec71861a25c5eb3af9e51492cf0f8e8df03154d88031085442"
+        ]
+      },
+      "after": {
+        "pos": "noun",
+        "text": "最高纪录",
+        "definition": "an extreme attainment; the best (or worst) performance ever attested (as in a sport)",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "最高纪录",
+        "sourceIdentitySHA256": [
+          "fde37a5cfa9526988da877c7690b1ce466433e72fd42c95859ac56a207370d8f",
+          "658e6544c068bbec71861a25c5eb3af9e51492cf0f8e8df03154d88031085442"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "record",
+        "pos": "noun",
+        "senseId": "simple:record:noun:0",
+        "definition": "A record is something in writing to tell what happened.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[5].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-007",
+      "category": "common",
+      "word": "record",
+      "lemma": "record",
+      "sentence": "She broke the world record.",
+      "expectedPOS": "noun",
+      "targetChinese": "纪录",
+      "targetMeaning": "extreme attainment",
+      "reference": "https://en.wiktionary.org/wiki/record",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "最高纪录",
+        "definition": "an extreme attainment; the best (or worst) performance ever attested (as in a sport)",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "最高纪录",
+        "sourceIdentitySHA256": [
+          "fde37a5cfa9526988da877c7690b1ce466433e72fd42c95859ac56a207370d8f",
+          "658e6544c068bbec71861a25c5eb3af9e51492cf0f8e8df03154d88031085442"
+        ]
+      },
+      "after": {
+        "pos": "noun",
+        "text": "最高纪录",
+        "definition": "an extreme attainment; the best (or worst) performance ever attested (as in a sport)",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "最高纪录",
+        "sourceIdentitySHA256": [
+          "fde37a5cfa9526988da877c7690b1ce466433e72fd42c95859ac56a207370d8f",
+          "658e6544c068bbec71861a25c5eb3af9e51492cf0f8e8df03154d88031085442"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "record",
+        "pos": "noun",
+        "senseId": "oewn-record__1.04.00..",
+        "definition": "an extreme attainment; the best (or worst) performance ever attested (as in a sport)",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[6].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "PARTIAL_OR_SOURCE_CONFLICT",
+      "afterVerdict": "PARTIAL_OR_SOURCE_CONFLICT",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-008",
+      "category": "common",
+      "word": "record",
+      "lemma": "record",
+      "sentence": "Please record the lecture.",
+      "expectedPOS": "verb",
+      "targetChinese": "记录；录制",
+      "targetMeaning": "register",
+      "reference": "https://en.wiktionary.org/wiki/record",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "记录",
+        "definition": "register electronically",
+        "status": "candidate",
+        "fullFirst": "记录",
+        "sourceIdentitySHA256": [
+          "bca8565b1403c3be8c1b90d685aa88d2f8db88fcd3ddd3192a13ced8f7626ece",
+          "2908d77a28dcdbfccaad00b0519662802ec295caba811eb211f1533a5f9592c5"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "记录",
+        "definition": "register electronically",
+        "status": "candidate",
+        "fullFirst": "记录",
+        "sourceIdentitySHA256": [
+          "bca8565b1403c3be8c1b90d685aa88d2f8db88fcd3ddd3192a13ced8f7626ece",
+          "2908d77a28dcdbfccaad00b0519662802ec295caba811eb211f1533a5f9592c5"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "record",
+        "pos": "verb",
+        "senseId": "simple:record:verb:1",
+        "definition": "To put music or other sounds onto a machine.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[7].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "SUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-009",
+      "category": "common",
+      "word": "present",
+      "lemma": "present",
+      "sentence": "She opened the present.",
+      "expectedPOS": "noun",
+      "targetChinese": "礼物",
+      "targetMeaning": "gift",
+      "reference": "https://en.wiktionary.org/wiki/present",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "当今；现在；目前",
+        "definition": "the period of time that is happening now; any continuous stretch of time including the moment of speech",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "当今；现在；目前",
+        "sourceIdentitySHA256": [
+          "5d4afdd9597531b2ac4fa4baaf3e07359448afa917276b6307b3fc791be5dcc9",
+          "00ba6320e2df684f33c880e5c0d0d584a4a6041c5cc1ce9f41255ed957d83d40"
+        ]
+      },
+      "after": {
+        "pos": "noun",
+        "text": "当今；现在；目前",
+        "definition": "the period of time that is happening now; any continuous stretch of time including the moment of speech",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "当今；现在；目前",
+        "sourceIdentitySHA256": [
+          "5d4afdd9597531b2ac4fa4baaf3e07359448afa917276b6307b3fc791be5dcc9",
+          "00ba6320e2df684f33c880e5c0d0d584a4a6041c5cc1ce9f41255ed957d83d40"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "present",
+        "pos": "noun",
+        "senseId": "simple:present:noun:0",
+        "definition": "A present is a gift; something that someone gives to someone else.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[8].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-010",
+      "category": "common",
+      "word": "present",
+      "lemma": "present",
+      "sentence": "The present system works well.",
+      "expectedPOS": "adj",
+      "targetChinese": "目前的；当前的",
+      "targetMeaning": "now",
+      "reference": "https://en.wiktionary.org/wiki/present",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "adj",
+        "text": "现在的",
+        "definition": "temporal sense; intermediate between past and future; now existing or happening or in consideration",
+        "status": "insufficientEvidence",
+        "fullFirst": "当今；现在；目前",
+        "sourceIdentitySHA256": [
+          "f6e4fb29205f06e5e250181855e0ec4d94f32eba855990792d8b1c43c6516b81",
+          "84dfdec36e4aad0fa581646e24f87bfa5c23dadbc20df6635fc84d2cccaffe78"
+        ]
+      },
+      "after": {
+        "pos": "adj",
+        "text": "现在的",
+        "definition": "temporal sense; intermediate between past and future; now existing or happening or in consideration",
+        "status": "candidate",
+        "evidence": {
+          "kind": "source-grammar-preference",
+          "source": "ewn",
+          "senseId": "oewn-present__3.00.01..",
+          "definition": "temporal sense; intermediate between past and future; now existing or happening or in consideration",
+          "examples": [
+            "the present leader",
+            "articles for present use",
+            "the present topic",
+            "the present system",
+            "present observations"
+          ],
+          "limitation": "Candidate preference only; no new sense or IPA confirmation"
+        },
+        "fullFirst": "现在的",
+        "sourceIdentitySHA256": [
+          "f6e4fb29205f06e5e250181855e0ec4d94f32eba855990792d8b1c43c6516b81",
+          "84dfdec36e4aad0fa581646e24f87bfa5c23dadbc20df6635fc84d2cccaffe78"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "present",
+        "pos": "adj",
+        "senseId": "oewn-present__3.00.01..",
+        "definition": "temporal sense; intermediate between past and future; now existing or happening or in consideration",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[9].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "SUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-011",
+      "category": "common",
+      "word": "present",
+      "lemma": "present",
+      "sentence": "All students are present today.",
+      "expectedPOS": "adj",
+      "targetChinese": "在场的；出席的",
+      "targetMeaning": "being in a place",
+      "reference": "https://en.wiktionary.org/wiki/present",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "当今；现在；目前",
+        "definition": "the period of time that is happening now; any continuous stretch of time including the moment of speech",
+        "status": "insufficientEvidence",
+        "fullFirst": "当今；现在；目前",
+        "sourceIdentitySHA256": [
+          "5d4afdd9597531b2ac4fa4baaf3e07359448afa917276b6307b3fc791be5dcc9",
+          "00ba6320e2df684f33c880e5c0d0d584a4a6041c5cc1ce9f41255ed957d83d40"
+        ]
+      },
+      "after": {
+        "pos": "adj",
+        "text": "出席的；在场的",
+        "definition": "being or existing in a specified place",
+        "status": "candidate",
+        "evidence": {
+          "kind": "source-grammar-preference",
+          "source": "ewn",
+          "senseId": "oewn-present__3.00.02..",
+          "definition": "being or existing in a specified place",
+          "examples": [
+            "the murderer is present in this room",
+            "present at the wedding",
+            "present at the creation"
+          ],
+          "limitation": "Candidate preference only; no new sense or IPA confirmation"
+        },
+        "fullFirst": "出席的；在场的",
+        "sourceIdentitySHA256": [
+          "96cedf5015d60364ae0896e36702f2a99553741c1bd1faa59f87703b1a034470",
+          "abdc71a3ca46ad6ef7c989ac519f262677b4f5f585c492f0cf098b5142be604a"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "present",
+        "pos": "adj",
+        "senseId": "oewn-present__3.00.02..",
+        "definition": "being or existing in a specified place",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[10].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-012",
+      "category": "common",
+      "word": "present",
+      "lemma": "present",
+      "sentence": "They will present the results tomorrow.",
+      "expectedPOS": "verb",
+      "targetChinese": "展示；呈现",
+      "targetMeaning": "show",
+      "reference": "https://en.wiktionary.org/wiki/present",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "展出；展示；展览；演示；示范",
+        "definition": "give an exhibition of to an interested audience",
+        "status": "candidate",
+        "fullFirst": "展出；展示；展览；演示；示范",
+        "sourceIdentitySHA256": [
+          "28dd42ed80669b0f2a9f04c243e342048b62524a498fd6a28bcaf1f5757d99ea",
+          "fe6f6829a4e33bea52051d879d9750ac1a305168b0afd50095a6568f26b0f24f"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "展出；展示；展览；演示；示范",
+        "definition": "give an exhibition of to an interested audience",
+        "status": "candidate",
+        "fullFirst": "展出；展示；展览；演示；示范",
+        "sourceIdentitySHA256": [
+          "28dd42ed80669b0f2a9f04c243e342048b62524a498fd6a28bcaf1f5757d99ea",
+          "fe6f6829a4e33bea52051d879d9750ac1a305168b0afd50095a6568f26b0f24f"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "present",
+        "pos": "verb",
+        "senseId": "simple:present:verb:0",
+        "definition": "When you present something, you show it or give it to someone.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[11].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "SUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-013",
+      "category": "common",
+      "word": "mean",
+      "lemma": "mean",
+      "sentence": "What does this symbol mean?",
+      "expectedPOS": "verb",
+      "targetChinese": "意味着；表示",
+      "targetMeaning": "denote",
+      "reference": "https://en.wiktionary.org/wiki/mean",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "意味着；意思是；暗示；蕴涵；衍推",
+        "definition": "have as a logical consequence",
+        "status": "insufficientEvidence",
+        "fullFirst": "意味着；意思是；暗示；蕴涵；衍推",
+        "sourceIdentitySHA256": [
+          "65d43731474b062b801fee073e3554aa865809f9357f9aa56628fa5dbd56b7ad",
+          "25dfcef9217baecf76ec4153bccd6208157348685a8dca5e61841744ae28a005"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "意味着；意思是；暗示；蕴涵；衍推",
+        "definition": "have as a logical consequence",
+        "status": "insufficientEvidence",
+        "fullFirst": "意味着；意思是；暗示；蕴涵；衍推",
+        "sourceIdentitySHA256": [
+          "65d43731474b062b801fee073e3554aa865809f9357f9aa56628fa5dbd56b7ad",
+          "25dfcef9217baecf76ec4153bccd6208157348685a8dca5e61841744ae28a005"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "mean",
+        "pos": "verb",
+        "senseId": "oewn-mean__2.32.03..",
+        "definition": "denote or connote",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[12].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "PARTIAL_OR_SOURCE_CONFLICT",
+      "afterVerdict": "PARTIAL_OR_SOURCE_CONFLICT",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-014",
+      "category": "common",
+      "word": "mean",
+      "lemma": "mean",
+      "sentence": "I mean to help you.",
+      "expectedPOS": "verb",
+      "targetChinese": "打算",
+      "targetMeaning": "intend",
+      "reference": "https://en.wiktionary.org/wiki/mean",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "意味着；意思是；暗示；蕴涵；衍推",
+        "definition": "have as a logical consequence",
+        "status": "candidate",
+        "fullFirst": "意味着；意思是；暗示；蕴涵；衍推",
+        "sourceIdentitySHA256": [
+          "65d43731474b062b801fee073e3554aa865809f9357f9aa56628fa5dbd56b7ad",
+          "25dfcef9217baecf76ec4153bccd6208157348685a8dca5e61841744ae28a005"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "打算",
+        "definition": "to fix the mind upon a goal",
+        "status": "candidate",
+        "evidence": {
+          "kind": "source-grammar-preference",
+          "source": "ewn",
+          "senseId": "oewn-mean__2.31.00..",
+          "definition": "have in mind as a purpose",
+          "examples": [
+            "I mean no harm"
+          ],
+          "translationReview": {
+            "enabled": true,
+            "id": "DQ2-synonym-translation-001",
+            "targetSource": "ewn",
+            "targetSenseId": "oewn-mean__2.31.00..",
+            "targetDefinition": "have in mind as a purpose",
+            "targetPOS": "verb",
+            "requiredSynonym": "intend",
+            "donorLexicalSenseId": "oewn-intend__2.31.00..",
+            "donorLexicalDefinition": "have in mind as a purpose",
+            "donor": {
+              "word": "intend",
+              "pos": "verb",
+              "phonetics": [],
+              "source": "English Wiktionary contributors via Kaikki",
+              "sourceUrl": "https://kaikki.org/dictionary/English/meaning/i/in/intend.jsonl",
+              "license": "CC-BY-SA-4.0",
+              "senses": [
+                {
+                  "gloss": "打算",
+                  "tags": [],
+                  "topics": [],
+                  "semanticGroup": "wikt:7af958a7f62035394d38",
+                  "sourceSense": "to fix the mind upon a goal",
+                  "sourceRecord": "c67b59786028bd623f2d",
+                  "sourceOrder": 16,
+                  "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+                  "reviewStatus": "source-linked-not-independently-reviewed",
+                  "isPhrase": false,
+                  "contextPreferred": false
+                }
+              ]
+            },
+            "donorSHA256": "25fd9b23a17674f2ad1e4fad9b90c5eb9550fe8f677916bf481e8a9561a3ac54",
+            "reviewStatus": "development-source-review; not independent human certification",
+            "reason": "Same attested EWN definition and synonym; Chinese retained verbatim from licensed intend source. No source identities are merged.",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "English Wiktionary contributors / Kaikki; existing local licensed extract"
+          },
+          "limitation": "Candidate preference only; no new sense or IPA confirmation"
+        },
+        "fullFirst": "打算",
+        "sourceIdentitySHA256": [
+          "e53304c3bb1e6ca8ba80374838a571091bc447194b14e0df9e0ea70395a72c05"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "mean",
+        "pos": "verb",
+        "senseId": "oewn-mean__2.31.00..",
+        "definition": "have in mind as a purpose",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[13].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-015",
+      "category": "common",
+      "word": "light",
+      "lemma": "light",
+      "sentence": "The room is full of light.",
+      "expectedPOS": "noun",
+      "targetChinese": "光",
+      "targetMeaning": "illumination",
+      "reference": "https://en.wiktionary.org/wiki/light",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "adj",
+        "text": "不重的；轻的",
+        "definition": "of comparatively little physical weight or density",
+        "status": "insufficientEvidence",
+        "fullFirst": "不重的；轻的",
+        "sourceIdentitySHA256": [
+          "dfdbb2b1b46c9b72a71ea06e2e32cff0a847b32d4d2f07cefb5c2a82e85ee560",
+          "bc440c6f7aed7c81735b4e60327160b35a00f95aa1cebfd52e2e971489b26338"
+        ]
+      },
+      "after": {
+        "pos": "adj",
+        "text": "不重的；轻的",
+        "definition": "of comparatively little physical weight or density",
+        "status": "insufficientEvidence",
+        "fullFirst": "不重的；轻的",
+        "sourceIdentitySHA256": [
+          "dfdbb2b1b46c9b72a71ea06e2e32cff0a847b32d4d2f07cefb5c2a82e85ee560",
+          "bc440c6f7aed7c81735b4e60327160b35a00f95aa1cebfd52e2e971489b26338"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "light",
+        "pos": "noun",
+        "senseId": "simple:light:noun:0",
+        "definition": "The energy that our eyes sense is light.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[14].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-016",
+      "category": "same-pos",
+      "word": "port",
+      "lemma": "port",
+      "sentence": "The ship entered the port.",
+      "expectedPOS": "noun",
+      "targetChinese": "港口",
+      "targetMeaning": "harbor",
+      "reference": "https://en.wiktionary.org/wiki/port",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "左舷；左舷侧",
+        "definition": "the left side of a ship or aircraft to someone who is aboard and facing the bow or nose",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "左舷；左舷侧",
+        "sourceIdentitySHA256": [
+          "1364920cfe9a9d30dfeca1f49e266c1324ab6116272f1b0f608fd44c95a587a0",
+          "17de37cec63155ca4f1d0dab0e0bbf17c39126630f7350873ae341c4f2844e99"
+        ]
+      },
+      "after": {
+        "pos": "noun",
+        "text": "左舷；左舷侧",
+        "definition": "the left side of a ship or aircraft to someone who is aboard and facing the bow or nose",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "左舷；左舷侧",
+        "sourceIdentitySHA256": [
+          "1364920cfe9a9d30dfeca1f49e266c1324ab6116272f1b0f608fd44c95a587a0",
+          "17de37cec63155ca4f1d0dab0e0bbf17c39126630f7350873ae341c4f2844e99"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "port",
+        "pos": "noun",
+        "senseId": "simple:port:noun:0",
+        "definition": "A port is a place for ships to stop to trade or refuel.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[15].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-017",
+      "category": "same-pos",
+      "word": "port",
+      "lemma": "port",
+      "sentence": "Connect the cable to the USB port.",
+      "expectedPOS": "noun",
+      "targetChinese": "端口",
+      "targetMeaning": "computer circuit",
+      "reference": "https://en.wiktionary.org/wiki/port",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "adj",
+        "text": "左舷的, 左舷方向的",
+        "definition": "located on the left side of a ship or aircraft",
+        "status": "insufficientEvidence",
+        "fullFirst": "左舷的, 左舷方向的",
+        "sourceIdentitySHA256": [
+          "9b6703b0df70e26848f06e6804453b73c643457538e011ca478ed1e41f7f5a09"
+        ]
+      },
+      "after": {
+        "pos": "adj",
+        "text": "左舷的, 左舷方向的",
+        "definition": "located on the left side of a ship or aircraft",
+        "status": "insufficientEvidence",
+        "fullFirst": "左舷的, 左舷方向的",
+        "sourceIdentitySHA256": [
+          "9b6703b0df70e26848f06e6804453b73c643457538e011ca478ed1e41f7f5a09"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "port",
+        "pos": "noun",
+        "senseId": "simple:port:noun:1",
+        "definition": "A port is a socket in a computer where a device can be plugged in.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[16].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-018",
+      "category": "same-pos",
+      "word": "port",
+      "lemma": "port",
+      "sentence": "Turn the boat to port.",
+      "expectedPOS": "noun",
+      "targetChinese": "左舷",
+      "targetMeaning": "left side",
+      "reference": "https://en.wiktionary.org/wiki/port",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "adj",
+        "text": "左舷的, 左舷方向的",
+        "definition": "located on the left side of a ship or aircraft",
+        "status": "candidate",
+        "fullFirst": "左舷的, 左舷方向的",
+        "sourceIdentitySHA256": [
+          "9b6703b0df70e26848f06e6804453b73c643457538e011ca478ed1e41f7f5a09"
+        ]
+      },
+      "after": {
+        "pos": "adj",
+        "text": "左舷的, 左舷方向的",
+        "definition": "located on the left side of a ship or aircraft",
+        "status": "candidate",
+        "fullFirst": "左舷的, 左舷方向的",
+        "sourceIdentitySHA256": [
+          "9b6703b0df70e26848f06e6804453b73c643457538e011ca478ed1e41f7f5a09"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "port",
+        "pos": "noun",
+        "senseId": "oewn-port__1.06.02..",
+        "definition": "the left side of a ship or aircraft to someone who is aboard and facing the bow or nose",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[17].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-019",
+      "category": "same-pos",
+      "word": "yield",
+      "lemma": "yield",
+      "sentence": "These fields yield crops every summer.",
+      "expectedPOS": "verb",
+      "targetChinese": "出产；产生",
+      "targetMeaning": "produce",
+      "reference": "https://en.wiktionary.org/wiki/yield",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "付款，支付",
+        "status": "insufficientEvidence",
+        "fullFirst": "付款，支付",
+        "sourceIdentitySHA256": [
+          "e981abfb03d543241d7c8c11b54d460b4a2cfb4a8ebe382ad8e48e67132f8f00"
+        ]
+      },
+      "after": {
+        "pos": "noun",
+        "text": "付款，支付",
+        "status": "insufficientEvidence",
+        "fullFirst": "付款，支付",
+        "sourceIdentitySHA256": [
+          "e981abfb03d543241d7c8c11b54d460b4a2cfb4a8ebe382ad8e48e67132f8f00"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "yield",
+        "pos": "verb",
+        "senseId": "simple:yield:verb:1",
+        "definition": "To yield is to produce something.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[18].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-020",
+      "category": "same-pos",
+      "word": "yield",
+      "lemma": "yield",
+      "sentence": "Drivers must yield to traffic from the right.",
+      "expectedPOS": "verb",
+      "targetChinese": "让行",
+      "targetMeaning": "give way",
+      "reference": "https://en.wiktionary.org/wiki/yield",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "引起；给予",
+        "definition": "be the cause or source of",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "modal-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "引起；给予",
+        "sourceIdentitySHA256": [
+          "4918fff2a5bdc90ede065c2f43bac3cf0d20b446000cfc08653f086518b2b1d0",
+          "fa6f045438d6a4f5331c822b82e7d2d1d844ce0b07b952e5f23b1d4ee2c45bde"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "引起；给予",
+        "definition": "be the cause or source of",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "modal-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "引起；给予",
+        "sourceIdentitySHA256": [
+          "4918fff2a5bdc90ede065c2f43bac3cf0d20b446000cfc08653f086518b2b1d0",
+          "fa6f045438d6a4f5331c822b82e7d2d1d844ce0b07b952e5f23b1d4ee2c45bde"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "yield",
+        "pos": "verb",
+        "senseId": "simple:yield:verb:0",
+        "definition": "To yield is to give way to someone or something else",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[19].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-021",
+      "category": "same-pos",
+      "word": "yield",
+      "lemma": "yield",
+      "sentence": "They refused to yield to pressure.",
+      "expectedPOS": "verb",
+      "targetChinese": "屈服",
+      "targetMeaning": "give in",
+      "reference": "https://en.wiktionary.org/wiki/yield",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "屈服；投降；放弃",
+        "definition": "end resistance, as under pressure or force",
+        "status": "candidate",
+        "fullFirst": "屈服；投降；放弃",
+        "sourceIdentitySHA256": [
+          "c71b22f8467e7259a848c8970b9ddca0b14940930c1ad11ee7ffb21726b1218b",
+          "fbc17328a9e5af73d7567f85aa543231ade7e3f85e2c5e94fde7dd586f34dbd8"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "屈服；投降；放弃",
+        "definition": "end resistance, as under pressure or force",
+        "status": "candidate",
+        "fullFirst": "屈服；投降；放弃",
+        "sourceIdentitySHA256": [
+          "c71b22f8467e7259a848c8970b9ddca0b14940930c1ad11ee7ffb21726b1218b",
+          "fbc17328a9e5af73d7567f85aa543231ade7e3f85e2c5e94fde7dd586f34dbd8"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "yield",
+        "pos": "verb",
+        "senseId": "oewn-yield__2.42.00..",
+        "definition": "give in, as to influence or pressure",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[20].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "SUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-022",
+      "category": "same-pos",
+      "word": "spare",
+      "lemma": "spare",
+      "sentence": "Keep a spare key in your bag.",
+      "expectedPOS": "adj",
+      "targetChinese": "备用的",
+      "targetMeaning": "reserve",
+      "reference": "https://en.wiktionary.org/wiki/spare",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "adj",
+        "text": "多余的",
+        "status": "insufficientEvidence",
+        "fullFirst": "避免伤害",
+        "sourceIdentitySHA256": [
+          "b06abce2eb5dc19843ca8015d85fe1b8861f5161557b22d422cf94e0c0a5ee18"
+        ]
+      },
+      "after": {
+        "pos": "adj",
+        "text": "多余的",
+        "status": "insufficientEvidence",
+        "fullFirst": "避免伤害",
+        "sourceIdentitySHA256": [
+          "b06abce2eb5dc19843ca8015d85fe1b8861f5161557b22d422cf94e0c0a5ee18"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "spare",
+        "pos": "adj",
+        "senseId": "oewn-spare__5.00.02.unnecessary.00",
+        "definition": "kept in reserve especially for emergency use",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[21].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "PARTIAL_OR_SOURCE_CONFLICT",
+      "afterVerdict": "PARTIAL_OR_SOURCE_CONFLICT",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-023",
+      "category": "same-pos",
+      "word": "spare",
+      "lemma": "spare",
+      "sentence": "We have no spare space.",
+      "expectedPOS": "adj",
+      "targetChinese": "多余的；空余的",
+      "targetMeaning": "extra",
+      "reference": "https://en.wiktionary.org/wiki/spare",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "避免伤害",
+        "definition": "refrain from harming",
+        "status": "insufficientEvidence",
+        "fullFirst": "避免伤害",
+        "sourceIdentitySHA256": [
+          "751341e8d1654d150925d28b8a992f71eebb3e7b9e770520a42a00b9c7f7ceac",
+          "48eaf056410a45e7ce47c9d0b1835fac309a4fb1c68cdae8879371f180f56f7e"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "避免伤害",
+        "definition": "refrain from harming",
+        "status": "insufficientEvidence",
+        "fullFirst": "避免伤害",
+        "sourceIdentitySHA256": [
+          "751341e8d1654d150925d28b8a992f71eebb3e7b9e770520a42a00b9c7f7ceac",
+          "48eaf056410a45e7ce47c9d0b1835fac309a4fb1c68cdae8879371f180f56f7e"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "spare",
+        "pos": "adj",
+        "senseId": "oewn-spare__5.00.01.unnecessary.00",
+        "definition": "more than is needed, desired, or required",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[22].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-024",
+      "category": "same-pos",
+      "word": "spare",
+      "lemma": "spare",
+      "sentence": "Can you spare a minute?",
+      "expectedPOS": "verb",
+      "targetChinese": "抽出；匀出",
+      "targetMeaning": "afford",
+      "reference": "https://en.wiktionary.org/wiki/spare",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "避免伤害",
+        "definition": "refrain from harming",
+        "status": "candidate",
+        "fullFirst": "避免伤害",
+        "sourceIdentitySHA256": [
+          "751341e8d1654d150925d28b8a992f71eebb3e7b9e770520a42a00b9c7f7ceac",
+          "48eaf056410a45e7ce47c9d0b1835fac309a4fb1c68cdae8879371f180f56f7e"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "避免伤害",
+        "definition": "refrain from harming",
+        "status": "candidate",
+        "fullFirst": "避免伤害",
+        "sourceIdentitySHA256": [
+          "751341e8d1654d150925d28b8a992f71eebb3e7b9e770520a42a00b9c7f7ceac",
+          "48eaf056410a45e7ce47c9d0b1835fac309a4fb1c68cdae8879371f180f56f7e"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "spare",
+        "pos": "verb",
+        "senseId": "simple:spare:verb:0",
+        "definition": "If you spare (somebody) something, you make it available even though you don't have much of it.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[23].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-025",
+      "category": "same-pos",
+      "word": "spare",
+      "lemma": "spare",
+      "sentence": "The king decided to spare the prisoner.",
+      "expectedPOS": "verb",
+      "targetChinese": "饶恕；赦免",
+      "targetMeaning": "refrain from harming",
+      "reference": "https://en.wiktionary.org/wiki/spare",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "避免伤害",
+        "definition": "refrain from harming",
+        "status": "candidate",
+        "fullFirst": "避免伤害",
+        "sourceIdentitySHA256": [
+          "751341e8d1654d150925d28b8a992f71eebb3e7b9e770520a42a00b9c7f7ceac",
+          "48eaf056410a45e7ce47c9d0b1835fac309a4fb1c68cdae8879371f180f56f7e"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "避免伤害",
+        "definition": "refrain from harming",
+        "status": "candidate",
+        "fullFirst": "避免伤害",
+        "sourceIdentitySHA256": [
+          "751341e8d1654d150925d28b8a992f71eebb3e7b9e770520a42a00b9c7f7ceac",
+          "48eaf056410a45e7ce47c9d0b1835fac309a4fb1c68cdae8879371f180f56f7e"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "spare",
+        "pos": "verb",
+        "senseId": "oewn-spare__2.41.00..",
+        "definition": "refrain from harming",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[24].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "SUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-026",
+      "category": "same-pos",
+      "word": "book",
+      "lemma": "book",
+      "sentence": "She opened the book.",
+      "expectedPOS": "noun",
+      "targetChinese": "书",
+      "targetMeaning": "written work",
+      "reference": "https://en.wiktionary.org/wiki/book",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "书；书籍",
+        "definition": "a written work or composition that has been published (printed on pages bound together)",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "书；书籍",
+        "sourceIdentitySHA256": [
+          "c62ffca34ee45eb23e2d0feb177f739dbc227c151704d69a7c9676cf45797121",
+          "74d62676fd47a2d0f6cf9dea233ee88422511497bfcdac328502639f9c90b70c"
+        ]
+      },
+      "after": {
+        "pos": "noun",
+        "text": "书；书籍",
+        "definition": "a written work or composition that has been published (printed on pages bound together)",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "书；书籍",
+        "sourceIdentitySHA256": [
+          "c62ffca34ee45eb23e2d0feb177f739dbc227c151704d69a7c9676cf45797121",
+          "74d62676fd47a2d0f6cf9dea233ee88422511497bfcdac328502639f9c90b70c"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "book",
+        "pos": "noun",
+        "senseId": "simple:book:noun:0",
+        "definition": "A book is a lot of paper joined together with writing and pictures printed on them for you to read or write in.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[25].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "SUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-027",
+      "category": "same-pos",
+      "word": "book",
+      "lemma": "book",
+      "sentence": "Please book a room.",
+      "expectedPOS": "verb",
+      "targetChinese": "预订",
+      "targetMeaning": "reserve",
+      "reference": "https://en.wiktionary.org/wiki/book",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "登记, 预订, 控告",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "polite-object-command",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "登记, 预订, 控告",
+        "sourceIdentitySHA256": [
+          "f2f94f840d4b15bb46ed51d3686b1d664710accbba91edd73046fa84e960ef76"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "登记, 预订, 控告",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "polite-object-command",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "登记, 预订, 控告",
+        "sourceIdentitySHA256": [
+          "f2f94f840d4b15bb46ed51d3686b1d664710accbba91edd73046fa84e960ef76"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "book",
+        "pos": "verb",
+        "senseId": "simple:book:verb:0",
+        "definition": "If you book something or someone, you reserve them for a certain time.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[26].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "PARTIAL_OR_SOURCE_CONFLICT",
+      "afterVerdict": "PARTIAL_OR_SOURCE_CONFLICT",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-028",
+      "category": "same-pos",
+      "word": "spring",
+      "lemma": "spring",
+      "sentence": "Flowers bloom in spring.",
+      "expectedPOS": "noun",
+      "targetChinese": "春天",
+      "targetMeaning": "season",
+      "reference": "https://en.wiktionary.org/wiki/spring",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "春；春天；春季",
+        "definition": "the season of growth",
+        "status": "insufficientEvidence",
+        "fullFirst": "春；春天；春季",
+        "sourceIdentitySHA256": [
+          "9b1ab444c1feb49753cf43a5d5d954d92d9f31c66aea8dfff17dbffb8e783e57",
+          "aaccf8e8d472757eaab02e76569d1f1844b2291dbc6a342901c1e228d8bd039f"
+        ]
+      },
+      "after": {
+        "pos": "noun",
+        "text": "春；春天；春季",
+        "definition": "the season of growth",
+        "status": "insufficientEvidence",
+        "fullFirst": "春；春天；春季",
+        "sourceIdentitySHA256": [
+          "9b1ab444c1feb49753cf43a5d5d954d92d9f31c66aea8dfff17dbffb8e783e57",
+          "aaccf8e8d472757eaab02e76569d1f1844b2291dbc6a342901c1e228d8bd039f"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "spring",
+        "pos": "noun",
+        "senseId": "simple:spring:noun:1",
+        "definition": "Spring is the part of the year before summer; the part of the year when it is getting warmer.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[27].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "SUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-029",
+      "category": "same-pos",
+      "word": "spring",
+      "lemma": "spring",
+      "sentence": "The spring in the pen broke.",
+      "expectedPOS": "noun",
+      "targetChinese": "弹簧",
+      "targetMeaning": "elastic device",
+      "reference": "https://en.wiktionary.org/wiki/spring",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "春天；春；春季",
+        "definition": "the season of growth",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "春；春天；春季",
+        "sourceIdentitySHA256": [
+          "9b1ab444c1feb49753cf43a5d5d954d92d9f31c66aea8dfff17dbffb8e783e57",
+          "aaccf8e8d472757eaab02e76569d1f1844b2291dbc6a342901c1e228d8bd039f"
+        ]
+      },
+      "after": {
+        "pos": "noun",
+        "text": "春天；春；春季",
+        "definition": "the season of growth",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "春；春天；春季",
+        "sourceIdentitySHA256": [
+          "9b1ab444c1feb49753cf43a5d5d954d92d9f31c66aea8dfff17dbffb8e783e57",
+          "aaccf8e8d472757eaab02e76569d1f1844b2291dbc6a342901c1e228d8bd039f"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "spring",
+        "pos": "noun",
+        "senseId": "simple:spring:noun:0",
+        "definition": "A spring is a twisted metal thing that can stretch and push.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[28].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-030",
+      "category": "same-pos",
+      "word": "light",
+      "lemma": "light",
+      "sentence": "Please light the candle.",
+      "expectedPOS": "verb",
+      "targetChinese": "点燃",
+      "targetMeaning": "ignite",
+      "reference": "https://en.wiktionary.org/wiki/light",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "点亮；照亮；照明",
+        "definition": "make lighter or brighter",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "polite-object-command",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "点亮；照亮；照明",
+        "sourceIdentitySHA256": [
+          "395e1c23e35a8f381473e0ce0b9af7c3e4e828cd2bdf3008bf462ebaec74d46f",
+          "d7674f8ca3fdc643200b5b004fda3cc581b3a3945620e7cde3c0b2d26fed5abb"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "点亮；照亮；照明",
+        "definition": "make lighter or brighter",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "polite-object-command",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "点亮；照亮；照明",
+        "sourceIdentitySHA256": [
+          "395e1c23e35a8f381473e0ce0b9af7c3e4e828cd2bdf3008bf462ebaec74d46f",
+          "d7674f8ca3fdc643200b5b004fda3cc581b3a3945620e7cde3c0b2d26fed5abb"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "light",
+        "pos": "verb",
+        "senseId": "simple:light:verb:0",
+        "definition": "If someone lights a fire, the fire starts to burn.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[29].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "PARTIAL_OR_SOURCE_CONFLICT",
+      "afterVerdict": "PARTIAL_OR_SOURCE_CONFLICT",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-031",
+      "category": "inflection",
+      "word": "realized",
+      "lemma": "realize",
+      "sentence": "She realized that the door was open.",
+      "expectedPOS": "verb",
+      "targetChinese": "意识到",
+      "targetMeaning": "understand",
+      "reference": "https://en.wiktionary.org/wiki/realize",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "知道",
+        "definition": "be fully aware or cognizant of",
+        "status": "candidate",
+        "fullFirst": "知道",
+        "sourceIdentitySHA256": [
+          "280dd7b585487a7a0d5db678ca90201057489f3c8e0cf6d3e66e2387e0a2a811",
+          "9ca7156c9243671e6520e93e2f339e0270d624e3d5b163f4acb945858b07eabd"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "知道",
+        "definition": "be fully aware or cognizant of",
+        "status": "candidate",
+        "fullFirst": "知道",
+        "sourceIdentitySHA256": [
+          "280dd7b585487a7a0d5db678ca90201057489f3c8e0cf6d3e66e2387e0a2a811",
+          "9ca7156c9243671e6520e93e2f339e0270d624e3d5b163f4acb945858b07eabd"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "realize",
+        "pos": "verb",
+        "senseId": "simple:realize:verb:0",
+        "definition": "If you realize something, you become aware of it.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[30].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "PARTIAL_OR_SOURCE_CONFLICT",
+      "afterVerdict": "PARTIAL_OR_SOURCE_CONFLICT",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-032",
+      "category": "inflection",
+      "word": "realized",
+      "lemma": "realize",
+      "sentence": "He finally realized his dream.",
+      "expectedPOS": "verb",
+      "targetChinese": "实现",
+      "targetMeaning": "achieve",
+      "reference": "https://en.wiktionary.org/wiki/realize",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "adj",
+        "text": "完成的, 实现的, 达到的",
+        "definition": "successfully completed or brought to an end",
+        "status": "insufficientEvidence",
+        "fullFirst": "完成的, 实现的, 达到的",
+        "sourceIdentitySHA256": [
+          "6fe2bb39b6d18ff9a3f2bb8373793a3e22f2434eb3a5c8c7e032ce53cafce915"
+        ]
+      },
+      "after": {
+        "pos": "adj",
+        "text": "完成的, 实现的, 达到的",
+        "definition": "successfully completed or brought to an end",
+        "status": "insufficientEvidence",
+        "fullFirst": "完成的, 实现的, 达到的",
+        "sourceIdentitySHA256": [
+          "6fe2bb39b6d18ff9a3f2bb8373793a3e22f2434eb3a5c8c7e032ce53cafce915"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "realize",
+        "pos": "verb",
+        "senseId": "oewn-realize__2.36.00..",
+        "definition": "make real or concrete; give reality or substance to",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[31].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-033",
+      "category": "inflection",
+      "word": "realized",
+      "lemma": "realize",
+      "sentence": "The sale realized a large profit.",
+      "expectedPOS": "verb",
+      "targetChinese": "获得；赚得",
+      "targetMeaning": "gain",
+      "reference": "https://en.wiktionary.org/wiki/realize",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "知道",
+        "definition": "be fully aware or cognizant of",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "attested-finite-NP-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "知道",
+        "sourceIdentitySHA256": [
+          "280dd7b585487a7a0d5db678ca90201057489f3c8e0cf6d3e66e2387e0a2a811",
+          "9ca7156c9243671e6520e93e2f339e0270d624e3d5b163f4acb945858b07eabd"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "知道",
+        "definition": "be fully aware or cognizant of",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "attested-finite-NP-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "知道",
+        "sourceIdentitySHA256": [
+          "280dd7b585487a7a0d5db678ca90201057489f3c8e0cf6d3e66e2387e0a2a811",
+          "9ca7156c9243671e6520e93e2f339e0270d624e3d5b163f4acb945858b07eabd"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "realize",
+        "pos": "verb",
+        "senseId": "oewn-realize__2.40.01..",
+        "definition": "earn on some commercial or business transaction; earn as salary or wages",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[32].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-034",
+      "category": "inflection",
+      "word": "records",
+      "lemma": "record",
+      "sentence": "The device records every sound.",
+      "expectedPOS": "verb",
+      "targetChinese": "记录；录制",
+      "targetMeaning": "register",
+      "reference": "https://en.wiktionary.org/wiki/record",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "记录",
+        "definition": "register electronically",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "attested-finite-NP-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "记录",
+        "sourceIdentitySHA256": [
+          "bca8565b1403c3be8c1b90d685aa88d2f8db88fcd3ddd3192a13ced8f7626ece",
+          "2908d77a28dcdbfccaad00b0519662802ec295caba811eb211f1533a5f9592c5"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "记录",
+        "definition": "register electronically",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "attested-finite-NP-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "记录",
+        "sourceIdentitySHA256": [
+          "bca8565b1403c3be8c1b90d685aa88d2f8db88fcd3ddd3192a13ced8f7626ece",
+          "2908d77a28dcdbfccaad00b0519662802ec295caba811eb211f1533a5f9592c5"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "record",
+        "pos": "verb",
+        "senseId": "simple:record:verb:1",
+        "definition": "To put music or other sounds onto a machine.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[33].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "SUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-035",
+      "category": "inflection",
+      "word": "presented",
+      "lemma": "present",
+      "sentence": "She presented the guest to the audience.",
+      "expectedPOS": "verb",
+      "targetChinese": "介绍",
+      "targetMeaning": "introduce",
+      "reference": "https://en.wiktionary.org/wiki/present",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "展出；展示；展览；演示；示范",
+        "definition": "give an exhibition of to an interested audience",
+        "status": "candidate",
+        "fullFirst": "展出；展示；展览；演示；示范",
+        "sourceIdentitySHA256": [
+          "28dd42ed80669b0f2a9f04c243e342048b62524a498fd6a28bcaf1f5757d99ea",
+          "fe6f6829a4e33bea52051d879d9750ac1a305168b0afd50095a6568f26b0f24f"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "展出；展示；展览；演示；示范",
+        "definition": "give an exhibition of to an interested audience",
+        "status": "candidate",
+        "fullFirst": "展出；展示；展览；演示；示范",
+        "sourceIdentitySHA256": [
+          "28dd42ed80669b0f2a9f04c243e342048b62524a498fd6a28bcaf1f5757d99ea",
+          "fe6f6829a4e33bea52051d879d9750ac1a305168b0afd50095a6568f26b0f24f"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "present",
+        "pos": "verb",
+        "senseId": "oewn-present__2.32.01..",
+        "definition": "cause to come to know personally",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[34].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-036",
+      "category": "inflection",
+      "word": "yielded",
+      "lemma": "yield",
+      "sentence": "The farm yielded a good harvest.",
+      "expectedPOS": "verb",
+      "targetChinese": "出产",
+      "targetMeaning": "produce",
+      "reference": "https://en.wiktionary.org/wiki/yield",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "引起；给予",
+        "definition": "be the cause or source of",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "attested-finite-NP-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "引起；给予",
+        "sourceIdentitySHA256": [
+          "4918fff2a5bdc90ede065c2f43bac3cf0d20b446000cfc08653f086518b2b1d0",
+          "fa6f045438d6a4f5331c822b82e7d2d1d844ce0b07b952e5f23b1d4ee2c45bde"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "引起；给予",
+        "definition": "be the cause or source of",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "attested-finite-NP-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "引起；给予",
+        "sourceIdentitySHA256": [
+          "4918fff2a5bdc90ede065c2f43bac3cf0d20b446000cfc08653f086518b2b1d0",
+          "fa6f045438d6a4f5331c822b82e7d2d1d844ce0b07b952e5f23b1d4ee2c45bde"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "yield",
+        "pos": "verb",
+        "senseId": "simple:yield:verb:1",
+        "definition": "To yield is to produce something.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[35].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-037",
+      "category": "inflection",
+      "word": "yielded",
+      "lemma": "yield",
+      "sentence": "The driver yielded to traffic.",
+      "expectedPOS": "verb",
+      "targetChinese": "让行",
+      "targetMeaning": "give way",
+      "reference": "https://en.wiktionary.org/wiki/yield",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "引起；给予",
+        "definition": "be the cause or source of",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "attested-finite-NP-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "引起；给予",
+        "sourceIdentitySHA256": [
+          "4918fff2a5bdc90ede065c2f43bac3cf0d20b446000cfc08653f086518b2b1d0",
+          "fa6f045438d6a4f5331c822b82e7d2d1d844ce0b07b952e5f23b1d4ee2c45bde"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "引起；给予",
+        "definition": "be the cause or source of",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "attested-finite-NP-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "引起；给予",
+        "sourceIdentitySHA256": [
+          "4918fff2a5bdc90ede065c2f43bac3cf0d20b446000cfc08653f086518b2b1d0",
+          "fa6f045438d6a4f5331c822b82e7d2d1d844ce0b07b952e5f23b1d4ee2c45bde"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "yield",
+        "pos": "verb",
+        "senseId": "simple:yield:verb:0",
+        "definition": "To yield is to give way to someone or something else",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[36].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-038",
+      "category": "inflection",
+      "word": "spared",
+      "lemma": "spare",
+      "sentence": "She spared an hour to help.",
+      "expectedPOS": "verb",
+      "targetChinese": "抽出；匀出",
+      "targetMeaning": "afford",
+      "reference": "https://en.wiktionary.org/wiki/spare",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "避免伤害",
+        "definition": "refrain from harming",
+        "status": "candidate",
+        "fullFirst": "避免伤害",
+        "sourceIdentitySHA256": [
+          "751341e8d1654d150925d28b8a992f71eebb3e7b9e770520a42a00b9c7f7ceac",
+          "48eaf056410a45e7ce47c9d0b1835fac309a4fb1c68cdae8879371f180f56f7e"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "避免伤害",
+        "definition": "refrain from harming",
+        "status": "candidate",
+        "fullFirst": "避免伤害",
+        "sourceIdentitySHA256": [
+          "751341e8d1654d150925d28b8a992f71eebb3e7b9e770520a42a00b9c7f7ceac",
+          "48eaf056410a45e7ce47c9d0b1835fac309a4fb1c68cdae8879371f180f56f7e"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "spare",
+        "pos": "verb",
+        "senseId": "simple:spare:verb:0",
+        "definition": "If you spare (somebody) something, you make it available even though you don't have much of it.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[37].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "UNSUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-039",
+      "category": "inflection",
+      "word": "booked",
+      "lemma": "book",
+      "sentence": "We booked a room for tonight.",
+      "expectedPOS": "verb",
+      "targetChinese": "预订",
+      "targetMeaning": "reserve",
+      "reference": "https://en.wiktionary.org/wiki/book",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "登记, 预订, 控告",
+        "status": "candidate",
+        "fullFirst": "登记, 预订, 控告",
+        "sourceIdentitySHA256": [
+          "f2f94f840d4b15bb46ed51d3686b1d664710accbba91edd73046fa84e960ef76"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "登记, 预订, 控告",
+        "status": "candidate",
+        "fullFirst": "登记, 预订, 控告",
+        "sourceIdentitySHA256": [
+          "f2f94f840d4b15bb46ed51d3686b1d664710accbba91edd73046fa84e960ef76"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "book",
+        "pos": "verb",
+        "senseId": "simple:book:verb:0",
+        "definition": "If you book something or someone, you reserve them for a certain time.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[38].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "PARTIAL_OR_SOURCE_CONFLICT",
+      "afterVerdict": "PARTIAL_OR_SOURCE_CONFLICT",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-040",
+      "category": "inflection",
+      "word": "sprang",
+      "lemma": "spring",
+      "sentence": "The cat sprang onto the table.",
+      "expectedPOS": "verb",
+      "targetChinese": "跳跃",
+      "targetMeaning": "jump",
+      "reference": "https://en.wiktionary.org/wiki/spring",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "弹跳；跃过；跳；跳动；跳越；跳跃；跳过；蹦；蹦跳；飞跃",
+        "definition": "move forward by leaps and bounds",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "attested-finite-NP-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "弹跳；跃过；跳；跳动；跳越；跳跃；跳过；蹦；蹦跳；飞跃",
+        "sourceIdentitySHA256": [
+          "df44b19d8d2c3bda0e31f177624910df16a6644f301330967b919c0c3f0d8165",
+          "0415a557b33f5e4a22fbf04ad99aa92bedc4f387a75608f88f9c8798dd80d7c7"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "弹跳；跃过；跳；跳动；跳越；跳跃；跳过；蹦；蹦跳；飞跃",
+        "definition": "move forward by leaps and bounds",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "attested-finite-NP-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "弹跳；跃过；跳；跳动；跳越；跳跃；跳过；蹦；蹦跳；飞跃",
+        "sourceIdentitySHA256": [
+          "df44b19d8d2c3bda0e31f177624910df16a6644f301330967b919c0c3f0d8165",
+          "0415a557b33f5e4a22fbf04ad99aa92bedc4f387a75608f88f9c8798dd80d7c7"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "spring",
+        "pos": "verb",
+        "senseId": "simple:spring:verb:0",
+        "definition": "If something springs, it jumps quickly and far.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[39].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "SUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-041",
+      "category": "phrase",
+      "word": "look",
+      "lemma": "look",
+      "sentence": "I look forward to meeting you.",
+      "expectedPOS": "verb",
+      "targetChinese": "期待",
+      "targetMeaning": "look forward to",
+      "reference": "https://en.wiktionary.org/wiki/look",
+      "referenceStatus": "NO_LOCAL_GOLD",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "望；注视；看；瞧",
+        "definition": "perceive with attention; direct one's gaze towards",
+        "status": "candidate",
+        "fullFirst": "望；注视；看；瞧",
+        "sourceIdentitySHA256": [
+          "ec64c2f4fa0e6816ba5df5fadf444b3809d7da9922d5679c3fdbf161322a115a",
+          "6092faa0acdf27e28a9773d9eb18e971fb2d6e8afce365880ea20b9f92e9efb7"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "望；注视；看；瞧",
+        "definition": "perceive with attention; direct one's gaze towards",
+        "status": "candidate",
+        "fullFirst": "望；注视；看；瞧",
+        "sourceIdentitySHA256": [
+          "ec64c2f4fa0e6816ba5df5fadf444b3809d7da9922d5679c3fdbf161322a115a",
+          "6092faa0acdf27e28a9773d9eb18e971fb2d6e8afce365880ea20b9f92e9efb7"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-042",
+      "category": "phrase",
+      "word": "take",
+      "lemma": "take",
+      "sentence": "The concert will take place tomorrow.",
+      "expectedPOS": "verb",
+      "targetChinese": "发生；举行",
+      "targetMeaning": "take place",
+      "reference": "https://en.wiktionary.org/wiki/take",
+      "referenceStatus": "NO_LOCAL_GOLD",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "实行；执行；采取",
+        "definition": "carry out",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "modal-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "实行；执行；采取",
+        "sourceIdentitySHA256": [
+          "35e163d770a132dbb647a8fb9157ebcae3daed3b6a1bb2d7dffd455e2aaf93f2",
+          "ea4f2ea2a3b08dc3b44cd6f621279b4d3e6720167ffacfa6eec19401327b5c34"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "实行；执行；采取",
+        "definition": "carry out",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "modal-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "实行；执行；采取",
+        "sourceIdentitySHA256": [
+          "35e163d770a132dbb647a8fb9157ebcae3daed3b6a1bb2d7dffd455e2aaf93f2",
+          "ea4f2ea2a3b08dc3b44cd6f621279b4d3e6720167ffacfa6eec19401327b5c34"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-043",
+      "category": "phrase",
+      "word": "give",
+      "lemma": "give",
+      "sentence": "She refused to give up.",
+      "expectedPOS": "verb",
+      "targetChinese": "放弃",
+      "targetMeaning": "give up",
+      "reference": "https://en.wiktionary.org/wiki/give",
+      "referenceStatus": "NO_LOCAL_GOLD",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "引起；给",
+        "definition": "cause to have, in the abstract sense or physical sense",
+        "status": "candidate",
+        "fullFirst": "引起；给",
+        "sourceIdentitySHA256": [
+          "1278a790d033f45432f2f9ba65609ff370a9590fb6551d58498f001b6418a2ea",
+          "44182db96845d0246490aed8e1de311c2c01ba178a0c3f2d630561bf91765e5c"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "引起；给",
+        "definition": "cause to have, in the abstract sense or physical sense",
+        "status": "candidate",
+        "fullFirst": "引起；给",
+        "sourceIdentitySHA256": [
+          "1278a790d033f45432f2f9ba65609ff370a9590fb6551d58498f001b6418a2ea",
+          "44182db96845d0246490aed8e1de311c2c01ba178a0c3f2d630561bf91765e5c"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-044",
+      "category": "phrase",
+      "word": "got",
+      "lemma": "get",
+      "sentence": "He finally got over the illness.",
+      "expectedPOS": "verb",
+      "targetChinese": "康复",
+      "targetMeaning": "get over",
+      "reference": "https://en.wiktionary.org/wiki/get",
+      "referenceStatus": "NO_LOCAL_GOLD",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "取得；得到；获得",
+        "definition": "come into the possession of something concrete or abstract",
+        "status": "insufficientEvidence",
+        "fullFirst": "取得；得到；获得",
+        "sourceIdentitySHA256": [
+          "d5efa375d67543289cf199ef12dd3e7df3da8d045442b210604eca6f69729af6",
+          "54aabd8bef072ed07f53c15a87eb0bbebec5f2c673e33fb2edabdae53a547df0"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "取得；得到；获得",
+        "definition": "come into the possession of something concrete or abstract",
+        "status": "insufficientEvidence",
+        "fullFirst": "取得；得到；获得",
+        "sourceIdentitySHA256": [
+          "d5efa375d67543289cf199ef12dd3e7df3da8d045442b210604eca6f69729af6",
+          "54aabd8bef072ed07f53c15a87eb0bbebec5f2c673e33fb2edabdae53a547df0"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-045",
+      "category": "phrase",
+      "word": "made",
+      "lemma": "make",
+      "sentence": "They made up a story.",
+      "expectedPOS": "verb",
+      "targetChinese": "编造",
+      "targetMeaning": "make up",
+      "reference": "https://en.wiktionary.org/wiki/make",
+      "referenceStatus": "NO_LOCAL_GOLD",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "作；做",
+        "definition": "engage in",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "attested-finite-NP-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "作；做",
+        "sourceIdentitySHA256": [
+          "627440f738baeb2557c4733780c4664c8c14e773e828e3865d8160a41b391a9a",
+          "5d6ccf3db912df0b150b372e492f0d94e3266825a6a37e67daad19d235c68f94"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "作；做",
+        "definition": "engage in",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "attested-finite-NP-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "作；做",
+        "sourceIdentitySHA256": [
+          "627440f738baeb2557c4733780c4664c8c14e773e828e3865d8160a41b391a9a",
+          "5d6ccf3db912df0b150b372e492f0d94e3266825a6a37e67daad19d235c68f94"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-046",
+      "category": "phrase",
+      "word": "carry",
+      "lemma": "carry",
+      "sentence": "We will carry out the plan.",
+      "expectedPOS": "verb",
+      "targetChinese": "执行",
+      "targetMeaning": "carry out",
+      "reference": "https://en.wiktionary.org/wiki/carry",
+      "referenceStatus": "NO_LOCAL_GOLD",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "携带；传送；带；携；运；运送",
+        "definition": "move while supporting, either in a vehicle or in one's hands or on one's body",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "modal-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "传送；带；携；携带；运；运送",
+        "sourceIdentitySHA256": [
+          "8fcab65af50a2202dea1fb230eb249367496d0456e991e6e64aec5e53c5be293",
+          "8f1f48edee732bf387b1b1203f307d3e7bca18b0e9fd720df7951efa05926261"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "携带；传送；带；携；运；运送",
+        "definition": "move while supporting, either in a vehicle or in one's hands or on one's body",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "modal-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "传送；带；携；携带；运；运送",
+        "sourceIdentitySHA256": [
+          "8fcab65af50a2202dea1fb230eb249367496d0456e991e6e64aec5e53c5be293",
+          "8f1f48edee732bf387b1b1203f307d3e7bca18b0e9fd720df7951efa05926261"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-047",
+      "category": "phrase",
+      "word": "ran",
+      "lemma": "run",
+      "sentence": "We ran out of time.",
+      "expectedPOS": "verb",
+      "targetChinese": "用完；耗尽",
+      "targetMeaning": "run out",
+      "reference": "https://en.wiktionary.org/wiki/run",
+      "referenceStatus": "NO_LOCAL_GOLD",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "延伸；达到",
+        "definition": "stretch out over a distance, space, time, or scope; run or extend between two points or beyond a certain point",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "attested-finite-NP-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "延伸；达到",
+        "sourceIdentitySHA256": [
+          "a254b2e4b9bdd3a1c9c8f770ffdca4bda0af8b85aed4ac2dcf3b62d5fde5fbd6",
+          "91414b08bad83329e8875d52d21804fab3bed8c39cf8240fd495f14a49a7d632"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "延伸；达到",
+        "definition": "stretch out over a distance, space, time, or scope; run or extend between two points or beyond a certain point",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "attested-finite-NP-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "延伸；达到",
+        "sourceIdentitySHA256": [
+          "a254b2e4b9bdd3a1c9c8f770ffdca4bda0af8b85aed4ac2dcf3b62d5fde5fbd6",
+          "91414b08bad83329e8875d52d21804fab3bed8c39cf8240fd495f14a49a7d632"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-048",
+      "category": "phrase",
+      "word": "turn",
+      "lemma": "turn",
+      "sentence": "Please turn on the light.",
+      "expectedPOS": "verb",
+      "targetChinese": "打开",
+      "targetMeaning": "turn on",
+      "reference": "https://en.wiktionary.org/wiki/turn",
+      "referenceStatus": "NO_LOCAL_GOLD",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "使改变方向；使转向；拐；改变；转变；转身",
+        "definition": "change orientation or direction, also in the abstract sense",
+        "status": "insufficientEvidence",
+        "fullFirst": "使改变方向；使转向；拐；改变；转变；转身",
+        "sourceIdentitySHA256": [
+          "ddf27eb1ce00d1194472876bb1f9ac6b0af6cc7d071961cf55520efed929515a",
+          "ea018c43644177ef28ac0e4b33e6f8d136d5a48bbdf40b7307aae0cbe536019a"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "使改变方向；使转向；拐；改变；转变；转身",
+        "definition": "change orientation or direction, also in the abstract sense",
+        "status": "insufficientEvidence",
+        "fullFirst": "使改变方向；使转向；拐；改变；转变；转身",
+        "sourceIdentitySHA256": [
+          "ddf27eb1ce00d1194472876bb1f9ac6b0af6cc7d071961cf55520efed929515a",
+          "ea018c43644177ef28ac0e4b33e6f8d136d5a48bbdf40b7307aae0cbe536019a"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-049",
+      "category": "phrase",
+      "word": "record",
+      "lemma": "record",
+      "sentence": "The police checked his criminal record.",
+      "expectedPOS": "noun",
+      "targetChinese": "犯罪记录",
+      "targetMeaning": "criminal record",
+      "reference": "https://en.wiktionary.org/wiki/record",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "前科；案底；犯罪记录",
+        "definition": "a list of crimes for which an accused person has been previously convicted",
+        "status": "confirmed",
+        "evidence": {
+          "kind": "attested-noun-phrase",
+          "phrase": "criminal record",
+          "sourceSynset": "06490173-n",
+          "sourceIdentity": "{\"gloss\":\"前科；案底；犯罪记录\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:06490173-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":8,\"sourceSense\":\"a list of crimes for which an accused person has been previously convicted\",\"sourceSynset\":\"06490173-n\",\"sourceTerms\":[\"前科\",\"案底\",\"犯罪记录\"],\"taggedCount\":0,\"tags\":[],\"topics\":[],\"word\":\"record\"}",
+          "definition": "a list of crimes for which an accused person has been previously convicted"
+        },
+        "fullFirst": "前科；案底；犯罪记录",
+        "sourceIdentitySHA256": [
+          "7d77bee89dd305c61993addf8051fa9cff32006047c6c6c1f9315f4a4e4a4daf"
+        ]
+      },
+      "after": {
+        "pos": "noun",
+        "text": "前科；案底；犯罪记录",
+        "definition": "a list of crimes for which an accused person has been previously convicted",
+        "status": "confirmed",
+        "evidence": {
+          "kind": "attested-noun-phrase",
+          "phrase": "criminal record",
+          "sourceSynset": "06490173-n",
+          "sourceIdentity": "{\"gloss\":\"前科；案底；犯罪记录\",\"isPhrase\":false,\"license\":\"WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"Princeton WordNet 3.0 lexical sense order and tagged-corpus Count\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:06490173-n\",\"sourceId\":\"https://omwn.org/omw1.html\",\"sourceOrder\":8,\"sourceSense\":\"a list of crimes for which an accused person has been previously convicted\",\"sourceSynset\":\"06490173-n\",\"sourceTerms\":[\"前科\",\"案底\",\"犯罪记录\"],\"taggedCount\":0,\"tags\":[],\"topics\":[],\"word\":\"record\"}",
+          "definition": "a list of crimes for which an accused person has been previously convicted"
+        },
+        "fullFirst": "前科；案底；犯罪记录",
+        "sourceIdentitySHA256": [
+          "7d77bee89dd305c61993addf8051fa9cff32006047c6c6c1f9315f4a4e4a4daf"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "record",
+        "pos": "noun",
+        "senseId": "oewn-record__1.10.00..",
+        "definition": "a list of crimes for which an accused person has been previously convicted",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[48].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "SUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-050",
+      "category": "phrase",
+      "word": "present",
+      "lemma": "present",
+      "sentence": "She bought a birthday present for him.",
+      "expectedPOS": "noun",
+      "targetChinese": "礼物",
+      "targetMeaning": "birthday present",
+      "reference": "https://en.wiktionary.org/wiki/present",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "礼物",
+        "definition": "something presented as a gift",
+        "status": "confirmed",
+        "fullFirst": "礼物",
+        "sourceIdentitySHA256": [
+          "a12f3abe695b0d83320913359d42bcab1e7f06c0cb5c3fc2e80e69e5427933ed",
+          "c7a932a397914074e5a0f0380b35631c63bcd36e1173d8f0c68dbdbdd224bdab"
+        ]
+      },
+      "after": {
+        "pos": "noun",
+        "text": "礼物",
+        "definition": "something presented as a gift",
+        "status": "confirmed",
+        "fullFirst": "礼物",
+        "sourceIdentitySHA256": [
+          "a12f3abe695b0d83320913359d42bcab1e7f06c0cb5c3fc2e80e69e5427933ed",
+          "c7a932a397914074e5a0f0380b35631c63bcd36e1173d8f0c68dbdbdd224bdab"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "simple",
+        "word": "present",
+        "pos": "noun",
+        "senseId": "simple:present:noun:0",
+        "definition": "A present is a gift; something that someone gives to someone else.",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[49].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "SUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-051",
+      "category": "counterexample",
+      "word": "record",
+      "lemma": "record",
+      "sentence": "The record is important.",
+      "expectedPOS": "noun",
+      "targetChinese": null,
+      "targetMeaning": null,
+      "reference": "https://en.wiktionary.org/wiki/record",
+      "referenceStatus": "AMBIGUOUS_OR_MENTION",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "最高纪录",
+        "definition": "an extreme attainment; the best (or worst) performance ever attested (as in a sport)",
+        "status": "candidate",
+        "fullFirst": "最高纪录",
+        "sourceIdentitySHA256": [
+          "fde37a5cfa9526988da877c7690b1ce466433e72fd42c95859ac56a207370d8f",
+          "658e6544c068bbec71861a25c5eb3af9e51492cf0f8e8df03154d88031085442"
+        ]
+      },
+      "after": {
+        "pos": "noun",
+        "text": "最高纪录",
+        "definition": "an extreme attainment; the best (or worst) performance ever attested (as in a sport)",
+        "status": "candidate",
+        "fullFirst": "最高纪录",
+        "sourceIdentitySHA256": [
+          "fde37a5cfa9526988da877c7690b1ce466433e72fd42c95859ac56a207370d8f",
+          "658e6544c068bbec71861a25c5eb3af9e51492cf0f8e8df03154d88031085442"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-052",
+      "category": "counterexample",
+      "word": "present",
+      "lemma": "present",
+      "sentence": "We discussed the present.",
+      "expectedPOS": "noun",
+      "targetChinese": null,
+      "targetMeaning": null,
+      "reference": "https://en.wiktionary.org/wiki/present",
+      "referenceStatus": "AMBIGUOUS_OR_MENTION",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "当今；现在；目前",
+        "definition": "the period of time that is happening now; any continuous stretch of time including the moment of speech",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "当今；现在；目前",
+        "sourceIdentitySHA256": [
+          "5d4afdd9597531b2ac4fa4baaf3e07359448afa917276b6307b3fc791be5dcc9",
+          "00ba6320e2df684f33c880e5c0d0d584a4a6041c5cc1ce9f41255ed957d83d40"
+        ]
+      },
+      "after": {
+        "pos": "noun",
+        "text": "当今；现在；目前",
+        "definition": "the period of time that is happening now; any continuous stretch of time including the moment of speech",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "当今；现在；目前",
+        "sourceIdentitySHA256": [
+          "5d4afdd9597531b2ac4fa4baaf3e07359448afa917276b6307b3fc791be5dcc9",
+          "00ba6320e2df684f33c880e5c0d0d584a4a6041c5cc1ce9f41255ed957d83d40"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-053",
+      "category": "counterexample",
+      "word": "mean",
+      "lemma": "mean",
+      "sentence": "They said he was mean.",
+      "expectedPOS": "adj",
+      "targetChinese": null,
+      "targetMeaning": null,
+      "reference": "https://en.wiktionary.org/wiki/mean",
+      "referenceStatus": "AMBIGUOUS_OR_MENTION",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "意味着；意思是；暗示；蕴涵；衍推",
+        "definition": "have as a logical consequence",
+        "status": "insufficientEvidence",
+        "fullFirst": "意味着；意思是；暗示；蕴涵；衍推",
+        "sourceIdentitySHA256": [
+          "65d43731474b062b801fee073e3554aa865809f9357f9aa56628fa5dbd56b7ad",
+          "25dfcef9217baecf76ec4153bccd6208157348685a8dca5e61841744ae28a005"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "意味着；意思是；暗示；蕴涵；衍推",
+        "definition": "have as a logical consequence",
+        "status": "insufficientEvidence",
+        "fullFirst": "意味着；意思是；暗示；蕴涵；衍推",
+        "sourceIdentitySHA256": [
+          "65d43731474b062b801fee073e3554aa865809f9357f9aa56628fa5dbd56b7ad",
+          "25dfcef9217baecf76ec4153bccd6208157348685a8dca5e61841744ae28a005"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-054",
+      "category": "counterexample",
+      "word": "port",
+      "lemma": "port",
+      "sentence": "The port was closed.",
+      "expectedPOS": "noun",
+      "targetChinese": null,
+      "targetMeaning": null,
+      "reference": "https://en.wiktionary.org/wiki/port",
+      "referenceStatus": "AMBIGUOUS_OR_MENTION",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "左舷；左舷侧",
+        "definition": "the left side of a ship or aircraft to someone who is aboard and facing the bow or nose",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "左舷；左舷侧",
+        "sourceIdentitySHA256": [
+          "1364920cfe9a9d30dfeca1f49e266c1324ab6116272f1b0f608fd44c95a587a0",
+          "17de37cec63155ca4f1d0dab0e0bbf17c39126630f7350873ae341c4f2844e99"
+        ]
+      },
+      "after": {
+        "pos": "noun",
+        "text": "左舷；左舷侧",
+        "definition": "the left side of a ship or aircraft to someone who is aboard and facing the bow or nose",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "左舷；左舷侧",
+        "sourceIdentitySHA256": [
+          "1364920cfe9a9d30dfeca1f49e266c1324ab6116272f1b0f608fd44c95a587a0",
+          "17de37cec63155ca4f1d0dab0e0bbf17c39126630f7350873ae341c4f2844e99"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-055",
+      "category": "counterexample",
+      "word": "yield",
+      "lemma": "yield",
+      "sentence": "They will yield.",
+      "expectedPOS": "verb",
+      "targetChinese": null,
+      "targetMeaning": null,
+      "reference": "https://en.wiktionary.org/wiki/yield",
+      "referenceStatus": "AMBIGUOUS_OR_MENTION",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "引起；给予",
+        "definition": "be the cause or source of",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "modal-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "引起；给予",
+        "sourceIdentitySHA256": [
+          "4918fff2a5bdc90ede065c2f43bac3cf0d20b446000cfc08653f086518b2b1d0",
+          "fa6f045438d6a4f5331c822b82e7d2d1d844ce0b07b952e5f23b1d4ee2c45bde"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "引起；给予",
+        "definition": "be the cause or source of",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "modal-predicate",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "引起；给予",
+        "sourceIdentitySHA256": [
+          "4918fff2a5bdc90ede065c2f43bac3cf0d20b446000cfc08653f086518b2b1d0",
+          "fa6f045438d6a4f5331c822b82e7d2d1d844ce0b07b952e5f23b1d4ee2c45bde"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-056",
+      "category": "counterexample",
+      "word": "spare",
+      "lemma": "spare",
+      "sentence": "She had something spare.",
+      "expectedPOS": "adj",
+      "targetChinese": null,
+      "targetMeaning": null,
+      "reference": "https://en.wiktionary.org/wiki/spare",
+      "referenceStatus": "AMBIGUOUS_OR_MENTION",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "避免伤害",
+        "definition": "refrain from harming",
+        "status": "insufficientEvidence",
+        "fullFirst": "避免伤害",
+        "sourceIdentitySHA256": [
+          "751341e8d1654d150925d28b8a992f71eebb3e7b9e770520a42a00b9c7f7ceac",
+          "48eaf056410a45e7ce47c9d0b1835fac309a4fb1c68cdae8879371f180f56f7e"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "避免伤害",
+        "definition": "refrain from harming",
+        "status": "insufficientEvidence",
+        "fullFirst": "避免伤害",
+        "sourceIdentitySHA256": [
+          "751341e8d1654d150925d28b8a992f71eebb3e7b9e770520a42a00b9c7f7ceac",
+          "48eaf056410a45e7ce47c9d0b1835fac309a4fb1c68cdae8879371f180f56f7e"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-057",
+      "category": "counterexample",
+      "word": "light",
+      "lemma": "light",
+      "sentence": "They saw a light.",
+      "expectedPOS": "noun",
+      "targetChinese": null,
+      "targetMeaning": null,
+      "reference": "https://en.wiktionary.org/wiki/light",
+      "referenceStatus": "AMBIGUOUS_OR_MENTION",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "noun",
+        "text": "光源",
+        "definition": "any device serving as a source of illumination",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "光源",
+        "sourceIdentitySHA256": [
+          "94c0aa26daff2470ed22a9488023d038fe418616b4e6fb5dbbad81e78f11284b",
+          "7a54a7fe7556eea6b31f672d52f9c15bc67350270adab063fe569a712992a08e"
+        ]
+      },
+      "after": {
+        "pos": "noun",
+        "text": "光源",
+        "definition": "any device serving as a source of illumination",
+        "status": "candidate",
+        "evidence": {
+          "kind": "bounded-syntax",
+          "slot": "determiner-and-modifiers-head",
+          "lexicon": "797c13139729bef91fb9b302acce50c31486fade0b60eb11754dacc1c278c882",
+          "limitation": "POS preference only; sense and pronunciation remain unconfirmed"
+        },
+        "fullFirst": "光源",
+        "sourceIdentitySHA256": [
+          "94c0aa26daff2470ed22a9488023d038fe418616b4e6fb5dbbad81e78f11284b",
+          "7a54a7fe7556eea6b31f672d52f9c15bc67350270adab063fe569a712992a08e"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-058",
+      "category": "counterexample",
+      "word": "familiar",
+      "lemma": "familiar",
+      "sentence": "A familiar word looked familiar.",
+      "expectedPOS": null,
+      "targetChinese": null,
+      "targetMeaning": null,
+      "reference": "https://en.wiktionary.org/wiki/familiar",
+      "referenceStatus": "AMBIGUOUS_OR_MENTION",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "adj",
+        "text": "常见的；熟悉的",
+        "definition": "well known or easily recognized",
+        "status": "insufficientEvidence",
+        "fullFirst": "常见的；熟悉的",
+        "sourceIdentitySHA256": [
+          "391216215ee086236f6faa35673a63c22d60d0cad4981403237fe6a36aa87e7e",
+          "6f3b463867c4f8c694c80c9e73b5523569765895a86b325480497d70cf9d06c9"
+        ]
+      },
+      "after": {
+        "pos": "adj",
+        "text": "常见的；熟悉的",
+        "definition": "well known or easily recognized",
+        "status": "insufficientEvidence",
+        "fullFirst": "常见的；熟悉的",
+        "sourceIdentitySHA256": [
+          "391216215ee086236f6faa35673a63c22d60d0cad4981403237fe6a36aa87e7e",
+          "6f3b463867c4f8c694c80c9e73b5523569765895a86b325480497d70cf9d06c9"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-059",
+      "category": "counterexample",
+      "word": "mean",
+      "lemma": "mean",
+      "sentence": "The word mean is printed here.",
+      "expectedPOS": null,
+      "targetChinese": null,
+      "targetMeaning": null,
+      "reference": "https://en.wiktionary.org/wiki/mean",
+      "referenceStatus": "AMBIGUOUS_OR_MENTION",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "意味着；意思是；暗示；蕴涵；衍推",
+        "definition": "have as a logical consequence",
+        "status": "insufficientEvidence",
+        "fullFirst": "意味着；意思是；暗示；蕴涵；衍推",
+        "sourceIdentitySHA256": [
+          "65d43731474b062b801fee073e3554aa865809f9357f9aa56628fa5dbd56b7ad",
+          "25dfcef9217baecf76ec4153bccd6208157348685a8dca5e61841744ae28a005"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "意味着；意思是；暗示；蕴涵；衍推",
+        "definition": "have as a logical consequence",
+        "status": "insufficientEvidence",
+        "fullFirst": "意味着；意思是；暗示；蕴涵；衍推",
+        "sourceIdentitySHA256": [
+          "65d43731474b062b801fee073e3554aa865809f9357f9aa56628fa5dbd56b7ad",
+          "25dfcef9217baecf76ec4153bccd6208157348685a8dca5e61841744ae28a005"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": null,
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNVERIFIED",
+      "afterVerdict": "UNVERIFIED",
+      "negativeRegression": false
+    },
+    {
+      "caseId": "DQ2-060",
+      "category": "counterexample",
+      "word": "mean",
+      "lemma": "mean",
+      "sentence": "I do not mean to offend you.",
+      "expectedPOS": "verb",
+      "targetChinese": "打算",
+      "targetMeaning": "intend",
+      "reference": "https://en.wiktionary.org/wiki/mean",
+      "referenceStatus": "SOURCE_CHECKED_DEVELOPMENT_REVIEW",
+      "reviewer": "development-assistant; not independent human certification",
+      "before": {
+        "pos": "verb",
+        "text": "意味着；意思是；暗示；蕴涵；衍推",
+        "definition": "have as a logical consequence",
+        "status": "insufficientEvidence",
+        "fullFirst": "意味着；意思是；暗示；蕴涵；衍推",
+        "sourceIdentitySHA256": [
+          "65d43731474b062b801fee073e3554aa865809f9357f9aa56628fa5dbd56b7ad",
+          "25dfcef9217baecf76ec4153bccd6208157348685a8dca5e61841744ae28a005"
+        ]
+      },
+      "after": {
+        "pos": "verb",
+        "text": "打算",
+        "definition": "to fix the mind upon a goal",
+        "status": "candidate",
+        "evidence": {
+          "kind": "source-grammar-preference",
+          "source": "ewn",
+          "senseId": "oewn-mean__2.31.00..",
+          "definition": "have in mind as a purpose",
+          "examples": [
+            "I mean no harm"
+          ],
+          "translationReview": {
+            "enabled": true,
+            "id": "DQ2-synonym-translation-001",
+            "targetSource": "ewn",
+            "targetSenseId": "oewn-mean__2.31.00..",
+            "targetDefinition": "have in mind as a purpose",
+            "targetPOS": "verb",
+            "requiredSynonym": "intend",
+            "donorLexicalSenseId": "oewn-intend__2.31.00..",
+            "donorLexicalDefinition": "have in mind as a purpose",
+            "donor": {
+              "word": "intend",
+              "pos": "verb",
+              "phonetics": [],
+              "source": "English Wiktionary contributors via Kaikki",
+              "sourceUrl": "https://kaikki.org/dictionary/English/meaning/i/in/intend.jsonl",
+              "license": "CC-BY-SA-4.0",
+              "senses": [
+                {
+                  "gloss": "打算",
+                  "tags": [],
+                  "topics": [],
+                  "semanticGroup": "wikt:7af958a7f62035394d38",
+                  "sourceSense": "to fix the mind upon a goal",
+                  "sourceRecord": "c67b59786028bd623f2d",
+                  "sourceOrder": 16,
+                  "rankingBasis": "English Wiktionary source translation-table order; no generated frequency",
+                  "reviewStatus": "source-linked-not-independently-reviewed",
+                  "isPhrase": false,
+                  "contextPreferred": false
+                }
+              ]
+            },
+            "donorSHA256": "25fd9b23a17674f2ad1e4fad9b90c5eb9550fe8f677916bf481e8a9561a3ac54",
+            "reviewStatus": "development-source-review; not independent human certification",
+            "reason": "Same attested EWN definition and synonym; Chinese retained verbatim from licensed intend source. No source identities are merged.",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "English Wiktionary contributors / Kaikki; existing local licensed extract"
+          },
+          "limitation": "Candidate preference only; no new sense or IPA confirmation"
+        },
+        "fullFirst": "打算",
+        "sourceIdentitySHA256": [
+          "e53304c3bb1e6ca8ba80374838a571091bc447194b14e0df9e0ea70395a72c05"
+        ]
+      },
+      "neutralUnchanged": true,
+      "sourcesUnchanged": true,
+      "associationsUnchanged": true,
+      "ipaUnchanged": true,
+      "manualUnchanged": true,
+      "lostSourceIdentities": [],
+      "referenceEvidence": {
+        "source": "ewn",
+        "word": "mean",
+        "pos": "verb",
+        "senseId": "oewn-mean__2.31.00..",
+        "definition": "have in mind as a purpose",
+        "sourceLocation": "tests/fixtures/meaning-round2.json.gz: cases[59].detail.entries"
+      },
+      "reviewScope": "Source-backed development review; not independent language-expert certification. Expected targets frozen before implementation; this is not a blind holdout.",
+      "beforeVerdict": "UNSUITABLE",
+      "afterVerdict": "SUITABLE",
+      "negativeRegression": false
+    }
+  ]
+}

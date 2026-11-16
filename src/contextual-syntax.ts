@@ -183,5 +183,5 @@ export function previewAdjectiveModifier(word:string,sentence:string){
  const t=target[0],prefix=sentence.slice(0,t.index),suffix=sentence.slice(t.index!+t[0].length);
  if(!safeSyntaxContext(prefix,suffix)||!/(?:^|\s)(?:a|an|the|this|that|my|your|his|her|our|their)\s+$/i.test(prefix))return false;
  const next=/^\s+([a-z]+)\b/i.exec(suffix)?.[1];
- return !!next&&(fact(next)&N)!==0;
+ return !!next&&!finite(next)&&(fact(next)&N)!==0;
 }

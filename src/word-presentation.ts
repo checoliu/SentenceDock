@@ -1,3 +1,4 @@
+import {sourceContextPreference,type TranslationProjection} from './source-context-preference';
 import{contextSelection}from'./context-selection';
 import {senseProvenance} from './sense-provenance';
 import {contextualMatch} from './contextual-match';
@@ -5,7 +6,7 @@ import{classifySourceCategory}from'./source-category';
 import{rankReviewedContext}from'./context-ranking';
 import {correctedSourceSense,type SenseCorrection} from './sense-corrections';
 import {sourceEvidence,sourceRecordIdentity} from './semantic-evidence';
-import{precisionMeanings,learnerQualifiers,tagMetadata}from'./meaning-policy';
+import{precisionMeanings,learnerQualifiers,tagMetadata,type MeaningPrecision}from'./meaning-policy';
 import {semanticSenseGroups,contextualSenseEvidence} from './semantic-groups';
 import type {DictionaryEntry,DictionaryResult,DictionarySense} from './dictionary';
 import type {WordDetails} from './word-details';
@@ -129,10 +130,13 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  // nominal use or chemical/name entry displace the ordinary pronoun.
  if(pronounCaseCollision&&valid.some(e=>normalizeWord(e.word)===key&&e.word!==key))baselinePrecision.core.sort((a,b)=>Number(b.pos==='pron')-Number(a.pos==='pron'));
  const match=contextualMatch(baselinePrecision,query,sentence,cleaned,inflections,result?.phrases,reviewed?.confirmed);
- const precision=match?.precision??baselinePrecision;
- const contextMatch=match?{pos:match.pos,reading:match.reading,senseMatched:match.senseMatched,...('evidence' in match?{evidence:match.evidence}:{})}:
+ const preference:ReturnType<typeof sourceContextPreference>=match?.senseMatched?undefined:sourceContextPreference(match?.precision??baselinePrecision,query,sentence,cleaned,inflections,(entry):TranslationProjection|undefined=>{
+  const donor=buildWordPresentation({query:entry.word,entries:[entry],lemmas:[],expansions:[],contextMatched:false,contextNote:''},null,'');const group=donor.precision.core[0]??donor.precision.common[0];return group?{group,evidence:donor.senseEvidence}:undefined;
+ },match?.pos);
+ const precision:MeaningPrecision=preference?.precision??match?.precision??baselinePrecision;
+ const contextMatch=preference?{pos:preference.pos,reading:match?.reading,senseMatched:false,evidence:preference.evidence}:match?{pos:match.pos,reading:match.reading,senseMatched:match.senseMatched,...('evidence' in match?{evidence:match.evidence}:{})}:
   reviewed?.confirmed?{pos:reviewed.pos,reading:undefined,senseMatched:true}:undefined;
- const senseEvidence=senseProvenance(sourceFacts.sourceRecords,query,evidenceGroups);
+ const senseEvidence:ReturnType<typeof senseProvenance>=[...senseProvenance(sourceFacts.sourceRecords,query,evidenceGroups),...(preference?.additionalEvidence??[])];
  const selectionEvidence=contextSelection({query,sentence,precision,evidence:senseEvidence,match:contextMatch,candidatePOS:match?.pos??candidatePos});
  const meaningContextNote=key&&sentence.trim()&&normalizeWord(sentence)!==key?selectionEvidence?.status==='confirmed'?'首项已匹配本句':'词典常见义 · 当前句义尚未确定':'';
  const grammarNotes=[...new Set(evidenceGroups.flatMap(g=>g.senses.filter(s=>s.categoryHeading||s.usageDescription).map(usageNoteText)))];
@@ -147,7 +151,8 @@ export function inflectionLabels(forms:ReturnType<typeof buildWordPresentation>[
 }
 
 export function dictionaryCitation(result:DictionaryResult,details:WordDetails|null,sentence=""):string{
- const senses=buildWordPresentation(result,details,sentence).groups.flatMap(g=>g.senses);
+ const model=buildWordPresentation(result,details,sentence);
+ const senses=[...model.groups.flatMap(g=>g.senses),...model.precision.core.flatMap(g=>g.senses)];
  const citations=[...new Set(senses.flatMap(s=>(s.provenance??[{sourceId:s.sourceId,license:s.sourceLicense??'CC-BY-SA-4.0'}]).map(p=>p.sourceId+' ('+p.license+')')))].join('; ');
  return citations.length<=470?citations:'Wiktionary contributors (CC-BY-SA-4.0); COW (Francis Bond/Shan Wang) / Princeton University (WordNet); koreader-dicts compilation (CC-BY-SA-4.0); CC-CEDICT contributors/MDBG (CC-BY-SA-4.0); /dictionary/NOTICE.md; /dictionary/v0313-manifest.json';
 }

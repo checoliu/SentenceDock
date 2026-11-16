@@ -59,3 +59,48 @@ Vercel官方限制文档 https://vercel.com/docs/limits 当前标注Hobby CLI源
 ## 6. 发布停止条件
 
 尚未通过：嵌入eSpeak准确来源与再生成材料、GPL组合范围/应用授权、Hobby上传体积。已安全完成入口隔离与回归，但不声称发布阻碍全部解决。未创建Preview URL，不部署Production、不推送、不公开仓库、不改用户数据。仅将本轮安全修改作本地提交，完整SHA见交付或git log -1。
+
+## 7. 最终专项独立复核（基线dc10f248，2026-11-16）
+
+### 新eSpeak候选证据
+
+只读获取候选提交 `0dfd1d77dd7f96ef1ea6856c9fa5cfac01599582` 的官方归档。其configure.ac明确为1.52-dev，但emscripten/README仍写2017年的1.49.1；不能把陈旧README或候选版本当作本机嵌入版本认证。
+
+候选emscripten/Makefile提供C++胶水、IDL、pre/post JS及构建条件：EMSCRIPTEN变量、webidl_binder、file_packager、LLVM IR库、-O3、-s WASM=0、FORCE_FILESYSTEM等；没有锁定这份已安装生成代码实际使用的Emscripten/LLVM版本与构建环境。本机无emcc/wasm-opt，未擅自安装或执行上游脚本。
+
+候选post.js与现有生成JS均存在synthesize_ipa、list_voices接口，这是适配关系线索，不是底层二进制身份结论。独立解码现有WORKER_DATA，得到890,802 bytes，SHA-256 `6262621f3f8267fb61ef41fe7af75b8fe7e2315d6c9092afd29d7629bb21a60b`，与phonemizer固定提交中的data/espeakng.worker.data逐字节一致。确认的是包装仓库数据对应关系；引擎C/C++提交、修改和可重复生成关系仍未确认。没有把其他项目的来源声明作为本项目证书。
+
+路线A仍缺：准确对应源码与补丁/构建闭环，以及同Worker调用/跨Worker消息组合的GPL分发范围法律审核。候选Makefile声明GPL第3版或以后版本；保留声明、副本、对应源码及修改说明都是需核实的义务，不等于整个SentenceDock已经能闭源发布。既不擅自认定必须全项目GPL，也不把独立文件、Worker或CDN当豁免。未修改项目许可证或公开源码。
+
+### 路线B的有限结论
+
+- Misaki上游Python包0.9.4外层为Apache-2.0，但英文模块实际导入spaCy、NumPy、Torch、Transformers及num2words；en extra还列出phonemizer-fork和espeakng-loader。不能把默认安装路线当作已移除GPL。num2words本身的上游COPYING为LGPL-2.1，不能把传递依赖统称Apache/MIT。
+- fallback=None示例可以避免一次eSpeak回退调用，不证明默认依赖包不含eSpeak，也不是浏览器可直接替换的JS实现。没有安装额外依赖、移植Python运行时或更换模型。
+- 既有CMU数据为BSD-style许可，但只解决美国词典式读音的一部分，无法自然替代英音、词典外词、数字、缩写、混合文本与句子韵律。项目现有显式音素绑定仅35条/11种拼写，来自en-wikt/simple且有自身数据归属义务；它是受限读音通道，不能泛化成完整G2P或证明整个语音包已经非GPL。
+- 没有达到浏览器、全依赖许可、英美/混合文本和真实音质验收门槛的替代候选，因此不替换，也不伪造新G2P的PCM或人耳结论。正式音素、模型、声线、队列及学习数据未变。
+
+### 已完成的安全体积优化
+
+确定两份21,596,019 bytes的ONNX WASM来自同一锁定依赖，SHA相同。Rollup普通与Worker输出现在共用speech/runtime/ort-wasm-simd-threaded.jsep.wasm；没有改字节、加载参数或音素，没有通过手工删文件留下悬空引用。
+
+正式包由773文件/213,703,067 bytes降为772文件/192,107,046 bytes，减少21,596,021 bytes（约21.60MB，10.11%）。全部30个最大文件及实际存在的15个目录、用途分类、重复组和SHA见.test-tools/vercel-final/bundle-inventory.json。嵌套目录体积不能相加当总量。其用途分类是路径级资源分类，不是语言学或许可认证。
+
+主占用仍是离线词典分片、OCR和语音运行资源；合法词典、许可声明、模型配置、7条声线、OCR文件均保留。测试HTML仍为0、source map为0；私钥签名和异常路径扫描无发现，不将规则检查称为完整隐私认证。代码分包只能改变加载时机，不能使这些数据不需要部署；不据此虚报源包下降。
+
+### 实际PCM和浏览器对照
+
+优化前后使用相同本机静态服务、相同模型/声线/文本及新建隔离Chromium Context。每轮复用已有固定版本本地测试模型，不联网下载、不访问个人Profile。真实ONNX/Web Audio记录5段PCM：learn美音、英音、美音缓存复播、完整原句、原句离线复播；长度分别33000、19200、33000、57000、57000样本。前后SHA-256为5/5完全一致。对比只证明本次资源去重的这5段未变，不代表替代G2P合格或已经真人听辨。
+
+原有自动准备前Worker数0、重载不重新下载、五档视口、词卡双IPA、序号关联原句、离线复播及页面错误检查继续通过；无新增外部请求。未测实体扬声器延迟、所有声线人耳质量、数字/缩写/混合文本替代算法或系统PiP置顶，不把历史回归当成本轮实际试听。
+
+证据为.test-tools/vercel-final/baseline-speech.json、candidate-speech.json及pcm-comparison.json。定向新增资源命名测试先失败后通过；全量157文件/1501测试通过，主应用/speech类型检查通过，正式build与build:labs通过。git diff --check通过。实验构建仍10个HTML且与dist分离。
+
+### 三条部署路径与停止结论
+
+1. CLI源上传：候选输入895文件、144,373,445 bytes，仍高于文档100MB；本轮只测本地输入，没有上传。旧候选压缩126.32MB也已超限，未将新dist192.11MB误称为CLI源包大小。
+2. 本地预构建：dist归档实测143,264,438 bytes。它只是dist tar估计，不是已经执行vercel build得到的.vercel/output，更不是实际云端接收量。--prebuilt不意味着豁免CLI上传或GPL要求。
+3. Git集成：Vercel从Git提供商检出，避开本机CLI源上传这条路径；不证明所有Git/云构建/输出限制都已满足。Hobby不支持私有组织/群组/工作区仓库，应检查个人账户私有仓库、提交作者与Hobby所有者关系。未创建、推送或链接仓库。重要：.vercelignore不负责阻止文件被推入Git，未来必须单独审查所选Git内容，不能把12GB审计或上传资料加入仓库。
+
+尚需用户决策：是否继续路线A的正式法律审核并决定可能更广的源码分发；是否授权独立的新G2P实验；在许可解决后是否授权创建个人私有远程仓库及选定文件推送。三者后果不同，均未代用户执行。当前不满足Preview条件，不分发、不创建公网URL、不升级套餐、不部署Production。
+
+参考：候选提交https://github.com/espeak-ng/espeak-ng/commit/0dfd1d77dd7f96ef1ea6856c9fa5cfac01599582；Misaki源码https://github.com/hexgrad/misaki/blob/main/misaki/en.py及pyproject.toml；num2words https://github.com/savoirfairelinux/num2words/blob/master/COPYING；Vercel https://vercel.com/docs/limits、https://vercel.com/docs/git、https://vercel.com/docs/cli/deploy。网页核对不替代本地源码对应证明或法律意见。

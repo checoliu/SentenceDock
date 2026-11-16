@@ -17,3 +17,10 @@ it('deployment uploads use a source allowlist without audits, profiles or enviro
  for(const necessary of ['!src/**','!public/**','!package.json','!package-lock.json','!vite.config.ts','!index.html'])expect(rules).toContain(necessary);
  for(const line of rules.filter(x=>x.startsWith('!')))expect(line).not.toMatch(/artifacts|test-tools|\.env|\.git\//);
 });
+it('emits locked ONNX WASM to the same path as its verified public copy',async()=>{
+ const config=await resolveConfig({logLevel:'silent'},'build','production');
+ const output=config.build.rollupOptions.output;
+ expect(typeof output.assetFileNames).toBe('function');
+ expect(output.assetFileNames({names:['ort-wasm-simd-threaded.jsep.wasm']})).toBe('speech/runtime/[name][extname]');
+ expect(output.assetFileNames({names:['different.wasm']})).toBe('assets/[name]-[hash][extname]');
+});

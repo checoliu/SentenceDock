@@ -19,7 +19,7 @@
 .pip-document .pip-compact .mini-word-card{display:block!important;padding:12px 0 4px;margin-top:8px;border-top:1px solid var(--pip-line)}
 .mini-word-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pip-document .mini-word-heading h2{font-size:24px;margin:0;overflow-wrap:anywhere}
-.pip-document .accent-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pip-document .accent-play{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:6px;min-width:0;background:#fffefa;border:1px solid var(--pip-line);border-radius:10px}
+.pip-document .accent-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pip-document .accent-play{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px;padding:0;min-width:0;background:none;border:0}
 .pip-document .accent-play .ipa-reading{overflow-wrap:anywhere}.pip-document .accent-tools,.pip-document .pip-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pip-document .mini-word-card h3{font-size:13px;margin:8px 0 4px}.pip-document .mini-word-card p{font-size:13px;line-height:1.6;margin:4px 0;overflow-wrap:anywhere}
 .pip-document .mini-meaning{margin-top:6px}.pip-document .ipa-details{margin:6px 0;font-size:12px}.pip-document .ipa-details small{display:block;overflow-wrap:anywhere}
@@ -43,7 +43,7 @@
 .pip-document .pip-history{order:5;flex-basis:100%;font-size:12px}
 .pip-document .pip-history summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
 .pip-document .pip-history label,.pip-document .pip-history select{display:block;width:100%}
-.pip-document .pip-compact .accent-play{background:none;border:0;padding:4px 0}
+.pip-document .pip-compact .accent-play{background:none;border:0;padding:0}
 .pip-document .pip-compact .mini-word-card{border-top:1px solid var(--pip-line);margin-top:6px;padding-top:8px}
 .pip-document .pip-compact .mini-meaning-body{max-height:144px;overflow:auto;overscroll-behavior:contain}
 .pip-document .pip-compact .mini-meaning>p{font-weight:400}

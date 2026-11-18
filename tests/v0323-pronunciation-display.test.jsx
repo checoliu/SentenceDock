@@ -20,8 +20,9 @@ it.each([
   const details={query:word,entries:[],lemmas:[],pronunciations:shard[word]};
   const original=JSON.stringify(details);
   const {container}=render(<AccentPronunciation word={word} details={details} preferredPOS={pos} card/>);
-  expect([...container.querySelectorAll('.accent-play .ipa-reading')].map(node=>node.textContent)).toEqual([us,gb]);
-  expect([...container.querySelectorAll('.accent-play')].every(node=>node.textContent?.includes('强读'))).toBe(true);
+  expect([...container.querySelectorAll('.accent-play .ipa-reading')].map(node=>node.textContent)).toEqual([gb,us]);
+  expect([...container.querySelectorAll('.accent-label')].every(node=>node.title.includes('强读'))).toBe(true);
+  expect(container.querySelector('.ipa-details')?.textContent).toContain('强读');
   expect(container.querySelector('.ipa-details')?.textContent).toContain('弱读');
   expect(JSON.stringify(details)).toBe(original);
 });

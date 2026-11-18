@@ -15,11 +15,11 @@
 .product-v038 .full-word-card h2+.accent-pronunciation{margin-top:23px}
 .product-v038 .full-word-card .accent-pronunciation{padding:0;margin:0}
 .product-v038 .full-word-card .accent-pair{gap:10px}
-.product-v038 .full-word-card .accent-play{grid-template-columns:minmax(0,1fr) 20px;min-height:74px;border-radius:12px;padding:12px 13px;gap:7px;background:transparent;border:0;color:#213f34}
-.product-v038 .full-word-card .accent-play>span:first-child{font-size:14px;font-weight:500;color:#213f34}
-.product-v038 .full-word-card .accent-play>.ipa-reading{font:400 15px/1.5 Georgia,'Times New Roman',serif;color:#1d4636}
+.product-v038 .full-word-card .accent-play{grid-template-columns:auto minmax(0,1fr) auto;min-height:36px;padding:0;gap:3px;background:transparent;border:0;color:#213f34}
+.product-v038 .full-word-card .accent-label{font-size:12px;font-weight:400;color:#677e62}
+.product-v038 .full-word-card .accent-play>.ipa-reading{font:400 14px/1.5 "Charis SIL","Doulos SIL","DejaVu Sans",Arial,sans-serif;color:#1d4636}
 .product-v038 .full-word-card .accent-play>.ipa-missing{font-family:inherit;font-size:12px;font-weight:400;line-height:1.5;color:#6c7f6e}
-.product-v038 .full-word-card .accent-play>svg{width:19px;height:19px;color:#1d4636}
+.product-v038 .full-word-card .accent-audio-button>svg{width:16px;height:16px;color:#1d4636}
 .product-v038 .full-word-card .local-speech-preparation{min-height:32px;margin:14px 0 25px;font-size:12px;line-height:1.6;color:#4b7850}
 .product-v038 .full-word-card .preparation-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:18px}
 .product-v038 .full-word-card .preparation-line>span:first-child{margin-right:auto}
@@ -77,9 +77,9 @@
  .product-v038 .full-word-card h2{font-size:46px}
  .product-v038 .full-word-card .meaning-group{font-size:16px}
  .product-v038 .full-word-card .primary-example blockquote{font-size:18px}
- .product-v038 .full-word-card .accent-play{padding:10px;min-height:70px}
+ .product-v038 .full-word-card .accent-play{padding:0;min-height:36px}
 }
-@media(max-width:350px){.product-v038 .full-word-card .word-card-scroll{padding-inline:18px}.product-v038 .full-word-card .accent-play{padding-inline:8px}.product-v038 .full-word-card .accent-pair{gap:8px}}
+@media(max-width:350px){.product-v038 .full-word-card .word-card-scroll{padding-inline:18px}.product-v038 .full-word-card .accent-play{padding-inline:0;gap:2px}.product-v038 .full-word-card .accent-audio-button{width:24px}.product-v038 .full-word-card .accent-pair{gap:8px}}
 /* Incremental reading preview. Existing full-card geometry and brand stay intact. */
 .product-v038 .word-panel.reading-preview:not([hidden]){position:fixed!important;inset:24px 24px auto auto!important;margin:0!important;width:340px;max-width:calc(100vw - 28px);max-height:360px;height:auto;border:1px solid #e0e7dd;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;background:#fcfcf9;box-shadow:0 12px 32px #1d463612;z-index:45}
 .product-v038 .reading-preview .panel-header{min-height:44px;padding:4px 10px 4px 18px;background:transparent;border-bottom:0}
@@ -135,7 +135,7 @@
 }
 
 /* Keep the two pronunciation controls distinct through spacing and interaction states. */
-@media (hover:hover){.product-v038 .full-word-card .accent-play:hover{background:#edf4e2}}
+@media (hover:hover){.product-v038 .full-word-card .accent-audio-button:hover{background:#edf4e2}}
 .product-v038 .word-token.saved{text-decoration:none}
 .product-v038 .article-tools .text-button:hover,.product-v038 .word-panel .text-button:hover,.product-v038 .collection-word:hover{text-decoration:none}
 /* Long dictionary forms wrap within the scroll area at narrow widths. */

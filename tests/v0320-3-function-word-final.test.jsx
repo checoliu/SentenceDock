@@ -50,7 +50,7 @@ it.each(['him','I','he','we','my','mine','its','them','this'])('%s preserves eve
 it.each(['my','mine','its','them','this'])('%s does not turn generic or mixed-region source notes into a confirmed UK default',w=>{
  expect(accentIPA(rows[w].details,w,'gb')).toEqual([]);
  render(<AccentPronunciation word={w} card details={rows[w].details}/>);
- expect(document.querySelectorAll('.accent-play')[1].textContent).toContain('暂无音标');
+ expect(document.querySelectorAll('.accent-play')[0].textContent).toContain('暂无音标');
 });
 it('keeps him nominal weak-form evidence pending without warning that its ordinary pronoun has an unknown pronunciation',()=>{
  render(<AccentPronunciation word="him" card unconfirmed details={rows.him.details}/>);

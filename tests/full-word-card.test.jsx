@@ -61,9 +61,9 @@ it("independent accent buttons use different saved voices and independently sour
   render(<AccentPronunciation word="record" details={data} />);
   const us = screen.getByRole("button", { name: "播放 record 的美音" });
   const gb = screen.getByRole("button", { name: "播放 record 的英音" });
-  expect(us.textContent).toContain("/ˈrɛkɚd/");
-  expect(gb.textContent).toContain("/ˈrɛkɔːd/");
-  expect(gb.textContent).not.toContain("/ˈrɛkɚd/");
+  expect(us.parentElement.textContent).toContain("/ˈrɛkɚd/");
+  expect(gb.parentElement.textContent).toContain("/ˈrɛkɔːd/");
+  expect(gb.parentElement.textContent).not.toContain("/ˈrɛkɚd/");
   fireEvent.click(us);
   fireEvent.click(gb);
   expect(player.playSpeech.mock.calls).toEqual([
@@ -169,7 +169,7 @@ it("does not mistake equivalent noun/verb IPA variants for a heteronym", async (
   expect(
     screen
       .getByRole("button", { name: "播放 preserve 的美音" })
-      .querySelectorAll(".ipa-reading"),
+      .parentElement.querySelectorAll(".ipa-reading"),
   ).toHaveLength(1);
 });
 it("uses a sourced inflection lemma without losing the clicked spelling or saving unexpanded template noise", async () => {
@@ -258,7 +258,7 @@ it("keeps an ambiguous homograph and shows its related lemma instead of deciding
 });
 it('shows one primary IPA per accent and keeps variants and roots behind details without ready copy',async()=>{
  prefs();player.useAudioReady.mockReturnValue(true);const data=await details.lookup('interesting');render(<AccentPronunciation word="interesting" details={data}/>);
- expect(screen.getByRole('button',{name:'播放 interesting 的美音'}).querySelectorAll('.ipa-reading')).toHaveLength(1);
+ expect(screen.getByRole('button',{name:'播放 interesting 的美音'}).parentElement.querySelectorAll('.ipa-reading')).toHaveLength(1);
  expect(screen.getByRole('button',{name:'播放 interesting 的美音'}).textContent).not.toMatch(/adj\.|v\.|就绪/);
  expect(screen.queryByText('就绪')).toBeNull();player.useAudioReady.mockReturnValue(false);
 });

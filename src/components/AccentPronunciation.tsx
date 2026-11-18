@@ -1,6 +1,6 @@
 import type {ContextualReading} from '../contextual-match';
 import {regionalAccentLabel,pronunciationEvidence,hasContextualReadings,pronunciationFormLabel} from '../ipa';
-import {useState} from 'react';
+import {useId,useState} from 'react';
 import {contextualPhonemes,hasContextualPhonemeBinding} from '../speech/contextual-phonemes';
 import {DisclosureSummary} from './DisclosureSummary';
 import {useOwnedPlayback} from '../speech/use-owned-playback';
@@ -13,6 +13,7 @@ import {speechAction,openSpeechSettings} from '../speech-action';
 import {Icon} from './Icon';
 export function AccentPronunciation({word,details,loading=false,error=false,preferredPOS,contextReading,contextPending=false,unconfirmed=false,card=false,compact=false,stayInWindow=false,onPrepareRequested}:{word:string;details:WordDetails|null;loading?:boolean;error?:boolean;preferredPOS?:string;contextReading?:ContextualReading;contextPending?:boolean;unconfirmed?:boolean;card?:boolean;compact?:boolean;stayInWindow?:boolean;onPrepareRequested?:()=>void}){
  const [localNotice,setLocalNotice]=useState('');
+ const pronunciationId=useId();
  const state=useSpeech(),us=voiceForAccent(state.preferences,'us'),gb=voiceForAccent(state.preferences,'gb');
  const useBindings=state.preferences.engine==='kokoro';
  // An already cached standalone buffer is unsafe until the selected
@@ -31,7 +32,7 @@ export function AccentPronunciation({word,details,loading=false,error=false,pref
    ? contextReading.status==='uncertain'
    : conflicts.length>0||hasContextualReadings(sourceReadings,preferredPOS);
  const readings=([...accentIPA(details,word,'us'),...accentIPA(details,word,'gb'),...unscoped,...conflicts]);
- return <section className="accent-pronunciation" aria-label="美音与英音"><div className="accent-pair">{(['us','gb'] as const).map(accent=>{
+ return <section className="accent-pronunciation" aria-label="美音与英音"><div className="accent-pair">{(['gb','us'] as const).map(accent=>{
   const label=accent==='us'?'美音':'英音',voice=accent==='us'?us:gb,ready=accent==='us'?readyUS:readyGB;
   const phonemes=accent==='us'?phonemesUS:phonemesGB;
   const action=checkingContext
@@ -62,7 +63,7 @@ export function AccentPronunciation({word,details,loading=false,error=false,pref
   const ipa=contextReading?contextReading[accent]:strong??citation;
   const formLabel=ipa&&pronunciationFormLabel(ipa);
   const waiting=checkingContext||active&&state.activeVoice===voice&&state.phase==='generating';
-  return <button key={accent} className="accent-play" type="button" aria-label={`${action.action==='play'?'播放':action.action==='prepare'?'准备':action.label} ${word} 的${label}`} aria-busy={waiting} title={card&&action.action==='settings'?'在词卡内查看模型大小与下载授权。':playbackHint} data-speech-mode={checkingContext?'pending':phonemes===undefined?'standalone':'contextual'} data-pronunciation-state={contextReading?.status??(unconfirmed?"unconfirmed":preferredPOS?"pos-filtered":"dictionary-entry")} data-audio-ready={!checkingContext&&ready} disabled={action.action==='busy'} onClick={play}><span>{label}{ipa&&regionalAccentLabel(ipa)&&<small> · {regionalAccentLabel(ipa)}</small>}{formLabel&&!formLabel.includes('待核对')&&<small> · {formLabel}</small>}{!card&&(action.action==='prepare'?' · 准备':action.action==='settings'?' · 设置':action.action==='busy'?' · 准备中':active&&state.activeVoice===voice&&state.phase==='playing'?' · 播放中':'')}</span><Icon name="volume" size={16}/>{ipa?<span className="ipa-reading">{ipa.ipa}</span>:<span className="ipa-missing">{loading?'正在读取音标…':error?'音标加载失败':contextReading?contextReading.status==='uncertain'?'读音待确认':'暂无语境音标':preferredPOS&&new Set(unknown.map(p=>p.ipa)).size>1?'多种读音，展开查看':preferredPOS&&candidates.length?'暂无对应词性音标':unscoped.length&&!card?'未标注此地区':'暂无音标'}</span>}{waiting&&<span className="speech-spinner" aria-label="准备发音"/>}</button>;
+  return <div key={accent} className="accent-play"><span className="accent-label" title={[ipa&&regionalAccentLabel(ipa),formLabel].filter(Boolean).join(' · ')}>{accent==='gb'?'英':'美'}</span>{ipa?<span id={pronunciationId+accent} className="ipa-reading">{ipa.ipa}</span>:<span id={pronunciationId+accent} className="ipa-missing">{loading?'正在读取音标…':error?'音标加载失败':contextReading?contextReading.status==='uncertain'?'读音待确认':'暂无语境音标':preferredPOS&&new Set(unknown.map(p=>p.ipa)).size>1?'多种读音，展开查看':preferredPOS&&candidates.length?'暂无对应词性音标':unscoped.length&&!card?'未标注此地区':'暂无音标'}</span>}<button className="accent-audio-button" type="button" aria-describedby={pronunciationId+accent} aria-label={`${action.action==='play'?'播放':action.action==='prepare'?'准备':action.label} ${word} 的${label}`} aria-busy={waiting} title={card&&action.action==='settings'?'在词卡内查看模型大小与下载授权。':playbackHint} data-speech-mode={checkingContext?'pending':phonemes===undefined?'standalone':'contextual'} data-pronunciation-state={contextReading?.status??(unconfirmed?"unconfirmed":preferredPOS?"pos-filtered":"dictionary-entry")} data-audio-ready={!checkingContext&&ready} disabled={action.action==='busy'} onClick={play}><Icon name="volume" size={16}/>{waiting&&<span className="speech-spinner" aria-label="准备发音"/>}</button></div>;
  })}</div>{!card&&<div className="accent-tools">{!compact&&<label><span className="sr-only">语速</span><select aria-label="单词发音语速" value={state.preferences.speed} onChange={e=>setSpeechPreferences({speed:e.target.value as 'normal'|'slow'})}><option value="normal">正常</option><option value="slow">慢速</option></select></label>}{active&&state.phase!=='idle'&&<button type="button" className="text-button" onClick={stopSpeech}>停止发音</button>}</div>}
  {contextReading?.status==='matched'&&<small className="knowledge-note">{contextReading.unscoped&&<>词典音标 {contextReading.unscoped.ipa}（未标英美） · </>}{phonemesUS&&phonemesGB?'按词典音素合成，听感待核对':phonemesUS||phonemesGB?'部分口音按词典音素合成，其余为单词试听':'单词试听，原句读音未验证'}</small>}
  {contextReading?.status==='uncertain'&&<small className="knowledge-note">原句读音待确认。可展开候选或单独试听单词。</small>}

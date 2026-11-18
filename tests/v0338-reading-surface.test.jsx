@@ -11,6 +11,6 @@ afterEach(cleanup);
 it('keeps the reliable current-spelling US citation when a new POS frame only has extra regionless evidence',()=>{
  const p=buildWordPresentation(f.raw,f.detail,'He held the glass by its stem while the technician adjusted the lamp.');
  render(<AccentPronunciation word="held" details={f.detail} preferredPOS={p.candidatePos} contextReading={p.contextMatch?.reading} unconfirmed card/>);
- expect(screen.getByRole('button',{name:/held 的美音$/}).textContent).toContain('/hɛld/');
+ expect(screen.getByRole('button',{name:/held 的美音$/}).parentElement.textContent).toContain('/hɛld/');
  expect(screen.getByText('音标与异读来源').closest('details').textContent).toContain('/ˈhɛld/');
 });

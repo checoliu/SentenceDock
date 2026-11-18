@@ -2877,30 +2877,23 @@ textarea::placeholder {
   gap: 8px;
 }
 .accent-play {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 12px 10px;
-  border: 1px solid #d7e1cc;
-  background: #f6f8ee;
-  border-radius: 10px;
-  text-align: left;
-}
-.accent-play:hover {
-  background: #edf3dd;
-  border-color: #93ad77;
-}
-.accent-play strong {
-  display: flex;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  font-size: 14px;
-  color: #244c3f;
+  gap: 4px;
+  min-width: 0;
 }
+.accent-label {font-size: 12px; font-weight: 400; color: #677e62;}
+.accent-audio-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; min-height: 36px; padding: 0; border: 0;
+  background: transparent; color: #314e39; border-radius: 6px; position: relative;
+}
+.accent-audio-button:hover {background: #edf3dd;}
 .ipa-reading {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 13px;
+  font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", "Arial", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -3121,7 +3114,7 @@ textarea::placeholder {
 .mini-word-card h3 { font-size: 15px; margin: 12px 0 8px; }
 .mini-word-card .mini-meaning { white-space: pre-wrap; margin: 8px 0; line-height: 1.6; }
 .mini-word-card .mini-meaning p { margin: 3px 0; }
-.mini-word-card .accent-play { padding: 9px; }
+.mini-word-card .accent-play { padding: 0; }
 .mini-word-card .accent-play .ipa-source { font-size: 10px; }
 .mini-word-card details { margin-top: 12px; }
 .mini-word-card summary { cursor: pointer; font-size: 13px; }

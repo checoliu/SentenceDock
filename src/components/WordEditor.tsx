@@ -27,7 +27,7 @@ import {
   lookupWordDetails,
   type WordDetails,
 } from "../word-details";
-import { AccentPronunciation } from "./AccentPronunciation";
+import { AccentPronunciation,PronunciationSources } from "./AccentPronunciation";
 import {
   EnglishDefinitions,
   ContextExplanation,
@@ -193,9 +193,12 @@ export function WordEditor({
   const forms=inflectionLabels(model.inflections);
   const formNote=verifiedLemma?forms.filter(f=>normalizeWord(f.root)===normalizeWord(verifiedLemma)).map(f=>'原形 '+f.root+' · '+f.label).join('；'):'';
   function renderMeaningGroup(group:typeof primaryGroups[number]){
-    return <article className="meaning-group" key={group.pos+'|'+group.label}><span className="pos-badge">{group.label}</span><div className="meaning-content"><ol>{displayRows(group.concepts).map(concept=><li key={concept.displayKey} data-semantic-group={concept.id}>
+    const rows=displayRows(group.concepts);
+    // A typographic run, not a sense merge: every source-backed row keeps its ID.
+    const inline=rows.length>1&&rows.every(c=>c.text.length<=12&&!c.label&&!c.senses.some(s=>s.contextPreferred)&&new Set(c.members.map(m=>m.definition).filter(Boolean)).size<=1);
+    return <article className="meaning-group" key={group.pos+'|'+group.label}><span className="pos-badge">{group.label}</span><div className="meaning-content"><ol className={inline?'meaning-list-inline':undefined}>{rows.map(concept=><li key={concept.displayKey} data-semantic-group={concept.id}>
       {concept.senses.some(s=>s.contextPreferred)&&<small className="sense-context">语境候选 · </small>}
-      {concept.label&&<small className="sense-qualifier">{concept.label} · </small>}{concept.text}
+      <span className="sense-text">{concept.text}</span>{concept.label&&<small className="sense-qualifier">（{concept.label}）</small>}
       {new Set(concept.members.map(m=>m.definition).filter(Boolean)).size>1&&<details><DisclosureSummary>来源中的不同解释</DisclosureSummary>{[...new Set(concept.members.map(m=>m.definition).filter(Boolean))].map(d=><p key={d} lang="en">{d}</p>)}</details>}
     </li>)}</ol></div></article>;
   }
@@ -205,14 +208,13 @@ export function WordEditor({
   return (
     <form className="word-form full-word-card" onSubmit={e=>{e.preventDefault();void save();}}>
       <div className="word-card-scroll">
-        <div className="word-topline"><span className="collection-state">{existing?'已收藏':'未收藏'}</span></div>
-        <h2>{selection.word}</h2>
-        <AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} contextReading={model.contextMatch?.reading} contextPending={speechContextPending} unconfirmed card band onPrepareRequested={()=>setPreparationRequest(n=>n+1)}/>
+        <div className="word-title-row"><h2>{selection.word}</h2><span className="collection-state">{existing?'已收藏':'未收藏'}</span></div>
+        <AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} contextReading={model.contextMatch?.reading} contextPending={speechContextPending} unconfirmed card band showSources={false} onPrepareRequested={()=>setPreparationRequest(n=>n+1)}/>
         {loading&&<p role="status" className="lookup-state">正在读取本机词典…</p>}
         {error&&<div role="alert"><p>{error}</p><button type="button" className="text-button" onClick={()=>setAttempt(n=>n+1)}>重试词典</button></div>}
         {!loading&&!error&&model.missingChinese&&<p className="missing-meaning">未收录可靠中文释义，请手动填写。</p>}
         {(groups.length>0||model.manual.trim()||savedMeaning)&&<section className={"knowledge-section chinese-definitions"+(groups.some(g=>g.senses.some(s=>s.gloss.length>28))||groups.reduce((n,g)=>n+g.senses.length,0)>5?" dense-definitions":"")} aria-label="离线词典结果">
-          <h3>中文释义</h3>
+          <h3 className="sr-only">中文释义</h3>
           {model.manual.trim()&&<div className="saved-chinese"><strong>我的释义</strong><p>{model.manual}</p></div>}
           {savedMeaning&&<details className="saved-chinese" aria-label="已保存的学习释义"><DisclosureSummary>已保存释义</DisclosureSummary><p>{savedMeaning}</p></details>}
           <div className="core-meanings">{primaryGroups.map(renderMeaningGroup)}</div>
@@ -222,17 +224,19 @@ export function WordEditor({
           <blockquote>{tokenize(primaryExample.text).map((token,i)=>token.word&&normalizeWord(token.text)===normalizeWord(selection.word)?<mark key={i}>{token.text}</mark>:token.text)}</blockquote>
           {primaryExample.translation&&<p lang="zh">{primaryExample.translation}</p>}
         </details>}
-        {(otherCoreGroups.length>0||commonGroups.length>0||specialGroups.length>0)&&<section className="supplemental-meanings" aria-label="其他词典义项">
+        {(otherCoreGroups.length>0||commonGroups.length>0||specialGroups.length>0)&&<details className="supplemental-meanings" aria-label="其他词典义项" open={!primaryGroups.length}><DisclosureSummary>更多义项</DisclosureSummary>
           {otherCoreGroups.length>0&&<details className="other-meanings other-core-meanings"><DisclosureSummary>其他核心义项</DisclosureSummary>{otherCoreGroups.map(renderMeaningGroup)}</details>}
           {commonGroups.length>0&&<details className="other-meanings common-meanings" open={!primaryGroups.length}><DisclosureSummary>其他常见义与搭配</DisclosureSummary>{commonGroups.map(renderMeaningGroup)}</details>}
           {specialGroups.length>0&&<details className="other-meanings special-meanings" open={!primaryGroups.length&&!commonGroups.length}><DisclosureSummary>少见及专门义</DisclosureSummary>{specialGroups.map(renderMeaningGroup)}</details>}
-        </section>}
+        </details>}
         {hasEnglish&&<details className="knowledge-section dictionary-detail"><DisclosureSummary>词典详细释义</DisclosureSummary><EnglishDefinitions details={learningDetails} showProvenance={false} heading={false}/></details>}
-        <details className="word-audio-preparation" open={preparationRequest>0||speech.modelPreparing||speech.phase==='downloading'||!!speech.modelError}><DisclosureSummary>本地发音</DisclosureSummary><LocalSpeechPreparation word={selection.word} request={preparationRequest} contextReading={model.contextMatch?.reading} contextPending={speechContextPending}/></details>
         <WordFeedback sentence={selection.sentence} context={{word:selection.word,lemma:verifiedLemma??lemma,contextStatus:model.contextSelection?.status??'unavailable',...(model.manual?{manualMeaning:model.manual}:{}),meanings:primaryGroups.flatMap(group=>displayRows(group.concepts).map(concept=>({pos:group.pos,senseId:concept.id,chinese:concept.text,...(concept.definition?{english:concept.definition}:{}),sources:concept.senses.filter(s=>s.sourceIdentity).map(s=>({identity:s.sourceIdentity!,sourceId:s.sourceId??'',...(s.sourceRecord?{sourceRecord:s.sourceRecord}:{}),...(s.sourceSynset?{sourceSynset:s.sourceSynset}:{}),...(s.sourceLicense?{license:s.sourceLicense}:{})}))})))}}/>
-        <details className="more-learning"><DisclosureSummary>更多学习</DisclosureSummary>
+        <details className="more-learning" open={preparationRequest>0||speech.modelPreparing||speech.phase==='downloading'||!!speech.modelError}><DisclosureSummary>更多学习</DisclosureSummary>
           {model.grammarNotes.length>0&&<details className="knowledge-section"><DisclosureSummary>语法与用法</DisclosureSummary><ul>{model.grammarNotes.map(note=><li key={note}>{note}</li>)}</ul></details>}
           <div className="more-learning-content">
+        <PronunciationSources word={selection.word} details={details} preferredPOS={model.candidatePos} contextReading={model.contextMatch?.reading}/>
+        <details className="word-audio-preparation" open={preparationRequest>0||speech.modelPreparing||speech.phase==='downloading'||!!speech.modelError}><DisclosureSummary>本地发音</DisclosureSummary><LocalSpeechPreparation word={selection.word} request={preparationRequest} contextReading={model.contextMatch?.reading} contextPending={speechContextPending}/></details>
+
           <label className="word-speed">单词语速<select aria-label="单词发音语速" value={speech.preferences.speed} onChange={e=>setSpeechPreferences({speed:e.target.value as 'normal'|'slow'})}><option value="normal">正常</option><option value="slow">慢速</option></select></label>
           {selection.sentence.trim()&&<PronounceButton word={selection.sentence} compact quietPreparation/>}
           {result?.unavailableSources?.length?<p role="status" className="knowledge-note">部分中文词典暂不可用，以下保留可用来源。</p>:null}

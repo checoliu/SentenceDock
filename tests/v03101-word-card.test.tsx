@@ -24,7 +24,7 @@ it('keeps the fixed hierarchy, all Chinese senses, one open example and a separa
  expect(screen.getByText('更多学习').closest('details')?.open).toBe(false);
  expect(screen.getByRole('button',{name:'收藏到词库'}).closest('footer')).toBeTruthy();
  const card=document.querySelector('.full-word-card')!;
- const order=['h2','.accent-pronunciation','.chinese-definitions','.primary-example','.local-speech-preparation','.more-learning'];
+ const order=['h2','.accent-pronunciation','.chinese-definitions','.primary-example','.more-learning','.local-speech-preparation'];
  const nodes=order.map(s=>card.querySelector(s)!);expect(nodes.every(Boolean)).toBe(true);
  nodes.slice(1).forEach((node,i)=>expect(nodes[i].compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy());
 });

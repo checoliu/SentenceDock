@@ -1,3 +1,4 @@
+import {miniMeaningPreference} from '../mini-meanings';
 import {WordFeedback} from './WordFeedback';
 import {canMatchContext} from '../contextual-match';
 import {displayRows} from '../meaning-display';
@@ -179,7 +180,10 @@ export function WordEditor({
   const verifiedLemma=suggestedLemma(model);
   useEffect(()=>{if(result&&details&&!manualLemma.current&&!existing)setLemma(verifiedLemma??normalizeWord(selection.word));},[verifiedLemma,result,details,existing,selection.word]);
   const groups=model.groups,learningDetails=model.details;
-  const {core:primaryGroups,common:commonGroups,special:specialGroups}=model.precision;
+  const {core:coreGroups,common:commonGroups,special:specialGroups}=model.precision;
+  const preference=miniMeaningPreference(model,selection.sentence);
+  const primaryGroups=preference.pos?coreGroups.filter(g=>g.pos===preference.pos):coreGroups;
+  const otherCoreGroups=coreGroups.filter(g=>!primaryGroups.includes(g));
   const dictionaryHeadword=selection.sourceTitle===DICTIONARY_PHRASE_SOURCE&&selection.sentence.trim()===selection.word.trim();
   const primaryExample=selection.sentence.trim()&&!dictionaryHeadword?{text:selection.sentence,translation:sourceTranslation(learningDetails,selection.sentence)}:learningDetails?.entries.flatMap(e=>e.senses.flatMap(s=>s.examples)).find(example=>!dictionaryHeadword||example.text.trim()!==selection.word.trim());
   const embeddedExamples=[...new Map((result?.entries??[]).flatMap(e=>e.senses.filter(s=>s.sourceInlineExample).map(s=>[s.sourceInlineExample!,{text:s.sourceInlineExample!,source:e.sourceUrl} ] as const))).values()];
@@ -187,7 +191,7 @@ export function WordEditor({
   const hasEnglish=learningDetails?.entries.some(e=>e.senses.length);
   const rootWords=[...new Set([...(model.inflections.map(f=>f.root)),...(learningDetails?.lemmas??[]),...(lemma&&normalizeWord(lemma)!==normalizeWord(selection.word)?[lemma]:[])])].filter(w=>validLearningText(w)&&normalizeWord(w)!==normalizeWord(selection.word));
   const forms=inflectionLabels(model.inflections);
-  const formNote=forms.length?forms.map(f=>(verifiedLemma?'原形 ':'词形参考 ')+f.root+' · '+f.label).join('；'):rootWords.join(' / ');
+  const formNote=verifiedLemma?forms.filter(f=>normalizeWord(f.root)===normalizeWord(verifiedLemma)).map(f=>'原形 '+f.root+' · '+f.label).join('；'):'';
   function renderMeaningGroup(group:typeof primaryGroups[number]){
     return <article className="meaning-group" key={group.pos+'|'+group.label}><span className="pos-badge">{group.label}</span><div className="meaning-content"><ol>{displayRows(group.concepts).map(concept=><li key={concept.displayKey} data-semantic-group={concept.id}>
       {concept.senses.some(s=>s.contextPreferred)&&<small className="sense-context">语境候选 · </small>}
@@ -203,9 +207,7 @@ export function WordEditor({
       <div className="word-card-scroll">
         <div className="word-topline"><span className="collection-state">{existing?'已收藏':'未收藏'}</span></div>
         <h2>{selection.word}</h2>
-        {formNote&&<p className="word-form-note">{formNote}</p>}
-        <AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} contextReading={model.contextMatch?.reading} contextPending={speechContextPending} unconfirmed card onPrepareRequested={()=>setPreparationRequest(n=>n+1)}/>
-        <LocalSpeechPreparation word={selection.word} request={preparationRequest} contextReading={model.contextMatch?.reading} contextPending={speechContextPending}/>
+        <AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} contextReading={model.contextMatch?.reading} contextPending={speechContextPending} unconfirmed card band onPrepareRequested={()=>setPreparationRequest(n=>n+1)}/>
         {loading&&<p role="status" className="lookup-state">正在读取本机词典…</p>}
         {error&&<div role="alert"><p>{error}</p><button type="button" className="text-button" onClick={()=>setAttempt(n=>n+1)}>重试词典</button></div>}
         {!loading&&!error&&model.missingChinese&&<p className="missing-meaning">未收录可靠中文释义，请手动填写。</p>}
@@ -214,14 +216,19 @@ export function WordEditor({
           {model.manual.trim()&&<div className="saved-chinese"><strong>我的释义</strong><p>{model.manual}</p></div>}
           {savedMeaning&&<details className="saved-chinese" aria-label="已保存的学习释义"><DisclosureSummary>已保存释义</DisclosureSummary><p>{savedMeaning}</p></details>}
           <div className="core-meanings">{primaryGroups.map(renderMeaningGroup)}</div>
-          {commonGroups.length>0&&<details className="other-meanings common-meanings" open={!primaryGroups.length}><DisclosureSummary>其他常见义与搭配</DisclosureSummary>{commonGroups.map(renderMeaningGroup)}</details>}
-          {specialGroups.length>0&&<details className="other-meanings special-meanings" open={!primaryGroups.length&&!commonGroups.length}><DisclosureSummary>少见及专门义</DisclosureSummary>{specialGroups.map(renderMeaningGroup)}</details>}
           {!primaryGroups.length&&!commonGroups.length&&model.precision.review.length>0&&<p className="knowledge-note">词典资料尚待核对，可手动补充释义。</p>}
         </section>}
         {primaryExample&&<details className="primary-example" open><DisclosureSummary>例句</DisclosureSummary>
           <blockquote>{tokenize(primaryExample.text).map((token,i)=>token.word&&normalizeWord(token.text)===normalizeWord(selection.word)?<mark key={i}>{token.text}</mark>:token.text)}</blockquote>
           {primaryExample.translation&&<p lang="zh">{primaryExample.translation}</p>}
         </details>}
+        {(otherCoreGroups.length>0||commonGroups.length>0||specialGroups.length>0)&&<section className="supplemental-meanings" aria-label="其他词典义项">
+          {otherCoreGroups.length>0&&<details className="other-meanings other-core-meanings"><DisclosureSummary>其他核心义项</DisclosureSummary>{otherCoreGroups.map(renderMeaningGroup)}</details>}
+          {commonGroups.length>0&&<details className="other-meanings common-meanings" open={!primaryGroups.length}><DisclosureSummary>其他常见义与搭配</DisclosureSummary>{commonGroups.map(renderMeaningGroup)}</details>}
+          {specialGroups.length>0&&<details className="other-meanings special-meanings" open={!primaryGroups.length&&!commonGroups.length}><DisclosureSummary>少见及专门义</DisclosureSummary>{specialGroups.map(renderMeaningGroup)}</details>}
+        </section>}
+        {hasEnglish&&<details className="knowledge-section dictionary-detail"><DisclosureSummary>词典详细释义</DisclosureSummary><EnglishDefinitions details={learningDetails} showProvenance={false} heading={false}/></details>}
+        <details className="word-audio-preparation" open={preparationRequest>0||speech.modelPreparing||speech.phase==='downloading'||!!speech.modelError}><DisclosureSummary>本地发音</DisclosureSummary><LocalSpeechPreparation word={selection.word} request={preparationRequest} contextReading={model.contextMatch?.reading} contextPending={speechContextPending}/></details>
         <WordFeedback sentence={selection.sentence} context={{word:selection.word,lemma:verifiedLemma??lemma,contextStatus:model.contextSelection?.status??'unavailable',...(model.manual?{manualMeaning:model.manual}:{}),meanings:primaryGroups.flatMap(group=>displayRows(group.concepts).map(concept=>({pos:group.pos,senseId:concept.id,chinese:concept.text,...(concept.definition?{english:concept.definition}:{}),sources:concept.senses.filter(s=>s.sourceIdentity).map(s=>({identity:s.sourceIdentity!,sourceId:s.sourceId??'',...(s.sourceRecord?{sourceRecord:s.sourceRecord}:{}),...(s.sourceSynset?{sourceSynset:s.sourceSynset}:{}),...(s.sourceLicense?{license:s.sourceLicense}:{})}))})))}}/>
         <details className="more-learning"><DisclosureSummary>更多学习</DisclosureSummary>
           {model.grammarNotes.length>0&&<details className="knowledge-section"><DisclosureSummary>语法与用法</DisclosureSummary><ul>{model.grammarNotes.map(note=><li key={note}>{note}</li>)}</ul></details>}
@@ -231,7 +238,7 @@ export function WordEditor({
           {result?.unavailableSources?.length?<p role="status" className="knowledge-note">部分中文词典暂不可用，以下保留可用来源。</p>:null}
           {detailsError&&<p role="status" className="knowledge-note">扩展资料暂时不可用，已有词库与手动编辑仍可使用。</p>}
           {model.context&&<ContextExplanation details={learningDetails} sentence={selection.sentence} showProvenance={false}/>}
-          {(rootWords.length>0||Boolean(result?.expansions.length))&&<details className="knowledge-section supplementary"><DisclosureSummary>原形与拓展</DisclosureSummary>
+          {(rootWords.length>0||Boolean(result?.expansions.length))&&<details className="knowledge-section supplementary"><DisclosureSummary>原形与拓展</DisclosureSummary>{formNote&&<p className="word-form-note">{formNote}</p>}{!verifiedLemma&&forms.length>0&&<div className="unverified-forms"><p>来源词形关系待核对</p>{forms.map(f=><p key={f.root}>{f.root} · 来源标记：{f.label}</p>)}</div>}
             {rootWords.length>0&&<p className="word-lemma">词典原形候选：<strong>{rootWords.join(' / ')}</strong></p>}
             {result?.expansions.length? <p>缩写展开：{result.expansions.join(' / ')}{result.expansions.length>1?'（存在歧义）':''}</p>:null}
           </details>}
@@ -242,7 +249,6 @@ export function WordEditor({
               const now=Date.now(),found=await lookup(phrase,sourceSentence).catch(()=>null);
               await onSave({id:normalizeWord(phrase),original:phrase,lemma:normalizeWord(phrase),meaning:found?dictionaryMeaning(found,null,sourceSentence):'',meaningOrigin:'dictionary',dictionarySource:found?dictionaryCitation(found,null,sourceSentence):'',sentence:sourceSentence||phrase,sourceTitle:sourceSentence?selection.sourceTitle:DICTIONARY_PHRASE_SOURCE,status:'new',createdAt:now,updatedAt:now,dueAt:now,reviews:0});
             }}/>}
-          {hasEnglish&&<details className="knowledge-section"><DisclosureSummary>英文释义</DisclosureSummary><EnglishDefinitions details={learningDetails} showProvenance={false} heading={false}/></details>}
           {embeddedExamples.length>0&&<details className="knowledge-section source-embedded-examples"><DisclosureSummary>来源内嵌例句（待核对）</DisclosureSummary><p className="knowledge-note">保留来源原文；未自动修正拼写，与上方学习原句分开。</p>{embeddedExamples.map((example,i)=><div key={i}><blockquote>{example.text}</blockquote>{example.source&&<a href={example.source} target="_blank" rel="noreferrer">词典来源</a>}</div>)}</details>}
           {hasExamples&&<details className="knowledge-section"><DisclosureSummary>更多词典例句</DisclosureSummary><DictionaryExamples details={learningDetails} showProvenance={false} excludeText={primaryExample?.text} heading={false}/></details>}
           <details className="knowledge-section manual-notes"><DisclosureSummary>{groups.length||model.manual?'编辑释义与学习状态':'添加中文释义'}</DisclosureSummary>

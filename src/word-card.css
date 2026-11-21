@@ -38,7 +38,7 @@
 .product-v038 .full-word-card .meaning-content ol>li+li::before{content:none}
 .product-v038 .full-word-card .meaning-content details{font-size:14px;line-height:1.6;font-weight:400;margin-top:8px}
 .product-v038 .full-word-card .saved-chinese{margin:0 0 14px}
-.product-v038 .full-word-card .saved-chinese p{font-size:21px;font-weight:400;line-height:1.6;color:#213f34}
+.product-v038 .full-word-card .saved-chinese p{font-size:16px;font-weight:400;line-height:1.6;color:#213f34}
 .product-v038 .full-word-card .saved-chinese strong{font-size:12px;color:#617c60}
 .product-v038 .full-word-card .primary-example{border-top:0;margin:22px 0 0;padding:16px 0 22px}
 .product-v038 .full-word-card .primary-example>summary{font-size:13px;font-weight:500;color:#617c60;min-height:28px}
@@ -81,7 +81,7 @@
 }
 @media(max-width:350px){.product-v038 .full-word-card .word-card-scroll{padding-inline:18px}.product-v038 .full-word-card .accent-play{padding-inline:0;gap:2px}.product-v038 .full-word-card .accent-audio-button{width:24px}.product-v038 .full-word-card .accent-pair{gap:8px}}
 /* Incremental reading preview. Existing full-card geometry and brand stay intact. */
-.product-v038 .word-panel.reading-preview:not([hidden]){position:fixed!important;inset:24px 24px auto auto!important;margin:0!important;width:340px;max-width:calc(100vw - 28px);max-height:360px;height:auto;border:1px solid #e0e7dd;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;background:#fcfcf9;box-shadow:0 12px 32px #1d463612;z-index:45}
+.product-v038 .word-panel.reading-preview:not([hidden]){position:fixed!important;inset:24px 24px auto auto!important;margin:0!important;width:340px;max-width:calc(100vw - 28px);max-height:min(440px,calc(100dvh - 48px));height:auto;border:1px solid #e0e7dd;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;background:#fcfcf9;box-shadow:0 12px 32px #1d463612;z-index:45}
 .product-v038 .reading-preview .panel-header{min-height:44px;padding:4px 10px 4px 18px;background:transparent;border-bottom:0}
 .product-v038 .reading-preview .panel-label{font-size:12px}
 .product-v038 .reading-preview .panel-editor{padding:0!important;min-height:0;overflow:hidden;display:flex;flex-direction:column}
@@ -108,14 +108,14 @@
 .product-v038 .connection-phrases li p{font-size:14px;margin:7px 0 0;color:#566b5f}
 .product-v038 .derived-words{font-weight:550;color:#1d4636}
 @media(max-width:1100px){
- .product-v038 .word-panel.reading-preview:not([hidden]){inset:auto 14px 16px!important;width:min(340px,calc(100% - 28px));max-height:min(40dvh,340px);margin:0 auto!important}
- html:has(.reading-preview:not([hidden],.surface-exit)){scroll-padding-bottom:calc(min(40dvh,340px) + 32px)}
- .product-v038:has(.reading-preview:not([hidden],.surface-exit)) .workspace{padding-bottom:calc(min(40dvh,340px) + 32px)}
+ .product-v038 .word-panel.reading-preview:not([hidden]){inset:auto 14px 16px!important;width:min(340px,calc(100% - 28px));max-height:min(48dvh,420px);margin:0 auto!important}
+ html:has(.reading-preview:not([hidden],.surface-exit)){scroll-padding-bottom:calc(min(48dvh,420px) + 32px)}
+ .product-v038:has(.reading-preview:not([hidden],.surface-exit)) .workspace{padding-bottom:calc(min(48dvh,420px) + 32px)}
 }
 @media(max-width:700px){
  .product-v038 .word-panel.reading-preview:not([hidden]){bottom:calc(80px + env(safe-area-inset-bottom))!important}
- html:has(.reading-preview:not([hidden],.surface-exit)){scroll-padding-bottom:calc(min(40dvh,340px) + 100px)}
- .product-v038:has(.reading-preview:not([hidden],.surface-exit)) .workspace{padding-bottom:calc(min(40dvh,340px) + 100px)}
+ html:has(.reading-preview:not([hidden],.surface-exit)){scroll-padding-bottom:calc(min(48dvh,420px) + 100px)}
+ .product-v038:has(.reading-preview:not([hidden],.surface-exit)) .workspace{padding-bottom:calc(min(48dvh,420px) + 100px)}
  .product-v038 .full-word-card .dense-definitions .meaning-group{font-size:16px}
 }
 
@@ -125,13 +125,13 @@
 /* At browser zoom / short heights, keep an actual definition visible, not only actions. */
 .product-v038 .reading-mini-card .mini-meaning-body{min-height:52px}
 @media(max-width:1100px) and (max-height:600px){
- .product-v038 .word-panel.reading-preview:not([hidden]){max-height:min(64dvh,340px)}
- html:has(.reading-preview:not([hidden],.surface-exit)){scroll-padding-bottom:calc(min(64dvh,340px) + 32px)}
- .product-v038:has(.reading-preview:not([hidden],.surface-exit)) .workspace{padding-bottom:calc(min(64dvh,340px) + 32px)}
+ .product-v038 .word-panel.reading-preview:not([hidden]){max-height:min(72dvh,420px)}
+ html:has(.reading-preview:not([hidden],.surface-exit)){scroll-padding-bottom:calc(min(72dvh,420px) + 32px)}
+ .product-v038:has(.reading-preview:not([hidden],.surface-exit)) .workspace{padding-bottom:calc(min(72dvh,420px) + 32px)}
 }
 @media(max-width:700px) and (max-height:600px){
- html:has(.reading-preview:not([hidden],.surface-exit)){scroll-padding-bottom:calc(min(64dvh,340px) + 100px)}
- .product-v038:has(.reading-preview:not([hidden],.surface-exit)) .workspace{padding-bottom:calc(min(64dvh,340px) + 100px)}
+ html:has(.reading-preview:not([hidden],.surface-exit)){scroll-padding-bottom:calc(min(72dvh,420px) + 100px)}
+ .product-v038:has(.reading-preview:not([hidden],.surface-exit)) .workspace{padding-bottom:calc(min(72dvh,420px) + 100px)}
 }
 
 /* Keep the two pronunciation controls distinct through spacing and interaction states. */
@@ -180,3 +180,34 @@
 .word-feedback .feedback-sentence input{width:auto;flex:none;margin-top:3px;}
 .feedback-selected-sentence{overflow-wrap:anywhere;font-family:Georgia,serif;line-height:1.6;}
 .feedback-settings{margin-bottom:24px;}
+
+/* Daily Use: the current word, pronunciation and reading context lead. */
+.product-v038 .pronunciation-band>.accent-pair{background:#eef2e9;border:0;border-radius:12px;padding:8px;gap:8px;box-shadow:none}
+.product-v038 .pronunciation-band .ipa-details{font-size:11px;margin:5px 0 0}
+.product-v038 .pronunciation-band .ipa-details>summary{min-height:24px;color:#6c7f6e}
+.product-v038 .reading-mini-card>.pronunciation-band{flex:none;margin:0;padding:0}
+.product-v038 .reading-mini-card .mini-meaning-body{max-height:210px}
+.product-v038 .reading-mini-card .mini-current-example{margin:10px 0 0;color:#526857}
+.product-v038 .reading-mini-card .mini-current-example p[lang=en]{font:400 14px/1.55 Georgia,'Times New Roman',serif;margin:0;overflow-wrap:anywhere}
+.product-v038 .reading-mini-card .mini-current-example p[lang=zh]{font-size:12px;line-height:1.6;margin:5px 0 0}
+.product-v038 .reading-mini-card .accent-label{font-size:12px}
+.product-v038 .reading-mini-card .ipa-reading{font-size:14px}
+.product-v038 .full-word-card .word-card-scroll{padding-top:18px;padding-bottom:18px}
+.product-v038 .full-word-card h2{font-size:44px;margin:10px 0 14px}
+.product-v038 .full-word-card h2+.pronunciation-band{margin-top:0;margin-bottom:18px}
+.product-v038 .full-word-card .chinese-definitions{margin-bottom:0}
+.product-v038 .full-word-card .chinese-definitions h3{margin-bottom:8px}
+.product-v038 .full-word-card .meaning-group .pos-badge{font-size:12px;line-height:1.75;margin-top:2px;white-space:nowrap}
+.product-v038 .full-word-card .primary-example{margin:12px 0 14px;padding:0}
+.product-v038 .full-word-card .primary-example blockquote{font-size:18px;line-height:1.6;margin:8px 0}
+.product-v038 .full-word-card .supplemental-meanings{margin:8px 0 12px}
+.product-v038 .full-word-card .dictionary-detail,.product-v038 .full-word-card .word-audio-preparation{border:0;margin:8px 0;padding:0}
+.product-v038 .full-word-card .dictionary-detail>summary,.product-v038 .full-word-card .word-audio-preparation>summary{font-size:13px;min-height:32px;color:#61735f}
+.product-v038 .full-word-card .local-speech-preparation{margin:8px 0 12px;min-height:0}
+.product-v038 .full-word-card .word-form-note{font-size:13px;margin:8px 0;line-height:1.6}
+.product-v038 .full-word-card .unverified-forms{font-size:12px;color:#61735f;overflow-wrap:anywhere}
+@media(max-width:350px){.product-v038 .pronunciation-band>.accent-pair{padding:8px 6px;gap:4px}.product-v038 .pronunciation-band .accent-audio-button{width:24px}.product-v038 .full-word-card h2{font-size:38px}}
+
+.product-v038 .reading-mini-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px}
+.product-v038 .reading-mini-scroll>.mini-meaning-body{flex:none;overflow:visible;max-height:none;min-height:0}
+.product-v038 .reading-mini-scroll>.pronunciation-band{flex:none;margin:0;padding:0}

@@ -29,9 +29,9 @@ it('does not convert etymology links into invented roots or empty tabs',()=>{
 it('keeps no empty connection region when no usable details exist',()=>{
  const {container}=render(<ExtendedLearning details={{query:'missing',entries:[],lemmas:[]}} inline/>);expect(container.childElementCount).toBe(0);
 });
-it('uses the existing dictionary card for a concise reading preview without duplicating the source sentence',async()=>{
+it('uses the existing dictionary card with one current example and shared pronunciation',async()=>{
  render(<MiniWordCard selection={selection} variant="reading" busy={false} onSave={vi.fn()} onReturn={vi.fn()}/>);
- await screen.findByText('保存；保护');expect(screen.getByRole('heading',{name:'preserve'})).toBeTruthy();expect(screen.queryByText(selection.sentence)).toBeNull();expect(screen.queryByLabelText('美音与英音')).toBeNull();expect(screen.getByRole('button',{name:'展开完整词卡'})).toBeTruthy();expect(mocks.lookup).toHaveBeenCalledWith('preserve',selection.sentence);
+ await screen.findByText('保存；保护');expect(screen.getByRole('heading',{name:'preserve'})).toBeTruthy();expect(screen.getAllByText(selection.sentence)).toHaveLength(1);expect(screen.getByLabelText('美音与英音')).toBeTruthy();expect(screen.getByRole('button',{name:'展开完整词卡'})).toBeTruthy();expect(mocks.lookup).toHaveBeenCalledWith('preserve',selection.sentence);
 });
 it('deduplicates rapid quick-collect clicks and preserves the exact word/source',async()=>{
  let resolve!:(ok:boolean)=>void;const save=vi.fn((_card:WordCard)=>new Promise<boolean>(r=>{resolve=r;}));render(<MiniWordCard selection={selection} variant="reading" busy={false} onSave={save} onReturn={vi.fn()}/>);await screen.findByText('保存；保护');const button=screen.getByRole('button',{name:'收藏单词'});fireEvent.click(button);fireEvent.click(button);expect(save).toHaveBeenCalledTimes(1);expect(save.mock.calls[0][0]).toMatchObject({original:'preserve',sentence:selection.sentence,sourceTitle:selection.sourceTitle});await act(async()=>resolve(true));

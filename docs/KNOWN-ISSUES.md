@@ -150,3 +150,5 @@
 本次登记未重跑279/619、35万词或18万句语义普查；未修改参考、词典、IPA或学习数据。
 
 - P3：鼠标收藏会按现有策略重挂载词卡，焦点可能回到body；Escape仅在词卡获得焦点时处理，关闭按钮仍可用。后续有实际反馈再改焦点策略；本轮不因此扩展焦点/语音生命周期。
+
+- P2 `V04-COULD-20261121`：`We could finish the work tomorrow.` 当前 could 虽显示 v.，首项仍为“不会, 不要, 不能, 不行, e.g.: ...不了”，另含 n.可能性；来源词形表混有 can/cannot/can't/couldn't 的过去式候选。UK 栏当前也可能无可用语境音标。本轮只把未核定词形移入标明待核对的详情，不修正中文、POS、词形或IPA数据，不将其记为语境正确。回查 `.test-tools/wordcard-reorder/could-source.json`、`before.json` 和对应 could 前后截图；需后续独立的功能词来源/语境修复及反例验证。

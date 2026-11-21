@@ -142,7 +142,7 @@ it("full card presents sourced sections while preserving manual meaning and the 
       })}
     />,
   );
-  await screen.findByText("英文释义");
+  await screen.findByText("词典详细释义");
   expect(screen.getByText("例句").closest("details").open).toBe(true);
   expect(screen.getByText("更多词典例句")).toBeTruthy();
   expect(screen.getByText("拓展学习").closest("details").open).toBe(false);

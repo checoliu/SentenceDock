@@ -1,3 +1,4 @@
+import {SubtitleModeMenu, type SubtitleReadingMode} from './SubtitleModeMenu';
 import {DisclosureSummary} from './DisclosureSummary';
 import {Fragment,useState,useEffect,useRef,useMemo} from 'react';
 import type {HistorySentence} from '../sentence-history';
@@ -8,7 +9,7 @@ import {useSpeechPreparation} from "../speech/use-preparation";
 import {WordButton} from './WordButton';
 import {PronounceButton} from './PronounceButton';
 export interface HistoryActions {capacity?:{limit:number;blocked:boolean;latestUnstored:string};rows:HistorySentence[];selectedId:string|null;draftText?:string;onPick:(id:string|null)=>void;onEdit:(id:string,text:string)=>void;onDelete:(id:string)=>void;onClear:()=>void;onSave:(row:HistorySentence)=>Promise<boolean>;onSelect:(selection:Selection)=>void;onSplit?:(id:string)=>boolean;onMerge?:(ids:string[])=>boolean;onGroup?:(ids:string[],groupId?:string)=>void;onUndo?:()=>boolean;onBoundary?:()=>void}
-function initialMode(){try{return localStorage.getItem('sentence-dock.dplus-mode.v1')==='continuous'?'continuous':'segments';}catch{return 'segments';}}
+function initialMode():SubtitleReadingMode{try{return localStorage.getItem('sentence-dock.dplus-mode.v1')==='continuous'?'continuous':'segments';}catch{return 'segments';}}
 export function SentenceHistory(props:HistoryActions){
  const [page,setPage]=useState(0);
  const [query,setQuery]=useState(''),[editing,setEditing]=useState<string|null>(null),[draft,setDraft]=useState(''),[message,setMessage]=useState(''),[confirmClear,setConfirmClear]=useState(false),[mode,setMode]=useState(initialMode);
@@ -42,7 +43,7 @@ export function SentenceHistory(props:HistoryActions){
   </section>);
  return <section className="capture-card history-panel dplus-history" aria-label="识别历史" onKeyDown={e=>{if(e.key==="Escape"&&!e.nativeEvent.isComposing&&e.keyCode!==229&&!e.defaultPrevented){const open=[...e.currentTarget.querySelectorAll<HTMLDetailsElement>("details[open]")];const summary=open.find(d=>d.contains(document.activeElement))?.querySelector<HTMLElement>("summary");setEditing(null);open.forEach(d=>d.removeAttribute("open"));summary?.focus({preventScroll:true});}}}>
   <div className="capture-title"><h2>字幕摘录</h2><span className="temporary-history-label">本次暂存 · {props.rows.length}条</span></div>
-  <div className="dplus-toolbar"><label>阅读模式<select aria-label="字幕阅读模式" value={mode} onChange={event=>{const value=event.target.value;setMode(value);try{localStorage.setItem('sentence-dock.dplus-mode.v1',value);}catch{setMessage('阅读偏好未能保存，本次切换仍有效。');}}}><option value="segments">智能分段</option><option value="continuous">连续阅读</option></select></label><input type="search" aria-label="搜索识别历史" placeholder="搜索本次句子" value={query} onChange={e=>{setQuery(e.target.value);setPage(0);}}/></div>
+  <div className="dplus-toolbar"><SubtitleModeMenu value={mode} onChange={value=>{setMode(value);try{localStorage.setItem('sentence-dock.dplus-mode.v1',value);}catch{setMessage('阅读偏好未能保存，本次切换仍有效。');}}}/><input type="search" aria-label="搜索识别历史" placeholder="搜索本次句子" value={query} onChange={e=>{setQuery(e.target.value);setPage(0);}}/></div>
   {props.capacity?.blocked&&<div role="alert"><p>暂存已达{props.capacity.limit}条，后续字幕未暂存。请先导出留存，再清理后继续；旧记录未被容量淘汰。</p>{props.capacity.latestUnstored&&<details><DisclosureSummary>最近未暂存字幕</DisclosureSummary><p>{props.capacity.latestUnstored}</p></details>}</div>}
   {props.rows.length>0&&<div className="history-pagination" aria-label="字幕历史分页">
    <button type="button" className="text-button" disabled={activePage===0} onClick={()=>setPage(activePage-1)}>上一页</button>

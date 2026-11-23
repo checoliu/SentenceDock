@@ -104,7 +104,7 @@ it("only queries the dictionary after the delay and keeps click as the full-card
   expect(lookup).not.toHaveBeenCalled();
   await act(() => vi.advanceTimersByTimeAsync(1));
   expect(lookup).toHaveBeenCalledWith("went", "She went home.");
-  expect(screen.getByRole("tooltip").textContent).toMatch(/动词.*去/);
+  expect(screen.getByRole("tooltip").textContent).toMatch(/v\..*去/);
   expect(screen.getByRole("tooltip").textContent).toContain("go");
   fireEvent.click(button);
   expect(onClick).toHaveBeenCalledTimes(1);
@@ -348,7 +348,7 @@ it('keeps tooltip portal and dismissal events in the owning document',()=>{
 });
 it('uses the same grammatical ranking as the full card instead of raw dictionary order',async()=>{
  vi.useFakeTimers();const sense=(gloss:string)=>({gloss,tags:[],topics:[]});const data={query:'record',entries:[{word:'record',pos:'noun',phonetics:[],senses:[sense('记录')]},{word:'record',pos:'verb',phonetics:[],senses:[sense('录制')]}],lemmas:[],expansions:[],contextMatched:false,contextNote:''};
- render(<WordButton word="record" sentence="We record music." lookup={async()=>data} detailsLookup={async()=>({query:'record',entries:[],lemmas:[]})}/>);fireEvent.focus(screen.getByRole('button'));await act(()=>vi.advanceTimersByTimeAsync(700));expect(screen.getByRole('tooltip').textContent).toMatch(/动词.*录制/);
+ render(<WordButton word="record" sentence="We record music." lookup={async()=>data} detailsLookup={async()=>({query:'record',entries:[],lemmas:[]})}/>);fireEvent.focus(screen.getByRole('button'));await act(()=>vi.advanceTimersByTimeAsync(700));expect(screen.getByRole('tooltip').textContent).toMatch(/v\..*录制/);
 });
 
 it('a closed tooltip does not swallow Escape intended for its containing subtitle card',()=>{const close=vi.fn();render(<div onKeyDown={e=>{if(e.key==='Escape')close();}}><Hint content="说明"><button>字幕词</button></Hint></div>);fireEvent.click(screen.getByRole('button',{name:'字幕词'}));fireEvent.keyDown(screen.getByRole('button',{name:'字幕词'}),{key:'Escape'});expect(close).toHaveBeenCalledOnce();});

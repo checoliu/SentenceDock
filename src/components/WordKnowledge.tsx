@@ -2,14 +2,13 @@ import{dictionaryReferences}from'../dictionary-references';
 import {useId,useRef,useState} from 'react';
 import {Icon} from './Icon';
 import {DisclosureSummary} from './DisclosureSummary';
-import {cleanLearningDetails,validLearningText,buildWordPresentation} from '../word-presentation';
+import {cleanLearningDetails,validLearningText,buildWordPresentation,formatLearningPOS} from '../word-presentation';
 import { PronounceButton } from "./PronounceButton";
 import type {DictionaryEntry} from '../dictionary';
 import { normalizeWord } from "../domain";
 import {
   contextEvidence,
   DETAIL_SOURCES,
-  lexicalPOS,
   type WordDetails,
   type LexicalEntry,
   type LexicalSense,
@@ -41,7 +40,7 @@ export function EnglishDefinitions({
     sense: LexicalSense;
   }) => (
     <li key={sense.id}>
-      <span className="pos-badge">{lexicalPOS(entry.pos, sense.tags)}</span>
+      <span className="pos-badge">{formatLearningPOS(entry.pos, sense.tags)}</span>
       <p>{sense.definition}</p>
       {showProvenance&&<small>{entry.word} · {source(entry)}</small>}
     </li>
@@ -80,7 +79,7 @@ export function ContextExplanation({
       <p>{evidence.note}</p>
       {evidence.candidates.slice(0, 3).map(({ entry, sense }) => (
         <div key={sense.id}>
-          <span className="pos-badge">{lexicalPOS(entry.pos, sense.tags)}</span>{" "}
+          <span className="pos-badge">{formatLearningPOS(entry.pos, sense.tags)}</span>{" "}
           {sense.definition}
           {showProvenance&&<small>{source(entry)}</small>}
         </div>
@@ -100,11 +99,12 @@ export function sourceTranslation(
     ?.translation;
 }
 export function DictionaryExamples({
-  details, showProvenance=true, excludeText="", heading=true,
+  details, showProvenance=true, excludeText="", excludeTexts=[], heading=true,
 }: {
   heading?:boolean;
   showProvenance?:boolean;
   excludeText?:string;
+  excludeTexts?:string[];
   details: WordDetails | null;
 }) {
   if (!details) return null;
@@ -113,7 +113,7 @@ export function DictionaryExamples({
       sense.examples.map((example) => ({ entry, sense, example })),
     )
     .filter(
-      (x, i, a) => a.findIndex((v) => v.example.text === x.example.text) === i && x.example.text.trim()!==excludeText.trim(),
+      (x, i, a) => a.findIndex((v) => v.example.text === x.example.text) === i && ![excludeText,...excludeTexts].some(text=>text.trim()===x.example.text.trim()),
     );
   if (!all.length) return null;
   const render = ({ entry, sense, example }: (typeof all)[number]) => (

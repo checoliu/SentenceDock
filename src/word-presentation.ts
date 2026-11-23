@@ -21,6 +21,15 @@ export function normalizePartOfSpeech(value:string,tags:string[]=[]){
  const pos=alias[value.toLowerCase()]??value.toLowerCase();const trans=/^(vt\.?)$/.test(value)||tags.includes('transitive'),intr=/^(vi\.?)$/.test(value)||tags.includes('intransitive');
  return {pos,label:pos==='verb'?(trans&&intr?'vt./vi.':trans?'vt.':intr?'vi.':'v.'):(POS[pos]??POS.unknown)};
 }
+// Learner-facing labels only. Source POS and semantic grouping keep their original values.
+export function formatLearningPOS(pos: string, tags: string[] = [], displayLabel?: string) {
+ const key = pos.trim().toLowerCase();
+ if (['modal', 'modal-verb', 'modal verb', 'modal v.'].includes(key) ||
+     key === 'verb' && tags.some(tag => ['modal', 'modal-verb', 'modal verb'].includes(tag.toLowerCase()))) return 'modal v.';
+ if (['vt.', 'vi.', 'vt./vi.'].includes(displayLabel ?? '')) return displayLabel!;
+ const aliases: Record<string, string> = {'art.':'article','num.':'num','感叹词':'intj','数词':'num','冠词':'article'};
+ return normalizePartOfSpeech(aliases[key] ?? key, tags).label;
+}
 export function cleanLearningDetails(details:WordDetails):WordDetails{
  const texts=(list:string[])=>[...new Set(list.filter(validLearningText).map(s=>s.trim()))];
  return {...details,lemmas:texts(details.lemmas),entries:details.entries.filter(e=>validLearningText(e.word)).map(e=>({...e,forms:e.forms.filter(f=>validLearningText(f.word)),related:texts(e.related),phrases:e.phrases?.filter(p=>validLearningText(p.word)&&validLearningText(p.definition)),senses:e.senses.filter(s=>validLearningText(s.definition)).map(s=>({...s,examples:s.examples.filter(x=>validLearningText(x.text)).map(x=>({...x,translation:validLearningText(x.translation)?x.translation:undefined})),synonyms:texts(s.synonyms),antonyms:texts(s.antonyms),derived:texts(s.derived),frames:texts(s.frames)}))}))};

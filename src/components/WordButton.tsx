@@ -1,6 +1,6 @@
 import { useEffect, useState, type ButtonHTMLAttributes } from "react";
-import { lookupWord, POS_LABELS, type DictionaryResult } from "../dictionary";
-import {buildWordPresentation} from "../word-presentation";
+import { lookupWord, type DictionaryResult } from "../dictionary";
+import {buildWordPresentation,formatLearningPOS} from "../word-presentation";
 import {lookupWordDetails,type WordDetails} from "../word-details";
 import { Hint } from "./Hint";
 interface PreviewProps {
@@ -42,7 +42,7 @@ function WordPreview({
   const definitions =
     previewGroups.flatMap((group) =>
       group.concepts.map(
-        (s) => `${POS_LABELS[group.pos] ?? group.pos} · ${s.label?'〔'+s.label+'〕':''}${s.text}`,
+        (s) => `${formatLearningPOS(group.pos,s.senses[0]?.tags,group.label)} ${s.label?'〔'+s.label+'〕':''}${s.text}`,
       ),
     ) ?? [];
   const lemma =
@@ -64,7 +64,7 @@ function WordPreview({
       )}
       {saved && result?.entries.length ? (
         <small>
-          {[...new Set(result.entries.map((e) => POS_LABELS[e.pos] ?? e.pos))]
+          {[...new Set(result.entries.map((e) => formatLearningPOS(e.pos)))]
             .slice(0, 2)
             .join(" / ")}
         </small>

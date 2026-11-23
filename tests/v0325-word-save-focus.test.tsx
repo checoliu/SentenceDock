@@ -22,7 +22,7 @@ function Fixture({wait}:{wait:Promise<void>}){
     onClose={()=>{}} onSave={async word=>{await wait;setExisting(word);return true;}}/></>;
 }
 
-it('retains keyboard focus on the new save button when the saved editor remounts',async()=>{
+it('retains the same editor and keyboard focus when the record is saved',async()=>{
   render(<Fixture wait={Promise.resolve()}/>);
   await screen.findByText('阅读');
   const submit=screen.getByRole('button',{name:'收藏到词库'});
@@ -30,7 +30,7 @@ it('retains keyboard focus on the new save button when the saved editor remounts
   expect(submit.matches(':focus-visible')).toBe(true);
   fireEvent.submit(submit.closest('form')!);
   const saved=await screen.findByRole('button',{name:'保存修改'});
-  expect(saved).not.toBe(submit);
+  expect(saved).toBe(submit);
   await waitFor(()=>expect(document.activeElement).toBe(saved));
 });
 

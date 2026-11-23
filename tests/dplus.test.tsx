@@ -12,7 +12,7 @@ it('groups chronological sentence references without cloning or duplicating IDs'
 });
 it('switches A/C presentation without creating records and selected text appears only once',()=>{
  const view=render(<SentenceHistory {...actions} selectedId="b"/>);
- expect(screen.getByLabelText('字幕阅读模式')).toBeTruthy();fireEvent.change(screen.getByLabelText('字幕阅读模式'),{target:{value:'continuous'}});
+ const mode=screen.getByRole('combobox',{name:'字幕阅读模式'});expect(mode.textContent).toContain('智能分段');fireEvent.keyDown(mode,{key:'ArrowDown'});fireEvent.keyDown(mode,{key:'ArrowDown'});fireEvent.keyDown(mode,{key:'Enter'});expect(mode.textContent).toContain('连续阅读');expect(mode.getAttribute('aria-expanded')).toBe('false');
  expect(screen.getByText('Hello there.',{exact:true})).toBeTruthy();expect(document.querySelectorAll('[data-sentence-id="b"] .history-main-text')).toHaveLength(1);
  expect(actions.onSave).not.toHaveBeenCalled();expect(actions.onEdit).not.toHaveBeenCalled();expect(localStorage.getItem('sentence-dock.dplus-mode.v1')).toBe('continuous');
  view.rerender(<SentenceHistory {...actions} selectedId={null}/>);expect(screen.queryByRole('button',{name:'收藏句子'})).toBeNull();fireEvent.click(screen.getByRole('button',{name:'We meet again.'}));expect(actions.onPick).toHaveBeenCalledWith('b');

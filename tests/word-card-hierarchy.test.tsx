@@ -19,13 +19,13 @@ it('keeps title, shared IPA band, core Chinese and current sentence in reading-p
  expect([...card.children].findIndex(n=>n.classList.contains('accent-pronunciation'))).toBeLessThan([...card.children].findIndex(n=>n.classList.contains('mini-meaning-body')));
  expect(screen.queryByText('使魔')).toBeNull();
 });
-it('places the visible sentence before default-open common meanings and folds voice preparation',async()=>{
+it('places the visible sentence before default-open common meanings and keeps voice preparation out of the card flow',async()=>{
  const {container}=render(<WordEditor {...props}/>);await screen.findByText('熟悉的');
  const example=container.querySelector('.primary-example')!;
  const other=container.querySelector('.common-meanings')!;
  expect(other).toBeTruthy();expect(other.textContent).toContain('使魔');expect((other as HTMLDetailsElement).open).toBe(true);
  expect(example.compareDocumentPosition(other)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
- expect((container.querySelector('.word-audio-preparation') as HTMLDetailsElement)?.open).toBe(false);
+ expect((container.querySelector('.word-audio-preparation') as HTMLDialogElement)?.open).toBe(false);
  expect(container.querySelector('.core-meanings')?.textContent).not.toContain('使魔');
 });
 

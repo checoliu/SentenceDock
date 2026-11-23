@@ -9,12 +9,14 @@ import {dictionaryMeaning,lookupWord,type DictionaryResult} from '../dictionary'
 import {normalizeWord,type WordCard} from '../domain';
 import {lookupWordDetails,type WordDetails} from '../word-details';
 import {AccentPronunciation} from './AccentPronunciation';
+import {LocalSpeechDialog,useLocalSpeechDialog} from './LocalSpeechPreparation';
 import {dictionaryCitation,formatLearningPOS,buildWordPresentation,inflectionLabels,suggestedLemma} from '../word-presentation';
 import {useSpeechPreparation} from '../speech/use-preparation';
 import type {Selection} from './Reader';
 export function MiniWordCard({selection,existing,busy,onSave,onReturn,onClose,onSavingChange,lookup=lookupWord,detailsLookup=lookupWordDetails,variant="floating",compact=false,allowReturn=true}:{selection:Selection;existing?:WordCard;busy:boolean;onSave:(card:WordCard)=>Promise<boolean>;onReturn:(keyboard?:boolean)=>void;variant?:"floating"|"reading";compact?:boolean;allowReturn?:boolean;onClose?:()=>void;onSavingChange?:(saving:boolean)=>void;lookup?:typeof lookupWord;detailsLookup?:typeof lookupWordDetails}){
  const savingToken=useRef<symbol|null>(null),[saving,setSaving]=useState(false);
  const reading=variant==="reading";
+ const speechDialog=useLocalSpeechDialog();
  useEffect(()=>{onSavingChange?.(saving);return()=>onSavingChange?.(false);},[saving,onSavingChange]);
  const candidateMore=useRef<HTMLButtonElement|null>(null);
  const [result,setResult]=useState<DictionaryResult|null>(null),[details,setDetails]=useState<WordDetails|null>(null),[error,setError]=useState(''),[detailsError,setDetailsError]=useState(false),[feedback,setFeedback]=useState(''),[candidatesOpen,setCandidatesOpen]=useState(false),[candidateLimit,setCandidateLimit]=useState(6);
@@ -66,7 +68,7 @@ export function MiniWordCard({selection,existing,busy,onSave,onReturn,onClose,on
 
   <header className="mini-word-heading"><h2>{selection.word}</h2>{compact&&<button type="button" className="icon-button mini-collect" aria-label={saving?'正在收藏…':existing?'已收藏':'收藏单词'} disabled={busy||saving||!!existing||!result||awaitingContext} aria-busy={saving} onClick={()=>void collect()}><Icon name={existing?'check':'star'} size={18}/></button>}{onClose&&<button type="button" className="text-button" aria-label="关闭悬浮窗词卡" onClick={onClose}>收起词卡</button>}</header>
   {!reading&&forms.length>0&&<p className="mini-lemma">{suggestedLemma(model)?"原形 ":"词形参考 "}{forms.map(f=>f.root+" · "+f.label).join("；")}</p>}
-  {!compact&&<AccentPronunciation word={selection.word} details={details} compact={compact||reading} band={reading} showSources={!reading} stayInWindow={!allowReturn} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} contextReading={readingMatch} contextPending={speechContextPending} unconfirmed/>}
+  {!compact&&<AccentPronunciation word={selection.word} details={details} compact={compact||reading} band={reading} showSources={!reading} stayInWindow={!allowReturn} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} contextReading={readingMatch} contextPending={speechContextPending} onPrepareRequested={reading?speechDialog.open:undefined} unconfirmed/>}
   {!reading&&!compact&&(groups.length>0||existing?.meaning)&&<h3>中文释义</h3>}
   <div className="mini-meaning-body">
   {!showStored&&!model.precision.core.length&&!model.precision.common.length&&model.precision.special.length>0&&<p className="knowledge-note">仅有带用法限定的释义，请结合范围核对。</p>}
@@ -81,6 +83,7 @@ export function MiniWordCard({selection,existing,busy,onSave,onReturn,onClose,on
  </>;
  return <section className={"mini-word-card"+(reading?" reading-mini-card":"")} aria-label={reading?"阅读简义词卡":"悬浮窗词卡"}>{reading?<div className="reading-mini-scroll">{content}</div>:content}
   {(!compact||allowReturn)&&<div className="pip-actions">{!compact&&<button type="button" className="button primary" disabled={busy||saving||!!existing||!result||awaitingContext} aria-busy={saving} onClick={()=>void collect()}>{saving?'正在收藏…':existing?'已收藏':'收藏单词'}</button>}{allowReturn&&<button type="button" className="text-button" disabled={saving} onClick={event=>{if(!savingToken.current)onReturn(event.detail===0);}}>{reading?'展开完整词卡':'在主页面编辑'}</button>}</div>}
+  {reading&&<LocalSpeechDialog dialogRef={speechDialog.ref} word={selection.word} request={speechDialog.request} contextReading={readingMatch} contextPending={speechContextPending} lazy/>}
   {feedback&&<p className={(reading&&feedback==='已收藏'||compact&&!feedback.startsWith('保存失败'))?'sr-only':undefined} role={feedback.startsWith('保存失败')?'alert':'status'}>{feedback}</p>}
  </section>;
 }

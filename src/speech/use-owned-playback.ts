@@ -5,5 +5,16 @@ import{playSpeech,speechRevision,stopSpeech}from'./player';
 export function useOwnedPlayback(word:string){
  const owned=useRef<{word:string;revision:number}|null>(null);
  useEffect(()=>()=>{if(owned.current?.word!==word)return;const revision=owned.current.revision;owned.current=null;if(speechRevision()===revision)stopSpeech();},[word]);
- return (...args:Parameters<typeof playSpeech>)=>{const task=playSpeech(...args);owned.current={word,revision:speechRevision()};return task;};
+ function ownsCurrent(){return owned.current?.word===word&&owned.current.revision===speechRevision();}
+ function stop(){
+  if(!ownsCurrent())return;
+  owned.current=null;
+  stopSpeech();
+ }
+ function play(...args:Parameters<typeof playSpeech>){
+  const task=playSpeech(...args);
+  owned.current={word,revision:speechRevision()};
+  return task;
+ }
+ return Object.assign(play,{ownsCurrent,stop});
 }

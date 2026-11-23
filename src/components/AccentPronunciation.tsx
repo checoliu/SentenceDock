@@ -1,6 +1,6 @@
 import type {ContextualReading} from '../contextual-match';
 import {regionalAccentLabel,pronunciationEvidence,hasContextualReadings,pronunciationFormLabel} from '../ipa';
-import {useId,useState,type ReactNode} from 'react';
+import {useId,useState,type MouseEvent,type ReactNode} from 'react';
 import {contextualPhonemes,hasContextualPhonemeBinding} from '../speech/contextual-phonemes';
 import {DisclosureSummary} from './DisclosureSummary';
 import {useOwnedPlayback} from '../speech/use-owned-playback';
@@ -24,8 +24,9 @@ export function AccentPronunciation({word,details,loading=false,error=false,pref
  const readyUS=useAudioReady(word,us,phonemesUS),readyGB=useAudioReady(word,gb,phonemesGB);
  const expectedActivePhonemes=state.activeVoice===us?phonemesUS:state.activeVoice===gb?phonemesGB:undefined;
  const active=state.activeText===word&&state.activePhonemes===expectedActivePhonemes;
- const longWait=useLongSpeechWait(active&&state.phase==='generating');
+ const longWait=useLongSpeechWait(!band&&active&&state.phase==='generating');
  const playSpeech=useOwnedPlayback(word);
+ const owned=band&&active&&playSpeech.ownsCurrent();
  const sourceReadings=dictionaryPronunciations(details,word),conflicts=sourceReadings.filter(p=>pronunciationEvidence(p).status==='C');
  const unscoped=sourceReadings.filter(p=>p.accent==='unknown'&&pronunciationEvidence(p).status!=='C');
  const ambiguousIPA=contextReading
@@ -40,17 +41,28 @@ export function AccentPronunciation({word,details,loading=false,error=false,pref
   const action=checkingContext
    ? {action:'busy',label:'正在核对原句读音',hint:'等待本地词典的读音证据。'} as const
    : speechAction(state,ready||phonemes!==undefined,active&&state.activeVoice===voice);
-  const playbackHint=phonemes!==undefined?'按词典音素合成，听感待核对。':contextReading?'单词试听，原句读音未验证。':action.hint;
-  function play(){
-   if(action.action==='busy')return;
+  const ownsAccent=owned&&state.activeVoice===voice;
+  const generating=ownsAccent&&state.phase==='generating';
+  const playing=ownsAccent&&state.phase==='playing';
+  const stoppable=generating||playing;
+  const downloading=band&&(state.phase==='downloading'||state.preferences.engine==='kokoro'&&!ready&&Boolean(state.modelPreparing));
+  const opensPreparation=Boolean(onPrepareRequested)&&action.action==='settings';
+  const message=ownsAccent?state.message:'';
+  const modelError=band&&!ready&&state.preferences.engine==='kokoro'?state.modelError:'';
+  const hasError=band&&state.phase==='idle'&&Boolean(message||modelError);
+  const playbackHint=phonemes!==undefined?'按词典音素合成，听感待核对。':contextReading?'单词试听，原句读音未验证。':band&&action.action==='prepare'?'在本机生成并播放。':action.hint;
+  function play(event:MouseEvent<HTMLButtonElement>){
+   if(stoppable){playSpeech.stop();return;}
+   if(downloading||checkingContext||!band&&action.action==='busy')return;
    if(action.action==='settings'){
     if(stayInWindow){setLocalNotice('本地发音未启用');return;}
-    if(card)onPrepareRequested?.();else openSpeechSettings();
+    if(onPrepareRequested){event.currentTarget.focus({preventScroll:true});onPrepareRequested();}
+    else openSpeechSettings();
     return;
    }
    setLocalNotice('');
    if(phonemes!==undefined)void playSpeech(word,voice,{phonemes});
-   else if(action.action==='prepare')void playSpeech(word,voice,{prepareOnly:true});
+   else if(!band&&action.action==='prepare')void playSpeech(word,voice,{prepareOnly:true});
    else void playSpeech(word,voice);
   }
   const candidates=accentIPA(details,word,accent);
@@ -64,17 +76,49 @@ export function AccentPronunciation({word,details,loading=false,error=false,pref
    ['强读','重读'].includes(pronunciationFormLabel(p))):undefined;
   const ipa=contextReading?contextReading[accent]:strong??citation;
   const formLabel=ipa&&pronunciationFormLabel(ipa);
-  const waiting=checkingContext||active&&state.activeVoice===voice&&state.phase==='generating';
+  const longIPA=Boolean(ipa&&ipa.ipa.length>24);
+  const waiting=band?checkingContext||downloading||generating:checkingContext||active&&state.activeVoice===voice&&state.phase==='generating';
   const labelNode=<span className="accent-label" title={[ipa&&regionalAccentLabel(ipa),formLabel].filter(Boolean).join(' · ')}>{accent==='gb'?'英':'美'}</span>;
-  const transcription=ipa?<span id={pronunciationId+accent} className={'ipa-reading'+(ipa.ipa.length>24?' ipa-long':'')} tabIndex={ipa.ipa.length>24?0:undefined} role={ipa.ipa.length>24?'region':undefined} aria-label={ipa.ipa.length>24?`${label}完整音标，可左右滚动查看`:undefined} title={ipa.ipa}>{ipa.ipa}</span>:<span id={pronunciationId+accent} className="ipa-missing">{loading?'正在读取音标…':error?'音标加载失败':contextReading?contextReading.status==='uncertain'?'读音待确认':'暂无语境音标':preferredPOS&&new Set(unknown.map(p=>p.ipa)).size>1?'多种读音，展开查看':preferredPOS&&candidates.length?'暂无对应词性音标':unscoped.length&&!card?'未标注此地区':'暂无音标'}</span>;
-  const speaker=<button className="accent-audio-button" type="button" aria-describedby={pronunciationId+accent} aria-label={`${action.action==='play'?'播放':action.action==='prepare'?'准备':action.label} ${word} 的${label}`} aria-busy={waiting} title={card&&action.action==='settings'?'在词卡内查看模型大小与下载授权。':playbackHint} data-speech-mode={checkingContext?'pending':phonemes===undefined?'standalone':'contextual'} data-pronunciation-state={contextReading?.status??(unconfirmed?"unconfirmed":preferredPOS?"pos-filtered":"dictionary-entry")} data-audio-ready={!checkingContext&&ready} disabled={action.action==='busy'} onClick={play}><Icon name="volume" size={16}/>{waiting&&<span className="speech-spinner" aria-label="准备发音"/>}</button>;
-  return <div key={accent} className="accent-play">{band ? <>{speaker}{labelNode}{transcription}</> : <>{labelNode}{transcription}{speaker}</>}</div>;
- })}</div>{!card&&<div className="accent-tools">{!compact&&<label><span className="sr-only">语速</span><select aria-label="单词发音语速" value={state.preferences.speed} onChange={e=>setSpeechPreferences({speed:e.target.value as 'normal'|'slow'})}><option value="normal">正常</option><option value="slow">慢速</option></select></label>}{active&&state.phase!=='idle'&&<button type="button" className="text-button" onClick={stopSpeech}>停止发音</button>}</div>}
+  // Chromium adds a tab stop to overflowing scroll containers. The band button handles their arrow keys.
+  const transcription=ipa?<span id={pronunciationId+accent} className={'ipa-reading'+(longIPA?' ipa-long':'')} tabIndex={longIPA?(band?-1:0):undefined} role={longIPA&&!band?'region':undefined} aria-label={longIPA&&!band?`${label}完整音标，可左右滚动查看`:undefined} title={ipa.ipa}>{ipa.ipa}</span>:<span id={pronunciationId+accent} className="ipa-missing">{loading?'正在读取音标…':error?'音标加载失败':contextReading?contextReading.status==='uncertain'?'读音待确认':'暂无语境音标':preferredPOS&&new Set(unknown.map(p=>p.ipa)).size>1?'多种读音，展开查看':preferredPOS&&candidates.length?'暂无对应词性音标':unscoped.length&&!card?'未标注此地区':'暂无音标'}</span>;
+  const actionLabel=action.action==='play'||band&&!checkingContext&&action.action!=='settings'?'播放':action.action==='prepare'?'准备':action.label;
+  const buttonLabel=stoppable?'停止发音':downloading?'正在下载模型':actionLabel;
+  const title=message||modelError||(stoppable?'停止发音':opensPreparation?'在词卡内查看模型大小与下载授权。':playbackHint);
+  const speakerProps={
+   type:'button' as const,
+   'aria-describedby':pronunciationId+accent,
+   'aria-label':`${buttonLabel} ${word} 的${label}`,
+   'aria-haspopup':opensPreparation?'dialog' as const:undefined,
+   'aria-busy':waiting,
+   'aria-disabled':downloading&&!stoppable||undefined,
+   title,
+   'data-playing':playing||undefined,
+   'data-speech-error':hasError||undefined,
+   'data-speech-mode':checkingContext?'pending':phonemes===undefined?'standalone':'contextual',
+   'data-pronunciation-state':contextReading?.status??(unconfirmed?'unconfirmed':preferredPOS?'pos-filtered':'dictionary-entry'),
+   'data-audio-ready':!checkingContext&&ready,
+   disabled:band?!stoppable&&checkingContext:action.action==='busy',
+   onClick:play,
+  };
+  const icon=<>{(!band||!waiting)&&<Icon name={hasError?'info':'volume'} size={16}/>}{waiting&&<span className="speech-spinner" aria-hidden="true"/>}</>;
+  if(band)return <button key={accent} className="accent-play" {...speakerProps}
+   aria-keyshortcuts={longIPA?'ArrowLeft ArrowRight':undefined}
+   onKeyDown={longIPA?event=>{
+    if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+    const reading=event.currentTarget.querySelector<HTMLElement>('.ipa-long');
+    if(!reading)return;
+    event.preventDefault();
+    reading.scrollLeft+=event.key==='ArrowRight'?32:-32;
+   }:undefined}>
+   <span className="accent-audio-icon" aria-hidden="true">{icon}</span>{labelNode}{transcription}
+  </button>;
+  return <div key={accent} className="accent-play">{labelNode}{transcription}<button className="accent-audio-button" {...speakerProps}>{icon}</button></div>;
+ })}</div>{!card&&!band&&<div className="accent-tools">{!compact&&<label><span className="sr-only">语速</span><select aria-label="单词发音语速" value={state.preferences.speed} onChange={e=>setSpeechPreferences({speed:e.target.value as 'normal'|'slow'})}><option value="normal">正常</option><option value="slow">慢速</option></select></label>}{active&&state.phase!=='idle'&&<button type="button" className="text-button" onClick={stopSpeech}>停止发音</button>}</div>}
  {!band&&readingNotice}
  {showSources&&(band||!compact||ambiguousIPA||conflicts.length>0)&&<PronunciationSources word={word} details={details} preferredPOS={preferredPOS} contextReading={contextReading} notice={band?readingNotice:null}/>}
  {details?.unavailableSources?.length?<small role="status">部分音标资料暂不可用，保留已读取的记录。</small>:null}
  {localNotice&&<small role="status">{localNotice}</small>}
- {longWait&&<small role="status">仍在准备 <button type="button" className="text-button" onClick={stopSpeech}>取消</button></small>}{active&&state.message&&<SpeechNotice message={state.message} allowSettings={!stayInWindow}/>}
+ {longWait&&<small role="status">仍在准备 <button type="button" className="text-button" onClick={stopSpeech}>取消</button></small>}{band?<span className="sr-only" role="status">{(owned&&state.message)||state.modelError||''}</span>:active&&state.message&&<SpeechNotice message={state.message} allowSettings={!stayInWindow}/>}
  </section>;
 }
 

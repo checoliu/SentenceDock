@@ -2,7 +2,7 @@ import {miniMeaningPreference} from '../mini-meanings';
 import {WordFeedback} from './WordFeedback';
 import {canMatchContext} from '../contextual-match';
 import {displayRows} from '../meaning-display';
-import {LocalSpeechPreparation} from './LocalSpeechPreparation';
+import {LocalSpeechDialog,useLocalSpeechDialog} from './LocalSpeechPreparation';
 import {openLearningSources} from '../learning-sources';
 import {setSpeechPreferences,useSpeech} from '../speech/player';
 import {DisclosureSummary} from './DisclosureSummary';
@@ -70,21 +70,8 @@ export function WordEditor({
     existing?.meaningOrigin ?? "manual",
   );
   const [saving,setSaving]=useState(false),[saveFailure,setSaveFailure]=useState("");
-  const [preparationRequest,setPreparationRequest]=useState(0);
   const speech=useSpeech();
-  const moreLearning=useRef<HTMLDetailsElement>(null);
-  const audioPreparation=useRef<HTMLDetailsElement>(null);
-  useEffect(()=>{
-    if(!preparationRequest)return;
-    if(moreLearning.current)moreLearning.current.open=true;
-    if(audioPreparation.current)audioPreparation.current.open=true;
-    audioPreparation.current?.querySelector('summary')?.focus();
-  },[preparationRequest]);
-  useEffect(()=>{
-    if(!speech.modelError)return;
-    if(moreLearning.current)moreLearning.current.open=true;
-    if(audioPreparation.current)audioPreparation.current.open=true;
-  },[speech.modelError]);
+  const speechDialog=useLocalSpeechDialog();
   const savingRef=useRef(false);
   const [dictionarySource,setDictionarySource]=useState(existing?.dictionarySource??"https://zh.wiktionary.org/ (CC BY-SA 4.0; Kaikki 2026-10-01)");
   const [status, setStatus] = useState<Mastery>(existing?.status ?? "new");
@@ -275,7 +262,7 @@ export function WordEditor({
       <div className="word-card-scroll">
         <div className="word-title-row"><h2>{selection.word}</h2><span className="collection-state">{existing?'已收藏':'未收藏'}</span></div>
         {verifiedLemma&&<p className="word-form-note">{formNote||'原形 '+verifiedLemma}</p>}
-        <AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} contextReading={model.contextMatch?.reading} contextPending={speechContextPending} unconfirmed card band showSources={false} onPrepareRequested={()=>setPreparationRequest(n=>n+1)}/>
+        <AccentPronunciation word={selection.word} details={details} loading={!details&&!detailsError} error={detailsError} preferredPOS={model.candidatePos} contextReading={model.contextMatch?.reading} contextPending={speechContextPending} unconfirmed card band showSources={false} onPrepareRequested={speechDialog.open}/>
         {loading&&<p role="status" className="lookup-state">正在读取本机词典…</p>}
         {error&&<div role="alert"><p>{error}</p><button type="button" className="text-button" onClick={()=>setAttempt(n=>n+1)}>重试词典</button></div>}
         {!loading&&!error&&model.missingChinese&&<p className="missing-meaning">未收录可靠中文释义，请手动填写。</p>}
@@ -299,11 +286,11 @@ export function WordEditor({
         {specialGroups.length>0&&<details className="other-meanings special-meanings"><DisclosureSummary>少见及专门义</DisclosureSummary>{specialGroups.map(renderMeaningGroup)}</details>}
         {hasEnglish&&<details className="knowledge-section dictionary-detail"><DisclosureSummary>词典详细释义</DisclosureSummary><EnglishDefinitions details={learningDetails} showProvenance={false} heading={false}/></details>}
         <WordFeedback dialogRef={feedbackDialog} sentence={selection.sentence} context={{word:selection.word,lemma:verifiedLemma??lemma,contextStatus:model.contextSelection?.status??'unavailable',...(model.manual?{manualMeaning:model.manual}:{}),meanings:primaryGroups.flatMap(group=>displayRows(group.concepts).map(concept=>({pos:group.pos,senseId:concept.id,chinese:concept.text,...(concept.definition?{english:concept.definition}:{}),sources:concept.senses.filter(s=>s.sourceIdentity).map(s=>({identity:s.sourceIdentity!,sourceId:s.sourceId??'',...(s.sourceRecord?{sourceRecord:s.sourceRecord}:{}),...(s.sourceSynset?{sourceSynset:s.sourceSynset}:{}),...(s.sourceLicense?{license:s.sourceLicense}:{})}))})))}}/>
-        <details className="more-learning" ref={moreLearning}><DisclosureSummary>更多学习</DisclosureSummary>
+        <details className="more-learning"><DisclosureSummary>更多学习</DisclosureSummary>
           {model.grammarNotes.length>0&&<details className="knowledge-section"><DisclosureSummary>语法与用法</DisclosureSummary><ul>{model.grammarNotes.map(note=><li key={note}>{note}</li>)}</ul></details>}
           <div className="more-learning-content">
         <PronunciationSources word={selection.word} details={details} preferredPOS={model.candidatePos} contextReading={model.contextMatch?.reading}/>
-        <details className="word-audio-preparation" ref={audioPreparation}><DisclosureSummary>本地发音</DisclosureSummary><LocalSpeechPreparation word={selection.word} request={preparationRequest} contextReading={model.contextMatch?.reading} contextPending={speechContextPending}/></details>
+        <button type="button" className="text-button" aria-haspopup="dialog" onClick={event=>{event.currentTarget.focus({preventScroll:true});speechDialog.open();}}>本地发音</button>
 
           <label className="word-speed">单词语速<select aria-label="单词发音语速" value={speech.preferences.speed} onChange={e=>setSpeechPreferences({speed:e.target.value as 'normal'|'slow'})}><option value="normal">正常</option><option value="slow">慢速</option></select></label>
           {selection.sentence.trim()&&<PronounceButton word={selection.sentence} compact quietPreparation/>}
@@ -336,6 +323,7 @@ export function WordEditor({
           <button type="button" className="text-button sources-entry" onClick={()=>openLearningSources({selection,citation:dictionarySource,dictionaryReview:result?{result,precision:model.precision,evidence:model.senseEvidence,selection:model.contextSelection}:undefined,unscopedIPA:[...new Set(result?.entries.filter(e=>normalizeWord(e.word)===normalizeWord(selection.word)).flatMap(e=>e.phonetics)??[])],details:learningDetails,savedSentence:existing?.sentence,savedTitle:existing?.sourceTitle})}><Icon name="info" size={15}/>查看资料与来源</button>
           </div>
         </details>
+        <LocalSpeechDialog dialogRef={speechDialog.ref} word={selection.word} request={speechDialog.request} contextReading={model.contextMatch?.reading} contextPending={speechContextPending}/>
       </div>
       <footer className="word-card-footer" role="group" aria-label="词卡操作">
         {saveFailure&&<p role="alert" className="word-save-error">{saveFailure}</p>}

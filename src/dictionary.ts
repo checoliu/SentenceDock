@@ -1,4 +1,5 @@
 import {reviewedChineseEntries} from './chinese-meaning-review';
+import highFrequencyChinese from './high-frequency-chinese.json';
 import{grammaticalReferenceEntries}from'./function-word-references';
 import{indexedAsset}from'./lexicon-assets';
 import {cleanDictionarySense} from './dictionary-text';
@@ -53,6 +54,8 @@ export interface DictionaryResult {
   inflections?:{root:string;pos:string;tags:string[]}[];
   phrases?:DictionaryEntry[];
 }
+const frequencySupplements: Readonly<Record<string, DictionaryEntry[]>> = highFrequencyChinese;
+
 type AssetLoader = (name: string, word?:string) => Promise<unknown>;
 const contractions: Record<string, string[]> = {
   "don't": ["do not"],
@@ -441,6 +444,7 @@ export function createDictionary(loadAsset: AssetLoader, options: {
         // A reviewed translation is tied to this surface form. Do not use it
         // to expand new lemma edges or suppress existing form restoration.
         ...reviewedChineseEntries(word),
+        ...(Object.hasOwn(frequencySupplements, word) ? frequencySupplements[word] : []),
         ...terminal.flatMap((r) => r.rows),
         ...expandedEntries,
       ].filter(

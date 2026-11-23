@@ -68,3 +68,9 @@ CMU Pronouncing Dictionary：Carnegie Mellon University，固定 commit 74790861
 ## V0.4 中文释义质量复核
 
 `src/chinese-meaning-reviews.json` 保存 17 条开发者依据原英文定义校对的中文译义，以及来源驱动的显示优先记录。来源为已随项目分发的 Simple English Wiktionary（2026-10-02 dump，经 Kaikki 抽取，CC BY-SA 4.0，贡献者署名与各条目历史见 Simple English Wiktionary）和 Open English WordNet 2025 core（CC BY 4.0 与 WordNet 归属）。固定 SHA-256 见 `public/word-details/manifest.json`，继续保留原始许可和署名。中文为注明的项目衍生译文，口语缩约单独说明，未导入引文、例句、音频或新 IPA；显示次序代表学习用途的审核选择。旧原始词库保留。
+
+## 高频中文补全
+
+`src/high-frequency-chinese.json` 为独立补充。Simple English Wiktionary 和 English Wiktionary 贡献者的英文定义经 Kaikki 抽取，适用 CC BY-SA 4.0（见本目录协议全文、逐记录链接及词页历史）。Open English WordNet 2025 core 定义适用 CC BY 4.0 和 WordNet 归属，沿用 `public/word-details/manifest.json` 声明。项目据确切的英文定义编写中文，并限于来源明确声明的词形、词性和定义。适用 CC BY-SA 的数据改编以同一许可提供。
+
+另取 Chinese Open WordNet 1.0（Francis Bond、Shan Wang、Luis Morgado da Costa 等，完整声明见 `licenses-v0313/COW-1.0-LICENSE.txt`）并与 OMW English 2.0 中 Princeton WordNet 3.0（Copyright 2006 Princeton University，许可见 `licenses-v0313/PWN3-LICENSE.txt`）按 PWN 偏移、跨语种 ILI 和词性核对。仅保留经定义复核的原始中文词项，不改变所属概念。逐义项记录发布链接、哈希及来源 ID，未导入 IPA、录音或例句。开发复核为释义及关联的有界复查，不构成独立审校。

@@ -7,8 +7,9 @@ export function sourceLicenseStatus(source:string,license:string):'licensed'|'no
  if(/^https:\/\/(?:dictionary\.cambridge\.org|(?:www\.)?youdao\.com|dict\.youdao\.com|openapi\.youdao\.com)(?:\/|$)/.test(source))return'notLicensed';
  const cc=/CC-BY-SA-4\.0/.test(license),wn=/WordNet/.test(license);
  if(source==='https://omwn.org/omw1.html'&&wn)return'licensed';
+ if(source==='https://en-word.net/'&&wn&&license.includes('CC-BY-4.0'))return'licensed';
  if(source.startsWith('https://github.com/DanielGregorini/koreader-dicts/releases')&&cc&&wn)return'licensed';
- if((source.startsWith('https://zh.wiktionary.org/')||source.startsWith('https://kaikki.org/')||source.startsWith('https://github.com/rhcarvalho/cedict/blob/'))&&cc)return'licensed';
+ if((source.startsWith('https://zh.wiktionary.org/')||source.startsWith('https://simple.wiktionary.org/wiki/')||source.startsWith('https://kaikki.org/')||source.startsWith('https://github.com/rhcarvalho/cedict/blob/'))&&cc)return'licensed';
  return'unresolved';
 }
 export function senseProvenance(records:SourceRecord[],surfaceForm:string,projections:{senses:LearningSense[]}[]){

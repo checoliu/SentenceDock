@@ -64,3 +64,7 @@ CMU Pronouncing Dictionary：Carnegie Mellon University，固定 commit 74790861
 ## V0.3.27 本地译文校对
 
 `src/definition-translation-reviews.json` 为基于已随项目提供的 COW／PWN3 与其汇编记录英文定义的校对译文。汇编条目与对应 COW 义项有共享数据谱系。校对表保留原文、词性、来源标识及关联。原数据与词典派生数据继续适用各自的 WordNet 及 CC BY-SA 4.0 声明，应用代码许可不受影响。词卡资料与来源面板分别标出项目校对译文和原始记录。
+
+## V0.4 中文释义质量复核
+
+`src/chinese-meaning-reviews.json` 保存 17 条开发者依据原英文定义校对的中文译义，以及来源驱动的显示优先记录。来源为已随项目分发的 Simple English Wiktionary（2026-10-02 dump，经 Kaikki 抽取，CC BY-SA 4.0，贡献者署名与各条目历史见 Simple English Wiktionary）和 Open English WordNet 2025 core（CC BY 4.0 与 WordNet 归属）。固定 SHA-256 见 `public/word-details/manifest.json`，继续保留原始许可和署名。中文为注明的项目衍生译文，口语缩约单独说明，未导入引文、例句、音频或新 IPA；显示次序代表学习用途的审核选择。旧原始词库保留。

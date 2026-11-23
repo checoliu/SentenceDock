@@ -5,7 +5,7 @@ export function miniMeaningPreference(model:ReturnType<typeof buildWordPresentat
  const groups=model.precision.core.length?model.precision.core:model.precision.common.length?model.precision.common:model.precision.special;
  // Scope is the quick view only. Full-card tiers, source identities and all
  // semantic/IPA confirmation states stay on the unchanged presentation model.
- const pos=sentence.trim()?(model.contextMatch?.pos??model.candidatePos??(previewAdjectiveModifier(model.query,sentence)?'adj':undefined)):undefined;
+ const pos=sentence.trim()?(model.preferredMeaningPOS??model.contextMatch?.pos??model.candidatePos??(previewAdjectiveModifier(model.query,sentence)?'adj':undefined)):undefined;
  const preferred=pos?groups.filter(g=>g.pos===pos):[];
  return {groups:preferred.length?preferred:groups,pos:preferred.length?pos:undefined};
 }

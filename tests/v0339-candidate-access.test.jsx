@@ -9,7 +9,7 @@ const fixtures=JSON.parse(gunzipSync(readFileSync('tests/fixtures/v0337-1-contex
 const lead=fixtures['05'];
 const read=JSON.parse(gunzipSync(readFileSync('tests/fixtures/v0321-context.json.gz')))['read-perfect'];
 afterEach(cleanup);
-const selection={word:'lead',sentence:'The laboratory found traces of lead in the glaze.',sourceTitle:'Controlled caption'};
+const selection={word:'lead',sentence:'We found a hint of lead in the text.',sourceTitle:'Controlled caption'};
 const lookup=async word=>(word==='read'?read:lead).raw;
 const detailsLookup=async word=>(word==='read'?read:lead).detail;
 const props={selection,busy:false,onSave:vi.fn(async()=>true),onReturn:vi.fn(),compact:true,allowReturn:false,lookup,detailsLookup};
@@ -63,4 +63,12 @@ it('keeps keyboard pagination in the existing meaning scroller instead of moving
  area.getBoundingClientRect=()=>({top:100,bottom:200});more.getBoundingClientRect=()=>({top:250,bottom:280});
  const outer=document.documentElement.scrollTop;more.focus();fireEvent.click(more);
  expect(area.scrollTop).toBe(80);expect(document.documentElement.scrollTop).toBe(outer);expect(document.activeElement).toBe(more);
+});
+
+it('promotes the licensed metal sense when the specimen context distinguishes it, without binding audio',async()=>{
+ render(<MiniWordCard {...props} selection={{...selection,sentence:'The laboratory found traces of lead in the glaze.'}}/>);
+ expect(await screen.findByText('铅')).toBeTruthy();
+ expect(document.querySelector('.mini-meaning p')?.textContent).toBe('铅');
+ expect(screen.getByText('领先')).toBeTruthy();
+ expect(screen.getByText('其他词典候选')).toBeTruthy();
 });

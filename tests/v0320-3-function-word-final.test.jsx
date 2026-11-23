@@ -71,7 +71,13 @@ it.each(['She','she','SHE','beside','besides','whom','English','American','hold'
   const members=p=>['core','common','special'].flatMap(t=>p[t].flatMap(g=>g.concepts)).concat(p.review).flatMap(c=>c.senses.map(s=>s.sourceIdentity)).sort();
   expect(members(current.precision)).toEqual(members(rows[w].precision));
   const legalID='noun|pwn3:00063014-n';
-  const stable=p=>['core','common','special'].flatMap(t=>p[t].flatMap(g=>g.concepts.filter(c=>c.id!==legalID&&!c.senses.some(s=>ids.has(s.sourceIdentity))).map(c=>({pos:g.pos,groupLabel:g.label,concept:c})))).concat(p.review.filter(c=>!c.senses.some(s=>ids.has(s.sourceIdentity))).map(c=>({concept:c}))).sort((a,b)=>a.concept.id.localeCompare(b.concept.id));
+  const first=current.precision.core[0].concepts[0];
+  expect(current.precision.core[0].pos).toBe('noun');
+  expect(first).toMatchObject({text:'记录',definition:'information put into a lasting physical medium',tier:'core'});
+  const previous=rows[w].precision.common.flatMap(g=>g.concepts).find(c=>c.id===first.id);
+  expect(previous?.tier).toBe('common');
+  expect(first.senses).toEqual(previous.senses);
+  const stable=p=>['core','common','special'].flatMap(t=>p[t].flatMap(g=>g.concepts.filter(c=>c.id!==first.id&&c.id!==legalID&&!c.senses.some(s=>ids.has(s.sourceIdentity))).map(c=>({pos:g.pos,groupLabel:g.label,concept:c})))).concat(p.review.filter(c=>!c.senses.some(s=>ids.has(s.sourceIdentity))).map(c=>({concept:c}))).sort((a,b)=>a.concept.id.localeCompare(b.concept.id));
   expect(stable(current.precision)).toEqual(stable(rows[w].precision));
   const legal=p=>['core','common','special'].flatMap(t=>p[t].flatMap(g=>g.concepts)).find(c=>c.id===legalID);
   const {tier:oldTier,label:oldLabel,reason:oldReason,...oldLegal}=legal(rows[w].precision);

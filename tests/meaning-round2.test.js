@@ -21,7 +21,7 @@ it.each(['definition','synonym'])('does not apply the reviewed translation after
 
 it.each(rows)('$id preserves all original sources, IPA and manual text without unreviewed preview drift',f=>{
  const v=buildWordPresentation(f.raw,f.detail,f.sentence,'手动笔记'),n=buildWordPresentation(f.raw,f.detail,'','手动笔记');expect(v.sourceRecords).toEqual(n.sourceRecords);expect(v.semanticAssociations).toEqual(n.semanticAssociations);expect(v.details).toEqual(n.details);expect(v.manual).toBe('手动笔记');
- const changes={'DQ2-011':{pos:'adj',text:'出席的；在场的'},'DQ2-014':{pos:'verb',text:'打算'},'DQ2-060':{pos:'verb',text:'打算'}};const p=miniMeaningPreference(v,f.sentence),g=p.groups[0],actual={pos:g?.pos,text:g?miniMeaningText(g,g.concepts[0].text,!!p.pos):null};expect(actual).toEqual(changes[f.id]??f.summary.mini);
+ const changes={'DQ2-011':{pos:'adj',text:'出席的；在场的'},'DQ2-014':{pos:'verb',text:'打算'},'DQ2-060':{pos:'verb',text:'打算'},'DQ2-030':{pos:'verb',text:'点燃'}};const p=miniMeaningPreference(v,f.sentence),g=p.groups[0],actual={pos:g?.pos,text:g?miniMeaningText(g,g.concepts[0].text,!!p.pos):null};expect(actual).toEqual(changes[f.id]??f.summary.mini);
 });
 
 it.each(['The patient is in the ward.','Please be a patient.','Please be patient: the opening words of the play.'])('does not override nominal or metalinguistic boundaries: %s',sentence=>{

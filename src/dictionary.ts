@@ -1,3 +1,4 @@
+import {reviewedChineseEntries} from './chinese-meaning-review';
 import{grammaticalReferenceEntries}from'./function-word-references';
 import{indexedAsset}from'./lexicon-assets';
 import {cleanDictionarySense} from './dictionary-text';
@@ -437,6 +438,9 @@ export function createDictionary(loadAsset: AssetLoader, options: {
       ).flat();
       const combined = [
         ...direct,
+        // A reviewed translation is tied to this surface form. Do not use it
+        // to expand new lemma edges or suppress existing form restoration.
+        ...reviewedChineseEntries(word),
         ...terminal.flatMap((r) => r.rows),
         ...expandedEntries,
       ].filter(

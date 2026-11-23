@@ -23,6 +23,8 @@ const finite=(w:string)=>be.has(w)||have.has(w)||modals.has(w)||['do','does','di
 const adverb=(w:string)=>negatives.has(w)||(fact(w)&R)!==0;
 const atom=(w:string)=>/^\d/.test(w)||countWords.has(w);
 
+export function licensedBaseVerb(word:string){return (fact(word)&BASE)!==0;}
+
 export function licensedAdjectiveModifiers(words:string[]){return words.length<=2&&words.every(w=>(fact(w)&A)!==0);}
 
 export function safeSyntaxContext(prefix:string,suffix:string){

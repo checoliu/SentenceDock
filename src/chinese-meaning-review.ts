@@ -1,3 +1,5 @@
+import {requiresDirectModalMeaning} from './grammar-lemma-links';
+import {grammarMeaningPreference} from './grammar-meaning';
 import data from './chinese-meaning-reviews.json';
 import type {DictionaryEntry} from './dictionary';
 import type {DisplayConcept,DisplayGroup,MeaningPrecision} from './meaning-policy';
@@ -33,13 +35,14 @@ export function reviewedChineseEntries(word:string){return supplements.get(word)
 
 const scopes=new Map(data.sourceScope.map(scope=>[scope.word,scope]));
 export function scopeReviewedChineseMeanings(precision:MeaningPrecision,query:string):MeaningPrecision{
- const scope=scopes.get(normalizeWord(query));if(!scope)return precision;
+ const word=normalizeWord(query),scope=scopes.get(word),directOnly=requiresDirectModalMeaning(word);
+ if(!scope&&!directOnly)return precision;
  const excluded:DisplayConcept[]=[];
  const trim=(groups:DisplayGroup[])=>groups.flatMap(group=>{
   const concepts=group.concepts.filter(concept=>{
    const wrongRoot=concept.senses.length>0&&concept.senses.every(sense=>sense.provenance?.length&&
-    sense.provenance.every(source=>normalizeWord(source.word)===scope.unrelatedRoot));
-   if(wrongRoot)excluded.push({...concept,tier:'review',reason:scope.reason});
+    sense.provenance.every(source=>directOnly?normalizeWord(source.word)!==word:normalizeWord(source.word)===scope?.unrelatedRoot));
+   if(wrongRoot)excluded.push({...concept,tier:'review',reason:'独立头词或缩约成分的释义，保留在词源资料中。'});
    return !wrongRoot;
   });
   return concepts.length===group.concepts.length?[group]:concepts.length?[{...group,concepts,senses:concepts.flatMap(c=>c.senses)}]:[];
@@ -49,7 +52,7 @@ export function scopeReviewedChineseMeanings(precision:MeaningPrecision,query:st
 }
 
 // Promote a display row only. The source fact and unresolved association remain unchanged.
-function promote(precision:MeaningPrecision,group:DisplayGroup,concept:DisplayConcept,row:typeof compiled[number],contextual:boolean){
+function promote(precision:MeaningPrecision,group:DisplayGroup,concept:DisplayConcept,row:{reason:string;text?:string},contextual:boolean){
  const selected:DisplayConcept={...concept,tier:'core',text:row.text??concept.text,reason:contextual?row.reason:`入门用法优先（无现代义项词频结论）：${row.reason}`};
  const target=precision.core.find(g=>g.pos===group.pos&&g.label===group.label);
  const concepts=[selected,...(target?.concepts??[]).filter(c=>c!==concept)];
@@ -62,6 +65,14 @@ function promote(precision:MeaningPrecision,group:DisplayGroup,concept:DisplayCo
 }
 
 export function reviewChineseMeaning(precision:MeaningPrecision,query:string,sentence:string,details:WordDetails|null){
+ const grammar=grammarMeaningPreference(query,sentence);
+ if(grammar){
+  for(const group of [...precision.core,...precision.common]){
+   if(group.pos!==grammar.pos)continue;
+   const concept=group.concepts.find(c=>c.senses.some(s=>s.sourceRecord===grammar.id&&s.sourceId===grammar.source&&s.sourceSense===grammar.definition&&s.sourceReviewNote===grammar.note));
+   if(concept)return {precision:promote(precision,group,concept,grammar,!!sentence.trim()),contextual:!!sentence.trim(),pos:group.pos};
+  }
+ }
  const key=normalizeWord(query),options=reviews.get(key);
  if(!options)return;
  const neutral=!sentence.trim()||normalizeWord(sentence)===key;

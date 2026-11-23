@@ -1,0 +1,67 @@
+id	word	sentence	pos	acceptable	rejected	reference	status
+01	could	I realized that learning English could be interesting.	verb	可能	可能性|^能；|^可以$	could	CONFIRMED
+02	could	Could you help me?	verb	可以.*吗|能不能	可能性|^能；	could	CONFIRMED
+03	could	It could rain tomorrow.	verb	可能	可能性|^可以$	could	CONFIRMED
+04	could	When I was young, I could swim.	verb	能够|会	可能|吗	could	CONFIRMED
+05	could	If I had time, I could help.	verb	就能|可以	可能性|吗	could	CONFIRMED
+06	couldn't	She couldn't understand him.	verb	不能|没能|无法	才怪|^能够	could	CONFIRMED
+07	could	Could you please hold the door?	verb	可以.*吗|能不能	可能性	could	CONFIRMED
+08	could	Could you open the window?	verb	可以.*吗|能不能	可能性	could	CONFIRMED
+09	could	Could you pass me the salt?	verb	可以.*吗|能不能	可能性	could	CONFIRMED
+10	could	It could snow tonight.	verb	可能	可能性|^能；	could	CONFIRMED
+11	could	It could be expensive.	verb	可能	可能性|^能；	could	CONFIRMED
+12	could	They could be wrong.	verb	可能	可能性|^能；	could	CONFIRMED
+13	could	She thought that the trip could be dangerous.	verb	可能	可能性|^能；	could	CONFIRMED
+14	could	If he were here, he could explain.	verb	就能|可以	可能性|吗	could	CONFIRMED
+15	could	She could travel if she had enough money.	verb	就能|可以	可能性|吗	could	CONFIRMED
+16	could	When I was a child, I could run for miles.	verb	能够|^能	吗|可能	could	CONFIRMED
+17	could	As a child, she could read before dawn.	verb	能够|^能	吗	could	PARTIALLY_VERIFIED
+18	could	We could try again.	verb		可能性	could	UNVERIFIED
+19	could	Could you swim when you were five?	verb	能够|^能	可以.*吗|能不能	could	CONFIRMED
+20	could	Could it be true?	verb	可能	可能性	could	CONFIRMED
+21	could	She said we could wait in the hall.	verb	可以|能够	可能性	could	PARTIALLY_VERIFIED
+22	can	I can swim across the pool.	verb	能|会	罐	can	CONFIRMED
+23	can	The can was empty.	noun	罐|容器	^能|^会	can	CONFIRMED
+24	can	Please recycle the can.	noun	罐|容器	^能|^会	can	CONFIRMED
+25	can	We can the peaches every summer.	verb	装罐|罐藏|腌藏	^能|^会	can	CONFIRMED
+26	can't	I can't see the sign.	verb	不能|不会|无法	^能够|才怪	can	CONFIRMED
+27	can't	You can't park here.	verb	不能|不许|不得	^能够	can	CONFIRMED
+28	cannot	I cannot hear the announcement.	verb	不能|无法|听不	^能够	can	CONFIRMED
+29	cannot	Visitors cannot touch the paintings.	verb	不能|不许|不得|不可以	^能够	can	CONFIRMED
+30	couldn't	He couldn't lift the bag after the injury.	verb	不能|没能	才怪|^能够	could	CONFIRMED
+31	couldn't	It couldn't be true.	verb	不可能|不会	才怪|^能够	could	CONFIRMED
+32	used	I used to live near the bridge.	verb	过去|以前	^用[,，；]	used	CONFIRMED
+33	used	She used to walk home after school.	verb	过去|以前	^用[,，；]	used	CONFIRMED
+34	used	They used to sell bread here.	verb	过去|以前	^用[,，；]	used	CONFIRMED
+35	used	We used to play outside.	verb	过去|以前	^用[,，；]	used	CONFIRMED
+36	used	I used a hammer.	verb	用	过去常常|习惯	used	CONFIRMED
+37	used	The tool is used to cut metal.	verb	用	过去常常|习惯	used	CONFIRMED
+38	used	I am used to working late.	adj	习惯|适应	过去常常	used	CONFIRMED
+39	used	She bought a used car.	adj	旧|二手|用过	过去常常	used	CONFIRMED
+40	used	Once, I used to sing with the local choir.	verb	过去|以前	^用[,，；]	used	CONFIRMED
+41	realized	They finally realized their dream.	verb	实现	完成的|知道	wiki:realize	CONFIRMED
+42	realized	She realized that she was wrong.	verb	知道|意识到|认识到	实现	wiki:realize	CONFIRMED
+43	record	She played an old record on the turntable.	noun	唱片|录音	最高纪录	wiki:record	CONFIRMED
+44	record	Please record the interview.	verb	录制|录音|记录	最高纪录	wiki:record	CONFIRMED
+45	present	She will present the results tomorrow.	verb	介绍|展示|呈现|汇报	礼物	wiki:present	CONFIRMED
+46	present	He wrapped the present.	noun	礼物|礼品	展示	wiki:present	CONFIRMED
+47	mean	I mean to finish tonight.	verb	打算|想要	刻薄	wiki:mean	CONFIRMED
+48	mean	What does this sign mean?	verb	意思|意味着|表示	刻薄	wiki:mean	CONFIRMED
+49	port	The ship returned to port.	noun	港口|港	左舷|端口	wiki:port	CONFIRMED
+50	port	The cable plugs into a USB port.	noun	端口|接口	港口|左舷	wiki:port	CONFIRMED
+51	yield	The driver must yield to oncoming traffic.	verb	让行|让路	引起|产量	wiki:yield	CONFIRMED
+52	yield	These seeds yield more grain in dry years.	verb	产出|生产|产生	让路	wiki:yield	CONFIRMED
+53	spare	Could you spare a minute?	verb	抽|腾出|分出	避免伤害	wiki:spare	CONFIRMED
+54	spare	She saved a spare battery for the trip.	adj	备用|多余	免伤	wiki:spare	CONFIRMED
+55	light	Please light the candle.	verb	点燃|点亮	轻的	wiki:light	CONFIRMED
+56	light	This bag is light enough to carry.	adj	轻	光线	wiki:light	CONFIRMED
+57	book	They want to book a room.	verb	预订|预约	控告	wiki:book	CONFIRMED
+58	book	The book has twelve chapters.	noun	书	预订	wiki:book	CONFIRMED
+59	spring	The spring broke inside the watch.	noun	弹簧	春天|泉水	wiki:spring	CONFIRMED
+60	spring	Flowers appear in spring.	noun	春	弹簧	wiki:spring	CONFIRMED
+61	ahem	Ahem, may I say something?	intj	咳	^咳嗽声$	wiki:ahem	CONFIRMED
+62	donuts	She brought donuts for breakfast.	noun	甜甜圈		licensed:donut	CONFIRMED
+63	coined	The scientist coined a new term.	verb	创造	硬币	wiki:coin	CONFIRMED
+64	prepping	She was prepping for the interview.	verb	准备		licensed:prep	CONFIRMED
+65	paychecks	The employees received their paychecks.	noun	工资|薪水		licensed:paycheck	CONFIRMED
+66	term	They discussed the term at lunch.			词性以外的多义未能定夺	wiki:term	UNVERIFIED

@@ -1,3 +1,4 @@
+import {allowedGrammarLemma} from './grammar-lemma-links';
 import{indexedAsset}from'./lexicon-assets';
 import {sourceNoteTags,pronunciationFormLabel,declaredAccents,pronunciationEvidence,regionalAccentLabel,sourceIPAVariants,validateRegionalPronunciations,type RegionalPronunciation} from './ipa';
 import {spellingCandidates} from './dictionary-spelling';
@@ -165,7 +166,7 @@ export function createWordDetails(load: (name: string,word?:string) => Promise<u
       if (!Array.isArray(forms) || !forms.every((x) => typeof x === "string"))
         throw Error("扩展词形索引损坏。");
       const candidates = [...new Set([...roots, ...forms])]
-        .filter((x) => normalizeWord(x) !== key)
+        .filter((x) => normalizeWord(x) !== key && allowedGrammarLemma(key,x))
         .slice(0, 8);
       const loaded = await Promise.all(candidates.map(entries));
       // Reject a reverse relation only when the candidate itself is explicitly an

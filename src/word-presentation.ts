@@ -1,3 +1,4 @@
+import {allowedGrammarLemma} from './grammar-lemma-links';
 import {reviewChineseMeaning,scopeReviewedChineseMeanings} from './chinese-meaning-review';
 import {sourceContextPreference,type TranslationProjection} from './source-context-preference';
 import{contextSelection}from'./context-selection';
@@ -62,7 +63,7 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  const reversedRoots=new Set<string>();
  const inflections=lexicalEntries.flatMap(e=>{
   const canonical=e.forms.find(f=>f.tags.includes('canonical')||f.tags.includes('positive')||e.pos==='noun'&&f.tags.some(t=>t.toLowerCase()==='singular'))?.word;
-  const root=canonical??e.word;if(normalizeWord(root)===key)return [];
+  const root=canonical??e.word;if(normalizeWord(root)===key||!allowedGrammarLemma(key,root))return [];
   // Some Simple entries repeat the entire paradigm under a past or negative
   // headword. A documented present headword must not restore one of those
   // other forms as its root just because the same table is copied there.
@@ -72,7 +73,8 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
   if(reversed&&forms.some(f=>simplePresent(f.tags)))reversedRoots.add(normalizeWord(root));
   return forms.filter(f=>!(reversed&&simplePresent(f.tags))).map(f=>({root,pos:normalizePartOfSpeech(e.pos).pos,tags:f.tags}));
  }).filter((f,i,all)=>all.findIndex(x=>x.root===f.root&&x.pos===f.pos&&x.tags.join()===f.tags.join())===i);
- for(const f of result?.inflections??[])if(!inflections.some(v=>v.root===f.root&&v.pos===f.pos))inflections.push(f);
+ for(const f of result?.inflections??[])if(allowedGrammarLemma(key,f.root)&&!inflections.some(v=>v.root===f.root&&v.pos===f.pos))inflections.push(f);
+ if(key==='could')for(const [i,form] of inflections.entries())if(normalizeWord(form.root)==='can')inflections[i]={...form,tags:[...form.tags,'modal-variant']};
  const valid=(result?.entries??[]).map(e=>({...e,senses:e.senses.filter(s=>!s.tags.includes('form-of')&&validLearningText(s.gloss)&&/\p{Script=Han}/u.test(s.gloss))})).filter(e=>e.senses.length);
  // A lowercase pronoun and a distinct capitalized entry are not one lexical
  // identity. Sentence-initial/all-caps input alone is not evidence of a name.
@@ -111,6 +113,7 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
   if(same){same.gloss+='；'+gloss;same.provenance?.push(proof);}else group.senses.push(normalized);
  }
  const cleaned=details?cleanLearningDetails(details):null;
+ if(cleaned)cleaned.lemmas=cleaned.lemmas.filter(root=>allowedGrammarLemma(key,root));
  if(cleaned&&reversedRoots.size){
   const verifiedRoots=new Set(inflections.map(f=>normalizeWord(f.root)));
   cleaned.lemmas=cleaned.lemmas.filter(root=>!reversedRoots.has(normalizeWord(root))||verifiedRoots.has(normalizeWord(root)));
@@ -160,7 +163,7 @@ export function hasExtendedLearning(details:WordDetails|null){return !!details?.
 export const senseQualifiers=learnerQualifiers;
 
 export function inflectionLabels(forms:ReturnType<typeof buildWordPresentation>['inflections']){
- const groups=new Map<string,string[]>();for(const form of forms){const t=form.tags;const label=t.includes('alt-of')||t.includes('alternative')?'拼写变体':t.includes('participle')?(t.includes('past')?'过去分词':t.includes('present')?'现在分词':'分词'):t.includes('past')?'过去式':t.includes('plural')?'复数':t.includes('third-person')?'第三人称单数':t.includes('comparative')?'比较级':t.includes('superlative')?'最高级':t.includes('inflection')?'词典词形':'';if(!label)continue;const labels=groups.get(form.root)??[];if(!labels.includes(label))labels.push(label);groups.set(form.root,labels);}return [...groups].map(([root,labels])=>({root,label:labels.join(' / ')}));
+ const groups=new Map<string,string[]>();for(const form of forms){const t=form.tags;const label=t.includes('modal-variant')?'情态用法':t.includes('alt-of')||t.includes('alternative')?'拼写变体':t.includes('participle')?(t.includes('past')?'过去分词':t.includes('present')?'现在分词':'分词'):t.includes('past')?'过去式':t.includes('plural')?'复数':t.includes('third-person')?'第三人称单数':t.includes('comparative')?'比较级':t.includes('superlative')?'最高级':t.includes('inflection')?'词典词形':'';if(!label)continue;const labels=groups.get(form.root)??[];if(!labels.includes(label))labels.push(label);groups.set(form.root,labels);}return [...groups].map(([root,labels])=>({root,label:labels.join(' / ')}));
 }
 
 export function dictionaryCitation(result:DictionaryResult,details:WordDetails|null,sentence=""):string{

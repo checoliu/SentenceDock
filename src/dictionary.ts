@@ -1,3 +1,5 @@
+import {allowedGrammarLemma} from './grammar-lemma-links';
+import {grammarMeaningEntries} from './grammar-meaning';
 import {reviewedChineseEntries} from './chinese-meaning-review';
 import highFrequencyChinese from './high-frequency-chinese.json';
 import{grammaticalReferenceEntries}from'./function-word-references';
@@ -364,7 +366,7 @@ export function createDictionary(loadAsset: AssetLoader, options: {
       const declaredForms=Object.hasOwn(additional.forms,word)?additional.forms[word]:[];
       const lexicalRoots = options.lemmas ? await options.lemmas(word).catch(() => []) : [];
       const roots = new Set<string>([...(irregular.get(word) ?? []), ...lexicalRoots,...declaredForms.map(f=>f.root)]
-        .filter(root => normalizeWord(root) !== word));
+        .filter(root => normalizeWord(root) !== word && allowedGrammarLemma(word,root)));
       if (["news", "physics", "mathematics", "economics", "politics", "measles", "diabetes"].includes(word)) roots.clear();
       const visit = async (form: string, depth = 0): Promise<void> => {
         if (depth > 3) return;
@@ -391,7 +393,7 @@ export function createDictionary(loadAsset: AssetLoader, options: {
         )
           throw new Error("本地词形索引损坏。");
         for (const root of values)
-          if (normalizeWord(root) !== word && !roots.has(root)) {
+          if (normalizeWord(root) !== word && !roots.has(root) && allowedGrammarLemma(word,root)) {
             roots.add(root);
             await visit(normalizeWord(root), depth + 1);
           }
@@ -444,6 +446,7 @@ export function createDictionary(loadAsset: AssetLoader, options: {
         // A reviewed translation is tied to this surface form. Do not use it
         // to expand new lemma edges or suppress existing form restoration.
         ...reviewedChineseEntries(word),
+        ...grammarMeaningEntries(word,sentence),
         ...(Object.hasOwn(frequencySupplements, word) ? frequencySupplements[word] : []),
         ...terminal.flatMap((r) => r.rows),
         ...expandedEntries,
@@ -480,7 +483,7 @@ export function createDictionary(loadAsset: AssetLoader, options: {
         ],
         expansions,
         ...(warnings.size?{unavailableSources:[...warnings]}:{}),
-        ...(declaredForms.length?{inflections:declaredForms.map(f=>({root:f.root,pos:f.pos,tags:f.tags?.length?f.tags:['inflection']}))}:{}),
+        ...(declaredForms.length?{inflections:declaredForms.filter(f=>allowedGrammarLemma(word,f.root)).map(f=>({root:f.root,pos:f.pos,tags:f.tags?.length?f.tags:['inflection']}))}:{}),
         ...(phrases.length?{phrases}:{}),
         contextMatched: ranked.matched,
         contextNote: ranked.matched

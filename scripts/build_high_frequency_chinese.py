@@ -197,7 +197,7 @@ COW_URL = "https://github.com/bond-lab/cow/releases/tag/v1.0"
 COW_SHA = "cdfa3ad70ab8f076355075636f977ba629b95adcde7fa3ea3f7c7277ce763acf"
 PWN_URL = "https://github.com/omwn/omw-data/releases/tag/v2.0"
 PWN_SHA = "0e09dfb7f096bc3f10b9de68ffecf13839fa22ae46fd9b227cec890d204ca1dc"
-KAIKKI_SHA = "685ddda36fe99e3965aad4455012fe48005c6d4e0ce2664a2443093c6d4903c5"
+KAIKKI_SHA = {"ooh": "685ddda36fe99e3965aad4455012fe48005c6d4e0ce2664a2443093c6d4903c5", "ahem": "f34c06c222b5ffcf7c7cfa84ed3320d479e1f631468cac90f32feabfa9ffa1b8"}
 
 
 def review_rows(name):
@@ -244,7 +244,7 @@ def pack():
             raise ValueError(f"Target is outside the verified coverage gaps: {target} / {root}")
         if sense_id.startswith("kaikki:"):
             blob = (ROOT / f".test-tools/v0313/kaikki/{root}.jsonl").read_bytes()
-            if sha(blob) != KAIKKI_SHA:
+            if sha(blob) != KAIKKI_SHA.get(root):
                 raise ValueError(f"Unexpected Kaikki source hash: {root}")
             _, _, pos, index = sense_id.split(":")
             entry, = [e for e in map(json.loads, blob.splitlines())

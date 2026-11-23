@@ -147,7 +147,7 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
   const donor=buildWordPresentation({query:entry.word,entries:[entry],lemmas:[],expansions:[],contextMatched:false,contextNote:''},null,'');const group=donor.precision.core[0]??donor.precision.common[0];return group?{group,evidence:donor.senseEvidence}:undefined;
  },match?.pos);
  const unreviewedPrecision=preference?.precision??match?.precision??baselinePrecision;
- const meaningReview=match?.senseMatched||preference?undefined:reviewChineseMeaning(unreviewedPrecision,query,sentence,cleaned);
+ const meaningReview=match?.senseMatched||preference?undefined:reviewChineseMeaning(unreviewedPrecision,query,sentence,cleaned,inflections);
  const precision=scopeReviewedChineseMeanings(meaningReview?.precision??unreviewedPrecision,query);
  const preferredMeaningPOS=meaningReview?.contextual?meaningReview.pos:undefined;
  const contextMatch=preference?{pos:preference.pos,reading:match?.reading,senseMatched:false,evidence:preference.evidence}:match?{pos:match.pos,reading:match.reading,senseMatched:match.senseMatched,...('evidence' in match?{evidence:match.evidence}:{})}:

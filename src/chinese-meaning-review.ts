@@ -1,3 +1,4 @@
+import contextReading from './context-reading-reviews.json';
 import {requiresDirectModalMeaning} from './grammar-lemma-links';
 import {grammarMeaningPreference} from './grammar-meaning';
 import data from './chinese-meaning-reviews.json';
@@ -5,21 +6,26 @@ import type {DictionaryEntry} from './dictionary';
 import type {DisplayConcept,DisplayGroup,MeaningPrecision} from './meaning-policy';
 import type {WordDetails} from './word-details';
 import {normalizeWord} from './domain';
-import {safeSyntaxContext} from './contextual-syntax';
+import {licensedBaseVerb,safeSyntaxContext} from './contextual-syntax';
 
-const reviews=new Map<string,typeof compiled>();
-const compiled=data.reviews.map(row=>({
+type LexicalProof = {source:string;word:string;id:string;definition:string};
+type Review = {word:string;pos:string;concept:string;identity:string;definition?:string;reason:string;text?:string;
+ before?:string;after?:string;defaultEvidence?:LexicalProof;contextEvidence?:LexicalProof;
+ inflection?:{root:string;tag:string;complement?:string}};
+const reviewRows: Review[]=[...data.reviews,...contextReading.reviews];
+const compiled=reviewRows.map(row=>({
  ...row,
  before:row.before?new RegExp(row.before,'i'):undefined,
  after:row.after?new RegExp(row.after,'i'):undefined,
 }));
+const reviews=new Map<string,typeof compiled>();
 for(const row of compiled){
  const key=normalizeWord(row.word),group=reviews.get(key)??[];
  group.push(row);reviews.set(key,group);
 }
 
 const supplements=new Map<string,DictionaryEntry[]>();
-for(const record of data.supplements){
+for(const record of [...data.supplements,...contextReading.supplements]){
  const group=supplements.get(record.word)??[];
  group.push({
   word:record.word,pos:record.pos,phonetics:[],
@@ -64,7 +70,7 @@ function promote(precision:MeaningPrecision,group:DisplayGroup,concept:DisplayCo
  };
 }
 
-export function reviewChineseMeaning(precision:MeaningPrecision,query:string,sentence:string,details:WordDetails|null){
+export function reviewChineseMeaning(precision:MeaningPrecision,query:string,sentence:string,details:WordDetails|null,forms:readonly {root:string;pos:string;tags:string[]}[]=[]){
  const grammar=grammarMeaningPreference(query,sentence);
  if(grammar){
   for(const group of [...precision.core,...precision.common]){
@@ -86,14 +92,23 @@ export function reviewChineseMeaning(precision:MeaningPrecision,query:string,sen
  }
  const applicable=options.filter(row=>{
   if(row.word!==key&&row.word!==query)return false;
-  if(!neutral)return row.before?.test(before)&&row.after?.test(after);
-  const evidence=row.defaultEvidence;
+  if(!neutral){
+   if(!row.before?.test(before)||!row.after?.test(after))return false;
+   const link=row.inflection;
+   if(link&&!forms.some(f=>f.root===link.root&&f.pos===row.pos&&f.tags.includes(link.tag)&&!f.tags.some(tag=>tag==='alt-of'||tag==='alternative')))return false;
+   if(link?.complement==='to-base'&&!licensedBaseVerb(after.match(/^\s+to\s+([a-z]+)\b/i)?.[1]??''))return false;
+   if(!row.contextEvidence)return true;
+  }
+  const evidence=neutral?row.defaultEvidence:row.contextEvidence;
   return !!evidence&&details?.entries.some(entry=>entry.source===evidence.source&&entry.word===evidence.word&&entry.pos===row.pos
    &&entry.senses.some(s=>s.id===evidence.id&&s.definition===evidence.definition));
  });
- // Conflicting cues must abstain even when only one target has a Chinese gloss.
- if(applicable.length!==1)return;
- const row=applicable[0],layer=[...precision.core,...precision.common];
+ // Two constructions may support the same source record. Abstain only
+ // when their source-bound selections actually disagree.
+ const [row,...others]=applicable;
+ if(!row||others.some(other=>other.identity!==row.identity||other.concept!==row.concept
+  ||other.pos!==row.pos||other.definition!==row.definition||other.text!==row.text))return;
+ const layer=[...precision.core,...precision.common];
  for(const group of layer){
   if(group.pos!==row.pos)continue;
   const hits=group.concepts.filter(c=>c.id===row.concept&&c.definition===row.definition&&c.senses.some(s=>s.sourceIdentity===row.identity));

@@ -1,0 +1,275 @@
+{
+  "notice": "Developer-reviewed patterns and exact licensed sense bindings. Source facts retain their original identities.",
+  "reviews": [
+    {
+      "word": "can",
+      "pos": "verb",
+      "before": "^\\s*(?:i|we|you|they|he|she|(?:the|these|those)\\s+(?:growers|farmers|workers|families))\\s+(?:(?:sometimes|often|usually)\\s+)?$",
+      "after": "^\\s+(?:the|this|these|those|some|our)\\s+(?:ripe\\s+)?(?:peaches|pears|tomatoes|apricots|beans|fruit)\\b(?!\\s+(?:be|is|are|will|can|have)\\b)",
+      "reason": "有限主语后接实义动词和食物直接宾语。",
+      "contextEvidence": {
+        "source": "ewn",
+        "word": "can",
+        "pos": "verb",
+        "id": "oewn-can__2.30.00..",
+        "definition": "preserve in a can or tin"
+      },
+      "concept": "verb|unlinked:{\"gloss\":\"装罐保存；制成罐头\",\"license\":\"CC-BY-4.0 + WordNet attribution\",\"pos\":\"verb\",\"reviewStatus\":\"developer-source-translation-not-independently-reviewed\",\"sourceId\":\"https://en-word.net/\",\"sourceOrder\":20,\"sourceRecord\":\"oewn-can__2.30.00..\",\"sourceReviewNote\":\"补充来源明确、此前缺少自然中文的细义。\",\"sourceSense\":\"preserve in a can or tin\",\"tags\":[],\"topics\":[],\"word\":\"can\"}",
+      "identity": "{\"gloss\":\"装罐保存；制成罐头\",\"license\":\"CC-BY-4.0 + WordNet attribution\",\"pos\":\"verb\",\"reviewStatus\":\"developer-source-translation-not-independently-reviewed\",\"sourceId\":\"https://en-word.net/\",\"sourceOrder\":20,\"sourceRecord\":\"oewn-can__2.30.00..\",\"sourceReviewNote\":\"补充来源明确、此前缺少自然中文的细义。\",\"sourceSense\":\"preserve in a can or tin\",\"tags\":[],\"topics\":[],\"word\":\"can\"}",
+      "definition": "preserve in a can or tin"
+    },
+    {
+      "word": "used",
+      "pos": "verb",
+      "before": "^\\s*(?:(?:a|an|the|this|that|my|your|his|her|its|our|their)\\s+(?:[a-z-]+\\s+){0,2}(?:tool|device|instrument|machine|knife|jig|switch|method|process|lever))\\s+(?:is|are|was|were|has been|have been)\\s+(?:commonly\\s+|often\\s+|not\\s+)?$",
+      "after": "^\\s+to\\s+[a-z]+\\b",
+      "reason": "器具主语加被动助词与目的补语；需确认 to 后是动词原形。",
+      "contextEvidence": {
+        "source": "simple",
+        "word": "used",
+        "pos": "verb",
+        "id": "simple:used:verb:0",
+        "definition": "The past tense and past participle of use."
+      },
+      "concept": "verb|unlinked:{\"gloss\":\"用, 使用, 应用\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"用, 使用, 應用 /应用\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:use:verb:1\",\"sourceSense\":\"To employ; to apply; to utilize.\",\"tags\":[\"transitive\"],\"topics\":[],\"word\":\"use\"}",
+      "identity": "{\"gloss\":\"用, 使用, 应用\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"用, 使用, 應用 /应用\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":1,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:use:verb:1\",\"sourceSense\":\"To employ; to apply; to utilize.\",\"tags\":[\"transitive\"],\"topics\":[],\"word\":\"use\"}",
+      "definition": "To employ; to apply; to utilize.",
+      "text": "用；使用",
+      "inflection": {
+        "root": "use",
+        "tag": "participle",
+        "complement": "to-base"
+      }
+    },
+    {
+      "word": "used",
+      "pos": "adj",
+      "before": "\\b(?:buy|buys|bought|sell|sells|sold|purchase[d]?|rent(?:ed)?|find|found|offer(?:ed)?|shop(?:ped)?\\s+for)\\s+(?:a|an|the|this|that|my|your|his|her|its|our|their)\\s+(?:reliable\\s+)?$",
+      "after": "^\\s+(?:cars?|bicycles?|bikes?|trucks?|laptops?|phones?|books?|furniture)\\b",
+      "reason": "买卖等支配的可转手名词短语，used 位于定语槽。",
+      "contextEvidence": {
+        "source": "ewn",
+        "word": "used",
+        "pos": "adj",
+        "id": "oewn-used__5.00.00.old.01",
+        "definition": "previously used or owned by another"
+      },
+      "concept": "adj|wikt:d57b0f571babe8c35efe",
+      "identity": "{\"gloss\":\"第二手\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"adj\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"wikt:d57b0f571babe8c35efe\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/u/us/used.jsonl\",\"sourceOrder\":30,\"sourceRecord\":\"bfae11889e825b26fdb4\",\"sourceSense\":\"that has or have previously been owned by someone else\",\"tags\":[],\"topics\":[],\"word\":\"used\"}",
+      "definition": "that has or have previously been owned by someone else",
+      "text": "二手的；用过的"
+    },
+    {
+      "word": "realized",
+      "pos": "verb",
+      "before": "^\\s*(?:i|we|you|they|he|she|(?:the|our|their)\\s+(?:team|group|company|family|students))\\s+(?:(?:finally|eventually|successfully|never)\\s+)?$",
+      "after": "^\\s+(?:my|your|his|her|its|our|their|a|the|that)\\s+(?:(?:lifelong|long-held|initial|ambitious)\\s+)?(?:dreams?|plans?|goals?|ambitions?)\\b",
+      "reason": "有限主语加可实现的直接宾语，并有过去词形来源。",
+      "contextEvidence": {
+        "source": "simple",
+        "word": "realize",
+        "pos": "verb",
+        "id": "simple:realize:verb:1",
+        "definition": "If something is realized, it is made real."
+      },
+      "concept": "verb|unlinked:{\"gloss\":\"实现\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"實現 /实现\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":4,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:realize:verb:4\",\"sourceSense\":\"To convert (something imaginary or planned, as a goal or idea) into reality; to bring into real existence, to make real.\",\"tags\":[\"transitive\"],\"topics\":[],\"word\":\"realize\"}",
+      "identity": "{\"gloss\":\"实现\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"verb\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"sourceGloss\":\"實現 /实现\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":4,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:realize:verb:4\",\"sourceSense\":\"To convert (something imaginary or planned, as a goal or idea) into reality; to bring into real existence, to make real.\",\"tags\":[\"transitive\"],\"topics\":[],\"word\":\"realize\"}",
+      "definition": "To convert (something imaginary or planned, as a goal or idea) into reality; to bring into real existence, to make real.",
+      "inflection": {
+        "root": "realize",
+        "tag": "past"
+      }
+    },
+    {
+      "word": "record",
+      "pos": "noun",
+      "before": "\\b(?:play(?:s|ed|ing)?|listen(?:ed|s)?\\s+to|put(?:s|ting)?\\s+on)\\s+(?:a|an|the|this|that|my|your|his|her|its|our|their)\\s+(?:(?:old|new|rare|favorite|vinyl)\\s+){0,2}$",
+      "after": "^\\s+(?:on|with)\\s+(?:a|an|the|this|that|my|your|his|her|its|our|their)\\s+(?:turntable|phonograph|record player)\\b",
+      "reason": "播放动作与播放设备共同确定唱片实体。",
+      "contextEvidence": {
+        "source": "ewn",
+        "word": "record",
+        "pos": "noun",
+        "id": "oewn-record__1.06.00..",
+        "definition": "sound recording consisting of a disk with a continuous groove; used to reproduce music by rotating while a phonograph needle tracks in the groove"
+      },
+      "concept": "noun|wikt:5426da3ceabda8dfe42f",
+      "identity": "{\"gloss\":\"唱片\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"noun\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"wikt:5426da3ceabda8dfe42f\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/r/re/record.jsonl\",\"sourceOrder\":100,\"sourceRecord\":\"f740d0c0b66279572b7b\",\"sourceSense\":\"phonograph record\",\"tags\":[],\"topics\":[],\"word\":\"record\"}",
+      "definition": "phonograph record"
+    },
+    {
+      "word": "present",
+      "pos": "noun",
+      "before": "\\b(?:wrap(?:s|ped|ping)?|unwrap(?:s|ped|ping)?)\\s+(?:a|an|the|this|that|my|your|his|her|its|our|their)\\s+(?:(?:birthday|christmas|small|large)\\s+)?$",
+      "after": "^\\s*(?:[.,!?]|$|(?:for|in|before|after|carefully|quickly|slowly)\\b)",
+      "reason": "包装动作的直接宾语是可包装的名词实体。",
+      "contextEvidence": {
+        "source": "simple",
+        "word": "present",
+        "pos": "noun",
+        "id": "simple:present:noun:0",
+        "definition": "A present is a gift; something that someone gives to someone else."
+      },
+      "concept": "noun|pwn3:13268842-n",
+      "identity": "{\"gloss\":\"礼物\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:13268842-n\",\"sourceGloss\":\"礼物\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":2,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:present:noun:2\",\"sourceSense\":\"something presented as a gift\",\"tags\":[],\"topics\":[],\"word\":\"present\"}",
+      "definition": "something presented as a gift"
+    },
+    {
+      "word": "port",
+      "pos": "noun",
+      "before": "\\b(?:ship|ships|boat|boats|vessel|vessels|ferry|ferries|fleet)\\s+(?:(?:has|have|had|will|may|must)\\s+)?(?:sail(?:s|ed|ing)?|return(?:s|ed|ing)?|head(?:s|ed|ing)?|come|comes|came)\\s+(?:back\\s+)?(?:to|into)\\s+(?:the\\s+)?$",
+      "after": "^\\s*(?:[.,!?]|$|(?:after|before|at|for|this|last|yesterday|tomorrow)\\b)",
+      "reason": "船舶主语加航行动词与目的地介词。",
+      "contextEvidence": {
+        "source": "ewn",
+        "word": "port",
+        "pos": "noun",
+        "id": "oewn-port__1.15.00..",
+        "definition": "a place (seaport or airport) where people and merchandise can enter or leave a country"
+      },
+      "concept": "noun|wikt:6c8359e5ee08b46be945",
+      "identity": "{\"gloss\":\"港\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"noun\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"wikt:6c8359e5ee08b46be945\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/p/po/port.jsonl\",\"sourceOrder\":26,\"sourceRecord\":\"87d78f16c9d45d9e278a\",\"sourceSense\":\"dock or harbour\",\"tags\":[],\"topics\":[],\"word\":\"port\"}",
+      "definition": "dock or harbour",
+      "text": "港口"
+    },
+    {
+      "word": "port",
+      "pos": "noun",
+      "before": "\\b(?:(?:cable|plug|adapter|connector)\\s+plug(?:s|ged)?|(?:plug|connect)(?:s|ged|ed|ging|ing)?\\s+[^.;,]{1,45})\\s+(?:into|to)\\s+(?:a|the|this|that)\\s+(?:usb(?:-[ac])?|hdmi|ethernet)\\s+$",
+      "after": "^\\s*(?:[.,!?]|$|(?:on|of|at|before|after)\\b)",
+      "reason": "连接动作加接口标准定语，端口是介词宾语的中心词。",
+      "contextEvidence": {
+        "source": "simple",
+        "word": "port",
+        "pos": "noun",
+        "id": "simple:port:noun:1",
+        "definition": "A port is a socket in a computer where a device can be plugged in."
+      },
+      "concept": "noun|wikt:dc49bc46fe7641bab6dd",
+      "identity": "{\"gloss\":\"端口\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"noun\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"wikt:dc49bc46fe7641bab6dd\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/p/po/port.jsonl\",\"sourceOrder\":19,\"sourceRecord\":\"a0aaaca56185d697d2cf\",\"sourceSense\":\"computing: logical or physical construct into and from which data are transferred\",\"tags\":[\"Mainland-China\"],\"topics\":[],\"word\":\"port\"}",
+      "definition": "computing: logical or physical construct into and from which data are transferred",
+      "text": "端口；接口"
+    },
+    {
+      "word": "yield",
+      "pos": "verb",
+      "before": "\\b(?:drivers?|cars?|cyclists?|vehicles?|you|we|they)\\s+(?:(?:must|should|will|can|shall|need to)\\s+)?(?:not\\s+)?$",
+      "after": "^\\s+to\\s+(?:(?:the|all)\\s+)?(?:oncoming\\s+(?:traffic|cars?|vehicles?)|traffic|pedestrians?|cyclists?)\\b",
+      "reason": "驾驶参与者加 yield to 的道路交通对象。",
+      "contextEvidence": {
+        "source": "simple",
+        "word": "yield",
+        "pos": "verb",
+        "id": "simple:yield:verb:0",
+        "definition": "To yield is to give way to someone or something else"
+      },
+      "concept": "verb|zh-wikt:zh-yield-en-verb-EMUhMtkA",
+      "identity": "{\"gloss\":\"（给大路上的车辆、行人等）让路\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"Chinese Wiktionary explicit sense order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independent-language-certification\",\"semanticGroup\":\"zh-wikt:zh-yield-en-verb-EMUhMtkA\",\"sourceId\":\"https://zh.wiktionary.org/wiki/yield\",\"sourceOrder\":1,\"sourceRecord\":\"zh-yield-en-verb-EMUhMtkA\",\"sourceSensePath\":[\"（给大路上的车辆、行人等）让路\"],\"tags\":[],\"topics\":[],\"word\":\"yield\"}",
+      "text": "让行；让路"
+    },
+    {
+      "word": "yield",
+      "pos": "verb",
+      "before": "^\\s*(?:(?:the|these|those|some|our|their)\\s+(?:(?:young|small|mature|selected|hybrid)\\s+)?(?:plants?|seeds?|trees?|vines?|fields?|crops?))\\s+(?:(?:can|will|may|usually|often)\\s+)?$",
+      "after": "^\\s+(?:(?:more|less|enough|extra|much|little|greater|fewer)\\s+)?(?:grain|fruit|vegetables?|wheat|rice|crops?|beans?)\\b",
+      "reason": "农作物主语加产物直接宾语。",
+      "contextEvidence": {
+        "source": "ewn",
+        "word": "yield",
+        "pos": "verb",
+        "id": "oewn-yield__2.40.00..",
+        "definition": "bring in"
+      },
+      "concept": "verb|zh-wikt:zh-yield-en-verb-1dZWANlC",
+      "identity": "{\"gloss\":\"出产（作物）；产生（收益、效益等）；提供\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"Chinese Wiktionary explicit sense order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independent-language-certification\",\"semanticGroup\":\"zh-wikt:zh-yield-en-verb-1dZWANlC\",\"sourceId\":\"https://zh.wiktionary.org/wiki/yield\",\"sourceOrder\":5,\"sourceRecord\":\"zh-yield-en-verb-1dZWANlC\",\"sourceSensePath\":[\"出产（作物）；产生（收益、效益等）；提供\"],\"tags\":[],\"topics\":[],\"word\":\"yield\"}",
+      "text": "出产；产生"
+    },
+    {
+      "word": "spare",
+      "pos": "verb",
+      "before": "^\\s*(?:(?:can|could|would|will)\\s+(?:you|he|she|they)\\s+|(?:i|we|you|he|she|they)\\s+(?:(?:can|could|would|will|cannot|must)\\s+)?)(?:please\\s+|not\\s+)?$",
+      "after": "^\\s+(?:(?:me|us|him|her|them)\\s+)?(?:a|another|one|two|three|five|ten|some|the|any|enough|\\d+)\\s+(?:minutes?|moments?|hours?|time)\\b",
+      "reason": "实义动词支配时间数量短语，可有间接宾语。",
+      "contextEvidence": {
+        "source": "simple",
+        "word": "spare",
+        "pos": "verb",
+        "id": "simple:spare:verb:0",
+        "definition": "If you spare (somebody) something, you make it available even though you don't have much of it."
+      },
+      "concept": "verb|unlinked:{\"gloss\":\"抽出；腾出（时间等）\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"reviewStatus\":\"developer-source-translation-not-independently-reviewed\",\"sourceId\":\"https://simple.wiktionary.org/wiki/spare\",\"sourceOrder\":20,\"sourceRecord\":\"simple:spare:verb:0\",\"sourceReviewNote\":\"补充来源明确、此前缺少自然中文的细义。\",\"sourceSense\":\"If you spare (somebody) something, you make it available even though you don't have much of it.\",\"tags\":[],\"topics\":[],\"word\":\"spare\"}",
+      "identity": "{\"gloss\":\"抽出；腾出（时间等）\",\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"reviewStatus\":\"developer-source-translation-not-independently-reviewed\",\"sourceId\":\"https://simple.wiktionary.org/wiki/spare\",\"sourceOrder\":20,\"sourceRecord\":\"simple:spare:verb:0\",\"sourceReviewNote\":\"补充来源明确、此前缺少自然中文的细义。\",\"sourceSense\":\"If you spare (somebody) something, you make it available even though you don't have much of it.\",\"tags\":[],\"topics\":[],\"word\":\"spare\"}",
+      "definition": "If you spare (somebody) something, you make it available even though you don't have much of it."
+    },
+    {
+      "word": "book",
+      "pos": "verb",
+      "before": "(?:^\\s*(?:please\\s+)?|\\b(?:to|will|can|could|should|must|would)\\s+(?:not\\s+)?)$",
+      "after": "^\\s+(?:a|an|the|this|that|my|your|his|her|its|our|their)\\s+(?:(?:hotel|direct|return|double|single|early|late)\\s+)?(?:rooms?|flights?|tables?|seats?|tickets?|appointments?)\\b",
+      "reason": "动词原形位置加可预约的服务直接宾语；剥离不同原记录的混列。",
+      "contextEvidence": {
+        "source": "simple",
+        "word": "book",
+        "pos": "verb",
+        "id": "simple:book:verb:0",
+        "definition": "If you book something or someone, you reserve them for a certain time."
+      },
+      "concept": "verb|wikt:191106574c2189dcf814",
+      "identity": "{\"gloss\":\"预订\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0\",\"pos\":\"verb\",\"rankingBasis\":\"English Wiktionary source translation-table order; no generated frequency\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"wikt:191106574c2189dcf814\",\"sourceId\":\"https://kaikki.org/dictionary/English/meaning/b/bo/book.jsonl\",\"sourceOrder\":5,\"sourceRecord\":\"f4ae8cd69b3f0e91b79b\",\"sourceSense\":\"to reserve\",\"tags\":[],\"topics\":[],\"word\":\"book\"}",
+      "definition": "to reserve"
+    },
+    {
+      "word": "spring",
+      "pos": "noun",
+      "before": "\\b(?:a|an|the|this|that|my|our|their|his|her)\\s+(?:(?:old|new|small|little|metal|broken)\\s+)?$",
+      "after": "^\\s+(?:broke|snapped|jammed|failed|came loose)\\s+(?:inside|in|on|under)\\s+(?:a|an|the|this|that|my|your|his|her|its|our|their)\\s+(?:watch|clock|mechanism|hinge|latch)\\b",
+      "reason": "机械部件作主语、部件故障和装置所在位置互相印证。",
+      "contextEvidence": {
+        "source": "ewn",
+        "word": "spring",
+        "pos": "noun",
+        "id": "oewn-spring__1.06.00..",
+        "definition": "a metal elastic device that returns to its shape or position when pushed or pulled or pressed"
+      },
+      "concept": "noun|pwn3:04288272-n",
+      "identity": "{\"gloss\":\"发条, 弹簧\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:04288272-n\",\"sourceGloss\":\"发条, 弹簧\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":2,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:spring:noun:2\",\"sourceSense\":\"a metal elastic device that returns to its shape or position when pushed or pulled or pressed\",\"tags\":[],\"topics\":[],\"word\":\"spring\"}",
+      "definition": "a metal elastic device that returns to its shape or position when pushed or pulled or pressed",
+      "text": "弹簧；发条"
+    },
+    {
+      "word": "spring",
+      "pos": "noun",
+      "before": "\\b(?:fill|fills|filled|filling)\\s+(?:[a-z]+\\s+){0,2}(?:bottles?|jugs?|buckets?)\\s+from\\s+(?:a|an|the|this|that|my|your|his|her|its|our|their)\\s+$",
+      "after": "^\\s*(?:[.,!?]|$|(?:near|below|above|at|by)\\b)",
+      "reason": "容器装水与 from 介词短语指向水源。",
+      "concept": "noun|pwn3:09443453-n",
+      "identity": "{\"gloss\":\"喷泉, 泉, 泉水, 源泉\",\"isPhrase\":false,\"license\":\"CC-BY-SA-4.0 + WordNet-COW-and-PWN3\",\"pos\":\"noun\",\"rankingBasis\":\"licensed compilation source sense order, not a frequency claim\",\"reviewStatus\":\"source-linked-not-independently-reviewed\",\"semanticGroup\":\"pwn3:09443453-n\",\"sourceGloss\":\"喷泉, 泉, 泉水, 源泉\",\"sourceId\":\"https://github.com/DanielGregorini/koreader-dicts/releases\",\"sourceOrder\":3,\"sourceRecord\":\"910d8fc3bf054f7a36f5db134f0624619711e5b414ebf7de45a3c0e04e98232c:spring:noun:3\",\"sourceSense\":\"a natural flow of ground water\",\"tags\":[],\"topics\":[],\"word\":\"spring\"}",
+      "definition": "a natural flow of ground water",
+      "text": "泉；泉水"
+    }
+  ],
+  "supplements": [
+    {
+      "word": "can",
+      "pos": "verb",
+      "source": "ewn",
+      "sourceRecord": "oewn-can__2.30.00..",
+      "definition": "preserve in a can or tin",
+      "tags": [],
+      "gloss": "装罐保存；制成罐头",
+      "note": "补充来源明确、此前缺少自然中文的细义。",
+      "sourceOrder": 20
+    },
+    {
+      "word": "spare",
+      "pos": "verb",
+      "source": "simple",
+      "sourceRecord": "simple:spare:verb:0",
+      "definition": "If you spare (somebody) something, you make it available even though you don't have much of it.",
+      "tags": [],
+      "gloss": "抽出；腾出（时间等）",
+      "note": "补充来源明确、此前缺少自然中文的细义。",
+      "sourceOrder": 20
+    }
+  ]
+}

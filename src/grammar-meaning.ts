@@ -36,8 +36,10 @@ function usedUsage(prefix:string,suffix:string){
  if(subject.test(prefix)&&base&&(base==='be'||licensedBaseVerb(base))){
   return /^(?:be|live|own|know|belong)$/.test(base)?'past-state':'past-habit';
  }
- if(/\b(?:am|is|are|was|were|be|been|get|gets|got|become|became)$/.test(prefix)
-  &&/^to\s+(?:[a-z]{3,}ing|it|them|this|that)\b/.test(suffix))return 'accustomed';
+ if(/\b(?:am|is|are|was|were|be|been|get|gets|got|become|became)$/.test(prefix)){
+  const complement=suffix.match(/^to\s+([a-z]+)\b/)?.[1];
+  if(complement&&(/^(?:it|them|this|that)$/.test(complement)||/^[a-z]{3,}ing$/.test(complement)&&!licensedBaseVerb(complement)))return 'accustomed';
+ }
 }
 
 function couldUsage(prefix:string,suffix:string){

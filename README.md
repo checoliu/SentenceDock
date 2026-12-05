@@ -10,6 +10,16 @@
 
 本轮验收见 [V0.4 Daily Use](docs/V04-DAILY-USE-ALPHA.md)。以下V0.3内容保留为历史说明。
 
+## License / 使用许可
+
+Copyright (c) 2026 刘启楠 (Leon Liu). All rights reserved.
+
+未经作者事先书面同意，任何人不得使用、复制、修改、分发或基于本项目创建衍生作品。如需使用本项目，必须先获得作者同意。
+
+You may not use, copy, modify, distribute, or create derivative works from this project without the author's prior written permission. If you want to use this project, you must obtain the author's permission first.
+
+详见 [LICENSE](LICENSE)。
+
 ## V0.3.9.2 真实画面定位与响应
 
 共享整个测试网页时，自动定位会检查字幕候选的实际位置与像素对比；帧变化有界唤醒原单Worker，保留稳定和2秒后备。相同条件5句展示p95从2502降到943ms，有CPU/内存代价；真实七句仍5/7，系统共享和实体PiP仍需人工验收。声音按钮区分设置、准备与播放，三个原创SD候选独立保存，未替换正式品牌。详见 [V0392验收](docs/V0392-VALIDATION.md) 与 [图标预览](design/v0392-sd/index.html)。

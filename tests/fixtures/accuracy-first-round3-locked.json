@@ -1,0 +1,3800 @@
+[
+  {
+    "sentence": "She addressed the envelope to \"Mr. John Black.\"",
+    "word": "addressed",
+    "lemma": "address",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "写地址",
+      "写上地址",
+      "填地址"
+    ],
+    "rejected": [
+      "处理",
+      "致辞"
+    ],
+    "expectedAmbiguity": false,
+    "family": "address",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:address:verb:2",
+      "sourceHeadword": "address",
+      "definition": "If you address a letter, you write an address on it.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/address"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L001",
+    "group": "locked"
+  },
+  {
+    "sentence": "The Prime Minister will address the United Nations.",
+    "word": "address",
+    "lemma": "address",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "致辞",
+      "发表讲话",
+      "演讲"
+    ],
+    "rejected": [
+      "写地址",
+      "处理"
+    ],
+    "expectedAmbiguity": false,
+    "family": "address",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:address:verb:1",
+      "sourceHeadword": "address",
+      "definition": "If you address a group, you talk in front of it.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/address"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L002",
+    "group": "locked"
+  },
+  {
+    "sentence": "he listened to an address on minor Roman poets.",
+    "word": "address",
+    "lemma": "address",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "演讲",
+      "讲话",
+      "致辞"
+    ],
+    "rejected": [
+      "地址",
+      "住址"
+    ],
+    "expectedAmbiguity": false,
+    "family": "address",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-address__1.10.00..",
+      "sourceHeadword": "address",
+      "definition": "the act of delivering a formal spoken communication to an audience",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L003",
+    "group": "locked"
+  },
+  {
+    "sentence": "This show will air Saturdays at 2 P.M.",
+    "word": "air",
+    "lemma": "air",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "播出",
+      "播放"
+    ],
+    "rejected": [
+      "空气",
+      "晾晒"
+    ],
+    "expectedAmbiguity": false,
+    "family": "air",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-air__2.32.02..",
+      "sourceHeadword": "air",
+      "definition": "be broadcast",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L004",
+    "group": "locked"
+  },
+  {
+    "sentence": "a smell of chemicals in the air.",
+    "word": "air",
+    "lemma": "air",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "空气"
+    ],
+    "rejected": [
+      "气氛",
+      "曲调"
+    ],
+    "expectedAmbiguity": false,
+    "family": "air",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-air__1.27.00..",
+      "sourceHeadword": "air",
+      "definition": "a mixture of gases (especially oxygen) required for breathing; the stuff that the wind consists of",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L005",
+    "group": "locked"
+  },
+  {
+    "sentence": "the house had a neglected air.",
+    "word": "air",
+    "lemma": "air",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "气氛",
+      "气息",
+      "气质",
+      "样子"
+    ],
+    "rejected": [
+      "空气",
+      "广播"
+    ],
+    "expectedAmbiguity": false,
+    "family": "air",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-air__1.07.00..",
+      "sourceHeadword": "air",
+      "definition": "a distinctive but intangible quality surrounding a person or thing",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L006",
+    "group": "locked"
+  },
+  {
+    "sentence": "Remember to arm the alarm system.",
+    "word": "arm",
+    "lemma": "arm",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "启动",
+      "布防",
+      "启用"
+    ],
+    "rejected": [
+      "给武器",
+      "胳膊"
+    ],
+    "expectedAmbiguity": false,
+    "family": "arm",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:arm:verb:1",
+      "sourceHeadword": "arm",
+      "definition": "To get a tool or a weapon ready for action; to activate.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/arm"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L007",
+    "group": "locked"
+  },
+  {
+    "sentence": "the arm of the record player.",
+    "word": "arm",
+    "lemma": "arm",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "唱臂",
+      "支臂",
+      "臂"
+    ],
+    "rejected": [
+      "军队",
+      "武装"
+    ],
+    "expectedAmbiguity": false,
+    "family": "arm",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-arm__1.06.03..",
+      "sourceHeadword": "arm",
+      "definition": "any projection that is thought to resemble a human arm",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L008",
+    "group": "locked"
+  },
+  {
+    "sentence": "We could barely make out the bass from here.",
+    "word": "bass",
+    "lemma": "bass",
+    "pos": "",
+    "category": "ambiguity",
+    "origin": "authored",
+    "acceptable": [],
+    "rejected": [],
+    "expectedAmbiguity": true,
+    "family": "bass",
+    "status": "UNVERIFIED",
+    "scored": false,
+    "evidence": null,
+    "verification": "not-scored",
+    "id": "AF3-L009",
+    "group": "locked"
+  },
+  {
+    "sentence": "Ben left the library before sunset.",
+    "word": "Ben",
+    "lemma": "ben",
+    "pos": "",
+    "category": "proper",
+    "origin": "authored",
+    "acceptable": [],
+    "rejected": [],
+    "expectedAmbiguity": false,
+    "family": "ben",
+    "status": "UNVERIFIED",
+    "scored": false,
+    "evidence": null,
+    "verification": "not-scored",
+    "id": "AF3-L010",
+    "group": "locked"
+  },
+  {
+    "sentence": "I'm afraid of dogs. I think they'll bite me.",
+    "word": "bite",
+    "lemma": "bite",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "咬"
+    ],
+    "rejected": [
+      "啃蚀",
+      "鱼咬钩"
+    ],
+    "expectedAmbiguity": false,
+    "family": "bite",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:bite:verb:0",
+      "sourceHeadword": "bite",
+      "definition": "If a person or animal bites something, they put it between their teeth and squeeze.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/bite"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L011",
+    "group": "locked"
+  },
+  {
+    "sentence": "after fishing for an hour he still had not had a bite.",
+    "word": "bite",
+    "lemma": "bite",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "咬钩",
+      "上钩"
+    ],
+    "rejected": [
+      "一口",
+      "咬伤"
+    ],
+    "expectedAmbiguity": false,
+    "family": "bite",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-bite__1.11.00..",
+      "sourceHeadword": "bite",
+      "definition": "(angling) an instance of a fish taking the bait",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L012",
+    "group": "locked"
+  },
+  {
+    "sentence": "The bow was on display all week.",
+    "word": "bow",
+    "lemma": "bow",
+    "pos": "",
+    "category": "ambiguity",
+    "origin": "authored",
+    "acceptable": [],
+    "rejected": [],
+    "expectedAmbiguity": true,
+    "family": "bow",
+    "status": "UNVERIFIED",
+    "scored": false,
+    "evidence": null,
+    "verification": "not-scored",
+    "id": "AF3-L013",
+    "group": "locked"
+  },
+  {
+    "sentence": "My car breaks down about once a week.",
+    "word": "breaks",
+    "lemma": "break",
+    "pos": "verb",
+    "category": "collocation",
+    "origin": "licensed-example",
+    "acceptable": [
+      "抛锚",
+      "坏",
+      "出故障"
+    ],
+    "rejected": [
+      "休息",
+      "打破"
+    ],
+    "expectedAmbiguity": false,
+    "family": "break",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:break:verb:1",
+      "sourceHeadword": "break",
+      "definition": "If something such as a machine breaks, it stops working because something is wrong.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/break"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L014",
+    "group": "locked"
+  },
+  {
+    "sentence": "The sun shone through a break in the clouds.",
+    "word": "break",
+    "lemma": "break",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "缝",
+      "空隙",
+      "裂口",
+      "缺口"
+    ],
+    "rejected": [
+      "休息",
+      "分手"
+    ],
+    "expectedAmbiguity": false,
+    "family": "break",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:break:noun:2",
+      "sourceHeadword": "break",
+      "definition": "A break is a space between something continuous.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/break"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L015",
+    "group": "locked"
+  },
+  {
+    "sentence": "We didn't see each other for years after the break up.",
+    "word": "break",
+    "lemma": "break",
+    "pos": "noun",
+    "category": "collocation",
+    "origin": "licensed-example",
+    "acceptable": [
+      "分手",
+      "关系破裂"
+    ],
+    "rejected": [
+      "休息",
+      "裂口"
+    ],
+    "expectedAmbiguity": false,
+    "family": "break",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:break:noun:1",
+      "sourceHeadword": "break",
+      "definition": "A break (up) is an end of a relationship.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/break"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L016",
+    "group": "locked"
+  },
+  {
+    "sentence": "The Golden Gate Bridge connects the two sides of California.",
+    "word": "bridge",
+    "lemma": "bridge",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "桥"
+    ],
+    "rejected": [
+      "鼻梁"
+    ],
+    "expectedAmbiguity": false,
+    "family": "bridge",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:bridge:noun:0",
+      "sourceHeadword": "bridge",
+      "definition": "Anything which avoids something which blocks a path, usually water, by going over the top of it.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/bridge"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L017",
+    "group": "locked"
+  },
+  {
+    "sentence": "her glasses left marks on the bridge of her nose.",
+    "word": "bridge",
+    "lemma": "bridge",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "鼻梁"
+    ],
+    "rejected": [
+      "桥梁",
+      "架桥"
+    ],
+    "expectedAmbiguity": false,
+    "family": "bridge",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-bridge__1.08.00..",
+      "sourceHeadword": "bridge",
+      "definition": "the hard ridge that forms the upper part of the nose",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L018",
+    "group": "locked"
+  },
+  {
+    "sentence": "brush the bread with melted butter.",
+    "word": "brush",
+    "lemma": "brush",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "刷",
+      "涂",
+      "抹"
+    ],
+    "rejected": [
+      "扫除",
+      "接触"
+    ],
+    "expectedAmbiguity": false,
+    "family": "brush",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-brush__2.35.10..",
+      "sourceHeadword": "brush",
+      "definition": "cover by brushing",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L019",
+    "group": "locked"
+  },
+  {
+    "sentence": "brush the dust from the jacket.",
+    "word": "brush",
+    "lemma": "brush",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "刷去",
+      "刷掉",
+      "刷除",
+      "刷"
+    ],
+    "rejected": [
+      "接触",
+      "涂"
+    ],
+    "expectedAmbiguity": false,
+    "family": "brush",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-brush__2.30.00..",
+      "sourceHeadword": "brush",
+      "definition": "remove with or as if with a brush",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L020",
+    "group": "locked"
+  },
+  {
+    "sentence": "he gave his hair a quick brush.",
+    "word": "brush",
+    "lemma": "brush",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "梳",
+      "刷"
+    ],
+    "rejected": [
+      "接触",
+      "擦肩而过"
+    ],
+    "expectedAmbiguity": false,
+    "family": "brush",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-brush__1.04.02..",
+      "sourceHeadword": "brush",
+      "definition": "the act of brushing your hair",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L021",
+    "group": "locked"
+  },
+  {
+    "sentence": "Mother burned the pie when she forgot that it was cooking in the oven.",
+    "word": "burned",
+    "lemma": "burn",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "烤焦",
+      "烧焦",
+      "烧糊"
+    ],
+    "rejected": [
+      "烧伤",
+      "烫伤"
+    ],
+    "expectedAmbiguity": false,
+    "family": "burn",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:burn:verb:0",
+      "sourceHeadword": "burn",
+      "definition": "If something has been cooked too much, then it is burned.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/burn"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L022",
+    "group": "locked"
+  },
+  {
+    "sentence": "The burn on my arm hurts.",
+    "word": "burn",
+    "lemma": "burn",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "烫伤",
+      "烧伤",
+      "灼伤",
+      "伤处"
+    ],
+    "rejected": [
+      "烹饪",
+      "烤焦"
+    ],
+    "expectedAmbiguity": false,
+    "family": "burn",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:burn:noun:0",
+      "sourceHeadword": "burn",
+      "definition": "A burn is an injury caused when you burn yourself.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/burn"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L023",
+    "group": "locked"
+  },
+  {
+    "sentence": "The campfire cast a warm light on her face.",
+    "word": "cast",
+    "lemma": "cast",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "投射",
+      "照射",
+      "投下",
+      "洒下"
+    ],
+    "rejected": [
+      "演员",
+      "选角"
+    ],
+    "expectedAmbiguity": false,
+    "family": "cast",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:cast:verb:0",
+      "sourceHeadword": "cast",
+      "definition": "If x casts light or shadow on y, x causes y to be lit or in shadow.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/cast"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L024",
+    "group": "locked"
+  },
+  {
+    "sentence": "Change before you go to the opera.",
+    "word": "change",
+    "lemma": "change",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "换衣",
+      "更衣"
+    ],
+    "rejected": [
+      "找零",
+      "零钱"
+    ],
+    "expectedAmbiguity": false,
+    "family": "change",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-change__2.30.03..",
+      "sourceHeadword": "change",
+      "definition": "change clothes; put on different clothes",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L025",
+    "group": "locked"
+  },
+  {
+    "sentence": "Ellen changed the sentence so that it was correct.",
+    "word": "changed",
+    "lemma": "change",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "更改",
+      "改变",
+      "修改"
+    ],
+    "rejected": [
+      "换衣",
+      "找零"
+    ],
+    "expectedAmbiguity": false,
+    "family": "change",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:change:verb:0",
+      "sourceHeadword": "change",
+      "definition": "If you change something, you make it different than before.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/change"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L026",
+    "group": "locked"
+  },
+  {
+    "sentence": "The building plan required some small changes.",
+    "word": "changes",
+    "lemma": "change",
+    "pos": "noun",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "改动",
+      "变动",
+      "改变",
+      "变化"
+    ],
+    "rejected": [
+      "零钱"
+    ],
+    "expectedAmbiguity": false,
+    "family": "change",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:change:noun:0",
+      "sourceHeadword": "change",
+      "definition": "A change is when something becomes different.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/change"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L027",
+    "group": "locked"
+  },
+  {
+    "sentence": "Check whether the train leaves on time.",
+    "word": "check",
+    "lemma": "check",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "查明",
+      "核对",
+      "查",
+      "确认"
+    ],
+    "rejected": [
+      "支票",
+      "账单"
+    ],
+    "expectedAmbiguity": false,
+    "family": "check",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-check__2.32.10..",
+      "sourceHeadword": "check",
+      "definition": "find out, learn, or determine with certainty, usually by making an inquiry or other effort",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L028",
+    "group": "locked"
+  },
+  {
+    "sentence": "Could you please pay in cash instead of checks?",
+    "word": "checks",
+    "lemma": "check",
+    "pos": "noun",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "支票"
+    ],
+    "rejected": [
+      "餐费",
+      "账单"
+    ],
+    "expectedAmbiguity": false,
+    "family": "check",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:check:noun:0",
+      "sourceHeadword": "check",
+      "definition": "A check is a piece of paper that gives someone else the right to receive some money from your bank account. (Other spelling: cheque)",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/check"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L029",
+    "group": "locked"
+  },
+  {
+    "sentence": "check the time of the class.",
+    "word": "check",
+    "lemma": "check",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "核对",
+      "查",
+      "检查",
+      "确认"
+    ],
+    "rejected": [
+      "支票",
+      "账单"
+    ],
+    "expectedAmbiguity": false,
+    "family": "check",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-check__2.41.04..",
+      "sourceHeadword": "check",
+      "definition": "make an examination or investigation",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L030",
+    "group": "locked"
+  },
+  {
+    "sentence": "he asked the waiter for the check.",
+    "word": "check",
+    "lemma": "check",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "账单"
+    ],
+    "rejected": [
+      "检查",
+      "支票"
+    ],
+    "expectedAmbiguity": false,
+    "family": "check",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-check__1.10.00..",
+      "sourceHeadword": "check",
+      "definition": "the bill in a restaurant",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L031",
+    "group": "locked"
+  },
+  {
+    "sentence": "Above her, the black sky cleared, until she could see the thousands of stars all across it.",
+    "word": "cleared",
+    "lemma": "clear",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "放晴",
+      "转晴",
+      "变晴",
+      "晴朗"
+    ],
+    "rejected": [
+      "清除",
+      "批准"
+    ],
+    "expectedAmbiguity": false,
+    "family": "clear",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:clear:verb:1",
+      "sourceHeadword": "clear",
+      "definition": "If something clears, it becomes clear.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/clear"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L032",
+    "group": "locked"
+  },
+  {
+    "sentence": "Clear up the question of who is at fault.",
+    "word": "clear",
+    "lemma": "clear",
+    "pos": "verb",
+    "category": "collocation",
+    "origin": "licensed-example",
+    "acceptable": [
+      "澄清",
+      "弄清楚",
+      "弄清",
+      "说明"
+    ],
+    "rejected": [
+      "清空",
+      "扫除"
+    ],
+    "expectedAmbiguity": false,
+    "family": "clear",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-clear__2.31.00..",
+      "sourceHeadword": "clear",
+      "definition": "make free from confusion or ambiguity; make clear",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L033",
+    "group": "locked"
+  },
+  {
+    "sentence": "The water wasn't clear enough to see the bottom.",
+    "word": "clear",
+    "lemma": "clear",
+    "pos": "adj",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "清澈",
+      "透明"
+    ],
+    "rejected": [
+      "讲清楚",
+      "明白"
+    ],
+    "expectedAmbiguity": false,
+    "family": "clear",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:clear:adj:5",
+      "sourceHeadword": "clear",
+      "definition": "If something is clear, people can see through it.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/clear"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L034",
+    "group": "locked"
+  },
+  {
+    "sentence": "investigation showed that he was in the clear.",
+    "word": "clear",
+    "lemma": "clear",
+    "pos": "noun",
+    "category": "collocation",
+    "origin": "licensed-example",
+    "acceptable": [
+      "无嫌疑",
+      "嫌疑解除",
+      "清白",
+      "脱离嫌疑"
+    ],
+    "rejected": [
+      "晴朗",
+      "透明"
+    ],
+    "expectedAmbiguity": false,
+    "family": "clear",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-clear__1.26.00..",
+      "sourceHeadword": "clear",
+      "definition": "the state of being free of suspicion",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L035",
+    "group": "locked"
+  },
+  {
+    "sentence": "A person can buy coated frying pans, which are much easier to wash up than normal ones.",
+    "word": "coated",
+    "lemma": "coat",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "涂层",
+      "覆层",
+      "涂",
+      "覆"
+    ],
+    "rejected": [
+      "外套",
+      "大衣"
+    ],
+    "expectedAmbiguity": false,
+    "family": "coat",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:coat:verb:0",
+      "sourceHeadword": "coat",
+      "definition": "To cover with a coat (2) of some material",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/coat"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L036",
+    "group": "locked"
+  },
+  {
+    "sentence": "He applied a thin coat of paint to the wood.",
+    "word": "coat",
+    "lemma": "coat",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "一层",
+      "涂层"
+    ],
+    "rejected": [
+      "外套",
+      "皮衣"
+    ],
+    "expectedAmbiguity": false,
+    "family": "coat",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:coat:noun:1",
+      "sourceHeadword": "coat",
+      "definition": "A covering of material, such as paint.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/coat"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L037",
+    "group": "locked"
+  },
+  {
+    "sentence": "The woman wore a fur coat.",
+    "word": "coat",
+    "lemma": "coat",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "外套",
+      "大衣",
+      "皮衣"
+    ],
+    "rejected": [
+      "涂层",
+      "覆盖"
+    ],
+    "expectedAmbiguity": false,
+    "family": "coat",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:coat:noun:0",
+      "sourceHeadword": "coat",
+      "definition": "An outer piece of clothing that covers the upper part of the body and the arms.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/coat"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L038",
+    "group": "locked"
+  },
+  {
+    "sentence": "Count the cash in the drawer twice just to cover yourself.",
+    "word": "cover",
+    "lemma": "cover",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "保护",
+      "自保",
+      "留后路",
+      "免责"
+    ],
+    "rejected": [
+      "被子",
+      "盖子"
+    ],
+    "expectedAmbiguity": false,
+    "family": "cover",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-cover__2.41.01..",
+      "sourceHeadword": "cover",
+      "definition": "to take an action to protect against future problems",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L039",
+    "group": "locked"
+  },
+  {
+    "sentence": "Remember to cover the pot with a lid while you're cooking something.",
+    "word": "cover",
+    "lemma": "cover",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "盖住",
+      "盖上",
+      "覆盖",
+      "盖"
+    ],
+    "rejected": [
+      "保障",
+      "报道"
+    ],
+    "expectedAmbiguity": false,
+    "family": "cover",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:cover:verb:0",
+      "sourceHeadword": "cover",
+      "definition": "Something that is covering another thing is on top of (or over) the other thing in a way that stops people from seeing it.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/cover"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L040",
+    "group": "locked"
+  },
+  {
+    "sentence": "put the cover back on the kettle.",
+    "word": "cover",
+    "lemma": "cover",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "盖"
+    ],
+    "rejected": [
+      "报道",
+      "灌木"
+    ],
+    "expectedAmbiguity": false,
+    "family": "cover",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-cover__1.06.03..",
+      "sourceHeadword": "cover",
+      "definition": "covering for a hole (especially a hole in the top of a container)",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L041",
+    "group": "locked"
+  },
+  {
+    "sentence": "the fox was flushed from its cover.",
+    "word": "cover",
+    "lemma": "cover",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "掩蔽物",
+      "遮蔽处",
+      "藏身处"
+    ],
+    "rejected": [
+      "壶盖",
+      "报道"
+    ],
+    "expectedAmbiguity": false,
+    "family": "cover",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-cover__1.17.00..",
+      "sourceHeadword": "cover",
+      "definition": "a natural object that covers or envelops",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L042",
+    "group": "locked"
+  },
+  {
+    "sentence": "Don't cross me. Make sure to agree with me.",
+    "word": "cross",
+    "lemma": "cross",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "惹",
+      "招惹",
+      "得罪"
+    ],
+    "rejected": [
+      "穿过",
+      "横渡"
+    ],
+    "expectedAmbiguity": false,
+    "family": "cross",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:cross:verb:2",
+      "sourceHeadword": "cross",
+      "definition": "If you cross someone, you do something that the person does not like.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/cross"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L043",
+    "group": "locked"
+  },
+  {
+    "sentence": "Jill spoke to me rudely because she was cross.",
+    "word": "cross",
+    "lemma": "cross",
+    "pos": "adj",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "生气",
+      "恼火",
+      "不高兴",
+      "愤怒"
+    ],
+    "rejected": [
+      "十字架",
+      "穿过"
+    ],
+    "expectedAmbiguity": false,
+    "family": "cross",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:cross:adj:0",
+      "sourceHeadword": "cross",
+      "definition": "Someone who is cross is angry or annoyed.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/cross"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L044",
+    "group": "locked"
+  },
+  {
+    "sentence": "a mule is a cross between a horse and a donkey.",
+    "word": "cross",
+    "lemma": "cross",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "杂交",
+      "混种"
+    ],
+    "rejected": [
+      "十字架",
+      "愤怒"
+    ],
+    "expectedAmbiguity": false,
+    "family": "cross",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-cross__1.05.00..",
+      "sourceHeadword": "cross",
+      "definition": "(genetics) an organism that is the offspring of genetically dissimilar parents or stock; especially offspring produced by breeding plants or animals of different varieties or breeds or species",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L045",
+    "group": "locked"
+  },
+  {
+    "sentence": "dot your i's and cross your t's!",
+    "word": "cross",
+    "lemma": "cross",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "画横线",
+      "划",
+      "横划"
+    ],
+    "rejected": [
+      "惹恼",
+      "十字架"
+    ],
+    "expectedAmbiguity": false,
+    "family": "cross",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-cross__2.36.09..",
+      "sourceHeadword": "cross",
+      "definition": "trace a line through or across",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L046",
+    "group": "locked"
+  },
+  {
+    "sentence": "Ben cut the text from the Word document and pasted it into another.",
+    "word": "cut",
+    "lemma": "cut",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "剪切",
+      "剪下",
+      "删剪"
+    ],
+    "rejected": [
+      "受伤",
+      "折扣"
+    ],
+    "expectedAmbiguity": false,
+    "family": "cut",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:cut:verb:4",
+      "sourceHeadword": "cut",
+      "definition": "If you remove something to put it somewhere else, you cut it.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/cut"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L047",
+    "group": "locked"
+  },
+  {
+    "sentence": "There was a cut in prices.",
+    "word": "cut",
+    "lemma": "cut",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "降低",
+      "削减",
+      "减少",
+      "降价"
+    ],
+    "rejected": [
+      "伤口",
+      "剪辑"
+    ],
+    "expectedAmbiguity": false,
+    "family": "cut",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:cut:noun:1",
+      "sourceHeadword": "cut",
+      "definition": "A reduction; lessening.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/cut"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L048",
+    "group": "locked"
+  },
+  {
+    "sentence": "the barber gave him a good cut.",
+    "word": "cut",
+    "lemma": "cut",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "剪发",
+      "理发",
+      "剪"
+    ],
+    "rejected": [
+      "降价",
+      "伤口"
+    ],
+    "expectedAmbiguity": false,
+    "family": "cut",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-cut__1.04.00..",
+      "sourceHeadword": "cut",
+      "definition": "the act of shortening something by chopping off the ends",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L049",
+    "group": "locked"
+  },
+  {
+    "sentence": "I was drafted when I was 20 and spent two years fighting in France.",
+    "word": "drafted",
+    "lemma": "draft",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "征召",
+      "征入伍",
+      "征兵"
+    ],
+    "rejected": [
+      "起草",
+      "气流"
+    ],
+    "expectedAmbiguity": false,
+    "family": "draft",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:draft:verb:1",
+      "sourceHeadword": "draft",
+      "definition": "If a state drafts someone, it chooses them to be in the military.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/draft"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L050",
+    "group": "locked"
+  },
+  {
+    "sentence": "Many Americans moved to Canada to avoid the draft during the war.",
+    "word": "draft",
+    "lemma": "draft",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "征兵",
+      "征召",
+      "兵役"
+    ],
+    "rejected": [
+      "草稿",
+      "通风"
+    ],
+    "expectedAmbiguity": false,
+    "family": "draft",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:draft:noun:1",
+      "sourceHeadword": "draft",
+      "definition": "A draft is when the military or a sport team chooses its members.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/draft"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L051",
+    "group": "locked"
+  },
+  {
+    "sentence": "They described the draft in the minutes.",
+    "word": "draft",
+    "lemma": "draft",
+    "pos": "",
+    "category": "ambiguity",
+    "origin": "authored",
+    "acceptable": [],
+    "rejected": [],
+    "expectedAmbiguity": true,
+    "family": "draft",
+    "status": "UNVERIFIED",
+    "scored": false,
+    "evidence": null,
+    "verification": "not-scored",
+    "id": "AF3-L052",
+    "group": "locked"
+  },
+  {
+    "sentence": "You should have the contract drafted by a lawyer.",
+    "word": "drafted",
+    "lemma": "draft",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "起草",
+      "草拟",
+      "拟定"
+    ],
+    "rejected": [
+      "征兵",
+      "穿堂风"
+    ],
+    "expectedAmbiguity": false,
+    "family": "draft",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:draft:verb:0",
+      "sourceHeadword": "draft",
+      "definition": "If you draft a letter, memo, agreement, etc., you write one that has been or may be edited.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/draft"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L053",
+    "group": "locked"
+  },
+  {
+    "sentence": "She drew a beautiful picture of the sky on a bright white piece of paper.",
+    "word": "drew",
+    "lemma": "draw",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "画",
+      "绘"
+    ],
+    "rejected": [
+      "吸引",
+      "平局"
+    ],
+    "expectedAmbiguity": false,
+    "family": "draw",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:draw:verb:0",
+      "sourceHeadword": "draw",
+      "definition": "When you draw, you use a pencil, pen, crayon, etc. to make a picture.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/draw"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L054",
+    "group": "locked"
+  },
+  {
+    "sentence": "he got a pair of kings in the draw.",
+    "word": "draw",
+    "lemma": "draw",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "抽牌",
+      "摸牌",
+      "抽取"
+    ],
+    "rejected": [
+      "平局",
+      "图画"
+    ],
+    "expectedAmbiguity": false,
+    "family": "draw",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-draw__1.06.00..",
+      "sourceHeadword": "draw",
+      "definition": "a playing card or cards dealt or taken from the pack",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L055",
+    "group": "locked"
+  },
+  {
+    "sentence": "the game ended in a draw.",
+    "word": "draw",
+    "lemma": "draw",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "平局",
+      "打平",
+      "平手"
+    ],
+    "rejected": [
+      "图画",
+      "抽签"
+    ],
+    "expectedAmbiguity": false,
+    "family": "draw",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-draw__1.11.00..",
+      "sourceHeadword": "draw",
+      "definition": "the finish of a contest in which the score is tied and the winner is undecided",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L056",
+    "group": "locked"
+  },
+  {
+    "sentence": "I just need to dress and then we can go.",
+    "word": "dress",
+    "lemma": "dress",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "穿衣",
+      "穿衣服",
+      "穿好"
+    ],
+    "rejected": [
+      "连衣裙",
+      "修剪"
+    ],
+    "expectedAmbiguity": false,
+    "family": "dress",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:dress:verb:1",
+      "sourceHeadword": "dress",
+      "definition": "To put clothes on yourself.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/dress"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L057",
+    "group": "locked"
+  },
+  {
+    "sentence": "dress the plants in the garden.",
+    "word": "dress",
+    "lemma": "dress",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "修剪",
+      "整枝",
+      "整理"
+    ],
+    "rejected": [
+      "穿衣",
+      "连衣裙"
+    ],
+    "expectedAmbiguity": false,
+    "family": "dress",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-dress__2.35.03..",
+      "sourceHeadword": "dress",
+      "definition": "cultivate, tend, and cut back the growth of",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L058",
+    "group": "locked"
+  },
+  {
+    "sentence": "She went to the store for a manicure, which involves filing and polishing the nails.",
+    "word": "filing",
+    "lemma": "file",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "锉",
+      "磨",
+      "打磨",
+      "修整"
+    ],
+    "rejected": [
+      "归档",
+      "提交"
+    ],
+    "expectedAmbiguity": false,
+    "family": "file",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:file:verb:4",
+      "sourceHeadword": "file",
+      "definition": "If you file something, you rub it with a file to make it smooth.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/file"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L059",
+    "group": "locked"
+  },
+  {
+    "sentence": "The letter should be in the file on the Herzog problem.",
+    "word": "file",
+    "lemma": "file",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "档案",
+      "文件"
+    ],
+    "rejected": [
+      "锉刀",
+      "提交"
+    ],
+    "expectedAmbiguity": false,
+    "family": "file",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:file:noun:0",
+      "sourceHeadword": "file",
+      "definition": "A file is a set of papers or records on a specific issue, person, etc.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/file"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L060",
+    "group": "locked"
+  },
+  {
+    "sentence": "What time did you file that story about the car crash?",
+    "word": "file",
+    "lemma": "file",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "提交",
+      "交稿",
+      "递交"
+    ],
+    "rejected": [
+      "打磨",
+      "档案"
+    ],
+    "expectedAmbiguity": false,
+    "family": "file",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:file:verb:1",
+      "sourceHeadword": "file",
+      "definition": "If you file a report or a story, you submit it to your employer or editor.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/file"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L061",
+    "group": "locked"
+  },
+  {
+    "sentence": "He got fired from his job.",
+    "word": "fired",
+    "lemma": "fire",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "解雇",
+      "开除",
+      "辞退"
+    ],
+    "rejected": [
+      "火灾",
+      "起火"
+    ],
+    "expectedAmbiguity": false,
+    "family": "fire",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:fire:verb:0",
+      "sourceHeadword": "fire",
+      "definition": "If an employee is fired, their employment is ended because of something they did.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/fire"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L062",
+    "group": "locked"
+  },
+  {
+    "sentence": "they lost everything in the fire.",
+    "word": "fire",
+    "lemma": "fire",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "火灾",
+      "火"
+    ],
+    "rejected": [
+      "解雇",
+      "射击"
+    ],
+    "expectedAmbiguity": false,
+    "family": "fire",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-fire__1.11.00..",
+      "sourceHeadword": "fire",
+      "definition": "the event of something burning (often destructive)",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L063",
+    "group": "locked"
+  },
+  {
+    "sentence": "John & John is a law firm.",
+    "word": "firm",
+    "lemma": "firm",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "公司",
+      "事务所",
+      "商行"
+    ],
+    "rejected": [
+      "牢固",
+      "坚硬"
+    ],
+    "expectedAmbiguity": false,
+    "family": "firm",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:firm:noun:0",
+      "sourceHeadword": "firm",
+      "definition": "A firm is a group of people who work together as a business.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/firm"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L064",
+    "group": "locked"
+  },
+  {
+    "sentence": "the post was still firm after being hit by the car.",
+    "word": "firm",
+    "lemma": "firm",
+    "pos": "adj",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "牢固",
+      "稳固",
+      "稳",
+      "坚固"
+    ],
+    "rejected": [
+      "公司",
+      "坚持"
+    ],
+    "expectedAmbiguity": false,
+    "family": "firm",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-firm__5.00.00.fixed.00",
+      "sourceHeadword": "firm",
+      "definition": "securely fixed in place",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L065",
+    "group": "locked"
+  },
+  {
+    "sentence": "He hit the man in a fit of rage.",
+    "word": "fit",
+    "lemma": "fit",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "发作",
+      "突发",
+      "一阵"
+    ],
+    "rejected": [
+      "适合",
+      "健康"
+    ],
+    "expectedAmbiguity": false,
+    "family": "fit",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:fit:noun:0",
+      "sourceHeadword": "fit",
+      "definition": "When you have a fit, you have a sudden emotion.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/fit"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L066",
+    "group": "locked"
+  },
+  {
+    "sentence": "The man had a fit of epilepsy.",
+    "word": "fit",
+    "lemma": "fit",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "发作",
+      "痉挛"
+    ],
+    "rejected": [
+      "适合",
+      "合身"
+    ],
+    "expectedAmbiguity": false,
+    "family": "fit",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:fit:noun:1",
+      "sourceHeadword": "fit",
+      "definition": "If you have a fit, your body moves very quickly without your control.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/fit"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L067",
+    "group": "locked"
+  },
+  {
+    "sentence": "This piece won't fit into the puzzle.",
+    "word": "fit",
+    "lemma": "fit",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "合适",
+      "合",
+      "装入",
+      "塞进"
+    ],
+    "rejected": [
+      "发作",
+      "健康"
+    ],
+    "expectedAmbiguity": false,
+    "family": "fit",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-fit__2.42.02..",
+      "sourceHeadword": "fit",
+      "definition": "be the right size or shape; fit correctly or as desired",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L068",
+    "group": "locked"
+  },
+  {
+    "sentence": "keeps fit with diet and exercise.",
+    "word": "fit",
+    "lemma": "fit",
+    "pos": "adj",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "健康",
+      "健壮",
+      "健身"
+    ],
+    "rejected": [
+      "暴怒",
+      "适合"
+    ],
+    "expectedAmbiguity": false,
+    "family": "fit",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-fit__3.00.01..",
+      "sourceHeadword": "fit",
+      "definition": "physically and mentally sound or healthy",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L069",
+    "group": "locked"
+  },
+  {
+    "sentence": "The river flows gently to the sea.",
+    "word": "flows",
+    "lemma": "flow",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "流",
+      "流淌"
+    ],
+    "rejected": [
+      "平坦",
+      "流量"
+    ],
+    "expectedAmbiguity": false,
+    "family": "flow",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:flow:verb:0",
+      "sourceHeadword": "flow",
+      "definition": "If something flows, it moves in a smooth and regular way.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/flow"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L070",
+    "group": "locked"
+  },
+  {
+    "sentence": "the museum had planned carefully for the flow of visitors.",
+    "word": "flow",
+    "lemma": "flow",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "人流",
+      "流动",
+      "流量"
+    ],
+    "rejected": [
+      "径流",
+      "河流"
+    ],
+    "expectedAmbiguity": false,
+    "family": "flow",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-flow__1.26.00..",
+      "sourceHeadword": "flow",
+      "definition": "something that resembles a flowing stream in moving continuously",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L071",
+    "group": "locked"
+  },
+  {
+    "sentence": "Fold the egg whites into the batter.",
+    "word": "fold",
+    "lemma": "fold",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "拌入",
+      "翻拌",
+      "轻轻拌",
+      "搅拌"
+    ],
+    "rejected": [
+      "折叠",
+      "合上"
+    ],
+    "expectedAmbiguity": false,
+    "family": "fold",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:fold:verb:2",
+      "sourceHeadword": "fold",
+      "definition": "If you fold on ingredient into another, you stir it gently and carefully with a folding action.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/fold"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L072",
+    "group": "locked"
+  },
+  {
+    "sentence": "May I borrow that ruler for a moment?",
+    "word": "may",
+    "lemma": "may",
+    "pos": "verb",
+    "category": "modal",
+    "origin": "authored",
+    "acceptable": [
+      "可以",
+      "许可",
+      "允许"
+    ],
+    "rejected": [
+      "五月"
+    ],
+    "expectedAmbiguity": false,
+    "family": "may",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:may:verb:0",
+      "sourceHeadword": "may",
+      "definition": "To be allowed to; to have permission to do something",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/may"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L073",
+    "group": "locked"
+  },
+  {
+    "sentence": "Might the invoice already be in your spam folder?",
+    "word": "might",
+    "lemma": "might",
+    "pos": "verb",
+    "category": "modal",
+    "origin": "authored",
+    "acceptable": [
+      "可能",
+      "也许",
+      "或许"
+    ],
+    "rejected": [
+      "力量",
+      "威力"
+    ],
+    "expectedAmbiguity": false,
+    "family": "may",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:might:verb:1",
+      "sourceHeadword": "might",
+      "definition": "Used to show possible actions. If I weren't getting myself born for my birthday, I might see numerous of them celebrating the other day earlier.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/might"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L074",
+    "group": "locked"
+  },
+  {
+    "sentence": "The numbers may change after the recount.",
+    "word": "may",
+    "lemma": "may",
+    "pos": "verb",
+    "category": "modal",
+    "origin": "authored",
+    "acceptable": [
+      "可能",
+      "也许",
+      "或许"
+    ],
+    "rejected": [
+      "五月"
+    ],
+    "expectedAmbiguity": false,
+    "family": "may",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:may:verb:1",
+      "sourceHeadword": "may",
+      "definition": "If you say something may happen or may be true, you mean there is a chance that it is true.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/may"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L075",
+    "group": "locked"
+  },
+  {
+    "sentence": "The repairs might take longer than we expected.",
+    "word": "might",
+    "lemma": "might",
+    "pos": "verb",
+    "category": "modal",
+    "origin": "authored",
+    "acceptable": [
+      "可能",
+      "也许",
+      "或许"
+    ],
+    "rejected": [
+      "力量",
+      "威力"
+    ],
+    "expectedAmbiguity": false,
+    "family": "may",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:might:verb:1",
+      "sourceHeadword": "might",
+      "definition": "Used to show possible actions. If I weren't getting myself born for my birthday, I might see numerous of them celebrating the other day earlier.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/might"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L076",
+    "group": "locked"
+  },
+  {
+    "sentence": "The light is still on, so someone must be in the workshop.",
+    "word": "must",
+    "lemma": "must",
+    "pos": "verb",
+    "category": "modal",
+    "origin": "authored",
+    "acceptable": [
+      "一定",
+      "肯定",
+      "准是"
+    ],
+    "rejected": [
+      "必须",
+      "义务"
+    ],
+    "expectedAmbiguity": false,
+    "family": "must",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:must:verb:1",
+      "sourceHeadword": "must",
+      "definition": "If you say something must be true, you say you have come to believe that it is true.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/must"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L077",
+    "group": "locked"
+  },
+  {
+    "sentence": "You must sign the register before you leave the lab.",
+    "word": "must",
+    "lemma": "must",
+    "pos": "verb",
+    "category": "modal",
+    "origin": "authored",
+    "acceptable": [
+      "必须",
+      "务必",
+      "非得",
+      "得"
+    ],
+    "rejected": [
+      "一定是"
+    ],
+    "expectedAmbiguity": false,
+    "family": "must",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:must:verb:0",
+      "sourceHeadword": "must",
+      "definition": "Must is usually used to tell someone they have no choice about doing something because it is important or because of a rule or law.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/must"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L078",
+    "group": "locked"
+  },
+  {
+    "sentence": "The receipt was written in Polish.",
+    "word": "Polish",
+    "lemma": "polish",
+    "pos": "",
+    "category": "proper",
+    "origin": "authored",
+    "acceptable": [],
+    "rejected": [],
+    "expectedAmbiguity": false,
+    "family": "polish",
+    "status": "UNVERIFIED",
+    "scored": false,
+    "evidence": null,
+    "verification": "not-scored",
+    "id": "AF3-L079",
+    "group": "locked"
+  },
+  {
+    "sentence": "I have worked here long enough I should get a raise.",
+    "word": "raise",
+    "lemma": "raise",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "加薪",
+      "涨工资"
+    ],
+    "rejected": [
+      "举起"
+    ],
+    "expectedAmbiguity": false,
+    "family": "raise",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:raise:noun:0",
+      "sourceHeadword": "raise",
+      "definition": "A raise is an increase in pay at work.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/raise"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L080",
+    "group": "locked"
+  },
+  {
+    "sentence": "Why did you have to raise the issue of abortion?",
+    "word": "raise",
+    "lemma": "raise",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "提起",
+      "提出"
+    ],
+    "rejected": [
+      "举起"
+    ],
+    "expectedAmbiguity": false,
+    "family": "raise",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:raise:verb:4",
+      "sourceHeadword": "raise",
+      "definition": "If you raise an idea you start talking about it.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/raise"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L081",
+    "group": "locked"
+  },
+  {
+    "sentence": "He rested his foot on the stair.",
+    "word": "rested",
+    "lemma": "rest",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "搁",
+      "放"
+    ],
+    "rejected": [
+      "休息"
+    ],
+    "expectedAmbiguity": false,
+    "family": "rest",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:rest:verb:2",
+      "sourceHeadword": "rest",
+      "definition": "To place something in a place.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/rest"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L082",
+    "group": "locked"
+  },
+  {
+    "sentence": "I will take the rest of the money.",
+    "word": "rest",
+    "lemma": "rest",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "剩余",
+      "其余",
+      "剩下"
+    ],
+    "rejected": [
+      "休息"
+    ],
+    "expectedAmbiguity": false,
+    "family": "rest",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:rest:noun:2",
+      "sourceHeadword": "rest",
+      "definition": "Remainder, what is left.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/rest"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L083",
+    "group": "locked"
+  },
+  {
+    "sentence": "It was a long ride from Canada to Mexico.",
+    "word": "ride",
+    "lemma": "ride",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "行程",
+      "旅程",
+      "车程",
+      "骑行"
+    ],
+    "rejected": [
+      "乘坐着"
+    ],
+    "expectedAmbiguity": false,
+    "family": "ride",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:ride:noun:0",
+      "sourceHeadword": "ride",
+      "definition": "A ride is a journey you take by riding.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/ride"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L084",
+    "group": "locked"
+  },
+  {
+    "sentence": "She pointed out the right during the meeting.",
+    "word": "right",
+    "lemma": "right",
+    "pos": "",
+    "category": "ambiguity",
+    "origin": "authored",
+    "acceptable": [],
+    "rejected": [],
+    "expectedAmbiguity": true,
+    "family": "right",
+    "status": "UNVERIFIED",
+    "scored": false,
+    "evidence": null,
+    "verification": "not-scored",
+    "id": "AF3-L085",
+    "group": "locked"
+  },
+  {
+    "sentence": "The ring of the phone woke me up.",
+    "word": "ring",
+    "lemma": "ring",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "铃声",
+      "响声"
+    ],
+    "rejected": [
+      "戒指"
+    ],
+    "expectedAmbiguity": false,
+    "family": "ring",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:ring:noun:3",
+      "sourceHeadword": "ring",
+      "definition": "A high sound, especially of a telephone.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/ring"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L086",
+    "group": "locked"
+  },
+  {
+    "sentence": "The students sat in a ring.",
+    "word": "ring",
+    "lemma": "ring",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "圆圈",
+      "环形",
+      "一圈"
+    ],
+    "rejected": [
+      "铃声"
+    ],
+    "expectedAmbiguity": false,
+    "family": "ring",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:ring:noun:0",
+      "sourceHeadword": "ring",
+      "definition": "A circle.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/ring"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L087",
+    "group": "locked"
+  },
+  {
+    "sentence": "The boat rocked in the strong wind.",
+    "word": "rocked",
+    "lemma": "rock",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "晃",
+      "摆动"
+    ],
+    "rejected": [
+      "岩石"
+    ],
+    "expectedAmbiguity": false,
+    "family": "rock",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:rock:verb:0",
+      "sourceHeadword": "rock",
+      "definition": "To shake back and forth.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/rock"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L088",
+    "group": "locked"
+  },
+  {
+    "sentence": "he was her rock during the crisis.",
+    "word": "rock",
+    "lemma": "rock",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "依靠",
+      "支柱"
+    ],
+    "rejected": [
+      "岩石",
+      "摇滚"
+    ],
+    "expectedAmbiguity": false,
+    "family": "rock",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-rock__1.18.00..",
+      "sourceHeadword": "rock",
+      "definition": "(figurative) someone who is strong and stable and dependable",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L089",
+    "group": "locked"
+  },
+  {
+    "sentence": "I need room to be able to move my arms and not touch people.",
+    "word": "room",
+    "lemma": "room",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "空间",
+      "余地",
+      "地方"
+    ],
+    "rejected": [
+      "房间"
+    ],
+    "expectedAmbiguity": false,
+    "family": "room",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:room:noun:1",
+      "sourceHeadword": "room",
+      "definition": "Room can mean some space; a place with nothing, only air.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/room"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L090",
+    "group": "locked"
+  },
+  {
+    "sentence": "I roomed with Ryan all four years of college.",
+    "word": "roomed",
+    "lemma": "room",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "同住",
+      "合住",
+      "一起住"
+    ],
+    "rejected": [
+      "打扫"
+    ],
+    "expectedAmbiguity": false,
+    "family": "room",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:room:verb:0",
+      "sourceHeadword": "room",
+      "definition": "To live in or share a room.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/room"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L091",
+    "group": "locked"
+  },
+  {
+    "sentence": "It was Agassi's turn to serve.",
+    "word": "serve",
+    "lemma": "serve",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "发球",
+      "开球"
+    ],
+    "rejected": [
+      "服侍"
+    ],
+    "expectedAmbiguity": false,
+    "family": "serve",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-serve__2.33.01..",
+      "sourceHeadword": "serve",
+      "definition": "put the ball into play",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L092",
+    "group": "locked"
+  },
+  {
+    "sentence": "We serve meals for the homeless.",
+    "word": "serve",
+    "lemma": "serve",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "供应",
+      "提供",
+      "端"
+    ],
+    "rejected": [
+      "发球"
+    ],
+    "expectedAmbiguity": false,
+    "family": "serve",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-serve__2.34.00..",
+      "sourceHeadword": "serve",
+      "definition": "provide (usually but not necessarily food)",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L093",
+    "group": "locked"
+  },
+  {
+    "sentence": "I'm working the night shift this week.",
+    "word": "shift",
+    "lemma": "shift",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "夜班",
+      "班次",
+      "轮班"
+    ],
+    "rejected": [
+      "移动"
+    ],
+    "expectedAmbiguity": false,
+    "family": "shift",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:shift:noun:1",
+      "sourceHeadword": "shift",
+      "definition": "A shift is the time that workers start and finish work.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/shift"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L094",
+    "group": "locked"
+  },
+  {
+    "sentence": "he gave it his best shot.",
+    "word": "shot",
+    "lemma": "shot",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "尝试",
+      "试试",
+      "努力",
+      "试一试"
+    ],
+    "rejected": [
+      "射击"
+    ],
+    "expectedAmbiguity": false,
+    "family": "shot",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-shot__1.04.04..",
+      "sourceHeadword": "shot",
+      "definition": "informal words for any attempt or effort",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L095",
+    "group": "locked"
+  },
+  {
+    "sentence": "I don't know how to sign, so I could not communicate with my deaf cousin.",
+    "word": "sign",
+    "lemma": "sign",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "手语"
+    ],
+    "rejected": [
+      "签名"
+    ],
+    "expectedAmbiguity": false,
+    "family": "sign",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-sign__2.32.04..",
+      "sourceHeadword": "sign",
+      "definition": "communicate in sign language",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L096",
+    "group": "locked"
+  },
+  {
+    "sentence": "I saw a stop sign, so I stopped the car.",
+    "word": "sign",
+    "lemma": "sign",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "标志",
+      "标牌",
+      "招牌"
+    ],
+    "rejected": [
+      "签署"
+    ],
+    "expectedAmbiguity": false,
+    "family": "sign",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:sign:noun:0",
+      "sourceHeadword": "sign",
+      "definition": "A flat thing with a few words or pictures on it to tell people something.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/sign"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L097",
+    "group": "locked"
+  },
+  {
+    "sentence": "They signed a contract saying exactly who would do the work and how much money they would be paid.",
+    "word": "signed",
+    "lemma": "sign",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "签署",
+      "签字",
+      "签名"
+    ],
+    "rejected": [
+      "手语"
+    ],
+    "expectedAmbiguity": false,
+    "family": "sign",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:sign:verb:0",
+      "sourceHeadword": "sign",
+      "definition": "When someone signs a piece of paper, they write their signature on it.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/sign"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L098",
+    "group": "locked"
+  },
+  {
+    "sentence": "My foot slipped when I stepped on some ice, and I almost fell.",
+    "word": "slipped",
+    "lemma": "slip",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "滑倒",
+      "滑"
+    ],
+    "rejected": [
+      "纸片"
+    ],
+    "expectedAmbiguity": false,
+    "family": "slip",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:slip:verb:1",
+      "sourceHeadword": "slip",
+      "definition": "When someone or something moves without wanting to move, we say it slips.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/slip"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L099",
+    "group": "locked"
+  },
+  {
+    "sentence": "he has a sound understanding of the law.",
+    "word": "sound",
+    "lemma": "sound",
+    "pos": "adj",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "扎实",
+      "透彻",
+      "全面",
+      "可靠",
+      "充分"
+    ],
+    "rejected": [
+      "声音"
+    ],
+    "expectedAmbiguity": false,
+    "family": "sound",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-sound__5.00.00.complete.00",
+      "sourceHeadword": "sound",
+      "definition": "complete; thorough",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L100",
+    "group": "locked"
+  },
+  {
+    "sentence": "the main body of the sound ran parallel to the coast.",
+    "word": "sound",
+    "lemma": "sound",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "海湾",
+      "海峡"
+    ],
+    "rejected": [
+      "声音"
+    ],
+    "expectedAmbiguity": false,
+    "family": "sound",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-sound__1.17.00..",
+      "sourceHeadword": "sound",
+      "definition": "a large ocean inlet or deep bay",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L101",
+    "group": "locked"
+  },
+  {
+    "sentence": "Looks like we're in for a spot of rain.",
+    "word": "spot",
+    "lemma": "spot",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "一点",
+      "少量"
+    ],
+    "rejected": [
+      "斑点"
+    ],
+    "expectedAmbiguity": false,
+    "family": "spot",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:spot:noun:5",
+      "sourceHeadword": "spot",
+      "definition": "A spot of something is a small amount of it.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/spot"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L102",
+    "group": "locked"
+  },
+  {
+    "sentence": "The clock was on the night stand next to the bed.",
+    "word": "stand",
+    "lemma": "stand",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "架",
+      "台"
+    ],
+    "rejected": [
+      "站立"
+    ],
+    "expectedAmbiguity": false,
+    "family": "stand",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:stand:noun:1",
+      "sourceHeadword": "stand",
+      "definition": "You put something on a stand to keep it off the ground or floor.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/stand"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L103",
+    "group": "locked"
+  },
+  {
+    "sentence": "the strike lasted more than a month before it was settled.",
+    "word": "strike",
+    "lemma": "strike",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "罢工"
+    ],
+    "rejected": [
+      "打击",
+      "撞击"
+    ],
+    "expectedAmbiguity": false,
+    "family": "strike",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-strike__1.04.00..",
+      "sourceHeadword": "strike",
+      "definition": "a group's refusal to work in protest against low pay or bad work conditions",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L104",
+    "group": "locked"
+  },
+  {
+    "sentence": "The road cleaner swept the roads clean.",
+    "word": "swept",
+    "lemma": "sweep",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "扫"
+    ],
+    "rejected": [
+      "套装"
+    ],
+    "expectedAmbiguity": false,
+    "family": "sweep",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:sweep:verb:0",
+      "sourceHeadword": "sweep",
+      "definition": "When you sweep the floor, you use the broom to clean it.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/sweep"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L105",
+    "group": "locked"
+  },
+  {
+    "sentence": "Where's the on/off switch on this printer?",
+    "word": "switch",
+    "lemma": "switch",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "开关"
+    ],
+    "rejected": [
+      "交换"
+    ],
+    "expectedAmbiguity": false,
+    "family": "switch",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:switch:noun:0",
+      "sourceHeadword": "switch",
+      "definition": "A switch is what you use to turn lights or other machines and equipment on and off.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/switch"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L106",
+    "group": "locked"
+  },
+  {
+    "sentence": "He took his muddy boots off before going inside.",
+    "word": "took",
+    "lemma": "take",
+    "pos": "verb",
+    "category": "collocation",
+    "origin": "authored",
+    "acceptable": [
+      "脱下",
+      "脱掉",
+      "脱"
+    ],
+    "rejected": [
+      "起飞"
+    ],
+    "expectedAmbiguity": false,
+    "family": "take",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-take_off__2.29.03..",
+      "sourceHeadword": "take off",
+      "definition": "remove clothes or shoes",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L107",
+    "group": "locked"
+  },
+  {
+    "sentence": "The plane cannot take off until the runway is clear.",
+    "word": "take",
+    "lemma": "take",
+    "pos": "verb",
+    "category": "collocation",
+    "origin": "authored",
+    "acceptable": [
+      "起飞"
+    ],
+    "rejected": [
+      "脱掉",
+      "请假"
+    ],
+    "expectedAmbiguity": false,
+    "family": "take",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-take_off__2.38.02..",
+      "sourceHeadword": "take off",
+      "definition": "depart from the ground",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L108",
+    "group": "locked"
+  },
+  {
+    "sentence": "Naples and Rome tied the game two all.",
+    "word": "tied",
+    "lemma": "tie",
+    "pos": "verb",
+    "category": "inflection",
+    "origin": "licensed-example",
+    "acceptable": [
+      "打平",
+      "平局",
+      "不分胜负"
+    ],
+    "rejected": [
+      "领带"
+    ],
+    "expectedAmbiguity": false,
+    "family": "tie",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:tie:verb:1",
+      "sourceHeadword": "tie",
+      "definition": "If two teams or players tie, they have the same score in a game.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/tie"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L109",
+    "group": "locked"
+  },
+  {
+    "sentence": "the British call a railroad tie a sleeper.",
+    "word": "tie",
+    "lemma": "tie",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "枕木"
+    ],
+    "rejected": [
+      "领带"
+    ],
+    "expectedAmbiguity": false,
+    "family": "tie",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-tie__1.06.03..",
+      "sourceHeadword": "tie",
+      "definition": "one of the cross braces that support the rails on a railway track",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L110",
+    "group": "locked"
+  },
+  {
+    "sentence": "The doctor couldn't treat my finger until he saw the X-ray.",
+    "word": "treat",
+    "lemma": "treat",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "治疗",
+      "医治"
+    ],
+    "rejected": [
+      "对待"
+    ],
+    "expectedAmbiguity": false,
+    "family": "treat",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:treat:verb:1",
+      "sourceHeadword": "treat",
+      "definition": "If you treat an illness or injury, you do things to make it better.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/treat"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L111",
+    "group": "locked"
+  },
+  {
+    "sentence": "he is the beneficiary of a generous trust set up by his father.",
+    "word": "trust",
+    "lemma": "trust",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "信托"
+    ],
+    "rejected": [
+      "信赖"
+    ],
+    "expectedAmbiguity": false,
+    "family": "trust",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-trust__1.21.03..",
+      "sourceHeadword": "trust",
+      "definition": "something (as property) held by one party (the trustee) for the benefit of another (the beneficiary)",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L112",
+    "group": "locked"
+  },
+  {
+    "sentence": "He is used to carrying two cameras.",
+    "word": "used",
+    "lemma": "use",
+    "pos": "adj",
+    "category": "modal",
+    "origin": "authored",
+    "acceptable": [
+      "习惯"
+    ],
+    "rejected": [
+      "以前常",
+      "过去常",
+      "被用来"
+    ],
+    "expectedAmbiguity": false,
+    "family": "use",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-used_to__3.00.03..",
+      "sourceHeadword": "used to",
+      "definition": "in the habit of or adapted to",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L113",
+    "group": "locked"
+  },
+  {
+    "sentence": "We used to meet on the station steps.",
+    "word": "used",
+    "lemma": "use",
+    "pos": "verb",
+    "category": "modal",
+    "origin": "authored",
+    "acceptable": [
+      "过去常",
+      "以前常",
+      "曾经",
+      "从前"
+    ],
+    "rejected": [
+      "习惯于",
+      "被用来"
+    ],
+    "expectedAmbiguity": false,
+    "family": "use",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:used to:phrase:0",
+      "sourceHeadword": "used to",
+      "definition": "If something used to happen, it happened often in the past, but it does not happen now.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/used_to"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L114",
+    "group": "locked"
+  },
+  {
+    "sentence": "This silly excuse won't wash in traffic court.",
+    "word": "wash",
+    "lemma": "wash",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "站不住脚",
+      "说不通",
+      "成立"
+    ],
+    "rejected": [
+      "洗涤"
+    ],
+    "expectedAmbiguity": false,
+    "family": "wash",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-wash__2.42.12..",
+      "sourceHeadword": "wash",
+      "definition": "admit to testing or proof",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L115",
+    "group": "locked"
+  },
+  {
+    "sentence": "There was no river nearby, so they dug a well to get water.",
+    "word": "well",
+    "lemma": "well",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "井"
+    ],
+    "rejected": [
+      "良好"
+    ],
+    "expectedAmbiguity": false,
+    "family": "well",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:well:noun:0",
+      "sourceHeadword": "well",
+      "definition": "A hole in the ground for getting water or oil.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/well"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L116",
+    "group": "locked"
+  },
+  {
+    "sentence": "If we had a van, we would move everything in one trip.",
+    "word": "would",
+    "lemma": "would",
+    "pos": "verb",
+    "category": "modal",
+    "origin": "authored",
+    "acceptable": [
+      "会",
+      "将"
+    ],
+    "rejected": [
+      "愿望"
+    ],
+    "expectedAmbiguity": false,
+    "family": "will",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:would:verb:3",
+      "sourceHeadword": "would",
+      "definition": "Would is used to talk about unreal, unlikely, or conditional situations.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/would"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L117",
+    "group": "locked"
+  },
+  {
+    "sentence": "When the nights got colder, he would read by the stove.",
+    "word": "would",
+    "lemma": "would",
+    "pos": "verb",
+    "category": "modal",
+    "origin": "authored",
+    "acceptable": [
+      "过去常",
+      "总会",
+      "常常",
+      "会"
+    ],
+    "rejected": [
+      "拒绝"
+    ],
+    "expectedAmbiguity": false,
+    "family": "will",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:would:verb:2",
+      "sourceHeadword": "would",
+      "definition": "Would is used to show that something happened regularly in the past but not now.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/would"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L118",
+    "group": "locked"
+  },
+  {
+    "sentence": "This old radio doesn't work anymore.",
+    "word": "work",
+    "lemma": "work",
+    "pos": "verb",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "运转",
+      "正常工作",
+      "运行"
+    ],
+    "rejected": [
+      "劳作"
+    ],
+    "expectedAmbiguity": false,
+    "family": "work",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "ewn",
+      "sourceSenseId": "oewn-work__2.35.02..",
+      "sourceHeadword": "work",
+      "definition": "perform as expected when applied",
+      "corpus": "Open English WordNet 2025",
+      "license": "CC-BY-4.0 and WordNet attribution",
+      "url": "https://github.com/globalwordnet/english-wordnet"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L119",
+    "group": "locked"
+  },
+  {
+    "sentence": "I had a chicken wrap for lunch.",
+    "word": "wrap",
+    "lemma": "wrap",
+    "pos": "noun",
+    "category": "polysemy",
+    "origin": "licensed-example",
+    "acceptable": [
+      "卷饼"
+    ],
+    "rejected": [
+      "包装"
+    ],
+    "expectedAmbiguity": false,
+    "family": "wrap",
+    "status": "CONFIRMED",
+    "scored": true,
+    "evidence": {
+      "source": "simple",
+      "sourceSenseId": "simple:wrap:noun:2",
+      "sourceHeadword": "wrap",
+      "definition": "A food wrapped in soft bread.",
+      "corpus": "Simple English Wiktionary 2026-10-02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://simple.wiktionary.org/wiki/wrap"
+    },
+    "verification": "developer-source-review",
+    "id": "AF3-L120",
+    "group": "locked"
+  }
+]

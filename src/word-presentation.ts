@@ -1,3 +1,4 @@
+import {contextPhrasePreference} from './context-phrase-preference';
 import {allowedGrammarLemma} from './grammar-lemma-links';
 import {reviewChineseMeaning,scopeReviewedChineseMeanings} from './chinese-meaning-review';
 import {sourceContextPreference,type TranslationProjection} from './source-context-preference';
@@ -148,15 +149,37 @@ export function buildWordPresentation(result:DictionaryResult|null,details:WordD
  },match?.pos);
  const unreviewedPrecision=preference?.precision??match?.precision??baselinePrecision;
  const meaningReview=match?.senseMatched||preference?undefined:reviewChineseMeaning(unreviewedPrecision,query,sentence,cleaned,inflections);
- const precision=scopeReviewedChineseMeanings(meaningReview?.precision??unreviewedPrecision,query);
- const preferredMeaningPOS=meaningReview?.contextual?meaningReview.pos:undefined;
+ const ordered=meaningReview?.precision??unreviewedPrecision;
+ const phraseEntry=match?.senseMatched||reviewed?.confirmed||preference||meaningReview?.contextual
+  ?undefined:contextPhrasePreference(query,sentence,inflections);
+ const phraseModel=phraseEntry?projectPhrase(phraseEntry):undefined;
+ const phraseGroup=phraseModel?.precision.core[0]??phraseModel?.precision.common[0];
+ const same=phraseGroup&&ordered.core.find(g=>g.pos===phraseGroup.pos&&g.label===phraseGroup.label);
+ const withPhrase=phraseGroup?{...ordered,core:[
+  {...phraseGroup,word:query,concepts:[...phraseGroup.concepts,...(same?.concepts??[])],senses:[...phraseGroup.senses,...(same?.senses??[])]},
+  ...ordered.core.filter(g=>g!==same),
+ ]}:ordered;
+ const precision=scopeReviewedChineseMeanings(withPhrase,query);
+ const preferredMeaningPOS=phraseGroup?.pos??(meaningReview?.contextual?meaningReview.pos:undefined);
  const contextMatch=preference?{pos:preference.pos,reading:match?.reading,senseMatched:false,evidence:preference.evidence}:match?{pos:match.pos,reading:match.reading,senseMatched:match.senseMatched,...('evidence' in match?{evidence:match.evidence}:{})}:
   reviewed?.confirmed?{pos:reviewed.pos,reading:undefined,senseMatched:true}:undefined;
- const senseEvidence:ReturnType<typeof senseProvenance>=[...senseProvenance(sourceFacts.sourceRecords,query,evidenceGroups),...(preference?.additionalEvidence??[])];
+ const senseEvidence:ReturnType<typeof senseProvenance>=[...senseProvenance(sourceFacts.sourceRecords,query,evidenceGroups),...(preference?.additionalEvidence??[]),...(phraseModel?.senseEvidence??[])];
  const selectionEvidence=contextSelection({query,sentence,precision,evidence:senseEvidence,match:preferredMeaningPOS?{pos:preferredMeaningPOS,senseMatched:false}:contextMatch,candidatePOS:match?.pos??candidatePos});
  const meaningContextNote=key&&sentence.trim()&&normalizeWord(sentence)!==key?selectionEvidence?.status==='confirmed'?'首项已匹配本句':'词典常见义 · 当前句义尚未确定':'';
  const grammarNotes=[...new Set(evidenceGroups.flatMap(g=>g.senses.filter(s=>s.categoryHeading||s.usageDescription).map(usageNoteText)))];
- return {meaningContextNote,preferredMeaningPOS,grammarNotes,senseEvidence,contextSelection:selectionEvidence,...sourceFacts,evidenceGroups,evidenceSemanticGroups,query,headword:query.trim(),groups,semanticGroups,precision,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,contextMatch,context:evidence.kind==='uncertain'?null:evidence,candidatePos:match?.pos??candidatePos};
+ return {meaningContextNote,preferredMeaningPOS,grammarNotes,senseEvidence,contextSelection:selectionEvidence,
+  ...(phraseModel?{
+   sourceRecords:[...sourceFacts.sourceRecords,...phraseModel.sourceRecords],
+   semanticAssociations:[...sourceFacts.semanticAssociations,...phraseModel.semanticAssociations],
+  }:sourceFacts),evidenceGroups,evidenceSemanticGroups,query,headword:query.trim(),groups,semanticGroups,precision,inflections,manual,missingChinese:!groups.length&&!manual.trim(),details:cleaned,repeatedQuery,contextMatch,context:evidence.kind==='uncertain'?null:evidence,candidatePos:match?.pos??candidatePos};
+}
+function projectPhrase(entry:DictionaryEntry):ReturnType<typeof sourceEvidence>&{
+ precision:ReturnType<typeof precisionMeanings>;
+ senseEvidence:ReturnType<typeof senseProvenance>;
+}{
+ return buildWordPresentation({
+  query:entry.word,entries:[entry],lemmas:[],expansions:[],contextMatched:false,contextNote:'',
+ },null,'');
 }
 export function hasExtendedLearning(details:WordDetails|null){return !!details?.entries.some(e=>e.forms.length||e.related.length||e.phrases?.length||e.senses.some(s=>s.synonyms.length||s.antonyms.length||s.derived.length||s.frames.length));}
 

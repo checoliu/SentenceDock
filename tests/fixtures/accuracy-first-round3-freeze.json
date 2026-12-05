@@ -1,0 +1,53 @@
+{
+  "seed": 2026112303,
+  "partition": "family-disjoint deterministic exact subset-sum",
+  "referenceOrder": "source and gloss labels prepared before predictions",
+  "oldNormalizedStrings": 10786,
+  "eligiblePoolSize": 206,
+  "files": {
+    "development": {
+      "path": "tests/fixtures/accuracy-first-round3-development.json",
+      "sha256": "1c588de6431eb7cf8cca09b7f6623601ec2626b4af69dd4de34f70575b20730b",
+      "count": 60,
+      "families": 29,
+      "category": {
+        "polysemy": 28,
+        "inflection": 13,
+        "proper": 2,
+        "collocation": 10,
+        "modal": 3,
+        "ambiguity": 4
+      },
+      "origin": {
+        "licensed-example": 43,
+        "authored": 17
+      },
+      "status": {
+        "CONFIRMED": 54,
+        "UNVERIFIED": 6
+      }
+    },
+    "locked": {
+      "path": "tests/fixtures/accuracy-first-round3-locked.json",
+      "sha256": "2ed6ebb9e47516ecf4ecda7a6746daa2ed5e3b55591019d2f83f475d54950755",
+      "count": 120,
+      "families": 59,
+      "category": {
+        "inflection": 20,
+        "polysemy": 78,
+        "ambiguity": 4,
+        "proper": 2,
+        "collocation": 6,
+        "modal": 10
+      },
+      "origin": {
+        "licensed-example": 102,
+        "authored": 18
+      },
+      "status": {
+        "CONFIRMED": 114,
+        "UNVERIFIED": 6
+      }
+    }
+  }
+}

@@ -85,10 +85,16 @@ function verbRemainder(ws:string[]){
 }
 export function boundedSyntax(word:string,prefix:string,suffix:string,forms:{root:string;pos:string;tags:string[]}[]){
  if(!safeSyntaxContext(prefix,suffix))return undefined;
- const before=localPrefix(prefix);if(!before||before.length>12)return undefined;
  const after=tokens(suffix).map(normalizeWord),key=normalizeWord(word),bits=fact(key);
  const form=(tag:string)=>forms.some(f=>f.pos==='verb'&&f.tags.includes(tag)&&!f.tags.includes('alternative')&&!f.tags.includes('alt-of'));
  const proof=(pos:string,slot:string)=>({pos,evidence:{kind:'bounded-syntax' as const,slot,lexicon:lexicon.sourceManifestSHA256,limitation:'POS preference only; sense and pronunciation remain unconfirmed'}});
+ // A finite do auxiliary with its own subject licenses a dictionary-attested
+ // base form. This is POS evidence only, even after a clause boundary.
+ if((bits&BASE)!==0&&(verbRemainder(after)||((fact(after[0]??'')&PLURAL)!==0&&!after.some(finite)))){
+  const auxiliary=/^(.*?)\s+(?:does|do|did)(?:\s+not)?\s*$/i.exec(prefix.slice(prefix.lastIndexOf(',')+1).trim());
+  if(auxiliary&&nounPhrase(tokens(auxiliary[1]).map(normalizeWord)))return proof('verb','finite-do-support');
+ }
+ const before=localPrefix(prefix);if(!before||before.length>12)return undefined;
  const clauses=suffix.split(',');
  if(!before.length&&clauseWords.has(key)&&clauses.length===2&&!/[;:\n]/.test(suffix)
   &&clauses.every(c=>finiteClause(tokens(c).map(normalizeWord))))return proof('conj','initial-finite-subordinate-clause');
